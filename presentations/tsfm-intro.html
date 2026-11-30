@@ -474,7 +474,10 @@ forecast = pipeline.predict_df(
     <h2>Two kinds of attention and a mask</h2>
     <div class="grow">
       <div class="grid g53">
-        <div data-viz="covariates"></div>
+        <div>
+          <div data-viz="covariates"></div>
+          <p class="mono faint sm fragment" data-fragment-index="5" style="text-align:center; margin-top:10px">every layer: time → group attention · ×12 layers</p>
+        </div>
         <div style="display:flex; flex-direction:column; gap:16px; font-size:24px">
           <p><strong><span class="ctx">Time attention</span></strong> looks along one series, patch by patch, past and future.</p>
           <p class="fragment" data-fragment-index="3"><strong><span class="fc">Group attention</span></strong> looks across the series at the same patch of time, so sales can see the planned price.</p>
@@ -485,7 +488,7 @@ forecast = pipeline.predict_df(
     </div>
     <p class="src">Ansari et al. Chronos-2: From Univariate to Universal Forecasting. arXiv:2510.15821, 2025.</p>
   </div>
-  <aside class="notes">120M-param encoder. Click: time attention box; two clicks walk it down the rows. Click: group attention text; click: box on the first column; click: it slides across. Group attention lets sales see the price. Click: unknowns = 0, mask = 0. Click: only the target is forecast, 21 quantiles. Multivariate training data is synthetic.</aside>
+  <aside class="notes">120M-param encoder. Click: time attention box; two clicks walk it down the rows. Click: group attention text; click: box on the first column; click: it slides across, plus the caption: every one of the 12 layers does time, then group attention (then a feed-forward step). Group attention lets sales see the price. Click: unknowns = 0, mask = 0. Click: only the target is forecast, 21 quantiles. Multivariate training data is synthetic.</aside>
 </section>
 
 <!-- 20 · Zoo -->
