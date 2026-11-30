@@ -471,24 +471,22 @@ forecast = pipeline.predict_df(
 <section>
   <div class="frame">
     <p class="eyebrow">Chronos-2 · inside</p>
-    <h2>Two kinds of attention and a mask</h2>
+    <h2>Two kinds of attention</h2>
     <div class="grow">
       <div class="grid g53">
         <div>
           <div data-viz="covariates"></div>
-          <p class="mono faint sm fragment" data-fragment-index="7" style="text-align:center; margin-top:10px">×12 layers</p>
+          <p class="mono faint sm fragment" data-fragment-index="6" style="text-align:center; margin-top:10px">×12 layers</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:16px; font-size:24px">
           <p><strong><span class="ctx">Time attention</span></strong> looks along one series, patch by patch, past and future.</p>
-          <p class="fragment" data-fragment-index="3"><strong><span class="fc">Group attention</span></strong> looks across the series at the same patch of time, so sales can see the planned price.</p>
-          <p class="fragment" data-fragment-index="6">Unknown values become <span class="mono">0</span>. A <strong>mask</strong> marks real values (<span class="mono">1</span>) and gaps (<span class="mono">0</span>).</p>
-          <p class="fragment" data-fragment-index="8">Only the target gets a <strong><span style="color:#a3402f">forecast</span></strong>: quantiles from 1% to 99% for every step, in one pass.</p>
+          <p class="fragment" data-fragment-index="3"><strong><span class="fc">Group attention</span></strong> looks across the series at the same patch of time, so sales can see the planned price.</p>          <p class="fragment" data-fragment-index="7">Only the target gets a <strong><span style="color:#a3402f">forecast</span></strong>: quantiles from 1% to 99% for every step, in one pass.</p>
         </div>
       </div>
     </div>
     <p class="src">Ansari et al. Chronos-2: From Univariate to Universal Forecasting. arXiv:2510.15821, 2025.</p>
   </div>
-  <aside class="notes">120M-param encoder. Click: time attention box; two clicks walk it down the rows. Click: group attention text; click: box on the first column; click: it slides across. Group attention lets sales see the price. Click: unknowns = 0, mask = 0. Click: ×12 layers, every layer does time, then group attention (then a feed-forward step). Click: only the target is forecast, 21 quantiles. Multivariate training data is synthetic.</aside>
+  <aside class="notes">120M-param encoder. Click: time attention box; two clicks walk it down the rows. Click: group attention text; click: box on the first column; click: it slides across. Group attention lets sales see the price. Click: ×12 layers, every layer does time, then group attention (then a feed-forward step). Click: only the target is forecast, 21 quantiles. If asked: unknowns are fed in as 0, with a mask bit so the model knows they are unknown. Multivariate training data is synthetic.</aside>
 </section>
 
 <!-- 20 · Zoo -->
@@ -867,7 +865,7 @@ function patches() {
 }
 
 /* Chronos-2 inside. Fragments: 0 time-attention box, 1–2 box moves down a row, 3 group text (HTML),
-   4 group box on the first column, 5 it slides to the last column, 6 zeros + mask, 7 "×12 layers" caption (HTML), 8 forecast.
+   4 group box on the first column, 5 it slides to the last column, 6 "×12 layers" caption (HTML), 7 forecast.
    Moves are driven by covStep() from the visible fragments. */
 // Forecast colour on this slide only: gold is taken by group attention here.
 const FC2 = '#a3402f', FC2_FILL = '#f6e4df';
@@ -880,7 +878,6 @@ function covariates() {
   const X0 = 150, cw = 56, gap = 6, Y0 = 64, rh = 52, rgap = 30, nC = 4, nF = 3;
   const cx = j => X0 + j * (cw + gap) + (j >= nC ? 16 : 0);
   const cy = i => Y0 + i * (rh + rgap);
-  const bg = C.bg;
   let s = `<svg id="cov-svg" viewBox="0 0 620 310"><defs>` +
     `<marker id="cva" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.ctx}"/></marker>` +
     `<marker id="cvb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.fc}"/></marker></defs>`;
@@ -891,7 +888,7 @@ function covariates() {
   const tArrow = `<line x1="${cx(0) + 4}" x2="${tRight - 4}" y1="${Y0 - 14}" y2="${Y0 - 14}" stroke="${C.ctx}" stroke-width="2.5" marker-start="url(#cva)" marker-end="url(#cva)"/>`;
   const dx = cx(nC) - 11;
   s += `<line x1="${dx}" x2="${dx}" y1="${Y0 - 8}" y2="${cy(2) + rh + 22}" stroke="${C.border}" stroke-dasharray="4 4" stroke-width="1.5"/>`;
-  let masks = '', zeros = '', fcs = '';
+  let fcs = '';
   rows.forEach((r, i) => {
     const y = cy(i);
     s += txt(0, y + 24, r.name, { size: 16, weight: 700, font: SANS }) + txt(0, y + 42, r.role, { size: 13, font: MONO, fill: C.faint });
@@ -900,10 +897,6 @@ function covariates() {
       const known = val !== null;
       s += `<rect x="${cx(j)}" y="${y}" width="${cw}" height="${rh}" rx="8" ${known ? `fill="${C.ctxFill}" stroke="${C.ctx}"` : `fill="none" stroke="${C.faint}" stroke-dasharray="5 4"`} stroke-width="2"/>`;
       s += txt(cx(j) + cw / 2, y + 32, known ? val : '?', { size: 17, font: MONO, anchor: 'middle', fill: known ? C.ink : C.faint });
-      // Mask badge under each cell
-      masks += txt(cx(j) + cw / 2, y + rh + 17, known ? '1' : '0', { size: 13, weight: 600, font: MONO, anchor: 'middle', fill: known ? C.ctx : C.faint });
-      if (!known) zeros += `<rect x="${cx(j) + 10}" y="${y + 12}" width="${cw - 20}" height="${rh - 24}" fill="${bg}"/>` +
-        txt(cx(j) + cw / 2, y + 32, '0', { size: 17, font: MONO, anchor: 'middle', fill: C.faint });
       if (!known && r.fc) fcs += `<rect x="${cx(j)}" y="${y}" width="${cw}" height="${rh}" rx="8" fill="${FC2_FILL}" stroke="${FC2}" stroke-width="2"/>` +
         txt(cx(j) + cw / 2, y + 32, r.fc[j - nC], { size: 17, weight: 600, font: MONO, anchor: 'middle', fill: FC2 });
     }
@@ -912,10 +905,9 @@ function covariates() {
   s += `<g class="fragment" data-fragment-index="0">${tArrow}<g id="cov-time" data-dy="${rh + rgap}" style="transition: transform .6s ease"><rect x="${cx(0) - 5}" y="${Y0 - 5}" width="${tRight - cx(0) + 10}" height="${rh + 10}" rx="11" fill="none" stroke="${C.ctx}" stroke-width="2.5"/></g></g>`;
   s += '<g class="fragment" data-fragment-index="1"></g><g class="fragment" data-fragment-index="2"></g>';
   // Group attention box: appears on the first column, slides slowly to the last
-  s += `<g class="fragment" data-fragment-index="4"><g id="cov-group" data-dx="${cx(nC + nF - 1) - cx(0)}" style="transition: transform 4s ease-in-out"><rect x="${cx(0) - 5}" y="${Y0 - 5}" width="${cw + 10}" height="${cy(2) + rh + 10 - Y0}" rx="11" fill="none" stroke="${C.fc}" stroke-width="2.5"/></g></g>`;
+  s += `<g class="fragment" data-fragment-index="4"><g id="cov-group" data-dx="${cx(nC + nF - 1) - cx(0)}" style="transition: transform 4s ease-in-out"><rect x="${cx(0) - 3}" y="${Y0 - 5}" width="${cw + 6}" height="${cy(2) + rh + 10 - Y0}" rx="11" fill="none" stroke="${C.fc}" stroke-width="2.5"/></g></g>`;
   s += '<g class="fragment" data-fragment-index="5"></g>';
-  s += `<g class="fragment" data-fragment-index="6">${zeros}${masks}` + txt(X0 - 14, cy(0) + rh + 17, 'mask', { size: 12, font: MONO, fill: C.faint, anchor: 'end' }) + '</g>';
-  s += `<g class="fragment" data-fragment-index="8">${fcs}</g>`;
+  s += `<g class="fragment" data-fragment-index="7">${fcs}</g>`;
   return s + '</svg>';
 }
 
