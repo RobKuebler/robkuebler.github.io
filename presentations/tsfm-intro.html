@@ -870,10 +870,20 @@ function patches() {
 // Forecast colour on this slide only: gold is taken by group attention here.
 const FC2 = '#a3402f', FC2_FILL = '#f6e4df';
 function covariates() {
+  // Each cell is a patch of P values, drawn as a mini-curve. Every row has its own y-scale.
+  const P = 8, r7 = rng(7);
+  const salesPast = makeSeries(4 * P, 5);
+  // Illustrative forecast: flat level with a little seasonality, +25% promo lift while the price is 1.99
+  // (first two future patches), then back down. The band widens with the horizon.
+  const base = salesPast.slice(-P).reduce((a, b) => a + b, 0) / P;
+  const qMd = Array.from({ length: 3 * P }, (_, i) => base * (i < 2 * P ? 1.25 : 1) * (1 + 0.05 * Math.sin(2 * Math.PI * i / 12)));
+  const qLo = qMd.map((v, i) => v - base * (0.03 + 0.004 * i)), qHi = qMd.map((v, i) => v + base * (0.03 + 0.004 * i));
+  let tw = 0;
+  const temp = Array.from({ length: 4 * P }, (_, t) => 20 + 2 * Math.sin(t / 5) + (tw += 0.25 * gauss(r7)));
   const rows = [
-    { name: 'sales', role: 'target', ctx: [112, 118, 132, 129], fut: null, fc: [141, 152, 133] },
-    { name: 'price', role: 'known future', ctx: ['2.49', '2.49', '2.49', '2.49'], fut: ['1.99', '1.99', '2.49'] },
-    { name: 'temp. °C', role: 'past only', ctx: [18, 21, 19, 23], fut: null },
+    { name: 'sales', role: 'target', ctx: salesPast, fut: null, rng: [...salesPast, ...qLo, ...qHi] },
+    { name: 'price', role: 'known future', ctx: Array(4 * P).fill(2.49), fut: [...Array(2 * P).fill(1.99), ...Array(P).fill(2.49)], rng: [1.8, 2.7] },
+    { name: 'temp. °C', role: 'past only', ctx: temp, fut: null, rng: temp },
   ];
   const X0 = 150, cw = 56, gap = 6, Y0 = 64, rh = 52, rgap = 30, nC = 4, nF = 3;
   const cx = j => X0 + j * (cw + gap) + (j >= nC ? 16 : 0);
@@ -892,13 +902,23 @@ function covariates() {
   rows.forEach((r, i) => {
     const y = cy(i);
     s += txt(0, y + 24, r.name, { size: 16, weight: 700, font: SANS }) + txt(0, y + 42, r.role, { size: 13, font: MONO, fill: C.faint });
+    const mn = Math.min(...r.rng), mx = Math.max(...r.rng), m = (mx - mn) * 0.08;
+    const py = v => (y + rh - 9 - ((v - mn + m) / (mx - mn + 2 * m)) * (rh - 18)).toFixed(1);
     for (let j = 0; j < nC + nF; j++) {
-      const fut = j >= nC, val = fut ? (r.fut ? r.fut[j - nC] : null) : r.ctx[j];
-      const known = val !== null;
-      s += `<rect x="${cx(j)}" y="${y}" width="${cw}" height="${rh}" rx="8" ${known ? `fill="${C.ctxFill}" stroke="${C.ctx}"` : `fill="none" stroke="${C.faint}" stroke-dasharray="5 4"`} stroke-width="2"/>`;
-      s += txt(cx(j) + cw / 2, y + 32, known ? val : '?', { size: 17, font: MONO, anchor: 'middle', fill: known ? C.ink : C.faint });
-      if (!known && r.fc) fcs += `<rect x="${cx(j)}" y="${y}" width="${cw}" height="${rh}" rx="8" fill="${FC2_FILL}" stroke="${FC2}" stroke-width="2"/>` +
-        txt(cx(j) + cw / 2, y + 32, r.fc[j - nC], { size: 17, weight: 600, font: MONO, anchor: 'middle', fill: FC2 });
+      const fut = j >= nC, seg = fut ? (r.fut ? r.fut.slice((j - nC) * P, (j - nC + 1) * P) : null) : r.ctx.slice(j * P, (j + 1) * P);
+      const px = k => (cx(j) + 7 + (k / (P - 1)) * (cw - 14)).toFixed(1);
+      const line = arr => arr.map((v, k) => `${k ? 'L' : 'M'}${px(k)},${py(v)}`).join('');
+      if (seg) s += `<rect x="${cx(j)}" y="${y}" width="${cw}" height="${rh}" rx="8" fill="${C.ctxFill}" stroke="${C.ctx}" stroke-width="2"/>` +
+        `<path d="${line(seg)}" fill="none" stroke="${C.ctx}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      else s += `<rect x="${cx(j)}" y="${y}" width="${cw}" height="${rh}" rx="8" fill="none" stroke="${C.faint}" stroke-dasharray="5 4" stroke-width="2"/>` +
+        txt(cx(j) + cw / 2, y + 32, '?', { size: 17, font: MONO, anchor: 'middle', fill: C.faint });
+      if (!seg && i === 0) {
+        const a = (j - nC) * P, lo = qLo.slice(a, a + P), hi = qHi.slice(a, a + P);
+        const band = hi.map((v, k) => `${k ? 'L' : 'M'}${px(k)},${py(v)}`).join('') + lo.map((v, k) => [k, v]).reverse().map(([k, v]) => `L${px(k)},${py(v)}`).join('') + 'Z';
+        fcs += `<rect x="${cx(j)}" y="${y}" width="${cw}" height="${rh}" rx="8" fill="${FC2_FILL}" stroke="${FC2}" stroke-width="2"/>` +
+          `<path d="${band}" fill="${FC2}" opacity="0.28"/>` +
+          `<path d="${line(qMd.slice(a, a + P))}" fill="none" stroke="${FC2}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      }
     }
   });
   // Time attention box: appears on row 1, moves to rows 2 and 3
