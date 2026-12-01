@@ -9,33 +9,34 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" crossorigin="anonymous">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 
 <style>
-/* ── Portfolio palette (same as the website decks) ─────────── */
+/* ── Evergreen & Marigold (same tokens as the website) ─────── */
 :root {
-  --p-bg: #f4f1ea;
-  --p-surface: #faf8f4;
-  --p-accent: #8a6820;
-  --p-border: #e3ddd0;
-  --p-text: #1c1825;
-  --p-muted: #57516a;
-  --p-faint: #726887;
-  --p-ctx: #2f5a85;
-  --p-ctx-fill: #e4ebf2;
-  --serif: 'Source Serif 4', Georgia, serif;
-  --sans: 'Bricolage Grotesque', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --p-bg: #f5f3ec;
+  --p-surface: #ffffff;
+  --p-accent: #1f5c4a;
+  --p-border: #ddddd6;
+  --p-text: #1c2a24;
+  --p-muted: #475047;
+  --p-faint: #5e665c;
+  --p-ctx: #306796;
+  --p-ctx-fill: #e1effb;
+  --p-marigold: #ed952e;
+  --p-accent-text: #915102;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-text: 'Figtree', system-ui, sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 html, body { background: var(--p-bg); }
-.reveal { font-family: var(--serif); font-size: 26px; color: var(--p-muted); }
+.reveal { font-family: var(--font-text); font-size: 26px; color: var(--p-muted); font-variant-numeric: tabular-nums; }
 .reveal .slides { text-align: left; }
 .reveal .slides > section { height: 100%; padding: 0; }
 .reveal .slides > section.dark { background: var(--p-text); }
-.reveal .progress { color: var(--p-accent); height: 4px; }
-.reveal .slide-number { font-family: var(--mono); background: transparent; color: var(--p-faint); font-size: 14px; right: auto; left: 18px; bottom: 14px; }
+.reveal .progress { color: var(--p-marigold); height: 4px; }
+.reveal .slide-number { font-family: var(--font-text); background: transparent; color: var(--p-faint); font-size: 14px; right: auto; left: 18px; bottom: 14px; }
 .reveal .slide-number a { color: inherit; text-decoration: none; }
 .reveal .controls { color: var(--p-accent); }
 
@@ -43,24 +44,24 @@ html, body { background: var(--p-bg); }
 .grow { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
 
 .reveal h1, .reveal h2, .reveal h3 {
-  font-family: var(--sans); color: var(--p-text); letter-spacing: -0.02em;
-  text-transform: none; margin: 0; font-weight: 500; line-height: 1.1;
+  font-family: var(--font-display); color: var(--p-text); letter-spacing: -0.02em;
+  text-transform: none; margin: 0; font-weight: 600; line-height: 1.1;
 }
 .reveal h1 { font-size: 64px; }
 .reveal h2 { font-size: 46px; margin-bottom: 8px; }
 .reveal h3 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
 .reveal p { margin: 0; line-height: 1.45; }
 .reveal strong { color: var(--p-text); font-weight: 600; }
-.reveal code { font-family: var(--mono); }
+.reveal code { font-family: var(--font-code); }
 
-.eyebrow { font-family: var(--mono); font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--p-accent); margin-bottom: 8px !important; }
+.eyebrow { font-family: var(--font-text); font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--p-accent-text); margin-bottom: 8px !important; }
 .ctx { color: var(--p-ctx); }
 .fc  { color: var(--p-accent); }
 .faint { color: var(--p-faint); }
-.mono { font-family: var(--mono); }
+.mono { font-family: var(--font-text); }
 .lg { font-size: 28px; }
 .sm { font-size: 20px; }
-.src { font-family: var(--mono); font-size: 13px; color: var(--p-faint); }
+.src { font-family: var(--font-text); font-size: 13px; color: var(--p-faint); }
 .reveal .mt { margin-top: 22px; } .reveal .mb { margin-bottom: 18px; }
 
 .row { display: flex; gap: 18px; align-items: center; }
@@ -75,36 +76,36 @@ html, body { background: var(--p-bg); }
 .card { background: var(--p-surface); border: 1px solid var(--p-border); border-radius: 16px; padding: 16px 20px; }
 .card p { font-size: 18px; line-height: 1.4; }
 .card.accent { border: 2px solid var(--p-accent); }
-.card .meta { font-family: var(--mono); font-size: 13px; color: var(--p-faint); margin-bottom: 6px; }
-.lic { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--p-border); color: var(--p-muted); margin-top: 8px; }
-.lic.open { border-color: #7a9a6a; color: #4d6b3f; }
-.lic.nc { border-color: #c08a6a; color: #8a4a2a; }
+.card .meta { font-family: var(--font-text); font-size: 13px; color: var(--p-faint); margin-bottom: 6px; }
+.lic { display: inline-block; font-family: var(--font-text); font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--p-border); color: var(--p-muted); margin-top: 8px; }
+.lic.open { border-color: #acd4ac; color: #287630; }
+.lic.nc { border-color: #fbb3a2; color: #7f301f; }
 
 /* Chat mock */
 .chat { display: flex; flex-direction: column; gap: 14px; max-width: 980px; margin: 0 auto; }
 .bubble { border-radius: 18px; padding: 14px 20px; font-size: 20px; line-height: 1.45; color: var(--p-text); }
 .bubble.user { align-self: flex-end; background: var(--p-ctx-fill); border-bottom-right-radius: 4px; max-width: 80%; }
 .bubble.bot { align-self: flex-start; background: var(--p-surface); border: 1px solid var(--p-border); border-bottom-left-radius: 4px; max-width: 82%; }
-.who { font-family: var(--mono); font-size: 12px; color: var(--p-faint); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.who { font-family: var(--font-text); font-size: 12px; color: var(--p-faint); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
 
 /* Tokens */
-.tok { display: inline-block; font-family: var(--mono); font-size: 19px; min-width: 1.5em; text-align: center; padding: 4px 7px; margin: 2px; border-radius: 7px; border: 2px solid var(--p-ctx); background: var(--p-ctx-fill); color: var(--p-text); }
+.tok { display: inline-block; font-family: var(--font-code); font-size: 19px; min-width: 1.5em; text-align: center; padding: 4px 7px; margin: 2px; border-radius: 7px; border: 2px solid var(--p-ctx); background: var(--p-ctx-fill); color: var(--p-text); }
 .tok.sep { border-color: var(--p-border); background: var(--p-surface); color: var(--p-faint); }
 .tok.out { border-color: var(--p-accent); border-style: dashed; background: transparent; }
 
-.step { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; border-radius: 999px; background: var(--p-accent); color: #fff; font-family: var(--mono); font-size: .55em; font-weight: 600; margin-right: 14px; vertical-align: middle; }
+.step { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; border-radius: 999px; background: var(--p-accent); color: #fff; font-family: var(--font-text); font-size: .55em; font-weight: 600; margin-right: 14px; vertical-align: middle; }
 
-.statement { font-family: var(--sans); font-size: 54px; line-height: 1.2; font-weight: 600; color: var(--p-text); letter-spacing: -0.02em; }
+.statement { font-family: var(--font-display); font-size: 54px; line-height: 1.2; font-weight: 600; color: var(--p-text); letter-spacing: -0.02em; }
 
 /* Section dividers */
 .dark .frame { justify-content: center; align-items: center; text-align: center; }
-.dark h1 { color: #f4f1ea; }
-.dark p { color: #c9c2d6; }
-.dark .eyebrow { color: #d9b45a; }
+.dark h1 { color: #f5f3ec; }
+.dark p { color: #c8c8c0; }
+.dark .eyebrow { color: #fab877; }
 
 /* Table */
 .cmp { width: 100%; border-collapse: collapse; font-size: 17px; }
-.cmp th, .cmp td { padding: 10px 14px; border-bottom: 1px solid var(--p-border); text-align: left; font-family: var(--mono); }
+.cmp th, .cmp td { padding: 10px 14px; border-bottom: 1px solid var(--p-border); text-align: left; font-family: var(--font-text); }
 .cmp th { color: var(--p-text); font-weight: 600; }
 .cmp td.new { color: var(--p-text); font-weight: 600; }
 
@@ -127,7 +128,7 @@ svg a:hover tspan, svg a:hover text { text-decoration: underline; }
 html.print-pdf .reveal .slides > .pdf-page > section { height: 720px !important; min-height: 720px; }
 html.print-pdf .frame { height: 720px; }
 
-.byline { position: absolute; right: 96px; bottom: 36px; font-family: var(--mono); font-size: 16px; color: var(--p-faint); }
+.byline { position: absolute; right: 96px; bottom: 36px; font-family: var(--font-text); font-size: 16px; color: var(--p-faint); }
 </style>
 </head>
 <body>
@@ -480,7 +481,7 @@ forecast = pipeline.predict_df(
         </div>
         <div style="display:flex; flex-direction:column; gap:16px; font-size:24px">
           <p><strong><span class="ctx">Time attention</span></strong> looks along one series, patch by patch, past and future.</p>
-          <p class="fragment" data-fragment-index="3"><strong><span class="fc">Group attention</span></strong> looks across the series at the same patch of time, so sales can see the planned price.</p>          <p class="fragment" data-fragment-index="7">Only the target gets a <strong><span style="color:#a3402f">forecast</span></strong>: quantiles from 1% to 99% for every step, in one pass.</p>
+          <p class="fragment" data-fragment-index="3"><strong><span class="fc">Group attention</span></strong> looks across the series at the same patch of time, so sales can see the planned price.</p>          <p class="fragment" data-fragment-index="7">Only the target gets a <strong><span style="color:#9f422e">forecast</span></strong>: quantiles from 1% to 99% for every step, in one pass.</p>
         </div>
       </div>
     </div>
@@ -645,11 +646,11 @@ for name, model in models.items():
 <script>
 /* ══ Charts: plain SVG, deterministic toy data ══════════════════ */
 const C = {
-  ctx: '#2f5a85', ctxFill: '#e4ebf2', fc: '#8a6820', fcFill: '#efe3c6',
-  ink: '#1c1825', muted: '#57516a', faint: '#726887', border: '#d9d1c1',
-  surface: '#faf8f4', bg: '#f4f1ea',
+  ctx: '#306796', ctxFill: '#e1effb', fc: '#1f5c4a', fcFill: '#e5f0eb',
+  ink: '#1c2a24', muted: '#475047', faint: '#5e665c', border: '#c8c8c0',
+  surface: '#ffffff', bg: '#f5f3ec',
 };
-const SANS = 'Bricolage Grotesque, sans-serif', SERIF = 'Source Serif 4, serif', MONO = 'JetBrains Mono, monospace';
+const SANS = 'Bricolage Grotesque, sans-serif', TEXT = 'Figtree, sans-serif';
 
 function rng(seed) {
   let a = seed >>> 0;
@@ -678,7 +679,7 @@ function quantile(arr, q) {
 }
 const qOverTime = (paths, q) => paths[0].map((_, i) => quantile(paths.map(p => p[i]), q));
 const el = (tag, attrs, inner = '') => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')}>${inner}</${tag}>`;
-const txt = (x, y, s, o = {}) => el('text', { x, y, 'font-size': o.size || 14, 'font-weight': o.weight || 400, 'font-family': o.font || SERIF, fill: o.fill || C.ink, 'text-anchor': o.anchor || 'start', ...(o.italic ? { 'font-style': 'italic' } : {}), ...(o.ls ? { 'letter-spacing': o.ls } : {}) }, s);
+const txt = (x, y, s, o = {}) => el('text', { x, y, 'font-size': o.size || 14, 'font-weight': o.weight || 400, 'font-family': o.font || TEXT, fill: o.fill || C.ink, 'text-anchor': o.anchor || 'start', ...(o.italic ? { 'font-style': 'italic' } : {}), ...(o.ls ? { 'letter-spacing': o.ls } : {}) }, s);
 
 /* Time series plot. Returns the inner SVG markup for a w×hgt box. */
 function plotInner(o) {
@@ -702,7 +703,7 @@ function plotInner(o) {
   const join = arr => [c[o.n - 1], ...arr];
   let s = '';
   if (o.axis) s += `<g stroke="${C.ink}" stroke-width="1.2"><line x1="${pad.l}" y1="${pad.t - 6}" x2="${pad.l}" y2="${o.hgt - pad.b}"/><line x1="${pad.l}" y1="${o.hgt - pad.b}" x2="${o.w - pad.r}" y2="${o.hgt - pad.b}"/></g>`;
-  if (o.yTicks) for (let k = 0; k <= 3; k++) { const t = A + (B - A) * k / 3; s += txt(pad.l - 8, y(t) + 4, o.scaled ? t.toFixed(2) : Math.round(t), { size: 12, fill: C.faint, font: MONO, anchor: 'end' }); }
+  if (o.yTicks) for (let k = 0; k <= 3; k++) { const t = A + (B - A) * k / 3; s += txt(pad.l - 8, y(t) + 4, o.scaled ? t.toFixed(2) : Math.round(t), { size: 12, fill: C.faint, font: TEXT, anchor: 'end' }); }
   let binW = 0;
   if (o.bins) { binW = (B - A) / o.bins; for (let i = 0; i <= o.bins; i++) { const b = A + binW * i; s += `<line x1="${pad.l}" x2="${o.w - pad.r}" y1="${y(b)}" y2="${y(b)}" stroke="${C.border}" stroke-width="1"/>`; } }
   if (o.divider) s += `<line x1="${x(o.n - 1)}" x2="${x(o.n - 1)}" y1="${pad.t - 6}" y2="${o.hgt - pad.b}" stroke="${C.border}" stroke-dasharray="4 4" stroke-width="1.5"/>`;
@@ -714,7 +715,7 @@ function plotInner(o) {
   }
   P.slice(0, o.samples).forEach(p => (s += `<path d="${line(join(p), o.n - 1)}" fill="none" stroke="${C.fc}" stroke-width="1.2" opacity="0.35"/>`));
   if (o.forecast) s += `<path d="${line(join(md), o.n - 1)}" fill="none" stroke="${C.fc}" stroke-width="${o.sw}" stroke-dasharray="7 5" stroke-linecap="round"/>`;
-  s += `<path d="${line(c)}" fill="none" stroke="${o.dimContext ? '#b9c8d8' : C.ctx}" stroke-width="${o.sw}" stroke-linejoin="round" stroke-linecap="round" opacity="${o.bins && o.tokens ? 0.35 : 1}"/>`;
+  s += `<path d="${line(c)}" fill="none" stroke="${o.dimContext ? '#adcbe8' : C.ctx}" stroke-width="${o.sw}" stroke-linejoin="round" stroke-linecap="round" opacity="${o.bins && o.tokens ? 0.35 : 1}"/>`;
   if (o.tokens) {
     for (let i = o.n - o.tokens; i < o.n; i++) {
       const v = c[i];
@@ -722,7 +723,7 @@ function plotInner(o) {
       const sv = o.bins ? A + (k + 0.5) * binW : v;
       const id = Math.min(4095, Math.round(((v + 15) / 30) * 4092) + 3); // Chronos: PAD=0, EOS=1, value tokens on [-15, 15]
       if (o.bins) s += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(v)}" y2="${y(sv)}" stroke="${C.fc}" stroke-width="1"/>`;
-      s += `<circle cx="${x(i)}" cy="${y(sv)}" r="4" fill="${C.fc}"/>` + txt(x(i), y(sv) - 10, id, { size: 11, font: MONO, anchor: 'middle' });
+      s += `<circle cx="${x(i)}" cy="${y(sv)}" r="4" fill="${C.fc}"/>` + txt(x(i), y(sv) - 10, id, { size: 11, font: TEXT, anchor: 'middle' });
     }
   }
   return s;
@@ -740,7 +741,7 @@ function analogy() {
        txt(510, 18, 'MODEL', { size: 15, weight: 600, font: SANS, fill: C.faint, anchor: 'middle', ls: 1.5 }) +
        txt(790, 18, 'OUTPUT', { size: 15, weight: 600, font: SANS, fill: C.faint, anchor: 'middle', ls: 1.5 });
   // LLM row
-  s += txt(0, 118, 'LLM', { size: 26, weight: 700, font: SANS }) + txt(0, 140, 'text', { size: 13, font: MONO, fill: C.faint });
+  s += txt(0, 118, 'LLM', { size: 26, weight: 700, font: SANS }) + txt(0, 140, 'text', { size: 13, font: TEXT, fill: C.faint });
   s += txt(100, 72, 'prompt', { size: 14, weight: 700, font: SANS, fill: C.ctx });
   ['Once', 'upon', 'a'].forEach((w, i) => { s += `<rect x="${100 + i * 98}" y="84" width="88" height="48" rx="10" fill="${C.ctxFill}" stroke="${C.ctx}" stroke-width="2"/>` + txt(144 + i * 98, 114, w, { size: 17, anchor: 'middle' }); });
   s += arrow(400, 108) + model(72, 'LLM') + arrow(588, 108);
@@ -748,7 +749,7 @@ function analogy() {
   ['time', 'there', 'was'].forEach((w, i) => { s += `<rect x="${630 + i * 108}" y="84" width="98" height="48" rx="10" fill="none" stroke="${C.fc}" stroke-width="2" stroke-dasharray="6 5"/>` + txt(679 + i * 108, 114, w, { size: 17, anchor: 'middle', italic: true }); });
   // TSFM row (fragment)
   s += `<g class="fragment" data-fragment-index="1"><line x1="0" y1="200" x2="960" y2="200" stroke="${C.border}" stroke-width="1.5"/>`;
-  s += txt(0, 338, 'TSFM', { size: 26, weight: 700, font: SANS }) + txt(0, 360, 'numbers', { size: 13, font: MONO, fill: C.faint });
+  s += txt(0, 338, 'TSFM', { size: 26, weight: 700, font: SANS }) + txt(0, 360, 'numbers', { size: 13, font: TEXT, fill: C.faint });
   s += txt(100, 236, 'context', { size: 14, weight: 700, font: SANS, fill: C.ctx }) + nested(80, 240, 310, 170, { n: 48, seed: 5 });
   s += arrow(400, 328) + model(292, 'TSFM') + arrow(588, 328);
   s += txt(630, 236, 'continuation', { size: 14, weight: 700, font: SANS, fill: C.fc }) + nested(610, 240, 350, 170, { n: 48, h: 14, seed: 5, forecast: true, band: true, dimContext: true });
@@ -783,7 +784,7 @@ function timeline() {
   const label = (it, xx, yy, fill) => {
     const parts = it.parts || [[it.label, it.url]];
     const inner = parts.map(([s, u]) => link(u, `<tspan>${s}</tspan>`)).join('<tspan> · </tspan>');
-    return el('text', { x: xx, y: yy, 'font-size': 14, 'font-weight': it.hi ? 700 : 400, 'font-family': SERIF, fill, 'text-anchor': 'middle' }, inner);
+    return el('text', { x: xx, y: yy, 'font-size': 14, 'font-weight': it.hi ? 700 : 400, 'font-family': TEXT, fill, 'text-anchor': 'middle' }, inner);
   };
   const lane = (items, base, lineCol, leaderCol, dotFill, textCol) => items.map(it => {
     const lx = x(it.t) + (it.dx || 0), yy = ly(base, it);
@@ -794,13 +795,13 @@ function timeline() {
   const kx = x(2024.47);
   let s = `<svg viewBox="0 0 960 430">`;
   s += `<line x1="${L}" x2="${R}" y1="${axisY}" y2="${axisY}" stroke="${C.ink}" stroke-width="1.5"/>`;
-  [2023, 2024, 2025, 2026].forEach(yr => { s += `<line x1="${x(yr)}" x2="${x(yr)}" y1="30" y2="${axisY + 6}" stroke="${C.border}"/>` + txt(x(yr), axisY + 24, yr, { size: 15, font: MONO, fill: C.muted, anchor: 'middle' }); });
+  [2023, 2024, 2025, 2026].forEach(yr => { s += `<line x1="${x(yr)}" x2="${x(yr)}" y1="30" y2="${axisY + 6}" stroke="${C.border}"/>` + txt(x(yr), axisY + 24, yr, { size: 15, font: TEXT, fill: C.muted, anchor: 'middle' }); });
   s += txt(0, laneA - 4, 'Repurpose', { size: 16, weight: 700, font: SANS, fill: C.muted }) + txt(0, laneA + 16, 'an LLM', { size: 16, weight: 700, font: SANS, fill: C.muted });
   s += txt(0, laneB - 4, 'Pre-train on', { size: 16, weight: 700, font: SANS, fill: C.fc }) + txt(0, laneB + 16, 'time series', { size: 16, weight: 700, font: SANS, fill: C.fc });
   s += `<g class="fragment" data-fragment-index="0"><line x1="${x(2022.6)}" x2="${kx}" y1="${laneA}" y2="${laneA}" stroke="${C.faint}" stroke-width="3"/>${lane(A, laneA, C.faint, C.faint, C.faint, C.muted)}</g>`;
   s += `<g class="fragment" data-fragment-index="1"><g transform="translate(${kx},${laneA})" stroke="${C.fc}" stroke-width="4" stroke-linecap="round"><line x1="-10" y1="-10" x2="10" y2="10"/><line x1="-10" y1="10" x2="10" y2="-10"/></g>` +
     txt(kx + 20, laneA - 6, '"remove the LLM:', { size: 14, weight: 700, font: SANS, fill: C.fc }) + txt(kx + 20, laneA + 14, 'same or better"', { size: 14, weight: 700, font: SANS, fill: C.fc }) +
-    link(ax('2406.16964'), txt(kx + 20, laneA + 34, 'Tan et al., NeurIPS 2024', { size: 12, font: MONO, fill: C.faint })) + '</g>';
+    link(ax('2406.16964'), txt(kx + 20, laneA + 34, 'Tan et al., NeurIPS 2024', { size: 12, font: TEXT, fill: C.faint })) + '</g>';
   s += `<g class="fragment" data-fragment-index="2"><line x1="${x(2023.7)}" x2="${R}" y1="${laneB}" y2="${laneB}" stroke="${C.fc}" stroke-width="3"/>${lane(Bn, laneB, C.fc, C.faint, C.fc, C.ink)}</g>`;
   return s + '</svg>';
 }
@@ -821,12 +822,12 @@ function kernelSynth() {
   let s = `<svg viewBox="0 0 960 200">`;
   parts.forEach(([name, d], i) => {
     s += `<g transform="translate(${i * 200},40)"><rect x="-10" y="-12" width="170" height="94" rx="10" fill="${C.surface}" stroke="${C.border}"/>` +
-      `<path d="${d}" fill="none" stroke="${C.ctx}" stroke-width="2.2"/>` + txt(75, 112, name, { size: 15, font: MONO, fill: C.muted, anchor: 'middle' }) +
+      `<path d="${d}" fill="none" stroke="${C.ctx}" stroke-width="2.2"/>` + txt(75, 112, name, { size: 15, font: TEXT, fill: C.muted, anchor: 'middle' }) +
       (i < 2 ? txt(180, 42, ['+', '×'][i], { size: 26, weight: 700, font: SANS, fill: C.faint, anchor: 'middle' }) : '') + '</g>';
   });
   s += txt(625, 92, '→', { size: 30, fill: C.faint, anchor: 'middle' });
   s += `<g transform="translate(680,15)"><rect x="-12" y="-10" width="284" height="142" rx="12" fill="${C.surface}" stroke="${C.fc}" stroke-width="2"/>` +
-    `<path d="${path(combo, 260, 120)}" fill="none" stroke="${C.fc}" stroke-width="2.4"/>` + txt(130, 162, 'synthetic series', { size: 15, weight: 700, font: MONO, fill: C.fc, anchor: 'middle' }) + '</g>';
+    `<path d="${path(combo, 260, 120)}" fill="none" stroke="${C.fc}" stroke-width="2.4"/>` + txt(130, 162, 'synthetic series', { size: 15, weight: 700, font: TEXT, fill: C.fc, anchor: 'middle' }) + '</g>';
   return s + '</svg>';
 }
 
@@ -838,19 +839,19 @@ function patches() {
   const py = (val, top, h) => top + h - ((val - mn) / (mx - mn)) * h;
   const series = (top, h) => `<path d="${v.map((val, i) => `${i ? 'L' : 'M'}${px(i).toFixed(1)},${py(val, top, h).toFixed(1)}`).join('')}" fill="none" stroke="${C.ctx}" stroke-width="2.5" stroke-linejoin="round"/>` +
     v.map((val, i) => `<circle cx="${px(i)}" cy="${py(val, top, h)}" r="3.2" fill="${C.ctx}"/>`).join('');
-  const rowLabel = (y, name, sub) => txt(0, y, name, { size: 20, weight: 700, font: SANS }) + txt(0, y + 20, sub, { size: 13, font: MONO, fill: C.faint });
+  const rowLabel = (y, name, sub) => txt(0, y, name, { size: 20, weight: 700, font: SANS }) + txt(0, y + 20, sub, { size: 13, font: TEXT, fill: C.faint });
   let s = `<svg viewBox="0 0 960 360">`;
   // Chronos: one token per value
   s += rowLabel(70, 'Chronos', '1 value = 1 token') + series(20, 70);
   for (let i = 0; i < N; i++) s += `<rect x="${X0 + i * dx + 2}" y="112" width="${dx - 4}" height="18" rx="3" fill="${C.ctxFill}" stroke="${C.ctx}" stroke-width="1.5"/>`;
-  s += txt(X0 + N * dx + 18, 126, `${N} tokens`, { size: 16, weight: 600, font: MONO, fill: C.ctx });
+  s += txt(X0 + N * dx + 18, 126, `${N} tokens`, { size: 16, weight: 600, font: TEXT, fill: C.ctx });
   // Chronos-2: one token per patch (fragment 0)
   s += `<g class="fragment" data-fragment-index="0"><line x1="0" y1="160" x2="960" y2="160" stroke="${C.border}" stroke-width="1.5"/>` + rowLabel(250, 'Chronos-2', '1 patch = 1 token');
   for (let k = 0; k < N / P; k++) s += `<rect x="${X0 + k * P * dx + 3}" y="188" width="${P * dx - 6}" height="92" rx="10" fill="${k % 2 ? C.surface : C.ctxFill}" stroke="${C.border}"/>`;
   s += series(198, 70);
   for (let k = 0; k < N / P; k++) s += `<rect x="${X0 + k * P * dx + 3}" y="292" width="${P * dx - 6}" height="30" rx="7" fill="${C.ctxFill}" stroke="${C.ctx}" stroke-width="2"/>` +
-    txt(X0 + k * P * dx + P * dx / 2, 312, `patch ${k + 1}`, { size: 14, font: MONO, anchor: 'middle' });
-  s += txt(X0 + 2 * P * dx, 346, `${N / P} tokens`, { size: 16, weight: 600, font: MONO, fill: C.ctx, anchor: 'middle' }) + '</g>';
+    txt(X0 + k * P * dx + P * dx / 2, 312, `patch ${k + 1}`, { size: 14, font: TEXT, anchor: 'middle' });
+  s += txt(X0 + 2 * P * dx, 346, `${N / P} tokens`, { size: 16, weight: 600, font: TEXT, fill: C.ctx, anchor: 'middle' }) + '</g>';
   // Future patches, filled in one pass (fragment 1)
   const fx = X0 + N * dx + 18;
   s += `<g class="fragment" data-fragment-index="1">`;
@@ -858,17 +859,17 @@ function patches() {
     const x = fx + k * (futW + 8);
     s += `<rect x="${x}" y="188" width="${futW}" height="92" rx="10" fill="none" stroke="${C.fc}" stroke-width="2" stroke-dasharray="6 5"/>` +
       `<rect x="${x}" y="292" width="${futW}" height="30" rx="7" fill="none" stroke="${C.fc}" stroke-width="2" stroke-dasharray="6 5"/>` +
-      txt(x + futW / 2, 312, 'future', { size: 14, font: MONO, fill: C.fc, anchor: 'middle' });
+      txt(x + futW / 2, 312, 'future', { size: 14, font: TEXT, fill: C.fc, anchor: 'middle' });
   });
-  s += txt(fx + futW + 4, 346, 'all filled in one pass', { size: 16, weight: 600, font: MONO, fill: C.fc, anchor: 'middle' }) + '</g>';
+  s += txt(fx + futW + 4, 346, 'all filled in one pass', { size: 16, weight: 600, font: TEXT, fill: C.fc, anchor: 'middle' }) + '</g>';
   return s + '</svg>';
 }
 
 /* Chronos-2 inside. Fragments: 0 time-attention box, 1–2 box moves down a row, 3 group text (HTML),
    4 group box on the first column, 5 it slides to the last column, 6 "×12 layers" caption (HTML), 7 forecast.
    Moves are driven by covStep() from the visible fragments. */
-// Forecast colour on this slide only: gold is taken by group attention here.
-const FC2 = '#a3402f', FC2_FILL = '#f6e4df';
+// Forecast colour on this slide only: green is taken by group attention here.
+const FC2 = '#9f422e', FC2_FILL = '#ffe7e1';
 function covariates() {
   // Each cell is a patch of P values, drawn as a mini-curve. Every row has its own y-scale.
   const P = 8, r7 = rng(7);
@@ -891,8 +892,8 @@ function covariates() {
   let s = `<svg id="cov-svg" viewBox="0 0 620 310"><defs>` +
     `<marker id="cva" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.ctx}"/></marker>` +
     `<marker id="cvb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.fc}"/></marker></defs>`;
-  s += txt(cx(0) + (nC * (cw + gap) - gap) / 2, 24, 'past', { size: 14, font: MONO, fill: C.faint, anchor: 'middle' });
-  s += txt(cx(nC) + (nF * (cw + gap) - gap) / 2, 24, 'future', { size: 14, font: MONO, fill: C.faint, anchor: 'middle' });
+  s += txt(cx(0) + (nC * (cw + gap) - gap) / 2, 24, 'past', { size: 14, font: TEXT, fill: C.faint, anchor: 'middle' });
+  s += txt(cx(nC) + (nF * (cw + gap) - gap) / 2, 24, 'future', { size: 14, font: TEXT, fill: C.faint, anchor: 'middle' });
   // Time attention: along the sales row (above it, so the mask row stays free)
   const tRight = cx(nC + nF - 1) + cw;
   const tArrow = `<line x1="${cx(0) + 4}" x2="${tRight - 4}" y1="${Y0 - 14}" y2="${Y0 - 14}" stroke="${C.ctx}" stroke-width="2.5" marker-start="url(#cva)" marker-end="url(#cva)"/>`;
@@ -901,7 +902,7 @@ function covariates() {
   let fcs = '';
   rows.forEach((r, i) => {
     const y = cy(i);
-    s += txt(0, y + 24, r.name, { size: 16, weight: 700, font: SANS }) + txt(0, y + 42, r.role, { size: 13, font: MONO, fill: C.faint });
+    s += txt(0, y + 24, r.name, { size: 16, weight: 700, font: SANS }) + txt(0, y + 42, r.role, { size: 13, font: TEXT, fill: C.faint });
     const mn = Math.min(...r.rng), mx = Math.max(...r.rng), m = (mx - mn) * 0.08;
     const py = v => (y + rh - 9 - ((v - mn + m) / (mx - mn + 2 * m)) * (rh - 18)).toFixed(1);
     for (let j = 0; j < nC + nF; j++) {
@@ -911,7 +912,7 @@ function covariates() {
       if (seg) s += `<rect x="${cx(j)}" y="${y}" width="${cw}" height="${rh}" rx="8" fill="${C.ctxFill}" stroke="${C.ctx}" stroke-width="2"/>` +
         `<path d="${line(seg)}" fill="none" stroke="${C.ctx}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
       else s += `<rect x="${cx(j)}" y="${y}" width="${cw}" height="${rh}" rx="8" fill="none" stroke="${C.faint}" stroke-dasharray="5 4" stroke-width="2"/>` +
-        txt(cx(j) + cw / 2, y + 32, '?', { size: 17, font: MONO, anchor: 'middle', fill: C.faint });
+        txt(cx(j) + cw / 2, y + 32, '?', { size: 17, font: TEXT, anchor: 'middle', fill: C.faint });
       if (!seg && i === 0) {
         const a = (j - nC) * P, lo = qLo.slice(a, a + P), hi = qHi.slice(a, a + P);
         const band = hi.map((v, k) => `${k ? 'L' : 'M'}${px(k)},${py(v)}`).join('') + lo.map((v, k) => [k, v]).reverse().map(([k, v]) => `L${px(k)},${py(v)}`).join('') + 'Z';
@@ -933,7 +934,7 @@ function covariates() {
 
 /* Classical vs TSFM: real sktime results (synthetic data, see notes). Rounded to 1 decimal. */
 const CMP = {"weekly730":{"hist":730,"y":[106.4,106.9,112.4,124.6,105.4,101.9,99.2,105.6,102.7,118.5,122.8,112.3,97.5,100.6,106.5,97.8,110.8,125.1,109.4,102.9,101.1,105.7,103.8,109.9,116.9,106.3,98.4,100.1,93.4,100,112.4,122.9,106.3,97.4,95.1,110.1,102.7,119.1,126.7,108.8,98.3,102.4,100.5,106.8,114,123.6,110.9,105.2,100.8,107.1,103.6,111.3,120.1,105.1,102.9,104.8],"test":[107.8,105.9,114.8,120.3,104.5,101.3,102.8,100.7,107.8,108.8,121.5,106.1,98.4,98.7,106.9,107.7,117.6,122.4,104.1,98.9,98.4,105.3,109.6,114.9,120.2,106.9,100.6,97.6],"ets":[103.7,105.5,113.8,122,107.6,99.9,102.1,103.7,105.5,113.8,122,107.6,99.9,102.1,103.7,105.5,113.8,122,107.6,99.9,102.1,103.7,105.5,113.8,122,107.6,99.9,102.1],"chronos":[103.6,105.7,113.8,122.6,107.4,99.7,102.1,103.8,105.5,114.1,122.5,107.8,99.8,102.1,103.7,105.7,114.1,123.3,107.9,99.6,101.9,103.8,105.8,114.3,122.9,107.5,99.9,102.1],"mae_ets":2.16,"mae_chronos":2.19,"wins_ets":7},"weekly14":{"hist":14,"y":[100.5,106.8,114,123.6,110.9,105.2,100.8,107.1,103.6,111.3,120.1,105.1,102.9,104.8],"test":[107.8,105.9,114.8,120.3,104.5,101.3,102.8,100.7,107.8,108.8,121.5,106.1,98.4,98.7,106.9,107.7,117.6,122.4,104.1,98.9,98.4,105.3,109.6,114.9,120.2,106.9,100.6,97.6],"ets":[103.8,105.2,112.7,121.9,108,104.1,102.8,103.8,105.2,112.7,121.9,108,104.1,102.8,103.8,105.2,112.7,121.9,108,104.1,102.8,103.8,105.2,112.7,121.9,108,104.1,102.8],"chronos":[106.2,107.2,108.4,108.7,106.7,104.9,105.1,106.2,107.4,108.6,109.1,106.7,105.5,105.8,106.8,107.8,108.7,108.4,106.8,105.7,105.5,106.7,107.9,108.5,108.1,106.7,105.8,105.7],"mae_ets":2.91,"mae_chronos":4.56,"wins_ets":10},"payday730":{"hist":730,"y":[114.5,111.8,115.4,126.4,106.5,102.6,99.6,105.8,102.8,118.6,122.8,112.3,97.6,100.6,106.5,97.8,110.8,125.1,109.4,102.9,101.1,105.7,103.8,109.9,116.9,106.3,158.4,136.5,115.4,113.4,120.5,127.8,109.3,99.2,96.2,110.7,103.1,119.3,126.8,108.9,98.3,102.4,100.6,106.8,114,123.6,110.9,105.2,100.8,107.1,103.6,111.3,120.1,105.1,102.9,104.8],"test":[107.8,165.9,151.2,142.3,117.9,109.5,107.7,103.7,109.6,109.9,122.1,106.5,98.7,98.9,106.9,107.8,117.6,122.4,104.1,98.9,98.4,105.3,109.6,114.9,120.2,106.9,100.6,97.6],"ets":[105.6,107.3,115.5,124.3,109.7,102.5,104.3,105.6,107.3,115.5,124.3,109.7,102.5,104.3,105.6,107.3,115.5,124.3,109.7,102.5,104.3,105.6,107.3,115.5,124.3,109.7,102.5,104.3],"chronos":[141,139.3,139,142.7,114.3,105.7,106,105.3,105.6,114.3,121.5,107.4,101.1,102.6,103.3,105.4,112.6,123,108,101,103.2,105.2,106.4,113.6,123.2,107.1,101.5,101.6],"mae_ets":7.62,"mae_chronos":4.76,"wins_ets":0}};
-const ETS_C = '#4d6b3f';
+const ETS_C = '#c4573f';
 function cmpChart(key, w = 600, hgt = 300) {
   const d = CMP[key], nH = d.y.length, nF = d.test.length, total = nH + nF;
   const pad = { l: 40, r: 14, t: 66, b: 22 };
@@ -945,22 +946,22 @@ function cmpChart(key, w = 600, hgt = 300) {
   const path = (arr, off, stroke, sw, extra = '') => `<path d="${line(arr, off)}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
   let s = `<svg viewBox="0 0 ${w} ${hgt}">`;
   s += `<g stroke="${C.ink}" stroke-width="1.2"><line x1="${pad.l}" y1="${pad.t - 6}" x2="${pad.l}" y2="${hgt - pad.b}"/><line x1="${pad.l}" y1="${hgt - pad.b}" x2="${w - pad.r}" y2="${hgt - pad.b}"/></g>`;
-  for (let k = 0; k <= 3; k++) { const t = A + (B - A) * k / 3; s += txt(pad.l - 8, y(t) + 4, Math.round(t), { size: 12, fill: C.faint, font: MONO, anchor: 'end' }); }
+  for (let k = 0; k <= 3; k++) { const t = A + (B - A) * k / 3; s += txt(pad.l - 8, y(t) + 4, Math.round(t), { size: 12, fill: C.faint, font: TEXT, anchor: 'end' }); }
   const xd = (x(nH - 1) + x(nH)) / 2;
   s += `<line x1="${xd}" x2="${xd}" y1="${pad.t - 6}" y2="${hgt - pad.b}" stroke="${C.border}" stroke-dasharray="4 4" stroke-width="1.5"/>`;
-  s += txt(xd + 6, hgt - pad.b - 6, 'next 28 days', { size: 12, font: MONO, fill: C.faint });
-  s += path(d.y, 0, C.ctx, 2.2) + path(d.test, nH, '#b3abbf', 2);
+  s += txt(xd + 6, hgt - pad.b - 6, 'next 28 days', { size: 12, font: TEXT, fill: C.faint });
+  s += path(d.y, 0, C.ctx, 2.2) + path(d.test, nH, '#b1b2a9', 2);
   s += path(d.ets, nH, ETS_C, 2.6) + path(d.chronos, nH, C.fc, 2.6, 'stroke-dasharray="7 5"');
   // Legend with MAE; the winner (by mean MAE) in bold
   const etsWins = d.mae_ets < d.mae_chronos, tie = Math.abs(d.mae_ets - d.mae_chronos) < 0.1;
   const item = (lx, ly, col, dash, name, mae, win) =>
     `<line x1="${lx}" x2="${lx + 26}" y1="${ly - 5}" y2="${ly - 5}" stroke="${col}" stroke-width="3" ${dash ? 'stroke-dasharray="7 5"' : ''}/>` +
     txt(lx + 34, ly, name, { size: 15, weight: 700, font: SANS, fill: col }) +
-    txt(lx + 140, ly, `MAE ${mae.toFixed(2)}`, { size: 15, weight: win ? 700 : 400, font: MONO, fill: win ? C.ink : C.muted });
+    txt(lx + 140, ly, `MAE ${mae.toFixed(2)}`, { size: 15, weight: win ? 700 : 400, font: TEXT, fill: win ? C.ink : C.muted });
   s += item(pad.l + 8, 18, ETS_C, false, 'ETS', d.mae_ets, !tie && etsWins);
   s += item(pad.l + 8, 42, C.fc, true, 'Chronos-2', d.mae_chronos, !tie && !etsWins);
-  s += `<line x1="${w - 150}" x2="${w - 124}" y1="13" y2="13" stroke="#b3abbf" stroke-width="2.5"/>` + txt(w - 116, 18, 'actual', { size: 13, font: MONO, fill: C.faint });
-  s += `<line x1="${w - 150}" x2="${w - 124}" y1="37" y2="37" stroke="${C.ctx}" stroke-width="2.5"/>` + txt(w - 116, 42, 'history', { size: 13, font: MONO, fill: C.faint });
+  s += `<line x1="${w - 150}" x2="${w - 124}" y1="13" y2="13" stroke="#b1b2a9" stroke-width="2.5"/>` + txt(w - 116, 18, 'actual', { size: 13, font: TEXT, fill: C.faint });
+  s += `<line x1="${w - 150}" x2="${w - 124}" y1="37" y2="37" stroke="${C.ctx}" stroke-width="2.5"/>` + txt(w - 116, 42, 'history', { size: 13, font: TEXT, fill: C.faint });
   return s + '</svg>';
 }
 
@@ -972,7 +973,7 @@ document.querySelectorAll('[data-plot]').forEach(d => (d.innerHTML = plot(JSON.p
 
 // Slide backgrounds via reveal (so they also survive PDF export)
 document.querySelectorAll('.reveal .slides > section').forEach(sec =>
-  sec.setAttribute('data-background-color', sec.classList.contains('dark') ? '#1c1825' : '#f4f1ea'));
+  sec.setAttribute('data-background-color', sec.classList.contains('dark') ? '#1c2a24' : '#f5f3ec'));
 
 // Slide numbers in the URL (#/5) only where the URL can be changed:
 // sandboxed previews (about:srcdoc) refuse history.replaceState.

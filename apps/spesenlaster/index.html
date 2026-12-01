@@ -5,502 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpesenLaster – Reisekostenabrechnung für Android</title>
   <meta name="description" content="SpesenLaster berechnet Verpflegungspauschalen nach deutschem Steuerrecht automatisch per GPS. Kostenlos für Android." />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/apps/apps.css" />
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="/shared.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
   <link rel="icon" href="/favicon.ico" />
-  <style>
-    /* This page uses color:inherit for links, no underlines on hover */
-    a { color: inherit; }
-    a:hover { text-decoration: none; }
-
-    /* ─── Hero — centered marketing layout ─── */
-    .hero {
-      padding: clamp(64px, 12vw, 112px) clamp(16px, 5vw, 80px) clamp(48px, 8vw, 80px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -120px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(127,96,29,0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .app-icon {
-      width: 80px;
-      height: 80px;
-      border-radius: var(--radius-lg);
-      margin-bottom: 24px;
-      box-shadow: 0 8px 32px rgba(46,125,50,0.35);
-      overflow: hidden;
-    }
-
-    /* .platform-badge: uses shared.css definition */
-
-    .hero h1 {
-      font-size: clamp(2rem, 6vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 16px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--accent), var(--sec));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-sub {
-      color: var(--text-muted);
-      font-size: clamp(0.95rem, 2vw, 1.1rem);
-      max-width: 520px;
-      margin-bottom: 32px;
-      line-height: 1.7;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent);
-      color: var(--bg);
-      font-size: 0.875rem;
-      font-weight: 600;
-      padding: 8px 24px;
-      border-radius: var(--radius-pill);
-      transition: background 0.2s, transform 0.2s;
-    }
-    .btn-primary:hover { background: var(--accent-dim); transform: translateY(-1px); }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.875rem;
-      font-weight: 500;
-      padding: 8px 24px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .btn-secondary:hover { border-color: var(--text-muted); color: var(--text); }
-
-    /* ─── Sections ─── */
-    .section {
-      padding: clamp(48px, 8vw, 80px) clamp(16px, 5vw, 80px);
-    }
-
-    /* Alternate-background section (pricing) */
-    #pricing {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* Override shared section-title — this page uses a slightly smaller clamp */
-    .section-title {
-      font-family: 'DM Serif Display', Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(1.4rem, 3vw, 1.9rem);
-      margin-bottom: 32px;
-      line-height: 1.25;
-    }
-
-    /* ─── Features ─── */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    @media (max-width: 680px) {
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 420px) {
-      .features-grid { grid-template-columns: 1fr; }
-    }
-
-    .feature-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
-
-    .feature-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
-
-    /* Semantic colors — no theme-variable equivalent for feature category hues */
-    .feature-icon.green  { background: rgba(46,125,50,0.2);   color: #4caf50; }
-    .feature-icon.purple { background: rgba(127,96,29,0.15); color: var(--accent); }
-    .feature-icon.teal   { background: rgba(74,222,128,0.12); color: var(--sec); }
-    .feature-icon.amber  { background: rgba(245,158,11,0.12); color: #f59e0b; /* semantic amber */ }
-
-    .feature-card h3 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .feature-card p {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* ─── Pricing ─── */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .pricing-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
-
-    .pricing-card.featured {
-      border-color: rgba(250, 159, 66, 0.45);
-      background: linear-gradient(145deg, var(--card), var(--card-hover));
-      position: relative;
-    }
-
-    .featured-badge {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--sec);
-      color: var(--bg);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 16px;
-      border-radius: var(--radius-pill);
-      white-space: nowrap;
-    }
-
-    .pricing-name {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-
-    .pricing-price {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .pricing-price span {
-      font-size: 0.875rem;
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-
-    .pricing-desc {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .pricing-features {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .pricing-features li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
-
-    .pricing-features li .check {
-      color: var(--accent);
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .pricing-features li.muted .check { color: var(--text-faint); }
-    .pricing-features li.muted { color: var(--text-faint); }
-
-    /* Accent overrides for the featured card's highlight row */
-    .pricing-card.featured .pricing-features .check { color: var(--sec); }
-    .pricing-card.featured .pricing-features strong { color: var(--sec); }
-
-    /* Pricing detail rows at the bottom of the featured card */
-    .pricing-breakdown {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-
-    .pricing-breakdown-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.875rem;
-    }
-
-    .pricing-breakdown-label { color: var(--text-muted); }
-    .pricing-breakdown-value { font-weight: 600; }
-
-    /* ─── Legal links ─── */
-    .legal-section {
-      padding: clamp(32px, 5vw, 48px) clamp(16px, 5vw, 80px);
-      border-top: 1px solid var(--border);
-    }
-
-    .legal-section > p {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .legal-links {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .legal-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 8px 16px;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .legal-link:hover { border-color: var(--text-muted); color: var(--text); }
-  </style>
 </head>
 <body>
-
-  <nav>
-    <a href="/apps/" class="nav-back">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M10 12L6 8l4-4"/>
-      </svg>
-      Apps
-    </a>
-  </nav>
-
-  <!-- ─── Hero ─── -->
-  <div class="hero">
-    <div class="app-icon">
-      <img src="/apps/spesenlaster/icon.svg" alt="SpesenLaster App-Icon" width="80" height="80" />
-    </div>
-    <div class="platform-badge">Android · Google Play</div>
-    <h1>Spesen im Griff.<br><span>Pauschalen automatisch.</span></h1>
-    <p class="hero-sub">SpesenLaster erkennt per GPS in welchem Land du dich befindest und berechnet deine Verpflegungspauschalen nach § 9 EStG – automatisch, offline und ohne Cloud.</p>
-    <div class="hero-actions">
-      <a href="https://play.google.com/store/apps/details?id=com.robkuebler.spesenlaster" target="_blank" rel="noopener" class="btn-primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/apps/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Apps</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header app-hero" data-theme="dark">
+    <div class="container app-hero-grid">
+      <div>
+        <p class="eyebrow">Android · Google Play</p>
+        <h1 class="display">Spesen im Griff.<br><span class="pt">Pauschalen automatisch.</span></h1>
+        <p class="lead">SpesenLaster erkennt per GPS in welchem Land du dich befindest und berechnet deine Verpflegungspauschalen nach § 9 EStG – automatisch, offline und ohne Cloud.</p>
+        <div class="app-hero-actions"><a class="btn btn--accent btn--lg" href="https://play.google.com/store/apps/details?id=com.robkuebler.spesenlaster" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
           <path d="M3.18 23.76a2 2 0 0 0 2.08-.22l12.3-7.1-3.4-3.4-11 10.72zM22.38 9.8c-.5-.46-5.82-3.36-6.87-3.95l-3.4 3.4 3.4 3.4c1.04-.6 6.36-3.48 6.87-3.94a1.5 1.5 0 0 0 0-2.18v.27zM1.1.48A1.5 1.5 0 0 0 .5 1.73v20.54c0 .5.23.96.6 1.25l.1.08 11.5-11.5v-.27L1.1.48zm10.4 10.67L2.18.44l-.08.04A2 2 0 0 0 .5 2.24v-.5a2 2 0 0 1 1.6-1.76l11 10.72-1.6 1.55v-1.1z"/>
-        </svg>
-        Jetzt herunterladen
-      </a>
-      <a href="#features" class="btn-secondary">Features ansehen</a>
+        </svg>Jetzt herunterladen</a><a class="btn btn--ghost btn--lg" href="#features">Features ansehen</a></div>
+      </div>
+      <img class="app-hero-icon" src="/apps/spesenlaster/icon.svg" alt="SpesenLaster App-Icon" width="160" height="160" />
     </div>
-  </div>
-
-  <!-- ─── Features ─── -->
-  <div class="section" id="features">
-    <p class="section-label">/ Features</p>
-    <h2 class="section-title">Was SpesenLaster kann</h2>
-    <div class="features-grid">
-
-      <div class="feature-card">
-        <div class="feature-icon green">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-        </div>
-        <h3>GPS-Ländererkennung</h3>
-        <p>Automatische Erkennung des aktuellen Landes per GPS und Reverse Geocoding – keine manuelle Eingabe nötig.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon purple">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <h3>§ 9 EStG-konforme Berechnung</h3>
-        <p>Berechnet Verpflegungspauschalen auf Basis der aktuellen BMF-Tabellen für über 200 Länder und Regionen.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon teal">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><line x1="18" y1="2" x2="22" y2="6"/><line x1="22" y1="2" x2="18" y2="6"/></svg>
-        </div>
-        <h3>Vollständig offline</h3>
-        <p>Alle Daten bleiben lokal auf deinem Gerät (SQLite). Kein Account, kein Cloud-Zwang, keine Werbung.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon amber">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        </div>
-        <h3>PDF-Export <sup style="font-size:0.75rem;color:var(--accent);font-weight:700;">PRO</sup></h3>
-        <p>Erstelle druckfertige Reisekostenabrechnungen als PDF für beliebige Zeiträume – direkt aus der App.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon green">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        </div>
-        <h3>4-Button-System</h3>
-        <p>START, GRENZE, SCHLAFEN, STOPP – mehr brauchst du nicht. Tour erfassen war noch nie so einfach.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon purple">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-        </div>
-        <h3>Fuhrpark-Verwaltung</h3>
-        <p>Hinterlege mehrere LKW mit Kennzeichen und Foto. Wechsel zwischen Fahrzeugen mit einem Tippen.</p>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ─── Pricing ─── -->
-  <div class="section" id="pricing">
-    <p class="section-label">/ Preise</p>
-    <h2 class="section-title">Kostenlos mit optionalem Pro-Upgrade</h2>
-    <div class="pricing-grid">
-
-      <div class="pricing-card">
-        <div class="pricing-name">Free</div>
-        <div class="pricing-price">0 €</div>
-        <div class="pricing-desc">Dauerhaft kostenlos</div>
-        <ul class="pricing-features">
-          <li><span class="check">✓</span> Fahrterfassung & Reiseverwaltung</li>
-          <li><span class="check">✓</span> GPS-Ländererkennung</li>
-          <li><span class="check">✓</span> Pauschalen-Berechnung (§ 9 EStG)</li>
-          <li><span class="check">✓</span> Belege & Fotos anhängen</li>
-          <li><span class="check">✓</span> Datenbank-Backup & Export</li>
-          <li class="muted"><span class="check">–</span> PDF-Export</li>
-        </ul>
-      </div>
-
-      <div class="pricing-card featured">
-        <div class="featured-badge">Pro</div>
-        <div class="pricing-name">SpesenLaster Pro</div>
-        <div class="pricing-price">1,79 € <span>/ Monat</span></div>
-        <div class="pricing-desc">Alles aus Free, plus PDF-Export</div>
-        <ul class="pricing-features">
-          <li><span class="check">✓</span> <strong>PDF-Export</strong></li>
-        </ul>
-        <div class="pricing-breakdown">
-          <div class="pricing-breakdown-row">
-            <span class="pricing-breakdown-label">Monatlich</span>
-            <span class="pricing-breakdown-value">1,79 € / Monat</span>
-          </div>
-          <div class="pricing-breakdown-row">
-            <span class="pricing-breakdown-label">Jährlich</span>
-            <span class="pricing-breakdown-value">13,99 € / Jahr</span>
-          </div>
-          <div class="pricing-breakdown-row">
-            <span class="pricing-breakdown-label">Lifetime</span>
-            <span class="pricing-breakdown-value">35,99 € einmalig</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ─── Legal ─── -->
-  <div class="legal-section">
-    <p>Rechtliche Dokumente</p>
-    <div class="legal-links">
-      <a href="/apps/spesenlaster/agb.html" class="legal-link">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
-        </svg>
-        AGB
-      </a>
-      <a href="/apps/spesenlaster/datenschutz.html" class="legal-link">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-        Datenschutzerklärung
-      </a>
-      <a href="/impressum.html" class="legal-link">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="13" y1="10" x2="19" y2="10"/><line x1="13" y1="14" x2="19" y2="14"/>
-        </svg>
-        Impressum
-      </a>
-    </div>
-  </div>
-
-  <footer>
+  </section>
+  <section class="section reveal" id="features">
     <div class="container">
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/robert-kuebler/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://dr-robert-kuebler.medium.com/" target="_blank" rel="noopener">Medium</a>
-        <a href="https://github.com/RobKuebler" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ" target="_blank" rel="noopener">Scholar</a>
-        <a href="/apps/">Apps</a>
-        <a href="mailto:robert.jo.kuebler@gmail.com">Email</a>
-        <a href="/datenschutz.html">Datenschutz</a>
-        <a href="/impressum.html">Impressum</a>
-      </div>
-      <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+      <div class="section-head"><div><p class="eyebrow">Features</p><h2 class="h1">Was SpesenLaster kann</h2></div></div>
+      <div class="card-grid"><article class="card feature"><span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h3 class="h3">GPS-Ländererkennung</h3><p class="small muted">Automatische Erkennung des aktuellen Landes per GPS und Reverse Geocoding – keine manuelle Eingabe nötig.</p></article><article class="card feature"><span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><h3 class="h3">§ 9 EStG-konforme Berechnung</h3><p class="small muted">Berechnet Verpflegungspauschalen auf Basis der aktuellen BMF-Tabellen für über 200 Länder und Regionen.</p></article><article class="card feature"><span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><line x1="18" y1="2" x2="22" y2="6"/><line x1="22" y1="2" x2="18" y2="6"/></svg></span><h3 class="h3">Vollständig offline</h3><p class="small muted">Alle Daten bleiben lokal auf deinem Gerät (SQLite). Kein Account, kein Cloud-Zwang, keine Werbung.</p></article><article class="card feature"><span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span><h3 class="h3">PDF-Export <span class="tag">Pro</span></h3><p class="small muted">Erstelle druckfertige Reisekostenabrechnungen als PDF für beliebige Zeiträume – direkt aus der App.</p></article><article class="card feature"><span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><h3 class="h3">4-Button-System</h3><p class="small muted">START, GRENZE, SCHLAFEN, STOPP – mehr brauchst du nicht. Tour erfassen war noch nie so einfach.</p></article><article class="card feature"><span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><h3 class="h3">Fuhrpark-Verwaltung</h3><p class="small muted">Hinterlege mehrere LKW mit Kennzeichen und Foto. Wechsel zwischen Fahrzeugen mit einem Tippen.</p></article></div>
     </div>
-  </footer>
-
+  </section>
+  <section class="section section--surface reveal" id="pricing">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Preise</p><h2 class="h1">Kostenlos mit optionalem Pro-Upgrade</h2></div></div>
+      <div class="pricing-grid">
+        <article class="card price-card">
+          <h3 class="h3">Free</h3>
+          <div class="stat">0 €</div>
+          <p class="small muted">Dauerhaft kostenlos</p>
+          <ul class="checks"><li class="yes">Fahrterfassung & Reiseverwaltung</li><li class="yes">GPS-Ländererkennung</li><li class="yes">Pauschalen-Berechnung (§ 9 EStG)</li><li class="yes">Belege & Fotos anhängen</li><li class="yes">Datenbank-Backup & Export</li><li class="no">PDF-Export</li></ul>
+        </article>
+        <article class="card card--brand price-card">
+          <p class="eyebrow">Pro</p>
+          <h3 class="h3">SpesenLaster Pro</h3>
+          <div class="stat">1,79 € <span class="small card-text">/ Monat</span></div>
+          <p class="small card-text">Alles aus Free, plus PDF-Export</p>
+          <ul class="checks"><li class="yes"><strong>PDF-Export</strong></li></ul>
+          <dl class="price-rows"><div><dt>Monatlich</dt><dd>1,79 € / Monat</dd></div><div><dt>Jährlich</dt><dd>13,99 € / Jahr</dd></div><div><dt>Lifetime</dt><dd>35,99 € einmalig</dd></div></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section reveal">
+    <div class="container">
+      <p class="eyebrow">Rechtliche Dokumente</p>
+      <div class="legal-links"><a class="btn btn--outline" href="/apps/spesenlaster/agb.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>AGB</a><a class="btn btn--outline" href="/apps/spesenlaster/datenschutz.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Datenschutzerklärung</a><a class="btn btn--outline" href="/impressum.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="13" y1="10" x2="19" y2="10"/><line x1="13" y1="14" x2="19" y2="14"/></svg>Impressum</a></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/" target="_blank" rel="noopener">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ" target="_blank" rel="noopener">Scholar</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
 </body>
 </html>

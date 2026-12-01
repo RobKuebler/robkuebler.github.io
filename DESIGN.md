@@ -1,264 +1,367 @@
 ---
-name: Dr. Robert Kübler · Portfolio
-description: Senior data scientist and educator portfolio — scholarly warmth, editorial precision
+name: Dr. Robert Kübler · Evergreen & Marigold
+description: Senior data scientist and educator portfolio. Warm precision, calm base, one bright moment.
 colors:
-  bg: "#f4f1ea"
+  bg: "#f5f3ec"
   surface: "#ffffff"
-  card: "#faf8f4"
-  card-hover: "#f0ece3"
-  border: "#e3ddd0"
-  accent: "#7f601d"
-  accent-dim: "#6b4e16"
-  accent-glow: "#7f601d17"
-  text: "#1c1825"
-  text-muted: "#57516a"
-  text-faint: "#726887"
+  surface-sunken: "#eeede7"
+  surface-inverse: "#1c2a24"
+  border: "#ddddd6"
+  border-strong: "#c8c8c0"
+  text: "#1c2a24"
+  text-muted: "#475047"
+  text-subtle: "#5e665c"
+  primary: "#1f5c4a"
+  primary-hover: "#0e4233"
+  primary-soft: "#e5f0eb"
+  accent: "#ed952e"
+  accent-hover: "#d48223"
+  accent-text: "#915102"
+  accent-strong: "#b26913"
+  on-accent: "#1c2a24"
+  link: "#306796"
+  link-hover: "#205078"
+  focus-ring: "#3e7cb1"
+  dark-bg: "#1c2a24"
+  dark-surface: "#303b33"
+  dark-text: "#f5f3ec"
+  dark-text-muted: "#c8c8c0"
+  dark-accent-text: "#fab877"
 typography:
-  display:
-    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "clamp(2.2rem, 6vw, 3.2rem)"
+  display-xl:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(52px, 8vw, 88px)"
     fontWeight: 700
-    lineHeight: 1.05
+    lineHeight: 0.96
+    letterSpacing: "-0.03em"
+  display:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(44px, 6vw, 64px)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.025em"
+  h1:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(34px, 4.4vw, 44px)"
+    fontWeight: 700
+    lineHeight: 1.08
     letterSpacing: "-0.02em"
-  headline:
-    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "clamp(1.5rem, 4vw, 2rem)"
+  h2:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(25px, 3vw, 30px)"
     fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
-  title:
-    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "1.125rem"
+    lineHeight: 1.18
+    letterSpacing: "-0.015em"
+  h3:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "22px"
     fontWeight: 600
     lineHeight: 1.3
-  title-lead:
-    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 600
-    lineHeight: 1.25
-  body:
-    fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.7
-  secondary:
-    fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "0.875rem"
-    fontWeight: 400
-    lineHeight: 1.55
+  stat:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(34px, 5vw, 48px)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.025em"
   lead:
-    fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "1.125rem"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "21px"
     fontWeight: 400
-    lineHeight: 1.85
-  label:
-    fontFamily: "JetBrains Mono, monospace"
-    fontSize: "0.72rem"
+    lineHeight: 1.6
+  body:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.65
+  small:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.5
+  caption:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "13px"
     fontWeight: 500
-    letterSpacing: "0.10em"
+    lineHeight: 1.45
+  eyebrow:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "0.08em"
+  code:
+    fontFamily: "JetBrains Mono, ui-monospace, Menlo, monospace"
+    fontSize: "14px"
+    fontWeight: 400
 rounded:
-  sm: "8px"
-  lg: "20px"
-  pill: "24px"
+  xs: "3px"
+  sm: "6px"
+  md: "8px"
+  lg: "12px"
+  xl: "16px"
+  pill: "999px"
 spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
-  2xl: "48px"
-  3xl: "64px"
-  4xl: "80px"
-  5xl: "96px"
-tap: "44px"
+  1: "4px"
+  2: "8px"
+  3: "12px"
+  4: "16px"
+  5: "20px"
+  6: "24px"
+  8: "32px"
+  12: "48px"
+  16: "64px"
+  24: "96px"
+  32: "128px"
+  40: "160px"
+control:
+  sm: "36px"
+  md: "44px"
+  lg: "52px"
+measure: "68ch"
+container: "1160px"
 components:
-  button-primary:
+  button-accent:
     backgroundColor: "{colors.accent}"
-    textColor: "{colors.bg}"
-    rounded: "{rounded.pill}"
-    padding: "8px 16px"
-    minHeight: "{tap}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.md}"
+    padding: "0 20px"
+    height: "{control.md}"
+  button-accent-hover:
+    backgroundColor: "{colors.accent-hover}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "#ffffff"
+    rounded: "{rounded.md}"
+    padding: "0 20px"
+    height: "{control.md}"
   button-primary-hover:
-    backgroundColor: "{colors.accent-dim}"
+    backgroundColor: "{colors.primary-hover}"
   button-ghost:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.text-muted}"
-    rounded: "{rounded.pill}"
-    padding: "8px 16px"
-    minHeight: "{tap}"
+    backgroundColor: "transparent"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.md}"
+    padding: "0 20px"
+    height: "{control.md}"
   button-ghost-hover:
-    backgroundColor: "{colors.accent-glow}"
+    backgroundColor: "{colors.primary-soft}"
+  button-outline:
+    backgroundColor: "transparent"
     textColor: "{colors.text}"
+    rounded: "{rounded.md}"
+    padding: "0 20px"
+    height: "{control.md}"
   tag:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text-muted}"
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.primary}"
     rounded: "{rounded.pill}"
-    padding: "8px 16px"
+    padding: "4px 12px"
+  card:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.lg}"
+    padding: "32px"
 ---
 
-# Design System: Dr. Robert Kübler · Portfolio
+# Design System: Evergreen & Marigold
+
+The website (`shared.css`, `index.css`, `apps/apps.css`) is the source of truth. This file describes what ships; when the two disagree, the CSS wins and this file gets fixed.
 
 ## 1. Overview
 
-**Creative North Star: "The Quiet Authority"**
+**What it should feel like:** technical, and fluent in business. Approachable and good company, not a nerd. Thorough, but it ships on time.
 
-This system makes its case without raising its voice. The palette is warm parchment and bronze ochre — the colors of a well-thumbed academic monograph, not a startup homepage. Typography does the heavy lifting: Bricolage Grotesque carries section headers with the confidence of a senior practitioner who doesn't pad his CV, while Source Serif 4 carries body copy with the measured weight of someone who has actually read what he cites. JetBrains Mono marks precise data points — dates, metrics, labels — in a way that signals mathematical fluency without wearing it as a costume.
+**Principles**
 
-The system rejects noise by design. Sections alternate between off-white and cream, creating depth through tonal shift rather than shadow. Cards are slight elevations of the surface, anchored by a 1px border and a near-imperceptible ambient shadow. The single bronze-gold accent appears sparingly: a surname initial in the nav, a section label, a CTA. Its rarity is the point.
+The look is **composed**: calm colours, sharp type, lots of space. The warmth lives in one bright colour and a few round details.
 
-This is explicitly not a SaaS product landing page, not a bootcamp portfolio, not an "over-designed creative developer" site with cursor effects and WebGL backgrounds. It occupies the register of the well-designed academic personal page crossed with a quality technical publication: precise, warm, confident.
+1. **Warm precision.** Exact numbers, clean grids and tabular figures, set in warm colours on paper-toned grounds. Rigour that doesn't feel cold.
+2. **Calm base, one bright moment.** Most of a screen is Linen, Forest ink and Evergreen. Marigold marks the one thing to act on or remember.
+3. **Composed, warm in the details.** Small radii, a strict grid, generous space. Friendliness comes from the words, the Marigold and one circle motif, not from rounding everything. Pills are for tags only; nothing looks like a terminal.
+4. **Data is first-class.** Numbers use tabular figures; charts get their own tested palette.
 
-**Key Characteristics:**
-- Warm light theme — parchment base, not sterile white
-- Bronze-gold as a single, disciplined accent signal
-- Tonal alternation over shadow hierarchy
-- Three fonts with non-overlapping roles, never blended
-- Editorial precision: every element placed with reason, none for decoration
+### Voice
 
-## 2. Colors: The Scholar's Palette
+- Write like you're talking to a smart colleague from another department: concrete, friendly, no jargon without a reason.
+- Lead with the outcome ("Cut forecast error by 10%"), then the method.
+- Headlines are statements, not topics: "The forecast knows what it doesn't know", not "Uncertainty".
+- Sentence case everywhere. Uppercase only for eyebrows.
+- One exclamation mark per page, at most.
 
-A warm, authoritative palette that reads like an academic document printed on good paper. The amber-gold family spans from the deep bronze accent down to the parchment base, unified by a shared warm undertone.
+**Not this:** a SaaS landing page, a bootcamp portfolio with skill bars, or a "creative developer" site with cursor effects, WebGL or glows.
 
-### Primary
-- **Scholar's Gold** (`#7f601d`): The sole accent. Used on interactive elements (CTAs, active states, focus rings), key labels, the surname initial in the nav, and bullet markers in timelines. Never used as a background fill except on primary buttons.
-- **Deep Bronze** (`#6b4e16`): The accent's pressed/hover partner. Fills the primary button on hover; never used as text.
+## 2. Colours
 
-### Named Rules
-**The Hover-Surface Rule.** Scholar's Gold is calibrated to clear WCAG AA (4.5:1) as text on *every* surface in this system, including the tinted hover fills: Warm Card Hover (`#f0ece3`, 4.96:1) and Scholar's Glow over Parchment Cream (4.61:1). Those tinted states are the binding constraint, not the page background. Any future lightening of the accent must be re-checked against them, not against Parchment Cream alone.
+All tokens live in `shared.css`: primitive scales (`--evergreen-*`, `--marigold-*`, `--lake-*`, `--neutral-*`, `--terracotta-*`, `--plum-*`, `--sage-*`, `--success-*`, `--warning-*`, `--error-*`, 50–950), then semantic tokens on top.
 
-### Neutral
-- **Parchment Cream** (`#f4f1ea`): Page background. The base tone all surfaces are measured against.
-- **Paper White** (`#ffffff`): Elevated surface background — About, Skills, Writing, Education, Contact sections. Feels lighter than the cream base, creating the page's rhythmic alternation.
-- **Warm Card** (`#faf8f4`): Card and component resting state — between page and white.
-- **Warm Card Hover** (`#f0ece3`): Card hover fill — slightly warmer and deeper than resting.
-- **Warm Grain** (`#e3ddd0`): Borders, dividers, timeline separators. All structural lines.
-- **Deep Aubergine** (`#1c1825`): Primary text. Near-black with a faint violet undertone — prevents the harshness of a pure neutral black.
-- **Muted Plum** (`#57516a`): Secondary text — nav links, card descriptions, timeline bullets, captions.
-- **Pale Plum** (`#726887`): Tertiary text — dates, faint labels, footer copy. Passes WCAG AA (4.5:1) on Parchment Cream.
+| Role | Token | Light | Use |
+|---|---|---|---|
+| Evergreen | `--primary` | `#1f5c4a` | Brand. Primary buttons, brand cards, org names, icon tiles. |
+| Marigold | `--accent` | `#ed952e` | The bright moment. One CTA, the wordmark dot, the portrait disc, bullet markers. |
+| Marigold text | `--accent-text` | `#915102` | Eyebrows and any Marigold-coloured text on light grounds. |
+| Lake | `--link` | `#306796` | Links in running text and the focus ring (`--focus-ring`). |
+| Forest ink | `--text` | `#1c2a24` | Text; also the dark-band background. |
+| Linen | `--bg` | `#f5f3ec` | Page ground. |
+| White | `--surface` | `#ffffff` | Alternate sections and cards. |
 
-### Named Rules
-**The One Voice Rule.** Scholar's Gold appears on fewer than 10% of any given screen's surface area. It marks what matters — the surname, the CTA, the active state — and is silent everywhere else. Using it liberally collapses the hierarchy it creates.
+### Proportion: 60 · 30 · 10
 
-**The Tonal Rhythm Rule.** Page sections alternate between Parchment Cream and Paper White. Never place two cream sections or two white sections back to back. The alternation is the depth system.
+- **60% neutrals:** `--bg`, `--surface`, `--text`.
+- **30% Evergreen:** `--primary`, `--primary-soft`, the dark bands, brand feature panels.
+- **Under 10% Marigold:** `--accent`. The main CTA, the unit on a key number, one highlight. Scarcity reads as value.
 
-## 3. Typography: The Trilingual Voice
+Muted text is `--text-muted` (`#475047`), the lightest allowed text is `--text-subtle` (`#5e665c`). Borders are `--border` / `--border-strong`.
 
-**Display Font:** Bricolage Grotesque (with `system-ui, sans-serif` fallback)
-**Body Font:** Source Serif 4 (with `Georgia, serif` fallback)
-**Label/Mono Font:** JetBrains Mono (with `monospace` fallback)
+Secondary hues (Terracotta, Plum, Sage, Lake) appear only as category tags (`.tag--c1`–`.tag--c4`), syntax highlighting and charts: small areas, never a button or a section background. If Plum covers more area than Evergreen, it has become a brand colour by accident.
 
-**Character:** Three fonts, three registers, no overlap. Bricolage commands — it sets names, section titles, card headings. Source Serif 4 carries meaning — it holds paragraphs, bullets, prose. JetBrains Mono marks precision — dates, stats, labels, any element that says "I measured this." When in doubt, ask which register this text belongs to, then use the corresponding font and only that font.
+Functional colours carry status and nothing else. On the site only success is in use (the pricing checks and the success alert: `--success-bg`, `--success-border`, `--success-text`); the warning and error scales are defined but unused. The design system adds `-bg`/`-border`/`-text`/`-solid` roles for warning, error and info; copy them into `shared.css` when a page first needs them. **Brand is not status:** success is a brighter, yellower green than Evergreen, warning is burnt orange and darker than Marigold, and error is a true red, unlike the muted Terracotta. Status colours always come with an icon and a word.
 
-### Hierarchy
-- **Display** (Bricolage Grotesque, 700, `clamp(2.2rem, 6vw, 3.2rem)`, line-height 1.05, letter-spacing -0.02em): Hero h1 only. The name.
-- **Headline** (Bricolage Grotesque, 600, `clamp(1.5rem, 4vw, 2rem)`, line-height 1.25, letter-spacing -0.01em): Section titles (`About`, `Experience`, `Writing`, etc.).
-- **Title** (Bricolage Grotesque, 600, `1.125rem`, line-height 1.3): Card headings, featured article titles, project names.
-- **Title-Lead** (Bricolage Grotesque, 600, `1.25rem`, line-height 1.25): The single emphasis step up from Title, reserved for the title inside a Featured/Lead card (the domain expertise lead card's title at desktop width, the featured project title). Signals "this one is the emphasized pick" without introducing a new font or color.
-- **Lead** (Source Serif 4, 400, `1.125rem`, line-height 1.85): First paragraph of About section. Featured prose.
-- **Body** (Source Serif 4, 400, `1rem`, line-height 1.7): All prose paragraphs, timeline bullet text. Max line length 65ch.
-- **Secondary** (Source Serif 4, 400, `0.875rem`, line-height 1.55): Nav links, card descriptions, meta text, footer links.
-- **Label** (JetBrains Mono, 500, `0.72rem`, UPPERCASE): Section eyebrows, dates, impact stat labels, skill tags, open-source project names. Tracking runs on three steps, widest for the most prominent label: `0.12em` section eyebrows, `0.10em` hero eyebrow and card categories, `0.08em` inline and meta labels (stat labels, group labels, project names, award labels).
-- **Stat** (JetBrains Mono, 700, `1.5rem`, line-height 1): Impact figures in the hero strip. Also the avatar's initials fallback.
+### Rules
 
-### Named Rules
-**The Trilingual Rule.** Each of the three fonts occupies a non-overlapping domain. Bricolage commands, Source Serif 4 explains, JetBrains Mono measures. Never use JetBrains Mono for prose sentences. Never use Source Serif 4 for a date or a label. Never use Bricolage for body paragraphs.
+- **Marigold is a fill, not a text colour, on light grounds.** It reaches only ~2:1 on Linen. Marigold text uses `--accent-text`; text on a Marigold fill is `--on-accent` (Forest ink), never white.
+- **One bright moment per view.** If two Marigold things compete in one viewport, one of them is wrong. Decorative Marigold (wordmark dot, bullet markers) is small enough not to compete; CTAs and highlights are not.
+- **Semantic tokens only in components.** `var(--primary)`, not `var(--evergreen-800)` or a hex. The primitive scales exist so the semantic layer can be built and themed.
+- **Contrast:** every text token passes WCAG AA (4.5:1) on `--bg` and `--surface` in both themes.
 
-**The Four-Level Rule.** Any given screen uses at most four distinct visual text levels. Collapsing body copy and secondary text into the same visual weight is always preferred over introducing a fifth level.
+### Dark bands
 
-## 4. Elevation
+`[data-theme="dark"]` on any element flips the semantic tokens inside it: Forest-ink background, Linen text, `--accent-text` becomes `marigold-300`, `--link` becomes `lake-300`, `--primary-text` becomes `evergreen-300`. Marigold itself stays the same.
 
-This system treats depth as a tonal property, not a physical one. The primary depth mechanism is section background alternation: Parchment Cream and Paper White swap on every section boundary, giving the long single-page layout its rhythm without shadows.
+Dark bands are the **site nav, the home hero, sub-page headers, the contact section and the footer**. Everything between them is light.
 
-Cards sit on their section surface as slight tonal elevations — a resting background of Warm Card (`#faf8f4`) against either cream or white — anchored by a 1px Warm Grain border and an ambient shadow that exists below the threshold of casual perception.
+## 3. Typography
 
-### Shadow Vocabulary
-Both live as CSS variables. Component styles reference the token, never the literal.
+| Role | Family | Where |
+|---|---|---|
+| Display | **Bricolage Grotesque** (700/600) | Names, headings, stats, org names, periods, pull quotes. |
+| Text and UI | **Figtree** (400–700) | Everything else: body, leads, nav, buttons, tags, eyebrows, captions, table data. |
+| Code | **JetBrains Mono** | Only inside `code`/`pre` (and code blocks in slides). Labels and numbers never use it. |
 
-- **Card ambient** (`--shadow-card`: `0 2px 8px rgba(28,24,37,0.07), 0 0 0 1px var(--border)`): All cards at rest. The 1px ring ensures legibility on both cream and white section backgrounds. The blur is a whisper, not a statement.
-- **Avatar ring** (`--shadow-avatar`: `0 0 0 6px var(--accent-a06)`): The avatar's outer glow. Warmth signal, not elevation.
+All three are self-hosted from `/assets/fonts/` via `assets/fonts/fonts.css` — no Google Fonts or other CDN (the privacy policy relies on this). Pages preload `bricolage-grotesque-latin.woff2` and `figtree-latin.woff2`.
 
-### Named Rules
-**The Flat-by-Default Rule.** Surfaces are differentiated by background tint, not by drop shadow. A card's identity comes from its 1px border and tonal contrast with the page background — not from lifting it off the surface. Shadows anchor; they do not elevate.
+### Scale (utility classes in `shared.css`)
 
-**The No-Deep-Shadow Rule.** No shadow darker than `rgba(28,24,37,0.10)` opacity. If a shadow is visible at arm's length without squinting, it is too dark for this system.
+- `.display-xl` — clamp(52–88px), 700, lh 0.96, −0.03em. Home hero name only.
+- `.display` — clamp(44–64px), 700, lh 1, −0.025em. Sub-page titles, featured app title.
+- `.h1` — clamp(34–44px), 700, lh 1.08, −0.02em. Section titles.
+- `.h2` — clamp(25–30px), 600, lh 1.18, −0.015em. Sub-heads, statements, org names.
+- `.h3` — 22px, 600, lh 1.3. Card and entry titles.
+- `.stat` — clamp(34–48px), 700, tabular figures; a `.unit` suffix takes `--accent-strong`.
+- `.lead` — 21px, lh 1.6. `body` — 17px, lh 1.65. `.small` — 15px. `.caption` — 13px, 500.
+- `.eyebrow` — Figtree 13px, 700, uppercase, +0.08em, `--accent-text`. The only uppercase text on the site.
+
+Body text never runs wider than `--measure` (68ch). Numbers that line up (periods, stats, view counts, prices) use `font-variant-numeric: tabular-nums`.
+
+## 4. Space, shape, elevation
+
+- **Spacing:** 4-point scale; the token name is the multiple (`--space-6` = 24px). Sections pad `--space-24` top and bottom; cards pad `--space-8`.
+- **Layout:** `.container` is 1160px max with a `clamp(20px, 4vw, 32px)` gutter.
+- **Radius:** `--radius-xs` 3, `-sm` 6 (alerts, legal notes), `-md` 8 (buttons, stat tiles, icon tiles), `-lg` 12 (cards, slide thumbnails), `-xl` 16 (brand feature panels, app icon), `-pill` (tags).
+- **Controls:** `--control-md` (44px) is the default height and minimum touch target; `--control-lg` (52px) for hero and contact CTAs.
+- **Elevation is mostly tonal.** Light sections alternate `.section` (Linen) and `.section--surface` (white); never two of the same in a row. Cards on Linen are white with `--shadow-sm`; cards inside a white section drop the shadow and take `--bg` instead. `--shadow-md` is for hover on linked cards and the floating app icon. Shadows are tinted with Forest ink.
 
 ## 5. Components
 
-### Buttons
-The CTA is the only filled element on any surface. All other interactive elements use ghost or outline treatments.
+### Buttons (`.btn`)
+44px tall, `0 20px` padding, `--radius-md`, Figtree 16px 600, 1.5px border.
+- `.btn--accent` — Marigold fill, Forest-ink text. **The** CTA; at most one per view.
+- `.btn--primary` — Evergreen fill, white text.
+- `.btn--ghost` — transparent, `--primary-text` border and text; hover fills `--primary-soft`. Secondary actions (nav "Get in touch", LinkedIn).
+- `.btn--outline` — `--border-strong` border, `--text`, 15px. Quiet links such as publication links.
+- `.btn--lg` — 52px tall.
 
-- **Shape:** Fully pill-rounded (24px radius). No sharp corners on interactive elements.
-- **Primary (CTA):** Scholar's Gold fill (`#7f601d`), Parchment Cream text (`#f4f1ea`), `font-weight: 600`, `font-size: 0.875rem`, `padding: 8px 16px`, `min-height: var(--tap)`.
-- **Primary Hover:** Deep Bronze fill (`#6b4e16`), same text. Transition 0.2s.
-- **Ghost:** Warm Card fill (`#faf8f4`), Warm Grain border (`#e3ddd0`), Muted Plum text (`#57516a`), `padding: 8px 16px`, `min-height: var(--tap)`. Used for social links, secondary actions.
-- **Ghost Hover:** Scholar's Gold border, Deep Aubergine text, Scholar's Glow fill (`var(--accent-glow)`).
-- **Focus:** 2px Scholar's Gold outline, offset 3px, radius 8px (not pill — avoids outline clipping).
+### Links
+Running-text links are Lake with a 1px Marigold underline that thickens to 3px on hover. `.text-link` (15px, 600) with an `.arrow` that nudges right on hover for "Read more"-style links.
 
-**Height comes from `--tap`, not from padding.** Padding stays on the spacing scale; `min-height: var(--tap)` (44px) is what actually sizes every control, so all pills land on the same height regardless of their label.
-
-### Tag Pills
-- **Style:** Paper White fill, Warm Grain border, Muted Plum text, pill radius (24px), `padding: 8px 16px`, `font-size: 0.875rem`, `font-weight: 500`.
-- **Mono tags** (domain tags, skill chips): JetBrains Mono, `0.72rem`, no fill change — same border/text treatment at smaller size with `padding: 4px 16px`.
-
-Tag pills are non-interactive labels, so they carry no `--tap` floor and no 3:1 border requirement.
+### Tags
+`.tag` — pill, `4px 12px`, 13px 600, `--primary-soft` fill with `--primary-text`. `.tag--c1`…`--c4` use the category colours; `.tag--on-brand` sits on Evergreen panels.
 
 ### Cards
-Two variants, one rule: the featured card signals priority through its border color, not its scale or shadow.
+`.card` — white, `--radius-lg`, `--space-8` padding, `--shadow-sm`, column flex with `--space-3` gap. `a.card` lifts to `--shadow-md` on hover. `.card--brand` is Evergreen with white text and Marigold-300 eyebrows. No nested cards.
 
-- **Standard:** Warm Card fill (`#faf8f4`), Warm Grain border (`#e3ddd0`), radius 20px (`--radius-lg`), `padding: 24px`. Hover: accent border, Warm Card Hover fill.
-- **Featured/Lead:** Same as standard but with Scholar's Gold border at rest. No hover border shift needed — already accented.
-- **Internal spacing:** `padding: 24px` standard, `padding: 32px` on lead cards spanning full width.
-- **Never:** nested cards. Never a card inside a card.
+The **brand feature panel** (`.project-card` on the home page, `.app-feature` on `/apps/`) is an Evergreen block at `--radius-xl` with `--space-12` padding and an on-brand outline button.
 
-### Timeline
-The signature layout pattern. Left column carries metadata; right column carries content.
+### Entries (Experience, Volunteer, Publications, Education)
+Rows separated by a 1px top border (the first one `--border-strong`). Left column (300px): org in Bricolage 30px `--primary-text`, period in Bricolage 22px with tabular figures, place in muted text. Right column: role, then `.dots` bullets with Marigold markers. Several roles under one org stack as `.subrole`s.
 
-- **Grid:** `160px 1fr` with `gap: 24px`, `padding: 24px 0`, `border-bottom: 1px solid #e3ddd0`.
-- **Period column:** JetBrains Mono Label, Muted Plum. Company name in Secondary (Source Serif 4, 0.875rem).
-- **Content column:** Role title in Body weight 600 (`1rem`). Bullets in Secondary with Scholar's Gold em-dash marker (`–`) at `left: 0`.
-- **Mobile:** collapses to single column; meta row becomes a flex row with period + company side by side.
-- **Grouped timelines:** where a section splits its timeline into named groups (Employment / Freelance, Open Source / Invited Talks / Volunteer), the group label is a real `h3` and the role titles beneath it drop to `h4`. Ungrouped timelines keep role titles at `h3`.
+### Navigation (`.site-nav`, dark)
+Sticky, `min-height: 72px`, 1px bottom border. Wordmark in Bricolage 20px 700 preceded by a 10px Marigold dot. Links Figtree 15px muted, hover to `--text`; the "Get in touch" button is ghost. Below 1100px the links collapse into a drawer (`.nav-drawer`), handled by `shared.js`: body scroll locks, `main`/`footer` go `inert`, Escape closes and returns focus to the toggle. Sub-pages use `.nav-crumb` back links instead of a drawer.
 
-### Navigation
-- **Structure:** `position: sticky`, `min-height: 56px` (never a fixed height — the bar grows rather than clipping scaled text), Parchment Nav background (`rgba(244,241,234,0.92)`), `backdrop-filter: blur(12px)`, 1px Warm Grain bottom border.
-- **Logo:** `font-weight: 600`, `1rem`, Deep Aubergine — surname in Scholar's Gold.
-- **Links:** Secondary style (0.875rem, 500 weight, Muted Plum), hover to Deep Aubergine. The list wraps rather than overflowing.
-- **Active state:** Scholar's Gold text, 1px Scholar's Gold underline at `bottom: -4px`, `opacity: 0.7`.
-- **Contact CTA:** Primary button style. When contact section is active: outline variant (transparent fill, Gold border, Gold text).
-- **Breakpoint:** the hamburger swap is stated in `em` (`max-width: 71.25em`), not px, so it also trips under text-only zoom and OS font scaling where the viewport stays wide.
-- **Drawer:** lives inside `<nav>` and anchors at `top: 100%`, so it stays flush however tall the bar gets. Open state locks body scroll and marks `main` and `footer` `inert`; Escape and an outside click both dismiss it, and Escape returns focus to the hamburger.
+### Home hero (dark)
+`.display-xl` name, lead and sub copy, then one action row: the `.btn--accent btn--lg` CTA, a thin `--border-strong` divider and borderless `.profile-link`s (icon + label, muted Figtree 15px 600, 44px tall; LinkedIn, Medium, GitHub, Scholar). Under 720px the divider hides and the links drop below the button as a 2×2 grid. Then four `.stat-tile`s (white-on-dark surface tiles, 2 columns under 860px). On the right, the **portrait motif**.
 
-**Every section gets a nav link.** The scroll-spy blanks its indicator for any section without a matching anchor, so an orphaned section reads as a gap in the page rather than a part of it.
+### Portrait motif (`.portrait`)
+A circular photo on an Evergreen disc, with a smaller Marigold disc (`.hop`) bleeding off the lower right; the small disc hops up-left on hover. This is the site's one graphic motif: once per page, never behind text. No gradients, no glows.
 
-### Impact Stats
-- **Layout:** `display: flex`, `gap: 32px`, `flex-direction: column-reverse` per item (number visually first, label first in DOM for accessibility).
-- **Number:** JetBrains Mono Stat (`1.5rem`, 700, Deep Aubergine). Plus/qualifier suffix in Scholar's Gold.
-- **Label:** JetBrains Mono Label (0.72rem, uppercase, Muted Plum).
+### Scribble (`.scribble`)
+A hand-drawn Marigold underline (`--scribble` SVG) under one phrase. Once per page at most.
 
-## 6. Do's and Don'ts
+### Page header (`.page-header`, dark)
+Sub-pages (legal pages, `/apps/`, app pages) open with a dark band: eyebrow, `.display` title, muted lead, optional meta line.
 
-### Do:
-- **Do** use Scholar's Gold on fewer than 10% of any screen's surface. Its rarity IS the hierarchy signal.
-- **Do** alternate section backgrounds — Parchment Cream then Paper White then Parchment Cream. Never two of the same in sequence.
-- **Do** use JetBrains Mono for every date, stat, metric, label, and badge — it signals precision, not decoration.
-- **Do** set body text at `max-width: 65ch` to preserve reading line length.
-- **Do** use the 1px Warm Grain border to define card identity — not drop shadows.
-- **Do** keep all interactive elements at `min-height: var(--tap)` for accessible touch targets. The exception is a link sitting inline inside a sentence, which stays at its natural text height.
-- **Do** use `prefers-reduced-motion` to disable animations — the `.scroll-animate` pattern must degrade gracefully.
-- **Do** ensure all text passes WCAG AA (4.5:1 contrast) on its background, hover fills included. Pale Plum (`#726887`) is the floor on Parchment Cream.
-- **Do** state layout breakpoints in `em` so they respond to text scaling, not just viewport width.
-- **Do** check that a stretched card link's focus ring has somewhere to draw. Give the container `overflow: visible`, or draw the ring inward with a negative `outline-offset`.
+### Talks
+Each talk gets a 16:9 dark "title slide" thumbnail (`.slide`, `--radius-lg`, `--shadow-sm`) with an eyebrow and title, then meta, description and a slides link.
 
-### Don't:
-- **Don't** use a gradient hero, big-number-plus-label stat block, or SaaS "features" grid. This is a portfolio, not a product page.
-- **Don't** add skills progress bars, "technologies I know" icon walls, or any visual representation of proficiency as a percentage. These are bootcamp aesthetics.
-- **Don't** use corporate consultant aesthetics: navy + gold, heavy serif headings, stiff formal grid.
-- **Don't** use over-designed "creative developer" treatments: cursor effects, WebGL or canvas backgrounds, scroll-driven 3D, excessive particle systems.
-- **Don't** bury the content behind visual decoration. The writing and experience are the portfolio. If a design element isn't serving the content, remove it.
-- **Don't** use `border-left` or `border-right` greater than 1px as a colored stripe on cards or callouts. Use background tints, full borders, or leading punctuation instead.
-- **Don't** apply `background-clip: text` with a gradient. Emphasis comes from weight, size, or the single accent color used solid.
-- **Don't** introduce a fourth font, a second accent color, or a dark mode variant without revisiting the full system. The coherence depends on discipline.
-- **Don't** use `rgba` or hardcoded hex values in component styles when a CSS variable exists. `var(--accent)`, not `#7f601d`; `var(--shadow-card)`, not the shadow literal.
-- **Don't** put `overflow: hidden` on a card that contains a stretched link. It clips the focus ring away and the failure is invisible in a screenshot.
-- **Don't** leave `will-change` on an element at rest. It is a hint for a known-expensive animation about to run, not a baseline.
-- **Don't** set a fixed `height` on the nav or any other text-bearing bar. Use `min-height` so scaled text grows the box instead of spilling out of it.
+### Writing
+Featured articles as cards; the rest as `.article-row`s: view count in Bricolage `--accent-text` with tabular figures, title underlined in Marigold on hover.
+
+### Pull quote
+Bricolage `.h1` quote with an 88px opening quote mark in `--accent-strong`.
+
+### Legal prose (`.legal`)
+Max `--measure`. h2 22px Bricolage with a top border between sections, Marigold list markers, tables with sunken headers, `.data-card` blocks for structured data.
+
+### Footer (dark)
+Links in muted Figtree 15px; copyright line preceded by a 6px Marigold dot.
+
+### A little fun, in measure
+Seniority comes from restraint; the warmth comes from a handful of small, repeatable details. These are the only playful elements, and each one has a limit:
+
+| Detail | Class | Limit |
+|---|---|---|
+| Portrait in the disc motif; the Marigold disc hops on hover | `.portrait` / `.hop` | Once per page |
+| Hand-drawn Marigold underline | `.scribble` | One phrase, once per page |
+| Marigold link underline that thickens on hover | running-text `a` | Everywhere; it's subtle |
+| Marigold dot | `.wordmark::before`, `.dots` markers, footer | Small and functional |
+| Arrow nudge on hover | `.arrow` in text links and article rows | Everywhere |
+
+If something new feels like it should be playful, use one of these instead of adding a sixth.
+
+### Icons
+Outline icons on a 24px grid with a 2px stroke and round caps and joins ([Lucide](https://lucide.dev) matches exactly), inlined as SVG. Icons take the colour of their text.
+
+### Motion
+`.reveal` sections fade up 24px when they enter the viewport (`shared.js`, IntersectionObserver). Content stays visible without JavaScript (the `.js` class gates it) and under `prefers-reduced-motion`, which also kills all transitions.
+
+## 6. Slides (`presentations/`)
+
+Decks use the same tokens: Linen ground, white cards, Forest-ink headings in Bricolage, Figtree for body and labels, JetBrains Mono for code only, eyebrows in `--accent-text`, a Marigold progress bar. Fonts load from `/assets/fonts/fonts.css`. In reveal.js, set `data-theme` per `<section>`: dark for title and section slides, light for content. Title slides carry the circle motif (a large Evergreen disc and a small Marigold disc bleeding off a corner).
+
+## 7. Charts
+
+Chart tokens (`--chart-*`, `--seq-*`, `--div-*`) come from the Evergreen & Marigold design system's `tokens.css`; they aren't in `shared.css` yet because no site page has a chart. Slides define what they need locally.
+
+- Categorical series use `--chart-1` … `--chart-8` **in order**. On light grounds put charts on `--surface` (white), where all eight reach at least 3:1. They stay distinguishable under deuteranopia, protanopia and tritanopia.
+- **More than six series?** Don't add colours. Show the top four or five and group the rest as `--chart-other`, or highlight one series and grey out the rest, or use small multiples. Label lines directly instead of using a legend.
+- **Forecasts:** history in `--text`, forecast in `--primary` (dashed), interval in `--primary-soft`, "today" marker in `--accent`.
+- **Magnitudes:** the Evergreen sequential ramp (`--seq-1` … `--seq-7`). **Signed values and forecast error:** the diverging ramp (`--div-1` … `--div-7`), Terracotta → neutral → Lake.
+- Gridlines in `--chart-grid`; captions in the `.caption` style.
+
+## 8. Do's and Don'ts
+
+### Do
+- Use semantic tokens in component styles.
+- Keep one Marigold CTA or highlight per view.
+- Alternate Linen and white sections; bracket them with dark bands.
+- Use tabular figures for any number that lines up with others.
+- Keep interactive elements at least 44px tall (inline text links excepted).
+- Keep content visible without JavaScript and under reduced motion.
+
+### Don't
+- Use Marigold as text on light grounds, or white text on Marigold.
+- Use JetBrains Mono for labels, dates or stats.
+- Add gradients, glows, `background-clip: text`, or coloured side-stripe borders.
+- Add skill bars, icon walls or proficiency percentages.
+- Use a secondary hue for a button or section background.
+- Load fonts or scripts from a third-party CDN on site pages.
+- Set a fixed `height` on text-bearing bars; use `min-height`.
+- Add a sixth playful detail, or use the circle motif or scribble more than once per page.
+- Round everything: pills are for tags, and radii stay at 3–16px.
