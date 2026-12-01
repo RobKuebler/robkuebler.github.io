@@ -4,100 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Datenschutzerklärung – SpesenLaster</title>
-  <meta name="robots" content="noindex, nofollow" />
   <meta name="description" content="Datenschutzerklärung für die App SpesenLaster." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/shared.css" />
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="/shared.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
   <link rel="icon" href="/favicon.ico" />
-  <style>
-    /* ─── SpesenLaster Datenschutz-specific ─── */
-    .legal h3 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-      margin: 24px 0 8px;
-    }
-
-    /* ─── Permissions table ─── */
-    .perm-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 16px 0;
-      font-size: 0.875rem;
-    }
-
-    .perm-table th {
-      text-align: left;
-      padding: 8px 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .perm-table td {
-      padding: 8px 16px;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      vertical-align: top;
-    }
-
-    .perm-table tr:nth-child(even) td { background: var(--surface); }
-
-    /* ─── Data row cards ─── */
-    .data-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin: 16px 0;
-    }
-
-    .data-card-title {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .data-row {
-      display: grid;
-      grid-template-columns: 80px 1fr;
-      gap: 4px 8px;
-      font-size: 0.875rem;
-      line-height: 1.5;
-    }
-
-    .data-label { color: var(--text-faint); font-weight: 500; }
-    .data-value { color: var(--text-muted); }
-  </style>
 </head>
 <body>
-
-  <nav>
-    <a href="/apps/spesenlaster/" class="nav-back">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M10 12L6 8l4-4"/>
-      </svg>
-      SpesenLaster
-    </a>
-    <span class="nav-sep">/</span>
-    <span class="nav-title">Datenschutzerklärung</span>
-  </nav>
-
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="hero-eyebrow">Rechtliches</div>
-      <h1>Datenschutzerklärung</h1>
-      <p class="hero-meta">SpesenLaster &nbsp;·&nbsp; Stand: März 2026</p>
-    </div>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/apps/spesenlaster/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>SpesenLaster</a>
   </div>
-
-  <div class="content-wrap">
-    <div class="legal">
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <p class="eyebrow">Rechtliches</p>
+      <h1 class="display">Datenschutzerklärung</h1>
+      <p class="meta">SpesenLaster &nbsp;·&nbsp; Stand: März 2026</p>
+    </div>
+  </section>
+  <section class="section reveal">
+    <div class="container">
+      <div class="legal">
 
       <h2>1. Verantwortlicher</h2>
       <p>
@@ -318,25 +256,24 @@
       <div class="note">
         <strong>Hinweis:</strong> Diese App ist für Privatpersonen und Unternehmer gedacht, die ihre Verpflegungspauschalen nach deutschem Steuerrecht berechnen möchten. Die Ergebnisse ersetzen keine Beratung durch einen Steuerberater.
       </div>
-
-    </div>
-  </div>
-
-  <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/robert-kuebler/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://dr-robert-kuebler.medium.com/" target="_blank" rel="noopener">Medium</a>
-        <a href="https://github.com/RobKuebler" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ" target="_blank" rel="noopener">Scholar</a>
-        <a href="/apps/">Apps</a>
-        <a href="mailto:robert.jo.kuebler@gmail.com">Email</a>
-        <a href="/datenschutz.html">Datenschutz</a>
-        <a href="/impressum.html">Impressum</a>
       </div>
-      <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
     </div>
-  </footer>
-
+  </section>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/" target="_blank" rel="noopener">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ" target="_blank" rel="noopener">Scholar</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
 </body>
 </html>

@@ -14,27 +14,29 @@ Robert's portfolio exists to make one thing undeniably clear: this is a senior p
 
 ## Brand Personality
 
-Precise, warm, and genuinely curious. The persona of a mathematician who chose to make complex things legible for others — more professor-with-a-sense-of-humor than consultant-in-a-suit.
+Senior and capable. Technical, and fluent in business. Approachable and good company, not a nerd. Thorough, but it ships on time. The persona of a mathematician who chose to make complex things legible for others: more professor with a sense of humour than consultant in a suit.
 
 Three words: **rigorous, human, generous.**
+
+The visual identity is the **Evergreen & Marigold** design system (documented for this site in `DESIGN.md`): Evergreen for expertise, Marigold for the one bright, approachable moment, Lake for the analytical voice, Forest ink and Linen as the calm base. Bricolage Grotesque for display, Figtree for text, JetBrains Mono for code only.
 
 ## Anti-references
 
 - Generic SaaS portfolio templates (identical card grids, gradient heroes, "Hi, I'm a developer" opener)
 - Bootcamp-flavored portfolios (skills progress bars, "technologies I know" icon walls)
-- Corporate consultant aesthetics (navy + gold, serif-heavy, stiff)
+- Corporate consultant aesthetics (navy + gold, stiff)
 - Over-designed "creative developer" portfolios (canvas animations, WebGL backgrounds, cursor effects)
 - Anything that buries the actual work behind visual noise
 
 ## Design Principles
 
-1. **Scholarly warmth** — serif body text signals "I've thought deeply about this," not "I generated a slide deck."
-2. **One powerful moment per idea** — no repeating the same stat in three places. Trust the reader.
-3. **Content over decoration** — the writing and experience are the portfolio. Decoration should stay invisible.
-4. **Approachability through clarity** — short sentences, real words, no jargon. Robert teaches; the site should too.
-5. **Editing is design** — removing the third stat block, the identical card grid, the side-stripe border: restraint makes the remaining elements stronger.
-6. **Signal seniority quietly** — the site should feel expensive because it's precise and confident, not because it shouts.
+1. **Warm precision.** Exact numbers, clean grids and tabular figures in warm colours on paper-toned grounds. Rigour that doesn't feel cold.
+2. **Calm base, one bright moment.** Most of a screen is quiet. Marigold appears once per view, where the reader should act or remember something. No repeating the same stat in three places; trust the reader.
+3. **Composed, warm in the details.** Small radii, a strict grid, generous space. The friendliness comes from the words, the Marigold and one circle motif, plus a handful of small playful details, each with a limit.
+4. **Content over decoration.** The writing and experience are the portfolio. Data is first-class: real numbers, honest charts.
+5. **Plain words.** Short sentences, real words, no jargon. Headlines are statements, not topics; lead with the outcome, then the method. Robert teaches; the site should too.
+6. **Signal seniority quietly.** Editing is design: restraint makes the remaining elements stronger, and the site feels expensive because it's precise and confident, not because it shouts.
 
 ## Accessibility & Inclusion
 
-WCAG AA minimum. No known specific user needs beyond standard desktop web accessibility.
+WCAG AA minimum: every text token passes 4.5:1 on its ground in both themes, touch targets are at least 44px, content stays visible without JavaScript and under `prefers-reduced-motion`. Fonts and scripts are self-hosted (no third-party CDN) because the privacy policy depends on it.
