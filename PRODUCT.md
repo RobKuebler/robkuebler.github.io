@@ -10,11 +10,13 @@ Hiring managers, senior engineering and data science leads, technical recruiters
 
 ## Product Purpose
 
-Robert's portfolio exists to make one thing undeniably clear: this is a senior practitioner, not a generalist. It should close the gap between Robert's actual caliber (published author, Kaggle expert, industry ML experience, teaching background) and the snap judgment a hiring manager makes in two minutes. Success means inbound interest from employers or clients in the 100k+ euro range, without Robert having to explain himself.
+Robert's portfolio exists to make one thing undeniably clear: this is a senior practitioner, not a generalist. It should close the gap between Robert's actual caliber (published author, industry ML experience, teaching background) and the snap judgment a hiring manager makes in two minutes. Success means inbound interest from employers or clients in the 100k+ euro range, without Robert having to explain himself.
+
+The reader should leave with three convictions: Robert is technically excellent (without coming across as a nerd), he ships real systems that run in production and move money, and he multiplies the people around him: teams adopt his tools, colleagues get better, students learn. On top of that he is easy to approach and pleasant to work with.
 
 ## Brand Personality
 
-Senior and capable. Technical, and fluent in business. Approachable and good company, not a nerd. Thorough, but it ships on time. The persona of a mathematician who chose to make complex things legible for others: more professor with a sense of humour than consultant in a suit.
+Senior and capable. Technical, and fluent in business. Approachable and good company, not a nerd. Thorough, and ships production systems, not just prototypes. A multiplier: makes the people and teams around him better. The persona of a mathematician who chose to make complex things legible for others: more professor with a sense of humour than consultant in a suit.
 
 Three words: **rigorous, human, generous.**
 

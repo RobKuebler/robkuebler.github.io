@@ -190,6 +190,7 @@ The look is **composed**: calm colours, sharp type, lots of space. The warmth li
 - Lead with the outcome ("Cut forecast error by 10%"), then the method.
 - Headlines are statements, not topics: "The forecast knows what it doesn't know", not "Uncertainty".
 - Sentence case everywhere. Uppercase only for eyebrows.
+- Section headings stand on their own: no eyebrow above a home-page section headline or the hero name. On the home page, put a component's label in its heading or in a muted status line instead of an uppercase eyebrow; the home page has no eyebrows. Sub-pages keep them in the header band and as component labels (e.g. "Featured" on `/apps/`).
 - One exclamation mark per page, at most.
 
 **Not this:** a SaaS landing page, a bootcamp portfolio with skill bars, or a "creative developer" site with cursor effects, WebGL or glows.
@@ -254,7 +255,7 @@ Sizes below are given in px at the browser default. The CSS writes every `font-s
 - `.h3` — 22px, 600, lh 1.3. Card and entry titles.
 - `.stat` — clamp(34–48px), 700, tabular figures; a `.unit` suffix takes `--accent-strong`.
 - `.lead` — 21px, lh 1.6. `body` — 17px, lh 1.65. `.small` — 15px. `.caption` — 13px, 500.
-- `.eyebrow` — Figtree 13px, 700, uppercase, +0.08em, `--accent-text`. The only uppercase text on the site.
+- `.eyebrow` — Figtree 13px, 700, uppercase, +0.08em, `--accent-text`. The only uppercase text on the site. A label inside a component on sub-pages (not used on the home page), never a kicker above a section headline.
 
 Body text never runs wider than `--measure` (56ch, which renders as about 75 characters of Figtree: `ch` is the width of a "0", wider than an average letter). Numbers that line up (periods, stats, view counts, prices) use `font-variant-numeric: tabular-nums`.
 
@@ -262,7 +263,7 @@ Body text never runs wider than `--measure` (56ch, which renders as about 75 cha
 
 - **Spacing:** 4-point scale; the token name is the multiple (`--space-6` = 24px). Sections pad `--space-24` top and bottom; cards pad `--space-8`.
 - **Layout:** `.container` is 1160px max with a `clamp(20px, 4vw, 32px)` gutter.
-- **Radius:** `--radius-xs` 3, `-sm` 6 (alerts, legal notes), `-md` 8 (buttons, stat tiles, icon tiles), `-lg` 12 (cards, slide thumbnails), `-xl` 16 (brand feature panels, app icon), `-pill` (tags).
+- **Radius:** `--radius-xs` 3, `-sm` 6 (alerts, legal notes), `-md` 8 (buttons, icon tiles), `-lg` 12 (cards, slide thumbnails), `-xl` 16 (brand feature panels, app icon), `-pill` (tags).
 - **Controls:** `--control-md` (44px) is the default height and minimum touch target; `--control-lg` (52px) for hero and contact CTAs.
 - **Elevation is mostly tonal.** Light sections alternate `.section` (Linen) and `.section--surface` (white); never two of the same in a row. Cards on Linen are white with `--shadow-sm`; cards inside a white section drop the shadow and take `--bg` instead. `--shadow-md` is for hover on linked cards and the floating app icon. Shadows are tinted with Forest ink.
 
@@ -283,21 +284,21 @@ Running-text links are Lake with a 1.5px Marigold underline that thickens to 3px
 `.tag` — pill, `4px 12px`, 13px 600, `--primary-soft` fill with `--primary-text`. `.tag--c1`…`--c4` use the category colours; `.tag--on-brand` sits on Evergreen panels.
 
 ### Cards
-`.card` — white, `--radius-lg`, `--space-8` padding, `--shadow-sm`, column flex with `--space-3` gap. `a.card` rises to `--shadow-md` and lifts 2px on hover. No border: the shadow and the white-on-Linen step draw the edge. `.card--brand` is Evergreen with white text and Marigold-300 eyebrows. No nested cards.
+`.card` — white, `--radius-lg`, `--space-8` padding, `--shadow-sm`, column flex with `--space-3` gap. `a.card` rises to `--shadow-md` and lifts 2px on hover. A card with a single destination (featured articles, the project card) is not one big link: the link sits on its title or its one button and `.stretched` spreads the hit area over the card (`::after`, card `position: relative`), so the accessible name stays the title. Cards with several links (open source, talks) keep separate links. No border: the shadow and the white-on-Linen step draw the edge. `.card--brand` is Evergreen with white text and Marigold-300 eyebrows. No nested cards.
 
 The **brand feature panel** (`.project-card` on the home page, `.app-feature` on `/apps/`) is an Evergreen block at `--radius-xl` with `--space-12` padding and an on-brand outline button (white border and text, `--surface-brand-hover` fill on hover). Like any linked card it rises to `--shadow-md` and lifts 2px on hover. Tags on it are `.tag--on-brand` (`--surface-brand-hover` fill, `--on-brand-muted` text); dividers inside brand panels use `--border-on-brand`.
 
-### Entries (Experience, Volunteer, Publications, Education)
-Rows separated by a 1px top border (the first one `--border-strong`). Left column (300px): org in Bricolage 30px `--primary-text`, period in Bricolage 22px with tabular figures, place in muted text. Right column: role, then `.dots` bullets with Marigold markers. Several roles under one org stack as `.subrole`s.
+### Entries (Experience, Talks, Publications, Education)
+Rows separated by a 1px top border (the first one `--border-strong`). Left column (300px): org in Bricolage 30px `--primary-text`, period in Bricolage 22px with tabular figures, place in muted text. Right column: role, then `.dots` bullets with Marigold markers. Several roles under one org stack as `.subrole`s. Role headings carry the org as `.sr-only` text (", ALDI DX") so the heading list names the employer.
 
 ### Navigation (`.site-nav`, dark)
-Sticky, `min-height: 72px`, 1px bottom border. Wordmark in Bricolage 20px 700 preceded by a 10px Marigold dot. Links Figtree 15px muted, hover to `--text`; the "Get in touch" button is ghost. Below 1100px the links collapse into a drawer (`.nav-drawer`), handled by `shared.js`: body scroll locks, `main`/`footer` go `inert`, Escape closes and returns focus to the toggle. Sub-pages use `.nav-crumb` back links instead of a drawer.
+Sticky, `min-height: 72px`, 1px bottom border. Wordmark in Bricolage 20px 700 preceded by a 10px Marigold dot. At most five section links plus the ghost "Get in touch" button. Links Figtree 15px muted, hover to `--text`; the link of the section in view gets `aria-current="true"` from a scrollspy in `shared.js` and shows `--text` with a 2px Marigold underline (bold in the drawer). Keep section labels short ("Code & talks", "Research") so the full nav fits down to 961px. At 960px and below the links collapse into a drawer (`.nav-drawer`), handled by `shared.js`: body scroll locks, `main`/`footer` go `inert`, Escape closes and returns focus to the toggle, and the toggle switches its label and icon to "Close menu". A compact ghost "Contact" button (`.nav-cta`) stays beside the toggle. Both nav CTAs hide while the hero or the contact band is on screen, so a view never has two contact buttons; the desktop CTA's list item collapses while hidden so the links stay flush right. Sections without a nav link (About) keep the previous link marked. Sub-pages use `.nav-crumb` back links instead of a drawer.
 
 ### Home hero (dark)
-`.display-xl` name, lead and sub copy, then one action row: the `.btn--accent btn--lg` CTA, a thin `--border-strong` divider and borderless `.profile-link`s (icon + label, muted Figtree 15px 600, 44px tall; LinkedIn, Medium, GitHub, Scholar). Under 720px the divider hides and the links drop below the button as a 2×2 grid. Then four `.stat-tile`s (white-on-dark surface tiles, 2 columns under 860px). On the right, the **portrait motif**.
+`.display-xl` name in Linen (no Marigold), the role line (`.hero-role`, Figtree 17px 600 muted) under it, lead and sub copy, then one action row: the `.btn--accent btn--lg` CTA, a thin `--border-strong` divider and borderless `.profile-link`s (icon + label, muted Figtree 15px 600, 44px tall; LinkedIn, Medium, GitHub, Scholar). Under 720px the divider hides and the links drop below the button as a 2×2 grid. Then four stats as a plain ruled row (`dl.stats` > `.stat-item`: a `--border-strong` top rule, number above its label, no tiles; 2 columns under 860px); in the hero the `.unit` suffix is muted, not Marigold, so the CTA stays the one bright moment. Each hero stat carries the qualifier its source bullet gives it. On the right, the **portrait motif**.
 
 ### Portrait motif (`.portrait`)
-A circular photo on an Evergreen disc, with a smaller Marigold disc (`.hop`) bleeding off the lower right; the small disc hops up-left on hover (a springy 0.4s) and stays still under reduced motion. 240–300px on desktop, 150px on phones, where it moves above the copy. This is the site's one graphic motif: once per page, never behind text. No gradients, no glows.
+A circular photo on an Evergreen disc, with a small Marigold disc (`.hop`, 13% of the portrait) sitting on the ring at the upper right, kept small so the CTA stays the brightest thing in view; the small disc hops up on hover (a 0.4s ease-out without overshoot) and stays still under reduced motion. 240–300px on desktop, 150px on phones, where it moves above the copy. This is the site's one graphic motif: once per page, never behind text. No gradients, no glows.
 
 ### Scribble (`.scribble`)
 A hand-drawn Marigold underline (`--scribble` SVG) under one phrase. Once per page at most.
@@ -306,10 +307,10 @@ A hand-drawn Marigold underline (`--scribble` SVG) under one phrase. Once per pa
 Sub-pages (legal pages, `/apps/`, app pages) open with a dark band: eyebrow, `.display` title, muted lead, optional meta line.
 
 ### Talks
-Each talk gets a 16:9 dark "title slide" thumbnail (`.slide`, `--radius-lg`, `--shadow-sm`) with an eyebrow and title, then meta, description and a slides link.
+One talk at a time is featured (`.talk-feature`): the one open for booking. It is a white card (`--radius-lg`, `--shadow-sm`) with a status line, title, description, a ghost "Book this talk" mailto and a slides link; no slide or app preview images. Every other talk is a compact, newest-first entry row. Don't draw fake title slides. PDF links say "(PDF, size)". External text links end in the drawn up-right `.ext` icon instead of →, and external links inside prose get the same icon as a CSS mask. External links open in the same tab; only PDFs keep `target="_blank"` with an sr-only "(opens in new tab)".
 
 ### Writing
-Featured articles as cards; the rest as `.article-row`s: view count in Bricolage `--accent-text` with tabular figures, title underlined in Marigold on hover.
+Featured articles as cards with a stretched title link; the rest as `.article-row`s: view count in Bricolage `--accent-text` with tabular figures, title underlined in Marigold on hover.
 
 ### Pull quote
 Bricolage `.h1` quote in `--primary-text` with an 88px opening quote mark in `--accent-strong`.
@@ -337,7 +338,7 @@ If something new feels like it should be playful, use one of these instead of ad
 Outline icons on a 24px grid with a 2px stroke and round caps and joins ([Lucide](https://lucide.dev) matches exactly), inlined as SVG. Icons take the colour of their text.
 
 ### Motion
-`.reveal` sections fade up 24px when they enter the viewport (`shared.js`, IntersectionObserver). Content stays visible without JavaScript (the `.js` class gates it) and under `prefers-reduced-motion`, which also kills all transitions.
+`.reveal` sections fade in (0.2s opacity, no slide) when they enter the viewport (`shared.js`, IntersectionObserver). Content stays visible without JavaScript (the `.js` class gates it) and under `prefers-reduced-motion`, which also kills all transitions.
 
 ## 6. Slides (`presentations/`)
 
