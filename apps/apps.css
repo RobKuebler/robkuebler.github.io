@@ -6,9 +6,9 @@
   display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-8);
   padding: var(--space-12); border-radius: var(--radius-xl);
   background: var(--surface-brand); color: var(--on-brand); text-decoration: none;
-  transition: box-shadow .2s, transform .2s;
+  transition: box-shadow .25s var(--ease-out);
 }
-.app-feature:hover { color: var(--on-brand); text-decoration: none; box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.app-feature:hover { color: var(--on-brand); text-decoration: none; box-shadow: var(--shadow-md); }
 .app-feature-copy { flex: 999 1 520px; min-width: 0; }
 .app-feature-copy .display { margin-top: var(--space-6); }
 .app-feature-copy .card-text { margin-top: var(--space-4); max-width: var(--measure); color: var(--on-brand-muted); }
