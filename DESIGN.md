@@ -298,7 +298,7 @@ Sticky, `min-height: 72px`, 1px bottom border. Wordmark in Bricolage 20px 700 pr
 `.display-xl` name in Linen (no Marigold), the role line (`.hero-role`, Figtree 17px 600 muted) under it, lead and sub copy, then one action row: the `.btn--accent btn--lg` CTA, a thin `--border-strong` divider and borderless `.profile-link`s (icon + label, muted Figtree 15px 600, 44px tall; LinkedIn, Medium, GitHub, Scholar). Under 720px the divider hides and the links drop below the button as a 2×2 grid. Then four stats as a plain ruled row (`dl.stats` > `.stat-item`: a `--border-strong` top rule, number above its label, no tiles; 2 columns under 860px); in the hero the `.unit` suffix is muted, not Marigold, so the CTA stays the one bright moment. Each hero stat carries the qualifier its source bullet gives it. On the right, the **portrait motif**.
 
 ### Portrait motif (`.portrait`)
-A circular photo on an Evergreen disc, with a small Marigold disc (`.hop`, 13% of the portrait) sitting on the ring at the upper right, kept small so the CTA stays the brightest thing in view; the small disc hops up on hover (a 0.4s ease-out without overshoot) and stays still under reduced motion. 240–300px on desktop, 150px on phones, where it moves above the copy. This is the site's one graphic motif: once per page, never behind text. No gradients, no glows.
+A circular photo on an Evergreen disc, with a small Marigold disc (`.hop`, 13% of the portrait) sitting on the ring at the upper right, kept small so the CTA stays the brightest thing in view; on the home page the disc lands on the ring at the end of the hero entrance, then hops up on hover (a 0.4s ease-out without overshoot); both stay still under reduced motion. 240–300px on desktop, 150px on phones, where it moves above the copy. This is the site's one graphic motif: once per page, never behind text. No gradients, no glows.
 
 ### Scribble (`.scribble`)
 A hand-drawn Marigold underline (`--scribble` SVG) under one phrase. Once per page at most.
@@ -338,7 +338,13 @@ If something new feels like it should be playful, use one of these instead of ad
 Outline icons on a 24px grid with a 2px stroke and round caps and joins ([Lucide](https://lucide.dev) matches exactly), inlined as SVG. Icons take the colour of their text.
 
 ### Motion
-`.reveal` sections fade in (0.2s opacity, no slide) when they enter the viewport (`shared.js`, IntersectionObserver). Content stays visible without JavaScript (the `.js` class gates it) and under `prefers-reduced-motion`, which also kills all transitions.
+One curve everywhere: `--ease-out` (`cubic-bezier(.16, 1, .3, 1)`), no bounce or elastic.
+
+- **Hero entrance (home only, the one authored moment):** the hero copy settles line by line (12px rise and fade, 0.6s, staggered 60ms or less so the CTA reads by about 0.3s). The portrait fades up from 96% and the stats row fades in. The Marigold disc lands on the ring last. CSS keyframes with `backwards` fill, so the finished state is the plain page.
+- **Section reveal:** each `.reveal` section's `.container` fades and rises 8px (0.5s) once, as it enters the viewport (`shared.js`, IntersectionObserver). The band itself never fades, so Linen and white grounds don't flash. The page's one scribble draws in left to right (a clip-path wipe, so the stroke never stretches) after its section arrives.
+- **Hover:** linked cards answer with depth only (shadow, 0.25s) and never move themselves; the arrow or external icon inside nudges instead. Buttons change colour in 0.15s.
+- **Mobile drawer:** fades and drops 6px in (0.22s).
+- **Reduced motion:** no hero entrance, reveals fade without moving, the scribble shows complete, and hover nudges stop. Colour, shadow and opacity feedback stays. Content stays visible without JavaScript (the `.js` class gates every hidden start state).
 
 ## 6. Slides (`presentations/`)
 
