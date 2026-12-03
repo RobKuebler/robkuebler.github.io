@@ -16,14 +16,16 @@
 :root {
   --p-bg: #f5f3ec;
   --p-surface: #ffffff;
-  --p-accent: #1f5c4a;
+  --p-primary: #1f5c4a;
+  --p-accent: #ed952e;
   --p-border: #ddddd6;
   --p-text: #1c2a24;
   --p-muted: #475047;
   --p-faint: #5e665c;
   --p-ctx: #306796;
   --p-ctx-fill: #e1effb;
-  --p-marigold: #ed952e;
+  --p-plum: #864a81;
+  --p-terra: #9f422e;
   --p-accent-text: #915102;
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-text: 'Figtree', system-ui, sans-serif;
@@ -34,11 +36,13 @@ html, body { background: var(--p-bg); }
 .reveal { font-family: var(--font-text); font-size: 26px; color: var(--p-muted); font-variant-numeric: tabular-nums; }
 .reveal .slides { text-align: left; }
 .reveal .slides > section { height: 100%; padding: 0; }
-.reveal .slides > section.dark { background: var(--p-text); }
-.reveal .progress { color: var(--p-marigold); height: 4px; }
-.reveal .slide-number { font-family: var(--font-text); background: transparent; color: var(--p-faint); font-size: 14px; right: auto; left: 18px; bottom: 14px; }
+.reveal .slides > section.dark { background: var(--p-text); color: #c8c8c0; }
+.reveal .progress { color: var(--p-accent); height: 4px; }
+.reveal .slide-number { font-family: var(--font-text); background: transparent; color: var(--p-faint); font-size: 16px; right: auto; left: 18px; bottom: 14px; }
 .reveal .slide-number a { color: inherit; text-decoration: none; }
-.reveal .controls { color: var(--p-accent); }
+.reveal.has-dark-background .slide-number { color: #c8c8c0; }
+.reveal.has-dark-background .controls { color: #fab877; }
+.reveal .controls { color: var(--p-primary); }
 
 .frame { height: 100%; box-sizing: border-box; padding: 56px 72px 48px; display: flex; flex-direction: column; }
 .grow { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
@@ -56,12 +60,16 @@ html, body { background: var(--p-bg); }
 
 .eyebrow { font-family: var(--font-text); font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--p-accent-text); margin-bottom: 8px !important; }
 .ctx { color: var(--p-ctx); }
-.fc  { color: var(--p-accent); }
+.fc  { color: var(--p-primary); }
+.plum { color: var(--p-plum); }
+.bad { color: var(--p-terra); }
+/* The one Marigold mark on a key phrase (Marigold is never text on Linen) */
+.mark { text-decoration: underline; text-decoration-color: var(--p-accent); text-decoration-thickness: .14em; text-underline-offset: .18em; text-decoration-skip-ink: none; }
+.ico { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; }
 .faint { color: var(--p-faint); }
-.mono { font-family: var(--font-text); }
 .lg { font-size: 28px; }
 .sm { font-size: 20px; }
-.src { font-family: var(--font-text); font-size: 13px; color: var(--p-faint); }
+.src { font-family: var(--font-text); font-size: 17px; color: var(--p-faint); }
 .reveal .mt { margin-top: 22px; } .reveal .mb { margin-bottom: 18px; }
 
 .row { display: flex; gap: 18px; align-items: center; }
@@ -73,27 +81,28 @@ html, body { background: var(--p-bg); }
 .g53 { grid-template-columns: 3fr 2fr; gap: 40px; align-items: center; }
 
 /* Cards */
-.card { background: var(--p-surface); border: 1px solid var(--p-border); border-radius: 16px; padding: 16px 20px; }
+.card { background: var(--p-surface); border-radius: 12px; padding: 16px 20px; box-shadow: 0 1px 2px #1c2a2414, 0 1px 1px #1c2a240a; }
 .card p { font-size: 18px; line-height: 1.4; }
-.card.accent { border: 2px solid var(--p-accent); }
-.card .meta { font-family: var(--font-text); font-size: 13px; color: var(--p-faint); margin-bottom: 6px; }
-.lic { display: inline-block; font-family: var(--font-text); font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--p-border); color: var(--p-muted); margin-top: 8px; }
-.lic.open { border-color: #acd4ac; color: #287630; }
-.lic.nc { border-color: #fbb3a2; color: #7f301f; }
+.card.accent { border: 2px solid var(--p-primary); }
+.card .meta { font-family: var(--font-text); font-size: 16px; color: var(--p-faint); margin-bottom: 6px; }
+.lic { display: block; font-family: var(--font-text); font-size: 18px; font-weight: 600; color: var(--p-muted); margin-top: 10px; }
+.lic::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: currentColor; margin-right: 8px; vertical-align: 1px; }
+.lic.open { color: #287630; }
+.lic.nc { color: var(--p-terra); }
 
 /* Chat mock */
 .chat { display: flex; flex-direction: column; gap: 14px; max-width: 980px; margin: 0 auto; }
 .bubble { border-radius: 18px; padding: 14px 20px; font-size: 20px; line-height: 1.45; color: var(--p-text); }
 .bubble.user { align-self: flex-end; background: var(--p-ctx-fill); border-bottom-right-radius: 4px; max-width: 80%; }
 .bubble.bot { align-self: flex-start; background: var(--p-surface); border: 1px solid var(--p-border); border-bottom-left-radius: 4px; max-width: 82%; }
-.who { font-family: var(--font-text); font-size: 12px; color: var(--p-faint); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.who { font-family: var(--font-text); font-size: 16px; font-weight: 600; color: var(--p-faint); margin-bottom: 4px; }
 
 /* Tokens */
 .tok { display: inline-block; font-family: var(--font-code); font-size: 19px; min-width: 1.5em; text-align: center; padding: 4px 7px; margin: 2px; border-radius: 7px; border: 2px solid var(--p-ctx); background: var(--p-ctx-fill); color: var(--p-text); }
 .tok.sep { border-color: var(--p-border); background: var(--p-surface); color: var(--p-faint); }
-.tok.out { border-color: var(--p-accent); border-style: dashed; background: transparent; }
+.tok.out { border-color: var(--p-primary); border-style: dashed; background: transparent; }
 
-.step { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; border-radius: 999px; background: var(--p-accent); color: #fff; font-family: var(--font-text); font-size: .55em; font-weight: 600; margin-right: 14px; vertical-align: middle; }
+.step { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; border-radius: 999px; background: var(--p-primary); color: #fff; font-family: var(--font-text); font-size: .55em; font-weight: 600; margin-right: 14px; vertical-align: middle; }
 
 .statement { font-family: var(--font-display); font-size: 54px; line-height: 1.2; font-weight: 600; color: var(--p-text); letter-spacing: -0.02em; }
 
@@ -122,34 +131,50 @@ html, body { background: var(--p-bg); }
 .reveal .hljs-number, .reveal .hljs-literal { color: #3b6f5e; }
 .reveal .hljs-comment { color: #5e665c; font-style: italic; }
 .reveal .hljs-params, .reveal .hljs-variable, .reveal .hljs-attr, .reveal .hljs-subst, .reveal .hljs-punctuation { color: inherit; }
-.reveal :not(pre) > code { background: #e5f0eb; color: var(--p-accent); padding: 2px 7px; border-radius: 3px; font-size: .9em; } /* inline code: primary-soft chip, radius-xs */
+.reveal :not(pre) > code { background: #e5f0eb; color: var(--p-primary); padding: 2px 7px; border-radius: 3px; font-size: .9em; } /* inline code: primary-soft chip, radius-xs */
 
 /* Fragments: default fade; on SVG groups too */
-.reveal .fragment { transition: opacity .45s ease; }
+.reveal .fragment { transition: opacity .45s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal .fragment, #cov-time, #cov-group { transition: none !important; }
+}
 svg .fragment:not(.visible) { opacity: 0; }
 
 svg { display: block; width: 100%; height: auto; overflow: visible; }
 svg a { cursor: pointer; }
-svg a:hover tspan, svg a:hover text { text-decoration: underline; }
+svg a tspan { text-decoration: underline; text-decoration-color: #b1b2a9; }
+svg a:hover tspan { text-decoration-color: currentColor; }
 .cover h1 { font-size: 84px; }
-.cover .sub { font-size: 26px; color: var(--p-faint); margin-top: 18px; }
+.dark .frame.cover { align-items: flex-start; text-align: left; position: relative; }
+.cover .sub { font-size: 28px; margin-top: 20px; max-width: 720px; }
+.cover .name { font-family: var(--font-display); font-size: 28px; font-weight: 600; color: #f5f3ec; margin-top: 56px; }
+/* Circle motif (title slide only): Evergreen disc, small Marigold disc on its ring */
+.motif { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.motif .disc { position: absolute; right: -180px; bottom: -220px; width: 620px; height: 620px; border-radius: 50%; background: #1f5c4a; }
+.motif .hop { position: absolute; right: 305px; bottom: 265px; width: 88px; height: 88px; border-radius: 50%; background: var(--p-accent); }
+/* Closing slide */
+.contact { display: flex; gap: 56px; justify-content: center; margin-top: 44px; }
+.contact a { display: flex; flex-direction: column; align-items: center; gap: 12px; color: #c8c8c0; text-decoration: none; font-size: 20px; }
+.contact a:hover span { text-decoration: underline; }
+.contact img { width: 190px; height: 190px; }
+.dark .src { color: #c8c8c0; }
 /* PDF export (?print-pdf) */
 html.print-pdf .reveal .slides > .pdf-page > section { height: 720px !important; min-height: 720px; }
 html.print-pdf .frame { height: 720px; }
 
-.byline { position: absolute; right: 96px; bottom: 36px; font-family: var(--font-text); font-size: 16px; color: var(--p-faint); }
 </style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
 
 <!-- 1 · Cover -->
-<section>
+<section class="dark">
+  <div class="motif" aria-hidden="true"><div class="disc"></div><div class="hop"></div></div>
   <div class="frame cover" style="justify-content:center">
     <h1>Time Series<br>Foundation Models</h1>
     <p class="sub">From "just ask ChatGPT" to zero-shot forecasts that work</p>
+    <p class="name">Dr. Robert Kübler</p>
   </div>
-  <div class="byline">Dr. Robert Kübler</div>
   <aside class="notes">30 min, no TSFM background needed. If you've trained ARIMA or LightGBM, you're overqualified.</aside>
 </section>
 
@@ -157,7 +182,7 @@ html.print-pdf .frame { height: 720px; }
 <section>
   <div class="frame">
     <p class="eyebrow">The status quo</p>
-    <h2>How we forecast today</h2>
+    <h2>Today: one model per problem, tuned by hand</h2>
     <div class="grow">
       <div class="grid g4">
         <div class="card"><h3>1 · Collect</h3><p>history of <em>this</em> series</p></div>
@@ -179,12 +204,12 @@ html.print-pdf .frame { height: 720px; }
     <p class="eyebrow">The core idea</p>
     <h2>A TSFM is an LLM for numbers</h2>
     <div class="grow"><div data-viz="analogy" style="width:100%; max-width:840px; margin:0 auto"></div></div>
-    <div class="row fragment mono sm" data-fragment-index="2" style="justify-content:center; gap:44px">
+    <div class="row fragment sm" data-fragment-index="2" style="justify-content:center; gap:44px">
       <span><span class="ctx">prompt</span> ↔ <span class="ctx">context</span></span>
       <span>tokens ↔ values (or patches of values)</span>
       <span>writing text ↔ <span class="fc">forecasting</span></span>
     </div>
-    <p class="fragment sm" data-fragment-index="3" style="text-align:center; margin-top:14px">Why should this work on your sales? Trend, seasonality and noise look alike across sales, energy, traffic and sensor data, and those shapes are what the model learns.</p>
+    <p class="fragment sm" data-fragment-index="3" style="text-align:center; margin-top:14px"><strong>Zero-shot</strong> means no training on your data. Why should this work on your sales? Trend, seasonality and noise look alike across sales, energy, traffic and sensor data, and those shapes are what the model learns.</p>
   </div>
   <aside class="notes">LLM: prompt in, continuation out. Click: TSFM does the same with numbers. Click: "zero-shot" = no training on your data. Click: trend, cycles and noise look alike across domains.</aside>
 </section>
@@ -219,10 +244,8 @@ html.print-pdf .frame { height: 720px; }
         <div class="bubble bot fragment"><div class="who">a chatbot</div>Great question! Based on the upward trend, here is your forecast: <strong>145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 195, 200.</strong> Please note that forecasts are subject to uncertainty.</div>
       </div>
     </div>
-    <div class="row fragment" style="justify-content:space-between; align-items:flex-end">
-      <p class="lg">Fluent. Confident. A straight line. <strong>Seasonality? Never heard of it.</strong></p>
-      <p class="src">(the numbers are AirPassengers, 1949–50)</p>
-    </div>
+    <p class="lg fragment">Fluent. Confident. A straight line. <strong>Seasonality? Never heard of it.</strong></p>
+    <p class="src" style="margin-top:8px">The numbers are AirPassengers, 1949–50.</p>
   </div>
   <aside class="notes">Sounds great, useless: no seasonality, no uncertainty. The numbers are AirPassengers.</aside>
 </section>
@@ -234,7 +257,7 @@ html.print-pdf .frame { height: 720px; }
     <h2>Attempt 2: make the numbers readable for GPT-3</h2>
     <div class="grow">
       <div class="row" style="gap:28px">
-        <span class="mono lg" style="white-space:nowrap">151, 162, 175</span>
+        <span class="lg" style="white-space:nowrap">151, 162, 175</span>
         <span class="faint lg">→</span>
         <span style="white-space:nowrap">
           <span class="tok">1</span><span class="tok">5</span><span class="tok">1</span><span class="tok sep">,</span><span class="tok">1</span><span class="tok">6</span><span class="tok">2</span><span class="tok sep">,</span><span class="tok">1</span><span class="tok">7</span><span class="tok">5</span><span class="tok sep">,</span><span class="fragment"><span class="tok out">1</span><span class="tok out">8</span><span class="tok out">3</span><span class="tok out">…</span></span>
@@ -246,10 +269,9 @@ html.print-pdf .frame { height: 720px; }
         <div class="card"><h3>The plot twist</h3><p>GPT-4 could forecast <strong>worse</strong> than GPT-3: its number tokenizer hurts, and alignment tuning (RLHF) likely hurts calibration.</p></div>
       </div>
     </div>
-    <p class="lg fragment mb">So: billions of parameters trained on the internet (Reddit included), now forecasting your electricity load. <strong>What could go wrong?</strong></p>
     <p class="src">Gruver, Finzi, Qiu, Wilson. Large Language Models Are Zero-Shot Time Series Forecasters. NeurIPS 2023.</p>
   </div>
-  <aside class="notes">Space out digits so each is one token. Chat-tuned models did worse than base models. GPT models cost an API call per forecast.</aside>
+  <aside class="notes">Space out digits so each is one token. Chat-tuned models did worse than base models. GPT models cost an API call per forecast. Joke if time: billions of parameters trained on the internet (Reddit included), now forecasting your electricity load.</aside>
 </section>
 
 <!-- 8 · Time-LLM -->
@@ -258,11 +280,11 @@ html.print-pdf .frame { height: 720px; }
     <p class="eyebrow">Time-LLM, GPT4TS &amp; friends · 2023–24</p>
     <h2>Attempt 3: wrap a frozen LLM in small adapters</h2>
     <div class="grow">
-      <div class="row mono" style="justify-content:center; gap:12px; font-size:18px; text-align:center">
+      <div class="row" style="justify-content:center; gap:12px; font-size:18px; text-align:center">
         <div class="card">your<br>series</div><span class="faint">→</span>
-        <div class="card" style="border:2px solid var(--p-accent)">input adapter<br><span class="fc">trained</span></div><span class="faint">→</span>
-        <div class="card" style="padding:24px 28px; border:2px solid var(--p-ctx)">LLM<br><span class="faint" style="font-size:14px">LLaMA-7B / GPT-2</span><br><span class="ctx">❄ frozen</span></div><span class="faint">→</span>
-        <div class="card" style="border:2px solid var(--p-accent)">output adapter<br><span class="fc">trained</span></div><span class="faint">→</span>
+        <div class="card" style="border:2px solid var(--p-text)">input adapter<br><strong>trained</strong></div><span class="faint">→</span>
+        <div class="card" style="padding:24px 28px; border:2px dashed var(--p-faint)">LLM<br><span class="faint" style="font-size:16px">LLaMA-7B / GPT-2</span><br><span class="faint"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></svg> frozen</span></div><span class="faint">→</span>
+        <div class="card" style="border:2px solid var(--p-text)">output adapter<br><strong>trained</strong></div><span class="faint">→</span>
         <div class="card">forecast</div>
       </div>
     </div>
@@ -275,7 +297,7 @@ html.print-pdf .frame { height: 720px; }
 <!-- 9 · Ablation -->
 <section>
   <div class="frame" style="justify-content:center; align-items:center; text-align:center">
-    <div class="statement">Remove the LLM.<br>Replace it with <span class="fc">one attention layer</span><br>or with <span class="fc">nothing at all</span>.</div>
+    <div class="statement">Remove the LLM.<br>Replace it with one attention layer<br>or with <span class="mark">nothing at all</span>.</div>
     <p class="fragment lg" style="margin-top:44px">Accuracy: <strong>the same or better.</strong> Compute: up to 1000× less.</p>
     <p class="fragment lg" style="margin-top:18px">And the LLM's pre-training on text? <strong>Didn't help.</strong> Random weights did as well or better.</p>
     <p class="src" style="margin-top:44px">Tan, Merrill, Gupta, Althoff, Hartvigsen. Are Language Models Actually Useful for Time Series Forecasting? NeurIPS 2024 (spotlight).</p>
@@ -318,11 +340,11 @@ html.print-pdf .frame { height: 720px; }
     <h2><span class="step">1</span>Scale: make all series look alike</h2>
     <div class="grow">
       <div class="grid g2" style="gap:48px">
-        <div><p class="mono faint sm">raw: passengers, kWh, €, …</p><div data-plot='{"n":60,"seed":3,"yTicks":true}'></div></div>
-        <div class="fragment"><p class="mono faint sm">divided by mean |value| of the context</p><div data-plot='{"n":60,"seed":3,"yTicks":true,"scaled":true}'></div></div>
+        <div><p class="faint sm">raw: three series, three units, one axis</p><div data-viz="scale-raw"></div></div>
+        <div class="fragment"><p class="faint sm">each divided by its own mean |value|</p><div data-viz="scale-scaled"></div></div>
       </div>
     </div>
-    <p class="lg mb">Sales in millions and kWh in thousands now live on the <strong>same scale</strong>: average size 1.</p>
+    <p class="lg mb">Thousands of kWh, hundreds of passengers and tens of euros now share <strong>one scale</strong>: average size 1.</p>
   </div>
   <aside class="notes">Divide by mean |value| of the context. Shape stays, only the y-axis changes. Not standardisation.</aside>
 </section>
@@ -338,14 +360,13 @@ html.print-pdf .frame { height: 720px; }
         <div style="display:flex; flex-direction:column; gap:18px">
           <p>Chop the value range <code>[-15, 15]</code> into <strong>~4,000 bins</strong>.</p>
           <p>Each value is replaced by its bin number. That number <strong>is</strong> the token.</p>
-          <div class="card fragment"><p>Vocabulary: 4,096 tokens (bins + PAD/EOS). Context: up to 512 tokens. Sounds familiar?</p></div>
-          <p class="fragment sm">The bins are centred on 0, so 0 is around token 2050 and typical scaled values sit a bit above. The loss treats neighbouring bins as unrelated; the model learns that they are close from the data.</p>
+          <div class="card fragment"><p>Vocabulary: 4,096 tokens (bins + PAD/EOS). Context: up to 512 tokens. <strong>The same two settings that describe any language model.</strong></p></div>
         </div>
       </div>
     </div>
     <p class="src">Illustration uses 10 bins so you can see them; token ids follow the real Chronos scheme.</p>
   </div>
-  <aside class="notes">Bin index = token id; 0 sits near token 2050. Q: does it know 2101 is next to 2102? Not via the loss; it learns it from data.</aside>
+  <aside class="notes">Bin index = token id; 0 sits near token 2050, typical scaled values a bit above. The loss treats neighbouring bins as unrelated; the model learns they are close from data. Q: does it know 2101 is next to 2102? Not via the loss; it learns it from data.</aside>
 </section>
 
 <!-- 14 · Train -->
@@ -357,7 +378,7 @@ html.print-pdf .frame { height: 720px; }
       <div class="row" style="justify-content:center; gap:8px">
         <span class="tok">2148</span><span class="tok">2169</span><span class="tok">2194</span><span class="tok">2218</span><span class="tok">2225</span><span class="tok">2218</span>
         <span class="faint lg" style="margin:0 14px">→</span>
-        <div class="card accent mono" style="text-align:center; padding:16px 24px">T5<br><span class="faint" style="font-size:14px">encoder–decoder</span></div>
+        <div class="card accent" style="text-align:center; padding:16px 24px">T5<br><span class="faint" style="font-size:16px">encoder–decoder</span></div>
         <span class="faint lg" style="margin:0 14px">→</span>
         <span class="tok out">2201</span><span class="faint">?</span>
       </div>
@@ -378,8 +399,8 @@ html.print-pdf .frame { height: 720px; }
     <h2><span class="step">4</span>Sample many futures, read off quantiles</h2>
     <div class="grow">
       <div class="grid g2" style="gap:48px">
-        <div><p class="mono faint sm">20 sampled continuations</p><div data-plot='{"n":48,"h":18,"seed":5,"samples":20,"divider":true}'></div></div>
-        <div class="fragment"><p class="mono faint sm">median + 10–90% band</p><div data-plot='{"n":48,"h":18,"seed":5,"forecast":true,"band":true,"divider":true}'></div></div>
+        <div><p class="faint sm">20 sampled continuations</p><div data-plot='{"n":48,"h":18,"seed":5,"samples":20,"divider":true}'></div></div>
+        <div class="fragment"><p class="faint sm">median + 10–90% band</p><div data-plot='{"n":48,"h":18,"seed":5,"forecast":true,"band":true,"divider":true}'></div></div>
       </div>
     </div>
     <p class="lg fragment mb">Undo the binning and the scaling → a <strong>probabilistic forecast</strong>, out of the box.</p>
@@ -395,7 +416,7 @@ html.print-pdf .frame { height: 720px; }
     <div class="grid g3 mt">
       <div class="card"><h3>Public datasets</h3><p>Energy, traffic, weather, retail, finance… a lot, but far from internet-scale.</p></div>
       <div class="card"><h3>TSMixup</h3><p>Mix random series from different datasets into new ones. Data augmentation.</p></div>
-      <div class="card accent"><h3>KernelSynth</h3><p>Make up series from scratch by combining Gaussian process kernels.</p></div>
+      <div class="card"><h3>KernelSynth</h3><p>Make up series from scratch by combining Gaussian process kernels.</p></div>
     </div>
     <div class="grow"><div data-viz="kernelsynth"></div></div>
   </div>
@@ -406,24 +427,18 @@ html.print-pdf .frame { height: 720px; }
 <section>
   <div class="frame">
     <p class="eyebrow">Try it yourself</p>
-    <h2>Zero-shot forecast in ~10 lines</h2>
-    <div class="grow">
-<pre><code class="language-python" data-trim data-noescape data-line-numbers>
+    <h2>Zero-shot forecast in one call</h2>
+    <div class="grow" style="margin-top:20px">
+<pre><code class="language-python" data-trim data-noescape>
 import pandas as pd
 from chronos import BaseChronosPipeline   # pip install chronos-forecasting
 
 pipeline = BaseChronosPipeline.from_pretrained("amazon/chronos-2", device_map="cpu")
+url = "https://autogluon.s3.us-west-2.amazonaws.com/datasets/timeseries/misc/AirPassengers.csv"
 
-df = pd.read_csv(
-    "https://autogluon.s3.us-west-2.amazonaws.com/datasets/timeseries/misc/AirPassengers.csv"
-)
 forecast = pipeline.predict_df(
-    df,
-    prediction_length=36,
-    quantile_levels=[0.1, 0.5, 0.9],
-    id_column="item_id",
-    timestamp_column="Month",
-    target="#Passengers",
+    pd.read_csv(url), prediction_length=36, quantile_levels=[0.1, 0.5, 0.9],
+    id_column="item_id", timestamp_column="Month", target="#Passengers",
 )
 </code></pre>
       <p class="lg mt">There's no <code>.fit()</code> and no feature engineering, and it runs on a laptop CPU.</p>
@@ -446,7 +461,7 @@ forecast = pipeline.predict_df(
 <section>
   <div class="frame">
     <p class="eyebrow">2024 → today</p>
-    <h2>What changed in two years</h2>
+    <h2>Two years later: many series, covariates, one pass</h2>
     <div class="grow">
       <table class="cmp">
         <thead><tr><th></th><th>Chronos (Mar 2024)</th><th>Chronos-2 (Oct 2025)</th></tr></thead>
@@ -459,7 +474,7 @@ forecast = pipeline.predict_df(
           <tr><td>Max context / recommended horizon</td><td>512 / 64</td><td class="new">8,192 / 1,024</td></tr>
         </tbody>
       </table>
-      <p class="lg" style="margin-top:28px">TimesFM-3, Timestral and TiRex-2 now also do <strong>multivariate + covariates + quantiles</strong>. Toto 2.0 is multivariate.</p>
+      <p class="lg" style="margin-top:28px">TimesFM-3, Timestral and TiRex-2 now also do <strong>multivariate + covariates + quantiles</strong>. Toto&nbsp;2.0 is multivariate.</p>
     </div>
     <p class="src">Chronos-2 model card, huggingface.co/amazon/chronos-2</p>
   </div>
@@ -472,7 +487,7 @@ forecast = pipeline.predict_df(
     <p class="eyebrow">Chronos-2 · patches</p>
     <h2>Patches instead of single values</h2>
     <div class="grow"><div data-viz="patches"></div></div>
-    <p class="lg fragment mb" data-fragment-index="2">Like reading words instead of letters: the same history needs far fewer tokens, so Chronos-2 can look back up to <strong>8,192 values</strong>.</p>
+    <p class="lg fragment mb" data-fragment-index="2">Like reading words instead of letters: the same history needs far fewer tokens, so <span style="white-space:nowrap">Chronos-2</span> can look back up to <strong>8,192 values</strong>.</p>
   </div>
   <aside class="notes">One token per patch, not per value. Click: future patches all filled in one pass. Patch length here is illustrative.</aside>
 </section>
@@ -481,16 +496,16 @@ forecast = pipeline.predict_df(
 <section>
   <div class="frame">
     <p class="eyebrow">Chronos-2 · inside</p>
-    <h2>Two kinds of attention</h2>
+    <h2>Chronos-2 looks along time and across series</h2>
     <div class="grow">
       <div class="grid g53">
         <div>
           <div data-viz="covariates"></div>
-          <p class="mono faint sm fragment" data-fragment-index="6" style="text-align:center; margin-top:10px">×12 layers</p>
+          <p class="faint sm fragment" data-fragment-index="6" style="text-align:center; margin-top:10px">×12 layers</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:16px; font-size:24px">
           <p><strong><span class="ctx">Time attention</span></strong> looks along one series, patch by patch, past and future.</p>
-          <p class="fragment" data-fragment-index="3"><strong><span class="fc">Group attention</span></strong> looks across the series at the same patch of time, so sales can see the planned price.</p>          <p class="fragment" data-fragment-index="7">Only the target gets a <strong><span style="color:#9f422e">forecast</span></strong>: quantiles from 1% to 99% for every step, in one pass.</p>
+          <p class="fragment" data-fragment-index="3"><strong><span class="plum">Group attention</span></strong> looks across the series at the same patch of time, so sales can see the planned price.</p>          <p class="fragment" data-fragment-index="7">Only the target gets a <strong><span class="fc">forecast</span></strong>: quantiles from 1% to 99% for every step, in one pass.</p>
         </div>
       </div>
     </div>
@@ -520,21 +535,13 @@ forecast = pipeline.predict_df(
   <aside class="notes">GIFT-Eval = Salesforce's leaderboard; #1 changes every few months. Toto 2.0: keeps improving up to 2.5B. Check licenses: TimesFM-3, Moirai 2.0 non-commercial; Timestral has a revenue cap.</aside>
 </section>
 
-<!-- 21 · Caveats -->
-<section>
+<!-- Part 4 -->
+<section class="dark">
   <div class="frame">
-    <p class="eyebrow">Before you use one</p>
-    <h2>A few caveats</h2>
-    <div class="grow">
-      <div class="grid g2">
-        <div class="card"><h3>Benchmarks ≠ your data</h3><p>Leaderboard rank may not transfer to your data. Evaluate on <em>your</em> series with a proper backtest.</p></div>
-        <div class="card"><h3>Keep the baselines</h3><p>Always compare against seasonal naive, ETS and your current model. Sometimes they win.</p></div>
-        <div class="card"><h3>Leakage</h3><p>Public benchmarks may overlap with pre-training data. Newer benchmarks like TIME use freshly collected data to avoid that overlap.</p></div>
-        <div class="card"><h3>Check the quantiles</h3><p>A band is only useful if it's calibrated. Measure coverage, not just MAPE.</p></div>
-      </div>
-    </div>
+    <p class="eyebrow">Part 4</p>
+    <h1>Reality check</h1>
+    <p class="mt">Does it beat the old workhorse?</p>
   </div>
-  <aside class="notes">Great default and baseline. Tuned LightGBM may still win.</aside>
 </section>
 
 <!-- 21a · Classical vs TSFM: setup -->
@@ -574,11 +581,11 @@ for name, model in models.items():
     <h2>Long history: a tie. Short history: ETS wins.</h2>
     <div class="grow">
       <div class="grid g2" style="gap:40px">
-        <div><p class="mono faint sm">730 days of history (last 56 shown)</p><div data-viz="cmp-weekly730"></div></div>
-        <div class="fragment"><p class="mono faint sm">only 14 days of history</p><div data-viz="cmp-weekly14"></div></div>
+        <div><p class="faint sm">730 days of history (last 56 shown)</p><div data-viz="cmp-weekly730"></div></div>
+        <div class="fragment"><p class="faint sm">only 14 days of history</p><div data-viz="cmp-weekly14"></div></div>
       </div>
     </div>
-    <p class="lg fragment mb">With two weeks of data, Chronos-2 <strong>flattens the weekly pattern</strong>. ETS keeps it and wins on all 10 seeds.</p>
+    <p class="lg fragment mb">Two weeks is less than one patch: Chronos-2 <strong>flattens the weekly pattern</strong>, ETS keeps it and wins all 10 seeds. <strong>Cold start isn't solved yet.</strong></p>
     <p class="src">MAE over the 28-day horizon, mean of 10 random seeds. Noise σ = 3, so ~2.4 is the best any model can do.</p>
   </div>
   <aside class="notes">2 years: tie at the noise floor. Click: 14 days, less than one 16-value patch. Chronos-2 damps the pattern; ETS wins every seed.</aside>
@@ -588,26 +595,26 @@ for name, model in models.items():
 <section>
   <div class="frame">
     <p class="eyebrow">Reality check · the bill</p>
-    <h2>Same accuracy, very different price tag</h2>
+    <h2>Long history: same accuracy, very different price tag</h2>
     <div class="grow">
       <div class="grid g2" style="gap:28px">
         <div class="card">
           <h3>Exponential smoothing</h3>
           <p class="meta">Holt-Winters, additive, period 7</p>
-          <p class="mono lg" style="color:var(--p-text); margin:10px 0 8px">10 numbers</p>
-          <p>Level, 7 weekday effects, 2 smoothing rates. You can read them: <span class="mono">Sat +13.6</span> (truth: +14), <span class="mono">Mon −8.6</span> (truth: −8).</p>
+          <p class="lg" style="color:var(--p-text); margin:10px 0 8px">10 numbers</p>
+          <p>Level, 7 weekday effects, 2 smoothing rates. You can read them: <span>Sat +13.6</span> (truth: +14), <span>Mon −8.6</span> (truth: −8).</p>
           <p style="margin-top:10px">Fits in milliseconds. Needs statsmodels, nothing else.</p>
         </div>
         <div class="card">
           <h3>Chronos-2</h3>
           <p class="meta">pre-trained transformer</p>
-          <p class="mono lg" style="color:var(--p-text); margin:10px 0 8px">120,000,000 numbers</p>
+          <p class="lg" style="color:var(--p-text); margin:10px 0 8px">120,000,000 numbers</p>
           <p>456 MB of weights to download, plus PyTorch. Our environment for this demo: 1.3 GB.</p>
           <p style="margin-top:10px">Why did it predict 109 for a Saturday that came in at 120? No parameter to point at.</p>
         </div>
       </div>
     </div>
-    <p class="statement fragment mb" style="font-size:34px">If you know the structure of your data, a 70-year-old model may be <span class="fc">just as good, or better</span>, and far cheaper to run, explain and ship.</p>
+    <p class="statement fragment mb" style="font-size:34px">If you know the structure of your data, a 70-year-old model may be <span class="mark">just as good, or better</span>, and far cheaper to run, explain and ship.</p>
   </div>
   <aside class="notes">Even when accuracy ties, ETS wins on everything else: 10 readable numbers vs 120M, no 0.5 GB weights. Weekday effects are fitted values; truth next to them.</aside>
 </section>
@@ -619,9 +626,9 @@ for name, model in models.items():
     <h2>But: a pattern you didn't tell ETS about</h2>
     <div class="grow">
       <div class="grid g53">
-        <div><p class="mono faint sm">weekly pattern + payday spike on the 1st · 730 days</p><div data-viz="cmp-payday730"></div></div>
+        <div><p class="faint sm">weekly pattern + payday spike on the 1st · 730 days</p><div data-viz="cmp-payday730"></div></div>
         <div style="display:flex; flex-direction:column; gap:18px">
-          <p>ETS only knows the period you gave it: <span class="mono">sp=7</span>. The monthly spike is <strong>invisible</strong> to it.</p>
+          <p>ETS only knows the period you gave it: <span>sp=7</span>. The monthly spike is <strong>invisible</strong> to it.</p>
           <p class="fragment">Chronos-2 finds it in the history on its own, <strong>without being told</strong>.</p>
           <p class="fragment sm">Could you fix ETS with a monthly feature? Sure, if you know the spike is there. With 1,000 series, you won't check them all.</p>
         </div>
@@ -632,19 +639,51 @@ for name, model in models.items():
   <aside class="notes">Add a payday spike. ETS with sp=7 can't see it; Chronos-2 finds it. Wins every seed. "Right spec would fix ETS": yes, if you know the spec.</aside>
 </section>
 
+<!-- 21 · Caveats -->
+<section>
+  <div class="frame">
+    <p class="eyebrow">Reality check · before you ship</p>
+    <h2>Leaderboards don't know your data</h2>
+    <div class="grow">
+      <div class="grid g2">
+        <div class="card"><h3>Benchmarks ≠ your data</h3><p>Rank may not transfer. Backtest on <em>your</em> series.</p></div>
+        <div class="card"><h3>Keep the baselines</h3><p>Seasonal naive, ETS, your current model. You just saw one win.</p></div>
+        <div class="card"><h3>Leakage</h3><p>Benchmarks may overlap with pre-training data. Newer ones like TIME use fresh data.</p></div>
+        <div class="card"><h3>Check the quantiles</h3><p>A band only helps if it's calibrated. Measure coverage, not just MAE.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Great default and baseline. Tuned LightGBM may still win.</aside>
+</section>
+
 <!-- 22 · Takeaways -->
 <section>
   <div class="frame">
-    <h2>Takeaways</h2>
+    <p class="eyebrow">Takeaways</p>
+    <h2>A strong default, not a free win</h2>
     <div class="grow" style="gap:20px; font-size:28px">
       <p><span class="step">1</span>A TSFM is an LLM for numbers: <span class="ctx">context</span> in, <span class="fc">continuation</span> out, zero-shot.</p>
       <p><span class="step">2</span>Bolting a text LLM onto time series mostly didn't pay off; today's leaders are pre-trained on time series.</p>
       <p><span class="step">3</span>Chronos showed it with plain T5 plus scaling and binning.</p>
       <p><span class="step">4</span>Today: multivariate, covariates and quantiles in one forward pass.</p>
-      <p><span class="step">5</span>Use one as your new baseline, keep ETS next to it, and still backtest.</p>
+      <p><span class="step">5</span>Use one as your new baseline, keep ETS next to it, and backtest both, above all on short histories.</p>
     </div>
-    <p class="statement" style="font-size:34px">Thanks. Questions? <span class="mono faint" style="font-size:16px; font-weight:400; margin-left:16px">Dr. Robert Kübler</span></p>
   </div>
+  <aside class="notes">Five lines to remember. Short histories are where the classic models still win.</aside>
+</section>
+
+<!-- 23 · Thanks -->
+<section class="dark">
+  <div class="frame">
+    <h1>Thanks. Questions?</h1>
+    <p class="mt" style="font-size:26px">Dr. Robert Kübler</p>
+    <div class="contact">
+      <a href="https://robert-kuebler.de/"><img src="data:image/png;base64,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" alt="QR code for robert-kuebler.de"><span>robert-kuebler.de</span></a>
+      <a href="https://www.linkedin.com/in/robert-kuebler/"><img src="data:image/png;base64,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" alt="QR code for LinkedIn"><span>LinkedIn</span></a>
+    </div>
+    <p class="src" style="margin-top:36px">Slides to read without me: robert-kuebler.de/presentations/tsfm-intro.html?read</p>
+  </div>
+  <aside class="notes">Point to the QR codes; the ?read link shows every build step at once.</aside>
 </section>
 
 </div></div>
@@ -694,7 +733,7 @@ const txt = (x, y, s, o = {}) => el('text', { x, y, 'font-size': o.size || 14, '
 function plotInner(o) {
   o = Object.assign({ n: 60, h: 18, seed: 3, w: 600, hgt: 240, forecast: false, band: false, samples: 0, dimContext: false,
     axis: true, yTicks: false, scaled: false, bins: 0, tokens: 0, divider: false, sw: 2.5 }, o);
-  const pad = { l: 44, r: 14, t: 26, b: 22 };
+  const pad = { l: o.bins ? 66 : 52, r: 14, t: 26, b: 22 };
   const ctx0 = makeSeries(o.n, o.seed);
   const paths0 = makeSamples(o.n, o.h, 40, o.seed + 8);
   const scale = o.scaled ? ctx0.reduce((a, b) => a + Math.abs(b), 0) / ctx0.length : 1;
@@ -712,10 +751,15 @@ function plotInner(o) {
   const join = arr => [c[o.n - 1], ...arr];
   let s = '';
   if (o.axis) s += `<g stroke="${C.ink}" stroke-width="1.2"><line x1="${pad.l}" y1="${pad.t - 6}" x2="${pad.l}" y2="${o.hgt - pad.b}"/><line x1="${pad.l}" y1="${o.hgt - pad.b}" x2="${o.w - pad.r}" y2="${o.hgt - pad.b}"/></g>`;
-  if (o.yTicks) for (let k = 0; k <= 3; k++) { const t = A + (B - A) * k / 3; s += txt(pad.l - 8, y(t) + 4, o.scaled ? t.toFixed(2) : Math.round(t), { size: 12, fill: C.faint, font: TEXT, anchor: 'end' }); }
+  if (o.yTicks) for (let k = 0; k <= 3; k++) { const t = A + (B - A) * k / 3; s += txt(pad.l - 8, y(t) + 6, o.scaled ? t.toFixed(2) : Math.round(t), { size: 19, fill: C.faint, font: TEXT, anchor: 'end' }); }
   let binW = 0;
-  if (o.bins) { binW = (B - A) / o.bins; for (let i = 0; i <= o.bins; i++) { const b = A + binW * i; s += `<line x1="${pad.l}" x2="${o.w - pad.r}" y1="${y(b)}" y2="${y(b)}" stroke="${C.border}" stroke-width="1"/>`; } }
-  if (o.divider) s += `<line x1="${x(o.n - 1)}" x2="${x(o.n - 1)}" y1="${pad.t - 6}" y2="${o.hgt - pad.b}" stroke="${C.border}" stroke-dasharray="4 4" stroke-width="1.5"/>`;
+  if (o.bins) { binW = (B - A) / o.bins; for (let i = 0; i <= o.bins; i++) { const b = A + binW * i; s += `<line x1="${pad.l}" x2="${o.w - pad.r}" y1="${y(b)}" y2="${y(b)}" stroke="${C.border}" stroke-width="1"/>`; }
+    // Label every other bin with its Chronos token id
+    s += txt(pad.l - 8, pad.t - 10, 'token id', { size: 15, fill: C.faint, anchor: 'end' });
+    for (let k = 0; k < o.bins; k += 2) { const cv = A + (k + 0.5) * binW; s += txt(pad.l - 8, y(cv) + 5, Math.min(4095, Math.round(((cv + 15) / 30) * 4092) + 3), { size: 15, fill: C.faint, anchor: 'end' }); }
+  }
+  // "today" marker in Marigold
+  if (o.divider) s += `<line x1="${x(o.n - 1)}" x2="${x(o.n - 1)}" y1="${pad.t - 6}" y2="${o.hgt - pad.b}" stroke="#ed952e" stroke-dasharray="5 4" stroke-width="2.2"/>`;
   if (o.band) {
     const L = join(lo), H = join(hi);
     const d = H.map((v, i) => `${i ? 'L' : 'M'}${x(i + o.n - 1).toFixed(1)},${y(v).toFixed(1)}`).join('') +
@@ -724,7 +768,7 @@ function plotInner(o) {
   }
   P.slice(0, o.samples).forEach(p => (s += `<path d="${line(join(p), o.n - 1)}" fill="none" stroke="${C.fc}" stroke-width="1.2" opacity="0.35"/>`));
   if (o.forecast) s += `<path d="${line(join(md), o.n - 1)}" fill="none" stroke="${C.fc}" stroke-width="${o.sw}" stroke-dasharray="7 5" stroke-linecap="round"/>`;
-  s += `<path d="${line(c)}" fill="none" stroke="${o.dimContext ? '#adcbe8' : C.ctx}" stroke-width="${o.sw}" stroke-linejoin="round" stroke-linecap="round" opacity="${o.bins && o.tokens ? 0.35 : 1}"/>`;
+  s += `<path d="${line(c)}" fill="none" stroke="${o.dimContext ? '#adcbe8' : C.ctx}" stroke-width="${o.sw}" stroke-linejoin="round" stroke-linecap="round" opacity="${o.bins && o.tokens ? 0.6 : 1}"/>`;
   if (o.tokens) {
     for (let i = o.n - o.tokens; i < o.n; i++) {
       const v = c[i];
@@ -732,7 +776,9 @@ function plotInner(o) {
       const sv = o.bins ? A + (k + 0.5) * binW : v;
       const id = Math.min(4095, Math.round(((v + 15) / 30) * 4092) + 3); // Chronos: PAD=0, EOS=1, value tokens on [-15, 15]
       if (o.bins) s += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(v)}" y2="${y(sv)}" stroke="${C.fc}" stroke-width="1"/>`;
-      s += `<circle cx="${x(i)}" cy="${y(sv)}" r="4" fill="${C.fc}"/>` + txt(x(i), y(sv) - 10, id, { size: 11, font: TEXT, anchor: 'middle' });
+      // Label placement: left of the dot on a rise, above it otherwise, below on the last point
+      const pos = i === o.n - 1 ? [x(i), y(sv) + 26, 'middle'] : c[i + 1] > c[i - 1] ? [x(i) - 10, y(sv) + 6, 'end'] : [x(i), y(sv) - 12, 'middle'];
+      s += `<circle cx="${x(i)}" cy="${y(sv)}" r="4" fill="${C.fc}"/>` + txt(pos[0], pos[1], id, { size: 16, weight: 600, font: TEXT, anchor: pos[2] });
     }
   }
   return s;
@@ -744,24 +790,24 @@ const nested = (x, y, w, h, o) => `<svg x="${x}" y="${y}" width="${w}" height="$
 function analogy() {
   const arrow = (x1, y) => `<line x1="${x1}" y1="${y}" x2="${x1 + 32}" y2="${y}" stroke="${C.faint}" stroke-width="2.5" marker-end="url(#arr)"/>`;
   const model = (y, label) => `<rect x="440" y="${y}" width="140" height="72" rx="14" fill="${C.surface}" stroke="${C.ink}" stroke-width="2"/>` +
-    txt(510, y + 30, 'pre-trained', { size: 16, weight: 700, font: SANS, anchor: 'middle' }) + txt(510, y + 52, label, { size: 16, weight: 700, font: SANS, anchor: 'middle' });
+    txt(510, y + 30, 'pre-trained', { size: 18, weight: 700, font: SANS, anchor: 'middle' }) + txt(510, y + 52, label, { size: 18, weight: 700, font: SANS, anchor: 'middle' });
   let s = `<svg viewBox="0 0 960 440"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${C.faint}"/></marker></defs>`;
-  s += txt(245, 18, 'INPUT', { size: 15, weight: 600, font: SANS, fill: C.faint, anchor: 'middle', ls: 1.5 }) +
-       txt(510, 18, 'MODEL', { size: 15, weight: 600, font: SANS, fill: C.faint, anchor: 'middle', ls: 1.5 }) +
-       txt(790, 18, 'OUTPUT', { size: 15, weight: 600, font: SANS, fill: C.faint, anchor: 'middle', ls: 1.5 });
+  s += txt(245, 20, 'Input', { size: 19, weight: 600, font: SANS, fill: C.faint, anchor: 'middle' }) +
+       txt(510, 20, 'Model', { size: 19, weight: 600, font: SANS, fill: C.faint, anchor: 'middle' }) +
+       txt(790, 20, 'Output', { size: 19, weight: 600, font: SANS, fill: C.faint, anchor: 'middle' });
   // LLM row
-  s += txt(0, 118, 'LLM', { size: 26, weight: 700, font: SANS }) + txt(0, 140, 'text', { size: 13, font: TEXT, fill: C.faint });
-  s += txt(100, 72, 'prompt', { size: 14, weight: 700, font: SANS, fill: C.ctx });
-  ['Once', 'upon', 'a'].forEach((w, i) => { s += `<rect x="${100 + i * 98}" y="84" width="88" height="48" rx="10" fill="${C.ctxFill}" stroke="${C.ctx}" stroke-width="2"/>` + txt(144 + i * 98, 114, w, { size: 17, anchor: 'middle' }); });
+  s += txt(0, 118, 'LLM', { size: 26, weight: 700, font: SANS }) + txt(0, 146, 'text', { size: 18, font: TEXT, fill: C.faint });
+  s += txt(100, 72, 'prompt', { size: 19, weight: 700, font: SANS, fill: C.ctx });
+  ['Once', 'upon', 'a'].forEach((w, i) => { s += `<rect x="${100 + i * 98}" y="84" width="88" height="48" rx="10" fill="${C.ctxFill}" stroke="${C.ctx}" stroke-width="2"/>` + txt(144 + i * 98, 114, w, { size: 20, anchor: 'middle' }); });
   s += arrow(400, 108) + model(72, 'LLM') + arrow(588, 108);
-  s += txt(630, 72, 'continuation', { size: 14, weight: 700, font: SANS, fill: C.fc });
-  ['time', 'there', 'was'].forEach((w, i) => { s += `<rect x="${630 + i * 108}" y="84" width="98" height="48" rx="10" fill="none" stroke="${C.fc}" stroke-width="2" stroke-dasharray="6 5"/>` + txt(679 + i * 108, 114, w, { size: 17, anchor: 'middle', italic: true }); });
+  s += txt(630, 72, 'continuation', { size: 19, weight: 700, font: SANS, fill: C.fc });
+  ['time', 'there', 'was'].forEach((w, i) => { s += `<rect x="${630 + i * 108}" y="84" width="98" height="48" rx="10" fill="none" stroke="${C.fc}" stroke-width="2" stroke-dasharray="6 5"/>` + txt(679 + i * 108, 114, w, { size: 20, anchor: 'middle', italic: true }); });
   // TSFM row (fragment)
   s += `<g class="fragment" data-fragment-index="1"><line x1="0" y1="200" x2="960" y2="200" stroke="${C.border}" stroke-width="1.5"/>`;
-  s += txt(0, 338, 'TSFM', { size: 26, weight: 700, font: SANS }) + txt(0, 360, 'numbers', { size: 13, font: TEXT, fill: C.faint });
-  s += txt(100, 236, 'context', { size: 14, weight: 700, font: SANS, fill: C.ctx }) + nested(80, 240, 310, 170, { n: 48, seed: 5 });
+  s += txt(0, 338, 'TSFM', { size: 26, weight: 700, font: SANS }) + txt(0, 366, 'numbers', { size: 18, font: TEXT, fill: C.faint });
+  s += txt(100, 236, 'context', { size: 19, weight: 700, font: SANS, fill: C.ctx }) + nested(80, 240, 310, 170, { n: 48, seed: 5 });
   s += arrow(400, 328) + model(292, 'TSFM') + arrow(588, 328);
-  s += txt(630, 236, 'continuation', { size: 14, weight: 700, font: SANS, fill: C.fc }) + nested(610, 240, 350, 170, { n: 48, h: 14, seed: 5, forecast: true, band: true, dimContext: true });
+  s += txt(630, 236, 'continuation', { size: 19, weight: 700, font: SANS, fill: C.fc }) + nested(610, 240, 350, 170, { n: 48, h: 14, seed: 5, forecast: true, band: true, dimContext: true });
   return s + '</g></svg>';
 }
 
@@ -769,15 +815,16 @@ function analogy() {
 function timeline() {
   const X0 = 2022.5, X1 = 2027, L = 150, R = 950, laneA = 105, laneB = 285, axisY = 400;
   const x = t => L + ((t - X0) / (X1 - X0)) * (R - L);
-  const ly = (base, it) => base + it.side * (24 + it.lvl * 27) + (it.side > 0 ? 5 : 0);
-  // Each label links to its paper (or, where there is none, the release post / model card).
+  const ly = (base, it) => base + it.side * (26 + it.lvl * 30) + (it.side > 0 ? 8 : 0);
+  // Each label links to its paper (or, where there is none, the release post).
+  // Releases in the same weeks are spread a little so their dots stay apart.
   const ax = id => `https://arxiv.org/abs/${id}`;
   const A = [
     { t: 2022.75, label: 'PromptCast', url: ax('2210.08964'), side: -1, lvl: 0 }, { t: 2023.12, label: 'GPT4TS', url: ax('2302.11939'), side: 1, lvl: 0 },
-    { t: 2023.78, label: 'LLMTime', url: ax('2310.07820'), side: -1, lvl: 0, hi: 1 }, { t: 2023.8, label: 'Time-LLM', url: ax('2310.01728'), side: 1, lvl: 0 },
+    { t: 2023.8, label: 'LLMTime', url: ax('2310.07820'), side: -1, lvl: 0, hi: 1 }, { t: 2023.72, label: 'Time-LLM', url: ax('2310.01728'), side: 1, lvl: 0 },
   ];
   const Bn = [
-    { t: 2023.78, label: 'TimeGPT-1', url: ax('2310.03589'), side: -1, lvl: 0, dx: -52 }, { t: 2023.83, label: 'TimesFM', url: ax('2310.10688'), side: -1, lvl: 1, dx: 12 },
+    { t: 2023.72, label: 'TimeGPT-1', url: ax('2310.03589'), side: -1, lvl: 0, dx: -46 }, { t: 2023.88, label: 'TimesFM', url: ax('2310.10688'), side: -1, lvl: 1, dx: 12 },
     { t: 2023.8, label: 'Lag-Llama', url: ax('2310.08278'), side: 1, lvl: 0, dx: -30 }, { t: 2024.12, label: 'Moirai', url: ax('2402.02592'), side: 1, lvl: 1, dx: 8 },
     { t: 2024.2, label: 'Chronos', url: ax('2403.07815'), side: -1, lvl: 0, dx: 30, hi: 1 },
     { t: 2024.91, label: 'Chronos-Bolt', url: 'https://aws.amazon.com/blogs/machine-learning/fast-and-accurate-zero-shot-forecasting-with-chronos-bolt-and-autogluon/', side: 1, lvl: 0 },
@@ -789,29 +836,29 @@ function timeline() {
     { t: 2026.66, label: 'TimesFM-3', url: 'https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/', side: 1, lvl: 0, dx: 16 },
     { t: 2026.79, label: 'Timestral', url: 'https://mistral.ai/news/timestral/', side: -1, lvl: 1 },
   ];
-  const link = (url, inner) => `<a href="${url}" target="_blank" rel="noopener">${inner}</a>`;
+  const link = (url, inner) => `<a href="${url}">${inner}</a>`;
   const label = (it, xx, yy, fill) => {
     const parts = it.parts || [[it.label, it.url]];
     const inner = parts.map(([s, u]) => link(u, `<tspan>${s}</tspan>`)).join('<tspan> · </tspan>');
-    return el('text', { x: xx, y: yy, 'font-size': 14, 'font-weight': it.hi ? 700 : 400, 'font-family': TEXT, fill, 'text-anchor': 'middle' }, inner);
+    return el('text', { x: xx, y: yy, 'font-size': 15, 'font-weight': it.hi ? 700 : 400, 'font-family': TEXT, fill, 'text-anchor': 'middle' }, inner);
   };
   const lane = (items, base, lineCol, leaderCol, dotFill, textCol) => items.map(it => {
     const lx = x(it.t) + (it.dx || 0), yy = ly(base, it);
-    return `<line x1="${x(it.t)}" x2="${lx}" y1="${base}" y2="${yy - (it.side < 0 ? -4 : 14)}" stroke="${leaderCol}" stroke-width="1"/>` +
+    return `<line x1="${x(it.t)}" x2="${lx}" y1="${base}" y2="${yy - (it.side < 0 ? -4 : 16)}" stroke="${leaderCol}" stroke-width="1"/>` +
       `<circle cx="${x(it.t)}" cy="${base}" r="6" fill="${it.hi ? dotFill : C.bg}" stroke="${lineCol}" stroke-width="2.5"/>` +
       label(it, lx, yy, textCol);
   }).join('');
-  const kx = x(2024.47);
+  const kx = x(2024.47), BAD = '#9f422e';
   let s = `<svg viewBox="0 0 960 430">`;
   s += `<line x1="${L}" x2="${R}" y1="${axisY}" y2="${axisY}" stroke="${C.ink}" stroke-width="1.5"/>`;
-  [2023, 2024, 2025, 2026].forEach(yr => { s += `<line x1="${x(yr)}" x2="${x(yr)}" y1="30" y2="${axisY + 6}" stroke="${C.border}"/>` + txt(x(yr), axisY + 24, yr, { size: 15, font: TEXT, fill: C.muted, anchor: 'middle' }); });
-  s += txt(0, laneA - 4, 'Repurpose', { size: 16, weight: 700, font: SANS, fill: C.muted }) + txt(0, laneA + 16, 'an LLM', { size: 16, weight: 700, font: SANS, fill: C.muted });
-  s += txt(0, laneB - 4, 'Pre-train on', { size: 16, weight: 700, font: SANS, fill: C.fc }) + txt(0, laneB + 16, 'time series', { size: 16, weight: 700, font: SANS, fill: C.fc });
+  [2023, 2024, 2025, 2026].forEach(yr => { s += `<line x1="${x(yr)}" x2="${x(yr)}" y1="30" y2="${axisY + 6}" stroke="${C.border}"/>` + txt(x(yr), axisY + 26, yr, { size: 17, font: TEXT, fill: C.muted, anchor: 'middle' }); });
+  s += txt(0, laneA - 4, 'Repurpose', { size: 18, weight: 700, font: SANS, fill: C.muted }) + txt(0, laneA + 18, 'an LLM', { size: 18, weight: 700, font: SANS, fill: C.muted });
+  s += txt(0, laneB - 4, 'Pre-train on', { size: 18, weight: 700, font: SANS, fill: C.fc }) + txt(0, laneB + 18, 'time series', { size: 18, weight: 700, font: SANS, fill: C.fc });
   s += `<g class="fragment" data-fragment-index="0"><line x1="${x(2022.6)}" x2="${kx}" y1="${laneA}" y2="${laneA}" stroke="${C.faint}" stroke-width="3"/>${lane(A, laneA, C.faint, C.faint, C.faint, C.muted)}</g>`;
-  s += `<g class="fragment" data-fragment-index="1"><g transform="translate(${kx},${laneA})" stroke="${C.fc}" stroke-width="4" stroke-linecap="round"><line x1="-10" y1="-10" x2="10" y2="10"/><line x1="-10" y1="10" x2="10" y2="-10"/></g>` +
-    txt(kx + 20, laneA - 6, '"remove the LLM:', { size: 14, weight: 700, font: SANS, fill: C.fc }) + txt(kx + 20, laneA + 14, 'same or better"', { size: 14, weight: 700, font: SANS, fill: C.fc }) +
-    link(ax('2406.16964'), txt(kx + 20, laneA + 34, 'Tan et al., NeurIPS 2024', { size: 12, font: TEXT, fill: C.faint })) + '</g>';
-  s += `<g class="fragment" data-fragment-index="2"><line x1="${x(2023.7)}" x2="${R}" y1="${laneB}" y2="${laneB}" stroke="${C.fc}" stroke-width="3"/>${lane(Bn, laneB, C.fc, C.faint, C.fc, C.ink)}</g>`;
+  s += `<g class="fragment" data-fragment-index="1"><g transform="translate(${kx},${laneA})" stroke="${BAD}" stroke-width="4" stroke-linecap="round"><line x1="-10" y1="-10" x2="10" y2="10"/><line x1="-10" y1="10" x2="10" y2="-10"/></g>` +
+    txt(kx + 22, laneA - 6, '"remove the LLM:', { size: 17, weight: 700, font: SANS, fill: C.ink }) + txt(kx + 22, laneA + 16, 'same or better"', { size: 17, weight: 700, font: SANS, fill: C.ink }) +
+    link(ax('2406.16964'), txt(kx + 22, laneA + 38, 'Tan et al., NeurIPS 2024', { size: 15, font: TEXT, fill: C.faint })) + '</g>';
+  s += `<g class="fragment" data-fragment-index="2"><line x1="${x(2023.7)}" x2="${R}" y1="${laneB}" y2="${laneB}" stroke="${C.fc}" stroke-width="3"/>${lane(Bn, laneB, C.fc, C.faint, C.fc, C.ink)}` + '</g>';
   return s + '</svg>';
 }
 
@@ -831,7 +878,7 @@ function kernelSynth() {
   let s = `<svg viewBox="0 0 960 200">`;
   parts.forEach(([name, d], i) => {
     s += `<g transform="translate(${i * 200},40)"><rect x="-10" y="-12" width="170" height="94" rx="10" fill="${C.surface}" stroke="${C.border}"/>` +
-      `<path d="${d}" fill="none" stroke="${C.ctx}" stroke-width="2.2"/>` + txt(75, 112, name, { size: 15, font: TEXT, fill: C.muted, anchor: 'middle' }) +
+      `<path d="${d}" fill="none" stroke="${C.ctx}" stroke-width="2.2"/>` + txt(75, 114, name, { size: 17, font: TEXT, fill: C.muted, anchor: 'middle' }) +
       (i < 2 ? txt(180, 42, ['+', '×'][i], { size: 26, weight: 700, font: SANS, fill: C.faint, anchor: 'middle' }) : '') + '</g>';
   });
   s += txt(625, 92, '→', { size: 30, fill: C.faint, anchor: 'middle' });
@@ -848,7 +895,7 @@ function patches() {
   const py = (val, top, h) => top + h - ((val - mn) / (mx - mn)) * h;
   const series = (top, h) => `<path d="${v.map((val, i) => `${i ? 'L' : 'M'}${px(i).toFixed(1)},${py(val, top, h).toFixed(1)}`).join('')}" fill="none" stroke="${C.ctx}" stroke-width="2.5" stroke-linejoin="round"/>` +
     v.map((val, i) => `<circle cx="${px(i)}" cy="${py(val, top, h)}" r="3.2" fill="${C.ctx}"/>`).join('');
-  const rowLabel = (y, name, sub) => txt(0, y, name, { size: 20, weight: 700, font: SANS }) + txt(0, y + 20, sub, { size: 13, font: TEXT, fill: C.faint });
+  const rowLabel = (y, name, sub) => txt(0, y, name, { size: 20, weight: 700, font: SANS }) + txt(0, y + 22, sub, { size: 16, font: TEXT, fill: C.faint });
   let s = `<svg viewBox="0 0 960 360">`;
   // Chronos: one token per value
   s += rowLabel(70, 'Chronos', '1 value = 1 token') + series(20, 70);
@@ -859,7 +906,7 @@ function patches() {
   for (let k = 0; k < N / P; k++) s += `<rect x="${X0 + k * P * dx + 3}" y="188" width="${P * dx - 6}" height="92" rx="10" fill="${k % 2 ? C.surface : C.ctxFill}" stroke="${C.border}"/>`;
   s += series(198, 70);
   for (let k = 0; k < N / P; k++) s += `<rect x="${X0 + k * P * dx + 3}" y="292" width="${P * dx - 6}" height="30" rx="7" fill="${C.ctxFill}" stroke="${C.ctx}" stroke-width="2"/>` +
-    txt(X0 + k * P * dx + P * dx / 2, 312, `patch ${k + 1}`, { size: 14, font: TEXT, anchor: 'middle' });
+    txt(X0 + k * P * dx + P * dx / 2, 312, `patch ${k + 1}`, { size: 15, font: TEXT, anchor: 'middle' });
   s += txt(X0 + 2 * P * dx, 346, `${N / P} tokens`, { size: 16, weight: 600, font: TEXT, fill: C.ctx, anchor: 'middle' }) + '</g>';
   // Future patches, filled in one pass (fragment 1)
   const fx = X0 + N * dx + 18;
@@ -875,10 +922,10 @@ function patches() {
 }
 
 /* Chronos-2 inside. Fragments: 0 time-attention box, 1–2 box moves down a row, 3 group text (HTML),
-   4 group box on the first column, 5 it slides to the last column, 6 "×12 layers" caption (HTML), 7 forecast.
+   4 group box on the first column, 5 it slides to the last column (Plum), 6 "×12 layers" caption (HTML), 7 forecast.
    Moves are driven by covStep() from the visible fragments. */
-// Forecast colour on this slide only: green is taken by group attention here.
-const FC2 = '#9f422e', FC2_FILL = '#ffe7e1';
+// Deck-wide key: forecast Evergreen, group attention Plum.
+const FC2 = C.fc, FC2_FILL = C.fcFill, PLUM = '#864a81';
 function covariates() {
   // Each cell is a patch of P values, drawn as a mini-curve. Every row has its own y-scale.
   const P = 8, r7 = rng(7);
@@ -900,9 +947,9 @@ function covariates() {
   const cy = i => Y0 + i * (rh + rgap);
   let s = `<svg id="cov-svg" viewBox="0 0 620 310"><defs>` +
     `<marker id="cva" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.ctx}"/></marker>` +
-    `<marker id="cvb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.fc}"/></marker></defs>`;
-  s += txt(cx(0) + (nC * (cw + gap) - gap) / 2, 24, 'past', { size: 14, font: TEXT, fill: C.faint, anchor: 'middle' });
-  s += txt(cx(nC) + (nF * (cw + gap) - gap) / 2, 24, 'future', { size: 14, font: TEXT, fill: C.faint, anchor: 'middle' });
+    `<marker id="cvb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${PLUM}"/></marker></defs>`;
+  s += txt(cx(0) + (nC * (cw + gap) - gap) / 2, 24, 'past', { size: 16, font: TEXT, fill: C.faint, anchor: 'middle' });
+  s += txt(cx(nC) + (nF * (cw + gap) - gap) / 2, 24, 'future', { size: 16, font: TEXT, fill: C.faint, anchor: 'middle' });
   // Time attention: along the sales row (above it, so the mask row stays free)
   const tRight = cx(nC + nF - 1) + cw;
   const tArrow = `<line x1="${cx(0) + 4}" x2="${tRight - 4}" y1="${Y0 - 14}" y2="${Y0 - 14}" stroke="${C.ctx}" stroke-width="2.5" marker-start="url(#cva)" marker-end="url(#cva)"/>`;
@@ -911,7 +958,7 @@ function covariates() {
   let fcs = '';
   rows.forEach((r, i) => {
     const y = cy(i);
-    s += txt(0, y + 24, r.name, { size: 16, weight: 700, font: SANS }) + txt(0, y + 42, r.role, { size: 13, font: TEXT, fill: C.faint });
+    s += txt(0, y + 24, r.name, { size: 16, weight: 700, font: SANS }) + txt(0, y + 44, r.role, { size: 16, font: TEXT, fill: C.faint });
     const mn = Math.min(...r.rng), mx = Math.max(...r.rng), m = (mx - mn) * 0.08;
     const py = v => (y + rh - 9 - ((v - mn + m) / (mx - mn + 2 * m)) * (rh - 18)).toFixed(1);
     for (let j = 0; j < nC + nF; j++) {
@@ -932,10 +979,10 @@ function covariates() {
     }
   });
   // Time attention box: appears on row 1, moves to rows 2 and 3
-  s += `<g class="fragment" data-fragment-index="0">${tArrow}<g id="cov-time" data-dy="${rh + rgap}" style="transition: transform .6s ease"><rect x="${cx(0) - 5}" y="${Y0 - 5}" width="${tRight - cx(0) + 10}" height="${rh + 10}" rx="11" fill="none" stroke="${C.ctx}" stroke-width="2.5"/></g></g>`;
+  s += `<g class="fragment" data-fragment-index="0">${tArrow}<g id="cov-time" data-dy="${rh + rgap}" style="transition: transform .6s cubic-bezier(0.16, 1, 0.3, 1)"><rect x="${cx(0) - 5}" y="${Y0 - 5}" width="${tRight - cx(0) + 10}" height="${rh + 10}" rx="11" fill="none" stroke="${C.ctx}" stroke-width="2.5"/></g></g>`;
   s += '<g class="fragment" data-fragment-index="1"></g><g class="fragment" data-fragment-index="2"></g>';
-  // Group attention box: appears on the first column, slides slowly to the last
-  s += `<g class="fragment" data-fragment-index="4"><g id="cov-group" data-dx="${cx(nC + nF - 1) - cx(0)}" style="transition: transform 4s ease-in-out"><rect x="${cx(0) - 3}" y="${Y0 - 5}" width="${cw + 6}" height="${cy(2) + rh + 10 - Y0}" rx="11" fill="none" stroke="${C.fc}" stroke-width="2.5"/></g></g>`;
+  // Group attention box: appears on the first column, slides to the last
+  s += `<g class="fragment" data-fragment-index="4"><g id="cov-group" data-dx="${cx(nC + nF - 1) - cx(0)}" style="transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1)"><rect x="${cx(0) - 3}" y="${Y0 - 5}" width="${cw + 6}" height="${cy(2) + rh + 10 - Y0}" rx="11" fill="none" stroke="${PLUM}" stroke-width="2.5"/></g></g>`;
   s += '<g class="fragment" data-fragment-index="5"></g>';
   s += `<g class="fragment" data-fragment-index="7">${fcs}</g>`;
   return s + '</svg>';
@@ -943,42 +990,88 @@ function covariates() {
 
 /* Classical vs TSFM: real sktime results (synthetic data, see notes). Rounded to 1 decimal. */
 const CMP = {"weekly730":{"hist":730,"y":[106.4,106.9,112.4,124.6,105.4,101.9,99.2,105.6,102.7,118.5,122.8,112.3,97.5,100.6,106.5,97.8,110.8,125.1,109.4,102.9,101.1,105.7,103.8,109.9,116.9,106.3,98.4,100.1,93.4,100,112.4,122.9,106.3,97.4,95.1,110.1,102.7,119.1,126.7,108.8,98.3,102.4,100.5,106.8,114,123.6,110.9,105.2,100.8,107.1,103.6,111.3,120.1,105.1,102.9,104.8],"test":[107.8,105.9,114.8,120.3,104.5,101.3,102.8,100.7,107.8,108.8,121.5,106.1,98.4,98.7,106.9,107.7,117.6,122.4,104.1,98.9,98.4,105.3,109.6,114.9,120.2,106.9,100.6,97.6],"ets":[103.7,105.5,113.8,122,107.6,99.9,102.1,103.7,105.5,113.8,122,107.6,99.9,102.1,103.7,105.5,113.8,122,107.6,99.9,102.1,103.7,105.5,113.8,122,107.6,99.9,102.1],"chronos":[103.6,105.7,113.8,122.6,107.4,99.7,102.1,103.8,105.5,114.1,122.5,107.8,99.8,102.1,103.7,105.7,114.1,123.3,107.9,99.6,101.9,103.8,105.8,114.3,122.9,107.5,99.9,102.1],"mae_ets":2.16,"mae_chronos":2.19,"wins_ets":7},"weekly14":{"hist":14,"y":[100.5,106.8,114,123.6,110.9,105.2,100.8,107.1,103.6,111.3,120.1,105.1,102.9,104.8],"test":[107.8,105.9,114.8,120.3,104.5,101.3,102.8,100.7,107.8,108.8,121.5,106.1,98.4,98.7,106.9,107.7,117.6,122.4,104.1,98.9,98.4,105.3,109.6,114.9,120.2,106.9,100.6,97.6],"ets":[103.8,105.2,112.7,121.9,108,104.1,102.8,103.8,105.2,112.7,121.9,108,104.1,102.8,103.8,105.2,112.7,121.9,108,104.1,102.8,103.8,105.2,112.7,121.9,108,104.1,102.8],"chronos":[106.2,107.2,108.4,108.7,106.7,104.9,105.1,106.2,107.4,108.6,109.1,106.7,105.5,105.8,106.8,107.8,108.7,108.4,106.8,105.7,105.5,106.7,107.9,108.5,108.1,106.7,105.8,105.7],"mae_ets":2.91,"mae_chronos":4.56,"wins_ets":10},"payday730":{"hist":730,"y":[114.5,111.8,115.4,126.4,106.5,102.6,99.6,105.8,102.8,118.6,122.8,112.3,97.6,100.6,106.5,97.8,110.8,125.1,109.4,102.9,101.1,105.7,103.8,109.9,116.9,106.3,158.4,136.5,115.4,113.4,120.5,127.8,109.3,99.2,96.2,110.7,103.1,119.3,126.8,108.9,98.3,102.4,100.6,106.8,114,123.6,110.9,105.2,100.8,107.1,103.6,111.3,120.1,105.1,102.9,104.8],"test":[107.8,165.9,151.2,142.3,117.9,109.5,107.7,103.7,109.6,109.9,122.1,106.5,98.7,98.9,106.9,107.8,117.6,122.4,104.1,98.9,98.4,105.3,109.6,114.9,120.2,106.9,100.6,97.6],"ets":[105.6,107.3,115.5,124.3,109.7,102.5,104.3,105.6,107.3,115.5,124.3,109.7,102.5,104.3,105.6,107.3,115.5,124.3,109.7,102.5,104.3,105.6,107.3,115.5,124.3,109.7,102.5,104.3],"chronos":[141,139.3,139,142.7,114.3,105.7,106,105.3,105.6,114.3,121.5,107.4,101.1,102.6,103.3,105.4,112.6,123,108,101,103.2,105.2,106.4,113.6,123.2,107.1,101.5,101.6],"mae_ets":7.62,"mae_chronos":4.76,"wins_ets":0}};
-const ETS_C = '#c4573f';
-function cmpChart(key, w = 600, hgt = 300) {
+// --chart-1 for Chronos-2 (dashed, as forecasts are), --chart-2 for ETS
+const CH_C2 = '#1f5c4a', CH_ETS = '#d48223';
+// Push labels apart vertically so line-end labels never overlap
+function spreadLabels(items, gap) {
+  items.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < items.length; i++) if (items[i].y - items[i - 1].y < gap) items[i].y = items[i - 1].y + gap;
+  return items;
+}
+function cmpChart(key, w = 600, hgt = 330) {
   const d = CMP[key], nH = d.y.length, nF = d.test.length, total = nH + nF;
-  const pad = { l: 40, r: 14, t: 66, b: 22 };
+  const pad = { l: 56, r: 122, t: 96, b: 34 };
   const all = [...d.y, ...d.test, ...d.ets, ...d.chronos];
   const mn = Math.min(...all), mx = Math.max(...all), m = (mx - mn) * 0.06, A = mn - m, B = mx + m;
   const x = i => pad.l + (i / (total - 1)) * (w - pad.l - pad.r);
   const y = v => hgt - pad.b - ((v - A) / (B - A)) * (hgt - pad.t - pad.b);
   const line = (arr, off) => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i + off).toFixed(1)},${y(v).toFixed(1)}`).join('');
   const path = (arr, off, stroke, sw, extra = '') => `<path d="${line(arr, off)}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
-  let s = `<svg viewBox="0 0 ${w} ${hgt}">`;
-  s += `<g stroke="${C.ink}" stroke-width="1.2"><line x1="${pad.l}" y1="${pad.t - 6}" x2="${pad.l}" y2="${hgt - pad.b}"/><line x1="${pad.l}" y1="${hgt - pad.b}" x2="${w - pad.r}" y2="${hgt - pad.b}"/></g>`;
-  for (let k = 0; k <= 3; k++) { const t = A + (B - A) * k / 3; s += txt(pad.l - 8, y(t) + 4, Math.round(t), { size: 12, fill: C.faint, font: TEXT, anchor: 'end' }); }
+  let s = `<svg viewBox="0 0 ${w} ${hgt}"><rect width="${w}" height="${hgt}" rx="12" fill="${C.surface}"/>`;
+  for (let k = 0; k <= 3; k++) {
+    const t = A + (B - A) * k / 3;
+    s += `<line x1="${pad.l}" x2="${w - pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="#ddddd6"/>` + txt(pad.l - 10, y(t) + 6, Math.round(t), { size: 18, fill: C.faint, font: TEXT, anchor: 'end' });
+  }
   const xd = (x(nH - 1) + x(nH)) / 2;
-  s += `<line x1="${xd}" x2="${xd}" y1="${pad.t - 6}" y2="${hgt - pad.b}" stroke="${C.border}" stroke-dasharray="4 4" stroke-width="1.5"/>`;
-  s += txt(xd + 6, hgt - pad.b - 6, 'next 28 days', { size: 12, font: TEXT, fill: C.faint });
-  s += path(d.y, 0, C.ctx, 2.2) + path(d.test, nH, '#b1b2a9', 2);
-  s += path(d.ets, nH, ETS_C, 2.6) + path(d.chronos, nH, C.fc, 2.6, 'stroke-dasharray="7 5"');
-  // Legend with MAE; the winner (by mean MAE) in bold
+  s += `<line x1="${xd}" x2="${xd}" y1="${pad.t - 8}" y2="${hgt - pad.b}" stroke="#979a90" stroke-dasharray="4 4" stroke-width="1.5"/>`;
+  s += txt(xd - 8, hgt - 10, '← history', { size: 16, font: TEXT, fill: C.faint, anchor: 'end' }) + txt(xd + 8, hgt - 10, 'next 28 days →', { size: 16, font: TEXT, fill: C.faint });
+  // History muted; the actuals are the reference, so they get ink and dots
+  s += path(d.y, 0, '#7a7f76', 1.8);
+  s += path(d.ets, nH, CH_ETS, 3) + path(d.chronos, nH, CH_C2, 3, 'stroke-dasharray="8 5"');
+  s += path(d.test, nH, C.ink, 1.4) + d.test.map((v, i) => `<circle cx="${x(i + nH).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.8" fill="${C.ink}"/>`).join('');
+  // Direct labels at the line ends
+  const lx = x(total - 1) + 12;
+  spreadLabels([
+    { y: y(d.ets[nF - 1]), t: 'ETS', c: CH_ETS },
+    { y: y(d.chronos[nF - 1]), t: 'Chronos-2', c: CH_C2, dash: 1 },
+    { y: y(d.test[nF - 1]), t: 'actual', c: C.ink },
+  ], 22).forEach(l => {
+    s += `<line x1="${lx}" x2="${lx + 16}" y1="${l.y}" y2="${l.y}" stroke="${l.c}" stroke-width="3" ${l.dash ? 'stroke-dasharray="5 3"' : ''}/>` + txt(lx + 22, l.y + 6, l.t, { size: 17, weight: 700, font: TEXT, fill: C.ink });
+  });
+  // MAE as the headline numbers; the winner in ink, the other faint
   const etsWins = d.mae_ets < d.mae_chronos, tie = Math.abs(d.mae_ets - d.mae_chronos) < 0.1;
-  const item = (lx, ly, col, dash, name, mae, win) =>
-    `<line x1="${lx}" x2="${lx + 26}" y1="${ly - 5}" y2="${ly - 5}" stroke="${col}" stroke-width="3" ${dash ? 'stroke-dasharray="7 5"' : ''}/>` +
-    txt(lx + 34, ly, name, { size: 15, weight: 700, font: SANS, fill: col }) +
-    txt(lx + 140, ly, `MAE ${mae.toFixed(2)}`, { size: 15, weight: win ? 700 : 400, font: TEXT, fill: win ? C.ink : C.muted });
-  s += item(pad.l + 8, 18, ETS_C, false, 'ETS', d.mae_ets, !tie && etsWins);
-  s += item(pad.l + 8, 42, C.fc, true, 'Chronos-2', d.mae_chronos, !tie && !etsWins);
-  s += `<line x1="${w - 150}" x2="${w - 124}" y1="13" y2="13" stroke="#b1b2a9" stroke-width="2.5"/>` + txt(w - 116, 18, 'actual', { size: 13, font: TEXT, fill: C.faint });
-  s += `<line x1="${w - 150}" x2="${w - 124}" y1="37" y2="37" stroke="${C.ctx}" stroke-width="2.5"/>` + txt(w - 116, 42, 'history', { size: 13, font: TEXT, fill: C.faint });
+  const stat = (sx, col, dash, name, mae, win) =>
+    `<line x1="${sx}" x2="${sx + 24}" y1="22" y2="22" stroke="${col}" stroke-width="3.5" ${dash ? 'stroke-dasharray="7 4"' : ''}/>` +
+    txt(sx + 32, 28, name, { size: 18, weight: 700, font: SANS, fill: C.ink }) +
+    txt(sx, 72, mae.toFixed(2), { size: 36, weight: 700, font: SANS, fill: win ? C.ink : C.faint }) +
+    txt(sx + 86, 72, 'MAE', { size: 16, font: TEXT, fill: C.faint });
+  s += stat(pad.l, CH_ETS, false, 'ETS', d.mae_ets, !tie && etsWins) + stat(pad.l + 200, CH_C2, true, 'Chronos-2', d.mae_chronos, !tie && !etsWins);
+  s += txt(w - 16, 28, tie ? 'a tie' : 'lower is better', { size: 16, font: TEXT, fill: C.faint, anchor: 'end' });
+  return s + '</svg>';
+}
+
+/* Scaling demo: three series, three units. Raw on one axis, then each divided by its mean |value|. */
+function scaleDemo(scaled) {
+  const w = 600, hgt = 260, n = 60, pad = { l: 64, r: 116, t: 16, b: 24 };
+  const mk = (lvl, ph, seed) => { const r = rng(seed); return Array.from({ length: n }, (_, t) => lvl * (1 + 0.004 * t) * (1 + 0.25 * Math.sin(2 * Math.PI * t / 12 + ph)) * (1 + 0.03 * gauss(r))); };
+  const S = [
+    { name: 'kWh', v: mk(2400, 0.4, 11), col: C.ctx },
+    { name: 'passengers', v: mk(180, 0, 3), col: C.ink },
+    { name: 'euros', v: mk(18, 2.1, 21), col: C.faint },
+  ].map(s => { const mean = s.v.reduce((a, b) => a + Math.abs(b), 0) / n; return { ...s, v: scaled ? s.v.map(v => v / mean) : s.v }; });
+  const A = scaled ? 0.4 : 0, B = scaled ? 1.6 : 4000, ticks = scaled ? [0.5, 1, 1.5] : [0, 1000, 2000, 3000, 4000];
+  const x = i => pad.l + (i / (n - 1)) * (w - pad.l - pad.r);
+  const y = v => hgt - pad.b - ((v - A) / (B - A)) * (hgt - pad.t - pad.b);
+  let s = `<svg viewBox="0 0 ${w} ${hgt}"><g stroke="${C.ink}" stroke-width="1.2"><line x1="${pad.l}" y1="${pad.t - 6}" x2="${pad.l}" y2="${hgt - pad.b}"/><line x1="${pad.l}" y1="${hgt - pad.b}" x2="${w - pad.r}" y2="${hgt - pad.b}"/></g>`;
+  ticks.forEach(t => { s += txt(pad.l - 8, y(t) + 6, scaled ? t.toFixed(1) : t.toLocaleString('en'), { size: 18, fill: C.faint, anchor: 'end' }); });
+  S.forEach(sr => { s += `<path d="${sr.v.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('')}" fill="none" stroke="${sr.col}" stroke-width="2.4" stroke-linejoin="round"/>`; });
+  spreadLabels(S.map(sr => ({ y: y(sr.v[n - 1]), t: sr.name, c: sr.col })), 22)
+    .forEach(l => { s += txt(x(n - 1) + 10, l.y + 6, l.t, { size: 17, weight: 700, fill: l.c }); });
   return s + '</svg>';
 }
 
 /* Render all charts before Reveal scans for fragments */
 const VIZ = { analogy, timeline, kernelsynth: kernelSynth, patches, covariates,
-  'cmp-weekly730': () => cmpChart('weekly730'), 'cmp-weekly14': () => cmpChart('weekly14'), 'cmp-payday730': () => cmpChart('payday730', 640, 340) };
+  'cmp-weekly730': () => cmpChart('weekly730'), 'cmp-weekly14': () => cmpChart('weekly14'), 'cmp-payday730': () => cmpChart('payday730', 640, 350),
+  'scale-raw': () => scaleDemo(false), 'scale-scaled': () => scaleDemo(true) };
 document.querySelectorAll('[data-viz]').forEach(d => (d.innerHTML = VIZ[d.dataset.viz]()));
 document.querySelectorAll('[data-plot]').forEach(d => (d.innerHTML = plot(JSON.parse(d.dataset.plot))));
+// Charts are images to screen readers, named after their slide's heading
+document.querySelectorAll('[data-viz] > svg, [data-plot] > svg').forEach(svg => {
+  const h = svg.closest('section').querySelector('h1, h2');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Diagram: ' + (h ? h.textContent.trim() : 'illustration'));
+});
 
 // Slide backgrounds via reveal (so they also survive PDF export)
 document.querySelectorAll('.reveal .slides > section').forEach(sec =>
@@ -986,17 +1079,20 @@ document.querySelectorAll('.reveal .slides > section').forEach(sec =>
 
 // Slide numbers in the URL (#/5) only where the URL can be changed:
 // sandboxed previews (about:srcdoc) refuse history.replaceState.
+// ?read shows every build step at once, for reading the deck without the talk
+const reading = new URLSearchParams(location.search).has('read');
 const canUseHash = location.protocol === 'http:' || location.protocol === 'https:' || location.protocol === 'file:';
 
 Reveal.initialize({
   width: 1280, height: 720, margin: 0, center: false,
-  pdfSeparateFragments: false, hash: canUseHash, respondToHashChanges: canUseHash, slideNumber: 'c/t', transition: 'fade', backgroundTransition: 'fade',
+  pdfSeparateFragments: false, fragments: !reading, hash: canUseHash, respondToHashChanges: canUseHash, slideNumber: 'c/t', transition: 'fade', backgroundTransition: 'fade',
   plugins: [RevealNotes, RevealHighlight],
 });
 
 // Covariates slide: move the attention boxes according to the last shown fragment.
 // Jumps (no animation) when entering the slide, animates on clicks.
 function covStep(animate) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) animate = false;
   const svg = document.getElementById('cov-svg'), sec = svg && svg.closest('section');
   if (!sec) return;
   const f = Math.max(-1, ...[...sec.querySelectorAll('.fragment.visible')].map(e => +e.dataset.fragmentIndex));
