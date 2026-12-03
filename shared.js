@@ -1,6 +1,7 @@
 // Shared behaviour for robert-kuebler.de: scroll reveal + mobile nav drawer.
-// Pages add `class="js"` to <html> in an inline head script, so content stays
-// visible when JavaScript is off.
+// This script owns the `js` class on <html>: if it fails to load or never
+// runs, the class is never set and every section stays visible.
+document.documentElement.classList.add('js');
 
 // Scroll entrance animations: reveal sections as they enter the viewport.
 (() => {
@@ -16,7 +17,7 @@
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
   items.forEach((el) => io.observe(el));
 })();
 

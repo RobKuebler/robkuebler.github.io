@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/shared.css" />
   <link rel="stylesheet" href="/apps/apps.css" />
-  <script>document.documentElement.classList.add('js')</script>
   <script src="/shared.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
@@ -26,11 +25,33 @@
   </div>
 </header>
 <main id="main">
-  <section class="embed"><iframe
-    src="https://parlascanned.vercel.app/"
-    title="Parlascanned"
-    loading="lazy"
-  ></iframe></section>
+  <section class="embed" id="embed">
+    <div class="embed-gate container">
+      <h1 class="h1" id="embed-title">Parlascanned</h1>
+      <p class="lead muted">Drei Perspektiven auf den Bundestag: Abstimmungsverhalten per KI-Karte, Demografien nach Fraktion und offengelegte Nebeneinkünfte.</p>
+      <p class="small subtle">Die Demo wird von parlascanned.vercel.app geladen. Eine Verbindung zu Vercel entsteht erst, wenn du sie startest.</p>
+      <div class="embed-actions">
+        <button class="btn btn--accent btn--lg" type="button" id="embed-load" hidden>Demo laden</button>
+        <a class="btn btn--outline btn--lg" href="https://parlascanned.vercel.app/" target="_blank" rel="noopener">In neuem Tab öffnen</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    (() => {
+      const btn = document.getElementById('embed-load');
+      btn.hidden = false;
+      btn.addEventListener('click', () => {
+        const embed = document.getElementById('embed');
+        const title = document.getElementById('embed-title');
+        const frame = document.createElement('iframe');
+        frame.src = 'https://parlascanned.vercel.app/';
+        frame.title = 'Parlascanned';
+        title.className = 'sr-only';
+        embed.replaceChildren(title, frame);
+        frame.focus();
+      });
+    })();
+  </script>
 </main>
 <footer class="site-footer" data-theme="dark">
   <div class="container">
