@@ -27,6 +27,11 @@ colors:
   dark-text: "#f5f3ec"
   dark-text-muted: "#c8c8c0"
   dark-accent-text: "#fab877"
+  dark-surface-sunken: "#16221d"
+  dark-accent-soft: "#3a2a10"
+  dark-success-bg: "#1c311d"
+  dark-success-border: "#376139"
+  dark-success-text: "#cae5c9"
 typography:
   display-xl:
     fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
@@ -117,7 +122,7 @@ control:
   sm: "36px"
   md: "44px"
   lg: "52px"
-measure: "68ch"
+measure: "56ch"
 container: "1160px"
 components:
   button-accent:
@@ -223,7 +228,7 @@ Functional colours carry status and nothing else. On the site only success is in
 
 ### Dark bands
 
-`[data-theme="dark"]` on any element flips the semantic tokens inside it: Forest-ink background, Linen text, `--accent-text` becomes `marigold-300`, `--link` becomes `lake-300`, `--primary-text` becomes `evergreen-300`. Marigold itself stays the same.
+`[data-theme="dark"]` on any element flips the semantic tokens inside it: Forest-ink background, Linen text, `--accent-text` becomes `marigold-300`, `--link` becomes `lake-300`, `--primary-text` becomes `evergreen-300`. Marigold itself stays the same. The few dark-only tints (`--surface-sunken`, `--accent-soft`, `--success-bg`, `--success-border`) come from the `--band-*` primitives in `shared.css`, never from inline hex.
 
 Dark bands are the **site nav, the home hero, sub-page headers, the contact section and the footer**. Everything between them is light.
 
@@ -248,7 +253,7 @@ All three are self-hosted from `/assets/fonts/` via `assets/fonts/fonts.css` —
 - `.lead` — 21px, lh 1.6. `body` — 17px, lh 1.65. `.small` — 15px. `.caption` — 13px, 500.
 - `.eyebrow` — Figtree 13px, 700, uppercase, +0.08em, `--accent-text`. The only uppercase text on the site.
 
-Body text never runs wider than `--measure` (68ch). Numbers that line up (periods, stats, view counts, prices) use `font-variant-numeric: tabular-nums`.
+Body text never runs wider than `--measure` (56ch, which renders as about 75 characters of Figtree: `ch` is the width of a "0", wider than an average letter). Numbers that line up (periods, stats, view counts, prices) use `font-variant-numeric: tabular-nums`.
 
 ## 4. Space, shape, elevation
 
@@ -269,7 +274,7 @@ Body text never runs wider than `--measure` (68ch). Numbers that line up (period
 - `.btn--lg` — 52px tall.
 
 ### Links
-Running-text links are Lake with a 1px Marigold underline that thickens to 3px on hover. `.text-link` (15px, 600) with an `.arrow` that nudges right on hover for "Read more"-style links.
+Running-text links are Lake with a 1px Marigold underline that thickens to 3px on hover. `.text-link` (15px, 600) with an `.arrow` that nudges right on hover for "Read more"-style links. Standalone, so it is an `inline-block` padded to 44px tall (`--control-md`), which keeps the underline off the arrow; only links inside running text are exempt from the 44px rule.
 
 ### Tags
 `.tag` — pill, `4px 12px`, 13px 600, `--primary-soft` fill with `--primary-text`. `.tag--c1`…`--c4` use the category colours; `.tag--on-brand` sits on Evergreen panels.
@@ -333,7 +338,7 @@ Outline icons on a 24px grid with a 2px stroke and round caps and joins ([Lucide
 
 ## 6. Slides (`presentations/`)
 
-Decks use the same tokens: Linen ground, white cards, Forest-ink headings in Bricolage, Figtree for body and labels, JetBrains Mono for code only, eyebrows in `--accent-text`, a Marigold progress bar. Fonts load from `/assets/fonts/fonts.css`. In reveal.js, set `data-theme` per `<section>`: dark for title and section slides, light for content. Title slides carry the circle motif (a large Evergreen disc and a small Marigold disc bleeding off a corner).
+Decks use the same tokens: Linen ground, white cards, Forest-ink headings in Bricolage, Figtree for body and labels, JetBrains Mono for code only, eyebrows in `--accent-text`, a Marigold progress bar. Fonts load from `/assets/fonts/fonts.css`. In reveal.js, set `data-theme` per `<section>`: dark for title and section slides, light for content. Title slides carry the circle motif (a large Evergreen disc and a small Marigold disc bleeding off a corner). Code highlighting uses ramp steps that pass 4.5:1 on Linen and white: default text Forest ink (`evergreen-950`), keywords `terracotta-700`, `self`/receivers `terracotta-800`, functions and classes `sage-700`, constants `sage-800`, numbers `lake-700`, builtins `plum-700`, strings and parameters `plum-800`, punctuation `neutral-700`. Text that needs de-emphasis takes `--faint`, never `opacity`.
 
 ## 7. Charts
 

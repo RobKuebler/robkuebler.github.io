@@ -124,6 +124,11 @@
   --error-800: #901416;
   --error-900: #6e0308;
   --error-950: #4c0002;
+  /* dark-band tints: low-chroma steps used only inside [data-theme="dark"] */
+  --band-sunken: #16221d;
+  --band-accent-soft: #3a2a10;
+  --band-success-bg: #1c311d;
+  --band-success-border: #376139;
 
 
   /* ── Semantic tokens (light / web) ── */
@@ -184,7 +189,7 @@
 
   /* ── Size ── */
   --control-sm: 36px; --control-md: 44px; --control-lg: 52px;
-  --measure: 68ch;
+  --measure: 56ch; /* ≈ 75 characters of Figtree */
   --container: 1160px;
   --gutter: clamp(20px, 4vw, 32px);
 
@@ -196,7 +201,7 @@
 [data-theme="dark"] {
   --bg: var(--evergreen-950);
   --surface: var(--neutral-900);
-  --surface-sunken: #16221d;
+  --surface-sunken: var(--band-sunken);
   --surface-inverse: var(--neutral-50);
   --border: var(--neutral-800);
   --border-strong: var(--neutral-700);
@@ -209,15 +214,15 @@
   --primary-text: var(--evergreen-300);
   --primary-soft: var(--evergreen-900);
   --accent-hover: var(--marigold-300);
-  --accent-soft: #3a2a10;
+  --accent-soft: var(--band-accent-soft);
   --accent-text: var(--marigold-300);
   --accent-strong: var(--marigold-400);
   --link: var(--lake-300);
   --link-hover: var(--lake-200);
   --focus-ring: var(--lake-300);
   --selection: var(--marigold-800);
-  --success-bg: #1c311d;
-  --success-border: #376139;
+  --success-bg: var(--band-success-bg);
+  --success-border: var(--band-success-border);
   --success-text: var(--success-200);
   --shadow-sm: 0 1px 2px #00000066;
   --shadow-md: 0 8px 20px -4px #00000080;
@@ -267,6 +272,8 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ─── Type ─────────────────────────────────────────────────── */
+h1, h2, h3, h4, .display-xl, .display, .h1, .h2, .h3 { text-wrap: balance; }
+p, li, dd, blockquote, figcaption { text-wrap: pretty; }
 .display-xl, .display, .h1 { overflow-wrap: break-word; }
 :lang(de) :is(.display-xl, .display, .h1) { hyphens: auto; hyphenate-limit-chars: 10 4 4; }
 .display-xl { font-family: var(--font-display); font-size: clamp(52px, 8vw, 88px); line-height: .96; font-weight: 700; letter-spacing: -.03em; }
@@ -311,7 +318,7 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 3px; }
 .btn--outline:hover { border-color: var(--text-muted); color: var(--text); }
 .btn svg { flex: none; }
 
-.text-link { font-size: 15px; font-weight: 600; }
+.text-link { display: inline-block; align-self: flex-start; padding-block: 10px; line-height: 24px; font-size: 15px; font-weight: 600; } /* 10 + 24 + 10 = --control-md (44px) */
 .arrow { display: inline-block; transition: transform .2s; }
 a:hover .arrow, .row:hover .arrow { transform: translateX(5px); }
 

@@ -1,0 +1,15 @@
+name: No dev artifacts
+# Fails the build if a development-only script (e.g. the Impeccable live-mode
+# injection) or any localhost reference is committed to a shipped HTML page.
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject localhost and live-mode injections in HTML
+        run: |
+          if grep -rnE --include='*.html' 'localhost:|127\.0\.0\.1|impeccable-live|live\.js' . --exclude-dir='.git' --exclude-dir='Claude outputs'; then
+            echo "::error::Development artifact found in HTML (see lines above)."
+            exit 1
+          fi
