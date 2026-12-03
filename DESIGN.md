@@ -35,69 +35,70 @@ colors:
 typography:
   display-xl:
     fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(52px, 8vw, 88px)"
+    fontSize: "clamp(3.25rem, 8vw, 5.5rem)"
     fontWeight: 700
     lineHeight: 0.96
     letterSpacing: "-0.03em"
   display:
     fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(44px, 6vw, 64px)"
+    fontSize: "clamp(2.75rem, 6vw, 4rem)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.025em"
   h1:
     fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(34px, 4.4vw, 44px)"
+    fontSize: "clamp(2.125rem, 4.4vw, 2.75rem)"
     fontWeight: 700
     lineHeight: 1.08
     letterSpacing: "-0.02em"
   h2:
     fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(25px, 3vw, 30px)"
+    fontSize: "clamp(1.5625rem, 3vw, 1.875rem)"
     fontWeight: 600
     lineHeight: 1.18
     letterSpacing: "-0.015em"
   h3:
     fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "22px"
+    fontSize: "1.375rem"
     fontWeight: 600
     lineHeight: 1.3
   stat:
     fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(34px, 5vw, 48px)"
+    fontSize: "clamp(2.125rem, 5vw, 3rem)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.025em"
   lead:
     fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "21px"
+    fontSize: "1.3125rem"
     fontWeight: 400
     lineHeight: 1.6
   body:
     fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "17px"
+    fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.65
   small:
     fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "15px"
+    fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.5
   caption:
     fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "13px"
+    fontSize: "0.8125rem"
     fontWeight: 500
     lineHeight: 1.45
   eyebrow:
     fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "13px"
+    fontSize: "0.8125rem"
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "0.08em"
   code:
     fontFamily: "JetBrains Mono, ui-monospace, Menlo, monospace"
-    fontSize: "14px"
+    fontSize: "0.875rem"
     fontWeight: 400
+    lineHeight: 1.6
 rounded:
   xs: "3px"
   sm: "6px"
@@ -168,7 +169,7 @@ components:
 
 # Design System: Evergreen & Marigold
 
-The website (`shared.css`, `index.css`, `apps/apps.css`) is the source of truth. This file describes what ships; when the two disagree, the CSS wins and this file gets fixed.
+This file applies the Evergreen & Marigold design system (its `tokens.json`/`tokens.css` and component READMEs) to the website (`shared.css`, `index.css`, `apps/apps.css`, `presentations/`). The design system, this file and the site CSS must agree; when they don't, fix whichever one is wrong instead of letting them drift.
 
 ## 1. Overview
 
@@ -217,7 +218,7 @@ Muted text is `--text-muted` (`#475047`), the lightest allowed text is `--text-s
 
 Secondary hues (Terracotta, Plum, Sage, Lake) appear only as category tags (`.tag--c1`–`.tag--c4`), syntax highlighting and charts: small areas, never a button or a section background. If Plum covers more area than Evergreen, it has become a brand colour by accident.
 
-Functional colours carry status and nothing else. On the site only success is in use (the pricing checks and the success alert: `--success-bg`, `--success-border`, `--success-text`); the warning and error scales are defined but unused. The design system adds `-bg`/`-border`/`-text`/`-solid` roles for warning, error and info; copy them into `shared.css` when a page first needs them. **Brand is not status:** success is a brighter, yellower green than Evergreen, warning is burnt orange and darker than Marigold, and error is a true red, unlike the muted Terracotta. Status colours always come with an icon and a word.
+Functional colours carry status and nothing else. On the site only success is in use (the success alert: `--success-bg`, `--success-border`, `--success-text`); the pricing checks are not status, so they use a Lucide check in `--primary-text` (`--accent-on-brand` on the brand card) and a minus in `--text-subtle`; the warning and error scales are defined but unused. The design system adds `-bg`/`-border`/`-text`/`-solid` roles for warning, error and info; copy them into `shared.css` when a page first needs them. **Brand is not status:** success is a brighter, yellower green than Evergreen, warning is burnt orange and darker than Marigold, and error is a true red, unlike the muted Terracotta. Status colours always come with an icon and a word.
 
 ### Rules
 
@@ -228,7 +229,7 @@ Functional colours carry status and nothing else. On the site only success is in
 
 ### Dark bands
 
-`[data-theme="dark"]` on any element flips the semantic tokens inside it: Forest-ink background, Linen text, `--accent-text` becomes `marigold-300`, `--link` becomes `lake-300`, `--primary-text` becomes `evergreen-300`. Marigold itself stays the same. The few dark-only tints (`--surface-sunken`, `--accent-soft`, `--success-bg`, `--success-border`) come from the `--band-*` primitives in `shared.css`, never from inline hex.
+`[data-theme="dark"]` on any element flips the semantic tokens inside it: Forest-ink background, Linen text, `--accent-text` becomes `marigold-300`, `--link` becomes `lake-300`, `--primary-text` becomes `evergreen-300`. Marigold itself stays the same. The few dark-only tints (`--surface-sunken`, `--accent-soft`, `--success-bg`, `--success-border`, `--category-1…4-bg`) come from the `--band-*` primitives in `shared.css`, never from inline hex. Category text switches to the `200` steps, and the shadows switch to the black dark-theme set (`--shadow-sm`, `-md`, `-lg`).
 
 Dark bands are the **site nav, the home hero, sub-page headers, the contact section and the footer**. Everything between them is light.
 
@@ -243,6 +244,8 @@ Dark bands are the **site nav, the home hero, sub-page headers, the contact sect
 All three are self-hosted from `/assets/fonts/` via `assets/fonts/fonts.css` — no Google Fonts or other CDN (the privacy policy relies on this). Pages preload `bricolage-grotesque-latin.woff2` and `figtree-latin.woff2`.
 
 ### Scale (utility classes in `shared.css`)
+
+Sizes below are given in px at the browser default. The CSS writes every `font-size` in rem (px ÷ 16) so text follows the visitor's default font-size setting; spacing, borders and breakpoints stay in px.
 
 - `.display-xl` — clamp(52–88px), 700, lh 0.96, −0.03em. Home hero name only.
 - `.display` — clamp(44–64px), 700, lh 1, −0.025em. Sub-page titles, featured app title.
@@ -274,15 +277,15 @@ Body text never runs wider than `--measure` (56ch, which renders as about 75 cha
 - `.btn--lg` — 52px tall.
 
 ### Links
-Running-text links are Lake with a 1px Marigold underline that thickens to 3px on hover. `.text-link` (15px, 600) with an `.arrow` that nudges right on hover for "Read more"-style links. Standalone, so it is an `inline-block` padded to 44px tall (`--control-md`), which keeps the underline off the arrow; only links inside running text are exempt from the 44px rule.
+Running-text links are Lake with a 1.5px Marigold underline that thickens to 3px on hover. `.text-link` (15px, 600) with an `.arrow` that nudges right on hover for "Read more"-style links. Standalone, so it is an `inline-block` padded to 44px tall (`--control-md`), which keeps the underline off the arrow; only links inside running text are exempt from the 44px rule.
 
 ### Tags
 `.tag` — pill, `4px 12px`, 13px 600, `--primary-soft` fill with `--primary-text`. `.tag--c1`…`--c4` use the category colours; `.tag--on-brand` sits on Evergreen panels.
 
 ### Cards
-`.card` — white, `--radius-lg`, `--space-8` padding, `--shadow-sm`, column flex with `--space-3` gap. `a.card` lifts to `--shadow-md` on hover. `.card--brand` is Evergreen with white text and Marigold-300 eyebrows. No nested cards.
+`.card` — white, `--radius-lg`, `--space-8` padding, `--shadow-sm`, column flex with `--space-3` gap. `a.card` rises to `--shadow-md` and lifts 2px on hover. No border: the shadow and the white-on-Linen step draw the edge. `.card--brand` is Evergreen with white text and Marigold-300 eyebrows. No nested cards.
 
-The **brand feature panel** (`.project-card` on the home page, `.app-feature` on `/apps/`) is an Evergreen block at `--radius-xl` with `--space-12` padding and an on-brand outline button.
+The **brand feature panel** (`.project-card` on the home page, `.app-feature` on `/apps/`) is an Evergreen block at `--radius-xl` with `--space-12` padding and an on-brand outline button (white border and text, `--surface-brand-hover` fill on hover). Like any linked card it rises to `--shadow-md` and lifts 2px on hover. Tags on it are `.tag--on-brand` (`--surface-brand-hover` fill, `--on-brand-muted` text); dividers inside brand panels use `--border-on-brand`.
 
 ### Entries (Experience, Volunteer, Publications, Education)
 Rows separated by a 1px top border (the first one `--border-strong`). Left column (300px): org in Bricolage 30px `--primary-text`, period in Bricolage 22px with tabular figures, place in muted text. Right column: role, then `.dots` bullets with Marigold markers. Several roles under one org stack as `.subrole`s.
@@ -294,7 +297,7 @@ Sticky, `min-height: 72px`, 1px bottom border. Wordmark in Bricolage 20px 700 pr
 `.display-xl` name, lead and sub copy, then one action row: the `.btn--accent btn--lg` CTA, a thin `--border-strong` divider and borderless `.profile-link`s (icon + label, muted Figtree 15px 600, 44px tall; LinkedIn, Medium, GitHub, Scholar). Under 720px the divider hides and the links drop below the button as a 2×2 grid. Then four `.stat-tile`s (white-on-dark surface tiles, 2 columns under 860px). On the right, the **portrait motif**.
 
 ### Portrait motif (`.portrait`)
-A circular photo on an Evergreen disc, with a smaller Marigold disc (`.hop`) bleeding off the lower right; the small disc hops up-left on hover. This is the site's one graphic motif: once per page, never behind text. No gradients, no glows.
+A circular photo on an Evergreen disc, with a smaller Marigold disc (`.hop`) bleeding off the lower right; the small disc hops up-left on hover (a springy 0.4s) and stays still under reduced motion. 240–300px on desktop, 150px on phones, where it moves above the copy. This is the site's one graphic motif: once per page, never behind text. No gradients, no glows.
 
 ### Scribble (`.scribble`)
 A hand-drawn Marigold underline (`--scribble` SVG) under one phrase. Once per page at most.
@@ -309,7 +312,7 @@ Each talk gets a 16:9 dark "title slide" thumbnail (`.slide`, `--radius-lg`, `--
 Featured articles as cards; the rest as `.article-row`s: view count in Bricolage `--accent-text` with tabular figures, title underlined in Marigold on hover.
 
 ### Pull quote
-Bricolage `.h1` quote with an 88px opening quote mark in `--accent-strong`.
+Bricolage `.h1` quote in `--primary-text` with an 88px opening quote mark in `--accent-strong`.
 
 ### Legal prose (`.legal`)
 Max `--measure`. h2 22px Bricolage with a top border between sections, Marigold list markers, tables with sunken headers, `.data-card` blocks for structured data.
@@ -338,7 +341,7 @@ Outline icons on a 24px grid with a 2px stroke and round caps and joins ([Lucide
 
 ## 6. Slides (`presentations/`)
 
-Decks use the same tokens: Linen ground, white cards, Forest-ink headings in Bricolage, Figtree for body and labels, JetBrains Mono for code only, eyebrows in `--accent-text`, a Marigold progress bar. Fonts load from `/assets/fonts/fonts.css`. In reveal.js, set `data-theme` per `<section>`: dark for title and section slides, light for content. Title slides carry the circle motif (a large Evergreen disc and a small Marigold disc bleeding off a corner). Code highlighting uses ramp steps that pass 4.5:1 on Linen and white: default text Forest ink (`evergreen-950`), keywords `terracotta-700`, `self`/receivers `terracotta-800`, functions and classes `sage-700`, constants `sage-800`, numbers `lake-700`, builtins `plum-700`, strings and parameters `plum-800`, punctuation `neutral-700`. Text that needs de-emphasis takes `--faint`, never `opacity`.
+Decks use the same tokens: Linen ground, white cards, Forest-ink headings in Bricolage, Figtree for body and labels, JetBrains Mono for code only, eyebrows in `--accent-text`, a Marigold progress bar. Fonts load from `/assets/fonts/fonts.css`. In reveal.js, set `data-theme` per `<section>`: dark for title and section slides, light for content. Title slides carry the circle motif (a large Evergreen disc and a small Marigold disc bleeding off a corner). Code highlighting uses the design system's `code-*` tokens (light steps, all ≥4.9:1 on Linen and white): keywords and operators Plum (`plum-700`), functions, classes and builtins Lake (`lake-700`), strings Terracotta (`terracotta-700`), numbers and literals Evergreen (`evergreen-700`), comments `neutral-700` italic; everything else, including `self` and parameters, is Forest ink (`evergreen-950`) and punctuation `neutral-700`. Pre-rendered Shiki code carries these as inline colours; reveal.js highlight.js decks override the `.hljs-*` classes. Text that needs de-emphasis takes `--faint`, never `opacity`.
 
 ## 7. Charts
 
@@ -368,5 +371,6 @@ Chart tokens (`--chart-*`, `--seq-*`, `--div-*`) come from the Evergreen & Marig
 - Use a secondary hue for a button or section background.
 - Load fonts or scripts from a third-party CDN on site pages.
 - Set a fixed `height` on text-bearing bars; use `min-height`.
+- Write a `font-size` in px, or a px `line-height` on text; use rem and unitless line-heights.
 - Add a sixth playful detail, or use the circle motif or scribble more than once per page.
 - Round everything: pills are for tags, and radii stay at 3–16px.

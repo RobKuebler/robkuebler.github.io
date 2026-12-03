@@ -111,9 +111,18 @@ html, body { background: var(--p-bg); }
 
 /* Code */
 .reveal pre { position: relative; width: 100%; margin: 0; box-shadow: none; font-size: 17px; }
-.reveal pre.code-wrapper, .reveal pre { background: var(--p-surface); border: 1px solid var(--p-border); border-radius: 14px; padding: 16px 22px; box-sizing: border-box; }
+.reveal pre.code-wrapper, .reveal pre { background: #eeede7; border: 0; border-radius: 8px; padding: 16px 22px; box-sizing: border-box; } /* code block: surface-sunken well, radius-md */
 .reveal pre code { background: transparent; padding: 0; max-height: none; overflow: visible; line-height: 1.5; }
-.reveal :not(pre) > code { background: var(--p-surface); color: var(--p-accent); padding: 2px 7px; border-radius: 5px; font-size: .9em; }
+/* Syntax colours: the design system's code-* tokens (light) */
+.reveal pre code.hljs { color: #1c2a24; }
+.reveal .hljs-keyword, .reveal .hljs-meta, .reveal .hljs-meta .hljs-keyword, .reveal .hljs-operator { color: #864a81; }
+.reveal .hljs-type { color: #306796; }
+.reveal .hljs-title, .reveal .hljs-title.function_, .reveal .hljs-title.class_, .reveal .hljs-built_in { color: #306796; }
+.reveal .hljs-string, .reveal .hljs-regexp { color: #9f422e; }
+.reveal .hljs-number, .reveal .hljs-literal { color: #3b6f5e; }
+.reveal .hljs-comment { color: #5e665c; font-style: italic; }
+.reveal .hljs-params, .reveal .hljs-variable, .reveal .hljs-attr, .reveal .hljs-subst, .reveal .hljs-punctuation { color: inherit; }
+.reveal :not(pre) > code { background: #e5f0eb; color: var(--p-accent); padding: 2px 7px; border-radius: 3px; font-size: .9em; } /* inline code: primary-soft chip, radius-xs */
 
 /* Fragments: default fade; on SVG groups too */
 .reveal .fragment { transition: opacity .45s ease; }
