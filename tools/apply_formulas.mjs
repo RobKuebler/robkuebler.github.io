@@ -96,7 +96,7 @@ let inlineDone = 0;
 for (const [slug, list] of Object.entries(tf2BySlug)) {
   const file = join(ROOT, "writing", slug, "index.html");
   let html = readFileSync(file, "utf8");
-  html = html.replace(/<span class="tf" data-t="([^"]*)">.*?<\/span><!--\/tf-->/gs, (m, o) => unattr(o));  // undo earlier runs
+  html = html.replace(/(?:<\/em><!--x-->)*<span class="tf" data-t="([^"]*)">.*?<\/span><!--\/tf-->(?:<em><!--x-->)*/gs, (m, o) => unattr(o));  // undo earlier runs
   const byBlock = new Map(list.map((t) => [t.block, t]));
   html = html.replace(/<(p|li|blockquote|figcaption|h2|h3|td)>(.*?)<\/\1>/gs, (m, tag, inner) => {
     if (inner.includes('class="katex')) return m;
@@ -112,8 +112,8 @@ for (const [slug, list] of Object.entries(tf2BySlug)) {
       let raw = inner.slice(hs, he);
       for (;;) {  // keep <em> pairs balanced
         const op = (raw.match(/<(em|i)>/g) || []).length, cl = (raw.match(/<\/(em|i)>/g) || []).length;
-        if (cl > op && /<(em|i)>$/.test(inner.slice(0, hs))) hs = inner.lastIndexOf("<", hs - 1);
-        else if (op > cl && /^<\/(em|i)>/.test(inner.slice(he))) he = inner.indexOf(">", he) + 1;
+        if (cl > op && /<(em|i)>(\s|&nbsp;)*$/.test(inner.slice(0, hs))) hs = inner.slice(0, hs).search(/<(em|i)>(\s|&nbsp;)*$/);
+        else if (op > cl && /^(\s|&nbsp;)*<\/(em|i)>/.test(inner.slice(he))) he = inner.indexOf(">", he) + 1;
         else break;
         raw = inner.slice(hs, he);
       }
@@ -122,7 +122,9 @@ for (const [slug, list] of Object.entries(tf2BySlug)) {
     let res = inner;
     for (const [hs, he, raw, latex] of pieces.reverse()) {
       const k = katex.renderToString(latex, { displayMode: false, throwOnError: true, strict: "ignore", trust: false });
-      res = res.slice(0, hs) + '<span class="tf" data-t="' + attr(raw) + '">' + k + "</span><!--/tf-->" + res.slice(he);
+      const net = (raw.match(/<(em|i)>/g) || []).length - (raw.match(/<\/(em|i)>/g) || []).length;  // unmatched em tags in the span: keep the italics state outside it
+      const pre = net < 0 ? "</em><!--x-->".repeat(-net) : "", post = net > 0 ? "<em><!--x-->".repeat(net) : "";
+      res = res.slice(0, hs) + pre + '<span class="tf" data-t="' + attr(raw) + '">' + k + "</span><!--/tf-->" + post + res.slice(he);
       inlineDone++;
     }
     return "<" + tag + ">" + res + "</" + tag + ">";
