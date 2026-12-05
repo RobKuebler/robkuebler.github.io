@@ -16,6 +16,40 @@
 .prose figure.formula { overflow-x: auto; overflow-y: hidden; padding-block: var(--space-2); font-size: calc(1.15rem * var(--fs, 1)); }
 .prose .tf .katex { font-size: 1.05em; }
 .prose figure.formula .katex-display { margin: 0; width: max-content; min-width: 100%; }
+/* Tables: pandas / polars dumps, paper tables and hand-made grids, rebuilt as real tables (tools/apply_tables.mjs) */
+.prose figure.table { margin-block: var(--space-8); }
+.tbl-box { width: fit-content; max-width: 100%; margin-inline: auto; }
+.tbl-wrap { overflow-x: auto; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.tbl-wrap:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.tbl { width: 100%; min-width: max-content; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.4; color: var(--text); font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { padding: var(--space-2) var(--space-4); text-align: left; white-space: nowrap; font-weight: 400; }
+.tbl .r { text-align: right; }
+.tbl .c { text-align: center; }
+.tbl thead th { background: var(--surface-sunken); font-weight: 600; border-bottom: 1px solid var(--border-strong); vertical-align: bottom; }
+.tbl thead tr.grp th { border-bottom: 1px solid var(--border-strong); }
+.tbl thead tr.grp + tr th { border-top: 0; }
+.tbl thead tr.dtypes th { padding-top: 0; border-bottom: 1px solid var(--border-strong); color: var(--text-subtle); font-size: 0.8125rem; font-weight: 500; }
+.tbl thead tr.dtypes:not(:last-child) th, .tbl thead tr:has(+ tr.dtypes) th { border-bottom: 0; }
+.tbl tbody tr + tr > * { border-top: 1px solid var(--border); }
+.tbl tbody tr.sep > * { border-top: 1px solid var(--border-strong); }
+.tbl tbody th { font-weight: 600; }
+.tbl strong { font-weight: 700; }
+.tbl tr.gap td { text-align: center; color: var(--text-subtle); letter-spacing: 0.25em; padding-block: var(--space-1); }
+.tbl .hl, .tbl tr.hl > * { background: var(--primary-soft); }
+.tbl .katex { font-size: 1em; }
+@media (min-width: 900px) { .prose figure.table--wide { width: min(70rem, calc(100vw - 56px)); margin-left: 50%; transform: translateX(-50%); } }
+.table--dense .tbl { font-size: 0.8125rem; }
+.table--dense .tbl th, .table--dense .tbl td { padding-inline: var(--space-3); }
+.tbl-note { font-size: 0.8125rem; line-height: 1.45; font-weight: 500; color: var(--text-subtle); }
+.tbl-pre { margin-bottom: var(--space-2); }
+.tbl-foot { margin-top: var(--space-2); }
+.tbl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-4); }
+.tbl-part { min-width: 0; max-width: 100%; }
+.tbl-part .tbl { min-width: 0; }
+.tbl-between-label { font-family: var(--font-text); font-size: 0.8125rem; font-weight: 500; color: var(--text-subtle); }
+.tbl-between { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-1); color: var(--primary-text); font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; }
+@media (max-width: 640px) { .tbl-between { transform: rotate(90deg); } }
+.tbl-arrow { flex: none; }
 .prose figcaption { margin-top: var(--space-2); text-align: center; font-size: 0.8125rem; line-height: 1.45; font-weight: 500; color: var(--text-subtle); }
 /* Code window: dark Evergreen panel, bar with dots, language and copy button */
 .code { border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-inverse); color: var(--text-inverse); box-shadow: var(--shadow-md); }
