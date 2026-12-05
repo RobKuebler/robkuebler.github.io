@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/shared.css" />
   <link rel="stylesheet" href="/writing/writing.css" />
+  <link rel="stylesheet" href="/assets/vendor/katex-0.16.11/katex.min.css" />
   <script src="/shared.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
@@ -101,7 +102,7 @@ plot_series(y_train, y_test, y_pred, labels=[<span class="hljs-string">&quot;Tra
 <h3>Dealing with trends</h3>
 <p>There are several ways to help the tree produce more meaningful values, including:</p>
 <ul><li>imposing a trend, or</li><li>differencing the data.</li></ul>
-<p>Imposing a trend means that you fit a really simple model, such as a line, through the data <em>y </em>and subtract it from <em>y</em>, giving you detrended targets <em>y</em>’ = <em>y</em> — detrend(<em>y</em>). Then, you train the model on <em>y</em>’. While it is easy to do with numpy or scikit-learn, it is even easier with sktime.</p>
+<p>Imposing a trend means that you fit a really simple model, such as a line, through the data <em>y </em>and subtract it from <em>y</em>, giving you detrended targets <span class="tf" data-t="&lt;em>y&lt;/em>’ = &lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">y&#x27; = y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span></span></span></span><!--/tf--> — detrend(<em>y</em>). Then, you train the model on <em>y</em>’. While it is easy to do with numpy or scikit-learn, it is even easier with sktime.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.transformations.series.detrend <span class="hljs-keyword">import</span> Detrender
 
 

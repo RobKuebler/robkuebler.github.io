@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/shared.css" />
   <link rel="stylesheet" href="/writing/writing.css" />
+  <link rel="stylesheet" href="/assets/vendor/katex-0.16.11/katex.min.css" />
   <script src="/shared.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
@@ -104,7 +105,7 @@
 <figure><img src="img/1-_AzdG39NQFEMHB5iGevKWA.webp" alt="Image by the author." width="2474" height="781" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
 <p>Then, for each row, we get an estimate for the uplift, i.e., the result of setting the treatment from 0 to 1.</p>
 <h3>T-learner</h3>
-<p>This one is simple as well. When using the T-learner — the T stands for two — you train two models. One on the part of the dataset where <em>T</em> = 1, and one on the dataset where <em>T</em> = 0.</p>
+<p>This one is simple as well. When using the T-learner — the T stands for two — you train two models. One on the part of the dataset where <span class="tf" data-t="&lt;em>T&lt;/em> = 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf-->, and one on the dataset where <span class="tf" data-t="&lt;em>T&lt;/em> = 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf-->.</p>
 <figure><img src="img/1-SI4w1lowTURiipAMaXqhnQ.webp" alt="Image by the author." width="1649" height="1126" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
 <p>Then, use it in the natural way:</p>
 <figure><img src="img/1-DCM8E9qHEa_aZmcbcygjcA.webp" alt="Image by the author." width="2216" height="771" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
