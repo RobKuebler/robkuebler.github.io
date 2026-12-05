@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/shared.css" />
   <link rel="stylesheet" href="/writing/writing.css" />
+  <link rel="stylesheet" href="/assets/vendor/katex-0.16.11/katex.min.css" />
   <script src="/shared.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
@@ -126,7 +127,7 @@ tuned_model = RandomizedSearchCV(
     random_state=<span class="hljs-number">0</span>,
     n_iter=<span class="hljs-number">100</span>
 )</code></pre></div>
-<p>This basically tries to find the best hyperparameters in the ranges 0 to 1 for the carryover strengths and saturation exponents and integers between 1 and 10 (weeks) for the carryover length. The algorithm tries <code>n_iter=100</code> different random hyperparameter combinations and evaluates the <strong><em>r</em>²</strong> using a <strong>5-fold expanding window time series split </strong>using sklearn's <code>TimeSeriesSplit()</code>. If we feel like it, we could also use the <a href="https://en.wikipedia.org/wiki/Mean_absolute_percentage_error" rel="noopener">MAPE</a>, as business people enjoy this metric, using the <code>scoring='neg_mean_absolute_percentage_error'</code> keyword.</p>
+<p>This basically tries to find the best hyperparameters in the ranges 0 to 1 for the carryover strengths and saturation exponents and integers between 1 and 10 (weeks) for the carryover length. The algorithm tries <code>n_iter=100</code> different random hyperparameter combinations and evaluates the <strong><span class="tf" data-t="&lt;em>r&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--></strong> using a <strong>5-fold expanding window time series split </strong>using sklearn's <code>TimeSeriesSplit()</code>. If we feel like it, we could also use the <a href="https://en.wikipedia.org/wiki/Mean_absolute_percentage_error" rel="noopener">MAPE</a>, as business people enjoy this metric, using the <code>scoring='neg_mean_absolute_percentage_error'</code> keyword.</p>
 <p>After training, we can check the best hyperparameters:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(tuned_model.best_params_)
 
@@ -245,7 +246,7 @@ tuned_model.fit(X, y)</code></pre></div>
 <span class="hljs-comment"># &#x27;preprocess__tv_pipe__carryover__strength&#x27;: 0.3422263312509606,</span>
 <span class="hljs-comment"># &#x27;preprocess__tv_pipe__carryover__window&#x27;: 1,</span>
 <span class="hljs-comment"># &#x27;preprocess__tv_pipe__saturation__exponent&#x27;: 0.3591065076533001</span></code></pre></div>
-<p>Great, so the trend is not linear, but of the form t^1.464 instead, meaning even <strong>stronger than linear</strong>.</p>
+<p>Great, so the trend is not linear, but of the form <span class="tf" data-t="t^1.464"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>1.464</mn></msup></mrow><annotation encoding="application/x-tex">t^{1.464}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1.464</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> instead, meaning even <strong>stronger than linear</strong>.</p>
 <p>If you are interested in the linear regression coefficients as well, you can get them via</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
 

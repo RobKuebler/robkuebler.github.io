@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/shared.css" />
   <link rel="stylesheet" href="/writing/writing.css" />
+  <link rel="stylesheet" href="/assets/vendor/katex-0.16.11/katex.min.css" />
   <script src="/shared.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
@@ -57,7 +58,7 @@
 <p>How can we benefit from this in our case exactly, you ask? For example, Bayesian hierarchical modeling could produce a model where the <em>TV carryover</em> values in neighboring countries are <strong>not too far apart</strong>, which counters overfitting effects.</p>
 <p>However, if the data suggests that parameters are, in fact, completely different, the Bayesian hierarchical model will be able to pick this up as well, given enough data.</p>
 <p>In the following, I will show you how to combine the <strong>Bayesian marketing mix modeling (BMMM)</strong> with the <strong>Bayesian hierarchical modeling (BHM)</strong> approach to create a — maybe you guessed it — a <strong>Bayesian hierarchical marketing mix model (BHMMM)</strong> in Python using PyMC.</p>
-<blockquote>BHMMM = BMMM + BHM</blockquote>
+<figure class="formula" data-tf="tf14"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>BHMMM</mtext><mo>=</mo><mtext>BMMM</mtext><mo>+</mo><mtext>BHM</mtext></mrow><annotation encoding="application/x-tex">\text{BHMMM} = \text{BMMM} + \text{BHM}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">BHMMM</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">BMMM</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">BHM</span></span></span></span></span></span></figure>
 <p>Researchers from the former Google Inc. have also written a paper about this idea that I encourage you to <a href="https://static.googleusercontent.com/media/research.google.com/de//pubs/archive/46000.pdf" rel="noopener">check out later</a> as well. [1] You should be able to understand this paper quite well after you have understood my articles about BMMM and BHM.</p>
 <p>Note that I do not use PyMC<strong><em>3</em> </strong>anymore but PyMC, which is a facelift of <a href="https://www.pymc.io/blog/v4_announcement.html#v4_announcement" rel="noopener">this great library</a>. Fortunately, if you knew PyMC3 before, you can also pick up on PyMC. Let’s get started!</p>
 <h2>Preparations</h2>
