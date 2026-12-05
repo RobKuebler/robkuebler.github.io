@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Interview Classics: Permutations via Recursion – Robert Kübler</title>
+  <meta name="description" content="Learn to create permutations recursively" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/coding-interview-classics-permutations-via-recursion-6f1a05a300af" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Coding Interview Classics: Permutations via Recursion" />
+  <meta property="og:description" content="Learn to create permutations recursively" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/coding-interview-classics-permutations-via-recursion/" />
+  <meta property="article:published_time" content="2023-03-27" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Coding Interview Classics: Permutations via Recursion</h1>
+      <p class="lead">Learn to create permutations recursively</p>
+      <p class="meta"><time datetime="2023-03-27">March 27, 2023</time> · 6 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Coding Interviews</span><span class="tag tag--on-brand">Recursion</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-Xq-HFmPYMMTPJBhx.webp" alt="Photo by Marek Piwnicki on Unsplash" width="5472" height="3420" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@marekpiwnicki?utm_source=medium&amp;utm_medium=referral" rel="noopener">Marek Piwnicki</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>We</span> all have probably needed it at some point in our programming career: permutations, i.e. rearrangements of some given array. As an example, let us assume that we want to visit the four cities A, B, C, and D. These cities have some distance from each other, and of course, we want to find the shortest path to achieve our goal.</p>
+<h3>Motivation: Visiting Cities</h3>
+<p>For the people who know: this is an instance of the <a href="https://en.wikipedia.org/wiki/Hamiltonian_path_problem" rel="noopener">Hamiltonian path problem</a>, which in turn is a special case of the <a href="https://en.wikipedia.org/wiki/Travelling_salesman_problem" rel="noopener">travelling salesman problem</a>. These problems are <em>NP-complete</em>, meaning that there are probably extremely hard to solve generally. Still, we could come up with a simple algorithm: brute-force search — just try all the different routes! For example, <strong>A →B →C →D</strong> or <strong>B →D →A →C</strong> or <strong>A →C →D →B</strong> or… you get the gist of it. Each different tour is a permutation of the cities A, B, C, and D.</p>
+<figure><img src="img/1-sZdmPk6OXNj7SQu7RfhcgA.webp" alt="Image by the author." width="2240" height="764" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<blockquote><strong><em>Note:</em></strong><em> If we have n cities (or in general: distinct elements), there are exactly </em>n<em>! = </em>n<em> * (</em>n<em>-1) * (</em>n<em>-2) * … * 2 * 1 many permutations since there are </em><strong>n<em> possibilities for the first city</em></strong><em> to visit, </em><strong>n<em>-1 for the second</em></strong><em>, … This is a number that goes out of hand very fast. Up to 10 cities everything should still be fine, but at some point it is just no fun anymore. Still, let us focus on solving the problem!</em></blockquote>
+<p>In this article, you will learn how to enumerate the permutation recursively. Related problems from <a href="https://leetcode.com/" rel="noopener">leetcode.com</a> are the following:</p>
+<h3>Leetcode</h3>
+<ul><li><a href="https://leetcode.com/problems/permutations/" rel="noopener">Permutations</a></li><li><a href="https://leetcode.com/problems/permutations-ii/" rel="noopener">Permutations II</a></li></ul>
+<p>Being familiar with these basic concepts will help you in coding interviews, and even in your everyday programmer life. I will solve it in Python, but the code will be in such a way that you should be able to transfer it to any language you like.</p>
+<h2>Permutations</h2>
+<p>On Leetcode, the problem is stated like this:</p>
+<blockquote><em>Given an array </em><code><em>nums</em></code><em> of distinct integers, return all the possible permutations. You can return the answer in </em><strong><em>any order</em></strong><em>.</em></blockquote>
+<p>As an example, we have</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>Input: nums = [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]
+
+Output: [[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>],[<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">2</span>],[<span class="hljs-number">2</span>,<span class="hljs-number">1</span>,<span class="hljs-number">3</span>],[<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">1</span>],[<span class="hljs-number">3</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>],[<span class="hljs-number">3</span>,<span class="hljs-number">2</span>,<span class="hljs-number">1</span>]]</code></pre></div>
+<p>I think understanding the problem is quite simple, but if you were in an interview, you could ask some more clarifying questions, such as: “What should happen if the array is empty? Should the output be <code>[]</code> ?”</p>
+<h3>The Idea</h3>
+<p>I think coming up with an iterative solution directly might be difficult, it is much easier to think about permutations with your <strong>recursion</strong> goggles on. I’ll write another article about the iterative variant later, though.</p>
+<p>Look closely at the example given above. The first two permutations <code>[1,2,3]</code> and <code>[1,3,2]</code> have the following property:</p>
+<ol><li>They start with 1.</li><li>The remaining two entries are all permutations of the array <code>[2,3]</code> , namely <code>[2,3]</code> and <code>[3,2]</code> .</li></ol>
+<p>The rest holds true for the other permutations: the first number is something, and in the remaining entries we have all permutations of the remaining numbers. Maybe this is even easier if we try to enumerate the permutations of <code>[1,2,3,4]</code> . Following the same logic, we could start like this: fix 1 as the first number, then permute the remaining numbers 2, 3, 4.</p>
+<p><code>[[1,2,3,4], [1,2,4,3], [1,3,2,4], [1,3,4,2], [1,4,2,3], [1,4,3,2], ...]</code></p>
+<p>Then we can put 2 as the first entry and permute 1, 3, 4. Then we put 3 and then 4 as the first digit. Think about it until it makes sense — this is the difficult part.</p>
+<p>And the other important, but much simpler ingredient: what happens if our array has length 1? Easy: All permutations of <code>[1]</code> , for example, are <code>[[1]]</code> . And for an empty array? Let’s define it <code>[[]]</code> . These <strong>base cases</strong> are where the recursion will stop.</p>
+<p>You can write down the thoughts from above like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">permute</span>(<span class="hljs-params">nums</span>):
+    n = <span class="hljs-built_in">len</span>(nums)
+
+    <span class="hljs-keyword">if</span> n &lt;= <span class="hljs-number">1</span>: <span class="hljs-comment"># base cases (would also work if we write n == 0, but is slightly slower)</span>
+        <span class="hljs-keyword">return</span> [nums] 
+    <span class="hljs-keyword">else</span>:
+        result = []
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n): <span class="hljs-comment"># each number should be in the first place once</span>
+            <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> permute(nums[:i] + nums[i+<span class="hljs-number">1</span>:]): <span class="hljs-comment"># recursive call, assume that function permute returns a list of all permutations</span>
+                result.append([nums[i]] + p) <span class="hljs-comment"># some number in the first place, followed by all permutations of the remaining numbers</span>
+        <span class="hljs-keyword">return</span> result</code></pre></div>
+<p>Since we enumerate all permutations and store them in a list, the time and memory complexity is <em>O</em>(<em>n</em>*<em>n</em>!) since each list in <code>result</code> has length <em>n</em>. Still, this simple code performs quite decently:</p>
+<figure><img src="img/1-7trVQhWa7EAhXKaE7-K28w.webp" alt="The Leetcode results. Image by the author." width="877" height="123" loading="lazy"><figcaption>The Leetcode results. Image by the author.</figcaption></figure>
+<p>Let’s move on to the next problem!</p>
+<h2>Permutations II</h2>
+<p>The task is as follows:</p>
+<blockquote><em>Given a collection of numbers, </em><code><em>nums</em></code><em>, that might contain duplicates, return all possible unique permutations </em><strong><em>in any order</em></strong><em>.</em></blockquote>
+<p>Leetcode example:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>Input: nums = [<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>]
+
+Output: [[<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>], [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">1</span>], [<span class="hljs-number">2</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>]]</code></pre></div>
+<p>The difference between this and the first problem is that we have to deal with <strong>duplicate</strong> numbers now. Before, we had 3! = 6 permutations, but here we are only left with 3. Our old <code>permute</code> function gives the following result when fed <code>[1,1,2]</code> :</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(permute([<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>]))
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [[1, 1, 2], [1, 2, 1], [1, 1, 2], [1, 2, 1], [2, 1, 1], [2, 1, 1]]</span></code></pre></div>
+<p>Not what we want since we can see the permutation <code>[1,1,2]</code> twice, among others. There is an easy and good way to fix it, let’s take a look at both.</p>
+<h3>Quick and Dirty</h3>
+<p>Probably the first thing that comes to mind is to use the old <code>permute</code> and just slap a <code>set</code> around the result, i.e. compute all the permutations and then filter out the duplicates.</p>
+<p>Doing this, we still have time and memory complexities of <em>O</em>(<em>n</em>*<em>n</em>!), just like before because we do what we were doing before plus some additional filter work at the end. This is extremely bad since the <strong>output sets might be much smaller! </strong>To make this more explicit, think about the permutations of the array</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang"></span><button class="code-copy" type="button">Copy</button></div><pre><code>[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]</code></pre></div>
+<p>There is only <strong>a single unique permutation</strong>, so a good algorithm should be extremely fast,<strong> </strong>yet our <code>permute</code> function would never finish this one in your lifetime. Here it is anyway:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">permute_unique_hack</span>(<span class="hljs-params">nums</span>):
+    permutations_with_duplicates = [<span class="hljs-built_in">tuple</span>(p) <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> permute(nums)] <span class="hljs-comment"># make tuples because Python lists are not hashable, which is needed for the sets</span>
+    
+    <span class="hljs-keyword">return</span> [<span class="hljs-built_in">list</span>(p) <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> <span class="hljs-built_in">set</span>(permutations_with_duplicates)] <span class="hljs-comment"># tuples to lists again</span></code></pre></div>
+<p>It works because the longest list in the Leetcode test batch has a length of 8, but it is still slow even then.</p>
+<figure><img src="img/1-sEPaESPdPzehBSv2Mbu-Qw.webp" alt="The Leetcode results. Image by the author." width="886" height="113" loading="lazy"><figcaption>The Leetcode results. Image by the author.</figcaption></figure>
+<p>Let us find a better fix.</p>
+<h3>Proper Fix</h3>
+<p>A better way to repair our algorithm is to think about what causes the actual problem. Duplicates appear when the input array contains duplicate numbers as well. Let us look again at the array <code>[1,1,2]</code> , but we force the two ones to be distinct.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>array = [<span class="hljs-string">&quot;1a&quot;</span>, <span class="hljs-string">&quot;1b&quot;</span>, <span class="hljs-string">&quot;2&quot;</span>]
+
+<span class="hljs-built_in">print</span>(permute(array))
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [[&#x27;1a&#x27;, &#x27;1b&#x27;, &#x27;2&#x27;],</span>
+<span class="hljs-comment">#  [&#x27;1a&#x27;, &#x27;2&#x27;, &#x27;1b&#x27;],</span>
+<span class="hljs-comment">#  [&#x27;1b&#x27;, &#x27;1a&#x27;, &#x27;2&#x27;],</span>
+<span class="hljs-comment">#  [&#x27;1b&#x27;, &#x27;2&#x27;, &#x27;1a&#x27;],</span>
+<span class="hljs-comment">#  [&#x27;2&#x27;, &#x27;1a&#x27;, &#x27;1b&#x27;],</span>
+<span class="hljs-comment">#  [&#x27;2&#x27;, &#x27;1b&#x27;, &#x27;1a&#x27;]]</span></code></pre></div>
+<p>We see that the duplicates happen because a few times we have <code>1a</code> in the first place of the permutation, but several times also <code>1b</code> , although both correspond to a simple <code>1</code> . So, the idea to fix our initial <code>permute</code> function is the following:</p>
+<blockquote>Whenever we iterate overall possible candidates for the first place, just check if the candidate has been in the first position already before.</blockquote>
+<p>In code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">permute_unique</span>(<span class="hljs-params">nums</span>):
+    n = <span class="hljs-built_in">len</span>(nums)
+
+    <span class="hljs-keyword">if</span> n &lt;= <span class="hljs-number">1</span>:
+        <span class="hljs-keyword">return</span> [nums] 
+    <span class="hljs-keyword">else</span>:
+        result = []
+        seen = <span class="hljs-built_in">set</span>() <span class="hljs-comment"># NEW: initially, nothing is seen</span>
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n): <span class="hljs-comment"># each number should be in the first place once...</span>
+            <span class="hljs-keyword">if</span> nums[i] <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> seen: <span class="hljs-comment"># NEW: ...except for the already seen ones!</span>
+                <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> permute(nums[:i] + nums[i+<span class="hljs-number">1</span>:]): 
+                    result.append([nums[i]] + p)
+                seen.add(nums[i]) <span class="hljs-comment"># NEW: nums[i] was seen in the first position now</span>
+        <span class="hljs-keyword">return</span> result</code></pre></div>
+<p>And that’s it already! Just three very short and easy-to-understand lines. This results in an overall better algorithm since no extra work is done.</p>
+<figure><img src="img/1-ZEYDIqSV5t3AdsPZc29ILg.webp" alt="The Leetcode results. Image by the author." width="872" height="113" loading="lazy"><figcaption>The Leetcode results. Image by the author.</figcaption></figure>
+<p>Perfection! The time and space complexities are basically determined by the output length of the algorithm again. For <em>n</em> distinct elements, it’s still <em>n</em>! but if there are duplicates, the number decreases, see below.</p>
+<blockquote><strong><em>For the curious people:</em></strong><em> If the input array of size </em>n<em> contains </em>k<em> distinct elements, with the first element appearing </em>n₁<em> times, the second one </em>n₂<em> times, … the number of unique permutations is</em></blockquote>
+<figure><img src="img/1-GshDFdya-OuNykV6R_avzg.webp" alt="Image by the author." width="611" height="187" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<blockquote><strong><em>Example:</em></strong><em> </em><code><em>[1, 1, 2, 3, 3, 3]</em></code><em> has length </em>n<em> = 6. We have </em>n<em>₁ = 2, </em>n<em>₂ = 1 and </em>n<em>₃ = 3, so the total number of unique permutations is 6! / (2! * 1! * 3!) = 720 / (2 * 1 * 6) = 60, which is much smaller than 6! = 720.</em></blockquote>
+<h2>Conclusion</h2>
+<p>In this article, we checked out how an easy way how to compute permutations. The recursive algorithms were straightforward and performed well. It worked out of the box for distinct elements, but we had some trouble when the array could contain duplicate entries. Eventually, we found a way to fix the algorithm in a proper way to create an efficient, general method to compute permutations of any set.</p>
+<p>In a later article, I will show you how to find the (lexicographically) next permutation, given an array, e.g. the output of some yet-to-be-defined <code>next_permutation</code> function given <code>[2, 4, 3, 1]</code> should be <code>[3, 1, 2, 4]</code> . If we have a method like this, we can just cycle through all permutations step by step.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/coding-interview-classics-permutations-via-recursion-6f1a05a300af">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

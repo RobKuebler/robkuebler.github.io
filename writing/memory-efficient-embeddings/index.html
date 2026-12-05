@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory-Efficient Embeddings – Robert Kübler</title>
+  <meta name="description" content="Creating smaller models with a new kind of embedding layer" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/memory-efficient-embeddings-d637cba7f006" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Memory-Efficient Embeddings" />
+  <meta property="og:description" content="Creating smaller models with a new kind of embedding layer" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/memory-efficient-embeddings/" />
+  <meta property="article:published_time" content="2024-01-01" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Memory-Efficient Embeddings</h1>
+      <p class="lead">Creating smaller models with a new kind of embedding layer</p>
+      <p class="meta"><time datetime="2024-01-01">January 1, 2024</time> · 11 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Recommendation System</span><span class="tag tag--on-brand">Deep Learning</span><span class="tag tag--on-brand">TensorFlow</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-lzGS70ck_IDbvqXR.webp" alt="Photo by Kostiantyn Vierkieiev on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@kostiantynvierkieiev?utm_source=medium&amp;utm_medium=referral" rel="noopener">Kostiantyn Vierkieiev</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Whenever dealing with categorical data, beginners resort to <strong>one-hot encoding</strong>. This is often okay, but if you are dealing with thousands or even millions of categories, this approach becomes <strong>infeasible</strong>. This has the following reasons:</p>
+<ol><li><strong>Increased dimensionality:</strong> For each category, you get an additional feature. This can lead to the <em>curse of dimensionality</em>. The data becomes more sparse, and the model may suffer from increased computational complexity and decreased generalization performance.</li><li><strong>Loss of semantics:</strong> One-hot encoding treats each category as an independent feature, ignoring any potential semantic relationships between categories. We lose meaningful relationships present in the original categorical variable.</li></ol>
+<p>These problems occur in the area of natural language processing (we have a bunch of words) or recommendation systems (we have a bunch of customers and/or articles) and can be overcome with the help of <strong>embeddings</strong>. However, if you have many of these embeddings, the memory requirements for your model can skyrocket to several gigabytes.</p>
+<p>In this article, I want to show you several ways to decrease this memory footprint. One of these ways comes from an interesting paper <a href="https://arxiv.org/abs/1909.02107" rel="noopener">Compositional Embeddings Using Complementary Partitions for Memory-Efficient Recommendation Systems</a> by Shi et al. We will also do some experiments to see how these methods fare in a rating prediction task.</p>
+<h2>Embeddings</h2>
+<p>In short, instead of long, sparse vectors, we want short, dense vectors of some length <em>d — </em>our embeddings. The embedding dimension <em>d</em> is a hyperparameter we can freely choose ourselves.</p>
+<figure><img src="img/1-0_1Ec_sX0v5bWzhWFpkbZQ.webp" alt="" width="1402" height="638" loading="lazy"></figure>
+<figure><img src="img/1-EI5YeGSA5BdMrVXJVreO1Q.webp" alt="Left: one-hot encodings, right: embeddings. Image by the author." width="802" height="638" loading="lazy"><figcaption>Left: one-hot encodings, right: embeddings. Image by the author.</figcaption></figure>
+<p>Embeddings are real-valued vectors of the categories that are short and should capture some meaning of the categories. The real numbers are learned during training. For a concrete implementation in TensorFlow, check out my other article:</p>
+<p><a href="https://towardsdatascience.com/introduction-to-embedding-based-recommender-systems-956faceb1919" rel="noopener">Introduction to Embedding-Based Recommender Systems</a></p>
+<h3>Model size</h3>
+<p>Embeddings are great, and once you have used them you never want to go back again. However, if you have a lot of categories, you have to store a bunch of real numbers for each of them. You can imagine a small embedding table for 6 categories of dimension 4 like this:</p>
+<figure><img src="img/1-euKpsPMbBV2LTnZ5zNx74w.webp" alt="Image by the author." width="306" height="500" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In general, for <em>N</em> categories and dimension <em>d</em>, the table has a size of <em>N </em>⋅ <em>d, </em>and this is where the memory requirement comes from.</p>
+<p>The size of this table can get out of hand very easily: in my job, I have built an embedding-based recommender system that serves more than a million customers. The recommender’s size is often about <strong>700 MB</strong>, which made it difficult to deploy the model in some places, e.g., BigQuery. <a href="https://cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-tensorflow#limitations" rel="noopener">Here</a>, you can read that models are only allowed to have a maximum size of 450 MB. So, let us check how we can approximately halve the size of this model!</p>
+<h2>Simple Tricks to Reduce the Embedding Table Size</h2>
+<p>There are several ways to make this table smaller but usually, there is a trade-off:</p>
+<blockquote>Reducing the table size reduces your model’s performance.</blockquote>
+<p>Still, we can try to find the sweet spot between memory and task performance — maybe a 50 MB model with a 91% accuracy is better than a 10 GB model with 93% accuracy. Let us see how we can achieve this.</p>
+<h3>Reducing the dimension</h3>
+<p>Perhaps the simplest way to decrease the memory is decreasing the dimension <em>d</em>.</p>
+<figure><img src="img/1-QwZu8CIHGdb9V6tNOuuEjQ.webp" alt="Image by the author." width="201" height="411" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This can work well, but once your dimension gets too low, your model might not be expressive enough anymore. Imagine decreasing the dimension to <em>d</em> = 1, for example. You might lose a lot of information in this case if you deal with millions of categories. Still, some people like to do a form of this extreme compression under the name <strong>target encoding</strong>.</p>
+<h3>Hashing trick</h3>
+<p>Another way is to decrease the number of categories <em>N</em> by binning several categories together. You can do it systematically, e.g., group several categories together that <em>you think</em> are quite similar. This can be a lot of work, so people often use <strong>hash functions</strong> to find a random binning.</p>
+<figure><img src="img/1-0dnT1hlcfdV5bxWqzg0Kdg.webp" alt="Image by the author." width="201" height="411" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In both cases, different categories can get the same embedding. This usually makes it harder to learn good embeddings because you might mix up categories that behave fundamentally differently.</p>
+<figure><img src="img/1-yzhKMo_o4DZxCKBjsVVqNw.webp" alt="Fewer rows mean some categories have to share the same embedding. Image by the author." width="468" height="249" loading="lazy"><figcaption>Fewer rows mean some categories have to share the same embedding. Image by the author.</figcaption></figure>
+<h3>Lowering the float precision</h3>
+<p>One thing that I omitted so far is the size of the floats themselves. Instead of float32, we can downsample our embeddings to float16, or even float8. The table <strong>size </strong>is the same, but the <strong>number of bits per cell is reduced</strong>. This gives you reduction rates of 50% if using float16, or 75% if using float8.</p>
+<p>Note that <a href="https://www.tensorflow.org/api_docs/python/tf/keras/backend/set_floatx" rel="noopener">it is not recommended to just cast all float32s to float16s</a> as this might cause training instabilities, i.e., you get NaNs while training.</p>
+<h2>Compositional Embeddings</h2>
+<p>Let us now turn to the paper <a href="https://arxiv.org/abs/1909.02107" rel="noopener">Compositional Embeddings Using Complementary Partitions for Memory-Efficient Recommendation Systems</a> by Shi et al. In their paper, they describe a method to save memory that is <strong>better than the hashing trick</strong>.</p>
+<p>Before we dive into how this works, let us briefly recap how we use our <em>normal </em>embeddings. Let us assume that the <em>N</em> categories are numbered from 0 to <em>N</em> — 1. If we want to retrieve the embedding of category <em>i</em>, we would just look up the <em>i</em>-th row of the matrix and output this vector as the embedding. Done.</p>
+<h3>The idea</h3>
+<p>They propose many different versions of their method, but let us start with their so-called <strong>quotient-remainder trick</strong>. Here, they create <strong>two smaller tables</strong> with embeddings of dimension <em>d</em>. Let us assume that one table is of size <em>M </em>and the other of size <em>N / M. </em>For a numerical example, let us assume that we have <em>N</em> = 100 categories and set <em>M</em> = 20. Then we have two embedding tables, one of size 20, and one of size 5.</p>
+<figure><img src="img/1-pNUue8fYGxU5jv8cRcbk-g.webp" alt="Image by the author." width="675" height="350" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Let us again assume that our <em>N</em> categories are numbered from 0 to <em>N</em> — 1, and that we want to get the embedding for category <em>i. </em>The idea is to look up <strong>two</strong> <strong>compositional embeddings</strong> for this category — one from each table — and assemble a final embedding from these two, for example by adding or multiplying them component-wise. The authors suggest <strong>multiplying </strong>them.</p>
+<p>Thus, we created an embedding using two much smaller tables. In total, we only have to store <em>M ⋅ d + </em>(<em>N</em> /<em> M</em>) <em>⋅ d = </em>(<em>M + N </em>/<em> M</em>)<em> ⋅ d</em> numbers, which is always smaller than <em>N ⋅ d</em>.</p>
+<h3>Their algorithm</h3>
+<p>And how do we know which embeddings from the smaller tables we should look up? Well, do a <strong>division with remainders</strong>! Assume that we need the embedding of some category with number <em>i</em>. If you remember your school days, you know that we can find two numbers <em>q</em> and <em>r</em> such that <em>i = q ⋅ M + r</em>. <em>q</em> is called the quotient, and <em>r</em> is the remainder.</p>
+<p>As an example, take<em> i</em> = 77. We can write 77 as <strong>3</strong> ⋅ 20 + <strong>17, </strong>and the <strong>quotient 3</strong> and <strong>remainder 17</strong> are the indices where we look up the compositional embeddings in the smaller tables.</p>
+<p>In general, we get the following algorithm:</p>
+<figure><img src="img/1-C52MjBb8IDbDHH1nsX0XAg.webp" alt="From their paper. m = M, D = d, |S| = N. The circle with the dot in the middle denotes the element-wise multiplication of vectors, also known as the Hadamard product." width="757" height="288" loading="lazy"><figcaption>From their paper. m = M, D = d, |S| = N. The circle with the dot in the middle denotes the element-wise multiplication of vectors, also known as the Hadamard product.</figcaption></figure>
+<p>What about <em>j</em> = 57? No problem, <strong>2</strong> ⋅ 20 + <strong>17</strong>. Here, we can see how both categories <em>i</em> and <em>j</em> share the same <strong>remainder embedding</strong> 17, which relates the categories <em>i</em> = 77 and <em>j</em> = 57. However, their quotient embeddings differ, and hence so does their final embedding.</p>
+<h3>Reduction gain</h3>
+<p>You can get the quotient and remainder easily via <code>i // M</code> and <code>i % M</code> . I like the idea because it is simple to understand and implement. If you want to minimize the memory using this method, you have to minimize the function <em>f</em>(<em>M</em>) = <em>M + N </em>/<em> M </em>over <em>M. </em>If we ignore that <em>M</em> is an integer, we can take the derivative of <em>f</em> and get <em>f</em>’(<em>M</em>) = 1 - <em>N</em> / <em>M</em>², and if we solve <em>f</em>’(<em>M</em>) = 0, we get <em>M</em> = √<em>N. </em>In this case, <strong>both tables</strong> have about the <strong>same length</strong>.</p>
+<p>This means that we only have to store about √<em>N ⋅ d i</em>nstead of the old <em>N ⋅ d </em>values, which is a huge gain. If you want to use numbers again, we can lower 100 <em>⋅ d </em>values to<em> </em>2<em> ⋅ </em>√100<em> ⋅ d = </em>20<em>⋅ d </em>values, i.e., a <strong>reduction of 80%</strong>, independent of <em>d</em><strong>. </strong>And if you think this is a lot, plug in larger values for <em>N, </em>which is usually the case when we use embeddings<em>. </em>For <em>N</em> = 10,000, we have a whopping <strong>98% reduction</strong> already!</p>
+<p><strong>But keep in mind that this level of compression might result in notably worse performance. It is not always the best decision to use the memory-optimal even split. From the model performance perspective, an uneven split <em>M</em> ≠ √<em>N </em>might be better<em>.</em></strong></p>
+<h3>Generalization</h3>
+<p>You can easily generalize this idea. For a given index <em>i</em>, just split it <em>somehow </em>into two smaller numbers. And why even two? You can also split it into more — let’s say <em>k</em> — numbers, and do the same logic. One way is to utilize the <a href="https://en.wikipedia.org/wiki/Chinese_remainder_theorem" rel="noopener">Chinese remainder theorem</a>, which sounds more complicated than it is. Basically, you pick a bunch numbers <em>M</em>₁, <em>M</em>₂, …, <em>Mₙ</em> (called moduli) such that</p>
+<ol><li>each two of them don’t have a common divisor, and</li><li>their product is larger than <em>N</em>.</li></ol>
+<p>These are technical requirements to ensure that two different categories <em>i</em> and<em> j</em> get different compositional embeddings, just as in the quotient-remainder case.</p>
+<p>Then, you just compute <code>i % M_1</code> , <code>i % M_2</code> , …, <code>i % M_n</code> , and here you have <em>n</em> indices you can look up in <em>n</em> smaller tables of sizes <em>M</em>₁, <em>M</em>₂, …, <em>Mₙ. </em>The memory requirement is then simply (<em>M</em>₁ + <em>M</em>₂ + … + <em>Mₙ</em>)<em> ⋅ d, </em>which can be as low as <em>n</em> <em>⋅ ⁿ</em>√<em>N ⋅ d </em>if the moduli are all about the size of <em>ⁿ</em>√<em>N. </em>As a numerical example, take <em>N</em> = 100, and <em>n</em> = 5. The reduction is about 87% in this case. For <em>N</em> = 10,000 and <em>n</em> = 5, we get about 99.7% reduction in memory requirements.</p>
+<p>Again, be careful if this is not too much! You probably have to choose the numbers differently, which decreases the reduction, but improves the model’s performance.</p>
+<h2>Implementation in TensorFlow</h2>
+<p>Before we implement this logic in TensorFlow, let us all get on the same page. Let us recap how you can use embedding layers in TensorFlow:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
+
+N = <span class="hljs-number">100</span>
+d = <span class="hljs-number">64</span>
+
+embedding_layer = tf.keras.layers.Embedding(N, d)
+X = tf.constant([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>])
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Output shape:&quot;</span>, embedding_layer(X).shape)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Embedding table shape:&quot;</span>, embedding_layer.get_weights()[<span class="hljs-number">0</span>].shape)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># Output shape: (3, 64)</span>
+<span class="hljs-comment"># Embedding table shape: (100, 64)</span></code></pre></div>
+<h3>Quotient-remainder layer</h3>
+<p>So far, so easy. Let us now implement the quotient-remainder trick. The following code should make sense to you. <code>X</code> is a tensor (an array) with a lot of integer numbers. In the <code>call</code> method, we compute the quotient and remainder and look up the corresponding values from the compositional tables <code>quotient_embedding</code> and <code>remainder_embedding</code> .</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">DivisionCompositionEmbedding</span>(tf.keras.layers.Layer):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, input_dim, output_dim, divisor, **embedding_layer_kwargs</span>):
+        <span class="hljs-built_in">super</span>().__init__()
+        self.input_dim = input_dim
+        self.output_dim = output_dim
+        self.divisor = divisor
+        
+        self.quotient_embedding = tf.keras.layers.Embedding(input_dim // divisor, output_dim, **embedding_layer_kwargs)
+        self.remainder_embedding = tf.keras.layers.Embedding(divisor, output_dim, **embedding_layer_kwargs)
+        
+    <span class="hljs-keyword">def</span> <span class="hljs-title">call</span>(<span class="hljs-params">self, X</span>):
+        quotient_embedding = self.quotient_embedding(X // self.divisor)
+        remainder_embedding = self.remainder_embedding(X % self.divisor)
+        
+        <span class="hljs-keyword">return</span> quotient_embedding * remainder_embedding</code></pre></div>
+<p>You can use this layer like any other layer now.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>N = <span class="hljs-number">100</span>
+d = <span class="hljs-number">64</span>
+M = <span class="hljs-number">20</span>
+
+embedding_layer = DivisionCompositionEmbedding(N, d, M)
+X = tf.constant([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>])
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Output shape:&quot;</span>, embedding_layer(X).shape)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;First embedding table shape:&quot;</span>, embedding_layer.get_weights()[<span class="hljs-number">0</span>].shape)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Second embedding table shape:&quot;</span>, embedding_layer.get_weights()[<span class="hljs-number">1</span>].shape)
+
+<span class="hljs-comment"># Ouput:</span>
+<span class="hljs-comment"># Output shape: (3, 64)</span>
+<span class="hljs-comment"># First embedding table shape: (5, 64)</span>
+<span class="hljs-comment"># Second embedding table shape: (20, 64)</span></code></pre></div>
+<h3>Chinese remainder layer</h3>
+<p>This one is easy as well. Just look:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">ChineseRemainderCompositionEmbedding</span>(tf.keras.layers.Layer):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, input_dim, output_dim, moduli, **embedding_layer_kwargs</span>):
+        <span class="hljs-built_in">super</span>().__init__()
+        self.input_dim = input_dim
+        self.output_dim = output_dim
+        self.moduli = moduli
+
+        self.embeddings = [tf.keras.layers.Embedding(modulus, output_dim, **embedding_layer_kwargs) <span class="hljs-keyword">for</span> modulus <span class="hljs-keyword">in</span> moduli]
+        self.multiply = tf.keras.layers.Multiply()
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">call</span>(<span class="hljs-params">self, X</span>):
+        embeddings = [embedding(X % modulus) <span class="hljs-keyword">for</span> embedding, modulus <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(self.embeddings, self.moduli)]
+
+        <span class="hljs-keyword">return</span> self.multiply(embeddings)</code></pre></div>
+<p>Let us check the usage again:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>N = <span class="hljs-number">100</span>
+d = <span class="hljs-number">64</span>
+Ms = (<span class="hljs-number">7</span>, <span class="hljs-number">11</span>, <span class="hljs-number">13</span>)
+
+embedding_layer = ChineseRemainderCompositionEmbedding(N, d, Ms)
+X = tf.constant([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>])
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Output shape:&quot;</span>, embedding_layer(X).shape)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;First embedding table shape:&quot;</span>, embedding_layer.get_weights()[<span class="hljs-number">0</span>].shape)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Second embedding table shape:&quot;</span>, embedding_layer.get_weights()[<span class="hljs-number">1</span>].shape)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Third embedding table shape:&quot;</span>, embedding_layer.get_weights()[<span class="hljs-number">2</span>].shape)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># Output shape: (3, 64)</span>
+<span class="hljs-comment"># First embedding table shape: (7, 64)</span>
+<span class="hljs-comment"># Second embedding table shape: (11, 64)</span>
+<span class="hljs-comment"># Third embedding table shape: (13, 64)</span></code></pre></div>
+<h2>Performance Results</h2>
+<p>The authors used the Criteo Ad Kaggle Competition dataset for click-through rate prediction to test their model. It has 13 dense features and 26 categorical features. They used two different neural network architectures to test their method: DCM and DLRM. Here is one of their results:</p>
+<figure><img src="img/1-ok47wnzWQRm8_5JfoU7tJw.webp" alt="Figure 4 (from their paper): Validation loss against the number of iterations when training the DCN (left) and Facebook DLRM (right) networks over 5 trials. Both the mean and standard deviation are plotted. “Full Table” corresponds to the baseline using full embedding tables (without hashing), “Hash Trick” refers to the hashing trick, and “Q-R Trick” refers to the quotient-remainder trick (with element-wise multiplication). Note that the hashing trick and quotient-remainder trick result in an approximate 4× reduction in model size." width="1204" height="439" loading="lazy"><figcaption>Figure 4 (from their paper): Validation loss against the number of iterations when training the DCN (left) and Facebook DLRM (right) networks over 5 trials. Both the mean and standard deviation are plotted. “Full Table” corresponds to the baseline using full embedding tables (without hashing), “Hash Trick” refers to the hashing trick, and “Q-R Trick” refers to the quotient-remainder trick (with element-wise multiplication). Note that the hashing trick and quotient-remainder trick result in an approximate 4× reduction in model size.</figcaption></figure>
+<p>You can see that the hashing trick and quotient-remainder trick produce much smaller models, but that the compression method of the quotient-remainder trick seems to be somehow better. The hashing trick embeddings deteriorate the model’s performance more than the quotient-remainder trick embeddings, at least for this specific dataset and these models. They have more graphs in the paper, make sure to check it out!</p>
+<p>Unfortunately, the authors <strong>forgot to compare their new embedding layers with simple methods</strong> such as dimensionality or precision reduction. It would have been interesting to see what happens if you just decrease the <em>d</em> by 80%, for example.</p>
+<h3>My experiments</h3>
+<p>I also played around with it by building a simple recommender for the <a href="https://grouplens.org/datasets/movielens/20m/" rel="noopener">MovieLens 20M dataset</a>. This dataset is full of movie ratings by users in the form of a star rating from 1 to 5. I have built a regression model that</p>
+<ol><li>embeds a user,</li><li>embeds a movie,</li><li>concatenates these embeddings, and</li><li>uses a linear layer to output a single number.</li></ol>
+<p>Here is the code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">Model</span>(tf.keras.Model):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, user_model, movie_model</span>):
+        <span class="hljs-built_in">super</span>().__init__()
+        self.user_model = user_model
+        self.movie_model = movie_model
+        self.concatenate = tf.keras.layers.Concatenate()
+        self.linear = tf.keras.layers.Dense(<span class="hljs-number">1</span>, activation=<span class="hljs-string">&quot;sigmoid&quot;</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">call</span>(<span class="hljs-params">self, X</span>):
+        concat = self.concatenate([self.user_model(X[:, <span class="hljs-number">0</span>]), self.movie_model(X[:, <span class="hljs-number">1</span>])])
+        <span class="hljs-keyword">return</span> <span class="hljs-number">4.5</span> * self.linear(concat) + <span class="hljs-number">0.5</span></code></pre></div>
+<p>Note that you can pass the embedding layers to the model so that I can try out a full (normal) embedding layer, but also hashing, the quotient-remainder, and the Chinese remainder trick.</p>
+<p>Then, you can load the data using <a href="https://pola.rs/" rel="noopener">polars</a> like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-comment"># !pip install polars</span>
+
+<span class="hljs-keyword">import</span> polars <span class="hljs-keyword">as</span> pl
+
+
+TRAIN_SET_SIZE = <span class="hljs-number">19_000_000</span>
+EMBEDDING_DIM = <span class="hljs-number">8</span>
+BATCH_SIZE = <span class="hljs-number">1024</span>
+
+ratings = (
+    pl.scan_csv(
+        <span class="hljs-string">&quot;ml-20m/ratings.csv&quot;</span>,
+    )
+    .with_columns(pl.col(<span class="hljs-string">&quot;userId&quot;</span>).rank(method=<span class="hljs-string">&quot;dense&quot;</span>).alias(<span class="hljs-string">&quot;userId_encoded&quot;</span>), pl.col(<span class="hljs-string">&quot;movieId&quot;</span>).rank(method=<span class="hljs-string">&quot;dense&quot;</span>).alias(<span class="hljs-string">&quot;movieId_encoded&quot;</span>))
+    .collect()
+    .sample(fraction=<span class="hljs-number">1.0</span>, shuffle=<span class="hljs-literal">True</span>, seed=<span class="hljs-number">0</span>)
+)
+
+train = ratings.head(TRAIN_SET_SIZE)
+evaluation = ratings.tail(-TRAIN_SET_SIZE)
+
+X_train = train.select([<span class="hljs-string">&quot;userId_encoded&quot;</span>, <span class="hljs-string">&quot;movieId_encoded&quot;</span>]).cast(pl.Int32).to_numpy()
+y_train = train.select([<span class="hljs-string">&quot;rating&quot;</span>]).to_numpy()
+X_evaluation = evaluation.select([<span class="hljs-string">&quot;userId_encoded&quot;</span>, <span class="hljs-string">&quot;movieId_encoded&quot;</span>]).cast(pl.Int32).to_numpy()
+y_evaluation = evaluation.select([<span class="hljs-string">&quot;rating&quot;</span>]).to_numpy()
+
+train_ds = tf.data.Dataset.from_tensor_slices((X_train, y_train)).batch(BATCH_SIZE).cache().prefetch(tf.data.AUTOTUNE)
+evaluation_ds = tf.data.Dataset.from_tensor_slices((X_evaluation, y_evaluation)).batch(BATCH_SIZE).cache().prefetch(tf.data.AUTOTUNE)</code></pre></div>
+<p>Note that I used a quite small embedding dimension of 8, so decreasing the performance even further is difficult. We can still decrease it to 1 dimension, which yields a maximum memory reduction rate of 87.5%.</p>
+<p>I created a small training function</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">train</span>(<span class="hljs-params">user_model, movie_model</span>):
+    model = Model(user_model, movie_model)
+    model.<span class="hljs-built_in">compile</span>(loss=<span class="hljs-string">&quot;mse&quot;</span>, optimizer=<span class="hljs-string">&quot;adam&quot;</span>)
+    model.fit(train_ds, epochs=<span class="hljs-number">3</span>, validation_data=evaluation_ds, callbacks=[tf.keras.callbacks.EarlyStopping()])
+    <span class="hljs-built_in">print</span>(model.summary())
+
+    <span class="hljs-keyword">return</span> model</code></pre></div>
+<p>My results:</p>
+<figure><img src="img/1-Dao8pJi6D6wI9Qr6_09k6g.webp" alt="In the even case, I have chosen M = N**0.5, i.e., maximum compression. In the uneven case, I used M = N**0.8. For the Chinese remainder, I used 3 moduli around 200. Image by the author." width="503" height="422" loading="lazy"><figcaption>In the even case, I have chosen M = <em>N**0.5, i.e., maximum compression. In the uneven case, I used M = N**0.8. For the Chinese remainder, I used 3 moduli around 200. </em>Image by the author.</figcaption></figure>
+<p>I could replicate that the authors’ proposed methods are definitely better than the simple hashing trick. But the biggest surprise was that even reducing the dimension to 1 yields a model that is on par with the original model.<strong> </strong>We got an<strong> 87% reduction for free, </strong>in terms of model performance <strong>and </strong>code changes. Wow.</p>
+<p>I’m not saying that simple dimensionality reduction would have worked for the authors as well, but it would have been interesting to see what would have happened compared to their methods. I will drop them a message and update the article whenever I receive an answer.</p>
+<p><strong>Note:</strong> I also tried using float16 instead of float32, but I ran into the aforementioned numerical issues, and the training could not finish.</p>
+<h2>Conclusion &amp; Discussion</h2>
+<p>In this article, we have seen that embeddings are a neat tool to encode categorical data. However, these embeddings can result in huge models that can be hard to deploy, so it is good to know measures to reduce the embedding table size.</p>
+<p>First, we have discussed some easy methods, such as</p>
+<ul><li>decreasing the width of the table (decreasing <em>d</em>)</li><li>decreasing the height of the table (decreasing <em>N</em>, hashing trick)</li><li>decreasing the cells’ memory (less float precision)</li></ul>
+<p>Then, I walked you through another idea by Shi et al. Instead of having a single large table, let’s have several smaller ones and piece together our desired result with them. This is something fundamentally different than</p>
+<ul><li>having an embedding per category, and</li><li>randomly throwing together categories to give them the same embedding (hashing)</li></ul>
+<p>In their approach, a category gets several compositional embeddings that can then be multiplied, for example, to get a final embedding. Each of these compositional embeddings is used by several categories, which is similar to the hashing trick. Still, the methods that the authors created ensure that no two final embeddings for two different categories will be the same, which is similar to what we have in a full hashing table.</p>
+<blockquote>It is a great method to have at your disposal, but my experiments show that you should never forget the easy solutions as well.</blockquote>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/memory-efficient-embeddings-d637cba7f006">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

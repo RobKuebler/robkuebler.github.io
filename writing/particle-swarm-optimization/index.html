@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Particle Swarm Optimization – Robert Kübler</title>
+  <meta name="description" content="The most mesmerizing way of optimizing arbitrary functions" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/particle-swarm-optimization-b869231c57fe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Particle Swarm Optimization" />
+  <meta property="og:description" content="The most mesmerizing way of optimizing arbitrary functions" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/particle-swarm-optimization/" />
+  <meta property="article:published_time" content="2024-01-10" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Particle Swarm Optimization</h1>
+      <p class="lead">The most mesmerizing way of optimizing arbitrary functions</p>
+      <p class="meta"><time datetime="2024-01-10">January 10, 2024</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Optimization</span><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Heuristics</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-0wxjf3s6Cvk8rXZK.webp" alt="Photo by James Wainscoat on Unsplash" width="3840" height="2558" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@tumbao1949?utm_source=medium&amp;utm_medium=referral" rel="noopener">James Wainscoat</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Whether we deal with machine learning, operations research, or other numerical fields, a common task we all have to do is <strong>optimizing functions</strong>. Depending on the field, some go-to methods emerged:</p>
+<ul><li>In machine learning when training neural networks, we usually use gradient descent. This works because the functions we deal with are differentiable (at least almost everywhere — see ReLU).</li><li>In operations research, often we deal with linear (or convex) optimization problems that can be solved with linear (or convex) programming.</li></ul>
+<p>It is always great if we can apply these methods. However, for optimizing general functions — so-called <strong>blackbox optimization</strong> — we have to resort to other techniques. One that is particularly interesting is the so-called <strong>particle swarm optimization</strong>, and in this article, I will show you how it works and how to implement it.</p>
+<p>Note that these algorithms won’t always give you the best solution, as it is a highly stochastic and heuristic algorithm. Nevertheless, it’s a nice technique to have in your toolbox, and you should try it out when you have a difficult function to optimize!</p>
+<h2>Particle Swarm Optimization</h2>
+<p>In 1995, Kennedy and Eberhart introduced particle swarm optimization in their <a href="https://www.cs.tufts.edu/comp/150GA/homeworks/hw3/_reading6%201995%20particle%20swarming.pdf" rel="noopener">paper of the same name</a>. The authors draw an analogy from sociobiology, suggesting that a collective movement, such as a flock of birds, allows each member to benefit from the experiences of the entire group. We will see what this means in a second.</p>
+<p>Let us assume that you want to minimize a function in two variables, for example, <em>f</em>(<em>x</em>, <em>y</em>) = <em>x</em>² + <em>y</em>². Sure, we know that the solution is (0, 0) with a value of 0, and our algorithm should find this out as well. If we cannot even do that, we know that we did something completely wrong.</p>
+<h3>Static particles</h3>
+<p>We start by randomly initializing a lot of potential solutions, i.e., two-dimensional points (<em>xᵢ</em>, <em>yᵢ</em>) for <em>i</em> = 1, …, <em>N</em>. The points are called <strong>particles </strong>(birds), and the set of points is the <strong>swarm </strong>(flock). For each particle (<em>xᵢ</em>, <em>yᵢ</em>), we can compute the function value <em>f</em>(<em>xᵢ</em>, <em>yᵢ</em>).</p>
+<figure><img src="img/1-uQrsCBvZ4pAL5bTXv1p_WA.webp" alt="The red cross in the middle is the minimum we try to find. In white, you can see 100 random points. Image by the author." width="251" height="251" loading="lazy"><figcaption>The red cross in the middle is the minimum we try to find. In white, you can see 100 random points. Image by the author.</figcaption></figure>
+<p>We could stop here already and output the particle with the lowest value of <em>f</em>. This would be a <strong>random search</strong>, and it can work in low dimensions but usually gets worse in high dimensions.</p>
+<h3>Push them!</h3>
+<p>But we do not want to stop here! Instead, we start a <strong>dynamic system</strong> by giving each particle a little <strong>push in some random direction</strong>. The particles should fly in a straight line, like in outer space without gravity. We can check the positions of all particles at several timesteps, and then report the lowest value of <em>f</em> we have ever seen.</p>
+<figure><img src="img/1-D2ZFWVgYCN50sSgJhs_Hlg.webp" alt="Every particle gets a push in some direction. They will follow this direction forever. Image by the author." width="251" height="251" loading="lazy"><figcaption>Every particle gets a push in some direction. They will follow this direction forever. Image by the author.</figcaption></figure>
+<p>This is basically a random search, but then we shift the random points around a bit, so they can fly around and give us a higher coverage of the search space. You can implement it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">f</span>(<span class="hljs-params">x</span>): <span class="hljs-comment"># function to minimize</span>
+    <span class="hljs-keyword">return</span> x[<span class="hljs-number">0</span>] ** <span class="hljs-number">2</span> + x[<span class="hljs-number">1</span>] ** <span class="hljs-number">2</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">easy_push</span>(<span class="hljs-params">dimension, swarm_size, n_steps</span>):
+    x = np.random.normal(loc=<span class="hljs-number">0</span>, scale=<span class="hljs-number">3</span>, size=(dimension, swarm_size)) <span class="hljs-comment"># initial swarm</span>
+    v = np.random.normal(loc=<span class="hljs-number">0</span>, scale=<span class="hljs-number">1</span>, size=(dimension, swarm_size)) <span class="hljs-comment"># initial velocities (directions)</span>
+
+    best_position = x[:, [f(x).argmin()]]
+    best_value = f(x).<span class="hljs-built_in">min</span>()
+
+    <span class="hljs-keyword">for</span> step <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_steps):
+        x = x + v <span class="hljs-comment"># update positions according to the push direction</span>
+
+        new_candidate = f(x).<span class="hljs-built_in">min</span>()
+        <span class="hljs-keyword">if</span> new_candidate &lt; best_value:
+            best_value = new_candidate
+            best_position = x[:, [f(x).argmin()]]
+
+    <span class="hljs-keyword">return</span> best_position
+
+
+<span class="hljs-built_in">print</span>(easy_push(dimension=<span class="hljs-number">2</span>, swarm_size=<span class="hljs-number">100</span>, n_steps=<span class="hljs-number">100</span>)) <span class="hljs-comment"># use function</span></code></pre></div>
+<p>In the matrix <code>x</code>, each column is the position of a particle. Similarly, each column of the other matrix <code>v</code> represents the direction vector of the corresponding article with the same index. The code is heavily vectorized, so it is more performant. Otherwise, we would have to write a for-loop over all particles in the swarm.</p>
+<p>While this seems a bit better than a random search, the particles are still quite dumb— they only travel in a straight line, and we have to hope that one of them gets close to the minimum.</p>
+<blockquote>So far, there is no flock. Just a bunch of egoistic birds flying straight, doing their thing.</blockquote>
+<h3>Add attraction</h3>
+<p>There are many variants of particle swarm optimization, but in each of them the particles are made a bit smarter in the following sense:</p>
+<ol><li><strong>They get a memory:</strong> each particle knows the best position it has ever found so far.</li><li><strong>They are aware of the swarm:</strong> each particle knows the best position <strong>any</strong> <strong>particle </strong>has ever found so far.</li></ol>
+<p>Now, the high-level idea is that the particles don’t only fly straight, but also move towards</p>
+<ol><li>their best-known location — the <strong>locally best location</strong> —, but also</li><li>the best-known location of the swarm — the <strong>globally best location</strong>.</li></ol>
+<p>You can implement this idea by <strong>changing the direction in each time step</strong>. Before in the code, the direction <code>v</code> stayed the same in each iteration of the loop. We set it once and then updated <code>x = x + v</code> . Now, we want to update <code>v</code> as well, for example using the following formula:</p>
+<figure><img src="img/1-89-zP-BIvrntAldB6cN5sQ.webp" alt="The direction change formula. Image by the author." width="883" height="33" loading="lazy"><figcaption>The direction change formula. Image by the author.</figcaption></figure>
+<p>In words: the direction in the next time step consists of three components:</p>
+<ol><li>a scaled (usually shorter, i.e, 0 &lt; <em>w</em> &lt; 1) version of the old direction,</li><li>a cognitive direction that points to the locally best solution each particle has found so far, and</li><li>a social direction that points to the globally best solution found by the entire swarm so far.</li></ol>
+<blockquote>This means that each particle will slow down over time, moves to the best solution it has ever seen, but also moves to the best solution the swarm has ever seen.</blockquote>
+<p>You can also phrase it like this: each particle is attracted by its own best location it has ever seen, but also by the global best location. In the end, our particles will behave like this:</p>
+<figure><img src="img/1-tXCwNhxw8wjDtTmtgmH3ZQ.webp" alt="The particles move to their own best-known location, but also to the swarm’s best-known location. Image by the author." width="251" height="251" loading="lazy"><figcaption>The particles move to their own best-known location, but also to the swarm’s best-known location. Image by the author.</figcaption></figure>
+<p>Here is another animation from optimizing the more difficult <a href="https://en.wikipedia.org/wiki/Rastrigin_function" rel="noopener">Rastrigin function</a> in two dimensions:</p>
+<figure><img src="img/1-uO5MyVkhvGgZtPCzGtdfeg.webp" alt="Image by the author." width="251" height="251" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This function has many local minima, a common problem when training neural networks. Still, our simple algorithm seems to work well here. Some particles get stuck in the wrong <strong>local </strong>minima, but many particles also gather around the <strong>global </strong>minimum in the middle, which is sufficient for a good result.</p>
+<h2>Implementation</h2>
+<p>That looks complex, but the code itself is straightforward as well if you have understood the code for the egoistic birds before. Here it is:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">simple_pso</span>(<span class="hljs-params">dimension, swarm_size, n_steps, w, c_cognitive, c_social</span>):
+    x = np.random.normal(loc=<span class="hljs-number">0</span>, scale=<span class="hljs-number">3</span>, size=(dimension, swarm_size))
+    v = np.random.normal(loc=<span class="hljs-number">0</span>, scale=<span class="hljs-number">1</span>, size=(dimension, swarm_size))
+    best_position_particle = x <span class="hljs-comment"># in the beginning, the best position known for each article is its initial position</span>
+    
+    <span class="hljs-keyword">for</span> step <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_steps):
+        best_value_particle = f(best_position_particle) <span class="hljs-comment"># the corresponding function values for the best known positions</span>
+        best_position_global = x[:, [best_value_particle.argmin()]] <span class="hljs-comment"># global best position that attracts all particles</span>
+
+        r = np.random.random(<span class="hljs-number">2</span>) <span class="hljs-comment"># this is new, see below</span>
+        x = x + v <span class="hljs-comment"># same as before</span>
+        v = w*v + c_cognitive*r[<span class="hljs-number">0</span>]*(best_position_particle - x) + c_social*r[<span class="hljs-number">1</span>]*(best_position_global - x) <span class="hljs-comment"># the direction change formula</span>
+        improvement = f(x) &lt;= best_value_particle
+
+        best_position_particle[:, improvement] = x[:, improvement] <span class="hljs-comment"># update each particle&#x27;s locally best solution</span>
+
+    best_position_global = x[:, [best_value_particle.argmin()]]
+    <span class="hljs-keyword">return</span> best_position_global
+
+<span class="hljs-built_in">print</span>(simple_pso(dimension=<span class="hljs-number">2</span>, swarm_size=<span class="hljs-number">100</span>, n_steps=<span class="hljs-number">100</span>, w=<span class="hljs-number">0.8</span>, c_cognitive=<span class="hljs-number">0.1</span>, c_social=<span class="hljs-number">0.1</span>))</code></pre></div>
+<h3>More randomness</h3>
+<p>Note that I introduced another source of randomness into the code. Instead of using the direction change formula from above, I use</p>
+<figure><img src="img/1-ceTSoawZAdV7eQcgUswkDg.webp" alt="The modified direction change formula. Image by the author." width="982" height="33" loading="lazy"><figcaption>The modified direction change formula. Image by the author.</figcaption></figure>
+<p>where <em>r</em>₁ and <em>r</em>₂ are random numbers between 0 and 1. You can also use matrices, and not just single numbers, but let us keep it simple here. Many authors use such an additional form of randomness, but I could not figure out why this is the case. If you know, drop me a message!</p>
+<h2>Conclusion</h2>
+<p>In this article, we have seen how to implement a simple form of particle swarm optimization. As with other nature-inspired algorithms such as evolutionary algorithms, the algorithm is heuristic and not guaranteed to find the global optimum of a function. Still, in practice, the results can be fantastic.</p>
+<p>The algorithm starts by scattering a bunch of particles, giving them a little push, and letting them interact with each other. This results in a seemingly complex dynamic system that is luckily easy to describe in formulas.</p>
+<h3>Spread out the particles!</h3>
+<p>A word of caution: if your particles are not scattered enough in the beginning, the algorithm might fail miserably. In the following picture, the initial positions of all particles are far away from the true global minimum in the middle.</p>
+<figure><img src="img/1-yZET8W58I8ZZQlpuOBNI6w.webp" alt="Bad initialization leads to a bad solution. Image by the author." width="251" height="251" loading="lazy"><figcaption>Bad initialization leads to a bad solution. Image by the author.</figcaption></figure>
+<p>There might be ways to improve our algorithm to handle cases like this, but I suggest spreading out the particles as much as possible, so the minimum that you search for is likely to be within your initial swarm.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/particle-swarm-optimization-b869231c57fe">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Build Popularity-Based Recommenders With Polars – Robert Kübler</title>
+  <meta name="description" content="Basic recommenders that are easy to understand and implement, as well as fast to train" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/how-to-build-popularity-based-recommenders-with-polars-cc7920ad3f68" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Build Popularity-Based Recommenders With Polars" />
+  <meta property="og:description" content="Basic recommenders that are easy to understand and implement, as well as fast to train" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/how-to-build-popularity-based-recommenders-with-polars/" />
+  <meta property="article:published_time" content="2023-04-28" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">How to Build Popularity-Based Recommenders With Polars</h1>
+      <p class="lead">Basic recommenders that are easy to understand and implement, as well as fast to train</p>
+      <p class="meta"><time datetime="2023-04-28">April 28, 2023</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Recommendation System</span><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Recommender Systems</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/1-IQSR2M81Hn_IcPhdIpf6ZQ.webp" alt="Created by me on dreamstudio.ai ." width="683" height="512" loading="lazy"><figcaption>Created by me on <a href="https://beta.dreamstudio.ai/" rel="noopener">dreamstudio.ai</a>.</figcaption></figure>
+<p><span>R</span>ecommender systems are algorithms designed to provide user recommendations based on their past behavior, preferences, and interactions. Becoming integral to various industries, including e-commerce, entertainment, and advertising, recommender systems improve user experience, increase customer retention, and drive sales.</p>
+<p>While various advanced recommender systems exist, today I want to show you one of the most straightforward — yet often difficult to beat — recommenders: the <strong>popularity-based recommender</strong>. It is an excellent baseline recommender that you should always try out in addition to a more advanced model, such as matrix factorization.</p>
+<p><a href="https://towardsdatascience.com/introduction-to-embedding-based-recommender-systems-956faceb1919" rel="noopener">Introduction to Embedding-Based Recommender Systems</a></p>
+<p>We will create <em>two</em> different flavors of popularity-based recommenders using <a href="https://pola.rs/" rel="noopener"><strong>polars</strong></a> in this article. Don’t worry if you have not used the fast pandas-alternative polars before; this article is a great place to learn it along the way. Let’s start!</p>
+<h2>Initial Thoughts</h2>
+<p>Popularity-based recommenders work by suggesting the most frequently purchased products to customers. This vague idea can be turned into at least two concrete implementations:</p>
+<ol><li>Check which articles are bought most often <strong>across all customers</strong>. Recommend these articles to each customer.</li><li>Check which articles are bought most often <strong>per customer</strong>. Recommend these per-customer articles to their corresponding customer.</li></ol>
+<p>We will now show how to implement these concretely using our own custom-crated dataset.</p>
+<p>If you want to follow along with a real-life dataset, the <a href="https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/overview" rel="noopener">H&amp;M Personalized Fashion Recommendations</a> challenge on Kaggle provides you with an excellent example. Due to copyright reasons, I will not use this lovely dataset for this article.</p>
+<h3>The Data</h3>
+<p>First, we will create our own dataset. Make sure to install polars if you haven’t done so already:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>pip install polars</code></pre></div>
+<p>Then, let us create random data consisting of a <strong>(customer_id, article_id) pairs </strong>that you should interpret as “The customer with this ID bought the article with that ID.”. We will use 1,000,000 customers that can buy 50,000 products.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+np.random.seed(<span class="hljs-number">0</span>)
+
+N_CUSTOMERS = <span class="hljs-number">1_000_000</span>
+N_PRODUCTS = <span class="hljs-number">50_000</span>
+N_PURCHASES_MEAN = <span class="hljs-number">100</span> <span class="hljs-comment"># customers buy 100 articles on average</span>
+
+<span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;transactions.csv&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>) <span class="hljs-keyword">as</span> file:
+    file.write(<span class="hljs-string">f&quot;customer_id,article_id\n&quot;</span>) <span class="hljs-comment"># header</span>
+    
+    <span class="hljs-keyword">for</span> customer_id <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(N_CUSTOMERS):
+        n_purchases = np.random.poisson(lam=N_PURCHASES_MEAN)
+        articles = np.random.randint(low=<span class="hljs-number">0</span>, high=N_PRODUCTS, size=n_purchases)
+        <span class="hljs-keyword">for</span> article_id <span class="hljs-keyword">in</span> articles:
+            file.write(<span class="hljs-string">f&quot;<span class="hljs-subst">{customer_id}</span>,<span class="hljs-subst">{article_id}</span>\n&quot;</span>) <span class="hljs-comment"># transaction as a row</span></code></pre></div>
+<figure><img src="img/1-8yPnvIUXmv1g2MwEuDJ11w.webp" alt="Image by the author." width="195" height="645" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This medium-sized dataset has <strong>over 100,000,000 rows (transactions)</strong>, an amount you could find in a business context.</p>
+<h3>The Task</h3>
+<p>We now want to build recommender systems that scan this dataset in order to recommend <em>popular</em> items in some sense. We will shed light on two variants of how to interpret this:</p>
+<ul><li>most popular across all customers</li><li>most popular per customer</li></ul>
+<p>Our recommenders should recommend <strong>ten articles for each customer</strong>.</p>
+<blockquote><strong><em>Note:</em></strong><em> We will </em><strong><em>not </em></strong><em>assess the quality of the recommenders here. Drop me a message if you are interested in this topic, though, since it’s worth having a separate article about this.</em></blockquote>
+<h2>Most Popular Across All Customers</h2>
+<p>In this recommender, we don’t even care who bought the articles — all the information we need is in the <strong>article_id </strong>column alone.</p>
+<p>High-level, it works like this:</p>
+<ol><li>Load the data.</li><li>Count how often each article appears in the column <strong>article_id</strong>.</li><li>Return the ten most frequent products as the recommendation for each customer.</li></ol>
+<h3>Familiar Pandas Version</h3>
+<p>As a gentle start, let us check out how you could do this <strong>in pandas</strong>.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+
+data = pd.read_csv(<span class="hljs-string">&quot;transactions.csv&quot;</span>, usecols=[<span class="hljs-string">&quot;article_id&quot;</span>])
+purchase_counts = data[<span class="hljs-string">&quot;article_id&quot;</span>].value_counts()
+most_popular_articles = purchase_counts.head(<span class="hljs-number">10</span>).index.tolist()</code></pre></div>
+<p>On my machine, this takes about <strong>31 seconds</strong>. This sounds like a little, but the dataset still has <strong>only a moderate size</strong>; things get really ugly with larger datasets. To be fair, 10 seconds are used for loading the CSV file. Using a better format, such as <a href="https://en.wikipedia.org/wiki/Apache_Parquet" rel="noopener">parquet</a>, would decrease the loading time.</p>
+<blockquote><strong><em>Note:</em></strong><em> I used pandas 2.0.1, which is the latest and most optimized version.</em></blockquote>
+<p>Still, to prepare yet a little bit more for the polars version, let us do the pandas version using <strong>method chaining</strong>, a technique I grew to love.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>most_popular_articles = (
+    pd.read_csv(<span class="hljs-string">&quot;transactions.csv&quot;</span>, usecols=[<span class="hljs-string">&quot;article_id&quot;</span>])
+    .squeeze() <span class="hljs-comment"># turn the dataframe with one column into a series</span>
+    .value_counts()
+    .head(<span class="hljs-number">10</span>)
+    .index
+    .tolist()
+)</code></pre></div>
+<p>This is lovely since you can read from top to bottom what is happening without the need for a lot of intermediate variables that people usually struggle to name (<em>df_raw → df_filtered → df_filtered_copy → … → df_final anyone?</em>). The run time is the same, however.</p>
+<h3>Faster Polars Version</h3>
+<p>Let us implement the same logic <strong>in polars </strong>using method chaining as well.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> polars <span class="hljs-keyword">as</span> pl
+
+
+most_popular_articles = (
+    pl.read_csv(<span class="hljs-string">&quot;transactions.csv&quot;</span>, columns=[<span class="hljs-string">&quot;article_id&quot;</span>])
+    .get_column(<span class="hljs-string">&quot;article_id&quot;</span>)
+    .value_counts()
+    .sort(<span class="hljs-string">&quot;counts&quot;</span>, descending=<span class="hljs-literal">True</span>) <span class="hljs-comment"># value_counts does not sort automatically</span>
+    .head(<span class="hljs-number">10</span>)
+    .get_column(<span class="hljs-string">&quot;article_id&quot;</span>) <span class="hljs-comment"># there are no indices in polars</span>
+    .to_list()
+)</code></pre></div>
+<p>Things look pretty similar, except for the running time: <strong>3 seconds</strong> instead of 31, which is impressive!</p>
+<blockquote>Polars is just SO much faster than pandas.</blockquote>
+<p>Unarguably, this is one of the main advantages of polars over pandas. Apart from that, polars also has a <strong>convenient syntax for creating complex operations</strong> that pandas does not have. We will see more of that when creating the other popularity-based recommender.</p>
+<p>It is also important to note that pandas and polars produce the same output as expected.</p>
+<h2>Most Popular Per Customer</h2>
+<p>In contrast to our first recommender, we want to slice the dataframe per customer now and get the most popular products for each customer. This means that we need the <strong>customer_id</strong> as well as the <strong>article_id</strong> now.</p>
+<p>We illustrate the logic using a small dataframe consisting of only ten transactions from three customers A, B, and C buying four articles 1, 2, 3, and 4. We want to get the <strong>top two articles per customer</strong>. We can achieve this using the following steps:</p>
+<figure><img src="img/1-CQkees0TQ1mqoayRYcRIhg.webp" alt="Image by the author." width="1521" height="784" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<ol><li>We start with the original dataframe.</li><li>We then group by <strong>customer_id</strong> and <strong>article_id</strong> and aggregate via a count.</li><li>We then aggregate again over the <strong>customer_id</strong> and write the <strong>article_id</strong>s in a list, just as in our last recommender. The twist is that we <strong>sort this list by the count column</strong>.</li></ol>
+<p>That way, we end up with precisely what we want.</p>
+<ul><li>A bought products 1 and 2 most frequently.</li><li>B bought products 4 and 2 most frequently. Products 4 and 1 would have been a correct solution as well, but internal orderings just happened to flush product 2 into the recommendation.</li><li>C only bought product 3, so that’s all there is.</li></ul>
+<p>Step 3 of this procedure sounds especially difficult, but polars lets us handle this conveniently.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>most_popular_articles_per_user = (
+    pl.read_csv(<span class="hljs-string">&quot;transactions.csv&quot;</span>)
+    .group_by([<span class="hljs-string">&quot;customer_id&quot;</span>, <span class="hljs-string">&quot;article_id&quot;</span>]) <span class="hljs-comment"># first arrow from the picture</span>
+    .agg(pl.count())                        <span class="hljs-comment"># first arrow from the picture</span>
+    .group_by(<span class="hljs-string">&quot;customer_id&quot;</span>)                                               <span class="hljs-comment"># second arrow</span>
+    .agg(pl.col(<span class="hljs-string">&quot;article_id&quot;</span>).sort_by(<span class="hljs-string">&quot;count&quot;</span>, descending=<span class="hljs-literal">True</span>).head(<span class="hljs-number">10</span>)) <span class="hljs-comment"># second arrow</span>
+)</code></pre></div>
+<p><strong>By the way:</strong> This version <strong>runs for about about a minute</strong> on my machine already. I did not create a pandas version for this, and I’m definitely scared to do so and let it run. If you are brave, give it a try!</p>
+<h3>A Small Improvement</h3>
+<p>So far, some users might have less than ten recommendations, and some even have none. An easy thing to do is pad each customer’s recommendations to ten articles. For example,</p>
+<ul><li>using random articles, or</li><li>using the most popular articles across all customers from our first popularity-based recommender.</li></ul>
+<p>We can implement the second version like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>improved_recommendations = (
+    most_popular_articles_per_user
+    .with_columns([
+        pl.col(<span class="hljs-string">&quot;article_id&quot;</span>).fill_null([]).alias(<span class="hljs-string">&quot;personal_top_&lt;=10&quot;</span>),
+        pl.Series([most_popular_articles]).alias(<span class="hljs-string">&quot;global_top_10&quot;</span>)
+    ])
+    .with_columns(
+        pl.col(<span class="hljs-string">&quot;personal_top_&lt;=10&quot;</span>).<span class="hljs-built_in">list</span>.concat(pl.col(<span class="hljs-string">&quot;global_top_10&quot;</span>)).<span class="hljs-built_in">list</span>.head(<span class="hljs-number">10</span>).alias(<span class="hljs-string">&quot;padded_recommendations&quot;</span>)
+    )
+    .select([<span class="hljs-string">&quot;customer_id&quot;</span>, <span class="hljs-string">&quot;padded_recommendations&quot;</span>])
+)</code></pre></div>
+<h2>Conclusion</h2>
+<p>Popularity-based recommenders hold a significant position in the realm of recommendation systems due to their simplicity, ease of implementation, and effectiveness as an initial approach and a difficult-to-beat baseline.</p>
+<p>In this article, we have learned how to transform the simple idea of popularity-based recommendations into code using the fabulous polars library.</p>
+<p>The main disadvantage, especially of the personalized popularity-based recommender, is that the recommendations are <strong>not inspiring</strong> in any way. People have seen all of the recommended things before, meaning they are stuck in an extreme echo chamber.</p>
+<p>One way to mitigate this problem <em>to some extent</em> is by using other approaches, such as collaborative filtering or hybrid approaches, such as here:</p>
+<p><a href="https://towardsdatascience.com/a-performant-recommender-system-without-cold-start-problem-69bf2f0f0b9b" rel="noopener">A Performant Recommender System Without Cold Start Problem</a></p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/how-to-build-popularity-based-recommenders-with-polars-cc7920ad3f68">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

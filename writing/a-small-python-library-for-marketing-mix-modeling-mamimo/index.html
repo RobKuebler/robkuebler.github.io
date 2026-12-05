@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Small Python Library For Marketing Mix Modeling: MaMiMo – Robert Kübler</title>
+  <meta name="description" content="Create marketing mix models the scikit-learn way" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/a-small-python-library-for-marketing-mix-modeling-mamimo-100f31666e18" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="A Small Python Library For Marketing Mix Modeling: MaMiMo" />
+  <meta property="og:description" content="Create marketing mix models the scikit-learn way" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/a-small-python-library-for-marketing-mix-modeling-mamimo/" />
+  <meta property="article:published_time" content="2022-05-17" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">A Small Python Library For Marketing Mix Modeling: MaMiMo</h1>
+      <p class="lead">Create marketing mix models the scikit-learn way</p>
+      <p class="meta"><time datetime="2022-05-17">May 17, 2022</time> · 7 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Marketing Mix Modeling</span><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Artificial Intelligence</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-Ir45fi4fydln7m8W.webp" alt="Photo by Chris Lawton on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@chrislawton?utm_source=medium&amp;utm_medium=referral" rel="noopener">Chris Lawton</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Hello! I noticed that people are really interested in my articles about marketing mix modeling, and that’s why I have created a small present for you: a small library that helps you create simple marketing mix models yourself! In this article, I will show you how to use it.</p>
+<blockquote><strong><em>⚠ Obligatory warning ⚠:</em></strong><em> I tried my best to make this library as solid and error-free as possible. However, there might still be bugs, so please always do some sanity checks afterwards before reporting anything to the stakeholders. If you spot an error or request a feature, just drop me a message or — even better — create a </em><a href="https://github.com/Garve/mamimo" rel="noopener"><em>pull request on Github</em></a><em>! 😉</em></blockquote>
+<p>In case you don’t know what marketing mix modeling is, imagine you are in a company selling stuff. To sell even more of that said stuff, you do advertising. At some point, you want to know how good your advertising was performing per channel, i.e., TV, radio, web banners, … and answer questions like: “This 1000 € that I put into TV ads that week, by how much did this increase my revenue?”. Marketing mix modeling is a simple way to do that. You can find more information in my articles about it:</p>
+<p><a href="https://towardsdatascience.com/introduction-to-marketing-mix-modeling-in-python-d0dd81f4e794" rel="noopener">Introduction to Marketing Mix Modeling in Python</a></p>
+<p><a href="https://towardsdatascience.com/an-upgraded-marketing-mix-modeling-in-python-5ebb3bddc1b6" rel="noopener">An Upgraded Marketing Mix Modeling in Python</a></p>
+<p>The library I created is creatively called <a href="https://github.com/Garve/mamimo" rel="noopener"><strong>MaMiMo</strong></a>, and if you know how to use scikit-learn, you can also use this one. Let the fun begin with a simple</p>
+<blockquote><code>pip install mamimo</code></blockquote>
+<h2>A Small Example</h2>
+<p>If you have read both of the top articles — which I assume from now on — you probably remember that we used an artificial dataset there. We then defined some saturation and carryover transformations to conduct marketing mix modeling. I put a similar but slightly more complicated example dataset into mamimo to get you started:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> mamimo.datasets <span class="hljs-keyword">import</span> load_fake_mmm
+
+data = load_fake_mmm()
+
+X = data.drop(columns=[<span class="hljs-string">&#x27;Sales&#x27;</span>])
+y = data[<span class="hljs-string">&#x27;Sales&#x27;</span>]</code></pre></div>
+<p>This gives us a dataset with a date index on a weekly basis, three media channels, and a sales column that we want to explain.</p>
+<figure><img src="img/1-p2aRwvZIK6n90U2gETCcnw.webp" alt="Image by the author." width="386" height="493" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Let us plot the sales to see what is going on:</p>
+<figure><img src="img/1-ZPOHYeAOTAxYNQ78EqeVlg.webp" alt="Image by the author." width="835" height="557" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Here, we can see a general upward trend. There might also be seasonality, but it is hard to tell just by looking at it. Let us also address the elephant in the room: this big spike in the first week of January 2020. We will assume this was a very important day for our product, <strong>not </strong>just an outlier.</p>
+<p>However, let us keep it simple for the moment and just try to explain the sales using the TV, radio, and banner spendings. <a href="https://towardsdatascience.com/an-upgraded-marketing-mix-modeling-in-python-5ebb3bddc1b6" rel="noopener">As in the second article</a>, we want to build the following model:</p>
+<figure><img src="img/1-1RrC_InQrDCzH8CVbpXwNA.webp" alt="Image by the author." width="875" height="486" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>Starting Out</h3>
+<p>We can straightforwardly implement this pipeline using mamimo’s carryover and saturation submodules, as well as its <code>LinearRegression</code> that is more flexible than scikit-learn’s version. What we need from scikit-learn, though, is the pipelining functionality.</p>
+<blockquote><strong><em>As a reminder:</em></strong><em> </em><code><em>ColumnTransformer</em></code><em> applies different pipelines to different columns. We need it to have different hyperparameters for different channels.</em></blockquote>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> mamimo.carryover <span class="hljs-keyword">import</span> ExponentialCarryover
+<span class="hljs-keyword">from</span> mamimo.saturation <span class="hljs-keyword">import</span> ExponentialSaturation
+<span class="hljs-keyword">from</span> mamimo.linear_model <span class="hljs-keyword">import</span> LinearRegression
+<span class="hljs-keyword">from</span> sklearn.compose <span class="hljs-keyword">import</span> ColumnTransformer
+<span class="hljs-keyword">from</span> sklearn.pipeline <span class="hljs-keyword">import</span> Pipeline
+
+adstock = ColumnTransformer(
+    [
+     (<span class="hljs-string">&#x27;tv_pipe&#x27;</span>, Pipeline([
+            (<span class="hljs-string">&#x27;carryover&#x27;</span>, ExponentialCarryover()),
+            (<span class="hljs-string">&#x27;saturation&#x27;</span>, ExponentialSaturation())
+     ]), [<span class="hljs-string">&#x27;TV&#x27;</span>]),
+     (<span class="hljs-string">&#x27;radio_pipe&#x27;</span>, Pipeline([
+            (<span class="hljs-string">&#x27;carryover&#x27;</span>, ExponentialCarryover()),
+            (<span class="hljs-string">&#x27;saturation&#x27;</span>, ExponentialSaturation())
+     ]), [<span class="hljs-string">&#x27;Radio&#x27;</span>]),
+     (<span class="hljs-string">&#x27;banners_pipe&#x27;</span>, Pipeline([
+            (<span class="hljs-string">&#x27;carryover&#x27;</span>, ExponentialCarryover()),
+            (<span class="hljs-string">&#x27;saturation&#x27;</span>, ExponentialSaturation())
+     ]), [<span class="hljs-string">&#x27;Banners&#x27;</span>]),
+    ]
+)
+
+model = Pipeline([
+    (<span class="hljs-string">&#x27;adstock&#x27;</span>, adstock),
+    (<span class="hljs-string">&#x27;regression&#x27;</span>, LinearRegression(positive=<span class="hljs-literal">True</span>))
+])</code></pre></div>
+<p>This yields a model that is not very good on its own because it still needs hyperparameter tuning.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(model.fit(X, y).score(X, y))
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># 0.10985072579909416</span></code></pre></div>
+<figure><img src="img/1-3HdCf58ZXMnuGlsX6egOgg.webp" alt="" width="835" height="557" loading="lazy"></figure>
+<p>Even training and evaluation on the same set <strong>(never 👏 do 👏 that 👏in 👏 production 👏)</strong> yields a pretty bad result — we are <strong>underfitting</strong>. So, let us tune some hyperparameters.</p>
+<h3>Hyperparameter Tuning</h3>
+<p>Let us use sklearn’s <code>RandomSearchCV</code> today to tune the hyperparameters. We will tune the saturation exponent and the carryover strength and length for all channels separately. You can address the <strong>radio carryover length</strong> via <code>adstock__radio_pipe__carryover__window</code>, for example.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> scipy.stats <span class="hljs-keyword">import</span> uniform, randint
+<span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> RandomizedSearchCV, TimeSeriesSplit
+
+tuned_model = RandomizedSearchCV(
+    model,
+    param_distributions={
+        <span class="hljs-string">&#x27;adstock__tv_pipe__carryover__window&#x27;</span>: randint(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>),
+        <span class="hljs-string">&#x27;adstock__tv_pipe__carryover__strength&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-string">&#x27;adstock__tv_pipe__saturation__exponent&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-string">&#x27;adstock__radio_pipe__carryover__window&#x27;</span>: randint(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>),
+        <span class="hljs-string">&#x27;adstock__radio_pipe__carryover__strength&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-string">&#x27;adstock__radio_pipe__saturation__exponent&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-string">&#x27;adstock__banners_pipe__carryover__window&#x27;</span>: randint(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>),
+        <span class="hljs-string">&#x27;adstock__banners_pipe__carryover__strength&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-string">&#x27;adstock__banners_pipe__saturation__exponent&#x27;</span>: uniform(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>),
+    },
+    cv=TimeSeriesSplit(),
+    random_state=<span class="hljs-number">0</span>,
+    n_iter=<span class="hljs-number">100</span>
+)</code></pre></div>
+<p>This basically tries to find the best hyperparameters in the ranges 0 to 1 for the carryover strengths and saturation exponents and integers between 1 and 10 (weeks) for the carryover length. The algorithm tries <code>n_iter=100</code> different random hyperparameter combinations and evaluates the <strong><em>r</em>²</strong> using a <strong>5-fold expanding window time series split </strong>using sklearn's <code>TimeSeriesSplit()</code>. If we feel like it, we could also use the <a href="https://en.wikipedia.org/wiki/Mean_absolute_percentage_error" rel="noopener">MAPE</a>, as business people enjoy this metric, using the <code>scoring='neg_mean_absolute_percentage_error'</code> keyword.</p>
+<p>After training, we can check the best hyperparameters:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(tuned_model.best_params_)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># &#x27;adstock__banners_pipe__carryover__strength&#x27;: 0.6817399450693612,</span>
+<span class="hljs-comment"># &#x27;adstock__banners_pipe__carryover__window&#x27;: 1,</span>
+<span class="hljs-comment"># &#x27;adstock__banners_pipe__saturation__exponent&#x27;: 0.097493384215085,</span>
+<span class="hljs-comment"># &#x27;adstock__radio_pipe__carryover__strength&#x27;: 0.8518536993666015,</span>
+<span class="hljs-comment"># &#x27;adstock__radio_pipe__carryover__window&#x27;: 1,</span>
+<span class="hljs-comment"># &#x27;adstock__radio_pipe__saturation__exponent&#x27;: 0.1598452868541913,</span>
+<span class="hljs-comment"># &gt;&gt;&gt; &#x27;adstock__tv_pipe__carryover__strength&#x27;: 0.04680635471218875,</span>
+<span class="hljs-comment"># &gt;&gt;&gt; &#x27;adstock__tv_pipe__carryover__window&#x27;: 4,</span>
+<span class="hljs-comment"># &#x27;adstock__tv_pipe__saturation__exponent&#x27;: 0.0038603515102610952</span></code></pre></div>
+<p>So the model thinks that the TV carryover effect lasts four weeks, with about 4.68% of the effect carried into the next week, for example. Statements like this are gold for the business.</p>
+<blockquote>This output lets you explain your model to the stakeholders in a simple and comprehensible way.</blockquote>
+<p>Still, the model is terrible, so I would not trust the hyperparameters found so far.</p>
+<figure><img src="img/1-LikTxXjcv2sa3_oH_LqNVg.webp" alt="Image by the author." width="835" height="557" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The output has the same problems as before: no trend, and the spike can also not be explained.</p>
+<blockquote>In times like this, we should incorporate more features that might explain the sales. This can be the price of the product, time features, google trends, the weather, holidays, and anything you want.</blockquote>
+<p>We will now enhance the model by giving it a trend, the one-hot encoded month, as well as the information that something happened in the first week of January 2020.</p>
+<h3>Incorporating Time Features</h3>
+<p>I also added some convenience functions to add more features. Just look at that:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> mamimo.time_utils <span class="hljs-keyword">import</span> add_time_features, add_date_indicators
+
+X = (X
+     .pipe(add_time_features, month=<span class="hljs-literal">True</span>)
+     .pipe(add_date_indicators, special_date=[<span class="hljs-string">&quot;2020-01-05&quot;</span>])
+     .assign(trend=<span class="hljs-built_in">range</span>(<span class="hljs-number">200</span>))
+)</code></pre></div>
+<p>This adds</p>
+<ul><li>a month column (integers between 1 and 12),</li><li>a binary column named <code>special_date</code> that is 1 on the 5th of January 2020 and 0 everywhere else, and</li><li>a (so far linear) trend which is only counting up from 0 to 199.</li></ul>
+<figure><img src="img/1-iPkUH70amWOZijv6LVhM3A.webp" alt="Image by the author." width="532" height="492" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>All of these features get refined in a moment when we build the next model. In addition to the media channels, we will do the following preprocessing of the new features:</p>
+<ul><li>the month gets one-hot encoded</li><li>the linear trend may be raised to some power, e.g., trend² for a trend that grows quadratically (business would be happy)</li><li>the special date can have a carryover effect as well, i.e., we say that not only the week of the 5th of January 2020 is important, but also potentially the weeks after it, same logic as for carryover in media channels</li></ul>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> mamimo.time_utils <span class="hljs-keyword">import</span> PowerTrend
+<span class="hljs-keyword">from</span> mamimo.carryover <span class="hljs-keyword">import</span> ExponentialCarryover
+<span class="hljs-keyword">from</span> mamimo.saturation <span class="hljs-keyword">import</span> ExponentialSaturation
+<span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LinearRegression
+<span class="hljs-keyword">from</span> sklearn.preprocessing <span class="hljs-keyword">import</span> OneHotEncoder
+<span class="hljs-keyword">from</span> sklearn.compose <span class="hljs-keyword">import</span> ColumnTransformer
+<span class="hljs-keyword">from</span> sklearn.pipeline <span class="hljs-keyword">import</span> Pipeline
+
+cats =  [<span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">13</span>))] <span class="hljs-comment"># different months, known beforehand</span>
+
+preprocess = ColumnTransformer(
+    [
+     (<span class="hljs-string">&#x27;tv_pipe&#x27;</span>, Pipeline([
+            (<span class="hljs-string">&#x27;carryover&#x27;</span>, ExponentialCarryover()),
+            (<span class="hljs-string">&#x27;saturation&#x27;</span>, ExponentialSaturation())
+     ]), [<span class="hljs-string">&#x27;TV&#x27;</span>]),
+     (<span class="hljs-string">&#x27;radio_pipe&#x27;</span>, Pipeline([
+            (<span class="hljs-string">&#x27;carryover&#x27;</span>, ExponentialCarryover()),
+            (<span class="hljs-string">&#x27;saturation&#x27;</span>, ExponentialSaturation())
+     ]), [<span class="hljs-string">&#x27;Radio&#x27;</span>]),
+     (<span class="hljs-string">&#x27;banners_pipe&#x27;</span>, Pipeline([
+            (<span class="hljs-string">&#x27;carryover&#x27;</span>, ExponentialCarryover()),
+            (<span class="hljs-string">&#x27;saturation&#x27;</span>, ExponentialSaturation())
+     ]), [<span class="hljs-string">&#x27;Banners&#x27;</span>]),
+    (<span class="hljs-string">&#x27;month&#x27;</span>, OneHotEncoder(sparse=<span class="hljs-literal">False</span>, categories=cats), [<span class="hljs-string">&#x27;month&#x27;</span>]),
+    (<span class="hljs-string">&#x27;trend&#x27;</span>, PowerTrend(), [<span class="hljs-string">&#x27;trend&#x27;</span>]),
+    (<span class="hljs-string">&#x27;special_date&#x27;</span>, ExponentialCarryover(), [<span class="hljs-string">&#x27;special_date&#x27;</span>])
+    ]
+)
+
+new_model = Pipeline([
+    (<span class="hljs-string">&#x27;preprocess&#x27;</span>, preprocess),
+    (<span class="hljs-string">&#x27;regression&#x27;</span>, LinearRegression(
+        positive=<span class="hljs-literal">True</span>,
+        fit_intercept=<span class="hljs-literal">False</span>) <span class="hljs-comment"># no intercept because of the months</span>
+    )
+])</code></pre></div>
+<p>Fitting this still-untuned model shows a much better performance:</p>
+<figure><img src="img/1-nPRs7VU3YoKQUeQ64W0Emw.webp" alt="Image by the author." width="835" height="557" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Wow! This is <strong>nearly a perfect fit</strong> already. Adding the trend and the indicator on the 5th of January 2020 helped a lot already. Just imagine what happens after we tune the hyperparameters.</p>
+<h3>The Last Tune</h3>
+<p>Let us tune the new hyperparameters as well. Maybe a linear trend is not the best we can do. Furthermore, all the carryovers are non-existent so far because this is the default behavior of <code>ExponentialCarryover</code> if you don’t provide hyperparameters. We will now create one more hyperparameter tuning job:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> scipy.stats <span class="hljs-keyword">import</span> randint, uniform
+<span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> RandomizedSearchCV, TimeSeriesSplit
+
+tuned_new_model = RandomizedSearchCV(
+  new_model,
+  param_distributions={
+    <span class="hljs-string">&#x27;preprocess__tv_pipe__carryover__window&#x27;</span>: randint(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>),
+    <span class="hljs-string">&#x27;preprocess__tv_pipe__carryover__strength&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+    <span class="hljs-string">&#x27;preprocess__tv_pipe__saturation__exponent&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+    <span class="hljs-string">&#x27;preprocess__radio_pipe__carryover__window&#x27;</span>: randint(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>),
+    <span class="hljs-string">&#x27;preprocess__radio_pipe__carryover__strength&#x27;</span>: uniform(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>),
+    <span class="hljs-string">&#x27;preprocess__radio_pipe__saturation__exponent&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+    <span class="hljs-string">&#x27;preprocess__banners_pipe__carryover__window&#x27;</span>: randint(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>),
+    <span class="hljs-string">&#x27;preprocess__banners_pipe__carryover__strength&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+    <span class="hljs-string">&#x27;preprocess__banners_pipe__saturation__exponent&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+    <span class="hljs-string">&#x27;preprocess__trend__power&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">2</span>),           <span class="hljs-comment"># new</span>
+    <span class="hljs-string">&#x27;preprocess__special_date__window&#x27;</span>: randint(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>),  <span class="hljs-comment"># new</span>
+    <span class="hljs-string">&#x27;preprocess__special_date__strength&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>), <span class="hljs-comment"># new</span>
+  },
+  cv=TimeSeriesSplit(),
+  random_state=<span class="hljs-number">0</span>,
+  n_iter=<span class="hljs-number">1000</span>, <span class="hljs-comment"># some more iterations, takes more time</span>
+)
+
+tuned_model.fit(X, y)</code></pre></div>
+<figure><img src="img/1-Bf4NKiUPNVVH87-7PNNZGw.webp" alt="Image by the author." width="835" height="557" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The modeling of the spike got worse, but I would argue that the rest looks much better now. Maybe we could model the spike better again by trying more hyperparameter combinations, but let us assume we are satisfied with the result now. Let us get the hyperparameters:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(tuned_new_model.best_params_)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># &#x27;preprocess__banners_pipe__carryover__strength&#x27;: 0.98037507922965,</span>
+<span class="hljs-comment"># &#x27;preprocess__banners_pipe__carryover__window&#x27;: 1,</span>
+<span class="hljs-comment"># &#x27;preprocess__banners_pipe__saturation__exponent&#x27;: 0.1763329074644,</span>
+<span class="hljs-comment"># &#x27;preprocess__radio_pipe__carryover__strength&#x27;: 0.9417421432655166,</span>
+<span class="hljs-comment"># &#x27;preprocess__radio_pipe__carryover__window&#x27;: 1,</span>
+<span class="hljs-comment"># &#x27;preprocess__radio_pipe__saturation__exponent&#x27;: 0.069184804692642,</span>
+<span class="hljs-comment"># &#x27;preprocess__special_date__strength&#x27;: 0.8667029791268241,</span>
+<span class="hljs-comment"># &#x27;preprocess__special_date__window&#x27;: 6,</span>
+<span class="hljs-comment"># &gt; &#x27;preprocess__trend__power&#x27;: 1.463860555363072,</span>
+<span class="hljs-comment"># &#x27;preprocess__tv_pipe__carryover__strength&#x27;: 0.3422263312509606,</span>
+<span class="hljs-comment"># &#x27;preprocess__tv_pipe__carryover__window&#x27;: 1,</span>
+<span class="hljs-comment"># &#x27;preprocess__tv_pipe__saturation__exponent&#x27;: 0.3591065076533001</span></code></pre></div>
+<p>Great, so the trend is not linear, but of the form t^1.464 instead, meaning even <strong>stronger than linear</strong>.</p>
+<p>If you are interested in the linear regression coefficients as well, you can get them via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+best_model = tuned_new_model.best_estimator_
+pd.Series(
+    best_model.named_steps[<span class="hljs-string">&#x27;regression&#x27;</span>].coef_,
+    index=best_model[:-<span class="hljs-number">1</span>].get_feature_names_out()
+)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># tv_pipe__TV                    3389.936227</span>
+<span class="hljs-comment"># radio_pipe__Radio              2278.722723</span>
+<span class="hljs-comment"># banners_pipe__Banners          2455.014524</span>
+<span class="hljs-comment"># month__month_1                 2724.333162</span>
+<span class="hljs-comment"># month__month_2                 2991.294009</span>
+<span class="hljs-comment"># month__month_3                 4080.414741</span>
+<span class="hljs-comment"># month__month_4                 4542.696378</span>
+<span class="hljs-comment"># month__month_5                 3484.384654</span>
+<span class="hljs-comment"># month__month_6                 3785.648376</span>
+<span class="hljs-comment"># month__month_7                 2497.006415</span>
+<span class="hljs-comment"># month__month_8                 2068.016338</span>
+<span class="hljs-comment"># month__month_9                 1883.746572</span>
+<span class="hljs-comment"># month__month_10                2179.914547</span>
+<span class="hljs-comment"># month__month_11                2135.526582</span>
+<span class="hljs-comment"># month__month_12                2233.341158</span>
+<span class="hljs-comment"># trend__trend                      9.801207</span>
+<span class="hljs-comment"># special_date__special_date    96822.051131</span></code></pre></div>
+<h2>Computing The Channel Contributions</h2>
+<p>Now that we have a trained model, we want to know how much every channel contributed to weekly sales. For convenience, I created a <code>breakdown</code> function to do just that.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> mamimo.analysis <span class="hljs-keyword">import</span> breakdown
+
+contributions = breakdown(tuned_new_model.best_estimator_, X, y)
+ax = contributions.plot.area(
+    figsize=(<span class="hljs-number">16</span>, <span class="hljs-number">10</span>),
+    linewidth=<span class="hljs-number">1</span>,
+    title=<span class="hljs-string">&quot;Predicted Sales and Breakdown&quot;</span>,
+    ylabel=<span class="hljs-string">&quot;Sales&quot;</span>,
+    xlabel=<span class="hljs-string">&quot;Date&quot;</span>,
+)
+
+handles, labels = ax.get_legend_handles_labels()
+ax.legend(
+    handles[::-<span class="hljs-number">1</span>],
+    labels[::-<span class="hljs-number">1</span>],
+    title=<span class="hljs-string">&quot;Channels&quot;</span>,
+    loc=<span class="hljs-string">&quot;center left&quot;</span>,
+    bbox_to_anchor=(<span class="hljs-number">1.01</span>, <span class="hljs-number">0.5</span>),
+)</code></pre></div>
+<figure><img src="img/1-SIlnsYXxRjhSZf-1jE4aDQ.webp" alt="Image by the author." width="1342" height="674" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Phew, that’s a mishmash of colors — highly incomprehensible. That is because the grouping is too unnecessarily fine-grained; we have a color for each channel and month, for example.</p>
+<p>We can just take all the <code>month__</code> variables, as well as <code>trend__trend</code> and put it into the <strong>baseline</strong>, i.e., the sales that we would have regardless of our media spendings, according to the model. We can tell the breakdown function to sum up these fine-grained contributions like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>group_channels = {
+    <span class="hljs-string">&#x27;Baseline&#x27;</span>: [<span class="hljs-string">f&#x27;month__month_<span class="hljs-subst">{i}</span>&#x27;</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">13</span>)] + [<span class="hljs-string">&#x27;Base&#x27;</span>, <span class="hljs-string">&#x27;trend__trend&#x27;</span>]
+} <span class="hljs-comment"># read: &#x27;Baseline consists of the months, base and trend.&#x27;</span>
+  <span class="hljs-comment"># You can add more groups!</span>
+
+contributions = breakdown(
+    tuned_new_model.best_estimator_,
+    X,
+    y,
+    group_channels
+)</code></pre></div>
+<p>This produces a smaller data frame</p>
+<figure><img src="img/1-Haxb1-TkMZ38Pl6xseg5cw.webp" alt="Image by the author." width="825" height="496" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Let’s give this data frame nicer names again</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>contributions.columns = [
+    <span class="hljs-string">&#x27;TV&#x27;</span>, <span class="hljs-string">&#x27;Radio&#x27;</span>, <span class="hljs-string">&#x27;Banners&#x27;</span>,
+    <span class="hljs-string">&#x27;Special Date&#x27;</span>, <span class="hljs-string">&#x27;Baseline&#x27;</span>
+]</code></pre></div>
+<p>and then plot</p>
+<figure><img src="img/1-xHzrUMMTKGxo7dvKpebjNg.webp" alt="" width="1242" height="674" loading="lazy"></figure>
+<p>Sweet! The content is relatively easy to understand now:</p>
+<ul><li>the baseline is increasing over time and seems to be seasonal as well</li><li>TV, radio, and banners all have some contribution</li><li>we can see the effect of the <em>special date</em></li></ul>
+<h3><strong>Computing Return on Investments</strong></h3>
+<p>I did not create a convenience function for this (yet?), but you can also calculate the ROIs for each channel like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">for</span> channel <span class="hljs-keyword">in</span> [<span class="hljs-string">&#x27;TV&#x27;</span>, <span class="hljs-string">&#x27;Radio&#x27;</span>, <span class="hljs-string">&#x27;Banners&#x27;</span>]:
+    roi = contributions[channel].<span class="hljs-built_in">sum</span>() / X[channel].<span class="hljs-built_in">sum</span>()
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;<span class="hljs-subst">{channel}</span>: <span class="hljs-subst">{roi:<span class="hljs-number">.2</span>f}</span>&#x27;</span>)
+
+<span class="hljs-comment"># Output: </span>
+<span class="hljs-comment"># TV: 0.33</span>
+<span class="hljs-comment"># Radio: 0.47</span>
+<span class="hljs-comment"># Banners: 1.23</span></code></pre></div>
+<p>From here, it seems like TV and radio do not perform well because the ROIs are below 1, i.e., each Euro that we spent on TV (radio) in the last 200 weeks only generated 0.33 € (0.47 €) in return <strong>on average</strong>.</p>
+<p>Banners performed well on average; each Euro we spent there turned into 1.23 €.</p>
+<blockquote><strong><em>Note:</em></strong><em> These statements might change if we consider other time periods, i.e. only the year 2019 or only 2020. For example, for 2019 we could compute it like</em></blockquote>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">for</span> channel <span class="hljs-keyword">in</span> [<span class="hljs-string">&#x27;TV&#x27;</span>, <span class="hljs-string">&#x27;Radio&#x27;</span>, <span class="hljs-string">&#x27;Banners&#x27;</span>]:
+    roi = contributions.loc[<span class="hljs-string">&#x27;2019-01-01&#x27;</span>:<span class="hljs-string">&#x27;2019-12-31&#x27;</span>, channel].<span class="hljs-built_in">sum</span>() / X.loc[<span class="hljs-string">&#x27;2019-01-01&#x27;</span>:<span class="hljs-string">&#x27;2019-12-31&#x27;</span>, channel].<span class="hljs-built_in">sum</span>()
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;<span class="hljs-subst">{channel}</span>: <span class="hljs-subst">{roi:<span class="hljs-number">.2</span>f}</span>&#x27;</span>)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># TV: 0.36</span>
+<span class="hljs-comment"># Radio: 0.50</span>
+<span class="hljs-comment"># Banners: 1.22</span></code></pre></div>
+<p>That’s all, folks!</p>
+<h2>Conclusion</h2>
+<p>I presented my new library MaMiMo to you to make your marketing mix modeling life easier. It integrates well with scikit-learn and similar libraries, and it lets you do the following things (so far!):</p>
+<ul><li>define saturations (Exponential, Hill, Adbudg, BoxCox)</li><li>define carryovers (Exponential, Gaussian)</li><li>add time features (day, month, week of month, …, trend)</li><li>change the trend</li><li>analyze the model by checking the channel contributions</li></ul>
+<p>Install it via <code>pip install mamimo</code> !</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/a-small-python-library-for-marketing-mix-modeling-mamimo-100f31666e18">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

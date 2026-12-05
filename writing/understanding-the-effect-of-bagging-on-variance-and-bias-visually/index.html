@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Understanding the Effect of Bagging on Variance and Bias visually – Robert Kübler</title>
+  <meta name="description" content="Giving an intuition on why bagging algorithms actually work and displaying their effects in an easy and approachable way" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/understanding-the-effect-of-bagging-on-variance-and-bias-visually-6131e6ff1385" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Understanding the Effect of Bagging on Variance and Bias visually" />
+  <meta property="og:description" content="Giving an intuition on why bagging algorithms actually work and displaying their effects in an easy and approachable way" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/understanding-the-effect-of-bagging-on-variance-and-bias-visually/" />
+  <meta property="article:published_time" content="2019-12-21" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Understanding the Effect of Bagging on Variance and Bias visually</h1>
+      <p class="lead">Giving an intuition on why bagging algorithms actually work and displaying their effects in an easy and approachable way</p>
+      <p class="meta"><time datetime="2019-12-21">December 21, 2019</time> · 12 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Random Forest</span><span class="tag tag--on-brand">Decision Tree</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/1-R_DlcKm7FasVGs_tv5BJtQ.webp" alt="© by my lovely wife Tinati Kübler" width="2082" height="1296" loading="lazy"><figcaption>© by my lovely wife <a href="https://dribbble.com/tinati" rel="noopener">Tinati Kübler</a></figcaption></figure>
+<p><span>T</span>here exist a vast amount of great articles describing how Bagging methods like random forests work on an algorithmic level and why Bagging is a good thing to do. Usually, the essence is the following:</p>
+<blockquote>“You train a lot of decision trees on different parts of the training set and average their predictions into a final prediction. The prediction gets better, because the variance of the random forest is smaller compared to the variance of a single decision tree. (dartboard.png)”</blockquote>
+<blockquote>— some article</blockquote>
+<p>Of course, I am paraphrasing here. The articles include great pictures, code, and many more thoughts. But what I often miss is a good intuition on <em>why</em> Bagging is a good idea and <em>how to see</em> the variance reduction in action, using a real dataset.</p>
+<p>Thus, in this article, I want to address both of these shortcomings and give intuitive reasoning why the random forest algorithm works and how you can see the improvement in the variance graphically. You can consider this article an exploration of these two topics that goes deeper than the average article about the Bias-Variance Dilemma while being not as deep as a fully-fledged research paper. Still, I will provide links to resources that I find helpful, so you can go into greater depth whenever desired.</p>
+<p>I try to keep the math level quite understandable to allow people without a mathematics major to follow along, while also giving some high-level ideas and illustrations that also mathematically involved people can enjoy.</p>
+<p>Still, I will not explain how decision trees, random forests, and all the other models mentioned work in detail since this has been covered numerous times already, as described. I will only explain the very high-level ideas, starting with decision trees.</p>
+<h2>Decision Trees</h2>
+<p><em>Disclaimer: I will only talk about vanilla decision trees here. We do not consider pruning in the rest of this article. The trees can grow arbitrarily deep.</em></p>
+<h3>Output Description</h3>
+<p>A decision tree with <em>k</em> leaves is a model of the form</p>
+<figure><img src="img/1-CHkksGjo3M58-ITmnvbo8g.webp" alt="" width="685" height="249" loading="lazy"></figure>
+<p>meaning that a decision tree is a piecewise constant function with a real value <em>w </em>in a region<em> R </em>of the feature space. Here <em>x</em> is from a feature space <em>X</em> and <em>y</em> is the corresponding label from an output space <em>Y</em>. The constraints on the <em>R</em>’s are that</p>
+<figure><img src="img/1-LwA8qYsDbmM_4hIDA4ebMg.webp" alt="Property 1 and 2 for a 2-dimensional feature space." width="440" height="440" loading="lazy"><figcaption>Property 1 and 2 for a 2-dimensional feature space.</figcaption></figure>
+<ol><li>they are rectangles with boundaries parallel to the coordinate axes of the feature space</li><li>the set of all rectangles is a partition of the feature space, i.e. if you take two rectangles that do not intersect and the union of all rectangles is the complete feature space.</li></ol>
+<p>Now, that we have established that, let us examine why a decision tree is called a <em>high-variance algorithm</em>, while for example <em>linear regression</em> is considered <em>low-variance</em>.</p>
+<h3>Comparison with Linear Regression</h3>
+<p>For a quick recap, linear regression models have the following form:</p>
+<figure><img src="img/1-exy2YO21jR6fsUrt9Kra6w.webp" alt="" width="457" height="120" loading="lazy"></figure>
+<p>where the weights <em>w</em> are real numbers and <em>d</em> is the dimension of the samples, i.e. the number of features.</p>
+<p>For comparing the variance of these models, we have to take one step back and think about what a learning problem actually is.</p>
+<p>Usually, we are given a fixed amount of samples (<em>learning set</em>, training samples), let our algorithm do some magic and fit all the necessary parameters and in the end, we can predict values for unseen samples. However, this is a quite rigid view of things.</p>
+<p>In Learning Theory, we model the training set as coming from a distribution <em>D</em> over the space <em>X×Y, </em>where<em> X</em> is the feature space and <em>Y</em> is the output space<em>. </em>We sample a training set <em>L</em> (and also a validation and test set) of size <em>n </em>from the distribution:</p>
+<figure><img src="img/1-p06leQUGracVvRkfhhKLBA.webp" alt="n data samples from the distribution D. Here each of the x’s is a vector of some dimension d coming from the feature space X and the y’s are the corresponding labels from the output space Y." width="748" height="43" loading="lazy"><figcaption>n data samples from the distribution D. Here each of the x’s is a vector of some dimension d coming from the feature space X and the y’s are the corresponding labels from the output space Y.</figcaption></figure>
+<blockquote>Imagine a distribution to be a black box with a button; if you hit the button once, you get a random sample (x₁, y₁) from the distribution. Hit it again and you get another sample (x₂, y₂), independent of the one(s) before. Repeat, until you have enough samples to work with.</blockquote>
+<p>Then we can use the <em>n</em> data points from <em>L</em> to train our model. This outputs a function <em>f </em>with<em> f(xᵢ)≈yᵢ </em>for all<em> (xᵢ, yᵢ) </em>in the sample <em>L (if our model is any good). </em>This approach ensures that the performance of the model is <em>okay</em> on the training set.</p>
+<p>But now imagine that we query <em>n</em> new samples from the distribution <em>D</em> and use these as a training set <em>L’. </em>Let us call the model resulting from the training on this new set <em>g. </em>This new model <em>g </em>will also meet the condition<em> g(xᵢ’)≈yᵢ’ </em>for all<em> (xᵢ’, yᵢ’) </em>in<em> L’.</em></p>
+<p>Now, since <em>L’</em> consists of different points <em>(xᵢ’, yᵢ’)</em>, the new model <em>g</em> will have a different output shape than <em>f. </em>The models <em>f </em>and<em> g </em>might or might not differ a lot,<em> </em>depending on how different <em>L</em> and <em>L’</em> were, how the models were created and which randomness the algorithms used internally.</p>
+<blockquote>If for a fixed algorithm (e.g. “decision tree”) the models for different training sets L and L’ tend to differ a lot, we call this algorithm a high-variance one.</blockquote>
+<p>Of course, this is no precise definition, but this is also unnecessary for this article. In the following, we will use graphics to determine if an algorithm has a higher variance than another algorithm.</p>
+<p>If you are interested in the mathematics (cheers!), I can recommend the dissertation of Gilles Louppe [1], and the book of <a href="http://www.cs.huji.ac.il/~shais" rel="noopener">Shai Shalev-Shwartz</a> and <a href="https://cs.uwaterloo.ca/~shai" rel="noopener">Shai Ben-David</a> [2] which explains the theoretical foundations of machine learning in great detail.</p>
+<p>Let us get back to our comparison of decision trees and linear regression. We will use the following running example: <em>X=[0, 10]</em> and <em>Y=ℝ, </em>i.e. <strong>the feature space is of dimension 1 </strong>and this one feature<strong> </strong>can take real values between 0 and 10, while the labels can take any real value.</p>
+<p>In our example, we define a distribution <em>D</em> doing the following: the feature <em>x</em> is chosen uniformly from 0 to 10 and the label y is computed explicitly via the <em>hidden function</em></p>
+<figure><img src="img/1-AidOW-kIQqFbJpJvI73Z8w.webp" alt="y is computed deterministically via 3sin(x)+x and then standard normally distributed noise is added." width="797" height="43" loading="lazy"><figcaption>y is computed deterministically via 3sin(x)+x and then standard normally distributed noise is added.</figcaption></figure>
+<figure><img src="img/1-QW7EZqcTEPGdYsYj7333Ew.webp" alt="y without the noise." width="720" height="371" loading="lazy"><figcaption>y without the noise.</figcaption></figure>
+<p>The function <em>h</em> describes the underlying structure of the labels, it is the truth that we want to learn about the labels. We call it hidden since we will not give this information to the algorithms. They have to figure it out on their own. :)</p>
+<p>Following the reasoning above, if we query our distribution <em>D</em> three times for 10 samples each time we might end up with the following three training sets:</p>
+<figure><img src="img/1-zuq7kfN9suGc_AOwVj2FNg.webp" alt="Sampling from the distribution three times yields 3 different results. Each time 10 training samples were generated." width="727" height="421" loading="lazy"><figcaption>Sampling from the distribution three times yields 3 different results. Each time 10 training samples were generated.</figcaption></figure>
+<p>Let us use the rightmost training set and plot the results after applying decision trees and linear regression.</p>
+<figure><img src="img/1-aPwClyMIAfKlA_f0hsbvMg.webp" alt="We can see that the decision tree fits the training data perfectly, which is not a reason to celebrate, however. The problem is that the algorithm also captures the noise, which we do not want. We are only interested in capturing the underlying structure of the labels (namely 3sin(x)+x), instead." width="727" height="515" loading="lazy"><figcaption>We can see that the decision tree fits the training data perfectly, which is not a reason to celebrate, however. The problem is that the algorithm also captures the noise, which we do not want. We are only interested in capturing the underlying structure of the labels (namely 3sin(x)+x), instead.</figcaption></figure>
+<h3>Bias and Variance of Decision Trees and Linear Regression</h3>
+<p>Let us conduct the same experiment 3000 times for 3000 independently sampled training sets, each of size 10 again. On the left side, we see the results of the decision trees and on the right side, there are the linear regression results stacked on top of each other.</p>
+<figure><img src="img/1-Papn_gn1RaqqiBlCQYt3AQ.webp" alt="Each trial gives one curve in transparent black. The more lines stack, the darker the intersections get. The dashed blue line is 3sin(x)+x again, the underlying truth." width="1002" height="511" loading="lazy"><figcaption>Each trial gives one curve in transparent black. The more lines stack, the darker the intersections get. The dashed blue line is 3sin(x)+x again, the underlying truth.</figcaption></figure>
+<p>Here we can see that the decision trees (left side) <strong>fit the data quite well on average</strong>. People also refer to this property as <strong>decision trees</strong> having a <strong>low bias</strong>. Meanwhile, for linear regression on the right side, the model clearly can not capture the complex pattern of the underlying label structure. We say that <strong>linear regression</strong> has <strong>high bias</strong><em>,</em> in this case, it is not able to learn the truth.</p>
+<p>Yet, if you consider the <strong>vertical width</strong> of these black tubes, the ones stemming from the decision trees are wider than the linear regression ones on the right. This means that the decision tree predictions <em>wiggle around</em> more extremely than the linear regression predictions when re-sampling the training dataset, which we refer to as <strong>decision trees</strong> having a <strong>high variance</strong> and <strong>linear regression</strong> having a <strong>low variance</strong>.</p>
+<figure><img src="img/1-JLD1ZGq08g6mnFnUatH8KQ.webp" alt="Summary of the algorithm properties." width="642" height="221" loading="lazy"><figcaption>Summary of the algorithm properties.</figcaption></figure>
+<p>What we actually want are algorithms with a <strong>low bias</strong> (they hit the truth on average) <strong>and low variance</strong> (they do not wiggle around the truth too much). Luckily, there are numerous ways to lower the bias (e.g. with a technique called <em>Boosting)</em> and also other ways to lower the variance<em>. </em>The latter can be achieved with the so-called<em> Bagging. </em>The good thing about Bagging is, that it also does not increase the bias again, which we will motivate in the following section.</p>
+<blockquote>That is why the effect of using Bagging together with linear regression is low: You can not decrease the bias via Bagging, but with Boosting. The funny thing is that it has proven useful to choose decision trees together with Boosting, too. In this case, heavily pruned decision trees, which also have a lower bias, are used.</blockquote>
+<h2>Bagging</h2>
+<p>In this section, we will see what Bagging does, why it works, and how to see the decrease in variance.</p>
+<h3>An easy Motivation</h3>
+<p>Imagine we have access to the standard normal distribution, in particular, the mean of an observed value is 0 and the variance is 1. Let us assume that we love to see values around 0 (<em>just as we love to see prediction functions around 3sin(x)+x</em>). But the variance of 1 is too large for our taste (<em>just like the width of the black tubes</em>) and we search for a way to decrease it. An easy way to do it is to sample more values from the standard normal distribution and take the average of them. The following result is well-known and easy to verify:</p>
+<figure><img src="img/1-mk3ODEtcbLRkrbGvGBTZfg.webp" alt="The average of standard normal random variables is also normally distributed . The new mean is just the sum of the means and the new variance can be computed with the Bienaymé Formula . ρ is a term that reflects the dependencies between random variables. If they are all independent, then ρ=0. If the covariances between the random variables are all less than a bound K, then ρ is also less than K." width="897" height="120" loading="lazy"><figcaption>The average of standard normal random variables is <a href="https://en.wikipedia.org/wiki/Sum_of_normally_distributed_random_variables" rel="noopener">also normally distributed</a>. The new mean is just the sum of the means and the new variance can be computed with the <a href="https://en.wikipedia.org/wiki/Variance#Sum_of_uncorrelated_variables_%28Bienaym%C3%A9_formula%29" rel="noopener">Bienaymé Formula</a>. ρ is a term that reflects the dependencies between random variables. If they are all independent, then ρ=0. If the <a href="https://en.wikipedia.org/wiki/Covariance" rel="noopener">covariances</a> between the random variables are all less than a bound K, then ρ is also less than K.</figcaption></figure>
+<p>Thus, by averaging, we simulate drawing from <strong>another normal distribution</strong> with the <strong>same mean</strong>, but with a <strong>smaller variance</strong>, if ρ is not too big. This is great because we get <strong>values closer to zero with a higher probability</strong> than before!</p>
+<p>In the special case of independent random variables (<em>ρ=0</em>) and <em>b=100</em>, the variance drops from 1 to 0.01, for example. The result is the following:</p>
+<figure><img src="img/1-oqTLuGoHdu6EysXEikue-g.webp" alt="The normal distribution is with a variance of 0.01 is much narrower than the standard normal distribution with a variance of 1. In the shaded regions, one can see where 99% of the probability of each distribution lies." width="703" height="361" loading="lazy"><figcaption>The normal distribution is with a variance of 0.01 is much narrower than the standard normal distribution with a variance of 1. In the shaded regions, one can see where 99% of the probability of each distribution lies.</figcaption></figure>
+<p><strong>Attention: </strong>If the random variables <em>X</em> are all correlated with value 1, this implies that <em>ρ=(b-1)/b</em>, i.e. the variance of the average will be 1 again. This corresponds to the case where each sample is, in fact, the same number. Averaging over a lot of the same numbers does not give us any new information, so this is as good as drawing only a single value.</p>
+<blockquote>In the best case, we can average independent samples. The more correlated they are, the more useless they become in the averaging process.</blockquote>
+<h3>The Core Idea of Bagging</h3>
+<p>Now, the useful insight is that<strong> we can do the same with prediction models</strong>. Running a decision tree algorithm on a randomly drawn training dataset gives us a model, which is essentially <strong>sampling a function</strong> from a distribution. Averaging these models gives us another model (e.g. a random forest) with the <strong>same bias, but with lower variance</strong>. This ensemble model is closer to the truth than a single decision tree on average.</p>
+<p>But the question is: How badly are these functions correlated? Consider the following: If we come across a dataset, we can fit a single decision tree on it. So far, so good. But, if we do it again, the result will (nearly) be the same in the case of decision trees. This means that the functions that we sample this way are highly correlated <em>(ρ≈1)</em> and do not improve upon a single decision tree.</p>
+<blockquote>It is not necessarily exactly 1 since the decision tree algorithms occasionally have to break ties which can be done in a random manner, but since this is the only source of randomness it does not produce trees that are fundamentally different from each other.</blockquote>
+<p>Somehow we have to <em>decorrelate</em> these trees, and we will see how to do this in the next section.</p>
+<h3>Towards Random Forests</h3>
+<p>Random forests were invented by Leo Breiman [3]. The idea here is to fit numerous decision trees on the training set in a special way, giving an equally large number of tree models (=functions). Afterward, these trees are combined into a single model, e.g. by averaging their outputs for any given input <em>x, </em>making it a special Bagging method. This results in a model with lower variance, similar to what we have seen before with normally distributed random variables.</p>
+<p>The idea behind getting many and not maximally correlated trees is the following:</p>
+<ol><li>Use a random subset of the training samples for each tree.</li><li>Use a random subset of features in each step of growing each tree.</li></ol>
+<p>Having two sources of randomization helps to reduce the correlation between different trees even more than using only one of them. Feel free to add more, if you happen to design a new Bagging algorithm! There are various other methods to combine single decision trees, for example Extremely Randomized Trees by Geurts et al. [4].</p>
+<h2>Comparison of the Variance between Decision Trees and Random Forests in one Dimension</h2>
+<p>Let us draw 10 samples from our distribution again and fit a decision tree and a random forest containing 100 decision trees. We repeat this procedure 1000 times and get the following picture:</p>
+<figure><img src="img/1-iCVw4SwwmHk8E1UChtJBRw.webp" alt="" width="984" height="498" loading="lazy"></figure>
+<p>We see that the vertical width of the red tube, formed by the random forests is smaller than the decision trees’ black tube. So, <strong>random forests have a lower variance than decision trees</strong>, as expected. Furthermore, it seems that the averages (the middle) of the two tubes are the same which means that the process of averaging <strong>did not change the bias</strong>. We still hit the underlying true function <em>3sin(x)+x</em> quite well.</p>
+<p>Note that the random forest algorithm could not show its full potential here since we have used a dataset with <strong>only one feature that every single decision tree has to use</strong>. So the 100 decision trees inside the random forest can only differ among the training samples that were chosen to grow each tree. In this case, the random forest algorithm collapses into an easier Bagging algorithm that only uses different training samples for each tree.</p>
+<p>If we want to widen the gap in variances while still being able to interpret the results visually, we have to move to a 2-dimensional feature space. This allows the random forest algorithm to choose <strong>exactly one</strong> of the two features available at random at each step within the algorithm.</p>
+<h2>Comparison of the Variance between Decision Trees and Random Forests in two Dimension</h2>
+<p>Let us define a distribution for the training data, which is similar to the distribution we used in the 1-dimensional case. We choose <em>X=[0, 10]²</em> and <em>Y=ℝ, </em>where <em>D</em> samples an <em>(x, x’) </em>uniformly from the square with the vertices in <em>(0, 0), (0, 10), (10, 0)</em> and <em>(10, 10) </em>and</p>
+<figure><img src="img/1-DmEigSf6817J7iKvaf1V0A.webp" alt="Similar to what we have seen before, y is computed deterministically via 3sin(x+x’)+x-x’ and then standard normally distributed noise is added." width="969" height="45" loading="lazy"><figcaption>Similar to what we have seen before, y is computed deterministically via 3sin(x+x’)+x-x’ and then standard normally distributed noise is added.</figcaption></figure>
+<p>A random dataset comprising 50 points can look like this:</p>
+<figure><img src="img/1-pjyD6jmAWRZInlI58xja_g.webp" alt="50 random points from the distribution. We can see that there are higher values in the bottom right corner and lower values in the top left corner. The diagonal region separating these two corners is filled with values around zero." width="806" height="568" loading="lazy"><figcaption>50 random points from the distribution. We can see that there are higher values in the bottom right corner and lower values in the top left corner. The diagonal region separating these two corners is filled with values around zero.</figcaption></figure>
+<p>Now, let us look at how the variance behaves for decision trees and random forests in this context. Enjoy the results!</p>
+<p>Let us first start with the case of decision trees. We use 9 different training datasets for growing 9 different trees.</p>
+<figure><img src="img/1-sO5wuQn9pHZWE_EGJsDYmQ.webp" alt="We see that each of these nine pictures differ quite a lot. The bottom right is always bright (indicating high values) and the top left is dark (indicating low values), but the size and shape of all the rectangles vary significantly." width="871" height="848" loading="lazy"><figcaption>We see that each of these nine pictures differ quite a lot. The bottom right is always bright (indicating high values) and the top left is dark (indicating low values), but the size and shape of all the rectangles vary significantly.</figcaption></figure>
+<p>Looks familiar? ;)</p>
+<p>Now, let us do the same with random forests. Here, we train 100 decision trees per random forests again on a different subset of samples <strong>and use only one</strong> <strong>of the two given features</strong> <strong>at random</strong>! Each model is trained on 50 random sample points.</p>
+<figure><img src="img/1-kXD-qM07FkYPCF6AkasZSg.webp" alt="Not only can we see the high values in the bottom right and the low values in the top left again, but the pictures look very similar. There is a nice and smooth gradient that looks similar in each picture." width="871" height="848" loading="lazy"><figcaption>Not only can we see the high values in the bottom right and the low values in the top left again, but the pictures look very similar. There is a nice and smooth gradient that looks similar in each picture.</figcaption></figure>
+<h2>Conclusion</h2>
+<p>It has become evident that high-variance algorithms change their outcome (the model) rapidly when the training set changes. This is bad since we can never know how far away our concrete model is from the truth, even if the bias of our model is zero.</p>
+<p>But we learned how to increase our chance of getting a good model using Bagging. We have also gotten an intuition on why Bagging lowers the variance while leaving the bias unchanged, and we have seen these results in a lot of illustrations.</p>
+<h2>References</h2>
+<p>[1] G. Louppe, <a href="https://arxiv.org/abs/1407.7502" rel="noopener">Understanding Random Forests — From Theory to Practice </a>(2014), Dissertation</p>
+<p>[2] S. Shalev-Shwartz and S. Ben-David, <a href="https://www.cse.huji.ac.il/~shais/UnderstandingMachineLearning/" rel="noopener">Understanding Machine Learning: From Theory to Algorithm</a> (2014), Cambridge University Press</p>
+<p>[3] L. Breiman, <a href="https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf" rel="noopener">Random Forests</a> (2001), Machine learning 45.1 (2001): 5–32</p>
+<p>[4] P. Geurts, D. Ernst and L. Wehenkel, <a href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.65.7485&amp;rep=rep1&amp;type=pdf" rel="noopener">Extremely Randomized Trees</a> (2005), Machine learning 63.1 (2006): 3–42</p>
+<p>I created all formulas using <a href="https://www.latex-project.org/" rel="noopener">LaTeX</a>. For the other graphics, I used the <a href="https://www.python.org/" rel="noopener">Python</a> library <a href="https://matplotlib.org/" rel="noopener">matplotlib</a> together with <a href="https://numpy.org/" rel="noopener">numpy</a>. For the model training, I used the <a href="https://scikit-learn.org/" rel="noopener">scikit-learn</a>.</p>
+<h2>Acknowledgment</h2>
+<p>My thanks go to <a href="https://www.researchgate.net/profile/Patrick_Bormann2" rel="noopener">Dr. Patrick Bormann</a> for proofreading and for giving a lot of helpful advice on improving my article. Also thanks to Andre Esser for his help!</p>
+<h2>Bonus: Code for the Mosaic</h2>
+<p>Please think of me when you are starting to generate money with this decision tree mosaic art. 😀</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+<span class="hljs-keyword">from</span> sklearn.tree <span class="hljs-keyword">import</span> DecisionTreeRegressor
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+<span class="hljs-comment"># Sample from the distribution with a true function f.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title">generate_data_2d</span>(<span class="hljs-params">f, n_samples</span>):
+    x1 = np.random.uniform(<span class="hljs-number">0</span>, <span class="hljs-number">10</span>, n_samples)
+    x2 = np.random.uniform(<span class="hljs-number">0</span>, <span class="hljs-number">10</span>, n_samples)
+    y = f(x1, x2) + np.random.randn(n_samples)
+    <span class="hljs-keyword">return</span> np.vstack([x1, x2]).transpose(), y
+
+<span class="hljs-comment"># Parameters to play round with.</span>
+f = <span class="hljs-keyword">lambda</span> x1, x2: <span class="hljs-number">3</span> * np.sin(x1 + x2) + x1 - x2
+n_samples = <span class="hljs-number">50</span>
+n_rows = <span class="hljs-number">3</span>
+n_cols = <span class="hljs-number">3</span>
+
+<span class="hljs-comment"># Increase numbers to remove white spaces in the pictures.</span>
+n_points = <span class="hljs-number">100</span>
+size_points = <span class="hljs-number">6</span>
+
+<span class="hljs-comment"># Prepare the plotting.</span>
+fig = plt.figure(constrained_layout=<span class="hljs-literal">True</span>, figsize=(<span class="hljs-number">12</span>, <span class="hljs-number">12</span>))
+all_points = np.array([(x1, x2) <span class="hljs-keyword">for</span> x1 <span class="hljs-keyword">in</span> np.linspace(<span class="hljs-number">0</span>, <span class="hljs-number">10</span>, n_points) <span class="hljs-keyword">for</span> x2 <span class="hljs-keyword">in</span> np.linspace(<span class="hljs-number">0</span>, <span class="hljs-number">10</span>, n_points)])
+
+<span class="hljs-comment"># Start plotting.</span>
+<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n_rows * n_cols + <span class="hljs-number">1</span>):
+    <span class="hljs-comment"># Get a random training set.</span>
+    x, y = generate_data_2d(f, n_samples)
+
+    <span class="hljs-comment"># Train a decision tree.</span>
+    dt = DecisionTreeRegressor()
+    dt.fit(x, y)
+    predictions = dt.predict(all_points)
+
+    <span class="hljs-comment"># Create one mosaic picture.</span>
+    ax = fig.add_subplot(n_rows, n_cols, i)
+    ax.axis(<span class="hljs-string">&#x27;off&#x27;</span>)
+    ax.scatter(all_points[:, <span class="hljs-number">0</span>], all_points[:, <span class="hljs-number">1</span>], c=predictions, s=size_points)</code></pre></div>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/understanding-the-effect-of-bagging-on-variance-and-bias-visually-6131e6ff1385">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

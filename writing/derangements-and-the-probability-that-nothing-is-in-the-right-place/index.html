@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Derangements and the Probability That Nothing Is in the Right Place – Robert Kübler</title>
+  <meta name="description" content="A party game, a beautiful formula, and a surprising connection to a famous constant." />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/derangements-and-the-probability-that-nothing-is-in-the-right-place-74bd1848b6d8" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Derangements and the Probability That Nothing Is in the Right Place" />
+  <meta property="og:description" content="A party game, a beautiful formula, and a surprising connection to a famous constant." />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/derangements-and-the-probability-that-nothing-is-in-the-right-place/" />
+  <meta property="article:published_time" content="2026-02-06" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Derangements and the Probability That Nothing Is in the Right Place</h1>
+      <p class="lead">A party game, a beautiful formula, and a surprising connection to a famous constant.</p>
+      <p class="meta"><time datetime="2026-02-06">February 6, 2026</time> · 7 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Mathematics</span><span class="tag tag--on-brand">Probability</span><span class="tag tag--on-brand">Probability Theory</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-9O1dvny2okCdkHUl.webp" alt="Photo by freestocks on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@freestocks?utm_source=medium&amp;utm_medium=referral" rel="noopener">freestocks</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Imagine that your friend group has a special tradition: every time someone has a birthday, each of the eight guests wraps a small present, writes their name on it, and puts it on a table. Then the birthday kid blindfolds each guest, spins them around, and lets them grab a random present from the pile. The only rule: <strong>you are not allowed to keep your own gift</strong>. If that happens, everyone puts their presents back, and the procedure starts all over again. Now, we can ask the obvious question:</p>
+<blockquote>What is the probability that <strong>nobody</strong> grabs their own present?</blockquote>
+<p>You might think: “With eight people, surely at least <em>someone</em> accidentally picks their own.” And your instinct is not terrible. In about 63% of cases, at least one person does end up with their own gift. But in the remaining <strong>37% of cases</strong>, every single person walks away with someone else’s present. Round valid, everyone happy.</p>
+<p>And here is the surprising part: this number barely changes. Whether there are 5, 50, or 5000 guests, the probability that nobody ends up with their own present is always about <strong>36.8%</strong>. Always. No matter the group size.</p>
+<p>Why 36.8%? Where does this number come from? And what famous mathematical constant is hiding behind it? Let us find out.</p>
+<h2>What Is a Derangement?</h2>
+<p>Let us set up the problem properly. We have <em>n</em> objects sitting in positions 1 through <em>n</em>. A <strong>permutation</strong> is any rearrangement of these objects. If, after the rearrangement, <strong>no object is still in its original position</strong>, we call it a <strong>derangement</strong>.</p>
+<p>Let us use a small example. With <em>n</em> = 3 guests and three presents, the arrangement (2, 3, 1) means: person 1 grabs present 2, person 2 grabs present 3, and person 3 grabs present 1. Nobody got their own. This is a derangement.</p>
+<p>On the other hand, (1, 3, 2) is <strong>not</strong> a derangement because person 1 still ended up with their own present. We say that position 1 is a <strong>fixed point</strong>.</p>
+<blockquote>A derangement is a permutation with no fixed points.</blockquote>
+<p>We write <em>Dₙ</em> for the number of derangements of <em>n</em> elements. Our main goal: find a formula for <em>Dₙ</em>. If we have this number, we can compute the <strong>probability of nobody getting their own present as <em>Dₙ </em>/<em> n</em>!, </strong>where <em>n</em>! is the number of permutations of the <em>n</em> presents.</p>
+<h2>Building Intuition: Small Cases</h2>
+<p>Let us start with small cases to build some intuition.</p>
+<p><strong><em>n</em> = 1:</strong> The only permutation is (1). Person 1 keeps their own present. Not a derangement. So <em>D</em>₁ = 0.</p>
+<p><strong><em>n</em> = 2:</strong> Two permutations: (1, 2) and (2, 1). Only (2, 1) has no fixed points: the two presents are simply swapped. <em>D</em>₂ = 1.</p>
+<p><strong><em>n</em> = 3:</strong> We have 3! = 6 permutations. Let us check them all:</p>
+<ul><li>(1, 2, 3) — everyone keeps their own. Three fixed points. No.</li><li>(1, 3, 2) — person 1 still has theirs. No.</li><li>(2, 1, 3) — person 3 still has theirs. No.</li><li><strong>(2, 3, 1)</strong> — nobody has their own. <strong>Yes!</strong></li><li><strong>(3, 1, 2)</strong> — nobody has their own. <strong>Yes!</strong></li><li>(3, 2, 1) — person 2 still has theirs. No.</li></ul>
+<p>So <em>D</em>₃ = 2. Out of 6 possible shuffles, only 2 are complete mix-ups.</p>
+<p><strong><em>n</em> = 4:</strong> I will spare you the tedium. There are 4! = 24 permutations, and only <em>D</em>₄ = 9 of them are derangements. <em>It is a good exercise to verify this yourself!</em></p>
+<p>Let us collect what we have (and a bonus row):</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang"></span><button class="code-copy" type="button">Copy</button></div><pre><code>n    n!    Dₙ     Dₙ/n!
+1     1     0     0
+2     2     1     0.5
+3     6     2     0.333...
+4    24     9     0.375
+5   120    44     0.3666...</code></pre></div>
+<p>The last column (the probability that a random permutation is a derangement) seems to <strong>converge</strong> to something. But to what? Let us simulate first, then do the math.</p>
+<h2>Simulation</h2>
+<p>Before we derive the formula (no worries, we will), let us take the lazy route and simulate it in Python.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> random
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">is_derangement</span>(<span class="hljs-params">perm: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">all</span>(perm[i] != i <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(perm)))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">estimate_derangement_probability</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span>, n_trials: <span class="hljs-built_in">int</span> = <span class="hljs-number">100_000</span></span>) -&gt; <span class="hljs-built_in">float</span>:
+    count = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_trials):
+        perm = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(n))
+        random.shuffle(perm)
+        <span class="hljs-keyword">if</span> is_derangement(perm):
+            count += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> count / n_trials</code></pre></div>
+<p>Let us try it for a few values of <em>n</em>:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">10</span>, <span class="hljs-number">20</span>, <span class="hljs-number">100</span>]:
+    prob = estimate_derangement_probability(n)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;n = <span class="hljs-subst">{n:&gt;<span class="hljs-number">3</span>}</span>: P[derangement] ≈ <span class="hljs-subst">{prob:<span class="hljs-number">.4</span>f}</span>&quot;</span>)</code></pre></div>
+<p>The output looks something like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>n =   <span class="hljs-number">1</span>: P[derangement] ≈ <span class="hljs-number">0.0000</span>
+n =   <span class="hljs-number">2</span>: P[derangement] ≈ <span class="hljs-number">0.5001</span>
+n =   <span class="hljs-number">3</span>: P[derangement] ≈ <span class="hljs-number">0.3338</span>
+n =   <span class="hljs-number">4</span>: P[derangement] ≈ <span class="hljs-number">0.3745</span>
+n =   <span class="hljs-number">5</span>: P[derangement] ≈ <span class="hljs-number">0.3671</span>
+n =  <span class="hljs-number">10</span>: P[derangement] ≈ <span class="hljs-number">0.3681</span>
+n =  <span class="hljs-number">20</span>: P[derangement] ≈ <span class="hljs-number">0.3676</span>
+n = <span class="hljs-number">100</span>: P[derangement] ≈ <span class="hljs-number">0.3679</span></code></pre></div>
+<p>Interesting! The probability locks in at roughly <strong>0.3679</strong> and barely moves after <em>n</em> = 5. Does this number ring a bell? Well, perhaps not, but if we invert it, we get 1 / 0.3679 = 2.718… which looks awfully close to <strong>Euler’s number e</strong>. So we guess that P[derangement] is about 1 / <em>e</em>. That is not a coincidence.</p>
+<blockquote>The probability that a random permutation of n elements is a derangement converges to 1/e as n grows.</blockquote>
+<p>So, whether the party has 8 guests or 8000, about <strong>36.8%</strong> of all possible outcomes result in nobody getting their own present. Interesting! Now, let us prove it.</p>
+<h2>The Naive Attempt (and Why It Fails)</h2>
+<p>You might be tempted to reason like this: person 1 has a (<em>n</em> − 1) / <em>n</em> chance of NOT grabbing their own present. Same for person 2, 3, …, <em>n</em>. So the probability that <strong>nobody</strong> gets their own is roughly <strong>((<em>n</em> − 1) / <em>n</em>)<em>ⁿ</em></strong><em>, </em>which converges to — you guessed it — 1 / <em>e</em>. Right answer!</p>
+<p>But here is the problem: this calculation assumes that the events “person 1 does not get their own” and “person 2 does not get their own” are <strong>independent</strong>. They are not. If person 1 grabs person 2’s present, that changes person 2’s options entirely. The events are <strong>entangled</strong>.</p>
+<p>The naive multiplication gives the correct <strong>limit</strong> by a lucky coincidence, but the wrong exact answer for any finite <em>n</em>. For <em>n</em> = 3, the naive approach gives (2 / 3)³ ≈ 0.296, while the true probability is 2 / 6 ≈ 0.333.</p>
+<blockquote><strong><em>Note:</em></strong><em> It is a beautiful accident that both approaches (the naive independent one and the correct one we will cover in a second) converge to the same limit 1 / </em>e<em>, but for entirely different reasons.</em></blockquote>
+<p>To get exact answers, we need a more powerful tool.</p>
+<h2>Deriving the Exact Formula</h2>
+<p>The right tool for the job is the <strong>inclusion-exclusion formula</strong>. No worries if this sounds intimidating. I will walk you through it step by step. <em>Note, however, that we will not prove this formula.</em></p>
+<h3>Counting the Complement</h3>
+<p>Here is the trick. Instead of directly counting derangements (permutations with <strong>no</strong> fixed point), let us count the opposite: permutations that have <strong>at least one</strong> fixed point. Then</p>
+<blockquote><em>Dₙ</em> = <em>n</em>! − (#permutations with at least one fixed point)</blockquote>
+<p>Let <em>Aᵢ</em> be the set of permutations where element <em>i</em> is a fixed point. We want |<em>A</em>₁ ∪ <em>A</em>₂ ∪ … ∪ <em>Aₙ</em>|, the number of permutations where at least one element is fixed. The inclusion-exclusion principle says:</p>
+<figure><img src="img/0-n58kNEdQz1I-yHHs.webp" alt="The inclusion-exclusion formula. Image by the author." width="2000" height="153" loading="lazy"><figcaption><em>The inclusion-exclusion formula. Image by the author.</em></figcaption></figure>
+<p>Looks daunting? Let us compute each term. It is easier than it looks.</p>
+<h2>Computing the Terms</h2>
+<p><strong>One fixed point.</strong> If element <em>i</em> is fixed, the remaining <em>n</em> − 1 elements can be arranged however they want. So |<em>Aᵢ</em>| = (<em>n</em> − 1)!. There are <em>n</em> choices for <em>i</em>, so</p>
+<blockquote>Σ|<em>Aᵢ</em>| = <em>n</em> · (<em>n</em> − 1)! = <em>n</em>!</blockquote>
+<p><strong>Two fixed points.</strong> If elements <em>i</em> and <em>j</em> are both fixed, the remaining <em>n</em> − 2 can do whatever they like. So |<em>Aᵢ</em> ∩ <em>Aⱼ</em>| = (<em>n</em> − 2)!. There are (<em>n</em> choose 2) such pairs, giving</p>
+<blockquote>Σ|<em>Aᵢ</em> ∩ <em>Aⱼ</em>| = (<em>n</em> choose 2) · (<em>n</em> − 2)! = <em>n</em>! / 2!</blockquote>
+<p>I think you see the pattern. For <strong><em>k</em> fixed points</strong>, the contribution is</p>
+<blockquote>(<em>n</em> choose <em>k</em>) · (<em>n</em> − <em>k</em>)! = <em>n</em>! / <em>k</em>!</blockquote>
+<p>Easy, right?</p>
+<h2>Putting It All Together</h2>
+<p>Plugging everything into inclusion-exclusion:</p>
+<p>|<em>A</em>₁ ∪ … ∪ <em>Aₙ</em>| = <em>n</em>!/1! − <em>n</em>!/2! + <em>n</em>!/3! − … ± <em>n</em>!/<em>n</em>!</p>
+<p>And since <em>Dₙ</em> = <em>n</em>! minus the above, we can write our solution as</p>
+<figure><img src="img/0-U73Izj_QVpsrs7Xb.webp" alt="The derangement formula. Image by the author." width="609" height="216" loading="lazy"><figcaption><em>The derangement formula. Image by the author.</em></figcaption></figure>
+<p>Let us quickly <strong>verify</strong> this against our earlier results:</p>
+<ul><li><em>D</em>₁ = 1! · (1 − 1) = 0 ✓</li><li><em>D</em>₂ = 2! · (1 − 1 + 1/2) = 1 ✓</li><li><em>D</em>₃ = 6 · (1 − 1 + 1/2 − 1/6) = 2 ✓</li><li><em>D</em>₄ = 24 · (1 − 1 + 1/2 − 1/6 + 1/24) = 9 ✓</li></ul>
+<p>So, our beautiful formula also seems to be correct indeed!</p>
+<h2>Why Does e Show Up?</h2>
+<p>Now for the final act. Look at the derangement probability:</p>
+<figure><img src="img/0-5KtbK08oHQs9Pf37.webp" alt="Image by the author." width="536" height="216" loading="lazy"><figcaption><em>Image by the author.</em></figcaption></figure>
+<p>This sum is exactly the <strong>Taylor expansion of <em>eˣ</em></strong>:</p>
+<figure><img src="img/0-2IAl2EQMwcwNScbV.webp" alt="Image by the author." width="379" height="216" loading="lazy"><figcaption><em>Image by the author.</em></figcaption></figure>
+<p>Plug in <em>x</em> = −1:</p>
+<figure><img src="img/0-5HROVNz4kDMhYHVH.webp" alt="Image by the author." width="537" height="216" loading="lazy"><figcaption><em>Image by the author.</em></figcaption></figure>
+<p>So <em>Dₙ</em>/<em>n</em>! is nothing but the <strong>partial sum</strong> of the Taylor series for 1 / <em>e</em>! As <em>n</em> → ∞, the partial sum converges to 1 / <em>e.</em></p>
+<blockquote>The derangement formula is a finite truncation of the Taylor series for 1 / e.</blockquote>
+<p>And the convergence is absurdly fast. Already for <em>n</em> = 5, we have <em>D</em>₅ / 5! ≈ 0.3667, which is nearly indistinguishable from 1 / <em>e</em>. In practice, this means you can approximate</p>
+<blockquote><em>Dₙ</em> ≈ round(<em>n</em>! / <em>e</em>)</blockquote>
+<p>and get the exact answer for all <em>n</em> ≥ 1. How cool is that?</p>
+<h2>Implementation</h2>
+<p>Let us put the exact formula into Python and compare it to the rounding trick.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> factorial, e
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">count_derangements</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Compute D_n using the inclusion-exclusion formula.&quot;&quot;&quot;</span>
+    result = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n + <span class="hljs-number">1</span>):
+        result += (-<span class="hljs-number">1</span>) ** k * factorial(n) // factorial(k)
+    <span class="hljs-keyword">return</span> result
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">derangement_probability</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">float</span>:
+    <span class="hljs-keyword">return</span> count_derangements(n) / factorial(n)</code></pre></div>
+<p>Let us try it out:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">11</span>):
+    d_n = count_derangements(n)
+    prob = derangement_probability(n)
+    approx = <span class="hljs-built_in">round</span>(factorial(n) / e)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;n = <span class="hljs-subst">{n:&gt;<span class="hljs-number">2</span>}</span>: D_n = <span class="hljs-subst">{d_n:&gt;<span class="hljs-number">7</span>}</span>, D_n/n! = <span class="hljs-subst">{prob:<span class="hljs-number">.6</span>f}</span>, round(n!/e) = <span class="hljs-subst">{approx:&gt;<span class="hljs-number">7</span>}</span>&quot;</span>)
+n =  1: D_n =       0, D_n/n! = 0.000000, round(n!/e) =       0
+n =  2: D_n =       1, D_n/n! = 0.500000, round(n!/e) =       1
+n =  3: D_n =       2, D_n/n! = 0.333333, round(n!/e) =       2
+n =  4: D_n =       9, D_n/n! = 0.375000, round(n!/e) =       9
+n =  5: D_n =      44, D_n/n! = 0.366667, round(n!/e) =      44
+n =  6: D_n =     265, D_n/n! = 0.368056, round(n!/e) =     265
+n =  7: D_n =    1854, D_n/n! = 0.367857, round(n!/e) =    1854
+n =  8: D_n =   14833, D_n/n! = 0.367897, round(n!/e) =   14833
+n =  9: D_n =  133496, D_n/n! = 0.367879, round(n!/e) =  133496
+n = 10: D_n = 1334961, D_n/n! = 0.367879, round(n!/e) = 1334961</code></pre></div>
+<p>The exact formula and the rounding trick agree every single time. And <em>Dₙ </em>/ <em>n</em>! locks in at 0.367879, which is 1 / <em>e</em> to six decimal places, by <em>n</em> = 9. The approximation is extremely good.</p>
+<h2>Back to the Party</h2>
+<p>So, what about our original birthday game? With 8 guests, the probability that nobody grabs their own present is about <strong>36.8%</strong>. Conversely, there is a roughly <strong>63.2%</strong> chance that at least one person ends up with their own gift. Round void.</p>
+<p>Now, suppose the group keeps replaying the round until nobody has their own. How many rounds does it take on average? Since each round succeeds with probability ≈ 1/<em>e</em>, the expected number of rounds is E[rounds] = <em>e.</em></p>
+<p>So on average, about <strong>2.7 rounds</strong> before you get a valid outcome. Not terrible, but enough to test everyone’s patience, especially after the third blindfolded spin.</p>
+<h2>Homework for You</h2>
+<p>Two exercises to take this further:</p>
+<ol><li><strong>A recursion.</strong> Show that <em>Dₙ</em> = <em>n</em> · <em>Dₙ₋₁</em> + (−1)ⁿ.</li><li><strong>Expected fixed points.</strong> What is the expected number of fixed points in a random permutation of <em>n</em> elements?</li></ol>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/derangements-and-the-probability-that-nothing-is-in-the-right-place-74bd1848b6d8">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neural Networks For Periodic Functions – Robert Kübler</title>
+  <meta name="description" content="When ReLU’s extrapolation capabilities are not enough" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/neural-networks-for-periodic-functions-648cfc940437" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Neural Networks For Periodic Functions" />
+  <meta property="og:description" content="When ReLU’s extrapolation capabilities are not enough" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/neural-networks-for-periodic-functions/" />
+  <meta property="article:published_time" content="2024-01-17" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Neural Networks For Periodic Functions</h1>
+      <p class="lead">When ReLU’s extrapolation capabilities are not enough</p>
+      <p class="meta"><time datetime="2024-01-17">January 17, 2024</time> · 6 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Explainable Ai</span><span class="tag tag--on-brand">Deep Learning</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-GBdNSYZS7hds4vJ0.webp" alt="Photo by Willian Justen de Vasconcellos on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@willianjusten?utm_source=medium&amp;utm_medium=referral" rel="noopener">Willian Justen de Vasconcellos</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Neural networks are known to be great approximators for any function — at least whenever we <strong>don’t move too far away from our dataset</strong>. Let us see what that means. Here is some data:</p>
+<figure><img src="img/1-UAX1RzvbTlrZxU5L91uEaQ.webp" alt="Image by the author." width="617" height="458" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>It does not only look like a sine wave, it actually is, with some noise added. We can now train a normal feed-forward neural network having 1 hidden layer with 1000 neurons and ReLU activation. We get the following fit:</p>
+<figure><img src="img/1-aBWX2YxGh2H49hSdY69U1g.webp" alt="Image by the author." width="617" height="458" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>It looks quite decent, apart from the edges. We <em>could </em>fix this by adding more neurons to the hidden layer according to Cybenko’s <strong>universal approximation theorem. </strong>But I want to point you something else:</p>
+<figure><img src="img/1-QhPkVxumanLFEpIOkQ8Jeg.webp" alt="Image by the author." width="617" height="458" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We <em>could </em>argue now that this extrapolation behavior is <strong>bad </strong>if we assume the wave pattern to continue outside of the observed range. But if there is no domain knowledge or more data we can resort to, it would just be this: an assumption.</p>
+<p>However, in the remainder of this article, we <strong>will </strong>assume that any periodic pattern we can pick up within the data continues outside as well. This is a common assumption when doing time series<strong> modeling</strong>, where we naturally want to extrapolate into the future. We assume that any observed seasonality in the training data will just continue like that, because what else can we say without any additional information? In this article, I want to show you how using <strong>sine-based activation functions</strong> helps bake this assumption into the model.</p>
+<p>But before we go there, let us shortly dive deeper into how ReLU-based neural networks extrapolate in general, and why we should not use them for time series forecasting as is.</p>
+<h2>Extrapolation of Neural Networks</h2>
+<p>We have seen that the output of our ReLU network turns into a line the further we go away from our dataset. This is a general pattern, as shown by Ziyin et al. in their paper <a href="https://arxiv.org/abs/2006.08195" rel="noopener"><strong>Neural Networks Fail to Learn Periodic Functions and How to Fix It</strong></a>. They prove:</p>
+<figure><img src="img/1-qLo73POWubedAyAsH5GURA.webp" alt="From their paper." width="1236" height="213" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<p>To simplify it a little bit, you can read it as <em>f</em>(<em>z</em>·<em>u</em>) ≈ <em>z</em>·<em>W</em>·<em>u +</em> <em>b </em>for large<em> z. </em>This shows that if you plug in absolutely large values in the ReLU neural network — meaning very far away from 0 — this network behaves like a linear function.</p>
+<p>If the input and output are one-dimensional, such as in our example, we can set <em>u </em>= 1 and get <em>f</em>(<em>z</em>) ≈ <em>W</em>·<em>z + b </em>for large <em>z, </em>where <em>W </em>is a 1×1 matrix, i.e., a real number. Setting <em>u </em>= -1, we get <em>f</em>(-<em>z</em>) ≈ <em>W’</em>·<em>z + b </em>for large <em>z </em>and some other number<em> W’. </em>This is exactly what we have seen on the edges.</p>
+<h3>Sigmoid- or tanh-based networks</h3>
+<p>Something similar holds for bounded activation functions such as sigmoid or tanh:</p>
+<figure><img src="img/1-Nkmw6wrs1pFm68Yi9y2A2Q.webp" alt="" width="617" height="458" loading="lazy"></figure>
+<figure><img src="img/1-tRZA_Yd_UtANKmz88xZIBA.webp" alt="Image by the author." width="617" height="458" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The authors formalize it in</p>
+<figure><img src="img/1-PtQgCqMeQfkvVEpDVuFJcw.webp" alt="From their paper." width="1222" height="214" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<p>This means that our model behaves like a <strong>constant function</strong> <em>f</em>(<em>z</em>·<em>u</em>) ≈ <em>v </em>whenever we go away far from 0, as opposed to a more general linear function in the ReLU case.</p>
+<p>While this is all interesting, let us get to the activation functions that can model periodic behavior.</p>
+<h2>Sine-Based Activation Functions</h2>
+<p>There are several ways to proceed from here. The easiest thing is just to use sin(<em>x</em>) as an activation function and see what happens. Ziyin et al. put even more thought into it and suggest using their so-called <strong>snake function</strong> Snake(<em>x</em>) = <em>x</em> + sin²(<em>x</em>), or even Snake<em>ₐ</em>(<em>x</em>) = <em>x</em> + sin²(<em>ax</em>) / <em>a</em>,<em> </em>if you want to parameterize it.</p>
+<h3>Pure sine</h3>
+<p>Let us build a model using only a single hidden note with the sine function as the activation. I will use TensorFlow to implement it, but it is so simple that you can use any deep learning framework to follow along.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
+
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(<span class="hljs-number">1</span>, activation=tf.math.sin),
+    tf.keras.layers.Dense(<span class="hljs-number">1</span>)
+])
+
+model.<span class="hljs-built_in">compile</span>(
+    loss=<span class="hljs-string">&quot;mse&quot;</span>,
+    optimizer=tf.keras.optimizers.AdamW() <span class="hljs-comment"># AdamW is a better version of Adam, see here: https://arxiv.org/abs/1711.05101</span>
+) </code></pre></div>
+<p>We can now train the model:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>X = tf.random.uniform((<span class="hljs-number">100000</span>, <span class="hljs-number">1</span>), minval=-<span class="hljs-number">6</span>, maxval=<span class="hljs-number">6</span>)
+y = tf.math.sin(X) + <span class="hljs-number">0.1</span> * np.random.randn(<span class="hljs-number">100000</span>, <span class="hljs-number">1</span>)
+
+model.fit(
+    X,
+    y,
+    validation_split=<span class="hljs-number">0.1</span>,
+    epochs=<span class="hljs-number">100</span>,
+    callbacks=[
+        tf.keras.callbacks.EarlyStopping(patience=<span class="hljs-number">2</span>, restore_best_weights=<span class="hljs-literal">True</span>), <span class="hljs-comment"># stop whenever the validation mse does not improve in two epochs</span>
+        tf.keras.callbacks.ReduceLROnPlateau(patience=<span class="hljs-number">0</span>) <span class="hljs-comment"># lower learning rate if the validation mse does not improve</span>
+    ]
+)</code></pre></div>
+<p>We get the following fit:</p>
+<figure><img src="img/1-FhMIjwipXGIfvUlGBftoKQ.webp" alt="Image by the author." width="617" height="458" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This is what we would like to see when doing a time series forecast! Although the left side (the past) usually does not matter, it is nice to get a reasonable extrapolation there as well for free.</p>
+<p><strong>A word of caution.</strong> Do not throw in too many hidden nodes, since otherwise, the model might pick up seasonalities that do not exist in the data — classical overfitting. Look at what can happen if we use 100 hidden nodes:</p>
+<figure><img src="img/1-UsTastTbf1nt54mFuWfpsA.webp" alt="Image by the author." width="652" height="458" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In addition to the short seasonality, the model picks up a larger seasonality that goes down in the time of the training. We know that this is not true, though, for our data.</p>
+<blockquote>Less is more.</blockquote>
+<h3>Snake function</h3>
+<p>The authors did not invent the snake function for <strong>stationary </strong>data as we have it at the moment. It will not work well with our data since it imposes a trend on the model.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">snake</span>(<span class="hljs-params">x</span>):
+    <span class="hljs-keyword">return</span> tf.math.sin(x)**<span class="hljs-number">2</span> + x
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(<span class="hljs-number">5</span>, activation=snake),
+    tf.keras.layers.Dense(<span class="hljs-number">1</span>)
+])</code></pre></div>
+<p>Training this model gives something like this:</p>
+<figure><img src="img/1-zGSX_ZVjz3okLC7X3nNaHg.webp" alt="Image by the author." width="640" height="458" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We can see an upward trend that also comes out of nowhere. But this is a consequence of how the snake function is designed, i.e., the “+ <em>x”</em> term. For functions or time series with a trend, though, the snake function can shine.</p>
+<p>The authors also present a <strong>universal <em>extrapolation </em>theorem</strong>:</p>
+<figure><img src="img/1-mUkQsOyyyJR6eg5XQkSGHg.webp" alt="From their paper. C¹ functions have continuous first derivatives." width="1228" height="253" loading="lazy"><figcaption>From their paper. C¹ functions have continuous first derivatives.</figcaption></figure>
+<p>This is similar to the Fourier approximation theorem, but not the same since we use the snake function here, instead of pure sine and cosine waves.</p>
+<h2>Time Series With a Trend</h2>
+<p>Let us say that we want to forecast a time series now, and we assume that it</p>
+<ul><li>has potentially many seasonalities, such as hourly, monthly, yearly, or even some period we cannot easily describe, and</li><li>a trend.</li></ul>
+<p>There are a lot of classical statistical methods to tackle this problem, such as <a href="https://en.wikipedia.org/wiki/Autoregressive_integrated_moving_average" rel="noopener">SARIMA</a> or <a href="https://en.wikipedia.org/wiki/Exponential_smoothing" rel="noopener">triple exponential smoothing</a>, also known as Holt-Winters. On the neural network side, you can use recurrent neural networks, convolutions, or transformers.</p>
+<p>However, I will not go into the details of these methods but focus on our main goal: building simple sine-based feed-forward neural networks. In contrast to many of the aforementioned methods, we do not have to deal with recursive formulas in this case but model our target <strong>directly</strong>. Let us first create some data we can train on.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>X = tf.cast(tf.<span class="hljs-built_in">range</span>(<span class="hljs-number">50</span>)[:, tf.newaxis], tf.float32)
+y = <span class="hljs-number">3</span>*tf.math.sin(X) + <span class="hljs-number">2</span>*tf.math.sin(<span class="hljs-number">2</span>*X) - tf.math.sin(<span class="hljs-number">3</span>*X) + X + <span class="hljs-number">0.1</span> * tf.random.normal((<span class="hljs-number">50</span>, <span class="hljs-number">1</span>))</code></pre></div>
+<p>The data looks like this:</p>
+<figure><img src="img/1-R0NiqxFNjKAohcafapEmIw.webp" alt="Image by the author." width="606" height="462" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>Additive trend + seasonality model</h3>
+<p>We can implement it in keras like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">AdditiveTrendAndSeasonalityModel</span>(tf.keras.Model):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, trend_model, seasonality_model</span>):
+        <span class="hljs-built_in">super</span>().__init__()
+        self.trend_model = trend_model
+        self.seasonality_model = seasonality_model
+        
+    <span class="hljs-keyword">def</span> <span class="hljs-title">call</span>(<span class="hljs-params">self, x</span>):
+        <span class="hljs-keyword">return</span> self.trend_model(x) + self.seasonality_model(x)
+    
+trend_model = tf.keras.Sequential([
+    tf.keras.layers.Dense(<span class="hljs-number">5</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+    tf.keras.layers.Dense(<span class="hljs-number">1</span>)
+])
+
+seasonality_model = tf.keras.Sequential([
+    tf.keras.layers.Dense(<span class="hljs-number">5</span>, activation=tf.math.sin),
+    tf.keras.layers.Dense(<span class="hljs-number">1</span>, use_bias=<span class="hljs-literal">False</span>)
+])
+
+model = AdditiveTrendAndSeasonalityModel(trend_model, seasonality_model)</code></pre></div>
+<p>Now we can compile and train the model.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model.<span class="hljs-built_in">compile</span>(
+    loss=<span class="hljs-string">&quot;mse&quot;</span>,
+    optimizer=tf.keras.optimizers.AdamW(learning_rate=<span class="hljs-number">0.0005</span>)
+)
+
+model.fit(
+    X,
+    y,
+    epochs=<span class="hljs-number">3000</span>,
+    callbacks=[tf.keras.callbacks.EarlyStopping(monitor=<span class="hljs-string">&quot;loss&quot;</span>, patience=<span class="hljs-number">5</span>)]
+)</code></pre></div>
+<p>We can use our model to extrapolate now:</p>
+<figure><img src="img/1-u4uc1Xxtghpo2B-r7PDC2g.webp" alt="Image by the author." width="618" height="462" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The extrapolation behavior of our model looks great! The trend is nice and linear, just as in the training data, but the seasonality pattern could be more accurate. The pattern that the model came up with is too simple, although the model had the chance to learn the true pattern since we gave it five sine-activated nodes. Only three would have been necessary.</p>
+<p><strong>I also experienced that initialization matters very much in sine-based neural networks. Sometimes, we get a good and fast convergence to a model as in the image above. But sometimes, we get stuck in very bad local minima — it is a bit of a hit-and-miss.</strong></p>
+<p>Still, since our model consists of a <code>trend_model</code> and <code>seasonality_model</code> , we can easily decompose our time series into a trend and seasonal part:</p>
+<figure><img src="img/1-PPlDBkMMTQcTQ4njsbaisA.webp" alt="Image by the author." width="618" height="462" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Nice! And if you want a multiplicative trend, just replace the <code>+</code> with a <code>*</code> in the model class.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have seen that the extrapolation capabilities of neural networks are determined by their activation functions — a fact that many people are not aware of.</p>
+<p>Furthermore, for time series modeling, we have seen how to create a simple neural network that consists of a trend and seasonality part that are then added together, giving us a nice decomposition. And because we are dealing with time series, extrapolation capabilities are crucial. Hence we have to be careful which activation functions we choose. In the case of the seasonality part of our network, we used sine activation functions since they make this part of the neural network periodic.</p>
+<p>You can also use the snake function that Ziyin et al. proposed, but then you will lose the ability to decompose the time series into trend and seasonality components. But give it a try, if this is not important to you, and rather the predictive performance matters.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/neural-networks-for-periodic-functions-648cfc940437">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

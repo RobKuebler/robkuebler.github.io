@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outlier Detection With Autoencoders – Robert Kübler</title>
+  <meta name="description" content="If you cannot compress it, there is probably something wrong with it" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/outlier-detection-with-autoencoders-6c7ac3e2aa90" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Outlier Detection With Autoencoders" />
+  <meta property="og:description" content="If you cannot compress it, there is probably something wrong with it" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/outlier-detection-with-autoencoders/" />
+  <meta property="article:published_time" content="2022-11-02" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Outlier Detection With Autoencoders</h1>
+      <p class="lead">If you cannot compress it, there is probably something wrong with it</p>
+      <p class="meta"><time datetime="2022-11-02">November 2, 2022</time> · 6 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Autoencoder</span><span class="tag tag--on-brand">Artificial Intelligence</span><span class="tag tag--on-brand">Outlier Detection</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-Mo58U59Ro2lqmSYo.webp" alt="Photo by Randy Fath on Unsplash" width="8192" height="5461" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@randyfath?utm_source=medium&amp;utm_medium=referral" rel="noopener">Randy Fath</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>A classical obstacle you stumble upon in data science and machine learning is <em>outliers</em>. The concept of an outlier is intuitively clear to a human, yet there is no <em>generally meaningful</em> mathematical definition apart from simple hacks from Stats 101 that involve the standard deviation or the interquartile range.</p>
+<p>I think the reason might be that it is pretty darn tricky to come up with one since an outlier can mean different things to different people. Take the following dataset as an example:</p>
+<figure><img src="img/1-UBACLCZSzUpEsc_Rze7auA.webp" alt="Image by the author." width="2479" height="1273" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>I claim that most people — including me — would consider the point in the top right corner an outlier. The point in the middle is more interesting: On the one hand, it is not on this imaginary circle that you draw in your head, so it should be an outlier. On the other hand, neither its <em>x</em> nor <em>y</em> coordinate is really crazy compared to the other points — the center point is literally as average as it can be.</p>
+<p>I would still consider this point an outlier since <em>it feels right</em> that the actual data points form a circle. However, this is nothing that you can turn into an actual algorithm for finding outliers.</p>
+<p>If this little two-dimensional example can spark some discussion already, just imagine what happens when we deal with higher dimensional data that you cannot visualize anymore to take a look at it.</p>
+<p><strong>In this article, you will learn how to build an outlier detector using autoencoders in Tensorflow in only a few lines.</strong></p>
+<h3>Why do we Care?</h3>
+<p>By <em>definition</em>, outliers are not like other data points. Among other reasons, outliers can be:</p>
+<ul><li><strong>measurement errors or typos:</strong> somebody enters 777 kg instead of 77 kg as a weight of a person</li><li><strong>dummy values:</strong> something couldn’t be measured, and a data pipeline imputes 999 as a fixed value</li><li><strong>rare data points / natural outliers:</strong> if you have a dataset consisting of used cars, a Ferrari is not like the other cars</li></ul>
+<p>We care about outliers because can heavily skew the result of analyses and machine learning model training.</p>
+<figure><img src="img/1-tFrtMHL5sOSfvfVHLLqZdA.webp" alt="Image by the author." width="3916" height="1519" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Feeding a model outliers that stem from errors, typos, and dummy values basically means that you feed the model garbage, which in turn makes the model learn and output garbage.</p>
+<p>Feeding a model with natural outliers might result in overfitting on these rare data points, which is an important thing to keep in mind.</p>
+<blockquote><strong><em>Note:</em></strong><em> There are a lot of ways to deal with outliers, but I will not go into detail here. The most frequent method is just to drop outliers. So you lose some data, but the overall quality of your analysis or model might improve.</em></blockquote>
+<h2>Finding Outliers</h2>
+<p>There is a variety of ways to find outliers. From <a href="https://scikit-learn.org/stable/auto_examples/miscellaneous/plot_anomaly_comparison.html" rel="noopener">the awesome scikit-learn website</a>:</p>
+<figure><img src="img/0-lHvX0zko0QjRjMom.webp" alt="https://scikit-learn.org/stable/auto_examples/miscellaneous/plot_anomaly_comparison.html" width="1400" height="1250" loading="lazy"><figcaption><a href="https://scikit-learn.org/stable/auto_examples/miscellaneous/plot_anomaly_comparison.html" rel="noopener">https://scikit-learn.org/stable/auto_examples/miscellaneous/plot_anomaly_comparison.html</a></figcaption></figure>
+<p>However, we will focus on another approach that you don’t (yet?) find in scikit-learn.</p>
+<h3>Autoencoders</h3>
+<p>It is based on autoencoders that I introduced in another article.</p>
+<p><a href="https://towardsdatascience.com/introduction-to-autoencoders-b6fc3141f072" rel="noopener">Introduction to Autoencoders</a></p>
+<p><strong>As a reminder: a good autoencoder should be able to compress (encode) data into fewer dimensions and then decompress (decode) it again without introducing many errors.</strong></p>
+<p>We can use this intuition to come up with the following logic to find outliers with an autoencoder:</p>
+<blockquote>If the autoencoder introduces a large error for some data point, this data point might be an outlier.</blockquote>
+<p>To give some more intuition: an autoencoder tries to learn good encodings for a given dataset. Since most data points in the dataset are not outliers, the autoencoder will be influenced most by the <em>normal</em> data points and should perform well on them.</p>
+<p>An outlier is something that the autoencoder has not seen often during training, so it might have trouble finding a good encoding for them. Easy, right? Let’s try out this idea!</p>
+<h2>Simple Example With a Tensorflow Autoencoder</h2>
+<p>In the following, we will take a look at a simple example that will help you to understand and implement the above-mentioned logic.</p>
+<h3>Encode The Circle</h3>
+<p>Let us put our introductory example with the circle into code. First, let us create a dataset.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
+
+tf.random.set_seed(<span class="hljs-number">1234</span>)
+
+t = tf.expand_dims(tf.linspace(<span class="hljs-number">0.</span>, <span class="hljs-number">2</span>*<span class="hljs-number">3.14</span>, <span class="hljs-number">1000</span>), -<span class="hljs-number">1</span>)
+noise = tf.random.normal((<span class="hljs-number">1000</span>, <span class="hljs-number">2</span>), stddev=<span class="hljs-number">0.05</span>)
+points = tf.concat([tf.cos(t), tf.sin(t)], axis=<span class="hljs-number">1</span>) + noise</code></pre></div>
+<p>Plotting this should look like this:</p>
+<figure><img src="img/1-dAprsqFOjkmvZufbksKDhg.webp" alt="Image by the author." width="511" height="519" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Let’s add some outliers now.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>points_with_outliers = tf.concat(
+    [
+        points,
+        tf.constant([[<span class="hljs-number">0.</span>, <span class="hljs-number">0.</span>], [<span class="hljs-number">2.</span>, <span class="hljs-number">2.</span>]]) <span class="hljs-comment"># the outliers</span>
+    ],
+    axis=<span class="hljs-number">0</span>)</code></pre></div>
+<p>The result:</p>
+<figure><img src="img/1-Ujq8DZB3bKZ4BTKieaqheg.webp" alt="Image by the author." width="522" height="519" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Now we are ready to define and train a simple autoencoder that compresses the two-dimensional data down into a single dimension.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>shuffled_points = tf.random.shuffle(points)
+
+encoder = tf.keras.Sequential([
+    tf.keras.layers.Dense(<span class="hljs-number">16</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+    tf.keras.layers.Dense(<span class="hljs-number">16</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+    tf.keras.layers.Dense(<span class="hljs-number">16</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+    tf.keras.layers.Dense(<span class="hljs-number">1</span>) <span class="hljs-comment"># one-dimensional output</span>
+])
+
+decoder = tf.keras.Sequential([
+    tf.keras.layers.Dense(<span class="hljs-number">16</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+    tf.keras.layers.Dense(<span class="hljs-number">16</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+    tf.keras.layers.Dense(<span class="hljs-number">16</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+    tf.keras.layers.Dense(<span class="hljs-number">2</span>) <span class="hljs-comment"># decode to two dimensions again</span>
+])
+
+autoencoder = tf.keras.Sequential([
+    encoder,
+    decoder
+])
+
+autoencoder.<span class="hljs-built_in">compile</span>(loss=<span class="hljs-string">&quot;mse&quot;</span>)
+
+autoencoder.fit(
+    x=shuffled_points, <span class="hljs-comment"># goal is that output is </span>
+    y=shuffled_points, <span class="hljs-comment"># close to the same input</span>
+    validation_split=<span class="hljs-number">0.2</span>, <span class="hljs-comment"># to check if the model is generalizing</span>
+    epochs=<span class="hljs-number">500</span>
+)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [...]</span>
+<span class="hljs-comment"># Epoch 500/500</span>
+<span class="hljs-comment"># 25/25 [==============================] - 0s 2ms/step - loss:       # 0.0037 - val_loss: 0.0096</span></code></pre></div>
+<p>We can now put our points into the autoencoder via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>reconstructed_points = autoencoder(points_with_outliers)</code></pre></div>
+<p>and see what the reconstruction looks like:</p>
+<figure><img src="img/1-ZiP8eamoRfLr3uFheVFsgA.webp" alt="Image by the author." width="522" height="519" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We can see that our autoencoder did a good job of recognizing the underlying pattern. It’s not a perfect circle, but still good enough, I would argue.</p>
+<p>As a side note, here we can see that our autoencoder basically <strong>learned to</strong> <strong>unroll the circle into a one-dimensional line and roll it back again</strong>:</p>
+<figure><img src="img/1-qIGeJZpacuRvPx51QTVDyA.webp" alt="Image by the author." width="6436" height="1617" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Furthermore, looking at the colors we can see that the reconstructed points are quite close to their originals.</p>
+<h3>Getting The Outliers</h3>
+<p>But what happens with the outliers? Let’s throw all of our points into the model now and highlight our two added outliers.</p>
+<figure><img src="img/1-KvNNh5-mFo8-Ks4GZHbXBw.webp" alt="Image by the author." width="1743" height="1554" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The autoencoder puts both outliers on its learned circle approximation as well, meaning that both of them moved quite a lot because both of them were far away from the circle before. Let us print some numbers:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+reconstruction_errors = tf.reduce_sum(
+    (model(points_with_outliers) - points_with_outliers)**<span class="hljs-number">2</span>,
+    axis=<span class="hljs-number">1</span>
+) <span class="hljs-comment"># MSE</span>
+
+pd.DataFrame({
+    <span class="hljs-string">&quot;x&quot;</span>: points_with_outliers[:, <span class="hljs-number">0</span>],
+    <span class="hljs-string">&quot;y&quot;</span>: points_with_outliers[:, <span class="hljs-number">1</span>],
+    <span class="hljs-string">&quot;reconstruction_error&quot;</span>: reconstruction_errors
+})</code></pre></div>
+<figure><img src="img/1-O06k6e7t4PIZojATHAsgaw.webp" alt="Image by the author." width="1573" height="1446" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Even without much analysis, we can already see that the normal data points have a tiny reconstruction error of about 0.002, while our artificially added outliers have errors of about 1 and 4. Nice!</p>
+<blockquote>But wait, we just looked at a table again to find the outliers. Can’t we automate that?</blockquote>
+<p>Good question! Yes, we can. There are several ways to process from here. For example, we can say that all points with a reconstruction error of &gt;<em>µ</em>+3<em>σ </em>are outliers, where <em>µ </em>is the mean of all reconstruction errors and<em> σ </em>the standard deviation.</p>
+<p>Another thing we can do is to say that the data points with the highest x% of reconstruction errors are outliers. In this case, we would assume that x% of the dataset consists of outliers, also known as the <em>contamination factor </em>that you can find in several other outlier detection algorithms such as isolation forests.</p>
+<h3>Comparison With Scikit-Learn Outlier Detectors</h3>
+<p>I created a quick and dirty scikit-learn compatible outlier detector to be able to compare this approach to the other scikit-learn outlier detectors as done <a href="https://scikit-learn.org/stable/auto_examples/miscellaneous/plot_anomaly_comparison.html" rel="noopener">here</a>.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.base <span class="hljs-keyword">import</span> BaseEstimator, OutlierMixin
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">AutoencoderOutlierDetector</span>(BaseEstimator, OutlierMixin):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, keras_autoencoder, contamination</span>):
+        self.keras_autoencoder = keras_autoencoder
+        self.contamination = contamination
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">fit</span>(<span class="hljs-params">self, X, y=<span class="hljs-literal">None</span></span>):
+        self.cloned_model_ = tf.keras.models.clone_model(self.keras_autoencoder)
+        self.cloned_model_.<span class="hljs-built_in">compile</span>(loss=<span class="hljs-string">&quot;mse&quot;</span>)
+
+        self.cloned_model_.fit(
+            x=X,
+            y=X,
+            epochs=<span class="hljs-number">1000</span>,
+            verbose=<span class="hljs-number">0</span>,
+            validation_split=<span class="hljs-number">0.2</span>,
+            callbacks=[
+                tf.keras.callbacks.EarlyStopping(patience=<span class="hljs-number">10</span>)
+            ]
+        )
+
+        reconstruction_errors = tf.reduce_sum(
+            (self.cloned_model_(X) - X) ** <span class="hljs-number">2</span>,
+            axis=<span class="hljs-number">1</span>
+        ).numpy()
+
+        self.threshold_ = np.quantile(reconstruction_errors, <span class="hljs-number">1</span> - self.contamination)
+
+        <span class="hljs-keyword">return</span> self
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">predict</span>(<span class="hljs-params">self, X</span>):
+        reconstruction_errors = tf.reduce_sum(
+            (self.cloned_model_(X) - X) ** <span class="hljs-number">2</span>,
+            axis=<span class="hljs-number">1</span>
+        ).numpy()
+
+        <span class="hljs-keyword">return</span> <span class="hljs-number">2</span> * (reconstruction_errors &lt; self.threshold_) - <span class="hljs-number">1</span></code></pre></div>
+<p>If we use the same autoencoder architecture that we also used for the circle, we get the following:</p>
+<figure><img src="img/1-0f-BAMX09-QoKXezOrnEQA.webp" alt="Image by the author." width="1752" height="1250" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>And here we see one drawback of this whole approach: <strong>if we use the wrong neural network architecture, we might end up with strange shapes</strong>. If we use a simpler autoencoder with <strong>2 units per hidden layer instead of 16</strong> as before, we get:</p>
+<figure><img src="img/1-nVdFZ-Chhyx9A9uMzv9EpQ.webp" alt="Image by the author." width="1752" height="1250" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This is slightly better I would argue, but still far from being good.</p>
+<blockquote>Homework for you: Find an architecture that performs decent on these small toy datasets!</blockquote>
+<h2>Conclusion</h2>
+<p>Outliers have the potential to break analyses and models. Hence, we should be able to spot and deal with them. One way to do this is by using autoencoders: a machine learning model — often a neural network — that encodes and then decodes data again. If the encoding/decoding step does not work well for a data point, this point might be an outlier.</p>
+<p>This fundamental idea is neat, but you still have to <strong>put a lot of thought</strong> into how to design the autoencoder. While this can be extremely difficult, it is something that you cannot do with other outlier detection models. Isolation forests and co. have a fixed architecture that only lets you adjust some hyperparameters. With autoencoders, you are free — with all the advantages and disadvantages.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/outlier-detection-with-autoencoders-6c7ac3e2aa90">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

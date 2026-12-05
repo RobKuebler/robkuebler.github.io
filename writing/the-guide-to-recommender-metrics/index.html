@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Guide to Recommender Metrics – Robert Kübler</title>
+  <meta name="description" content="Evaluating a recommender system offline can be tricky" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/the-guide-to-recommender-metrics-c5d72193ea2b" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The Guide to Recommender Metrics" />
+  <meta property="og:description" content="Evaluating a recommender system offline can be tricky" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/the-guide-to-recommender-metrics/" />
+  <meta property="article:published_time" content="2023-11-12" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">The Guide to Recommender Metrics</h1>
+      <p class="lead">Evaluating a recommender system offline can be tricky</p>
+      <p class="meta"><time datetime="2023-11-12">November 12, 2023</time> · 9 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Recommendation System</span><span class="tag tag--on-brand">Recommender Systems</span><span class="tag tag--on-brand">Machine Learning</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-EPE2dCB-TGCwrtCi.webp" alt="Photo by Darius Cotoi on Unsplash" width="3024" height="2016" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@dariuscotoi?utm_source=medium&amp;utm_medium=referral" rel="noopener">Darius Cotoi</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Think of the YouTube main page, which displays videos that you might like, or Amazon which suggests you buy more of the products they sell. These are examples of<strong> recommender systems</strong> that try to show the things, you most likely want to interact with.</p>
+<p>Let us assume that you have built a recommender system with a method of your choice as well. The question is: how do you evaluate it <strong>offline</strong>, <strong>before you put it in production</strong> and let it serve recommendations on a website?</p>
+<p>In this article, you will learn exactly that! Additionally, I will tell you <strong>why you should be careful </strong>with these metrics.</p>
+<p>For a more thorough introduction, please refer to my other article which also shows you how to build a recommender system from scratch using TensorFlow.</p>
+<p><a href="https://towardsdatascience.com/introduction-to-embedding-based-recommender-systems-956faceb1919" rel="noopener">Introduction to Embedding-Based Recommender Systems</a></p>
+<h2>Offline Evaluation of a Recommender</h2>
+<p>Let us find a definition for a recommender first that encompasses most systems you might design or find in the wild.</p>
+<blockquote>For us, a recommender is an algorithm that takes at least a user as an input and outputs an ordered list of items to recommend to this user.</blockquote>
+<figure><img src="img/1-Zjzv1O3p-Wu6NVw86j8P8A.webp" alt="Image by the author." width="1863" height="405" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Why <em>at least</em> a user? There could be more inputs such as the time of year that can help the model learn not to recommend Chocolate Santas in summer.</p>
+<p>As an example, a fruit recommender <em>R</em> that we have built can do things like <em>R</em>(Alice) = [apple, orange, cherry].</p>
+<blockquote><strong><em>Note: </em></strong><em>The user could be something else, maybe even another article. This could be relevant if you want to build a recommender for </em><strong><em>alternatives</em></strong><em> when some article in your shop is out of stock. So, your recommender takes an article as an input and outputs its alternatives. Let us stick with classical user-item recommendations, though.</em></blockquote>
+<p>What follows now is a list of offline recommender metrics that you can use to assess the quality of your recommender system. I will show you how they are defined, and which details to pay attention to when using them.</p>
+<h3><em>Train-test splitting</em></h3>
+<p>We will assume that we have done some form of train-test splitting to get meaningful metrics. Otherwise, we will only measure the ability of our recommender system to overfit. Assume that we have data like this:</p>
+<figure><img src="img/1-jpsDbg-j0E8cugB7wqMeEw.webp" alt="Image by the author." width="542" height="442" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p><strong>Read:</strong> User <strong>A</strong> bought/watched/listened to item <strong>X</strong> (e.g. movie or song). I will go with “bought” for the rest of the article.</p>
+<p>There are many options to split, and you should choose one or the other depending on the application.</p>
+<ol><li><strong>Random split:</strong> You take all rows and randomly split them into train and test.</li><li><strong>Temporal split:</strong> You select a threshold date and put all entries before this date into train, and the rest into test.</li><li>…</li></ol>
+<p>Usually, I go for a temporal split, whenever I have a date column because it behaves exactly as the model is intended to be used: we <strong>train</strong> a model on <strong>past data</strong>, and we want it to <strong>perform well</strong> in the <strong>future</strong>. But think if this makes sense in your case as well.</p>
+<p>Alright, after we have defined some split let us proceed to the metrics!</p>
+<h3>Regression Metrics</h3>
+<p>In the best case, you don’t only have transactional data à la user <strong>A</strong> bought item <strong>X</strong>, but even some kind of <strong>explicit</strong> feedback, such as a user rating (1–5 stars). In this case, you can also let your model <strong>output</strong> not only a list of items but also their <strong>predicted rating</strong>. Then you can take any regression metric you like, such as the mean squared error or the mean absolute error to measure how far your predicted ratings are from the actual ones. This is nothing new, hence we leave it at that.</p>
+<h2>Alignment Metrics for Recommender Systems From Implicit Feedback</h2>
+<p>We will assume that we do <strong>not </strong>have any explicit feedback such as a star rating, but only implicit feedback such as “user <strong>A</strong> bought item <strong>X</strong>” from now on. For more information about implicit feedback, check out at least the introduction of my other article:</p>
+<p><a href="https://towardsdatascience.com/recommender-systems-from-implicit-feedback-using-tensorflow-recommenders-8ba36a976c57" rel="noopener">Recommender Systems From Implicit Feedback Using TensorFlow Recommenders</a></p>
+<h3>Preparation</h3>
+<p>All the metrics that we will cover work with two ingredients:</p>
+<ol><li>a list of items that a user bought in the <strong>test set</strong></li><li>the recommendation list (this is the prediction!) for the same user after training the model on the <strong>training set</strong>.</li></ol>
+<p>The following metrics measure how well these two lists are aligned. Let us see how in detail.</p>
+<p>Let us assume that we have only a single user <strong>Alice </strong>for now:</p>
+<ul><li>in the test set, Alice bought the following items: 🍍🍎🍉🍌🍒</li><li>The recommender outputs the following: 🍌🍐🍒🍈🍇 (in this order)</li></ul>
+<p>We call the items that Alice got recommended <strong>and </strong>were bought by her in the test set <strong>relevant</strong>. In our case: 🍌 and 🍒. Items that were suggested but not bought by Alice are irrelevant, namely 🍐, 🍈 and 🍇.</p>
+<blockquote><em>If we have several users, we just compute the following metrics for each single user and take the average over all users. Also, we will define a lot of metrics with an </em><strong><em>@</em>k</strong><em> suffix. This only means that we </em><strong><em>truncate the recommended list to </em>k<em> articles</em></strong><em> and then compute the metric.</em></blockquote>
+<h3>Precision@k</h3>
+<p>In words:</p>
+<blockquote>Out of the top (first) k recommended items, how many % are relevant to Alice?</blockquote>
+<p>Let us calculate the precision@3. In reality, Alice bought 🍍🍎🍉🍌🍒, but got suggested 🍌🍐🍒 by the recommender system as the first 3 items. How many of these 3 items were relevant? Well, only 🍌 and 🍒 appeared in the test set, so this makes <strong>precision@3 = 2/3 ≈ 66,7%</strong>.</p>
+<p><strong>Reminder:</strong> Our recommender suggests Alice 🍌🍐🍒🍈🍇.</p>
+<p>You can calculate precision@<em>k</em> for all other <em>k</em>’s that way: precision@1 = 1/1, precision@2 = 1/2, precision@4 = 2/4, precision@5 = 2/5. As a general formula:</p>
+<figure><img src="img/0-X1pSD2C1xsq_EHrR.webp" alt="Image by the author." width="325" height="92" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Here, rel<em>ᵢ </em>is either 0 or 1, depending on whether the item in position <em>i</em> of the recommended list is relevant (1) or not (0).</p>
+<blockquote><em>Starting from now, we will work with the relᵢ only because then we don’t have to keep in mind which of the fruits are relevant and which not. So, we turn 🍌🍐🍒🍈🍇 into </em><strong><em>[1, 0, 1, 0, 0]</em></strong><em> since 🍌 and 🍒 are relevant.</em></blockquote>
+<p>This metric is straightforward because you only have to count how many items were relevant. Still, this metric comes in some flavors. For example, if our recommender shows 5 items, but Alice only ever bought 3 in the test set. Then it is impossible for the recommender to score 100%, the maximum would be 3/5 = 60%. If you think this is unfair, you can adjust the metric by not dividing the sum <em>k</em>, but by <strong>either <em>k</em> or the</strong> <strong>total number of items that Alice bought in the test set</strong>, whatever is smaller.</p>
+<figure><img src="img/0-Nwtddnk73_e-BEVh.webp" alt="total = total number of items that Alice bought in the test set. Image by the author." width="630" height="92" loading="lazy"><figcaption>total = total number of items that Alice bought in the test set.<strong> </strong>Image by the author.</figcaption></figure>
+<p><strong>The disadvantage of precision@<em>k</em></strong>: The order of the recommendations is ignored. The precision@5 for the recommendations with relevance scores [1, 0, 1, 0, 0] is the same as for [0, 0, 0, 1, 1], although having the relevant items higher in the list is preferable. You also want your relevant search engine result to be in the first place and not in the 7th.</p>
+<h3>Recall@<em>k</em></h3>
+<p>This one is similar to the precision@<em>k</em>.</p>
+<blockquote>Out of all relevant items, how many % were recommended to Alice?</blockquote>
+<p>Let us compute the recall@2: Alice bought <strong>in total</strong> the 5 items 🍍🍎🍉🍌🍒 and got recommended <em>🍌🍐 i</em>n the first two places<em>. </em>Only the single item 🍌 was covered by our recommender, so recall@2 = 1/5.</p>
+<p>You can also compute: recall@1 = 1/5, recall@3 = 2/5, recall@4 = 2/5, recall@5 = 2/5. In general:</p>
+<figure><img src="img/0-aAKLt9UkdezWWGPG.webp" alt="total = total number of items that Alice bought in the test set. Image by the author." width="325" height="92" loading="lazy"><figcaption>total = total number of items that Alice bought in the test set.<strong> </strong>Image by the author.</figcaption></figure>
+<p>Again, you can argue that this is sometimes unfair. Even a perfect recommender cannot cover all of the <strong>total </strong>items if <em>k</em> &lt; <strong>total</strong>. For example, the maximum value for recall@2 is 2/5, if the first two items are relevant. You can adjust it as well, and it turns out that you end up with the same formula as for the adjusted precision@<em>k</em>.</p>
+<figure><img src="img/0-TEXyjhA0wCILeXRp.webp" alt="Image by the author." width="937" height="92" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p><strong>The disadvantage of recall@<em>k</em></strong>: The same as before. The order of the recommendations is ignored.</p>
+<h3>NDCG@k</h3>
+<p>This one is a bit tougher because it consists of two parts: <strong>DCG</strong> and <strong>IDCG</strong>. But before we start, one piece of information in advance: this one cares about the recommendation order! So, let us see how this works:</p>
+<p><strong>DCG</strong>: This is short for discounted cumulative gain. It has the formula</p>
+<figure><img src="img/0-Y6wnsFQf8MSVW1ip.webp" alt="Image by the author." width="351" height="92" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Here, you can see why the recommendation order matters — each relevancy term rel<em>ᵢ </em>gets punished for being further down the list. rel₁ gets divided by log₂(2) = 1, rel₂ gets divided by log₂(3) ≈ 1.585, rel₃ gets divided by log₂(4) = 2, and so on.</p>
+<p>So the relevant items should better be positioned at the top of the list, where the <strong>discounting</strong> (punishment) terms are still low.</p>
+<p>The problem with this metric alone is that it is unbounded. In our example [1, 0, 1, 0, 0], the DCG@3 is 1/log₂(2) + 0/log₂(3) + 1/log₂(4) = 1 + 0.5 = 1.5. That’s why we will now compute an <strong>upper bound for the DCG</strong> by checking how well a perfect recommender would perform.</p>
+<p><strong>IDCG:</strong> This is short for <strong>ideal </strong>discounted cumulative gain. Our recommender that outputs a relevancy pattern of [1, 0, 1, 0, 0] is not perfect. A truly <strong>perfect recommender</strong> would place all the items that Alice bought in the test set at the top of the list, i.e. the relevancy pattern would be [1, 1, 1, 1, 1] since Alice bought 5 items.</p>
+<blockquote><strong><em>Note:</em></strong><em> If Alice would have bought only 2 items in the test set, a perfect recommender would output [1, 1, 0, 0, 0] instead because there are no more relevant items to fill the recommendation list.</em></blockquote>
+<p>So, the DCG cannot be higher than if all 5 recommended items would be relevant in our case. We can compute IDCG@3 = 1/log₂(2) + 1/log₂(3) + 1/log₂(4) ≈ 2.131.</p>
+<figure><img src="img/0-S4HeQcmeDBpq2ScM.webp" alt="Image by the author." width="646" height="29" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p><strong>NDCG</strong>: Finally, we can define the <strong>normalized </strong>discounted cumulative gain NDCG@<em>k </em>as</p>
+<figure><img src="img/0-WOLAn3lQ4TXYc6VA.webp" alt="" width="305" height="67" loading="lazy"></figure>
+<p>So, in our case, NDCG@3 = DCG@3 / IDCG@3 ≈ 1.5 / 2.131 ≈ <strong>0.704</strong>.</p>
+<p>We can test what happens if we make our recommender worse, for example, if the relevancy pattern would be [0, 1, 1] . Then the DCG@3 is 0/log₂(2) + 1/log₂(3) + 1/log₂(4) ≈ 1.131 and the NDCG@3 ≈ 1.131 / 2.131 ≈ 0.531 &lt; 0.704.</p>
+<h2>Discussion &amp; Conclusion</h2>
+<figure><img src="img/0-NeHOHHch2S5gDoV8.webp" alt="Photo by ANIRUDH on Unsplash" width="5568" height="3240" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@lanirudhreddy?utm_source=medium&amp;utm_medium=referral" rel="noopener">ANIRUDH</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Okay, great, we have discussed some common metrics. We have also seen how these metrics measure how good a ranking output by a recommender matches items that a user bought. However, please ask yourself:</p>
+<blockquote>Is this really what we want?</blockquote>
+<p>After all, the users have bought these items already, even <strong>without the help of our recommender</strong> (since we are developing it right now!). So, we basically measure how well our recommender can show the things that the customers would buy anyway.</p>
+<p>It might be that the <em>interaction rate</em> (share of people who click on it) of our recommender increases when we use it in production. But I am not sure if this is a win since chances are that they would have bought a lot of these items anyway. Maybe we just provided them with a shortcut on a start page. This is not a bad thing because it might translate into higher customer satisfaction, which can be good for other goals. But it might not have the big impact on revenue that you want it to have.</p>
+<p>To increase revenue — which is often your ultimate goal — maybe it makes more sense to show items to the users that they would not buy on their own. But this is hard to measure offline. You have to implement a recommender and then test it <strong>online</strong>, so you can see what your customers really want.</p>
+<p>As an example, you could test a recommender with a <strong>high diversity</strong>, i.e., a recommender that shows items from different categories. Or do you think it is always wise to show 100% comedies to someone on Netflix, even if this person likes comedies? Maybe it makes sense to show different genres as well.</p>
+<p>But, as I said, that is what you have to test online using <strong>A/B tests</strong>. Maybe your users like to be recommended the things that they buy anyway, but maybe not.</p>
+<blockquote>Don’t guess, just test.</blockquote>
+<p><strong>In the best case, you can observe a correlation between one of your offline metrics with the online KPI you care about. Then it makes sense to optimize for this offline metric. But if you don’t have this correlation, be careful when throwing away a model just because its NDCG is lower than another model’s NDCG.</strong></p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/the-guide-to-recommender-metrics-c5d72193ea2b">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

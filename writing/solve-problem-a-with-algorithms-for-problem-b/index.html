@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solve Problem A With Algorithms for Problem B – Robert Kübler</title>
+  <meta name="description" content="Learn about the supreme discipline of theoretical computer science: reductions!" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/solve-problem-a-with-algorithms-for-problem-b-f7e1e4967d5b" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Solve Problem A With Algorithms for Problem B" />
+  <meta property="og:description" content="Learn about the supreme discipline of theoretical computer science: reductions!" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/solve-problem-a-with-algorithms-for-problem-b/" />
+  <meta property="article:published_time" content="2024-04-04" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Solve Problem A With Algorithms for Problem B</h1>
+      <p class="lead">Learn about the supreme discipline of theoretical computer science: reductions!</p>
+      <p class="meta"><time datetime="2024-04-04">April 4, 2024</time> · 7 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Np Complete</span><span class="tag tag--on-brand">Np Hard</span><span class="tag tag--on-brand">Algorithms</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-Rp7lkzWJ5RbTCuym.webp" alt="Photo by Gabriel Garcia Marengo on Unsplash" width="4928" height="3264" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@gabrielgm?utm_source=medium&amp;utm_medium=referral" rel="noopener">Gabriel Garcia Marengo</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>During my computer science studies, I especially enjoyed the lectures about <strong>complexity theory</strong> which studies the inherent difficulty of computational problems. A big chunk of this lecture was <strong>reducing </strong>problems to other problems in the following sense:</p>
+<blockquote>If I can solve problem B, then I can also solve problem A.</blockquote>
+<p>Equivalently, you can say that problem A is <em>easier </em>than problem B, and people often write it as A ≤ B. As a straightforward example, consider the two problems:</p>
+<ul><li><strong>A:</strong> finding the smallest element in an array</li><li><strong>B:</strong> sorting an array (in ascending order)</li></ul>
+<p>It is easy to see that A is easier than B because you can just use your favorite algorithm to solve B, i.e., sort the array, and then pick the element at the first index. This solves problem A.</p>
+<p>If you think about it (or know <a href="https://en.wikipedia.org/wiki/Selection_sort" rel="noopener">selection sort</a>), you can see how you can also solve B using algorithms for A several times. Just find the smallest element of the array, put it aside, and remove it from your original array. Then find the smallest element again in the remaining array, which gives you the second smallest element that you can also put aside. Repeat this <em>n</em> times, and you have solved problem B!</p>
+<p>You can visualize reductions like this:</p>
+<figure><img src="img/1-fnotSd7fdBPrih7DNqLCCQ.webp" alt="Image by the author." width="2199" height="831" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h2><strong>Reducing Partition to Subset Sum</strong></h2>
+<p>Let us check out another example that involves an old friend: the subset sum problem!</p>
+<p><a href="https://allaboutalgorithms.com/solving-the-subset-sum-problem-2f0eab761103" rel="noopener">Solving Subset Sum</a></p>
+<h3>Subset Sum</h3>
+<p>As a short recap:</p>
+<blockquote><em>You have a list of integers and another target integer. Is there a sublist of your input list such that its sum equals the target? And what is this sublist?</em></blockquote>
+<p>If your inputs are numbers = [5, 2, -1, 3, 3] and target = 5. Then the answer would be a clear <strong>yes </strong>since you can simply take the list [5]. Other proofs are the solutions [2, 3] and [-1, 3, 3]. You cannot use a number more often than it appears in the list, so [2, 2, 2, -1] would not be a solution.</p>
+<h3>Partition</h3>
+<p>A similar problem is the partition problem that goes as follows:</p>
+<blockquote>You have a list of integers. Can you partition it into two lists such that the sums of both lists are equal? And what are these two list?</blockquote>
+<p>Partitioning means that every element from the original list gets used in exactly one of the two sublists. If you have numbers = [5, 2, -1, 3, 3], the answer to the question would be <strong>yes</strong>, since sum([5, 2, -1]) = 6 = sum([3, 3]).</p>
+<h3>The reduction</h3>
+<p>The intuition of why we can use an algorithm for Subset Sum to solve Partition is quite simple. Just look at the following picture:</p>
+<figure><img src="img/1-8lFBjP1B3TEw8RFr0A59yg.webp" alt="Image by the author." width="2274" height="839" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We take our problem instance of Partition, i.e., some array, and transform it into an instance for a Subset Sum solver, i.e., an array with a target number. Then, we can use our Subset Sum solver — however, it might look like — and get a solution for this transformed input.</p>
+<p>In the end, we translate the solution from the Subset Sum algorithm back to the solution we are interested in in the first place.</p>
+<p>We have shown that <strong>Partition is easier than Subset Sum</strong>, or Partition ≤ Subset Sum. And the best part: we can even flip it around and <strong>solve Subset Sum via an algorithm for Partition</strong>! This is a bit more tricky than the other direction, but still <strong>trivial </strong>in comparison to many other reductions researchers have come up with. Let’s still do it, just to give you a small taste!</p>
+<h2>Reducing Subset Sum to Partition</h2>
+<p>So, we want to solve a Subset Sum instance, let’s take again our favorite example of <em>a</em> = [5, 2, -1, 3, 3] and <em>t</em> = 5. We want to transform this input (<em>a</em>, <em>t</em>) into a (potentially different) array <em>a</em>’ for a Partition algorithm. Then we want to use this Partition algorithm to get a solution (<em>t</em>₁, <em>t</em>₂) such that sum(<em>t</em>₁) = sum(<em>t</em>₂). From this solution, we want to construct a solution <em>s</em> such that sum(<em>s</em>) = <em>t</em>, i.e., solve our original problem.</p>
+<p>It turns out that we can do the following: Define <em>a</em>’ = <em>a</em> + [2<em>t - </em>sum(<em>a</em>)]. In other words, we just append one new element to the array <em>a</em>, namely 2<em>t - </em>sum(<em>a</em>)<em>. </em>In our example, it would be <em>a</em>’ = [5, 2, -1, 3, 3, <strong>-2</strong>] since 2<em>t - </em>sum(<em>a</em>) = -2.</p>
+<p>If we do this, then sum(<em>a</em>’) = 2t = 10. We can now use our algorithm for Partition to get a solution (<em>t</em>₁, <em>t</em>₂) such that sum(<em>t</em>₁) = <em>t</em> = 5 = sum(<em>t</em>₂) if one exists. Let us assume that we get <em>t</em>₁ = [3, 3, -1] and <em>t</em>₂ = [5, 2, -2]. We cannot use <em>t</em>₂ as our solution, since it contains the -2 that we have just added to our array <em>a</em>. It does not exist in the original data. However, <em>t</em>₁ looks fine! We can output this one as our solution for the Subset Sum problem. Awesome, right?</p>
+<figure><img src="img/1-ImkOxbovWZvHApNVfIK1Og.webp" alt="Image by the author." width="2274" height="902" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In total, we have shown that <strong>Subset Sum and Partition are equally hard to solve</strong>.</p>
+<blockquote>If we know how to solve Subset Sum, we can solve Partition. If we know how to solve Partition, we can solve Subset Sum.</blockquote>
+<h3>Implementation</h3>
+<p>Since we have written an algorithm for Subset Sum already, let us use it to solve Partition. Let us take the dynamic programming approach from my other article:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">subset_sum</span>(<span class="hljs-params">numbers, t</span>):
+    n = <span class="hljs-built_in">len</span>(numbers)
+    table = [[<span class="hljs-literal">None</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(t+<span class="hljs-number">1</span>)] <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n+<span class="hljs-number">1</span>)]
+    table[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = ()
+
+    <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n+<span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(t+<span class="hljs-number">1</span>):
+            <span class="hljs-keyword">if</span> table[j-<span class="hljs-number">1</span>][i] <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+                table[j][i] = table[j-<span class="hljs-number">1</span>][i]
+            <span class="hljs-keyword">elif</span> i - numbers[j-<span class="hljs-number">1</span>] &gt;= <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> table[j-<span class="hljs-number">1</span>][i - numbers[j-<span class="hljs-number">1</span>]] <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+                table[j][i] = table[j-<span class="hljs-number">1</span>][i - numbers[j-<span class="hljs-number">1</span>]] + (numbers[j-<span class="hljs-number">1</span>],)
+
+    <span class="hljs-keyword">return</span> table[n][t]</code></pre></div>
+<p>You can implement a function to solve Partition like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">subtract_list</span>(<span class="hljs-params">numbers1, numbers2</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Example: subtract_list([1, 2, 2, 4, 5], [1, 2, 4]) = [2, 5]&quot;&quot;&quot;</span>
+    counts = Counter(numbers1) - Counter(numbers2)
+    result = []
+
+    <span class="hljs-keyword">for</span> number, count <span class="hljs-keyword">in</span> counts.items():
+        result.extend(count*[number])
+
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">tuple</span>(result)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">partition</span>(<span class="hljs-params">numbers</span>):
+    s = <span class="hljs-built_in">sum</span>(numbers)
+    <span class="hljs-keyword">if</span> s%<span class="hljs-number">2</span> == <span class="hljs-number">1</span>: <span class="hljs-comment"># uneven sum --&gt; no result</span>
+        <span class="hljs-keyword">return</span> []
+    target = <span class="hljs-built_in">sum</span>(numbers) // <span class="hljs-number">2</span>
+
+    t1 = subset_sum(numbers, target)
+    t2 = subtract_list(numbers, t1)
+    <span class="hljs-keyword">return</span> t1, t2</code></pre></div>
+<p>Let’s try it out!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>partition([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">4</span>, <span class="hljs-number">8</span>])
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># ((1, 2, 4, 4), (3, 8))</span></code></pre></div>
+<p>As homework, you can implement the other direction! Write your own algorithm for Partition, and use it to solve Subset Sum.</p>
+<h2>NP-Hard Problems</h2>
+<p>To conclude this article, let us take a look at the so-called <strong>NP-hard</strong> problems. It is a rich class of problems that find numerous applications in the real world such as the Traveling Salesman Problem, Vehicle Routing, or Integer Programming.</p>
+<p><a href="https://allaboutalgorithms.com/simple-heuristics-for-the-traveling-salesman-problem-in-python-995d491c5521" rel="noopener">Simple Heuristics for the Traveling Salesman Problem in Python</a></p>
+<p><a href="https://allaboutalgorithms.com/constructive-heuristics-for-the-vehicle-routing-problem-3ffc5d713133" rel="noopener">Constructive Heuristics for the Vehicle Routing Problem</a></p>
+<p>But what does <em>NP </em>mean in the first place? A common misconception is that it means “non-polynomial” since these problems <em>probably </em>cannot be solved in polynomial time. But in fact, <strong>NP means</strong> <strong>nondeterministic polynomial</strong>. A way to see it is that if you are given a solution to this problem, you can verify that it is indeed a solution in polynomial time. However, finding the solution might be difficult (or not). The problem</p>
+<blockquote>Does the array contain a zero?</blockquote>
+<p>is also a problem in <em>NP</em>. If you are given the index of the array containing a zero, you can check it very fast. Easy. Solving it yourself is also easy in time <em>O</em>(<em>n</em>) if <em>n</em> is the length of the array, which also implies that the problem is in class <strong><em>P</em></strong> or all problems that can be solved in polynomial time.</p>
+<p>However, this problem is <strong>not <em>NP</em>-<em>hard</em></strong>! NP-hard problems are the ones that are harder than <strong>any</strong> problem in the class <em>NP </em>(duh). So, if you take any problem A from <em>NP</em>, and you can show that A ≤ B, then B is <em>NP</em>-hard. If B is also a problem in <em>NP</em>, B is also called <strong><em>NP</em>-complete</strong>. These problems are the hardest in <em>NP</em>.</p>
+<p>It is quite technical to show such things, but smart people such as <a href="https://en.wikipedia.org/wiki/Richard_M._Karp" rel="noopener">Richard M. Karp</a>, <a href="https://en.wikipedia.org/wiki/Stephen_Cook" rel="noopener">Stephen Cook</a>, and <a href="https://en.wikipedia.org/wiki/Leonid_Levin" rel="noopener">Leonid Levin</a> have proven that many problems are <em>NP</em>-complete. Among them: Subset Sum, Knapsack, TSP, SAT, and many many more. And since for any problem A in <em>NP </em>we have A ≤ Subset Sum and we have just shown that Subset Sum ≤ Partition, it follows that also A ≤ Partition for each A in <em>NP</em>, hence Partition is also <em>NP</em>-hard (and even <em>NP</em>-complete).</p>
+<h2>Conclusion</h2>
+<p>We have seen that sometimes, you can use algorithms for other use cases to solve your problems at hand. The only thing is that you have to transform the inputs and outputs, which is sometimes trivial, and sometimes extremely tricky.</p>
+<p>We have worked on an example where we solved Partition using Subset Sum and vice-versa. This example was quite easy since both problems are stated in kind of similar terms: you have to deal with an array of numbers.</p>
+<p>It gets really interesting when you have to show that a graph problem such as TSP can be reduced to a (Mixed) Integer Programming problem. Or reducing Subset Sum to a graph coloring problem such as 3-Coloring. Finding proofs like this requires a lot of creativity, but this also makes things really fun!</p>
+<p>And if you succeed, you can recycle old code pieces to solve your new problems, instead of coming up with a completely new algorithm. This saves you a lot of time, especially if you can rely on other people's reduction processes already developed.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/solve-problem-a-with-algorithms-for-problem-b-f7e1e4967d5b">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

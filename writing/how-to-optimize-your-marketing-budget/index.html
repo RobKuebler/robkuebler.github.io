@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Optimize Your Marketing Budget – Robert Kübler</title>
+  <meta name="description" content="It is Time to Reap The Fruits of Your Hard Marketing Mix Model Training!" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/how-to-optimize-your-marketing-budget-63707c18ba36" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Optimize Your Marketing Budget" />
+  <meta property="og:description" content="It is Time to Reap The Fruits of Your Hard Marketing Mix Model Training!" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/how-to-optimize-your-marketing-budget/" />
+  <meta property="article:published_time" content="2023-07-03" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">How to Optimize Your Marketing Budget</h1>
+      <p class="lead">It is Time to Reap The Fruits of Your Hard Marketing Mix Model Training!</p>
+      <p class="meta"><time datetime="2023-07-03">July 3, 2023</time> · 8 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Marketing Analytics</span><span class="tag tag--on-brand">Marketing Mix</span><span class="tag tag--on-brand">Marketing Mix Modeling</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/1-H0eCPGRI3DAmbrkV4Xf1nQ.jpg" alt="Image created with DALL-E." width="1024" height="753" loading="lazy"><figcaption>Image created with DALL-E.</figcaption></figure>
+<p>Marketing mix models are a powerful tool for understanding the impact of different marketing channels on sales. By building a marketing mix model, marketers can quantify the contribution of each channel to their overall sales, and then use this information to optimize their budget allocation.</p>
+<p>So far, I have written an entire series about <a href="https://kuebler.ai/list/marketing-mix-modeling-cc3268801754" rel="noopener"><strong>building</strong> marketing mix models</a>, yet I still owe you an article about how to use these models to optimize media spending. Today is your lucky day since in this article, I will show you just that!</p>
+<figure><img src="img/1-a6-FTdpphKtNWDJqRf3PYw.webp" alt="Image by the author." width="1777" height="1033" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>If you are new to marketing mix modeling, you can start with my introductory article:</p>
+<p><a href="https://towardsdatascience.com/introduction-to-marketing-mix-modeling-in-python-d0dd81f4e794" rel="noopener">Introduction to Marketing Mix Modeling in Python</a></p>
+<h2>Prerequisites</h2>
+<p>Before we can optimize something, we have to build a model first. We will do it very quickly, so we can get to the main section of this article as soon as possible.</p>
+<h3>The Data</h3>
+<p>First, let us load some data. I will use the same dataset as in my old articles.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> cross_val_score, TimeSeriesSplit
+
+data = pd.read_csv(
+    <span class="hljs-string">&#x27;https://raw.githubusercontent.com/Garve/datasets/4576d323bf2b66c906d5130d686245ad205505cf/mmm.csv&#x27;</span>,
+    parse_dates=[<span class="hljs-string">&#x27;Date&#x27;</span>],
+    index_col=<span class="hljs-string">&#x27;Date&#x27;</span>
+)
+
+X = data.drop(columns=[<span class="hljs-string">&#x27;Sales&#x27;</span>])
+y = data[<span class="hljs-string">&#x27;Sales&#x27;</span>]</code></pre></div>
+<p>The dataset looks like this:</p>
+<figure><img src="img/0-bREiCEd7xb9QMjOi.webp" alt="Image by the author." width="386" height="452" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The logic behind this table is the following: imagine you work in a company that sells some product. You can see the weekly sales of this product in the column <strong>Sales</strong>. In order to boost these sales, you spend some money on advertising, in our example <strong>TV</strong>, <strong>Radio</strong>, and <strong>Banner </strong>advertising. We now want to model the sales using advertising spending and more <em>control variables</em>, such as weekday, month, product price, weather, …</p>
+<figure><img src="img/1-YeaGj9ix3QWOIe-BJlyJMQ.webp" alt="Image by the author." width="819" height="42" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>The Model</h3>
+<p>Building complex models such as XGBoost or deep neural networks are hard to interpret and optimize. We turn to a proven method that uses interpretable carryover and saturation effects to build a generalized additive model instead, <a href="https://towardsdatascience.com/a-small-python-library-for-marketing-mix-modeling-mamimo-100f31666e18" rel="noopener">as done here</a>:</p>
+<figure><img src="img/0-PGVau2Y5dvWhXw1Z.webp" alt="Image by the author." width="875" height="486" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The carryover and saturation blocks are intuitive feature transformations:</p>
+<ul><li>The <strong>carryover </strong>models that a media spending at time <em>t</em> might still influence the sales at times<em> t </em>+ 1, <em>t </em>+ 2, …, or the other way around, that sales that were observed at time <em>t</em> are also influenced by the spending at time <em>t - </em>1, <em>t </em>- 2, …</li><li>The <strong>saturation </strong>models diminishing rates of return, e.g., increasing your spending in a channel from 0 € to 100,000 € has a big impact, but changing it from 1,000,000,000 to 1,000,100,000 does not anymore.</li></ul>
+<blockquote><strong><em>Note:</em></strong><em> In the graphic, the control variables are omitted. This is fine because we do not need them for optimization anyway — we cannot change them anyway like the money we put into our media channels. The only control variable that we </em><strong><em>can </em></strong><em>change is the price, but we assume that it is constant here, and that we only really want to optimize our media expenditures.</em></blockquote>
+<p>So, the model has the form</p>
+<figure><img src="img/1-c4I5MaPCYKOcP8c02nOQ9Q.webp" alt="Image by the author." width="842" height="78" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>for some yet-to-be-defined functions <strong>sat</strong>uration and <strong>car</strong>ryover. As an example, let us assume that</p>
+<figure><img src="img/1-mum2Lhfm_g_qqmlkxZktxg.webp" alt="Image by the author." width="671" height="92" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>and</p>
+<figure><img src="img/1-zClWe_siJdznzfts0qsHIA.webp" alt="Image by the author." width="257" height="37" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p><em>β</em> is the saturation coefficient, <em>λ</em> the carryover strength, and <em>ℓ</em> the carryover length.</p>
+<p>We can learn these parameters by treating them as hyperparameters, or by employing Bayesian methods and treating them as normal, learnable parameters. We have seen in detail how to get these parameters in all of my last articles about marketing mix modeling, so I will not go further into this topic.</p>
+<p>Instead, let us assume that we have the numbers now, and we want to use them to create an optimized media budget allocation plan.</p>
+<h2>Optimizing The Media Budget</h2>
+<p>Let us assume that our previous marketing mix modeling attempts left us with the following parameters:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>N = <span class="hljs-number">200</span> <span class="hljs-comment"># number of observations</span>
+
+
+<span class="hljs-comment"># previous marketing mix modeling has given us these parameters</span>
+tv_coef = <span class="hljs-number">10000</span>       <span class="hljs-comment"># α</span>
+tv_lags = <span class="hljs-number">4</span>           <span class="hljs-comment"># ℓ</span>
+tv_carryover = <span class="hljs-number">0.5</span>    <span class="hljs-comment"># λ</span>
+tv_saturation = <span class="hljs-number">0.002</span> <span class="hljs-comment"># β</span>
+
+radio_coef = <span class="hljs-number">8000</span>
+radio_lags = <span class="hljs-number">2</span>
+radio_carryover = <span class="hljs-number">0.2</span>
+radio_saturation = <span class="hljs-number">0.0001</span>
+
+banners_coef = <span class="hljs-number">14000</span>
+banners_lags = <span class="hljs-number">0</span>
+banners_carryover = <span class="hljs-number">0.2</span>
+banners_saturation = <span class="hljs-number">0.001</span></code></pre></div>
+<p>We will now rebuild the marketing mix model in Python using numpy.</p>
+<blockquote>But why? We have build a model using scikit-learn or PyMC already! Can’t we reuse these?</blockquote>
+<p>Good question! We <em>could </em>use our pre-trained model and hand it over to a general-purpose optimization algorithm that tries to find media spend inputs that maximize sales. However, this is called <strong>black-box optimization</strong>, and it has the problem that it likes to get stuck in local optima instead of finding a global optimum.</p>
+<p>Another problem with black-box optimization is that the algorithms typically have various parameters that you have to play around with to find a good (but maybe not optimal) solution. That’s why some people say that this kind of optimization is more an art than it is science.</p>
+<h3>Convexity to The Rescue</h3>
+<p>If we can formulate our problem as a <strong>convex optimization problem</strong>, we can solve it using libraries such as <a href="https://www.cvxpy.org/" rel="noopener">cvxpy</a> that are <strong>guaranteed </strong>to find the best media budget allocation. I used this library <a href="https://medium.com/towards-data-science/introduction-to-linear-programming-b6647d20d5f6" rel="noopener">here</a> already to solve another optimization problem.</p>
+<p>In order to use a convex optimization method, our model has to be convex <strong>or concave</strong>, meaning that putting a minus sign in front of the model makes it convex.</p>
+<figure><img src="img/1-EItHlEBkmVi9VVzDjVuqyg.webp" alt="Image by the author." width="1133" height="553" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>For example, if our model is <em>y</em> = <em>x</em>², it would be a concave function that is easy to minimize. <em>y</em> = 100 - <em>x</em>² would be a concave model that is easy to maximize.</p>
+<p>I will not go into detail any further; just know that <strong>our model is in fact a concave function</strong>! In a model carryover-saturation model that we created, it is sufficient that the second derivative of the saturation function is negative, then the model is concave.</p>
+<figure><img src="img/1-eGFba-HvMuQnHDgCayHWNw.webp" alt="Image by the author." width="413" height="69" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>However, if we use other saturation functions such as Adbudg or other typical S-shaped functions, they might neither be concave nor convex, which makes it more difficult to optimize them.</p>
+<figure><img src="img/1-HATp_OTnDAyc9k943gFfDg.webp" alt="Image by the author." width="665" height="604" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Ok, enough of the theory. Just remember for now that our model is concave, which is great since then we can find a global optimum, i.e. a budget allocation that yields the maximum sales.</p>
+<h3>Reimplementing Our Model in Numpy</h3>
+<p>First, let us define some matrices that take care of the carryover effect.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+tv_carryover_matrix = <span class="hljs-built_in">sum</span>([np.diag(tv_carryover**i*np.ones(N-i), k=-i) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(tv_lags)])
+radio_carryover_matrix = <span class="hljs-built_in">sum</span>([np.diag(radio_carryover**i*np.ones(N-i), k=-i) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(radio_lags)])
+banners_carryover_matrix = np.eye(N)</code></pre></div>
+<p>I know that this is hard to grasp, so let’s take a look at one of these matrices.</p>
+<figure><img src="img/1-5wgD-ZGfxfG_EHTqECT9Kw.webp" alt="Image by the author." width="518" height="229" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This implements a carryover with a strength of 0.2 and a length of 1. You can see this if you multiply this matrix with a spending vector.</p>
+<figure><img src="img/1-Kq44Hm4WGni6IOI4RzU0rQ.webp" alt="Image by the author." width="2013" height="768" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>With this out of the way, let us continue with the saturation. This is only a simple formula involving <code>exp</code> , so no problem.</p>
+<p>We can write:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>sales = (
+    tv_coef * np.<span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> - np.exp(-tv_saturation * tv_carryover_matrix @ data[<span class="hljs-string">&quot;TV&quot;</span>])) 
+    + radio_coef * np.<span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> - np.exp(-radio_saturation * radio_carryover_matrix @ data[<span class="hljs-string">&quot;Radio&quot;</span>])) 
+    + banners_coef * np.<span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> - np.exp(-banners_saturation * banners_carryover_matrix @ data[<span class="hljs-string">&quot;Banners&quot;</span>]))
+)</code></pre></div>
+<p>This gives us the sum of the sales<strong> that come from our marketing efforts </strong>since we ignore the control variables here.<strong> </strong>The number is 3,584,648.73 €, and we want to increase it now by changing our media spendings! Spoiler: it turns out that we can <strong>increase this number by about 1.5 million to 5,054,070.21 €.</strong> Wow! Not bad for just juggling some numbers.</p>
+<figure><img src="img/1-a6-FTdpphKtNWDJqRf3PYw.webp" alt="Image by the author." width="1777" height="1033" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>About the result</h3>
+<p>You can also see an interesting pattern here.</p>
+<blockquote>It seems that spending your budget equally is your best bet.</blockquote>
+<p>Only the first period’s spend is a bit higher, but then it kind of balances out. That is because of how our model works: In the first period, there is no adstock yet, so we have to invest a bit more to get our sales rolling. Starting from the second period, we only have to put so much into the model to keep the adstock high, but not too high because of the saturation. In the last period, the adstock does not matter anymore since time ends there, as far as the model is concerned. That’s why the optimized budget there is lower.</p>
+<h3>Reimplementing Our Model in CVXPY</h3>
+<p>Alright, now we are ready to get to that optimal solution using cvxpy. First, we define the variables, in our case one for each channel and each timestep so 3*<em>N</em> = 3*200 = 600 variables in total.</p>
+<p>Without anything else, the optimum would be setting all variables to infinity, so we need some constraints. The variables should all be</p>
+<ol><li>non-negative, and</li><li>we want the sum of all of these 600 variables to be smaller or equal to what we have spent historically.</li></ol>
+<p>Then, we want to optimize the model the model that we have implemented using numpy functions, but using their cvxpy equivalent instead, which typically means writing <code>cp</code> instead of <code>np</code> . We can even reuse the carryover matrix from before!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> cvxpy <span class="hljs-keyword">as</span> cp
+
+original_total_spends = data[[<span class="hljs-string">&quot;TV&quot;</span>, <span class="hljs-string">&quot;Radio&quot;</span>, <span class="hljs-string">&quot;Banners&quot;</span>]].<span class="hljs-built_in">sum</span>().<span class="hljs-built_in">sum</span>()
+
+<span class="hljs-comment"># declaring variables to be optimized, N=200 per channel</span>
+tv = cp.Variable(N)
+radio = cp.Variable(N)
+banners = cp.Variable(N)
+
+<span class="hljs-comment"># the constraints, positive spends and a bounded total budget</span>
+constraints = [
+    tv &gt;= <span class="hljs-number">0</span>,
+    radio &gt;= <span class="hljs-number">0</span>,
+    banners &gt;= <span class="hljs-number">0</span>,
+    cp.<span class="hljs-built_in">sum</span>(tv + radio + banners) &lt;= original_total_spends,
+]
+
+<span class="hljs-comment"># cvxpy formulation, the model looks like the numpy version</span>
+problem = cp.Problem(
+    cp.Maximize(
+        tv_coef * cp.<span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> - cp.exp(-tv_saturation * tv_carryover_matrix @ tv)) \
+        + radio_coef * cp.<span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> - cp.exp(-radio_saturation * radio_carryover_matrix @ radio)) \
+        + banners_coef * cp.<span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> - cp.exp(-banners_saturation * banners_carryover_matrix @ banners))
+    ), <span class="hljs-comment"># like the numpy model, sum of all sales</span>
+    constraints
+)</code></pre></div>
+<p>We can now solve this maximization problem in <strong>very short time</strong> via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>problem.solve()
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># 5054070.207463957</span></code></pre></div>
+<p>Nice! We can get the optimal budget via <code>tv.value, radio.value, banners.value</code> . You can see that the spends are kind of constant for each week in each channel, which is maybe not as interesting as expected. But optimal is optimal, so we will take it.</p>
+<blockquote>We could have gotten 5 million instead of 3.6 million in the past. While this is nice to know, it is worthless now and might just upset the business. However, we can use this logic now to optimize future marketing spends as well, of course!</blockquote>
+<h3>Further Constraints</h3>
+<p>That’s it, now you have a basic budget optimization tool! And the good part is that you can model even more constraints that might come from the business. As an example, the business might say that the total radio spends are quite high:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">sum</span>(radio.value)
+
+<span class="hljs-comment"># Output: </span>
+<span class="hljs-comment"># 524290.3686626207 (= 524,290.37 €)</span></code></pre></div>
+<p>The business wants it to be less than 300,000 €, for strategic reasons that the model cannot know. Alright, no problem, let’s add it to the constraint set!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>constraints = [
+    tv &gt;= <span class="hljs-number">0</span>,
+    radio &gt;= <span class="hljs-number">0</span>,
+    banners &gt;= <span class="hljs-number">0</span>,
+    cp.<span class="hljs-built_in">sum</span>(tv + radio + banners) &lt;= original_total_spends,
+    cp.<span class="hljs-built_in">sum</span>(radio) &lt;= <span class="hljs-number">300000</span> <span class="hljs-comment"># new constraint</span>
+]</code></pre></div>
+<p>Easy as that. We can let the optimization run again and we end up with slightly reduced optimized sales of 4,990,178.80 €. But if we check the sum of the radio spends now</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">sum</span>(radio.value)
+
+<span class="hljs-comment"># Output: </span>
+<span class="hljs-comment"># 299999.9992275703</span></code></pre></div>
+<p>we can see that the business constraint was respected. And we can add even more constraints, such as</p>
+<ul><li>the sum of two channels should be smaller or greater than some number, or</li><li>in some weeks we don’t allow any media spending.</li></ul>
+<p>You only have to model it using some sums and equalities or inequalities.</p>
+<h2>Conclusion</h2>
+<p>In this article, we first recapped the formulas for marketing mix models. This was important because we needed to reimplement the models. Luckily, since our models are easy and interpretable, this was no problem at all.</p>
+<p>Our model had in fact another great property: it’s concave! In this case, the maximum value of sales is uniquely defined, and we could get to it via convex optimization. Optimizing non-convex or non-concave functions is difficult in general, and more of an art that involves tuning many hyperparameters, that’s why we didn’t go this route.</p>
+<p>As a grand finale, we optimized our media budget! It was about time. We have even seen how to incorporate more constraints into the model, such as that some channels need some minimum or maximum budget allocations. Using this approach, you can now optimize your future media budget allocation.</p>
+<p>Another optimization that we did not talk about is <strong>minimizing your media budget</strong> under the constraint that you want to make a certain minimal amount of sales, i.e. spending as little money as you can to still reach your goal. This is something you can also implement yourself easily! In contrast, before we have taken all of the money we have and made as many sales as possible.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/how-to-optimize-your-marketing-budget-63707c18ba36">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

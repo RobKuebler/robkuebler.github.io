@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayesian Marketing Mix Modeling in Python via PyMC – Robert Kübler</title>
+  <meta name="description" content="Estimate the saturation, carryover, and other parameters all at once, including their uncertainty" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/bayesian-marketing-mix-modeling-in-python-via-pymc3-7b2071f6001a" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Bayesian Marketing Mix Modeling in Python via PyMC" />
+  <meta property="og:description" content="Estimate the saturation, carryover, and other parameters all at once, including their uncertainty" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/bayesian-marketing-mix-modeling-in-python-via-pymc/" />
+  <meta property="article:published_time" content="2021-12-30" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Bayesian Marketing Mix Modeling in Python via PyMC</h1>
+      <p class="lead">Estimate the saturation, carryover, and other parameters all at once, including their uncertainty</p>
+      <p class="meta"><time datetime="2021-12-30">December 30, 2021</time> · 8 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Marketing Mix Modeling</span><span class="tag tag--on-brand">Bayesian Statistics</span><span class="tag tag--on-brand">Hands On Tutorials</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-UfuHo5-H1cFNEKrN.webp" alt="Photo by Greg Rakozy on Unsplash" width="5616" height="3744" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@grakozy?utm_source=medium&amp;utm_medium=referral" rel="noopener">Greg Rakozy</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>In</span> this article, I want to combine two concepts discussed in earlier posts: <strong>Bayesian modeling</strong> and <strong>marketing mix modeling</strong>. Since the chances are high that you are unfamiliar with both topics, let me give you a quick introduction and further readings. I will</p>
+<ol><li>motivate what marketing mix modeling is,</li><li>what Bayesian modeling is, and</li><li>why it makes sense to combine both.</li></ol>
+<p>Then, I will show you how to do it in practice using <a href="https://docs.pymc.io/en/v3/" rel="noopener">PyMC</a>.</p>
+<h2><strong>Preliminaries</strong></h2>
+<p>If you are an eager reader of my articles (<em>thank you!</em>), you can skip a few sections to get right to the code. Otherwise, please just continue reading.</p>
+<h3>Marketing Mix Modeling</h3>
+<p>A fundamental problem for every business is to decide on which <em>channels</em> to spend the marketing budget on. You could spend 1,000€ on TV ads, 2,000€ on radio ads, and 3,000€ on web banners each day, just going with your gut feeling. But is this any good?</p>
+<p>Maybe the web banner channel is <em>saturated</em> already, and spending only 1,500€ there is just as good as 3,000€. Then you could save 1,500€, or put them into other, better-performing channels for more sales.</p>
+<p>Or maybe some channel even has a <em>negative ROI</em> — for each Euro you spend there on ads, you get less than one Euro back in return. We should definitely not waste too much money on such a channel, at least if it is not strategically important from a business perspective.</p>
+<p>To answer questions like this, you must understand how the different <strong>media spendings</strong> (TV, radio, …) <strong>impact your sales</strong> or other KPIs of interest.</p>
+<p>In marketing mix modeling, you start with a dataset of media spendings. It usually gets extended with some <em>control variables</em>, i.e., further information about anything that might impact the target KPI, such as holidays, the weather, soccer championships, lockdowns, the price of a product, and many more. To keep it concise, we will omit the control variables here. Then, of course, you need a KPI you want to predict. This is often sales, the number of new customers, and such. So, a typical dataset might look like this:</p>
+<figure><img src="img/0-E5QuCUgvMgZGRUUB.webp" alt="Image by the author." width="386" height="452" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In my older articles, I describe the motivation and how to conduct marketing mix modeling in more detail. In order to understand the rest of this article, please check them both out here:</p>
+<p><a href="https://towardsdatascience.com/introduction-to-marketing-mix-modeling-in-python-d0dd81f4e794" rel="noopener">Introduction to Marketing Mix Modeling in Python</a></p>
+<p><a href="https://towardsdatascience.com/an-upgraded-marketing-mix-modeling-in-python-5ebb3bddc1b6" rel="noopener">An Upgraded Marketing Mix Modeling in Python</a></p>
+<h3>Bayesian Modeling</h3>
+<p>Many estimators and models stem from a <em>maximum likelihood</em> approach. As an example, imagine that you want to estimate the probability <em>p</em> of a coin showing heads. You <strong>flip it 10 times</strong> and see <strong>8 heads</strong>; what do you conclude? A natural estimate for the probability is then <em>p</em> = 8 / 10 = 80%, which also happens to be the maximum likelihood estimate. You could also calculate a confidence interval to see if this estimate is reliable, but we want to take another path.</p>
+<p>Imagine that we want to incorporate some <strong>prior knowledge</strong> about the probability <em>p</em>. If you have drawn the coin randomly from your wallet, for example, there is no reason to think that the coin is biased, so <em>p</em> should not be too far away from 50%, assuming that you are not a magician.</p>
+<p>With Bayesian modeling, you can incorporate this prior knowledge to end up with a <em>density</em> estimate of <em>p</em>, i.e., not a single value but an entire distribution. This distribution will likely peak between the maximum likelihood estimate and the prior, maybe 65%.</p>
+<figure><img src="img/1-fS5FcPCTNew2u41aTn9EKA.webp" alt="The mode of the red curve is the maximum likelihood estimate. Image by the author." width="1037" height="520" loading="lazy"><figcaption>The mode of the red curve is the maximum likelihood estimate. Image by the author.</figcaption></figure>
+<p>All in all, Bayesian modeling is about finding a <strong>trade-off</strong> between <strong>prior knowledge</strong> and <strong>observed data</strong>. In the picture above, this means the following: without any data, we start off with the blue curve. This is just a belief, a gut feeling. Then, we observe data that tells us to move the blue curve more toward the red one. We end up with the yellow hybrid curve depicting the so-called <em>posterior</em> distribution.</p>
+<p>You can read more about the motivation here:</p>
+<p><a href="https://towardsdatascience.com/a-gentle-introduction-to-bayesian-inference-6a7552e313cb" rel="noopener">A gentle Introduction to Bayesian Inference</a></p>
+<p>Now, understanding the theory is good, but we also have to be able to apply it to get things done. Usually, I use the awesome Python library <a href="https://docs.pymc.io/en/v3/" rel="noopener">PyMC</a> for Bayesian modeling. You can see it in action here:</p>
+<p><a href="https://towardsdatascience.com/bayesian-linear-regression-in-python-via-pymc3-ab8c2c498211" rel="noopener">Bayesian Linear Regression in Python via PyMC3</a></p>
+<h3>Why Marketing Mix Modeling with Bayes?</h3>
+<p>You can define marketing mix models with a lot of hyperparameters:</p>
+<ul><li>the saturation</li><li>the carryover strength</li><li>the carryover length</li><li>…</li></ul>
+<p>Then, you can use a hyperparameter optimization method to find the optimal combination. I have done that in my other article about marketing mix modeling, <a href="https://towardsdatascience.com/an-upgraded-marketing-mix-modeling-in-python-5ebb3bddc1b6" rel="noopener"><strong>An Upgraded Marketing Mix Modeling in Python</strong></a><strong>.</strong></p>
+<p>This approach works fine, but there is a thing about it that I don’t like:</p>
+<blockquote>The hyperparameter estimates are often unstable.</blockquote>
+<p><strong>This means that entirely different sets of hyperparameters might yield equally good models.</strong> There might be</p>
+<ul><li><strong>Model A,</strong> with a TV carryover strength of 0.4 and a TV saturation of 0.8, and</li><li><strong>Model B,</strong> with a TV carryover strength of 0.9 and a TV saturation of 0.5,</li></ul>
+<p>both having the same <em>r</em>² or MAPE on the test set. From a prediction standpoint, both models are interchangeable <strong>if you stay within the marketing spend boundaries you have seen so far.</strong></p>
+<p>However, extrapolating using Model A differs entirely from extrapolating with Model B. This is a rather unsatisfying and troublesome behavior because extrapolation is <strong>the</strong> thing to do when optimizing the media budget. If you used to spend 0€ to 1,000€ per day on TV ads historically so far, for the optimization, you have to know what happens when you spend 5,000€ or even 10,000€ as well.</p>
+<blockquote>You need a model with excellent extrapolation capabilities.</blockquote>
+<p>And usually, you have to choose between more than only two models. In this case, you can proceed in at least two ways:</p>
+<ul><li>You can pick the first model you create because you are not even aware of the problem. This approach is straightforward but dangerous.</li><li>You can pick a model that <em>seems right</em> to you, some domain experts, or the stakeholders. For some people, this is okay, but I prefer not baking the output expectations into the model because of the following question:</li></ul>
+<blockquote><strong>If somebody already knows the answer, why would I even build a model replicating that answer?</strong></blockquote>
+<p>There might be ways to do something reasonable from here as well but I want to show you how to circumvent this problem using Bayesian modeling now.</p>
+<h2>Modeling Start!</h2>
+<p>First, let us grab our dataset.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+data = pd.read_csv(
+  <span class="hljs-string">&#x27;https://raw.githubusercontent.com/Garve/datasets/4576d323bf2b66c906d5130d686245ad205505cf/mmm.csv&#x27;</span>,
+  parse_dates=[<span class="hljs-string">&#x27;Date&#x27;</span>],
+  index_col=<span class="hljs-string">&#x27;Date&#x27;</span>
+)
+
+X = data.drop(columns=[<span class="hljs-string">&#x27;Sales&#x27;</span>])
+y = data[<span class="hljs-string">&#x27;Sales&#x27;</span>]</code></pre></div>
+<p>Then, we must define the saturation and carryover functionality, similar to the last article. In the PyMC language, it might look like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pytensor.tensor <span class="hljs-keyword">as</span> pt
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">saturate</span>(<span class="hljs-params">x, a</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> - pt.exp(-a*x)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">carryover</span>(<span class="hljs-params">x, strength, length=<span class="hljs-number">21</span></span>):
+    w = pt.as_tensor_variable(
+        [pt.power(strength, i) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(length)]
+    )
+    
+    x_lags = pt.stack(
+        [pt.concatenate([
+            pt.zeros(i),
+            x[:x.shape[<span class="hljs-number">0</span>]-i]
+        ]) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(length)]
+    )
+    
+    <span class="hljs-keyword">return</span> pt.dot(w, x_lags)</code></pre></div>
+<p>The saturation function should be easy to grasp. The carryover, however, is a bit of work. Basically, you can express the carryover transformation as a matrix-vector multiplication. You just have to assemble the matrix <code>x_lags</code> and the vector <code>w</code> first. As an example, we can transform the input vector <em>x</em> = (<em>x</em>₁, <em>x</em>₂, <em>x</em>₃, <em>x</em>₄) with a carryover length of 3 via</p>
+<figure><img src="img/1-tXz2SLN6EQ9sLB8mGGsJOA.webp" alt="Image by the author." width="3063" height="299" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The <code>carryover</code> function in the code above does exactly this. If we have these functions, we can finally start modeling.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pymc <span class="hljs-keyword">as</span> pm
+
+
+<span class="hljs-keyword">with</span> pm.Model() <span class="hljs-keyword">as</span> mmm:
+    channel_contributions = []
+    
+    <span class="hljs-keyword">for</span> channel <span class="hljs-keyword">in</span> X.columns:
+        coef = pm.Exponential(<span class="hljs-string">f&#x27;coef_<span class="hljs-subst">{channel}</span>&#x27;</span>, lam=<span class="hljs-number">0.0001</span>)
+        sat = pm.Exponential(<span class="hljs-string">f&#x27;sat_<span class="hljs-subst">{channel}</span>&#x27;</span>, lam=<span class="hljs-number">1</span>)
+        car = pm.Beta(<span class="hljs-string">f&#x27;car_<span class="hljs-subst">{channel}</span>&#x27;</span>, alpha=<span class="hljs-number">2</span>, beta=<span class="hljs-number">2</span>)
+        
+        channel_data = X[channel].values
+        channel_contribution = pm.Deterministic(
+            <span class="hljs-string">f&#x27;contribution_<span class="hljs-subst">{channel}</span>&#x27;</span>,
+            coef * saturate(
+                carryover(
+                    channel_data,
+                    car
+                ),
+                sat
+            )
+        )
+        
+        channel_contributions.append(channel_contribution)
+        
+    base = pm.Exponential(<span class="hljs-string">&#x27;base&#x27;</span>, lam=<span class="hljs-number">0.0001</span>)
+    noise = pm.Exponential(<span class="hljs-string">&#x27;noise&#x27;</span>, lam=<span class="hljs-number">0.0001</span>)
+    
+    sales = pm.Normal(
+        <span class="hljs-string">&#x27;sales&#x27;</span>,
+        mu=<span class="hljs-built_in">sum</span>(channel_contributions) + base,
+        sigma=noise,
+        observed=y
+    )
+    
+    trace = pm.sample(tune=<span class="hljs-number">3000</span>)</code></pre></div>
+<p>All parameters (no hyperparameters anymore!) are defined via <code>parameter = pm. …</code>: the regression coefficients <code>coef</code>, saturation strength <code>sat</code>, carryover strength <code>car</code>, the baseline <code>base</code>, and the noise <code>noise</code>.</p>
+<blockquote>Note that I did not take the carryover length into account; I instead set it to 21. This is because I could not yet figure out how to create matrices and vectors in the <code>carryover</code> function with variable dimensions in PyMC. But usually, I would use a Poisson random variable for the carryover length. Leave me a note if you know how to do this properly! <em>😉 </em>Maybe it is also a good time to give pyro a chance, another probabilistic programming language like PyMC.</blockquote>
+<h3>Analysis of the Model Output</h3>
+<p>Afterward, we can look at the usual pictures. Let us start with the posterior distributions. Executing</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> arviz <span class="hljs-keyword">as</span> az
+
+az.plot_posterior(
+    trace,
+    var_names=[<span class="hljs-string">&#x27;~contribution&#x27;</span>],
+    filter_vars=<span class="hljs-string">&#x27;like&#x27;</span>
+)</code></pre></div>
+<p>yields</p>
+<figure><img src="img/1-z3dp_HTUYH8Gxi8T8ndaig.webp" alt="Image by the author." width="1498" height="1333" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Here, you can see the posteriors for all parameters. They all have a nice <em>unimodal</em> (=one peak) shape. You can also explore how pairs of variables behave together via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>az.plot_pair(
+    trace,
+    var_names=[<span class="hljs-string">&#x27;coef_TV&#x27;</span>, <span class="hljs-string">&#x27;sat_TV&#x27;</span>],
+    marginals=<span class="hljs-literal">True</span>
+)</code></pre></div>
+<figure><img src="img/1-eGYJbGF5oIRcPwIS0as8Kg.webp" alt="Image by the author." width="471" height="285" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Here you can see that the saturation strength and the regression coefficient as not independent but negatively correlated: the higher the coefficient, the lower the saturation parameter tends to be. This makes sense because a higher coefficient can compensate for a slower increasing saturation curve (=lower <code>sat_TV</code>) and vice versa.</p>
+<p>Let us look at another one:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>az.plot_pair(
+    trace,
+    var_names=[<span class="hljs-string">&#x27;car_TV&#x27;</span>, <span class="hljs-string">&#x27;sat_TV&#x27;</span>],
+    marginals=<span class="hljs-literal">True</span>
+)</code></pre></div>
+<figure><img src="img/1-zN_CfeCSQVzTBmKHf0Aa1w.webp" alt="Image by the author." width="471" height="285" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p><strong>Here, we can see why hyperparameter optimization might have problems. Every dot in this picture is a potential model that you could find with a hyperparameter optimization.</strong></p>
+<p>For a truly unique best model, we would rather see a point cloud tightly concentrated around a single point (car_TV_true, sat_TV_true). Here, however, we see that the TV carryover strength can have reasonable values between 0.4 and 0.5, depending on the saturation parameter.</p>
+<p>We should also check if the model is any good before we jump to conclusions. Executing</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+
+<span class="hljs-keyword">with</span> mmm:
+    posterior = pm.sample_posterior_predictive(trace)
+
+means = posterior.posterior_predictive[<span class="hljs-string">&#x27;sales&#x27;</span>].mean(dim=[<span class="hljs-string">&#x27;chain&#x27;</span>, <span class="hljs-string">&#x27;draw&#x27;</span>])
+stds = posterior.posterior_predictive[<span class="hljs-string">&#x27;sales&#x27;</span>].std(dim=[<span class="hljs-string">&#x27;chain&#x27;</span>, <span class="hljs-string">&#x27;draw&#x27;</span>])
+
+plt.figure(figsize=(<span class="hljs-number">20</span>, <span class="hljs-number">8</span>))
+plt.plot(y.values, linewidth=<span class="hljs-number">2</span>, c=<span class="hljs-string">&#x27;r&#x27;</span>, label=<span class="hljs-string">&#x27;Observations&#x27;</span>)
+plt.plot(means, linewidth=<span class="hljs-number">1</span>, c=<span class="hljs-string">&#x27;b&#x27;</span>, label=<span class="hljs-string">&#x27;Mean prediction&#x27;</span>)
+plt.fill_between(np.arange(<span class="hljs-built_in">len</span>(y)), means - <span class="hljs-number">2</span>*stds, means + <span class="hljs-number">2</span>*stds, alpha=<span class="hljs-number">0.33</span>)
+plt.legend()</code></pre></div>
+<p>gives us</p>
+<figure><img src="img/1-IhIhkpvfSytKmQV4mZUT7Q.webp" alt="Image by the author." width="1315" height="498" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>so it looks like the model picked up something useful. I will not go into detail about how to evaluate the model’s performance any further here; we can do this in the future.</p>
+<h3>Channel Contributions</h3>
+<p>We have dealt with distributions so far, but for our favorite channel contributions picture, let us take the means to end up with a single value again. Since we introduced some channel contribution variables in the PyMC code, we can easily extract them now using a short <code>compute_mean</code> function.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>channels = [<span class="hljs-string">&#x27;Banners&#x27;</span>, <span class="hljs-string">&#x27;Radio&#x27;</span>, <span class="hljs-string">&#x27;TV&#x27;</span>]
+unadj_contributions = pd.DataFrame(
+    {<span class="hljs-string">&#x27;Base&#x27;</span>: trace.posterior[<span class="hljs-string">&#x27;base&#x27;</span>].mean().values},
+    index=X.index
+)
+
+<span class="hljs-keyword">for</span> channel <span class="hljs-keyword">in</span> channels:
+    unadj_contributions[channel] = trace.posterior[<span class="hljs-string">f&#x27;contribution_<span class="hljs-subst">{channel}</span>&#x27;</span>].mean(dim=[<span class="hljs-string">&#x27;chain&#x27;</span>, <span class="hljs-string">&#x27;draw&#x27;</span>]).values
+
+adj_contributions = (unadj_contributions
+                     .div(unadj_contributions.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">1</span>), axis=<span class="hljs-number">0</span>)
+                     .mul(y, axis=<span class="hljs-number">0</span>)
+                    )
+
+ax = (adj_contributions
+      .plot.area(
+          figsize=(<span class="hljs-number">16</span>, <span class="hljs-number">10</span>),
+          linewidth=<span class="hljs-number">1</span>,
+          title=<span class="hljs-string">&#x27;Predicted Sales and Breakdown&#x27;</span>,
+          ylabel=<span class="hljs-string">&#x27;Sales&#x27;</span>,
+          xlabel=<span class="hljs-string">&#x27;Date&#x27;</span>
+      )
+     )
+    
+handles, labels = ax.get_legend_handles_labels()
+ax.legend(
+    handles[::-<span class="hljs-number">1</span>], labels[::-<span class="hljs-number">1</span>],
+    title=<span class="hljs-string">&#x27;Channels&#x27;</span>, loc=<span class="hljs-string">&quot;center left&quot;</span>,
+    bbox_to_anchor=(<span class="hljs-number">1.01</span>, <span class="hljs-number">0.5</span>)
+)</code></pre></div>
+<figure><img src="img/1-9yglwM-fDwSX_P6I0pwgGg.webp" alt="Image by the author." width="1211" height="674" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Looks good!</p>
+<h2>Summary and Outlook</h2>
+<p>In this article, we have discussed that marketing mix modeling using a maximum likelihood approach can be difficult because of the hyperparameters estimation. There might be many models that perform well on the test set but have completely different extrapolation behavior — the (hyper)parameters are pretty unstable.</p>
+<p>However, proper extrapolation is the key to optimization. Therefore, we have designed a basic marketing mix model with saturation and carryover effects in the Bayesian setting. This proved helpful because it estimates all the parameters simultaneously, giving us more stable estimates.</p>
+<p>We then implemented it using PyMC and created a nice contributions chart again to see how much the channel spendings contributed to the sales.</p>
+<h3>Model Extensions</h3>
+<p>We could now take the Bayesian model we created and extend it even further. For example, we can incorporate changing parameters over time. This can be useful if the TV carryover strength started at 0.8 two years ago but slowly declined to 0.5 over time, which is an example of <em>concept drift</em>. We can easily model this using <strong>Gaussian random walks</strong>,<strong> </strong>as shown in my other article about rolling regression:</p>
+<p><a href="https://towardsdatascience.com/rockin-rolling-regression-in-python-via-pymc3-e4722b6118cd" rel="noopener">Rockin‘ Rolling Regression in Python via PyMC3</a></p>
+<p>In the same way, we can model changing baselines. So far, we have treated the baseline as a single number fixed over the whole training period. But it may have also increased over time because of our strategic advertising efforts. This is hard to figure out using our old maximum likelihood models with hyperparameter optimization.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/bayesian-marketing-mix-modeling-in-python-via-pymc3-7b2071f6001a">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

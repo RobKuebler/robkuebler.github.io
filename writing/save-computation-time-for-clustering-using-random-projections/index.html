@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save Computation Time for Clustering using Random Projections – Robert Kübler</title>
+  <meta name="description" content="An easy way to speed up algorithms such as the k-means clustering" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/save-computation-time-for-clustering-using-random-projections-bf8441486b29" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Save Computation Time for Clustering using Random Projections" />
+  <meta property="og:description" content="An easy way to speed up algorithms such as the k-means clustering" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/save-computation-time-for-clustering-using-random-projections/" />
+  <meta property="article:published_time" content="2020-01-22" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Save Computation Time for Clustering using Random Projections</h1>
+      <p class="lead">An easy way to speed up algorithms such as the k-means clustering</p>
+      <p class="meta"><time datetime="2020-01-22">January 22, 2020</time> · 7 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">K Means Clustering</span><span class="tag tag--on-brand">Random Projection</span><span class="tag tag--on-brand">Efficiency</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-RPirYUPnKzzOgnYX.webp" alt="Photo by Mel Poole on Unsplash" width="6016" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@melipoole?utm_source=medium&amp;utm_medium=referral" rel="noopener">Mel Poole</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>F</span>rom time to time, you have to deal with datasets with a large number of features. Often, this is a good thing since the more features we can utilize, the more accurate the predictions of our classification and regression models are, at least if the features are useful in some way.</p>
+<p>But having too many features at times when we do not necessarily need them can cause a lot of problems: one of them being the famous <a href="https://en.wikipedia.org/wiki/Curse_of_dimensionality" rel="noopener">Curse of Dimensionality</a> and another one simply being the <strong>increased computational cost</strong> of any algorithm dealing with this high-dimensional data. We can come across extremely high-dimensional data when dealing with text document data, for example, where the number of features can be of the size of the complete vocabulary used or when dealing with a dataset with a lot of one-hot encoded categorical variables.</p>
+<p>In this article, I want to show you how to speed up algorithms using random projections, using the <a href="https://en.wikipedia.org/wiki/K-means_clustering" rel="noopener"><em>k</em>-means clustering</a> algorithm as an example.</p>
+<h2>Clustering</h2>
+<p>Let us first see what clustering means before we go any further.</p>
+<h3>Objective</h3>
+<p>Informally, clustering algorithms are supposed to do the following:</p>
+<blockquote>Given a bunch of unlabeled data, group them together in a meaningful way.</blockquote>
+<p>In the case of two features, it can look like this:</p>
+<figure><img src="img/1-sTAP9ZhdSaxFxky4Kx_knQ.webp" alt="The given data. We can see three clusters of points here." width="705" height="482" loading="lazy"><figcaption>The given data. We can see three clusters of points here.</figcaption></figure>
+<p>After applying any reasonable clustering algorithm, the output should look like this:</p>
+<figure><img src="img/1-81Ij-n7f194phMOIQtjy8w.webp" alt="The result of the clustering. The three clusters each got a different color (label)." width="705" height="482" loading="lazy"><figcaption>The result of the clustering. The three clusters each got a different color (label).</figcaption></figure>
+<p>One special algorithm to achieve this outcome is <em>k</em>-means clustering.</p>
+<h3>k-Means Clustering</h3>
+<p>There are enough great resources explaining the <em>k</em>-means clustering in great detail, therefore I omit to describe what the algorithm is doing here. If you do not know the algorithm yet, watch this short video:</p>
+<p><a href="https://www.youtube.com/watch?v=4b5d3muPQmA" rel="noopener">Watch the video on YouTube</a></p>
+<p>One of the main drawbacks of this algorithm is that you have to know the number of clusters <strong>beforehand</strong>, as it is a hyperparameter of the algorithm. Usually, you can find the best number of clusters by testing a few numbers and picking the <em>best</em> among them.</p>
+<p>But wait, how can we even say if <strong>one clustering is better than another</strong> <strong>clustering</strong>? Let me introduce to you a number quantifying this.</p>
+<h3>The Silhouette Score</h3>
+<p>The silhouette score is one way to measure how good a clustering is. You can find how to compute it <a href="https://en.wikipedia.org/wiki/Silhouette_%28clustering%29" rel="noopener">here</a>. In short:</p>
+<blockquote>The silhouette score is a number between -1 and 1. A silhouette score of about 1 means that each point is much closer to the points in its cluster than to points from any other cluster. This is a sign of a good clustering.</blockquote>
+<p>The following python script ties everything together we have learned so far:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.datasets <span class="hljs-keyword">import</span> make_blobs
+<span class="hljs-keyword">from</span> sklearn.cluster <span class="hljs-keyword">import</span> KMeans
+<span class="hljs-keyword">from</span> sklearn.metrics <span class="hljs-keyword">import</span> silhouette_score
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+X, _ = make_blobs() <span class="hljs-comment"># This creates 2D-datasets with 3 clusters.</span>
+km = KMeans(n_clusters=<span class="hljs-number">3</span>) <span class="hljs-comment"># I assume 3 clusters.</span>
+km.fit(X)
+plt.figure(figsize=(<span class="hljs-number">12</span>, <span class="hljs-number">8</span>))
+plt.subplot(<span class="hljs-number">121</span>)
+plt.scatter(X[:,<span class="hljs-number">0</span>], X[:,<span class="hljs-number">1</span>], label=<span class="hljs-string">&#x27;Data&#x27;</span>)
+plt.legend()
+plt.title(<span class="hljs-string">&#x27;Given Data&#x27;</span>)
+plt.subplot(<span class="hljs-number">122</span>)
+plt.scatter(X[:,<span class="hljs-number">0</span>], X[:,<span class="hljs-number">1</span>], c=km.labels_, label=<span class="hljs-string">&#x27;Data&#x27;</span>)
+plt.legend()
+plt.title(<span class="hljs-string">f&#x27;Clustered Data, the Silhouette Score is {silhouette_score(X, km.labels_):.2f}&#x27;</span>)</code></pre></div>
+<h2>Entering higher Dimensions</h2>
+<p>Things start getting tricky if we leave our well-known two-dimensional space and move to higher spheres, such as <strong>1,000,000</strong>-dimensional spaces. Try executing the following code snippet:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>X, _ = make_blobs(n_samples=<span class="hljs-number">100</span>, n_features=<span class="hljs-number">1000000</span>)
+km = KMeans(n_clusters=<span class="hljs-number">3</span>)
+km.fit(X)
+s = silhouette_score(X, km.labels_)</code></pre></div>
+<p>On my machine, this takes about <strong>30 seconds</strong>. For only 100 samples, this is quite slow. Also, consider that we usually have to guess the number of clusters first, so we have to start the algorithm several times to find the best value for <code>n_clusters</code> . For 20 values it will take more than 10 minutes already, again, for merely 100 samples. So, how to speed this up?</p>
+<h3>The Run Time of k-Means</h3>
+<p>To get an idea of where to improve things, first, we have to analyze the run time of the <em>k</em>-means clustering. In [1] one can find the run time of</p>
+<figure><img src="img/1-Wjy234TXE8rGQFafEnj2fg.webp" alt="" width="731" height="45" loading="lazy"></figure>
+<p>In our case, the number of samples is 100, the number of features is 1,000,000, the number of clusters is 3 and the (maximum) number of iterations is set to a default value of 300.</p>
+<p>Let us assume that we do not want to change the number of iterations since we want our algorithm to converge far enough. Let us also assume that the number of clusters is set. To find out the optimal number of clusters, we have to iterate over this number, but for a single run, it is fixed. The number of samples is also fixed, as we do not want to throw data away.</p>
+<p>So, only the number of features, the dimension, remains. But this is great since this number is <strong>extremely large</strong> in our example! Thus, if we could somehow compress the data from 1,000,000 dimensions to 1000 dimensions, we would gain a <strong>factor of about 1000</strong> in the run time already! Reducing the dimension is reasonable in this case, because:</p>
+<blockquote>k-means clustering only needs the distances between points, not the actual features (=coordinates of the points). If we could map the points to a lower-dimensional space while (approximately) preserving the distances between them, we can improve the running time while not sacrificing the cluster quality.</blockquote>
+<p>Luckily, <a href="https://en.wikipedia.org/wiki/William_B._Johnson_%28mathematician%29" rel="noopener">William B. Johnson</a> and <a href="https://en.wikipedia.org/wiki/Joram_Lindenstrauss" rel="noopener">Joram Lindenstrauss</a> have found a way to do exactly this, found in [2].</p>
+<h2>Dimension Reduction</h2>
+<p>We have seen that we can improve the <em>k</em>-means clustering if we can lower the number of features. The same is true for other algorithms, of course: the lower the number of features, the faster the algorithm runs. One extremely efficient way to do it is by using random projections.</p>
+<h3>Random Projections</h3>
+<p>Assume you have <em>n</em>-dimensional data and you want to map it into a <em>k</em>-dimensional feature space with <em>k&lt;n</em>. An easy way to do this, if the following:</p>
+<figure><img src="img/1-3xcSejQ-ieS9wGBiQYpL7A.webp" alt="" width="1314" height="225" loading="lazy"></figure>
+<p>This means that we linearly project our <em>n</em>-dimensional point <em>x </em>into<em> k </em>dimensions, where the projection matrix consists of (independently and identically distributed) normal random variables with mean 0 and variance 1/<em>k</em>. That’s it!</p>
+<h3>A more efficient random Projection</h3>
+<p>Dimitris Achlioptas found a way in [3] to make random projections more efficient since it still takes a lot of time to do the matrix-vector multiplication if the matrix is dense.</p>
+<p>Instead of using normally distributed random variables, the author introduced using</p>
+<figure><img src="img/1-BnjjzpnXiCHvSE8tUjkRKA.webp" alt="" width="668" height="175" loading="lazy"></figure>
+<p>which contains a lot of zeroes, thus making the random projection much faster.</p>
+<p>You can access this function in sklearn via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.random_projection <span class="hljs-keyword">import</span> SparseRandomProjection</code></pre></div>
+<h3>Quality of random Projection</h3>
+<p>We have seen that random projections can be computed efficiently by multiplying our data points with a sparse matrix. But is this projection even good? Are the distances among the different points in our given data set preserved, or are all points flying all over the place?</p>
+<p>The <a href="https://en.wikipedia.org/wiki/Johnson%E2%80%93Lindenstrauss_lemma" rel="noopener">Johnson-Lindenstrauss lemma</a> answers this: in short, <strong>yes</strong>.<strong> </strong>The differences between points are quite well preserved, at least if the new dimension <em>k</em> is not too small. You can find the precise statement in [3].</p>
+<p>So, let us see if we can speed up our clustering now!</p>
+<h2>Combining random Projections and Clustering</h2>
+<p>Let us check how much time we can save using random projections. I use the following code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.datasets <span class="hljs-keyword">import</span> make_blobs
+<span class="hljs-keyword">from</span> sklearn.random_projection <span class="hljs-keyword">import</span> SparseRandomProjection
+<span class="hljs-keyword">from</span> sklearn.cluster <span class="hljs-keyword">import</span> KMeans
+<span class="hljs-keyword">from</span> sklearn.metrics <span class="hljs-keyword">import</span> silhouette_score
+X, _ = make_blobs(n_samples=<span class="hljs-number">100</span>, n_features=<span class="hljs-number">1_000_000</span>)
+<span class="hljs-comment"># Projecting the data to 1000 dimensions.</span>
+srp = SparseRandomProjection(n_components=<span class="hljs-number">1000</span>)
+X_srp = srp.fit_transform(X)
+<span class="hljs-comment"># Clustering in 1000 dimensions, evaluating in 1,000,000 dimensions.</span>
+km_srp = KMeans(n_clusters=<span class="hljs-number">3</span>)
+km_srp.fit(X_srp)
+s_srp = silhouette_score(X, km_srp.labels_)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&#x27;Silhouette Score:&#x27;</span>, s_srp)</code></pre></div>
+<p>Timing my code reveals that the clustering part only needs <strong>0.035 seconds instead of 30 seconds, </strong>which is nearly a 1000-fold improvement as expected!</p>
+<p>However, I don’t want to fool you: Projecting the data also takes time. In this case and for a dimension of 1000, it is about 7 seconds for me. <strong>But this is only a one-time effort.</strong></p>
+<p>After projecting one time, we can let <em>k</em>-means run many times for finding out the correct number of components, always taking less than a second for each trial compared to the 30 seconds per trial before. This is important because usually, we do not know if our data consists of 3 clusters, or 5 or maybe 10. There is no way to know except for trying out parameters, especially in high dimensions where we can not visualize our data anymore.</p>
+<p>And what about the quality of the clustering? Well, you will also see that the silhouette score from the original clustering and the projected clustering is the same, indicating that working in a small dimension did not change the outcome of the algorithm. For me, it is around 0.83 for both versions.</p>
+<p>This is how you can deal with extremely high-dimensional datasets easily and efficiently. You only have to take care that the dimension you project your data into is not too small. In this artificial dataset, you can even project the data to lower dimensions, speeding up the projection as well as the clustering part. But this might be different for real-world datasets. If you want to be safe, use random projections without providing the parameter <code>n_components</code> . Then the Johnson-Lindenstrauss lemma will be used to get a suitable dimension that does not distort the distances between the data points too much. In our case, it would have been around 4000.</p>
+<h2>Wrapping it up</h2>
+<p>We have seen that clustering in very high dimensions can be extremely slow. The solution to this problem was to project the data to a smaller feature space and just cluster it there. This speeds up the process by a large factor, which is especially important if you have to let this procedure run several times because you don’t know the number of clusters in advance.</p>
+<p>You can also use random projections for speeding up the <em>k</em>-Nearest Neighbor algorithm, which also suffers from a bad performance in very high dimensions.</p>
+<p>Maybe you can come up with more examples of where dimensionality reduction is a great thing to have!</p>
+<h2>References</h2>
+<p>[1] J. Hartigan and M. Wong, Algorithm AS 136: A K-Means Clustering Algorithm (1979), Journal of the Royal Statistical Society. Series C (Applied Statistics), vol. 28, no. 1, 1979, pp. 100–108. JSTOR, <a href="http://www.jstor.org/stable/2346830." rel="noopener">www.jstor.org/stable/2346830.</a></p>
+<p>[2] W. Johnson and J. Lindenstrauss, Extensions of Lipschitz mappings into a Hilbert space (1982), Conference in Modern Analysis and Probability (New Haven, Conn., 1982), Contemporary Mathematics <strong>26</strong>, Providence, RI: American Mathematical Society, pp. 289–206, <a href="https://he.wikipedia.org/wiki/Mathematical_Reviews" rel="noopener">MR</a> <a href="https://www.ams.org/mathscinet-getitem?mr=737400" rel="noopener">737400</a>, <a href="https://he.wikipedia.org/wiki/Digital_object_identifier" rel="noopener">doi</a>:<a href="https://dx.doi.org/10.1090%2Fconm%2F026%2F737400" rel="noopener">10.1090/conm/026/737400</a>.</p>
+<p>[3] D. Achlioptas, <a href="https://users.soe.ucsc.edu/~optas/papers/jl.pdf" rel="noopener">Database-friendly random projections: Johnson-Lindenstrauss with binary coins</a> (2001), Journal of computer and System Sciences 66.4 (2003): 671–687.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/save-computation-time-for-clustering-using-random-projections-bf8441486b29">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

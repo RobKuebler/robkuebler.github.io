@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Shortest Paths With Bellman-Ford – Robert Kübler</title>
+  <meta name="description" content="With implementations in Python and Rust" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/find-shortest-paths-with-bellman-ford-b1718b47bcb8" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Find Shortest Paths With Bellman-Ford" />
+  <meta property="og:description" content="With implementations in Python and Rust" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/find-shortest-paths-with-bellman-ford/" />
+  <meta property="article:published_time" content="2024-01-23" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Find Shortest Paths With Bellman-Ford</h1>
+      <p class="lead">With implementations in Python and Rust</p>
+      <p class="meta"><time datetime="2024-01-23">January 23, 2024</time> · 8 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Graph Algorithms</span><span class="tag tag--on-brand">Algorithms</span><span class="tag tag--on-brand">Rust</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-smnbuHfvUXCXJRpM.webp" alt="Photo by Federico Beccari on Unsplash" width="5477" height="3651" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@federize?utm_source=medium&amp;utm_medium=referral" rel="noopener">Federico Beccari</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Shortest path finding is fundamental in computer science because it forms the basis for various algorithms and applications, ranging from network routing protocols to graph analysis. In real life, this problem is crucial for logistics and communication networks, where you have to find efficient routes and minimize travel times.</p>
+<p>Because this problem is so essential, a lot of people thought about how to solve it. This resulted in a zoo of algorithms, all with different assumptions and runtimes. In this article, I want to show you how the <strong>Bellman-Ford algorithm</strong> works and how to implement it in Python and also Rust.</p>
+<h2><strong>(Shimbel-)Bellman-Ford(-Moore)</strong> Algorithm</h2>
+<p>It already starts confusing with the name of the algorithm. The literature agreed on the name Bellman–Ford algorithm but there were more people involved. According to the paper <a href="https://homepages.cwi.nl/~lex/files/histco.pdf" rel="noopener">On the history of combinatorial optimization</a> by Alexander Schrijver, Alfonso Shimbel developed an equivalent algorithm in 1955, while <a href="https://en.wikipedia.org/wiki/Richard_Bellman" rel="noopener">Richard Bellman</a> and <a href="https://en.wikipedia.org/wiki/L._R._Ford_Jr." rel="noopener">Lester Ford Jr.</a> described the algorithm in 1958 and 1956, respectively. After that, <a href="https://en.wikipedia.org/wiki/Edward_F._Moore" rel="noopener">Edward F. Moore</a> published a variation of the algorithm in 1959. <em>But don’t be afraid, the algorithm itself is easier to understand than the history.</em></p>
+<p>Their algorithm solves the so-called <strong>single-source shortest path problem, </strong>meaning that we start at a fixed node of a given graph and want to what the shortest path to each other node is. Let us take the following graph that we will use as a running example:</p>
+<figure><img src="img/1-p1wAp8znOvzZP9n4H5O1Yw.webp" alt="Image by the author." width="1240" height="864" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You can see <strong>four nodes</strong> that are connected by <strong>six directed edges</strong> in total. Each edge has a <strong>weight</strong>, for example, the edge from 3 to 0 has a weight of 1. The shortest path from node 0 to node 2 would not be the direct way 0–2 with a cost of 1, but rather 0–1–3–2 with a total cost of (-1)+1+0 = 0. Let us now discuss the high-level idea of finding a path like this algorithmically.</p>
+<h3>The idea</h3>
+<p>The algorithm revolves around the simple idea of keeping a book — in the form of an array — on the length of the <strong>shortest path from the starting node to any other node with at most <em>i</em> edges</strong>.</p>
+<p>We compute this array iteratively starting from <em>i </em>= 0, 1, …. In each iteration <em>i</em>, we will use the information from the array of the previous iteration <em>i </em>— 1, and also the edges of the graph.</p>
+<h3>Example</h3>
+<p>Let us use our small example now. Assume that we want to find the shortest path <strong>lengths</strong> from node 0 to any other node. In a later step, we will also reconstruct the actual paths, but let us only care about the path lengths for a second.</p>
+<p>We start with the <strong>distance array</strong> [0, ∞, ∞, ∞], read: we can get from node 0 to node 0 with a total length of 0 using <strong>at most zero edges</strong>. This is a definition we make. The second entry means that we can get from node 0 to node 1 with a length of ∞ using at most zero edges, i.e., we cannot reach it. The same goes for going from node 0 to the nodes 2 and 3.</p>
+<blockquote>The array contains the shortest path length from the starting node to any node, using at most zero edges. At least if the value is smaller than ∞, otherwise, there is no path between the start node and the other node.</blockquote>
+<p>We can write the distances next to the corresponding nodes:</p>
+<figure><img src="img/1-4GxWSfXHnZCH9BO_HdhG8Q.webp" alt="Image by the author." width="1297" height="923" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In the next iteration, we want to fill another array [<em>a, b, c, d</em>] that contains the shortest path lengths from node 0 to any other node <strong>using at most one edge</strong>. Let us see how to compute this using the old array. If we want to know the length of the shortest path from 0 to 1, for example, we have two possibilities:</p>
+<ol><li>we go from 0 to 1 with no edges, or</li><li>we go from 0 to 1 using an additional edge.</li></ol>
+<p>Option 1 has a length of ∞, as we can see from the old array [0, ∞, ∞, ∞]. The second option has a length of -1 since we can go from node 0 to node 1 with a cost of -1, as seen in the graph. Clearly, the -1 is smaller than the ∞ we have had before, so let us put this into the array. If we do the same for the other nodes, we get the updated array [0, -1, 1, ∞]. This iteration is done now.</p>
+<blockquote>The array contains the shortest path length from the starting node to any node, using at most one edge. At least if the value is smaller than ∞, otherwise, there is no path between the start node and the other node.</blockquote>
+<p>Graphically, we have</p>
+<figure><img src="img/1-vzTemDUB7srilUqQ6GF_FQ.webp" alt="The distances for nodes 1 and 2 were updated. Image by the author." width="1297" height="923" loading="lazy"><figcaption>The distances for nodes 1 and 2 were updated. Image by the author.</figcaption></figure>
+<p>In the next iteration, we play the same game again. We want to fill an array [<em>a, b, c, d</em>] that contains the shortest path lengths from node 0 to any other node <strong>using at most two edges.</strong> Let us compute the shortest path length from node 0 to node 3, as an example. We have several options to reach node 3 from node 0:</p>
+<ul><li>Going from 0 to 3 using only a single edge: the length is ∞, as you can see in the array from the previous iteration.</li><li>We can go to node 1 first, and then use an edge from 1 to 3. Going to node 1 using at most one edge costs -1, as we can see from the array. Taking another step from node 1 to node 3 costs 1, as seen from the graph. So, we can reach node 3 from node 0 using two steps with a cost of 0, which is already smaller than the previous option.</li><li>We can go to node 2 first, and then use an edge from 2 to 3. So, we can reach node 3 from node 0 using two steps with a cost of 1 + 2 = 3.</li></ul>
+<p>There are no other options, so the shortest path length is 0 from the second option. If you do it for the other nodes, you get the array [0, -1, 1, 0].</p>
+<blockquote>The array contains the shortest path length from the starting node to any node, using at most one edge. At least if the value is smaller than ∞, otherwise, there is no path between the start node and the other node.</blockquote>
+<figure><img src="img/1-UKQcdiMKf4ZwRrnO0jdfYw.webp" alt="The distance for node 3 was updated. Image by the author." width="1282" height="923" loading="lazy"><figcaption>The distance for node 3 was updated. Image by the author.</figcaption></figure>
+<p>We do one more iteration, starting from the previous array [0, -1, 1, 0]. In this iteration not much changes except for the shortest path length from node 0 to node 2. From the previous array, we can see that it has a length of 1, using only at most two edges. But we have seen in the beginning that the shortest path is 0–1–3–2 which has in fact a length of (-1) + 1 + 0 = 0. We will find this path length in the current iteration, and then the algorithm terminates. <strong>That is because shortest paths can only include at most three edges if we have four nodes</strong>, or in general: <em>N</em>— 1 edges if we have <em>N</em> nodes.</p>
+<figure><img src="img/1-E5E6A3MM7wbYO76orxmmTg.webp" alt="The distance for node 2 was updated. Image by the author." width="1282" height="923" loading="lazy"><figcaption>The distance for node 2 was updated. Image by the author.</figcaption></figure>
+<h3>Negative cycles</h3>
+<p>I lied a little bit in my last sentence. It is possible that there are <strong>negative cycles</strong>, i.e., going from a node <em>u</em> back to itself with a total length <strong>smaller than 0</strong>. In this case, each time we walk around the cycle, we could decrease the path’s length, so there is no shortest finite path. We can detect such a negative cycle if we run the <em>N</em>-th iteration if we have <em>N</em> nodes. If we have no negative cycles, our array should <strong>not </strong>change in this iteration. If it still changes, there is a negative cycle somewhere, that we <em>could </em>also reconstruct, but we will not do it here.</p>
+<h2>Implementation</h2>
+<p>That was a lot of text for a small amount of code. Let us see how to do it in two different programming languages: Python and Rust.</p>
+<h3>Python</h3>
+<p>Here it is. I don’t only compute the path lengths, but also another array <code>prev</code> that lets us reconstruct the shortest paths.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>N = <span class="hljs-number">4</span>
+graph = {<span class="hljs-number">0</span>: {<span class="hljs-number">1</span>: -<span class="hljs-number">1</span>, <span class="hljs-number">2</span>: <span class="hljs-number">1</span>}, <span class="hljs-number">1</span>: {<span class="hljs-number">3</span>: <span class="hljs-number">1</span>}, <span class="hljs-number">2</span>: {<span class="hljs-number">3</span>: <span class="hljs-number">2</span>}, <span class="hljs-number">3</span>: {<span class="hljs-number">0</span>: <span class="hljs-number">1</span>, <span class="hljs-number">2</span>: <span class="hljs-number">0</span>}}
+start = <span class="hljs-number">0</span>
+
+dists = [<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(N)]
+prev = [<span class="hljs-literal">None</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(N)]
+
+dists[start] = <span class="hljs-number">0</span>
+prev[start] = start
+
+
+<span class="hljs-keyword">for</span> _i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(N):
+    <span class="hljs-keyword">for</span> node, edges <span class="hljs-keyword">in</span> graph.items():            <span class="hljs-comment"># iterate over all</span>
+        <span class="hljs-keyword">for</span> next_node, weight <span class="hljs-keyword">in</span> edges.items():  <span class="hljs-comment"># edges starting in `node`</span>
+            candidate_length = dists[node] + weight
+            <span class="hljs-keyword">if</span> candidate_length &lt; dists[next_node]:
+                dists[next_node] = candidate_length
+                prev[next_node] = node <span class="hljs-comment"># going from `node` to `next_node` is better than the path before</span>
+
+<span class="hljs-keyword">for</span> node, edges <span class="hljs-keyword">in</span> graph.items():
+    <span class="hljs-keyword">for</span> next_node, weight <span class="hljs-keyword">in</span> edges.items():
+        <span class="hljs-keyword">if</span> dists[node] + weight&lt; dists[next_node]:
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Negative cycle detected!&quot;</span>)
+
+<span class="hljs-built_in">print</span>(dists)
+<span class="hljs-built_in">print</span>(prev)</code></pre></div>
+<p>The output is</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">C#</span><button class="code-copy" type="button">Copy</button></div><pre><code>[<span class="hljs-meta">0, -1, 0, 0</span>]
+[<span class="hljs-meta">0, 0, 3, 1</span>]</code></pre></div>
+<p>The first array tells you that the shortest paths from node 0 to node 0, 1, 2, and 3 (in this order) are 0, -1, 0, and 0.</p>
+<p>How can we get from node 0 to node 2 with a length of 0? Let us look into the second array <code>prev</code>. From there, we can see that we go to node 2 from node 3 since <code>prev[2] == 3</code>. So the path ends with 3–2. We can also see that we go to node 3 from node 1. So the path ends with 1–3–2. And we can see that we go to node 1 from node 0. So, the complete path is 0–1–3–2.</p>
+<p>Great, let us do the same in Rust!</p>
+<h3>Rust</h3>
+<p>I did a one-to-one translation. This might be useful for the folks who want to look a bit into Rust.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang"></span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">use</span> std::collections::HashMap;
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title">main</span>() {
+    <span class="hljs-keyword">const</span> N: <span class="hljs-type">usize</span> = <span class="hljs-number">4</span>;
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">graph</span>: HashMap&lt;<span class="hljs-type">usize</span>, HashMap&lt;<span class="hljs-type">usize</span>, <span class="hljs-type">f32</span>&gt;&gt; = HashMap::<span class="hljs-title">from</span>([
+        (<span class="hljs-number">0</span>, HashMap::<span class="hljs-title">from</span>([(<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>.), (<span class="hljs-number">2</span>, <span class="hljs-number">1</span>.)])),
+        (<span class="hljs-number">1</span>, HashMap::<span class="hljs-title">from</span>([(<span class="hljs-number">3</span>, <span class="hljs-number">1</span>.)])),
+        (<span class="hljs-number">2</span>, HashMap::<span class="hljs-title">from</span>([(<span class="hljs-number">3</span>, <span class="hljs-number">2</span>.)])),
+        (<span class="hljs-number">3</span>, HashMap::<span class="hljs-title">from</span>([(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>.), (<span class="hljs-number">2</span>, <span class="hljs-number">0</span>.)])),
+    ]);
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">start</span>: <span class="hljs-type">usize</span> = <span class="hljs-number">0</span>;
+
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">dists</span> = [<span class="hljs-type">f32</span>::INFINITY; N];
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">prev</span> = [None::&lt;<span class="hljs-type">usize</span>&gt;; N];
+
+    dists[start] = <span class="hljs-number">0.0</span>;
+    prev[start] = <span class="hljs-title">Some</span>(start);
+
+    <span class="hljs-keyword">for</span> <span class="hljs-variable">_i</span> <span class="hljs-keyword">in</span> <span class="hljs-number">0</span>..N - <span class="hljs-number">1</span> {
+        <span class="hljs-title">for</span> (node, edges) <span class="hljs-keyword">in</span> graph.<span class="hljs-title">iter</span>() {
+            <span class="hljs-title">for</span> (next_node, weight) <span class="hljs-keyword">in</span> edges.<span class="hljs-title">iter</span>() {
+                <span class="hljs-keyword">let</span> <span class="hljs-variable">candidate_length</span> = dists[*node] + *weight;
+                <span class="hljs-keyword">if</span> candidate_length &lt; dists[*next_node] {
+                    dists[*next_node] = candidate_length;
+                    prev[*next_node] = <span class="hljs-title">Some</span>(*node);
+                }
+            }
+        }
+    }
+
+    <span class="hljs-title">for</span> (node, edges) <span class="hljs-keyword">in</span> graph.<span class="hljs-title">iter</span>() {
+        <span class="hljs-title">for</span> (next_node, weight) <span class="hljs-keyword">in</span> edges.<span class="hljs-title">iter</span>() {
+            <span class="hljs-keyword">if</span> dists[*node] + *weight &lt; dists[*next_node] {
+                <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;Negative cycle detected!&quot;</span>);
+            }
+        }
+    }
+
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:?}&quot;</span>, dists);
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:?}&quot;</span>, prev);
+}</code></pre></div>
+<h3>Run time and memory</h3>
+<p>We can see that the algorithm runs in time <em>O</em>(<em>N </em>· <em>E</em>) where <em>N</em> is the number of nodes and <em>E </em>is the number of edges in the graph. This is a direct consequence of nesting a loop that goes over all <em>N</em> nodes and an inner loop that goes over all <em>E</em> edges.</p>
+<p>Memory-wise, we only have to store two additional arrays of size N and some constants, leading to an additional memory complexity of <em>O</em>(<em>N</em>).</p>
+<p>For the programming language benchmarkers: My Python version ran in 3 seconds for a random 1000-node graph with 10 neighbors per node on average while the Rust version ran in 0.5 seconds on the same graph.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have learned how to find the shortest path lengths <strong>and </strong>the shortest paths from one node to all nodes. In order to do this, we have chosen the Bellman-Ford algorithm. It is an easy, general, and efficient algorithm that you can implement quickly and that does not use much additional memory.</p>
+<p>While there is a faster algorithm — namely Dijkstra’s algorithm — we cannot use it for our example since <strong>Dijkstra assumes positive edge weights</strong>. That’s why forced ourselves to use another algorithm by sprinkling in some negative edge weights. 😉</p>
+<p>So, whenever you have to implement a shortest path algorithm or use a library that does it for you, you know how it works under the hood.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/find-shortest-paths-with-bellman-ford-b1718b47bcb8">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

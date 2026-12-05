@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Interview Classics: 2SUM and (Approximate) 3SUM – Robert Kübler</title>
+  <meta name="description" content="Learn to explain and solve these beloved array exercises" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/coding-interview-classics-2sum-and-approximate-3sum-2337e9893c0d" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Coding Interview Classics: 2SUM and (Approximate) 3SUM" />
+  <meta property="og:description" content="Learn to explain and solve these beloved array exercises" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/coding-interview-classics-2sum-and-approximate-3sum/" />
+  <meta property="article:published_time" content="2023-03-22" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Coding Interview Classics: 2SUM and (Approximate) 3SUM</h1>
+      <p class="lead">Learn to explain and solve these beloved array exercises</p>
+      <p class="meta"><time datetime="2023-03-22">March 22, 2023</time> · 9 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Algorithms</span><span class="tag tag--on-brand">Leetcode Solution</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-oRdkdDQCQdcP6Cs2.webp" alt="Photo by charlesdeluvio on Unsplash" width="5472" height="3648" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@charlesdeluvio?utm_source=medium&amp;utm_medium=referral" rel="noopener">charlesdeluvio</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Whenever you apply for engineering jobs, chances are that you have to solve algorithmic problems as a part of a technical interview. In this article, I want to show you how to solve several related easy-to-medium coding problems that you can also find on <a href="https://leetcode.com/" rel="noopener">leetcode.com</a>:</p>
+<h3>Leetcode</h3>
+<ul><li><a href="https://leetcode.com/problems/two-sum/" rel="noopener">2SUM</a></li><li><a href="https://leetcode.com/problems/3sum/" rel="noopener">3SUM</a></li><li><a href="https://leetcode.com/problems/3sum-closest/" rel="noopener">approximate 3SUM</a></li></ul>
+<p>I will show you several ways to solve 2SUM, and then take the most promising version to solve 3SUM and approximate 3SUM as well. Naturally, these approaches generalize to 4SUM, 5SUM, … as well.</p>
+<p>The language of my choice will be Python, but the code will be so easy that you can transfer it to any other language.</p>
+<h2>Solving 2SUM</h2>
+<p>Leetcode states the question like this:</p>
+<blockquote><em>Given an array of integers </em><code><em>nums</em></code><em> and an integer </em><code><em>target</em></code><em>, return indices of the two numbers such that they add up to </em><code><em>target</em></code><em>.</em></blockquote>
+<blockquote><em>You may assume that each input would have </em><strong><em>exactly one solution</em></strong><em>, and you may not use the same element twice.</em></blockquote>
+<p>Example from Leetcode:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>Input: nums = [<span class="hljs-number">2</span>,<span class="hljs-number">7</span>,<span class="hljs-number">11</span>,<span class="hljs-number">15</span>], target = <span class="hljs-number">9</span>
+
+Output: [<span class="hljs-number">0</span>,<span class="hljs-number">1</span>]
+
+Explanation: Because nums[<span class="hljs-number">0</span>] + nums[<span class="hljs-number">1</span>] == <span class="hljs-number">9</span>, we <span class="hljs-keyword">return</span> [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>].</code></pre></div>
+<p>Alright, this seems like an easy one. You have to write a function <code>two_sum</code> that takes a list <code>nums</code> and an integer <code>target</code> , and the result should be a tuple of two indices <code>i</code> and <code>j</code> such that <code>nums[i] + nums[j] = target</code> .</p>
+<p>If this was an interview setting, it would be great to ask several questions for clarification, for example:</p>
+<ul><li>Can the integers be negative?</li><li>Are duplicate entries in <code>nums</code> allowed?</li><li>Can <code>nums</code> be empty? And if yes, would the output of <code>two_sum([], 0)</code>be <code>[]</code> ?</li><li>Is the array sorted?</li><li>Are the numbers bounded?</li><li>…</li></ul>
+<p>Alright, so let’s start. Let us assume that the length of <code>nums</code> is <em>n</em>.</p>
+<h3>Brute-Force</h3>
+<p>The obvious solution is to try all combinations <code>[i, j]</code> and just output a pair whenever <code>nums[i] + nums[j] = target</code> .</p>
+<blockquote><em>However, this is usually not where this exercise ends. You have to come up with a better solution, so read on.</em></blockquote>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">two_sum_brute_force</span>(<span class="hljs-params">nums, target</span>):
+    n = <span class="hljs-built_in">len</span>(nums)
+    
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i+<span class="hljs-number">1</span>, n):
+            <span class="hljs-keyword">if</span> nums[i] + nums[j] == target:
+                <span class="hljs-keyword">return</span> i, j</code></pre></div>
+<p>The time complexity of this approach is <em>O</em>(<em>n</em>²) since we have to potentially check (<em>n</em>-1) + (<em>n</em>-2) + (<em>n</em>-3) + … + 2 + 1 = <em>n</em>(<em>n</em>-1)/2 different pairs in the worst case.</p>
+<blockquote><em>To be more precise, we have to do </em>O<em>(</em>n<em>²) additions and comparisons, each of them could take </em><strong>O<em>(max(bitlength_of_all_numbers))</em></strong><em>. Usually, it’s ok to drop factors like this, but don’t forget that they are still there. Even simple operations like additions or equality checks are not for free. For example, if </em><code><em>target</em></code><em> would consist of billions of bits, even checking for equality might be slow.</em></blockquote>
+<p>Furthermore, the additional memory we need is <em>constant, i.e. O</em>(1)<em>, </em>since we just introduce some constants.</p>
+<blockquote><em>Again, this is simplified, but usually ok in interviews. To be more precise, </em><code><em>n</em></code><em> , </em><code><em>i</em></code><em> and </em><code><em>j</em></code><em> need </em><strong>O<em>(log(</em>n<em>))</em></strong><em> bits of storage each.</em></blockquote>
+<figure><img src="img/1-rF2QMb13r2luBwitKxGYXw.webp" alt="The Leetcode results. Image by the author." width="873" height="117" loading="lazy"><figcaption>The Leetcode results. Image by the author.</figcaption></figure>
+<p>We can see that our algorithm is kind of slow, but the memory consumption seems alright.</p>
+<h3>A Simple Time-Memory Tradeoff</h3>
+<p>The brute-force algorithm is really fast to write and easy to understand. However, usually, the interviewers want algorithms that are faster than brute force, even if it means an increased memory complexity. This is what we are going to do now. The rough idea is the following: we sweep through the array from left to right once — this is our only chance to get an <em>O</em>(<em>n</em>) algorithm — and do some light computation and bookkeeping on the way.</p>
+<p>Let us assume that we have the array <code>nums = [1, 4, 7, 2, 4]</code> as well as <code>target = 6</code>as inputs. We can define a pointer <code>i</code> that goes from the left to the right side of the array <code>nums</code> . When <code>i</code> reaches index 3 (i.e. the number 2 in the array), it knows that still <code>target — 2 = 4</code> are still missing to reach <code>target</code>. <strong>But we have seen number 4 already at index 1!</strong> So we just have to write down which numbers we have seen where while running from left to right as well.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">two_sum_hash</span>(<span class="hljs-params">nums, target</span>):
+    table = {} <span class="hljs-comment"># Python dictionary, this is just a hash table</span>
+    
+    <span class="hljs-keyword">for</span> i, element <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums):
+        diff = target - element
+        <span class="hljs-keyword">if</span> diff <span class="hljs-keyword">in</span> table: <span class="hljs-comment"># we have seen the remaining number already</span>
+            <span class="hljs-keyword">return</span> table[diff], i
+        
+        table[element] = i <span class="hljs-comment"># bookkeeping</span></code></pre></div>
+<p>The time complexity (omitting logarithmic terms) is <em>O</em>(<em>n</em>) since we pass the array only once, add some numbers, and check if <code>table</code> has some key and add it if not which takes time <em>O</em>(1).</p>
+<p>The memory complexity is also <em>O</em>(<em>n</em>) in the worst case since we might have to insert the whole <code>nums</code> array into <code>table</code> .</p>
+<p>A neat little tradeoff though that gives us a much better performance than before:</p>
+<figure><img src="img/1-EIWheFw0QwcXJ1LCUTUs0g.webp" alt="The Leetcode results. Image by the author." width="876" height="117" loading="lazy"><figcaption>The Leetcode results. Image by the author.</figcaption></figure>
+<p>The algorithm is much faster but takes more memory, just as expected.</p>
+<h3>The Famous Two-Pointer Method</h3>
+<p>This one is quite interesting since many array coding problems can be solved with a variant of this approach. First, let us assume that <code>nums</code> is sorted. If not, we sort it and get a time complexity of at least <em>O</em>(<em>n</em> log(<em>n</em>)) already using sorting algorithms like merge sort.</p>
+<p><a href="https://towardsdatascience.com/introduction-to-recursion-and-merge-sort-2e143b1b7615" rel="noopener">Introduction to Recursion and Merge Sort</a></p>
+<p>Now, we will deal with two pointers, one starting on the left at index 0, and the other one starting on the right at index <em>n</em>-1. Then, we check the corresponding sum, i.e. <code>nums[left] + nums[right]</code> . If this sum is larger than <code>target</code> , we need to make the sum smaller. Since the array is sorted, decreasing <code>right</code> by 1 is a simple way to do it.</p>
+<p>In the other case — if the sum is smaller than the target — we need to make the sum larger. We can do this by increasing <code>left</code> by one.</p>
+<p>In the following picture, we have <code>left = 2</code> , <code>right = 4</code> , for example. The sum is <code>nums[left] + nums[right] = 1 + 4 &gt; target</code> . Since the sum is larger than <code>target</code> , we would decrease <code>right</code> by one, making the sum smaller. In our case, we even find our solution!</p>
+<figure><img src="img/1-0QaVNIpJdNEzv25lHGbEYg.webp" alt="Image by the author." width="644" height="212" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>When we write the code, we will have to keep track of how we permuted the array since we have to return the indices as found in the original array <code>nums</code> , <strong>not the sorted one</strong>.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">two_sum_two_pointers</span>(<span class="hljs-params">nums, target</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">argsort</span>(<span class="hljs-params">array</span>): <span class="hljs-comment"># keep track of original indices</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">sorted</span>(<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(array)), key=<span class="hljs-keyword">lambda</span> i: array[i])
+    
+    argsort_indices = argsort(nums)
+    nums.sort()
+    
+    left = <span class="hljs-number">0</span>
+    right = <span class="hljs-built_in">len</span>(nums) - <span class="hljs-number">1</span>
+    
+    <span class="hljs-keyword">while</span> left &lt; right:
+        trial_sum = nums[left] + nums[right]
+        <span class="hljs-keyword">if</span> trial_sum &gt; target:
+            right -= <span class="hljs-number">1</span>
+        <span class="hljs-keyword">elif</span> trial_sum &lt; target:
+            left += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">else</span>:
+            <span class="hljs-keyword">return</span> argsort_indices[left], argsort_indices[right]</code></pre></div>
+<p>It turns out that this algorithm is correct, although it is not as clear as in the two algorithms before, I would argue. The observation is the following: in each step, either</p>
+<ol><li><code>left</code> will increase,</li><li><code>right</code> will decrease, or</li><li>we found a solution.</li></ol>
+<p>So, at some point either <code>left</code> or <code>right</code> will be in the correct spot. Let us assume without loss of generality that <code>left</code> is pointing at the correct element first. Then <code>right</code> still points at a number that is too big, i.e. <code>nums[left] + nums[right] &gt; target</code> since otherwise <code>right</code> would have been in the correct spot before (but we just said <code>left</code> was first). Now, <code>right</code>will get decreased all the way down until it fits, i.e. <code>nums[left] + nums[right] = target</code> .</p>
+<p>The time complexity is <em>O</em>(<em>n</em> log(<em>n</em>)) for the sorting and <em>O</em>(<em>n</em>) for the rest since we move pointers at most <em>n</em> times.</p>
+<p>Unfortunately, the space complexity is <em>O</em>(<em>n</em>) since we have to store <code>argsort_indices</code> , which looks like it’s worse than the hash table variant.</p>
+<blockquote><strong><em>However, this problem only arises when we have to output indices.</em></strong><em> If we were to output the numbers summing up to </em><code><em>target</em></code><em> directly, we could just sort the array and not keep track of the original indices. In this case, we would have an O(1) space complexity.</em></blockquote>
+<figure><img src="img/1-cCWH7qZhdgNnb347ZDM6gA.webp" alt="The Leetcode results. Image by the author." width="875" height="113" loading="lazy"><figcaption>The Leetcode results. Image by the author.</figcaption></figure>
+<p>Still, in practice the memory looks kind of fine, and so does the run time.</p>
+<p><strong>We will now generalize the two-pointer method to solve the (approximate) 3SUM problem as well!</strong></p>
+<h2>Solving 3SUM</h2>
+<p>Similarly to 2SUM, in 3SUM we are asked to find three numbers that sum up to some target. On Leetcode, they define it in the following way:</p>
+<blockquote><em>Given an integer array nums, return all the triplets </em><code><em>[nums[i], nums[j], nums[k]]</em></code><em> such that </em><code><em>i != j</em></code><em>, </em><code><em>i != k</em></code><em>, and </em><code><em>j != k</em></code><em>, and </em><code><em>nums[i] + nums[j] + nums[k] == 0</em></code><em>.</em></blockquote>
+<blockquote><em>Notice that the solution set must not contain duplicate triplets.</em></blockquote>
+<p>Example from Leetcode:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>Input: nums = [-<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,-<span class="hljs-number">1</span>,-<span class="hljs-number">4</span>]
+
+Output: [[-<span class="hljs-number">1</span>,-<span class="hljs-number">1</span>,<span class="hljs-number">2</span>],[-<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>]]
+
+Explanation: 
+nums[<span class="hljs-number">0</span>] + nums[<span class="hljs-number">1</span>] + nums[<span class="hljs-number">2</span>] = (-<span class="hljs-number">1</span>) + <span class="hljs-number">0</span> + <span class="hljs-number">1</span> = <span class="hljs-number">0</span>.
+nums[<span class="hljs-number">1</span>] + nums[<span class="hljs-number">2</span>] + nums[<span class="hljs-number">4</span>] = <span class="hljs-number">0</span> + <span class="hljs-number">1</span> + (-<span class="hljs-number">1</span>) = <span class="hljs-number">0</span>.
+nums[<span class="hljs-number">0</span>] + nums[<span class="hljs-number">3</span>] + nums[<span class="hljs-number">4</span>] = (-<span class="hljs-number">1</span>) + <span class="hljs-number">2</span> + (-<span class="hljs-number">1</span>) = <span class="hljs-number">0</span>.
+The distinct triplets are [-<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>] <span class="hljs-keyword">and</span> [-<span class="hljs-number">1</span>,-<span class="hljs-number">1</span>,<span class="hljs-number">2</span>].
+Notice that the order of the output <span class="hljs-keyword">and</span> the order of the triplets does <span class="hljs-keyword">not</span> matter.</code></pre></div>
+<p>The essence is the same, but they changed some parts.</p>
+<ol><li>We do not want indices now, but the actual numbers (great for the two-pointer method!).</li><li>We want all solutions now without duplicates, not only a single one.</li></ol>
+<h3>Brute-Force</h3>
+<p>Let’s start simple again. Just try all combinations <code>[i, j, k]</code> and just output a pair whenever <code>nums[i] + nums[j] + nums[k] = target</code> . Time complexity <em>O</em>(<em>n</em>³), memory complexity <em>O</em>(1). Next.</p>
+<h3>Solution Using the Two-Pointer Method</h3>
+<p>We will now write a faster algorithm that works with <strong>three pointers</strong>. However, one moves very slowly and the other two are performing the two-pointer method. It starts like this: We set some pointer <code>outer</code> to index 0. Then, we define two other pointers <code>left = 1</code> and <code>right = n-1</code> that do the two-pointer method from 2SUM, where <code>target = -nums[outer]</code> . If these two pointer find a solution, then <code>nums[left] + nums[right] = -nums[outer]</code> which is equivalent to <code>nums[left] + nums[right] + nums[outer] = 0</code> .</p>
+<p>After this step, we set <code>outer = 1</code> , <code>left = 2</code> , <code>right = n-1</code> and do the same again etc.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">three_sum</span>(<span class="hljs-params">nums</span>):
+    nums.sort() <span class="hljs-comment"># careful: changes the nums input</span>
+    n = <span class="hljs-built_in">len</span>(nums)
+    outer = <span class="hljs-number">0</span>
+    
+    result = [] <span class="hljs-comment"># store all solutions here</span>
+    
+    <span class="hljs-keyword">while</span> outer &lt; n:
+        left = outer + <span class="hljs-number">1</span>
+        right = n - <span class="hljs-number">1</span>
+    
+        <span class="hljs-keyword">while</span> left &lt; right:
+            trial_sum = nums[left] + nums[right]
+            <span class="hljs-keyword">if</span> trial_sum &gt; -nums[outer]:
+                right -= <span class="hljs-number">1</span>
+            <span class="hljs-keyword">elif</span> trial_sum &lt; -nums[outer]:
+                left += <span class="hljs-number">1</span>
+            <span class="hljs-keyword">else</span>:
+                result.append([nums[outer], nums[left], nums[right]])
+                
+                left += <span class="hljs-number">1</span> <span class="hljs-comment"># infinite loop otherwise</span>
+        
+        outer += <span class="hljs-number">1</span>
+        
+    <span class="hljs-keyword">return</span> result</code></pre></div>
+<p>This looks good, but it has a serious flaw: the outputs are not necessarily unique. For <code>nums = [-1, -1, -1, 2]</code> the output would be</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>[[-1, -1, 2], [-1, -1, 2], [-1, -1, 2]]</code></pre></div>
+<p>We could remove duplicates in the end, but this is inefficient. Let’s do better! To solve the problem, let us think about why this happens: it is because sometimes when <code>outer</code> , <code>left</code> or <code>right</code> change, they still point at the same number as before. If <code>outer</code> moves from 0 to 1, it still points at -1, for example, so <code>left</code> and <code>right</code> will find the same solutions as before again.</p>
+<blockquote>The remedy is to increase the step size. Whenever a solution is found, don’t just move the pointers by 1, but until they point at a new number.</blockquote>
+<p>And here it is:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">three_sum_fixed</span>(<span class="hljs-params">nums</span>):
+    nums.sort() <span class="hljs-comment"># careful: changes the nums input</span>
+    n = <span class="hljs-built_in">len</span>(nums)
+    outer = <span class="hljs-number">0</span>
+    
+    result = []
+    
+    <span class="hljs-keyword">while</span> outer &lt; n:
+        left = outer + <span class="hljs-number">1</span>
+        right = n - <span class="hljs-number">1</span>
+    
+        <span class="hljs-keyword">while</span> left &lt; right:
+            trial_sum = nums[left] + nums[right]
+            <span class="hljs-keyword">if</span> trial_sum &gt; -nums[outer]:
+                right -= <span class="hljs-number">1</span>
+            <span class="hljs-keyword">elif</span> trial_sum &lt; -nums[outer]:
+                left += <span class="hljs-number">1</span>
+            <span class="hljs-keyword">else</span>:
+                result.append([nums[outer], nums[left], nums[right]])
+                
+                new_left = left <span class="hljs-comment"># able to jump more than one step</span>
+                <span class="hljs-keyword">while</span> new_left &lt; right <span class="hljs-keyword">and</span> nums[new_left] == nums[left]:
+                    new_left += <span class="hljs-number">1</span>
+                left = new_left
+        
+        new_outer = outer <span class="hljs-comment"># able to jump more than one step</span>
+        <span class="hljs-keyword">while</span> new_outer &lt; n <span class="hljs-keyword">and</span> nums[new_outer] == nums[outer]:
+            new_outer += <span class="hljs-number">1</span>
+        outer = new_outer
+        
+    <span class="hljs-keyword">return</span> result</code></pre></div>
+<p>It is easy to see that the time complexity is <em>O</em>(<em>n</em>²) because of the two nested loops. The memory complexity is <em>O</em>(1) if we use an <strong>in-place sorting algorithm</strong>!</p>
+<blockquote><strong><em>Fun fact:</em></strong><em> </em><a href="https://en.wikipedia.org/wiki/3SUM" rel="noopener"><em>researchers don’t know</em></a><em> if we can come up with an algorithm that runs </em>significantly<em> faster than </em>O<em>(</em>n<em>²), let’s say</em></blockquote>
+<figure><img src="img/1-lUoaqNUFGvtAFnvCzUmxjA.webp" alt="Image by the author." width="287" height="96" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>for some ε &gt; 0.</p>
+<figure><img src="img/1-L148S3nSA-Rol_QA_PgWeQ.webp" alt="The Leetcode results. Image by the author." width="878" height="118" loading="lazy"><figcaption>The Leetcode results. Image by the author.</figcaption></figure>
+<p>Not too shabby! It is easy as pie to also introduce a target again.</p>
+<h2>Solving Approximate 3SUM</h2>
+<p>You know the drill. Here is the definition:</p>
+<blockquote><em>Given an integer array </em><code><em>nums</em></code><em> of length </em><code><em>n</em></code><em> and an integer </em><code><em>target</em></code><em>, find three integers in </em><code><em>nums</em></code><em> such that the sum is closest to </em><code><em>target</em></code><em>.</em></blockquote>
+<blockquote><em>Return the sum of the three integers.</em></blockquote>
+<blockquote><em>You may assume that each input would have exactly one solution.</em></blockquote>
+<p>Example from Leetcode:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>Input: nums = [-<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">1</span>,-<span class="hljs-number">4</span>], target = <span class="hljs-number">1</span>
+
+Output: <span class="hljs-number">2</span>
+
+Explanation: The <span class="hljs-built_in">sum</span> that <span class="hljs-keyword">is</span> closest to the target <span class="hljs-keyword">is</span> <span class="hljs-number">2</span>. (-<span class="hljs-number">1</span> + <span class="hljs-number">2</span> + <span class="hljs-number">1</span> = <span class="hljs-number">2</span>).</code></pre></div>
+<p>Alright, compared to 3SUM we have a target again, and this time it is ok not to hit it, but to find the value of the closest sum.</p>
+<h3>Brute-Force</h3>
+<p>Again, try all combinations <code>[i, j, k]</code> and always compute <code>abs(nums[i] + nums[j] + nums[k] — target)</code> . Output the triplet that minimizes this absolute value. Time complexity <em>O</em>(<em>n</em>³), memory complexity <em>O</em>(1).</p>
+<h3>Solution Using the Two-Pointer Method</h3>
+<p>The simple idea is to execute 3SUM, but whenever we appended something to <code>result</code> , just update the best sum — i.e. closest to the target — found so far.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">approximte_three_sum</span>(<span class="hljs-params">nums, target</span>):
+    nums.sort()
+    n = <span class="hljs-built_in">len</span>(nums)
+    outer = <span class="hljs-number">0</span>
+    
+    best_sum = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+    best_diff = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+
+    <span class="hljs-keyword">while</span> outer &lt; n:
+        left = outer + <span class="hljs-number">1</span>
+        right = n - <span class="hljs-number">1</span>
+
+        <span class="hljs-keyword">while</span> left &lt; right:
+            trial_sum = nums[outer] + nums[left] + nums[right]
+            diff = trial_sum - target
+            abs_diff = <span class="hljs-built_in">abs</span>(diff)
+
+            <span class="hljs-keyword">if</span> abs_diff &lt; best_diff:
+                best_sum = trial_sum
+                best_diff = abs_diff
+
+            <span class="hljs-keyword">if</span> diff &gt; <span class="hljs-number">0</span>:
+                right -= <span class="hljs-number">1</span>
+            <span class="hljs-keyword">elif</span> diff &lt; <span class="hljs-number">0</span>:
+                left += <span class="hljs-number">1</span>
+            <span class="hljs-keyword">else</span>:
+                <span class="hljs-keyword">return</span> target
+
+        outer += <span class="hljs-number">1</span>
+
+    <span class="hljs-keyword">return</span> best_sum</code></pre></div>
+<p>Just like 3SUM, this algorithm has a time complexity of <em>O</em>(<em>n</em>²) and an additional memory complexity of <em>O</em>(1) if we use in-place sorting.</p>
+<figure><img src="img/1-LnZAGkntztRVWs2lRETuFQ.webp" alt="The Leetcode results. Image by the author." width="875" height="115" loading="lazy"><figcaption>The Leetcode results. Image by the author.</figcaption></figure>
+<p>It surprised me that this simple code performs so well compared to what other people produced!</p>
+<h2>Conclusion</h2>
+<p>In this article, we have taken a look at some classic algorithmic problems. Solving them via brute-force is often easy, but in interviews, you have to go the extra mile and find something better. Sometimes this involves spending more memory, as we could see in the 2SUM via hash tables example. But sometimes we are lucky and can create something better than brute-force without investing additional memory, such as in the 3SUM and approximate 3SUM algorithms. If you can come up with something like this, your interviewers will be really pleased!</p>
+<p><strong>Homework for you: try to solve </strong><a href="https://leetcode.com/problems/4sum/" rel="noopener"><strong>4SUM</strong></a><strong> in time <em>O</em>(<em>n</em>³) and space <em>O</em>(1)!</strong></p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/coding-interview-classics-2sum-and-approximate-3sum-2337e9893c0d">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to get away with few Labels: Label Propagation – Robert Kübler</title>
+  <meta name="description" content="Be smart and do not manually label hundreds or even thousands of data points yourself." />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/how-to-get-away-with-few-labels-label-propagation-f891782ada5c" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to get away with few Labels: Label Propagation" />
+  <meta property="og:description" content="Be smart and do not manually label hundreds or even thousands of data points yourself." />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/how-to-get-away-with-few-labels-label-propagation/" />
+  <meta property="article:published_time" content="2021-03-26" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">How to get away with few Labels: Label Propagation</h1>
+      <p class="lead">Be smart and do not manually label hundreds or even thousands of data points yourself.</p>
+      <p class="meta"><time datetime="2021-03-26">March 26, 2021</time> · 9 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Artificial Intelligence</span><span class="tag tag--on-brand">Semi Supervised Learning</span><span class="tag tag--on-brand">Unlabeled Data</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-VLD2hkUFGY9V9CiZ.webp" alt="Photo by Blanca Paloma Sánchez on Unsplash" width="4752" height="3168" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@blancaplum?utm_source=medium&amp;utm_medium=referral" rel="noopener">Blanca Paloma Sánchez</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>Introduction</h2>
+<p>A classic task for us data scientists is building a classification model for some problem. In a perfect world, data samples — including their corresponding labels — are handed to us on a silver plate. We then do our machine learning tricks and <em>mathemagic</em> to come to some useful insights that we derived from the data. So far so good.</p>
+<p>However, what often happens in our imperfect yet beautiful world is one of the following:</p>
+<ol><li><strong>We get an extremely small dataset that is at least completely labeled.</strong> In this case, building a model can be extremely tricky. We have to use advanced feature engineering, maybe even <a href="https://towardsdatascience.com/a-gentle-introduction-to-bayesian-inference-6a7552e313cb" rel="noopener">Bayesian methods</a>, and other tools to try to tackle this problem. Take the <a href="https://www.kaggle.com/c/overfitting/" rel="noopener">Overfitting Challenge on Kaggle</a> as an example: The training set consists of 250 training examples and 200 features. Have fun.</li><li><strong>We get enough data, but with no labels at all.</strong> Well, tough luck. Try clustering, but this does not necessarily solve your classification problem.</li><li><strong>We get enough data, but it is only partially labeled.</strong> This is exactly what we will be talking about in this article! Keep reading.</li></ol>
+<p>Let us assume that we are in the third scenario from now on: The size of our dataset is quite okay, we have some thousand samples, maybe even a million. But looking at the labels, frustration sets in — <strong>only a small fraction of the data is labeled!</strong></p>
+<p>In this article, I will show you how you can deal with these kinds of common situations.</p>
+<h2>The naive Method</h2>
+<p>The easiest way to approach this setting is to transform it into something we are more familiar with. Concretely:</p>
+<blockquote>Throw away the unlabeled data points and train a classifier on the remaining completely labeled, but smaller dataset.</blockquote>
+<p>Let’s analyze this approach.</p>
+<h3>Pros</h3>
+<ul><li>easy to understand and implement</li><li>fast transformation and faster training as fewer samples mean less computation</li></ul>
+<h3>Cons</h3>
+<ul><li>the model might overfit to the remaining data</li><li>bias in the process of which data is labeled might lead to wrong decision boundaries of the model</li></ul>
+<p>While the arguments on the pro side should be easy to understand, let’s look at a picture to understand the disadvantages better.</p>
+<figure><img src="img/1-N_-e0F1E34AWduZLKw7a3g.webp" alt="Image by the author." width="1040" height="519" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>As humans, we can clearly see that there are two blobs. The left one should be blue, the right one should be red. There might be some overlap in the middle, but all in all, they can be separated quite well with a straight line, i.e. logistic regression or a linear SVM.</p>
+<figure><img src="img/1-fAnjIpy_mssgdZnJ84D72A.webp" alt="Image by the author." width="1040" height="519" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>However, if we throw away the unlabeled data and fit a logistic regression, we end up with the following decision regions:</p>
+<figure><img src="img/1-3XmEbQO2mCrD_ZayWHEgug.webp" alt="Image by the author." width="1040" height="519" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p><em>Not so great.</em> The result is not bad because of overfitting, as logistic regression is a simple model. But the positions of the labeled data points are<strong> biased</strong>, i.e. <strong>they have some weird pattern </strong>that confuses the classifier. To be fair, if the labeled data points would have been kind of in the centers of the two blobs, the logistic regression would have worked much better.</p>
+<p>Of course, the <strong>overfitting problem would occur as well</strong> if we tried to throw random forests and neural networks on a training set of size four. We can conclude:</p>
+<blockquote>It is a bad idea to simply drop the unlabeled data.</blockquote>
+<p>Let us now turn to a smarter technique that allows us to incorporate not only the knowledge of the labeled data but <strong>also the features of the unlabeled data samples</strong>.</p>
+<blockquote>This is what people sometimes refer to as <strong>semi-supervised learning</strong>.</blockquote>
+<h2>The Label Propagation Algorithm</h2>
+<p>Label propagation is a neat idea originally introduced by Xiaojin Zhu and Zoubin Ghahramani [1] in 2002.</p>
+<p><strong>Important note:</strong> Here, I present a slight variation of the idea of the original paper as it is easier to explain and understand. The gist of both — and the other existing — variations is still the same.</p>
+<p>From a very high perspective, it works as follows:</p>
+<h3><strong>1. Build a graph with the data samples as nodes. Put a weighted edge between each pair of samples. The closer the samples are, the higher the weight. Labels do not matter at this point.</strong></h3>
+<p>This screams for an example. Let’s assume that we have another two-dimensional dataset that consists of only five samples. There are two classes and one sample is not labeled. The samples are the nodes of our graph.</p>
+<figure><img src="img/1-ZIenoIj4Uzlw9hKwFNbQ7g.webp" alt="Image by the author." width="527" height="417" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Now, let us build a complete graph, i.e. connect each node with any other node. We also annotate the edges with the distances between the nodes (=samples). You can choose any distance you like (i.e. Euclidean), it is just another hyperparameter of the algorithm.</p>
+<p><strong>Note:</strong> I leave out the edges between labeled samples because it keeps the visualization clear, and the algorithm does not need those anyway.</p>
+<figure><img src="img/1-MJAhiVrKrGqisIKP_XTyeQ.webp" alt="Image by the author." width="527" height="421" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Remember that we said that <strong>closer samples</strong> should have <strong>higher weights</strong> between them? So far, it’s the other way around! There are several ways to fix this, the easiest ones being: Put a minus in front of all the numbers, or (multiplicatively) invert the numbers, e.g. 4 → 1/4=0.25.</p>
+<p>What the authors in [1] propose is using some <strong>Gaussian</strong> function, sometimes also called <strong>radial basis function </strong>(rbf).</p>
+<figure><img src="img/1-MBEuIZCcrhgmCcW0my47BA.webp" alt="Image by the author." width="801" height="144" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>where <em>x</em> and <em>x</em>’ are samples. If two samples are really close, i.e. |<em>x-x</em>’| is around 0, their weight of the edge is around 1. The further they are apart, the more the weight approaches zero.</p>
+<p><em>σ</em> is a hyperparameter you can play around with. Scikit-learn’s default value for it is <em>σ</em> = 20, for example.</p>
+<p>Anyway, let us use the multiplication inverse for now. The graph becomes</p>
+<figure><img src="img/1-aaMyhDPcNJ0Uh6FWoHg8FQ.webp" alt="Image by the author." width="530" height="421" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This is the end of step 1.</p>
+<h3>2. To get the label of an unlabeled sample, start a <a href="https://upload.wikimedia.org/wikipedia/commons/f/f3/Random_walk_2500_animated.svg" rel="noopener">random walk</a> originating in this sample. One step of the walk consists of jumping from one node to an adjacent node randomly. Edges with a higher weight are chosen with a higher probability. Calculate the probability that the random walk enters a blue node first. If it is larger than 50%, label the node blue, otherwise red.</h3>
+<p>This sounds more difficult than it actually is. Let us start in the <strong>lower white, unlabeled node</strong>, for example. To proceed, we have to define probabilities for jumping to the other unlabeled node, one of the two blue nodes and the red node. An easy way to do this is by normalizing.</p>
+<p>There are four outgoing edges with the weights 1 (leading to the blue node), 0.25 (other blue node), 0.5 (other unlabeled node), and 0.5 (red node). So, for example, let us just define the probability to jump to the red node as 0.5/(1+0.25+0.5+0.5)=2/9. Jumping to the closer blue node happens with a probability of 1/(1+0.25+0.5+0.5)=4/9. You can calculate the rest yourself.</p>
+<p>Using these probabilities, there is a lot of theory involved in how to compute the probabilities in ending up in a blue or red node first. You can do it via <a href="https://en.wikipedia.org/wiki/Markov_chain" rel="noopener">Markov chains</a>, a fascinating field within mathematics. I might even write an article about it someday, but for now, I will just supply you with the results.</p>
+<p>One can calculate the following probabilities of landing in either color:</p>
+<figure><img src="img/1-GEhSXQZpw1AlFt389NOk0Q.webp" alt="Image by the author." width="875" height="73" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>With this result, we can say that the upper unlabeled node could belong to the red class, while the bottom one should be blue. We could also keep these probabilities as soft labels if we don’t want to commit to a single class.</p>
+<figure><img src="img/1-izdScqLIqJmxMVQtYDMnEg.webp" alt="Image by the author." width="527" height="417" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This is probably also what you have expected intuitively, which speaks for this method.</p>
+<p>Let us now see this method in action!</p>
+<h2>Label Propagation with scikit-learn</h2>
+<p>Using label propagation is easy, yet again thanks to scikit-learn! In the following snippet I</p>
+<ol><li>load all libraries and the MNIST dataset,</li><li>mask around <strong>90%</strong> of the labels with a <strong>-1</strong>, the expected input for a missing label, and then</li><li>use label propagation to restore the labels that I just masked.</li></ol>
+<p>Since we know the real labels, in this case, we can even assess the performance on the masked set. Note, however, that usually, we cannot do this.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">from</span> sklearn.datasets <span class="hljs-keyword">import</span> load_digits
+<span class="hljs-keyword">from</span> sklearn.metrics <span class="hljs-keyword">import</span> classification_report
+<span class="hljs-keyword">from</span> sklearn.semi_supervised <span class="hljs-keyword">import</span> LabelPropagation
+
+np.random.seed(<span class="hljs-number">0</span>)
+
+X, y_true = load_digits(return_X_y=<span class="hljs-literal">True</span>)
+
+n = <span class="hljs-built_in">len</span>(y)
+mask = np.random.choice(<span class="hljs-built_in">range</span>(n), <span class="hljs-number">9</span>*n//<span class="hljs-number">10</span>, replace=<span class="hljs-literal">False</span>)
+y_missing = y_true.copy()
+y_missing[mask] = -<span class="hljs-number">1</span> <span class="hljs-comment"># -1 indicates a missing label</span>
+
+lp = LabelPropagation(gamma=<span class="hljs-number">.25</span>) <span class="hljs-comment"># rbf is the default, gamma = 1/σ²!</span>
+lp.fit(X, y_missing) <span class="hljs-comment"># run the algorithm we described above</span>
+
+<span class="hljs-built_in">print</span>(classification_report(y_true[mask], lp.transduction_[mask]))</code></pre></div>
+<p>The output is the following:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang"></span><button class="code-copy" type="button">Copy</button></div><pre><code>              precision    recall  f1-score   support
+           0       0.98      0.99      0.98       161
+           1       0.90      0.99      0.94       163
+           2       1.00      0.96      0.98       159
+           3       0.90      0.95      0.92       168
+           4       0.98      0.97      0.97       159
+           5       0.95      0.97      0.96       161
+           6       0.99      0.98      0.98       166
+           7       0.99      0.98      0.98       159
+           8       0.91      0.85      0.88       160
+           9       0.95      0.88      0.91       161
+
+    accuracy                           0.95      1617
+   macro avg       0.95      0.95      0.95      1617
+weighted avg       0.95      0.95      0.95      1617</code></pre></div>
+<p>An accuracy of 95%, what else can I say? <em>It’s amazing! </em>The algorithm merely had access to labels for <strong>10%</strong> of the data, yet it managed to label the other samples correctly in nearly all cases. When I saw this example in a different form on the<a href="https://scikit-learn.org/stable/auto_examples/semi_supervised/plot_label_propagation_digits.html" rel="noopener"> scikit-learn page</a> first, that’s when I became a believer. And I bet that this might be useful for your everyday work, too!</p>
+<p>Sure, it’s not 100% correct, but it is a valid option if labeling thousands or even millions of samples yourself is not where you want to go.</p>
+<h2>Remarks</h2>
+<p>As a final official act, let me point you to some interesting details.</p>
+<h3>Connection to KNN</h3>
+<p>If you think about it, the label propagation feels a bit <a href="https://towardsdatascience.com/understanding-by-implementing-k-nearest-neighbors-469d6f84b8a9" rel="noopener"><em>k</em>-nearest neighbor<em>-ish</em></a><em>, </em>doesn’t it? Imagine that you trained a KNN classifier. During prediction time, a new point with no label comes in. You scan your whole training dataset and pick the closest points from there. The closer the points are to the new point, the more important they are.</p>
+<p>It’s the same for label propagation, as we have seen. The closer two samples <em>x</em>, <em>x</em>’ are, the larger the weight of the edge between them in the graph, the higher the probability that you jump from <em>x</em> to <em>x</em>’ and vice versa. The parallels are there, yet label propagation is a bit more complicated than <em>k</em>-nearest neighbors.</p>
+<p>Label propagation considers numerous unlabeled samples at once, and they help each other propagating the correct labels everywhere in the graph / dataset. In the case of KNN, each sample is on its own. Therefore, label propagation is a smarter algorithm in a sense. Although we should not compare apples and <em>pears</em>, as we say in Germany: both algorithms solve different problems.</p>
+<h3>The Graphs are HUGE</h3>
+<p>Imagine that you have a dataset consisting of 1,000,000 samples. The graph that is created in the course of label propagation then has around</p>
+<blockquote><strong>1,000,000 * (1,000,000–1) / 2 = </strong>499,999,500,000</blockquote>
+<p>edges. If you store the weights of these edges as 64 bit floats, that would be <strong>4 TB</strong> already. Too much for your RAM, too slow to handle when writing it to disk. Be aware that this is how I explained the algorithm and that this is also the default behavior of<a href="https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.LabelPropagation.html" rel="noopener"> scikit-learns </a><code><a href="https://scikit-learn.org/stable/modules/generated/sklearn.semi_supervised.LabelPropagation.html" rel="noopener">LabelPropagation</a></code>.</p>
+<p>What you can do in these cases is building an <em>incomplete</em> graph. Instead of connecting every sample node with every other node, connect it with its <em>k</em> nearest neighbors. (<em>There it is again.</em>)</p>
+<p>In this case, there are only <em>k </em>* 1,000,000 edges, and for a small value such as <em>k</em>=7, this is still easy to handle. You can use this approach in scikit-learn via setting <code>kernel='knn'</code> and then playing around with the <code>n_neighbors</code> parameter as well.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have examined the problem of having a dataset with only a small portion of labeled data. We have established that throwing away the unlabeled data points can end in a disaster and that smarter approaches are needed, one of them being label propagation.</p>
+<p>This algorithm works by building a graph where the samples from the dataset are the nodes and there is an edge between each pair of samples. For an unlabeled sample, start a random walk from there and see in which class of the labeled samples you end up most of the time.</p>
+<p>We have then seen that this approach can work extremely well, demonstrated with an MNIST example with only 10% labeled data. The accuracy was a whopping 95%, which is not perfect, but better than the alternative: labeling the remaining 90%, or <strong>1617</strong> samples, by hand.</p>
+<p>But wait… labeling the remaining dataset by hand is actually not the only alternative. Another path that we did not speak about today is <strong>active learning.</strong></p>
+<p>Whatever the case, this is a story for another time.</p>
+<h2>References</h2>
+<p>[1] Xiaojin Zhu and Zoubin Ghahramani, <a href="http://pages.cs.wisc.edu/~jerryzhu/pub/CMU-CALD-02-107.pdf" rel="noopener">Learning from labeled and unlabeled data with label propagation</a> (2002), Technical Report CMU-CALD-02–107, Carnegie Mellon University</p>
+<p>[more] <a href="https://scikit-learn.org/stable/modules/semi_supervised.html#label-propagation" rel="noopener">The scikit-learn label propagation user guide</a></p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/how-to-get-away-with-few-labels-label-propagation-f891782ada5c">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

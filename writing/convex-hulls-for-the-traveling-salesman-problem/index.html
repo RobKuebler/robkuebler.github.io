@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convex Hulls for the Traveling Salesman Problem – Robert Kübler</title>
+  <meta name="description" content="Improve your tours with the convex hulls as waypoints" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/convex-hulls-for-the-traveling-salesman-problem-71622e1867bf" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Convex Hulls for the Traveling Salesman Problem" />
+  <meta property="og:description" content="Improve your tours with the convex hulls as waypoints" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/convex-hulls-for-the-traveling-salesman-problem/" />
+  <meta property="article:published_time" content="2023-12-05" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Convex Hulls for the Traveling Salesman Problem</h1>
+      <p class="lead">Improve your tours with the convex hulls as waypoints</p>
+      <p class="meta"><time datetime="2023-12-05">December 5, 2023</time> · 4 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Algorithms</span><span class="tag tag--on-brand">Operations Research</span><span class="tag tag--on-brand">Heuristics</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-_7pwMTycJbuvYz0R.webp" alt="Photo by James Wheeler on Unsplash" width="3000" height="1993" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@souvenirpixels?utm_source=medium&amp;utm_medium=referral" rel="noopener">James Wheeler</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>You know what is better than convex hulls and the traveling salesman problem (TSP)? Combining these two, exactly! The idea is so simple that I will immediately give it to you.</p>
+<blockquote>First, compute a convex hull. This is your starting tour that you can extend with methods such as greedy insertion.</blockquote>
+<p>And that’s it already. If you do not know what any of this means, please read other introductory articles about convex hulls and the TSP.</p>
+<p><a href="https://allaboutalgorithms.com/simple-heuristics-for-the-traveling-salesman-problem-in-python-995d491c5521" rel="noopener">Simple Heuristics for the Traveling Salesman Problem in Python</a></p>
+<p><a href="https://allaboutalgorithms.com/computing-convex-hulls-b08c9c48ab5a" rel="noopener">Computing Convex Hulls</a></p>
+<p>To be fair, this method only works directly in the case of the <strong>Euclidean TSP</strong>.<strong> </strong>This is a special class of TSP problems where the distance between two cities is given by the Euclidean distance, also known as the L2 norm. However, there are also ways to extend it to non-Euclidean instances as shown by the authors of the paper <a href="https://arxiv.org/abs/2302.06582" rel="noopener">A Convex Hull Cheapest Insertion Heuristic for the Non-Euclidean and Precedence Constrained TSPs</a>. But we will keep it simple here.</p>
+<p>To the best of my knowledge, S. Eilon, C. D. T. Watson-Gandy, N. Christofides came up with this method in 1971 in their book <strong>Distribution management-mathematical modelling and practical analysis</strong>. Despite being fairly old, this idea stood the test of time as it is still picked up today as a heuristic for solving large TSPs. The paper I mentioned above is from 2023, for example.</p>
+<h2>Meta-Algorithm</h2>
+<p>Let us only consider Euclidean TSPs from now on. As already indicated, we will create the following algorithm.</p>
+<ol><li>Compute the convex hull.</li><li>Extend the hull to a complete tour.</li><li><strong>Optional:</strong> Improve the tour.</li></ol>
+<p>The convex hull serves as a reasonable subtour to start with, and then it gets completed in the second step. In the following animation, I used the gift wrapping algorithm to find the convex hull as step 1 and then extended this subtour via the greedy insertion heuristic as step 2. For step 3, I tried the swap and two-opt heuristics, but they could not improve the tour in this case, also check out this article:</p>
+<p><a href="https://allaboutalgorithms.com/improvement-heuristics-for-the-traveling-salesman-problem-in-python-d89c07f218b2" rel="noopener">Improvement Heuristics for the Traveling Salesman Problem in Python</a></p>
+<p>Here is what I got:</p>
+<figure><img src="img/1-cZzKPzCMZduJ9E7jdKpT7Q.webp" alt="Image by the author." width="640" height="480" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>Preparations</h3>
+<p>We can reuse a lot of code from the other three articles that I linked. For convenience, I will paste it here. For the convex hull in step 1, you can use the following code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">check_is_left</span>(<span class="hljs-params">a, b, c</span>):
+    <span class="hljs-keyword">return</span> (b[<span class="hljs-number">0</span>] - a[<span class="hljs-number">0</span>]) * (c[<span class="hljs-number">1</span>] - a[<span class="hljs-number">1</span>]) - (b[<span class="hljs-number">1</span>] - a[<span class="hljs-number">1</span>]) * (c[<span class="hljs-number">0</span>] - a[<span class="hljs-number">0</span>]) &gt; <span class="hljs-number">0</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">gift_wrapping</span>(<span class="hljs-params">points</span>):
+    start = <span class="hljs-built_in">min</span>(<span class="hljs-built_in">enumerate</span>(points), key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">1</span>])[<span class="hljs-number">0</span>]
+    hull = []
+    n = <span class="hljs-built_in">len</span>(points)
+
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+        hull.append(start)
+
+        end = (start + <span class="hljs-number">1</span>) % n
+
+        <span class="hljs-keyword">for</span> other <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+            <span class="hljs-keyword">if</span> check_is_left(points[start], points[end], points[other]):
+                end = other
+
+        <span class="hljs-keyword">if</span> end == hull[<span class="hljs-number">0</span>]:
+            <span class="hljs-keyword">return</span> hull + [end]
+        <span class="hljs-keyword">else</span>:
+            start = end</code></pre></div>
+<p>For extending it to a full tour, I changed the old code a bit since it always started with the sub tour [start, start], but now we need the convex hull as input that we will pass as the <code>start_tour</code> argument.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">greedy_insert</span>(<span class="hljs-params">distance_matrix, start_tour</span>):
+    unvisited_cities = <span class="hljs-built_in">set</span>(<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(distance_matrix))) - <span class="hljs-built_in">set</span>([city <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> start_tour])
+    tour = start_tour.copy()
+    total_length = <span class="hljs-built_in">sum</span>([distance_matrix[tour[i]][tour[i + <span class="hljs-number">1</span>]] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(tour) - <span class="hljs-number">1</span>)])
+
+    <span class="hljs-keyword">while</span> unvisited_cities:
+        total_length, best_i, best_city = <span class="hljs-built_in">min</span>(
+            (
+                (
+                    total_length
+                    - distance_matrix[tour[i - <span class="hljs-number">1</span>]][tour[i]]
+                    + distance_matrix[tour[i - <span class="hljs-number">1</span>]][city]
+                    + distance_matrix[city][tour[i]],
+                    i,
+                    city,
+                )
+                <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> unvisited_cities
+                <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(tour))
+            ),
+            key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">0</span>],
+        )
+        tour = tour[:best_i] + [best_city] + tour[best_i:]
+        unvisited_cities.remove(best_city)
+
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;tour&quot;</span>: tour, <span class="hljs-string">&quot;length&quot;</span>: total_length}</code></pre></div>
+<p>In general, you can then improve the tour that you get from the two steps above further using the following code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">two_opt_step</span>(<span class="hljs-params">distance_matrix, initial_result</span>):
+    best_result = initial_result
+    <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(initial_result[<span class="hljs-string">&quot;tour&quot;</span>]) - <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, j - <span class="hljs-number">1</span>):
+            start = initial_result[<span class="hljs-string">&quot;tour&quot;</span>][:i]
+            middle = initial_result[<span class="hljs-string">&quot;tour&quot;</span>][i:j]
+            end = initial_result[<span class="hljs-string">&quot;tour&quot;</span>][j:]
+            new_result = {
+                <span class="hljs-string">&quot;tour&quot;</span>: start + <span class="hljs-built_in">list</span>(<span class="hljs-built_in">reversed</span>(middle)) + end,
+                <span class="hljs-string">&quot;length&quot;</span>: initial_result[<span class="hljs-string">&quot;length&quot;</span>]
+                - distance_matrix[start[-<span class="hljs-number">1</span>]][middle[<span class="hljs-number">0</span>]]
+                - distance_matrix[middle[-<span class="hljs-number">1</span>]][end[<span class="hljs-number">0</span>]]
+                + distance_matrix[start[-<span class="hljs-number">1</span>]][middle[-<span class="hljs-number">1</span>]]
+                + distance_matrix[middle[<span class="hljs-number">0</span>]][end[<span class="hljs-number">0</span>]],
+            }
+
+            <span class="hljs-keyword">if</span> new_result[<span class="hljs-string">&quot;length&quot;</span>] &lt; best_result[<span class="hljs-string">&quot;length&quot;</span>]:
+                best_result = new_result
+
+    <span class="hljs-keyword">return</span> best_result
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">hill_climb</span>(<span class="hljs-params">distance_matrix, initial_result, step_function, max_iter</span>):
+    best_result = initial_result
+    counter = <span class="hljs-number">0</span>
+
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+        new_result = step_function(distance_matrix, best_result)
+        counter += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> new_result[<span class="hljs-string">&quot;length&quot;</span>] &lt; best_result[<span class="hljs-string">&quot;length&quot;</span>] <span class="hljs-keyword">and</span> counter &lt;= max_iter:
+            best_result = new_result
+        <span class="hljs-keyword">else</span>:
+            <span class="hljs-keyword">return</span> best_result</code></pre></div>
+<h3>Putting everything together</h3>
+<p>Now, let us create our dataset again via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">import</span> math
+
+random.seed(<span class="hljs-number">123</span>)
+
+cities = [(random.random(), random.random()) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">30</span>)]
+
+distance_matrix = [
+    [math.sqrt((start_city[<span class="hljs-number">0</span>] - end_city[<span class="hljs-number">0</span>]) ** <span class="hljs-number">2</span> + (start_city[<span class="hljs-number">1</span>] - end_city[<span class="hljs-number">1</span>]) ** <span class="hljs-number">2</span>) <span class="hljs-keyword">for</span> end_city <span class="hljs-keyword">in</span> cities]
+    <span class="hljs-keyword">for</span> start_city <span class="hljs-keyword">in</span> cities
+]</code></pre></div>
+<p>and call our meta-algorithm like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>hull = gift_wrapping(cities) <span class="hljs-comment"># step 1</span>
+result = greedy_insert(distance_matrix, hull) <span class="hljs-comment"># step 2</span>
+improved_result = hill_climb(distance_matrix, result, swap_step, max_iter=<span class="hljs-number">100</span>) <span class="hljs-comment"># step 3</span></code></pre></div>
+<p>We can plot the result via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">plot</span>(<span class="hljs-params">result, cities</span>):
+    plt.scatter(
+        [city[<span class="hljs-number">0</span>] <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> cities],
+        [city[<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> cities],
+    )
+
+    plt.plot(
+        [cities[result[<span class="hljs-string">&quot;tour&quot;</span>][i]][<span class="hljs-number">0</span>] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(result[<span class="hljs-string">&quot;tour&quot;</span>]))],
+        [cities[result[<span class="hljs-string">&quot;tour&quot;</span>][i]][<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(result[<span class="hljs-string">&quot;tour&quot;</span>]))],
+        c=<span class="hljs-string">&quot;k&quot;</span>,
+        linewidth=<span class="hljs-number">1</span>,
+        zorder=-<span class="hljs-number">1</span>,
+    )
+
+    plt.title(<span class="hljs-string">f&quot;Length = <span class="hljs-subst">{result[<span class="hljs-string">&#x27;length&#x27;</span>]:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+
+    plt.axis(<span class="hljs-string">&quot;off&quot;</span>)
+    
+plot(improved_result, cities)</code></pre></div>
+<figure><img src="img/1-Vfmj4XHNsB4cUE5RbdH8Cg.webp" alt="Image by the author." width="576" height="439" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The result is better than using the greedy insertion heuristic in step 2 alone.</p>
+<h2>Discussion</h2>
+<p>Okay, so we started with a special kind of sub tour — the convex hull — and used this as a basis for our full tour. But why does this even make sense?</p>
+<h3>Correctness</h3>
+<p>Eilon, Watson-Gandy, and Christofides have the answer:</p>
+<blockquote>The order in which the cities appear in the optimal tour is the same as in <strong><em>the convex hull.</em></strong></blockquote>
+<figure><img src="img/1-_k5ztHcrWqQ4JvdmHOUF3w.webp" alt="Image by the author." width="576" height="493" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You can that the cities in the optimal tour and the convex hull appear in the same order, 1 to 7. This is true for any Euclidean TSP, and the reason is quite intuitive: if you have a tour that visits the hull cities in a different order, let us say we start in hull city 1 and the next hull city is 5. Then we have a tour from the top left corner to the bottom right corner. At some point, we have to visit the hull cities 2 and 6. The path between them will intersect the path between the hull cities 1 and 5.</p>
+<figure><img src="img/1-qBjYb1xuuX6frkcP1R55Hg.webp" alt="Image by the author." width="2389" height="797" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>If we have such an intersection, we can immediately create a better tour by untangling it, such as the two-opt heuristic is doing. Hence, an optimal tour visits the city in the same order as the convex hull.</p>
+<p>However, this does <strong>not </strong>mean that a tour that is initialized with the convex hull will always be better than just using the heuristic. I did some experiments with random city layouts with 30 cities, and <strong>in about 94%</strong> of the cases, the <strong>meta-algorithm was better</strong>. But sometimes it is not, keep this in mind. Here is the code for the experiment:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>counter = <span class="hljs-number">0</span>
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1000</span>):
+    <span class="hljs-comment"># create random data</span>
+    cities = [(random.random(), random.random()) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">30</span>)]
+
+    distance_matrix = [
+        [math.sqrt((start_city[<span class="hljs-number">0</span>] - end_city[<span class="hljs-number">0</span>]) ** <span class="hljs-number">2</span> + (start_city[<span class="hljs-number">1</span>] - end_city[<span class="hljs-number">1</span>]) ** <span class="hljs-number">2</span>) <span class="hljs-keyword">for</span> end_city <span class="hljs-keyword">in</span> cities]
+        <span class="hljs-keyword">for</span> start_city <span class="hljs-keyword">in</span> cities
+    ]
+
+    <span class="hljs-comment"># start with the hull</span>
+    hull = gift_wrapping(cities)
+    hull_tour = greedy_insert(distance_matrix, hull)
+    improved_hull_tour = hill_climb(distance_matrix, hull_tour, swap_step, max_iter=<span class="hljs-number">100</span>)
+
+    <span class="hljs-comment"># don&#x27;t start with a hull</span>
+    tour = greedy_insert(distance_matrix, [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>])
+    improved_tour = hill_climb(distance_matrix, tour, swap_step, max_iter=<span class="hljs-number">100</span>)
+
+    <span class="hljs-comment"># handle cases when the convex hull was harmful</span>
+    <span class="hljs-keyword">if</span> improved_hull_tour[<span class="hljs-string">&quot;length&quot;</span>] &gt; improved_tour[<span class="hljs-string">&quot;length&quot;</span>]:
+        counter += <span class="hljs-number">1</span>
+        plot(improved_hull_tour, cities)
+        plt.show()
+        plot(improved_tour, cities)
+        plt.show()
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;------------&quot;</span>)
+
+<span class="hljs-built_in">print</span>(counter)</code></pre></div>
+<h3>Run-time and memory</h3>
+<p>Computing a convex hull is faster than the heuristics, so performance-wise it makes sense to use convex hulls as a preprocessing step. The gift wrapping algorithm that I implemented runs in time <em>O</em>(<em>n</em>·<em>h</em>) while the greedy insertion how I implemented it runs in time <em>O</em>(<em>n</em>³), where <em>n</em> is the number of cities and <em>h</em> is the number of cities on the convex hull. A better implementation of the greedy insertion heuristic runs in time <em>O</em>(<em>n</em>²·log(<em>n</em>)), but still this step dominates the run time. This means that asymptotically we get the convex hull preprocessing for free since <em>O</em>(<em>n</em>·<em>h</em>) + <em>O</em>(<em>n</em>²·log(<em>n</em>)) = <em>O</em>(<em>n</em>²·log(<em>n</em>)). Usually, further local improvements such as two-opt run in time at least <em>n</em>² as well. The memory is just <em>O</em>(<em>n</em>) for string the cities in order.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have shed light on a simple preprocessing step for heuristic TSP algorithms. We have seen that starting with a convex hull and then extending it to a full tour might run faster and give a better quality solution, which makes convex hull preprocessing a step you should always consider. Still sometimes omitting the hull step results in a better solution. But in my experiments, most of the time pre-computing a convex hull resulted in a shorter tour.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/convex-hulls-for-the-traveling-salesman-problem-71622e1867bf">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

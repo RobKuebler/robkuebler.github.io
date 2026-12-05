@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A gentle Introduction to Bayesian Inference – Robert Kübler</title>
+  <meta name="description" content="Learn about the difference between the frequentist and the Bayesian approach to reasoning" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/a-gentle-introduction-to-bayesian-inference-6a7552e313cb" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="A gentle Introduction to Bayesian Inference" />
+  <meta property="og:description" content="Learn about the difference between the frequentist and the Bayesian approach to reasoning" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/a-gentle-introduction-to-bayesian-inference/" />
+  <meta property="article:published_time" content="2020-12-16" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">A gentle Introduction to Bayesian Inference</h1>
+      <p class="lead">Learn about the difference between the frequentist and the Bayesian approach to reasoning</p>
+      <p class="meta"><time datetime="2020-12-16">December 16, 2020</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Bayesian Statistics</span><span class="tag tag--on-brand">Bayesian Machine Learning</span><span class="tag tag--on-brand">Maximum Likelihood</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-hIv5batAWgRLG_Rr.webp" alt="Photo by Sergi Viladesau on Unsplash" width="4593" height="3185" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@svi_designs?utm_source=medium&amp;utm_medium=referral" rel="noopener">Sergi Viladesau</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>A Short Story</h2>
+<p><span>T</span>he three friends Frequentist Frank, Stubborn Stu, and Bayesian Betty go to a funfair where a mysterious-looking tent catches their eyes. Inside, they meet Claire Voyant, who claims to be a… fortune teller. The friends don’t believe her, of course — <em>they need proof</em>. So they conduct a little experiment:</p>
+<p>The friends take an ordinary deck of cards. Frank shuffles it and draws a card randomly, not showing it to Claire. He asks her to name the color of the card he has just drawn; red or black. <em>The chance of succeeding for a fortune teller should be 100%; for an average person, it is only 50%</em>.</p>
+<p><strong>Claire answers correctly</strong>. He puts the card back into the deck and hands it over to Stu. Stu repeats the same steps, drawing a face-down card and asking Clair to name the color. <strong>She is right again</strong>. And it was bound to happen; Clair<strong> had the correct answer for the </strong>third time when Betty did the experiment. The friends turn their backs on Claire and discuss. Which conclusion do they draw from this experiment?</p>
+<h3>Stu’s Explanation</h3>
+<p>Stubborn Stu starts with a radical view:</p>
+<blockquote>I don’t care about the experiment. From my experience, it’s doubtful that she has psychic powers. If I had to quantify my belief, I would say there is a 0.1% chance she has this kind of power.</blockquote>
+<p>Stu has a prior belief that he thinks is the absolute truth in his head. In mathematical terms, this is</p>
+<figure><img src="img/1-cgOj46EcNZAi6ROmhcGXEg.webp" alt="Stu’s prior belief. Note that there is no ‘data’ term involved." width="143" height="83" loading="lazy"><figcaption>Stu’s prior belief. Note that there is no ‘data’ term involved.</figcaption></figure>
+<p>where θ is either ‘fortune teller’ with a probability of 0.1% and ‘not a fortune teller’ with a probability of 99.9%, i.e.</p>
+<figure><img src="img/1-bpVe42-EdYoDQzAFaG7Brw.webp" alt="" width="1249" height="207" loading="lazy"></figure>
+<h3>Frank’s Explanation</h3>
+<p>Stu has got a legitimate yet straightforward answer. But Frequentist Frank sees things differently:</p>
+<blockquote>Data is everything. She got 3 out of 3 right, so I say she clearly has psychic powers.</blockquote>
+<p>He has come to this conclusion via a <em>Maximum Likelihood </em>approach, where he maximized the following <em>likelihood</em> formula with respect to θ:</p>
+<figure><img src="img/1-B0ORqaXfbEHMMeZeoV0d2g.webp" alt="Frank tries to find the θ that maximizes this term: The probability of the observed data, given that Claire is or is not a fortune teller." width="373" height="83" loading="lazy"><figcaption>Frank tries to find the θ that maximizes this term: The probability of the observed data, given that Claire is or is not a fortune teller.</figcaption></figure>
+<p>Here, the data is that <strong>Claire scored right three times;</strong> thus, Frank can try out the two possible values for θ:</p>
+<figure><img src="img/1-7pEswYC2DAZBUhLPlffPxA.webp" alt="The probability of getting 3 out of 3 right, given that she really is a fortune teller is 100%." width="1057" height="83" loading="lazy"><figcaption>The probability of getting 3 out of 3 right, given that she really is a fortune teller is 100%.</figcaption></figure>
+<figure><img src="img/1-fI8IPPd27uknRfKc1nJ1Nw.webp" alt="The probability of getting 3 right, given that she is only an ordinary human is 12.5%." width="1622" height="218" loading="lazy"><figcaption>The probability of getting 3 right, given that she is only an ordinary human is 12.5%.</figcaption></figure>
+<p>Frank votes for psychic powers because the probability of observing this kind of outcome (getting 3 colors right) is higher for a fortune teller than an ordinary person. <strong>Note that he can’t give a probability that she is not a fortune teller. The maximum likelihood approach does not allow for that.</strong></p>
+<p>Betty thinks:</p>
+<blockquote>Both explanations are extreme in their own ways. Stubborn Stu disregards the collected data, which is clearly stupid. However, Frank pays too much attention to the data, as if nothing else exists in this world. Maybe Claire was just lucky, especially with only 3 trials.</blockquote>
+<p>You can argue that Frank behaves unreasonably, too, <strong>but he merely does what we Data Scientists often do</strong>.</p>
+<blockquote>If we do a standard linear regression or train a neural network, for example, we behave like Frequentist Frank: we search for some real-valued parameters or weights of the model that best fit the observed data. The only difference is that Frank only has to determine one discrete parameter that can take the two values {‘fortune teller’, ‘not a fortune teller’}. According to the Maximum Likelihood approach, if he has to decide, ‘fortune teller’ is the better fit for the observed data (getting 3 answers right) Frank’s approach kind of <strong><em>overfits</em></strong> in the presence of very small data.</blockquote>
+<h3>Betty’s Explanation</h3>
+<p>So, Bayesian Betty tries to find an explanation that somehow connects these extremes.</p>
+<figure><img src="img/1-j9QoQhKN7-ojJKNIJQ0fyw.webp" alt="" width="781" height="271" loading="lazy"></figure>
+<p>She reasons:</p>
+<blockquote>I start off with a prior belief. Then, I look at the observed data and let each data point change my mind slightly. The more data I observe, the further I can drift off my initial belief. This procedure results in my posterior belief.</blockquote>
+<p>The key to expressing this kind of reasoning is — you guessed it — the Bayes Formula, which contains some old friends:</p>
+<figure><img src="img/1-NGPPZf3keQKeZKIoHaN3kA.webp" alt="The Bayes theorem. θ are the parameters of the model, data the observed data." width="780" height="411" loading="lazy"><figcaption>The Bayes theorem. θ are the parameters of the model, data the observed data.</figcaption></figure>
+<p>Here, you can see that the Bayes approach combines the frequentist’s likelihood and the simple prior by multiplication. Because the resulting quantity <em>p(</em>data<em> | θ) p(θ)</em> is not a probability (or density) anymore in general, we have to scale it. That is why the <em>p</em>(data) is around in the denominator.</p>
+<p>But now we have another problem: What is <em>p(</em>data<em>)</em> anyway? How to compute it? The <a href="https://en.wikipedia.org/wiki/Law_of_total_probability" rel="noopener">law of total probability</a> says the following:</p>
+<figure><img src="img/1-2Y33Q5_SsvqeL2oy0hXB1A.webp" alt="" width="1093" height="181" loading="lazy"></figure>
+<p>and this formula only involves terms that we know already!</p>
+<p>With her great mental capacities, Bayesian Betty uses formulas and plugs all the values in.</p>
+<figure><img src="img/1-BEq3S16w15mFNgZfZi0dIw.webp" alt="" width="4733" height="517" loading="lazy"></figure>
+<p>In the same way, or even simpler, she computes</p>
+<figure><img src="img/1-_A4x2efTt_lysz8I_rt6Kg.webp" alt="" width="2553" height="83" loading="lazy"></figure>
+<p>After a more extended break, she says:</p>
+<blockquote>Considering Stu’s prior and Frank’s likelihoods, I think Claire merely a normal person. If I have to quantify my data-backed belief, I would say there is a 0.8% chance that she has psychic powers.</blockquote>
+<p>Note how she has come to the same conclusion as Stu. The probability of Claire being a fortune teller is still low. However, Betty uses existing data in addition to a simple prior belief to boost the confidence in Claire being a fortune teller by <strong>eight times</strong> compared to Stu’s 0.1%. And it makes sense: Even if they have repeated the experiment only 3 times, Claire has undeniably gotten everything right. Intuitively, this <strong>has to</strong> increase the chance of her having psychic powers.</p>
+<h3>The Verdict</h3>
+<p>The friends discuss it again. Is Claire a fortune teller? They all agree with Betty’s arguments and conclude:</p>
+<blockquote>We don’t know, but probably not.</blockquote>
+<p>The friends go home and call it a day.</p>
+<figure><img src="img/1-OV1UJB9TYgnnXwjlMqvbSw.webp" alt="" width="241" height="81" loading="lazy"></figure>
+<p>Not satisfied? Well, with the power of <strong><em>M.A.T.H.S </em></strong>we can simulate different ways the story could have ended. What if they tried it with 10 cards instead of 3, and she got all the colors right? Or even 20? Here’s a picture of the answers:</p>
+<figure><img src="img/1-0rnISk-qkwZCSKBD8NY3kw.webp" alt="" width="835" height="403" loading="lazy"></figure>
+<p>For this particular prior belief, 10 correct answers would have been enough to be quite uncertain about Claire’s mystic powers already. For 13 correct answers, the probability of Claire being a fortune teller would already be at a whopping <strong>90%</strong>.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have seen the Bayesian approach in action with the help of a small example. It uses prior knowledge and updates it with observed data to create a posterior, exactly like humans intuitively do.</p>
+<figure><img src="img/1-lsp12ng6mVXtFrgioJr55A.webp" alt="The Bayesian approach." width="751" height="81" loading="lazy"><figcaption>The Bayesian approach.</figcaption></figure>
+<h3>Advantages</h3>
+<p>Obviously, this approach is better than discarding the data and just proceeding with some prior. It is even more powerful than the maximum likelihood method. You can see this by choosing a <em>flat prior, </em>i.e., the prior gives the same probability (or density) to every possible value <em>θ </em>and is essentially a constant<em>. </em>By doing this, the<em> θ </em>that maximizes the posterior distribution also maximizes the likelihood.</p>
+<p>Furthermore, the Bayes method even gives you a distribution of the parameters, while the maximum likelihood method does not. This is a great advantage since you can always easily quantify your beliefs.</p>
+<h3>Disadvantages</h3>
+<p>This approach is computationally more involved — for humans as well as computers. Computing the posterior is a complex problem in general and requires advanced algorithms such as <a href="https://en.wikipedia.org/wiki/Markov_chain_Monte_Carlo" rel="noopener">Markov chain Monte Carlo</a>. In our case, it was still easy enough, though. Betty could even do it in her head.</p>
+<h2>Further Readings</h2>
+<p>Check out my hands-on articles about solving a slightly more difficult problem using Bayes.</p>
+<p><a href="https://towardsdatascience.com/beginner-friendly-bayesian-inference-2e2839a9ae18" rel="noopener">Beginner-friendly Bayesian Inference</a></p>
+<p><a href="https://towardsdatascience.com/conducting-bayesian-inference-in-python-using-pymc3-d407f8d934a5" rel="noopener">Conducting Bayesian Inference in Python using PyMC3</a></p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/a-gentle-introduction-to-bayesian-inference-6a7552e313cb">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

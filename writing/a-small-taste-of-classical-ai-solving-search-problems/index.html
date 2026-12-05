@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Small Taste of Classical AI: Solving Search Problems – Robert Kübler</title>
+  <meta name="description" content="Learn how to solve search problems in a systematic and general way" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/a-small-taste-of-classical-ai-solving-search-problems-aab1a1984a24" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="A Small Taste of Classical AI: Solving Search Problems" />
+  <meta property="og:description" content="Learn how to solve search problems in a systematic and general way" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/a-small-taste-of-classical-ai-solving-search-problems/" />
+  <meta property="article:published_time" content="2022-06-23" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">A Small Taste of Classical AI: Solving Search Problems</h1>
+      <p class="lead">Learn how to solve search problems in a systematic and general way</p>
+      <p class="meta"><time datetime="2022-06-23">June 23, 2022</time> · 11 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Artificial Intelligence</span><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Algorithms</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-1b1VWe9eAlhlaGRk.webp" alt="Photo by Mae Mu on Unsplash" width="3454" height="2763" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@picoftasty?utm_source=medium&amp;utm_medium=referral" rel="noopener">Mae Mu</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>In the broad field of artificial intelligence, there is the exciting branch of <strong>state-space search problems</strong> that is filled with all of your favorite puzzles:</p>
+<ul><li><a href="https://en.wikipedia.org/wiki/Sudoku" rel="noopener">Sudokus</a>,</li><li><a href="https://en.wikipedia.org/wiki/Sliding_puzzle" rel="noopener">sliding puzzles</a>, also known as 8-puzzles, 15-puzzles, …,</li><li>the <a href="https://en.wikipedia.org/wiki/Tower_of_Hanoi" rel="noopener">Tower of Hanoi</a> (recursion lecture flashbacks, anyone?),</li><li>the <a href="https://en.wikipedia.org/wiki/Pancake_sorting" rel="noopener">pancake sorting problem</a> that we use as an example later,</li><li>the <a href="https://en.wikipedia.org/wiki/Eight_queens_puzzle" rel="noopener"><em>n </em>queens problem</a></li><li>and many more.</li></ul>
+<p>Maybe you had to write algorithms to solve some of these or other search problems of that style. Chances are also that you had a uniquely tailored algorithm for each of these problems, which is quite tedious.</p>
+<p>In this article, I want to show you</p>
+<ol><li>how these (and other) problems are connected and</li><li>how to write a meta-algorithm that solves all of them.</li></ol>
+<blockquote><strong><em>SPOILER: Find the code on </em></strong><a href="https://github.com/Garve/search_problems/blob/main/search_problems.ipynb" rel="noopener"><strong><em>my Github</em></strong></a><strong><em>.</em></strong></blockquote>
+<h2><strong>State-Space Search Problems</strong></h2>
+<p>The problems — which I will also call <strong>games</strong> from now — above are not as complex as chess, Go, or any advanced computer game. Still, they are interesting to study, and solving some of them can be <a href="https://en.wikipedia.org/wiki/NP-hardness" rel="noopener">NP-hard</a> already, i.e. probably there exist no polynomial-time algorithms to solve them in general.</p>
+<p><strong>Let me sketch which kind of games we will solve now.</strong></p>
+<p>Games have several <strong>game states, </strong>one of them being the <strong>initial state</strong> that we will find when we start the problem.<strong> </strong>A game state is just all the <em>essential </em>information about the status of the game. In a Sudoku, this might be the field including all of the numbers. it can be conveniently represented as a 9×9 matrix filled with digits, with a 0 for empty fields, for example.</p>
+<figure><img src="img/1-T2UwmSLFjqbOqiw8tE2qZg.webp" alt="From Wikipedia ." width="364" height="364" loading="lazy"><figcaption>From <a href="https://commons.wikimedia.org/wiki/File:Sudoku_Puzzle_by_L2G-20050714_standardized_layout.svg" rel="noopener">Wikipedia</a>.</figcaption></figure>
+<p>You can take an <strong>action</strong> to change one game state to another game state. In a Sudoku, filling in numbers are the only actions you can take. You have to specify an empty cell and a number, and then write the number into the specified cell, changing the game state.</p>
+<figure><img src="img/1-bzfCczpPoAuEup6tKY-REw.webp" alt="Edited by the Author. Number 4 was written into a cell." width="364" height="364" loading="lazy"><figcaption>Edited by the Author. Number 4 was written into a cell.</figcaption></figure>
+<p>There is also a <strong>goal state</strong> that we try to reach, that lets us <strong>win the game</strong>. In a Sudoku, each row, column and block have to show all digits 1–9 exactly once.</p>
+<h2>Solving Search Problems</h2>
+<p>Okay, if you have taken a look into some of the above problems and puzzles, you have probably noticed that they all seem quite different. How can we combine them into a single framework? Well, the following is the only secret:</p>
+<blockquote>Solving search problems boils down to <strong>graph traversal</strong>.</blockquote>
+<p>So, what does that mean? I hope that you have heard about algorithms like <a href="https://en.wikipedia.org/wiki/Depth-first_search" rel="noopener">depth-first search (DFS)</a> and <a href="https://en.wikipedia.org/wiki/Breadth-first_search" rel="noopener">breadth-first search (BFS)</a>. These algorithms allow you to walk through a graph systematically, just like we want to systematically solve these puzzles. If you are new to this, just read on because you will learn about them now. Let us use the pancake sorting problem as an example because it is less complex than Sudoku and you can see a different setting for game states and actions.</p>
+<h3>Pancake Sorting 🥞</h3>
+<p>The problem can be described like this:</p>
+<blockquote><em>You have a disordered stack of </em>n<em> pancakes of different sizes. You want to sort this pile (smallest pancake on top, largest one at the bottom) using a spatula by flipping parts of the stack.</em></blockquote>
+<p>See the following picture as one example of one possible action:</p>
+<figure><img src="img/1-ldkmGdY6PGvcpbteTVxt7Q.webp" alt="From Wikipedia ." width="279" height="236" loading="lazy"><figcaption>From <a href="https://commons.wikimedia.org/wiki/File:Pancake_sort_operation.png" rel="noopener">Wikipedia</a>.</figcaption></figure>
+<p>Let us number the pancakes according to their size, 1 being the smallest and 6 the biggest. In the picture above, we are in the <strong>game state (2, 1, 4, 6, 3, 5)</strong>, top to bottom. Using the <strong>action “Flip at position 3”</strong>, we can turn the old game state into the new one (<strong>4, 1, 2</strong>, 6, 3, 5), i.e. the order of the top 3 pancakes is reversed.</p>
+<h3>Systematic Solution For 4 Pancakes</h3>
+<p>Let us assume that we start in the initial game state (4, 2, 1, 3). Again, 4 is the largest pancake, and 1 is the smallest. I record the game state from top to bottom.</p>
+<figure><img src="img/1-FHx59BlV1CGhAwuCqTFN-g.webp" alt="Image by the author. The state is (4, 2, 1, 3)." width="144" height="144" loading="lazy"><figcaption>Image by the author. The state is (4, 2, 1, 3).</figcaption></figure>
+<p>We now take this state and enumerate all possible next states. We call this step <strong>expanding</strong> the current state.</p>
+<figure><img src="img/1-kY4lahJL_gVIo6DTOglr5A.webp" alt="Image by the author. There are always 4 possible actions for 4 pancakes." width="1021" height="409" loading="lazy"><figcaption>Image by the author. There are always 4 possible actions for 4 pancakes.</figcaption></figure>
+<p><em>Note that we can drop the “Flip at 1” action because it is just idling around, i.e. it results in the same state again.</em></p>
+<p>You probably know the drill now. We keep expanding the four new nodes until we find our goal state:</p>
+<figure><img src="img/1-6Yhoj7Dl1wnzExWINeE2BQ.webp" alt="Image by the author. The goal, not the Spotify logo." width="326" height="341" loading="lazy"><figcaption>Image by the author. The goal, not the Spotify logo.</figcaption></figure>
+<p>In the end, it could look like this, omitting a lot of states:</p>
+<figure><img src="img/1-GbWAzoQX-s5z4mcnsvbesg.webp" alt="Image by the author. Found it." width="1124" height="972" loading="lazy"><figcaption>Image by the author. Found it.</figcaption></figure>
+<p>Great, right? And the best thing is that this method does not need anything special about the pancake problem. It needs <strong>states and actions</strong>, that’s it. We can also put 9×9 sudoku fields in the nodes, chess boards (for the <em>n</em> queens problem), or anything we want. The important things are the following:</p>
+<ol><li>We need a way to <strong>recognize a goal state</strong>.</li><li>Given a state, we need a way to <strong>enumerate the next states</strong>.</li></ol>
+<p>We will formalize this algorithm now.</p>
+<h2>General Implementation in Python</h2>
+<p>First, let us define an <code>SearchProblem</code> base class to agree on an interface that search problems should have. This class will still have missing functionality, it is merely a template. We will derive concrete classes from it and implement the missing functionality afterward. Here we go:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">SearchProblem</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, state</span>):
+        self.state = state
+        
+    <span class="hljs-keyword">def</span> <span class="hljs-title">is_solution</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-comment"># Implement me!</span>
+        <span class="hljs-keyword">pass</span>
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title">get_next_states</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-comment"># Implement me!</span>
+        <span class="hljs-keyword">pass</span>
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__hash__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-comment"># Implement me!</span>
+        <span class="hljs-keyword">pass</span>
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__repr__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">str</span>(self.state)
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__eq__</span>(<span class="hljs-params">self, other</span>):
+        <span class="hljs-keyword">return</span> self.state == other.state</code></pre></div>
+<p><code>__hash__</code> , <code>__eq__</code> and <code>__repr__</code> (but also <code>__init__</code>) are examples of the so-called <strong>magic functions</strong> or <strong>dunder methods</strong>. Implementing <code>__hash__</code> allows us to use the Python <code>hash</code> function on objects of this class. Type <code>hash((1, 2, 3))</code> as an example, that gives you the hash value of the tuple <code>(1, 2, 3)</code>.</p>
+<blockquote><strong><em>Hash Functions:</em></strong><em> Intuitively, hash functions should map objects to integers. While this is a deterministic process (i.e. same input leads to same output), when we feed a hash function a lot of distinct objects, the resulting distribution of the hash values should look </em><strong><em>uniformly distributed</em></strong><em>.</em></blockquote>
+<p><strong>Why do we need this? </strong>We need both of these methods because our problem solver algorithm has to put search problem objects as keys into a dictionary to work efficiently, and <strong>keys</strong> <strong>have to be hashable</strong>, i.e. <code>hash(our_object)</code> should not throw an error.</p>
+<p>Implementing <code>__eq__</code> lets us compare two different objects, i.e. are they equal or not. Usually, we just check if the state is equal, hence I gave it a concrete implementation already.</p>
+<p>Implementing <code>__repr__</code> just gives a nice representation of an object of the class when printing it. Usually, just printing the state should be fine.</p>
+<p>Great, so a general search problem can be initialized and assigned a (starting) state. We can also check if two problems are the same by checking if their state is equal, and we can print it nicely. But the most important details still have to be fleshed out and heavily depend on the problem.</p>
+<h3>Back to The Pancakes</h3>
+<p>Let us turn to the pancake sorting problem again to give concrete implementations of <code>is_solution</code> , <code>get_next_states</code> and <code>__hash__</code> .</p>
+<blockquote><strong><em>Our convention:</em></strong><em> The state will be a list consisting of integers 1 to </em>n<em>. Integers represents pancake sizes. The first element in the list is the top pancake. One example can be [4, 2, 1, 3].</em></blockquote>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">PancakeSortingProblem</span>(<span class="hljs-title">SearchProblem</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">is_solution</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(self.state)-<span class="hljs-number">1</span>):
+            <span class="hljs-keyword">if</span> self.state[i] &gt; self.state[i+<span class="hljs-number">1</span>]:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title">get_next_states</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, <span class="hljs-built_in">len</span>(self.state)+<span class="hljs-number">1</span>):
+            upper = self.state[:i]
+            lower = self.state[i:]
+            next_state = upper[::-<span class="hljs-number">1</span>] + lower
+            <span class="hljs-keyword">yield</span> PancakeSortingProblem(next_state)
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__hash__</span>(<span class="hljs-params">self</span>):
+        n = <span class="hljs-built_in">max</span>(self.state) + <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>([x*n**i <span class="hljs-keyword">for</span> i, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(self.state)])</code></pre></div>
+<p>I think the implementations for <code>is_solution</code> and <code>get_next_states</code> should not be too complicated to follow. <code>is_solution</code> really just checks if an array is sorted. <code>get_next_states</code> takes a state (list) and returns all the following states by flipping the upper part of the pancake stack for every feasible position. Let’s try this out:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>p = PancakeSortingProblem([<span class="hljs-number">4</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>, <span class="hljs-number">3</span>]) <span class="hljs-comment"># start state = [4, 2, 1, 3]</span>
+
+<span class="hljs-keyword">for</span> next_state <span class="hljs-keyword">in</span> p.get_next_states():
+    <span class="hljs-built_in">print</span>(next_state)
+# Output (thanks to the __repr__ method!):
+# [2, 4, 1, 3]
+# [1, 2, 4, 3]
+# [3, 1, 2, 4]</code></pre></div>
+<blockquote><strong><em>Note:</em></strong><em> I skipped one of the four next states because the “Flip at position 1” action is basically a “Do nothing” action. It just adds complexity, hence we drop it.</em></blockquote>
+<p>Let’s address the elephant in the room: <strong>that hash</strong>. What was I doing there? The goal was to take a state and turn it into an integer, the <em>hash value</em>.</p>
+<figure><img src="img/1-DFYncMRkgEi6cJQWo6qOVg.webp" alt="Image by the author." width="495" height="104" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>How do I get there? By computing</p>
+<figure><img src="img/1-i-Ier0SjF7RB_GG6ygZbgw.webp" alt="Image by the author." width="1258" height="80" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>That’s all I implemented. Basically, I treat the state [4, 2, 1, 3] as the 5-ary (like binary, just with base 5 instead of 2) number 3124 (4213 reversed) and convert it back to the decimal system. This has the effect that two different states have two different hash values (<strong><em>technical detail:</em></strong><em> as long as the result are less than 2⁶³</em>), which is nice for performance reasons. Let’s leave it at that.</p>
+<p>You can also make up another hash function yourself, just try to create something that assigns different states to different hash values most of the time<strong>, without using randomness</strong>.<strong> </strong>Doing something like this is technically possible:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">__hash__</span>(<span class="hljs-params">self</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span></code></pre></div>
+<p>but this results in slower algorithms further down the path, so avoid doing this. Great, we have a working problem class, so we can deal with the solution now!</p>
+<h3>Defining The Search Problem Solver Class</h3>
+<p>Let us describe the algorithm in words.</p>
+<ol><li>We take the starting state (in form of a problem object) and put it into a list called <code>frontier</code>.</li><li>We <strong>pop</strong> a state (i.e. remove it from the list) and <strong>check</strong> if it is the goal. If not, we <strong>expand</strong> it.</li><li>We append all of the next states <strong>that we haven't seen so far</strong> into <code>frontier</code>. This prevents us from running in circles.</li><li>Then repeat steps 2 and 3 until a goal is found, i.e. pop, check, expand, pop, check, expand, …</li></ol>
+<p>Basically, we fill a list (initially filled with the starting state) with all of the states we encounter. This is the list of states to be explored. Whenever this list is empty, there is nothing left to explore anymore. If we did not find the goal until then, there is no solution.</p>
+<p>Since we insert every possible state into the list at most once, the algorithm will terminate.</p>
+<p>In code, it can look like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">SearchProblemSolverDFS</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title">solve</span>(<span class="hljs-params">self, start_problem</span>):
+        frontier = [start_problem]
+        self.backlinks = {start_problem: <span class="hljs-literal">None</span>}
+        self.solution = <span class="hljs-literal">None</span>
+
+        <span class="hljs-keyword">while</span> frontier <span class="hljs-keyword">and</span> self.solution <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            current_state = frontier.pop()
+
+            <span class="hljs-keyword">if</span> current_state.is_solution():
+                self.solution = current_state
+
+            <span class="hljs-keyword">for</span> next_state <span class="hljs-keyword">in</span> current_state.get_next_states():
+                <span class="hljs-keyword">if</span> next_state <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> self.backlinks:
+                    self.backlinks[next_state] = current_state
+                    frontier.append(next_state)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">print_solution</span>(<span class="hljs-params">self</span>):
+        current_state = self.solution
+        result = []
+        <span class="hljs-keyword">while</span> current_state <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+            result.append(current_state)
+            current_state = self.backlinks[current_state]
+        
+        <span class="hljs-keyword">return</span> result[::-<span class="hljs-number">1</span>]</code></pre></div>
+<p><strong>Some comments about the code:</strong></p>
+<p>In the <code>solve</code> method, I also introduced the <code>backlinks</code> dictionary. This has two different purposes:</p>
+<ol><li>Keep track of visited states, as you can see in the line <code>if next_state not in self.backlinks</code> .</li><li>Keep track of how to get to each state, i.e. storing predecessors. The start state does not have a predecessor, hence I initialized it as <code>{start_problem: None}</code> .</li></ol>
+<p>I also created a <code>print_solution</code> method that outputs how to get to the goal state from the start state.</p>
+<p>Cool, let’s try it out!</p>
+<h3><strong>Running The Code</strong></h3>
+<p>We have done so much work, but just look how easy it is to apply everything now:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>four_pancakes = PancakeSortingProblem([<span class="hljs-number">4</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>, <span class="hljs-number">3</span>])
+solver = SearchProblemSolverDFS()
+
+solver.solve(four_pancakes)
+solver.print_solution()
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [[4, 2, 1, 3], [3, 1, 2, 4], [2, 1, 3, 4], [1, 2, 3, 4]]</span></code></pre></div>
+<p>This corresponds to the solution that we have seen in the picture above. Nice! Try it out with more pancakes, such as with</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>PancakeSortingProblem([<span class="hljs-number">4</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">7</span>, <span class="hljs-number">6</span>, <span class="hljs-number">8</span>])</code></pre></div>
+<p>The solution is loooooooooooong, and I will tell you why in a second.</p>
+<h2>Some Remarks</h2>
+<p>The way we have implemented the <code>SearchProblemSolver</code> is via depth-first search (DFS). It has this name because it favors depth, and does not try to find the <em>shortest</em> solution. It behaves that way because we used a <strong>stack</strong> data structure to implement <code>frontier</code> . We always <strong>insert new states at the end of the list and pop elements from there as well (last-in-first-out or LIFO principle)</strong>. That’s why new states immediately get explored. Imagine <code>frontier</code> to be a to-do list where newer things have a higher priority — the last thing you have written on the list gets tackled first.</p>
+<figure><img src="img/1-5LfQZB_te39u7i-ASqra5g.webp" alt="DFS to-do list. Image by the author." width="286" height="458" loading="lazy"><figcaption>DFS to-do list. Image by the author.</figcaption></figure>
+<p>It will take a long time until the states <em>Next (a)</em> and <em>Next (b)</em> get explored, although they are reachable within a <strong>single action</strong> from the starting state.</p>
+<p>We can implement frontier differently, for example as a <a href="https://en.wikipedia.org/wiki/Queue_%28abstract_data_type%29" rel="noopener"><strong>queue</strong></a>. Using this data structure, we can <strong>insert new states at the end of the list (as before) but pop elements from the start of the list (first-in-first-out or FIFO principle)</strong>.</p>
+<figure><img src="img/1-IPD208UIDxvSiunT7tg75Q.webp" alt="BFS to-do list. Image by the author." width="286" height="458" loading="lazy"><figcaption>BFS to-do list. Image by the author.</figcaption></figure>
+<p>An inefficient and cheap way to do this is by replacing <code>frontier.pop()</code> with <code>frontier.pop(0)</code> . However, this is a slow operation (<em>O</em>(<em>n</em>) if there are<em> n</em> elements in the list), and using designated data structures to implement queues is better (<em>O</em>(1) then). For references, <a href="https://wiki.python.org/moin/TimeComplexity" rel="noopener">see here</a>.</p>
+<p>One way to do this is by using a <a href="https://docs.python.org/3/library/collections.html#collections.deque" rel="noopener">deque</a>:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+<span class="hljs-keyword">class</span> <span class="hljs-title">SearchProblemSolverBFS</span>:       
+    <span class="hljs-keyword">def</span> <span class="hljs-title">solve</span>(<span class="hljs-params">self, start_problem</span>):
+        frontier = deque([start_problem])
+        ...
+        
+        <span class="hljs-keyword">while</span> frontier <span class="hljs-keyword">and</span> self.solution <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            current_state = frontier.popleft()
+            
+            ...
+                
+    ...</code></pre></div>
+<p>This simple change creates a breadth-first search (BFS), which focuses on the shortest solutions. Let’s try it out:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>eight_pancakes = PancakeSortingProblem([<span class="hljs-number">4</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">7</span>, <span class="hljs-number">6</span>, <span class="hljs-number">8</span>])
+solver = SearchProblemSolverBFS()
+solver.solve(eight_pancakes)
+solver.print_solution()
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [[4, 2, 1, 3, 5, 7, 6, 8],</span>
+<span class="hljs-comment"># [3, 1, 2, 4, 5, 7, 6, 8],</span>
+<span class="hljs-comment"># [2, 1, 3, 4, 5, 7, 6, 8],</span>
+<span class="hljs-comment"># [1, 2, 3, 4, 5, 7, 6, 8],</span>
+<span class="hljs-comment"># [6, 7, 5, 4, 3, 2, 1, 8],</span>
+<span class="hljs-comment"># [7, 6, 5, 4, 3, 2, 1, 8],</span>
+<span class="hljs-comment"># [1, 2, 3, 4, 5, 6, 7, 8]]</span></code></pre></div>
+<p>Nice and short! However, the disadvantage of BFS is that it uses more memory, which can be quite a bummer. There is also a hybrid between BFS and DFS called <a href="https://en.wikipedia.org/wiki/Iterative_deepening_depth-first_search" rel="noopener">iterative deepening depth-first search</a>. This finds the shortest solution without wasting too much memory, but it uses more run time.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have seen how to solve search problems such as sudokus, sliding puzzles, or the pancake sorting problem systematically using graph search.</p>
+<p>The solver that we have written is generic, we only have to create a problem class in which we define how the problem works, i.e.</p>
+<ul><li>what does the goal look like</li><li>and which states we can reach from any given state.</li></ul>
+<p>One interesting thing that we did not talk about though is the fact that <strong>some actions might be costlier than others</strong>. We cannot optimally solve these problems yet because our BFS solver only minimizes the <strong>absolute number</strong> of steps, meaning that we used an implicit constant cost of 1, for example.</p>
+<p>In the case of pancakes, heterogenous costs could mean that maybe flipping the pancake pile at position <em>k</em> has a cost of <em>k, </em>the intuition being that flipping gets more difficult the more pancakes we flip at once. We might want a solution that minimizes the sum of these costs then. There are ways to get an optimal solution in this case as well, and we might take a look in this direction in another article. Keywords for now: <strong>Uniform-cost search</strong> (aka <strong>Dijkstra</strong>) and <strong>A*</strong>.</p>
+<p>You can now create more problem classes and solve them without changing our problem solver classes. A simple next problem could be the <a href="https://en.wikipedia.org/wiki/Pancake_sorting#The_burnt_pancake_problem" rel="noopener">burnt pancake problem</a> (because why not 🔥🥞). There, the pancakes have a burnt and a non-burnt side. They should not only be in order but also the burnt sides of all pancakes should be at the bottom. You could express a state as something like [[4, 0], [2, 0], [1, 1], [3, 1]], meaning that we have the pancakes [4, 2, 1, 3] again, but the burnt side of pancakes 1 and 3 are on top. You only have to slightly alter the pancake class code for this.</p>
+<p>Have fun solving puzzles!</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/a-small-taste-of-classical-ai-solving-search-problems-aab1a1984a24">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

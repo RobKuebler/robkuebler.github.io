@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Recursion and Merge Sort – Robert Kübler</title>
+  <meta name="description" content="Learn about recursion and merge sort with code in Python" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/introduction-to-recursion-and-merge-sort-2e143b1b7615" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Introduction to Recursion and Merge Sort" />
+  <meta property="og:description" content="Learn about recursion and merge sort with code in Python" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/introduction-to-recursion-and-merge-sort/" />
+  <meta property="article:published_time" content="2021-01-17" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Introduction to Recursion and Merge Sort</h1>
+      <p class="lead">Learn about recursion and merge sort with code in Python</p>
+      <p class="meta"><time datetime="2021-01-17">January 17, 2021</time> · 8 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Artificial Intelligence</span><span class="tag tag--on-brand">Recursion</span><span class="tag tag--on-brand">Sorting Algorithms</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-pan7GXYKzBvCozA1.webp" alt="Photo by Mykyta Martynenko on Unsplash" width="5184" height="3456" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@cooper301?utm_source=medium&amp;utm_medium=referral" rel="noopener">Mykyta Martynenko</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Recursion is an important concept in mathematics and computer science that comes in many flavors. The essence of them is the following:</p>
+<blockquote>There is an object that consists of smaller versions of itself. Usually there is a smallest, atomic object — this is where the recursion ends.</blockquote>
+<p>We are especially interested in solving problems using recursions. For example, sorting numbers or other elements, i.e. turning an input array like <br/><code>[1, 4, 5, 2, 6, 3, 6]</code> into <code>[1, 2, 3, 4, 5, 6, 6]</code> .</p>
+<p>This is a fundamental problem in computer science and has been extensively studied by many researchers — and we, as data scientists, should be very happy about that, as we need sorting all the time. Just to name a few examples:</p>
+<ul><li>using <code>pandas_dataframe.sort_values()</code> or <code>numpy.sort(numpy_array)</code></li><li>building decision trees since sorting is used to find the best splitting points for each feature</li><li>finding the <em>k</em> nearest neighbors in the <em>k</em>-nearest neighbor algorithm</li><li>…</li></ul>
+<p>After reading this article, you will be able to</p>
+<ul><li>grasp what recursions are and</li><li>explain how <strong>merge sort</strong> works, one of the fastest and easiest sorting algorithms around</li><li>calculate the running time of merge sort</li></ul>
+<p>Probably you have met them before in many places. If you are old enough, maybe you know this meme:</p>
+<figure><img src="img/1-b_cyNrHJfd0A04FHXgI3gw.webp" alt="Artist unknown, but picture taken from knowyourmeme.com ." width="800" height="532" loading="lazy"><figcaption>Artist unknown, but picture taken from<a href="https://knowyourmeme.com/photos/177-xzibit-yo-dawg" rel="noopener"> knowyourmeme.com</a>.</figcaption></figure>
+<p>Or maybe when you tried to record your screen for the first time, you stumbled upon this:</p>
+<figure><img src="img/1-_1qvooprPSynN3TGDs0uqg.webp" alt="Image by the author." width="1917" height="1030" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>If you understand these pictures, you have got the gist of recursion. However, let’s go through some more mathematical examples to get an even better feeling for the various forms of recursions.</p>
+<h2>Simple Examples</h2>
+<h3>Fibonacci Numbers</h3>
+<p>As an example, let us take a look at a recursive formula that defines the well-known Fibonacci numbers:</p>
+<blockquote>1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, …</blockquote>
+<p>The recursive formula belonging to this sequence is</p>
+<figure><img src="img/1-mO4adu27K13Fo4uWRk0EBQ.webp" alt="Image by the author." width="1357" height="250" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>If you plug in <em>n</em>=1 or <em>n</em>=2, you receive 1, which are the first two numbers of the sequence above. The following numbers for <em>n</em>&gt;2 are the sum of the two previous numbers.</p>
+<p>You can see the recursive trait here since getting the <em>n</em>-th number of the Fibonacci series involves calculating the (<em>n</em>-1)-th and (<em>n</em>-2)-th number. These are the <em>smaller</em> objects. For <em>n</em>=1 or <em>n</em>=2, there are no recursive calls necessary anymore — these are the atomic objects that can be easily evaluated.</p>
+<h3>The Sierpiński Triangle</h3>
+<p>A famous recursive shape, also known as a <a href="https://en.wikipedia.org/wiki/Fractal" rel="noopener">fractal</a>, is the <a href="https://en.wikipedia.org/wiki/Sierpi%C5%84ski_triangle" rel="noopener">Sierpiński triangle</a>. It consists of triangles that in turn consist of smaller triangles. However, it is easier to describe the process in reverse: you start with a big equilateral triangle and smash it into three smaller ones. Then you smash each of the three smaller ones into even smaller ones. Repeat until you are tired.</p>
+<figure><img src="img/1-kgxNt2UedRqfpU4Bxz3wZQ.gif" alt="Image by the author." width="681" height="592" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Let us now turn to our main use-case of recursions: <strong>solving problems algorithmically</strong>. As mentioned above, we will use the sorting algorithm merge sort as a working example.</p>
+<h2>Merge Sort</h2>
+<p>To find a recursive algorithm to solve any problem, always ask yourself the following question:</p>
+<blockquote>If I could magically solve smaller instances of my big problem, how would this help me? Could I use these solutions to the smaller problems and put them together to a solution to the big problem?</blockquote>
+<h3>The Merge Step</h3>
+<p>Let’s talk about sorting numbers now: The big problem is to sort <em>n</em> numbers. One way to apply the aforementioned question is the following:</p>
+<blockquote>If I could sort the first n/2 numbers and the last n/2 numbers independently, could I put these solutions together to get a complete sorted array?</blockquote>
+<p>This would produce two versions of the same problem that are half the size of the original problem. Let’s do an example. We have the following numbers to be sorted:</p>
+<figure><img src="img/1-ihVTfxAESMXibi3L3votbg.webp" alt="The initial sequence. Image by the author." width="705" height="102" loading="lazy"><figcaption>The initial sequence. Image by the author.</figcaption></figure>
+<p>Now, put them into two piles of equal size:</p>
+<figure><img src="img/1-26B85XyiipJ12UNCM3pn_g.webp" alt="Split it up. Image by the author." width="749" height="102" loading="lazy"><figcaption>Split it up. Image by the author.</figcaption></figure>
+<p>If we <em>magically</em> sorted the left and the right half:</p>
+<figure><img src="img/1-8f8TVsKPAu1CSc6GTe8GJg.webp" alt="Sort both smaller arrays. Image by the author." width="749" height="102" loading="lazy"><figcaption>Sort both smaller arrays. Image by the author.</figcaption></figure>
+<p>how could we proceed to get the complete sorting of our initial array? This is what we call the <strong>merge step</strong>, giving merge sort its name.</p>
+<p>The idea is easy: You compare the <strong>first entry</strong> of the left pile (2) with the <strong>first entry</strong> of the right pile (1). The smaller of these numbers (1) goes to the resulting array. It contains only a <strong>1</strong> now. Then, you go one step further to the right in the<strong> right pile</strong> since you just used a number from there.</p>
+<p>Then, you compare the <strong>first entry</strong> of the left pile (2) with the <strong>second entry</strong> of the right pile (3). The smaller of these numbers (2) goes to the resulting array. It contains <strong>1, 2</strong> now. Then, you go one step further to the right in the<strong> left pile</strong> since you just used a number from there.</p>
+<p>Then, you compare the <strong>second entry</strong> of the left pile (4) with the <strong>second entry</strong> of the right pile (3). The smaller of these numbers (3) goes to the resulting array. It contains <strong>1, 2, 3</strong> now. Then, you go one step further to the right in the <strong>right pile</strong> since you just used a number from there.</p>
+<p>Just try it out yourself, it sounds harder than it actually is. Since pictures say more than a thousand words:</p>
+<figure><img src="img/1-TEwL72BG36vwGGN_xGya9Q.webp" alt="The merge step. Image by the author." width="749" height="323" loading="lazy"><figcaption>The merge step. Image by the author.</figcaption></figure>
+<h3><em>The Recursion Step</em></h3>
+<p>But how do we <em>magically</em> sort the two smaller arrays? Well, let’s use merge sort!😎 That’s the beauty of recursion: We apply merge sort on the big array to sort the numbers. While doing this, merge sort is called two more times on smaller arrays, which in turn call merge sort four more times in total, and so on. We are passing on the problem. <strong>But at some point, we have to deliver something.</strong></p>
+<p>So, when can we stop? An easy point to stop is when we have to sort an array containing <strong>a single number</strong>. This is definitely something we can manage.</p>
+<p>Sounds complicated? Let’s turn it into Python code. Let <code>arr</code> be some array containing numbers. Then we can write a simple merge sort like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">mergesort</span>(<span class="hljs-params">arr</span>):
+    n = <span class="hljs-built_in">len</span>(arr)
+    <span class="hljs-keyword">if</span> n &lt;= <span class="hljs-number">1</span>:
+        <span class="hljs-keyword">return</span> arr <span class="hljs-comment"># sorting a single number :) easy!</span>
+    <span class="hljs-keyword">else</span>:
+        left_sorted = mergesort(arr[:n//<span class="hljs-number">2</span>])
+        right_sorted = mergesort(arr[n//<span class="hljs-number">2</span>:])
+        
+    <span class="hljs-keyword">return</span> merge(left_sorted, right_sorted) <span class="hljs-comment"># have to define merge!</span></code></pre></div>
+<p>Short and sweet, right? We only have to write the aforementioned function <code>merge</code> that shuffles together two already sorted arrays.</p>
+<p>One short way to do that is</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">merge</span>(<span class="hljs-params">left, right</span>):
+    res = [] <span class="hljs-comment"># store fully sorted array here</span>
+    <span class="hljs-keyword">while</span> left <span class="hljs-keyword">and</span> right: <span class="hljs-comment"># both arrays are not empty</span>
+        <span class="hljs-keyword">if</span> left[<span class="hljs-number">0</span>] &lt;= right[<span class="hljs-number">0</span>]:
+            res.append(left.pop(<span class="hljs-number">0</span>))  <span class="hljs-comment"># take first element</span>
+        <span class="hljs-keyword">else</span>:                        <span class="hljs-comment"># and put it to the result</span>
+            res.append(right.pop(<span class="hljs-number">0</span>))
+    res = res + left + right <span class="hljs-comment"># left or right is empty at this point</span>
+                             <span class="hljs-comment"># just append the rest, as it is sorted</span>
+    <span class="hljs-keyword">return</span> res</code></pre></div>
+<p>This one is a bit more difficult, but it is exactly doing what we discussed earlier and can see from the animation. Just pop in <code>merge([1, 3, 5], [2, 4, 6])</code> and watch it returning <code>[1, 2, 3, 4, 5, 6]</code> !</p>
+<p>Let us use our algorithm to see if it works:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>a = [<span class="hljs-number">82</span>, <span class="hljs-number">10</span>, <span class="hljs-number">89</span>, <span class="hljs-number">62</span>, <span class="hljs-number">77</span>, <span class="hljs-number">62</span>, <span class="hljs-number">63</span>, <span class="hljs-number">73</span>, <span class="hljs-number">95</span>, <span class="hljs-number">73</span>, <span class="hljs-number">74</span>, <span class="hljs-number">53</span>, <span class="hljs-number">14</span>, <span class="hljs-number">18</span>, <span class="hljs-number">41</span>]
+
+mergesort(a)
+
+<span class="hljs-comment"># Out:</span>
+<span class="hljs-comment"># [10, 14, 18, 41, 53, 62, 62, 63, 73, 73, 74, 77, 82, 89, 95]</span></code></pre></div>
+<p>Great! This is all you need to understand how and why this algorithm works. The only question that remains is how fast this algorithm actually is. Recursion might seem complicated, especially if you want to compute run times. We will see that this is not the case.</p>
+<h2>Run Time Analysis</h2>
+<p>I won’t formally introduce run-time analysis and the <a href="https://en.wikipedia.org/wiki/Big_O_notation" rel="noopener">big O notation</a> here — instead, we do it in a down-to-earth way. I will use the word <em>step </em>to describe something simple like</p>
+<ul><li>comparing two elements</li><li>append something to an array</li><li>check if an array is empty</li></ul>
+<p>among other things. In the end, we can state something like</p>
+<blockquote>If the input size of the problem is n, the algorithm takes T(n) steps to output the solution.</blockquote>
+<p>We want to quantify this <em>T</em>(<em>n</em>).</p>
+<p>There are <em>n</em> numbers in our unsorted input list. What happens in <code>mergesort</code> is the following:</p>
+<ol><li>Apply <code>mergesort</code> to the left half of the input array (size <em>n</em>/2).</li><li>Apply <code>mergesort</code> to the right half of the input array (size <em>n</em>/2).</li><li>Merge the results.</li></ol>
+<p>This translates directly into</p>
+<figure><img src="img/1-6Rp86M9ZNOzrkXAFhTZ4Ug.webp" alt="Image by the author." width="1047" height="153" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We end up with a recursive formula! Looks complicated, but we will see how to deal with it, using elementary math. The only thing that we still need is to compute the number of steps used by <code>merge</code> .</p>
+<p>So, what happens there? <strong>For each number, </strong>we</p>
+<ol><li>compare two numbers and</li><li>shift one number to the <code>result</code> array,</li></ol>
+<p>i.e. 2 steps per number. Hence, the number of steps taken by <code>merge</code> is 2<em>n</em> steps in total.</p>
+<p>To make the formula explicit, i.e. removing the recursion, let us plug in the formula repeatedly. The following equations look like a monster, but the pattern is really simple once you write it down explicitly like this. <em>It’s something that I can always recommend.</em></p>
+<figure><img src="img/1-bHrKtcx1cGwrvA7HutUnTw.webp" alt="Image by the author." width="2321" height="868" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We can see that plugging in the formula recursively <em>k</em> times gives us</p>
+<figure><img src="img/1-0AXcAr12nLNwFXv7FmPkhg.webp" alt="Image by the author." width="985" height="153" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>for each <em>k</em>. How does this help us? Just plug in <em>k</em>=log₂(<em>n</em>) and witness the magic! First, note that <em>T</em>(1)=1 because if we input an array of size 1, the function does nothing but output it as is again. We get</p>
+<figure><img src="img/1-sc266ERWv5Y5k3WMUT01og.webp" alt="Image by the author." width="1737" height="119" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Not too hard, right? You have just proven that merge sort has a time complexity of around <strong><em>n</em> log(<em>n</em>)</strong>, dropping some constants and insignificant terms.</p>
+<p>The above statement is an example of the more general <a href="https://en.wikipedia.org/wiki/Master_theorem_%28analysis_of_algorithms%29" rel="noopener">master theorem</a>. Analog to what we did, you can also prove the theorem, it’s not that difficult. Don’t let the name fool you.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have seen a lot of examples of recursions, namely</p>
+<ul><li>formulas</li><li>geometric shapes</li><li>algorithms</li></ul>
+<p>On the algorithmic side, we have described merge sort, one of the better sorting algorithms. This algorithm can even be <a href="https://numpy.org/doc/stable/reference/generated/numpy.sort.html" rel="noopener">used in NumPy</a>, indicating that merge sort is not just an academically interesting algorithm but can be used in practice, too.</p>
+<p>We could even prove that merge sort uses about <em>n</em> log(<em>n</em>) steps, which is of the same magnitude as well-known <a href="https://en.wikipedia.org/wiki/Quicksort" rel="noopener">quicksort</a>, or <a href="https://en.wikipedia.org/wiki/Heapsort" rel="noopener">heapsort</a>, and much faster than simple sorting algorithms like <a href="https://en.wikipedia.org/wiki/Insertion_sort" rel="noopener">insertion sort</a> which uses about <em>n</em>² steps. The term <em>n</em> log(<em>n</em>) is also not random: It’s the lower bound that <em>comparison-based </em>sorting algorithms need <strong>at least</strong> to sort <em>n</em> elements, making merge sort an optimal sorting algorithm.</p>
+<p>Before I let you go, here is one word of caution: this implementation of merge sort has the problem that it needs more memory than the initial array of length <em>n </em>since we store two smaller sorted lists in the variables <code>left_sorted</code> and <code>right_sorted</code> . However, there are ways to mitigate this¹ but they make this beautiful algorithm more complicated and introduce other problems, such as making it <a href="https://en.wikipedia.org/wiki/Sorting_algorithm#Stability" rel="noopener">unstable</a> or slower.</p>
+<p>Still, it’s a competitive, easy-to-understand algorithm that you are even able to explain now! <em>You just stepped up your data science game.</em></p>
+<p>[1] Katajainen, Jyrki; Pasanen, Tomi; Teuhola, Jukka (1996). <a href="http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=89AE191C0C1380ECB57AD67E9F8B3032?doi=10.1.1.22.8523&amp;rep=rep1&amp;type=pdf" rel="noopener">“Practical in-place mergesort”</a>. <em>Nordic Journal of Computing</em>. <strong>3</strong> (1): 27–40.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/introduction-to-recursion-and-merge-sort-2e143b1b7615">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Formula to Rule Them All: The Unified Approach to Aggregation in Machine Learning – Robert Kübler</title>
+  <meta name="description" content="Learn how the arithmetic and geometric means, the minimum, maximum, and even median are related by a single formula." />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/one-formula-to-rule-them-all-the-unified-approach-to-aggregation-in-machine-learning-712498729f0f" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="One Formula to Rule Them All: The Unified Approach to Aggregation in Machine Learning" />
+  <meta property="og:description" content="Learn how the arithmetic and geometric means, the minimum, maximum, and even median are related by a single formula." />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/one-formula-to-rule-them-all-the-unified-approach-to-aggregation-in-machine-learning/" />
+  <meta property="article:published_time" content="2025-03-25" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">One Formula to Rule Them All: The Unified Approach to Aggregation in Machine Learning</h1>
+      <p class="lead">Learn how the arithmetic and geometric means, the minimum, maximum, and even median are related by a single formula.</p>
+      <p class="meta"><time datetime="2025-03-25">March 25, 2025</time> · 6 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Aggregation</span><span class="tag tag--on-brand">Time Series Forecasting</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-WTQM_IiyyXN9uldM.webp" alt="Photo by Wai Siew on Unsplash" width="4000" height="2667" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@jawis?utm_source=medium&amp;utm_medium=referral" rel="noopener">Wai Siew</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>When working with data, we often need to <strong>aggregate </strong>it in some way, such as calculating the (<em>arithmetic</em>) mean or median, or sometimes the minimum or maximum. Typically, there is <strong>only one</strong> correct method of aggregation that depends on the specific problem at hand. For example, if you want to calculate average sales, the objective is clear: you need to take the arithmetic mean.</p>
+<p>However, there are situations where you can choose the type of aggregation. One example is the <strong>F₁ score</strong>, which is defined as the <a href="https://en.wikipedia.org/wiki/Harmonic_mean" rel="noopener"><em>harmonic</em> mean</a> of precision and recall. This emphasizes the smaller of the two values more than the arithmetic mean does. While using the harmonic mean is a convention in this context, when aggregating models, you can <strong>freely choose</strong> your aggregation method.</p>
+<p>Imagine you have trained three regression models and want to combine their predictions to derive a final answer. In this case, you can decide how to combine them — using the arithmetic mean, harmonic mean, minimum, maximum, or any method that yields the best performance.</p>
+<blockquote><strong>Note:</strong> Training a model on top of their predictions also works, but then you have to maintain yet another model, so let us stick to simple aggregations in this article. Also, these simple aggregation functions are easy to implement in any language, be it Python, SQL or Rust.</blockquote>
+<p>Juggling these different aggregation functions in code can be cumbersome. You might have to implement if-then-else statements like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">if</span> agg_func == <span class="hljs-string">&quot;mean&quot;</span>:
+  ...
+<span class="hljs-keyword">elif</span> agg_func == <span class="hljs-string">&quot;max&quot;</span>:
+  ...
+...
+<span class="hljs-keyword">else</span>:
+  <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;Unknown aggregation function!&quot;</span>)</code></pre></div>
+<p>Alternatively, you could pass the aggregation function directly, as shown here:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">combine_models</span>(<span class="hljs-params">models, agg_func</span>):
+  all_predictions = ...
+
+  <span class="hljs-keyword">return</span> agg_func(all_predictions)</code></pre></div>
+<p>In this article, I want to show you the following:</p>
+<blockquote>You can express all of these seemingly different aggregation functions using a single general function that is parameterized by only one parameter!</blockquote>
+<p>Let’s see how this works.</p>
+<h2>The Generalized Mean</h2>
+<p>Long story short, here is the magic formula that combines all of the aforementioned means, the minimum, and the maximum:</p>
+<figure><img src="img/0-wqgjkmnCzP_cgeoq.webp" alt="The generalized (or Hölder) mean. Image by the author." width="1679" height="279" loading="lazy"><figcaption>The generalized (or Hölder) mean. Image by the author.</figcaption></figure>
+<blockquote>Note: In general, we have to assume that the <strong>xᵢ<em> </em>are positive<em>, </em></strong>consider p = 0.5 as an example, where we take the square roots of the xᵢ’s.</blockquote>
+<p>It is easy to see that for <em>p</em> = 1, we get the arithmetic mean (in this case, it also works for negative <em>xᵢ</em>’s):</p>
+<figure><img src="img/0-N3sTaTvBAVgInv0s.webp" alt="The arithmetic mean. Image by the author." width="313" height="114" loading="lazy"><figcaption>The arithmetic mean. Image by the author.</figcaption></figure>
+<p>We call <em>p</em> the <strong>power</strong>. But where are the other means hiding? Here they are:</p>
+<figure><img src="img/1-oTx2FDq1qSfueqiZKDb54Q.webp" alt="Image by the author." width="1720" height="1087" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<blockquote>Using this formula, we have a lot of the common aggregation functions, but infinitely many more.</blockquote>
+<p>Note that we cannot set <em>p</em> to -∞, 0 or ∞, we mean the <strong>limit</strong> in this case. While we have examined the case for <em>p </em>= 1, the others are less obvious. As a homework for you, you can check the case for <em>p</em> = -1, aka the harmonic mean! I won’t prove the other ones since <a href="https://en.wikipedia.org/wiki/Generalized_mean" rel="noopener">it is nicely done here</a>, but to give you some intuition for the maximum:</p>
+<p>Think of the case <em>p</em> = 2 with <em>x</em> = (1, 10, 3). You have 1² = 1, 10² = 100, 3² = 9, so 10 (the maximum!) got increased much more than 1 or 3. For larger values of <em>p</em>, this effect becomes even more pronounced. This means that the sum of <em>xᵢᵖ </em>is very close to max(<em>x</em>)<em>ᵖ </em>since the other values are rather low compared to the maximum. The 1 / <em>p</em> in the exponent cancels out the <em>p</em>, so we end up with something <strong>close to max(<em>x</em>)</strong>.</p>
+<h3>Implementation</h3>
+<p>A simple implementation without numpy looks like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">generalized_mean</span>(<span class="hljs-params">x, p, w</span>):
+    n = <span class="hljs-built_in">len</span>(x)
+    <span class="hljs-keyword">return</span> (<span class="hljs-number">1</span> / n * <span class="hljs-built_in">sum</span>([xi**p <span class="hljs-keyword">for</span> xi <span class="hljs-keyword">in</span> x])) ** (<span class="hljs-number">1</span> / p)</code></pre></div>
+<p>We can then check a few examples:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> [-<span class="hljs-number">500</span>, -<span class="hljs-number">1</span>, <span class="hljs-number">0.001</span>, <span class="hljs-number">1</span>, <span class="hljs-number">500</span>]:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Value for <span class="hljs-subst">{p=}</span>:&quot;</span>, generalized_mean(x=[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>], p=p))
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># Value for p=-500:  1.002199640244188 # simulated minimum</span>
+<span class="hljs-comment"># Value for p=-1:    1.6363636363636365</span>
+<span class="hljs-comment"># Value for p=0.001: 1.81730753547169 # simulated geometric mean</span>
+<span class="hljs-comment"># Value for p=1:     2.0</span>
+<span class="hljs-comment"># Value for p=500:   2.993415562660793 # simulated maximum</span></code></pre></div>
+<p>It is easy to verify that the minimum, arithmetic mean, and maximum are correct. If you do the math, you will find that both the <a href="https://en.wikipedia.org/wiki/Geometric_mean" rel="noopener">geometric mean</a> (<em>p</em> close to zero) and the harmonic mean (<em>p</em> = -1) are also correct.</p>
+<h3>Adding weights</h3>
+<p>We can use weights as well to generalize the generalized mean it even more.</p>
+<figure><img src="img/1-8bq2WYfUAsorX0LFI5vpGQ.webp" alt="The weighted generalized mean. Image by the author." width="782" height="190" loading="lazy"><figcaption>The weighted generalized mean. Image by the author.</figcaption></figure>
+<blockquote><strong>Note:</strong> Setting all weights wᵢ<em> </em>to 1 gives us the old generalized mean.</blockquote>
+<p>With the inclusion of weights, the next interesting step we can take is to <strong>sort the <em>xᵢ</em>​ values beforehand</strong>. This allows us to create another common aggregation function we haven’t discussed yet…</p>
+<h3>The median</h3>
+<p>Let us take a look at the sorted list <em>x</em> = [1, 7, 10]. Since it has an odd number of elements, the median is the middle element, which is 7. We can also get it by using the weighted generalized mean with <em>p</em> = 1 and <em>w</em> = [0, 1, 0] (check it!). In general, for a list <em>x</em> with an odd length, the weight <em>w</em> should be a list of all zeroes, except for the middle element, which should be 1. Although it is more complex than simply “picking the middle element,” this demonstrates that <strong>sorting combined with a weighted generalized mean can represent the median as well</strong>.</p>
+<p>If we have an even number of elements — let’s say 6 — we can get the mean with sorting and then setting <em>p</em> = 1 and <em>w</em> = [0, 0, 0.5, 0.5, 0, 0]. In general, for <em>x</em> with an even length, <em>w</em> has to be a list with all zeroes but the two middle ones, which are both 0.5. By choosing</p>
+<ul><li>different powers <em>p,</em></li><li>different weights <em>w,</em> and</li><li>whether to sort <em>x</em> or not,</li></ul>
+<p>you can define even more aggregation functions that don’t even have a fancy name yet. You can then optimize all of these parameters to derive the best aggregation function.</p>
+<h2>Useful Implementations</h2>
+<p>Alright, after addressing the theory, it’s time to create something truly useful in practice. As a bonus, I will develop two transformers that will help you get started immediately: one for scikit-learn for your standard ML tasks, and another for <a href="https://www.sktime.net/en/latest/index.html" rel="noopener">sktime</a> if you’re more interested in time series.</p>
+<h3>scikit-learn</h3>
+<p>I prepared a small implementation that is in the spirit of scikit-learn’s <code><a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.VotingRegressor.html" rel="noopener">VotingRegressor</a></code> . You can check out my other article about how to write scikit-learn estimators in my other article:</p>
+<p><a href="https://medium.com/data-science/build-your-own-custom-scikit-learn-regression-5d0d718f289" rel="noopener">Build your own custom scikit-learn Regression</a></p>
+<p>However, while the <code>VotingRegressor</code> can only provide weighted arithmetic means, my version offers the full repertoire of aggregation functions:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.base <span class="hljs-keyword">import</span> RegressorMixin, BaseEstimator <span class="hljs-comment"># sklearn compatibility</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">GeneralizedVotingRegressor</span>(BaseEstimator, RegressorMixin):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, regressors, p=<span class="hljs-number">1</span>, weights=<span class="hljs-literal">None</span>, sort=<span class="hljs-literal">False</span></span>):
+        self.regressors = regressors
+        self.p = (
+            p <span class="hljs-keyword">if</span> p != <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> np.finfo(<span class="hljs-built_in">float</span>).eps
+        )  <span class="hljs-comment"># instead of 0, put some small number</span>
+        self.weights = (
+            np.array(weights) <span class="hljs-keyword">if</span> weights <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">else</span> np.ones(<span class="hljs-built_in">len</span>(regressors))
+        )
+        self.weights = self.weights / self.weights.<span class="hljs-built_in">sum</span>() <span class="hljs-comment"># normalize</span>
+        self.sort = sort
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">fit</span>(<span class="hljs-params">self, X, y</span>):
+        <span class="hljs-keyword">for</span> regressor <span class="hljs-keyword">in</span> self.regressors:
+            regressor.fit(X, y)
+        <span class="hljs-keyword">return</span> self
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">predict</span>(<span class="hljs-params">self, X</span>):
+        <span class="hljs-comment"># produce predictions in the shape (n_estimators, n_samples)</span>
+        predictions = np.array([regressor.predict(X) <span class="hljs-keyword">for</span> regressor <span class="hljs-keyword">in</span> self.regressors])
+
+        <span class="hljs-comment"># for creating the median, (n_estimators, n_samples) -&gt; (n_estimators, n_samples)</span>
+        <span class="hljs-keyword">if</span> self.sort:
+            predictions.sort(axis=<span class="hljs-number">0</span>)
+
+        <span class="hljs-comment"># generalized mean, (n_estimators, n_samples) -&gt; n_samples</span>
+        weighted_preds = np.power(predictions, self.p) * self.weights[:, np.newaxis]
+        <span class="hljs-keyword">return</span> np.power(weighted_preds.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">0</span>), <span class="hljs-number">1</span> / self.p)</code></pre></div>
+<p>You can then use it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.datasets <span class="hljs-keyword">import</span> make_regression
+<span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LinearRegression
+<span class="hljs-keyword">from</span> sklearn.neighbors <span class="hljs-keyword">import</span> KNeighborsRegressor
+<span class="hljs-keyword">from</span> sklearn.ensemble <span class="hljs-keyword">import</span> RandomForestRegressor
+
+
+X, y = make_regression() <span class="hljs-comment"># create data</span>
+
+voting_regressor = GeneralizedVotingRegressor(
+    regressors=[
+        LinearRegression(),
+        KNeighborsRegressor(),
+        RandomForestRegressor()
+    ]
+) <span class="hljs-comment"># here: arithmetic mean</span>
+
+voting_regressor.fit(X, y)
+predictions = voting_regressor.predict(X)</code></pre></div>
+<p>This will work and provide you with the arithmetic mean since, by default, we have <em>p </em>= 1, equal weights, and no sorting applied. To obtain the median, set <code>w=[0., 1., 0.]</code> and use <code>sort=True</code> in the constructor.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>voting_regressor = GeneralizedVotingRegressor(
+    regressors=[
+        LinearRegression(),
+        KNeighborsRegressor(),
+        RandomForestRegressor()
+    ],
+    weights=[<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>],
+    sort=<span class="hljs-literal">True</span>
+) <span class="hljs-comment"># here: median (p=1 be default)</span></code></pre></div>
+<blockquote><strong>Note:</strong> For very small values of p, you may encounter overflow issues, as the final step of the computation involves raising everything to the power of 1 / p, which results in a large number. You might consider implementing a method that directly computes the geometric mean in such cases, i.e., if abs(p) &lt; eps, then use geometric mean.</blockquote>
+<h3>sktime</h3>
+<p>Building forecasters for sktime is slightly different, but here is a (not so beautiful but working) solution:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sktime.forecasting.base._meta <span class="hljs-keyword">import</span> _HeterogenousEnsembleForecaster
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">GeneralizedEnsembleForecaster</span>(<span class="hljs-title">_HeterogenousEnsembleForecaster</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, forecasters, p=<span class="hljs-number">1</span>, weights=<span class="hljs-literal">None</span>, sort=<span class="hljs-literal">False</span></span>):
+        <span class="hljs-built_in">super</span>().__init__(forecasters=forecasters)
+        self.p = (
+            p <span class="hljs-keyword">if</span> p != <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> np.finfo(<span class="hljs-built_in">float</span>).eps
+        )  <span class="hljs-comment"># avoid division by zero with a small number</span>
+        self.weights = (
+            np.array(weights) <span class="hljs-keyword">if</span> weights <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">else</span> np.ones(<span class="hljs-built_in">len</span>(forecasters))
+        )
+        self.weights = self.weights / self.weights.<span class="hljs-built_in">sum</span>()  <span class="hljs-comment"># normalize weights</span>
+        self.sort = sort
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">_fit</span>(<span class="hljs-params">self, y, X, fh</span>):
+        names, forecasters = self._check_forecasters()
+        self._fit_forecasters(forecasters, y, X, fh)
+        <span class="hljs-keyword">return</span> self
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">_predict</span>(<span class="hljs-params">self, fh, X</span>):
+        predictions_raw = self._predict_forecasters(fh, X)
+        time_index = predictions_raw[<span class="hljs-number">0</span>].index
+        predictions = np.array(predictions_raw)
+
+        <span class="hljs-keyword">if</span> self.sort:
+            predictions.sort(axis=<span class="hljs-number">0</span>)
+
+        weighted_preds = np.power(predictions, self.p) * self.weights[:, np.newaxis]
+        predictions = np.power(weighted_preds.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">0</span>), <span class="hljs-number">1</span> / self.p)
+
+        <span class="hljs-keyword">return</span> pd.DataFrame(predictions, index=time_index)</code></pre></div>
+<p>You can use it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.forecasting.exp_smoothing <span class="hljs-keyword">import</span> ExponentialSmoothing
+<span class="hljs-keyword">from</span> sktime.forecasting.trend <span class="hljs-keyword">import</span> PolynomialTrendForecaster
+<span class="hljs-keyword">from</span> sktime.forecasting.naive <span class="hljs-keyword">import</span> NaiveForecaster
+<span class="hljs-keyword">from</span> sktime.datasets <span class="hljs-keyword">import</span> load_airline
+
+
+y = load_airline().to_frame() <span class="hljs-comment"># example data</span>
+
+forecasters = [
+    (<span class="hljs-string">&quot;naive&quot;</span>, NaiveForecaster()),
+    (<span class="hljs-string">&quot;ets&quot;</span>, ExponentialSmoothing(seasonal=<span class="hljs-string">&quot;mul&quot;</span>, sp=<span class="hljs-number">12</span>)),
+    (<span class="hljs-string">&quot;trend&quot;</span>, PolynomialTrendForecaster()),
+]
+
+forecaster = GeneralizedEnsembleForecaster(
+    forecasters=forecasters,
+    p=<span class="hljs-number">100</span>,
+) <span class="hljs-comment"># here: approximate maximum</span>
+
+forecaster.fit(y=y, fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">13</span>))
+predictions = forecaster.predict()</code></pre></div>
+<p>The forecasts of all models and the ensemble look like this:</p>
+<figure><img src="img/1-N-rKhftN-sSwM2acu0-huQ.webp" alt="Predictions for all forecasters and the ensemble. Image by the author." width="1321" height="381" loading="lazy"><figcaption>Predictions for all forecasters and the ensemble. Image by the author.</figcaption></figure>
+<p>You can see how the ensemble (in orange) always <strong>follows the largest of the three predictions over time</strong>. For the first five months, it follows the trend model forecast, then sticks to the ETS forecast for four months since it is the largest, and then it sticks to the trend model forecast again.</p>
+<h2>Conclusion</h2>
+<p>Unified aggregation is a powerful method for enhancing machine learning model performance by allowing flexible customization through a single framework, eliminating the need to manage numerous different aggregation functions.</p>
+<p>By simply adjusting the parameters — specifically, changing the power <em>p</em>, the weights <em>w</em>, and the sorting flag — you can effortlessly switch between various aggregation functions, including the arithmetic, harmonic, geometric means, and many others. This simplifies model tuning and expands the range of potential aggregation functions simultaneously.</p>
+<p>To help you get started, I’ve included example code for experimenting with unified aggregation in scikit-learn and sktime.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/one-formula-to-rule-them-all-the-unified-approach-to-aggregation-in-machine-learning-712498729f0f">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

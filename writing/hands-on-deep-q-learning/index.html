@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hands-On Deep Q-Learning – Robert Kübler</title>
+  <meta name="description" content="Level up your agent to win more difficult games!" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/hands-on-deep-q-learning-9073040ce841" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Hands-On Deep Q-Learning" />
+  <meta property="og:description" content="Level up your agent to win more difficult games!" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/hands-on-deep-q-learning/" />
+  <meta property="article:published_time" content="2023-11-25" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Hands-On Deep Q-Learning</h1>
+      <p class="lead">Level up your agent to win more difficult games!</p>
+      <p class="meta"><time datetime="2023-11-25">November 25, 2023</time> · 11 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Reinforcement Learning</span><span class="tag tag--on-brand">Q Learning</span><span class="tag tag--on-brand">Deep Q Learning</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-hr--LTEmRMlKtO1j.webp" alt="Photo by Sean Stratton on Unsplash" width="5472" height="3648" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@seanstratton?utm_source=medium&amp;utm_medium=referral" rel="noopener">Sean Stratton</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Reinforcement Learning is one of the most fascinating fields of machine learning. Unlike supervised learning, reinforcement learning models can learn complex processes independently, even without beautifully tabulated data.</p>
+<p>For me, it is most fun to see AI agents win video games, but you can also use reinforcement learning to solve business problems. Just phrase it as a game, and off you go! You only have to define…</p>
+<ul><li>the environment your agent lives in,</li><li>what decisions your agent can take, and</li><li>what success and failure look like.</li></ul>
+<figure><img src="img/0-VjAU-nyeebB1EFFX.webp" alt="Example of an AI agent mastering a game. Pick up a customer and bring them to the hotel. Image by the author." width="550" height="350" loading="lazy"><figcaption>Example of an AI agent mastering a game. Pick up a customer and bring them to the hotel. Image by the author.</figcaption></figure>
+<p>Before you continue, please read my introductory article about reinforcement learning. It gives you some more context and shows you how to conduct a simple, yet effective form of reinforcement learning yourself. It also serves as a basis for this article.</p>
+<p><a href="https://towardsdatascience.com/a-practitioners-guide-to-reinforcement-learning-1f1e249f8fa5" rel="noopener">A Practitioner’s Guide to Reinforcement Learning</a></p>
+<p>In this article, you will learn about deep Q-learning, why we need it, and how to implement it yourself to master a game that looks much more difficult than the ones in my other article.</p>
+<blockquote><strong>You can find the code in </strong><a href="https://github.com/Garve/towards_data_science/blob/main/Hands-On%20Deep%20Q-Learning/Hands-On%20Deep%20Q-Learning.ipynb" rel="noopener"><strong>my Github</strong></a><strong>.</strong></blockquote>
+<h2>Large Observation Spaces</h2>
+<p>In the article linked above, we conducted Q-learning to make an agent play some simple games with small <strong>discrete observation spaces</strong>. In the Frozen Lake game, as an example, you have 16 fields (=states or observations, I use these terms interchangeably from now on.) you can stand on in the 4x4 map. In the <a href="https://gymnasium.farama.org/environments/toy_text/blackjack/" rel="noopener">gymnasium version of the card game Blackjack</a>, there are 32 · 11 · 2 = 704 states.</p>
+<h3>Q-Learning inefficiencies</h3>
+<p>In simple games such as the ones I mentioned, Q-learning works very well since the Q-tables stay quite small. However, bigger tables mean more work for the algorithm, hence Q-learning becomes more inefficient.</p>
+<p>This typically happens when you have <strong>too many observations </strong>rather than too many actions because the action space is usually tiny compared to the observation space. In the Blackjack environment, you only have 2 actions but 704 states, for example.</p>
+<h3>The cart pole game</h3>
+<p>Or even worse: imagine that your observation space is <strong>continuous</strong>, such as in the <a href="https://gymnasium.farama.org/environments/classic_control/cart_pole/" rel="noopener">cart pole game</a> that gymnasium offers. In this game, the agent has to learn how to balance a pole by steering a cart left or right.</p>
+<figure><img src="img/0-PkcdkEncM_ZgPkbl.webp" alt="Balance that pole. Image by the author." width="600" height="400" loading="lazy"><figcaption>Balance that pole. Image by the author.</figcaption></figure>
+<p>While the action space of this game only consists of <strong>two actions</strong> — going left or right — the observation space consists of</p>
+<ul><li>the position of the car,</li><li>its velocity,</li><li>the pole angle and</li><li>the pole angular velocity,</li></ul>
+<p>each of them being <strong>real numbers</strong>. This means that your observation space is <strong>infinite</strong>, and creating a Q-table for it… is challenging.</p>
+<h3>Discretized Q-learning</h3>
+<p>As a workaround, you could <strong>discretize</strong> the space, i.e., slicing it into a <strong>finite number</strong> of buckets and mapping each continuous state to one of these buckets. Then you do normal Q-learning.</p>
+<figure><img src="img/1-j5aRs_f6djiYiJOm494T7Q.webp" alt="Four buckets for the cart position, not a political spectrum. Image by the author." width="1611" height="249" loading="lazy"><figcaption>Four buckets for the cart position, not a political spectrum. Image by the author.</figcaption></figure>
+<p>This poses the problem that you have to decide how many buckets you want to use. If you use too many, the Q-table will be too large again. If there are too few, very different states will be treated equally, which can lead to poor agent performance. This might happen in the image above, where all cart positions between 0 and 3 are treated the same, for example. Being in position 0.1 is the same as being int he position 2.9, as far as the model is concerned.</p>
+<p>We might still try out this approach in another article, but be aware that it is basically the Q-learning that we know with an extra discretization step for the observations. However, in this article, we want to apply <strong>deep Q-learning</strong> that can <strong>deal with continuous observation spaces</strong> out of the box!</p>
+<h2>Deep Q-Learning</h2>
+<p>Before, we reserved a cell for each Q-value <em>Q</em>(<em>s</em>, <em>a</em>) for each state <em>s</em> and action <em>a </em>in the Q-table. If these tables get too big, let us try a different strategy: <strong>modeling the Q-values via functions</strong>!</p>
+<p>For a given state <em>s</em> and action <em>a</em>, we would like an output that is (close to) the Q-value. Since we can’t make up the function on our own — at least I can’t — let us use a neural network with learnable weights as an approximation.</p>
+<figure><img src="img/0-vDLSKR4KNqNjZTVS.webp" alt="Q-learning and deep Q-learning compared. Image by the author." width="1500" height="485" loading="lazy"><figcaption>Q-learning and deep Q-learning compared. Image by the author.</figcaption></figure>
+<p>This is nothing that I have made up, it was described as early as 1993 under the name <strong>QCON </strong>(connectionist Q-learning)<strong> </strong>in the dissertation “<a href="https://isl.anthropomatik.kit.edu/pdf/Lin1993.pdf" rel="noopener">Reinforcement Learning for Robots Using Neural Networks</a>” by Long-Ji Lin. <em>Happy 30th anniversary!</em></p>
+<p>The author also introduces the concept of <strong>experience replay</strong> in its current form that is used in the famous DeepMind paper <a href="https://arxiv.org/abs/1312.5602" rel="noopener">Playing Atari with Deep Reinforcement Learning</a>.</p>
+<p><strong>Note:</strong> You might wonder why the network doesn’t use the state <em>s</em> and action <em>a</em> as input since this would be the straightforward way to replace the table with a model. Input the state and action, receive a Q-value. The DeepMind paper authors say the following:</p>
+<blockquote>There are several possible ways of parameterizing Q using a neural network. Since Q maps history-action pairs to scalar estimates of their Q-value, the history and the action have been used as inputs to the neural network by some previous approaches […]. The main drawback of this type of architecture is that a separate forward pass is required to compute the Q-value of each action, resulting in a cost that scales linearly with the number of actions. […] The main advantage of [our] type of architecture is the ability to compute Q-values for all possible actions in a given state with only a single forward pass through the network.</blockquote>
+<h3>Intuition</h3>
+<p>In my other article, I told you that the updates in the Q-table are done via the formula</p>
+<figure><img src="img/0-BObZBS34fjg6epZP.webp" alt="Image by the author." width="820" height="57" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In words, it means that we shift our old value <em>Q</em>(<em>s</em>, <em>a</em>) slightly into the direction of the target value <em>R</em>(<em>s</em>, <em>a</em>) + <em>γ</em>·max<em>ₐ</em> <em>Q</em>(<em>s</em>’, <em>a</em>), where <em>s</em> is a state, and <em>s’ </em>the next state after taking action <em>a</em>,<em> R</em> is the reward function, and <em>γ</em> &lt; 1 is a discount factor. <em>α</em> is the learning rate that tells us how far we shift our old Q-value <em>Q</em>(<em>s</em>, <em>a</em>) into the direction <em>R</em>(<em>s</em>, <em>a</em>) + <em>γ</em>·max<em>ₐ</em> <em>Q</em>(<em>s</em>’, <em>a</em>).</p>
+<p><strong>Small example.</strong> Let us assume that <em>Q</em>(<em>s</em>, <em>a</em>) = 3, <em>R</em>(<em>s</em>, <em>a</em>) + <em>γ</em>·max<em>ₐ</em> <em>Q</em>(<em>s</em>’, <em>a</em>) = 4, and <em>α =</em> 0.1<em>. </em>Then our old value of 3 would get updated to 3 + 0.1·(4–3) = 3.1, a little bit further away from 3 into the direction of 4.</p>
+<p>This means that this update rule changes the entries step by step, such that at some point we have <em>Q</em>(<em>s</em>, <em>a</em>) = <em>R</em>(<em>s</em>, <em>a</em>) + <em>γ</em>·max<em>ₐ</em> <em>Q</em>(<em>s</em>’, <em>a</em>), which is also called the <strong>Bellman equation</strong>.</p>
+<p>The brilliant observation is that we can translate this goal into a simple machine learning task for our neural network. So, let us assume that we do a step in our environment. We start in state <em>s, </em>do some action <em>a,</em> and end up in a new state <em>s’. </em>We also got a reward <em>r</em> = <em>R</em>(<em>s</em>, <em>a</em>) from the environment. Then we proceed with a training step as follows:</p>
+<ol><li>Compute <em>N</em>(<em>s</em>) and <em>N</em>(<em>s</em>’), which are both vectors of real numbers, one for each action.</li><li>Check out the <em>a</em>-th action of <em>N</em>(<em>s</em>), let’s call it <em>N</em>(<em>s</em>)[<em>a</em>].</li><li>Make sure that <em>N</em>(<em>s</em>)[<em>a</em>] gets closer to <em>R</em>(<em>s</em>, <em>a</em>) + <em>γ</em>·max<em>ₐ</em> <em>N</em>(<em>s</em>’) by performing a gradient update step minimizing the mean squared error, which means (<em>R</em>(<em>s</em>, <em>a</em>) + <em>γ</em>·max<em>ₐ</em> <em>N</em>(<em>s</em>’) - <em>Q</em>(<em>s</em>, <em>a</em>))².</li></ol>
+<p>We can then take another step in the environment, get new data (<em>s</em>, <em>a</em>, <em>s’</em>, <em>r</em>) (<strong>read:</strong> the agent was in state <em>s</em>, did <em>a</em>, ended up in <em>s’,</em> and got reward <em>r</em>), and do steps 1–3 all over again. We do this until we have an agent that is good enough, or we run out of patience or money to train.</p>
+<h3>Experience replay</h3>
+<p>The intuition from above has a flaw: <em>it does not work very well like that</em>. When I first started, I implemented this logic and never got any good model.</p>
+<p>The reason was that I updated the model with only a <strong>single training example</strong> each time. This is like performing pure stochastic gradient descent. It might work, but during optimization, the model parameters jump around a lot and it might be hard for them to converge. Another problem is that <strong>subsequent actions are highly correlated </strong>since the state usually does not change much with a single action. Nowadays, we know an easy way to fix both problems: <strong>use mini-batches</strong>!</p>
+<blockquote>The fancy term <em>experience replay</em> is not much more than that.</blockquote>
+<p>You don’t do a single step in the environment, but several ones, and you store the <strong>memories </strong>(<em>s</em>, <em>a</em>, <em>s’</em>, <em>r</em>) away into some data structure, the <strong>replay memory</strong>. It can just be an array, but usually, people use <a href="https://en.wikipedia.org/wiki/Double-ended_queue" rel="noopener">deques</a> (double-ended queues) to realize a <strong>limited </strong>replay memory.</p>
+<figure><img src="img/1-dzVCM2SVCNCLEyOzKHk6cQ.webp" alt="Image by the author." width="423" height="398" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Newer memories kick older ones out, once the size limit of the replay memory is reached. This makes sense since very old memories shouldn’t have much impact on what happens now anymore. This also enables the model to adapt to new rules in the game.</p>
+<figure><img src="img/1-d2PYxubK0-57jqMWlxbJQQ.webp" alt="7 kicks out 1. Image by the author." width="580" height="260" loading="lazy"><figcaption>7 kicks out 1. Image by the author.</figcaption></figure>
+<h3>Pseudocode</h3>
+<p>Alright, with this knowledge, let us take a look at the pseudocode from the Playing Atari with Deep Reinforcement Learning paper. The only bits that differ are that they potentially preprocess the state <em>s</em> with some function φ (which we don’t do here) and that they remove the max term when the agent reaches a terminal state, i.e., the game ends.</p>
+<figure><img src="img/1-Kk8Z1PT87_Ds_UZQlj2Lpw.webp" alt="From their paper." width="1228" height="625" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<p>We can now implement this idea in Python!</p>
+<h2>Implementation</h2>
+<p>First, let us import some libraries and define some parameters.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque, namedtuple
+
+<span class="hljs-keyword">import</span> gymnasium <span class="hljs-keyword">as</span> gym
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
+<span class="hljs-keyword">from</span> tqdm.auto <span class="hljs-keyword">import</span> tqdm
+
+n_episodes = <span class="hljs-number">1000</span> <span class="hljs-comment"># play 1000 games</span>
+eps = <span class="hljs-number">0.4</span> <span class="hljs-comment"># exploration rate, probability of choosing random action</span>
+eps_decay = <span class="hljs-number">0.95</span> <span class="hljs-comment"># eps gets multiplied by this number each epoch...</span>
+min_eps = <span class="hljs-number">0.1</span> <span class="hljs-comment"># ...until this minimum eps is reached</span>
+gamma = <span class="hljs-number">0.95</span> <span class="hljs-comment"># discount</span>
+max_memory_size = <span class="hljs-number">10000</span> <span class="hljs-comment"># size of the replay memory</span>
+batch_size = <span class="hljs-number">16</span> <span class="hljs-comment"># batch size of the neural network training</span>
+min_length = <span class="hljs-number">160</span> <span class="hljs-comment"># minimum length of the replay memory for training, before it reached this length, no gradient updates happen</span>
+memory_parts = [<span class="hljs-string">&quot;state&quot;</span>, <span class="hljs-string">&quot;action&quot;</span>, <span class="hljs-string">&quot;next_state&quot;</span>, <span class="hljs-string">&quot;reward&quot;</span>, <span class="hljs-string">&quot;done&quot;</span>] <span class="hljs-comment"># nice names for the part of replay memory, otherweise the names are 0-5</span></code></pre></div>
+<p>Nothing wild going on here, but please read the comments if something is unclear.</p>
+<h3>Replay memory</h3>
+<p>Now, we define the replay, which is only a thin wrapper around a Python deque.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>Memory = namedtuple(<span class="hljs-string">&quot;Memory&quot;</span>, memory_parts) <span class="hljs-comment"># a single entry of the memory replay</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">ReplayMemory</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, max_length=<span class="hljs-literal">None</span></span>):
+        self.max_length = max_length
+        self.memory = deque(maxlen=max_length)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">store</span>(<span class="hljs-params">self, data</span>):
+        self.memory.append(data)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">_sample</span>(<span class="hljs-params">self, k</span>):
+        <span class="hljs-keyword">return</span> random.sample(self.memory, k)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">structured_sample</span>(<span class="hljs-params">self, k</span>):
+        batch = self._sample(k)
+        result = {}
+        <span class="hljs-keyword">for</span> i, part <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(memory_parts):
+            result[part] = np.array([row[i] <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> batch])
+
+        <span class="hljs-keyword">return</span> result
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__len__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(self.memory)</code></pre></div>
+<p>Here, we defined the memory replay in a way that is easy to use. Let’s play around with it before we use it in action. We can do</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>r = ReplayMemory(max_length=<span class="hljs-number">3</span>)
+
+r.store((<span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>, <span class="hljs-string">&quot;c&quot;</span>, <span class="hljs-string">&quot;e&quot;</span>, <span class="hljs-string">&quot;f&quot;</span>))
+r.store((<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>))
+r.store((<span class="hljs-number">6</span>, <span class="hljs-number">7</span>, <span class="hljs-number">8</span>, <span class="hljs-number">9</span>, <span class="hljs-number">0</span>))
+
+<span class="hljs-built_in">print</span>(r.structured_sample(<span class="hljs-number">2</span>)) <span class="hljs-comment"># get 2 random sampples from the replay memory</span>
+
+<span class="hljs-comment"># Output (for me):</span>
+<span class="hljs-comment"># {</span>
+<span class="hljs-comment">#   &#x27;state&#x27;: array([1, 6]),</span>
+<span class="hljs-comment">#   &#x27;action&#x27;: array([2, 7]),</span>
+<span class="hljs-comment">#   &#x27;next_state&#x27;: array([3, 8]),</span>
+<span class="hljs-comment">#   &#x27;reward&#x27;: array([4, 9]),</span>
+<span class="hljs-comment">#   &#x27;done&#x27;: array([5, 0])</span>
+<span class="hljs-comment"># }</span></code></pre></div>
+<p>If we add another memory, we will lose the first one:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>r.store((<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>))
+
+<span class="hljs-built_in">print</span>(r.memory)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># deque([(1, 2, 3, 4, 5), (6, 7, 8, 9, 0), (0, 0, 0, 0, 0)], maxlen=3)</span>
+<span class="hljs-comment"># no more letters in here!</span></code></pre></div>
+<h3>The model</h3>
+<p>Let us define a simple model! We will use TensorFlow here, but feel free to use PyTorch, <a href="https://github.com/google/jax" rel="noopener">JAX</a>, or whatever.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model = tf.keras.Sequential(
+    [
+        tf.keras.layers.Dense(<span class="hljs-number">16</span>, input_shape=(<span class="hljs-number">4</span>,), activation=<span class="hljs-string">&quot;relu&quot;</span>), <span class="hljs-comment"># state consists of 4 floats</span>
+        tf.keras.layers.Dense(<span class="hljs-number">16</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+        tf.keras.layers.Dense(<span class="hljs-number">16</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+        tf.keras.layers.Dense(<span class="hljs-number">16</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+        tf.keras.layers.Dense(<span class="hljs-number">2</span>, activation=<span class="hljs-string">&quot;linear&quot;</span>), <span class="hljs-comment"># 2 actions: go left or go right</span>
+    ]
+)
+model.<span class="hljs-built_in">compile</span>(
+    loss=tf.keras.losses.MeanSquaredError(),
+    optimizer=tf.keras.optimizers.Adam(learning_rate=<span class="hljs-number">0.01</span>),
+)</code></pre></div>
+<h3>Training</h3>
+<p>With these preparations, let us conduct the training now.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>env = gym.make(<span class="hljs-string">&quot;CartPole-v1&quot;</span>)
+replay_memory = ReplayMemory(max_length=max_memory_size)
+
+<span class="hljs-keyword">for</span> episode <span class="hljs-keyword">in</span> tqdm(<span class="hljs-built_in">range</span>(n_episodes)): <span class="hljs-comment"># tqdm makes a nice proress bar</span>
+    state, _ = env.reset()
+    done = <span class="hljs-literal">False</span>
+
+    <span class="hljs-keyword">while</span> <span class="hljs-keyword">not</span> done:
+        <span class="hljs-keyword">if</span> random.random() &lt; eps:
+            action = env.action_space.sample() <span class="hljs-comment"># random action</span>
+        <span class="hljs-keyword">else</span>:
+            action = model.predict(state[np.newaxis, :], verbose=<span class="hljs-literal">False</span>).argmax() <span class="hljs-comment"># best action according to the model</span>
+
+        next_state, reward, done, _, _ = env.step(action)
+        memory = Memory(state, action, next_state, reward, done)
+        replay_memory.store(memory)
+
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(replay_memory) &gt;= min_length:
+            batch = replay_memory.structured_sample(batch_size) <span class="hljs-comment"># get samples from the replay memory</span>
+
+            target_batch = batch[<span class="hljs-string">&quot;reward&quot;</span>] + gamma * model.predict(batch[<span class="hljs-string">&quot;next_state&quot;</span>], verbose=<span class="hljs-literal">False</span>).<span class="hljs-built_in">max</span>(axis=<span class="hljs-number">1</span>) * (<span class="hljs-number">1</span> - batch[<span class="hljs-string">&quot;done&quot;</span>]) <span class="hljs-comment"># R(s, a) + γ·maxₐ N(s&#x27;) if not a terminal state, otherwise R(s, a)</span>
+            targets = model.predict(batch[<span class="hljs-string">&quot;state&quot;</span>], verbose=<span class="hljs-literal">False</span>)
+            targets[<span class="hljs-built_in">range</span>(batch_size), batch[<span class="hljs-string">&quot;action&quot;</span>]] = target_batch <span class="hljs-comment"># set the target for the action that was done and leave the outputs of other 3 actions as they are</span>
+
+            model.fit(batch[<span class="hljs-string">&quot;state&quot;</span>], targets, verbose=<span class="hljs-literal">False</span>, batch_size=batch_size) <span class="hljs-comment"># train for one epoch</span>
+
+        state = next_state
+
+    eps = <span class="hljs-built_in">max</span>(min_eps, eps * eps_decay)</code></pre></div>
+<p>And that’s it! It kind of looks like the code for Q-learning, but the simple update of a cell in the table got replaced with one step of gradient descent in the form of a single <code>fit</code> .</p>
+<h2>Results</h2>
+<p>The code might run for some hours. You can also log some data during training, such as the reward per episode. Another common practice is to <strong>log the model every few episodes, </strong>so you don’t lose too work much when the training crashes. However, saving models has another benefit: <strong>very often, the best model is not the latest one</strong>. You can see this when you take a look at my reward plot:</p>
+<figure><img src="img/1-soLbxLWoPnjHXlw2vjSirg.webp" alt="Image by the author." width="659" height="461" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You can see that at first, the agent was quite bad. Around episode 100, the agent got rewards of around 200 already before it dropped again. Around episode 230, the model became exceptional, just to dumb down again until episode 1000, where I ended the training. It is weird, but a common pattern that I also see when other people do reinforcement learning.</p>
+<h3>Let’s play!</h3>
+<p>What could be better than seeing the model we have trained so painstakingly in action? Right, <em>nothing</em>, so let’s get started! First, let us see how a random agent competes.</p>
+<figure><img src="img/1-x9rqfQ8cZPGeDh9LtVX9cw.webp" alt="" width="600" height="400" loading="lazy"></figure>
+<figure><img src="img/1-MX96Nv5jnHWhCUxfmpRFgw.webp" alt="" width="600" height="400" loading="lazy"></figure>
+<figure><img src="img/1-AiNH8PEIlk-rfYjh51QGyQ.webp" alt="Three different runs of a random agent. White flashes indicate a game over. Image by the author." width="600" height="400" loading="lazy"><figcaption>Three different runs of a random agent. White flashes indicate a game over. Image by the author.</figcaption></figure>
+<p>Wow, the random agent <strong>really </strong>sucks. The run in the middle looked okay in the beginning, but then the randomness kicked it and prevented the agent from going left. You can recreate sad runs like this via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>env = gym.make(<span class="hljs-string">&quot;CartPole-v1&quot;</span>, render_mode=<span class="hljs-string">&quot;human&quot;</span>)
+
+env.reset()
+done = <span class="hljs-literal">False</span>
+
+<span class="hljs-keyword">while</span> <span class="hljs-keyword">not</span> done:
+    env.render()
+    action = env.action_space.sample()
+    _, _, done, _, _ = env.step(action)
+    
+env.close()</code></pre></div>
+<p>But you are here for something else, right?</p>
+<h3>A new challenger appears</h3>
+<p>Let us load the model of episode 230 to see how it performs in a live test!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model = tf.keras.models.load_model(<span class="hljs-string">&quot;PATH/TO/MODEL/230&quot;</span>) <span class="hljs-comment"># the model is in my Github, https://github.com/Garve/towards_data_science/blob/main/A%20Tutorial%20on%20Deep%20Q-Learning/230.zip</span>
+env = gym.make(<span class="hljs-string">&quot;CartPole-v1&quot;</span>, render_mode=<span class="hljs-string">&quot;human&quot;</span>)
+
+state, _ = env.reset()
+done = <span class="hljs-literal">False</span>
+total_reward = <span class="hljs-number">0</span>
+
+<span class="hljs-keyword">while</span> <span class="hljs-keyword">not</span> done <span class="hljs-keyword">and</span> total_reward &lt; <span class="hljs-number">500</span>: <span class="hljs-comment"># force end the game after 500 time steps because the model is too good!</span>
+    env.render()
+    action = model.predict(state[np.newaxis, :], verbose=<span class="hljs-literal">False</span>).argmax(axis=<span class="hljs-number">1</span>)[<span class="hljs-number">0</span>]
+    state, reward, done, _, _ = env.step(action)
+    total_reward += reward
+
+env.close()</code></pre></div>
+<figure><img src="img/1-H5clXE_wsrna-kjlSbdeLg.webp" alt="Smooth moves by our agent of episode 230. After 500 timesteps, I cut the animation, but the agent did not fail. Image by the author." width="600" height="400" loading="lazy"><figcaption>Smooth moves by our agent of episode 230. After 500 timesteps, I cut the animation, but the agent did not fail. Image by the author.</figcaption></figure>
+<p>Well, look at that! The agent can effortlessly balance the pole with minimal movement. However, you can see that it is slightly drifting right, which <em>might </em>be a problem in a long run. Let us increase the artificial restriction of 500 time steps to several thousands and look at a sped-up version:</p>
+<figure><img src="img/1-QHuR6YJJsWXAy2pwwb4OSw.webp" alt="Agent 230 is at it again in 60fps, gamer style. Image by the author." width="600" height="400" loading="lazy"><figcaption>Agent 230 is at it again in 60fps, gamer style. Image by the author.</figcaption></figure>
+<p>It seems like the agent is doing fine, even after 500 steps. Awesome!</p>
+<h2>Conclusion</h2>
+<p>In this article, we have explained why vanilla Q-learning fails when dealing with large or even potentially infinite observation spaces. Discretized Q-learning can help in this case, but you have to think about how much you discretize to find a balance between the agent’s performance and training time.</p>
+<p>The discretized Q-learning approach is perfectly fine, but we went for another technique that was successfully applied to learn more complex games —<strong> deep Q-learning</strong>. Instead of updating entries of a potentially large Q-table, we train a model with a <strong>fixed amount of parameters</strong>.</p>
+<p><em>Let us be honest though</em>. Deep Q-learning is <em>also </em>a trade-off between training time and agent performance. A small network such as linear regression (no hidden layers) will probably perform horribly. If you have millions of parameters for the cart pole game, it is overkill, and training takes ages.</p>
+<blockquote>You have to find a balance as well, it doesn’t come for free.</blockquote>
+<p>However, judging from the papers, it seems that deep Q-learning is still more promising than discretized Q-learning for more complex games such as <a href="https://gymnasium.farama.org/environments/atari/" rel="noopener">Atari games</a>.</p>
+<h3>Learning from sensory input</h3>
+<p>So far, we have used the <strong>internal state</strong> of the environment. In the cart pole game, we were given the position of the car, the speed, angles, and so on. When we, as humans, play games, usually <strong>we do not have that luxury</strong>. I mean, we couldn’t process this information fast enough anyway to be good at the game. We have to rely on visual feedback — the screen — to make quick decisions.</p>
+<p>What if the agent could only use the screen output as well? As the authors from the Playing Atari with Deep Reinforcement Learning paper show, it works quite well! As they write:</p>
+<blockquote>We apply our method to seven Atari 2600 games from the Arcade Learning Environment, with no adjustment of the architecture or learning algorithm. We find that it outperforms all previous approaches on six of the games and surpasses a human expert on three of them.</blockquote>
+<p>The authors use a deep convolutional neural network that takes the screen, processes the image it sees, and outputs the Q-values. To be precise, they <strong>don’t use a single frame</strong>, but the <strong>last 4 frames</strong> of the game. This allows the model to learn the movement speed and directions of the objects on the screen.</p>
+<p>But I will leave it like this for now, we can dive into this topic with a fresh mind in another article!</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/hands-on-deep-q-learning-9073040ce841">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

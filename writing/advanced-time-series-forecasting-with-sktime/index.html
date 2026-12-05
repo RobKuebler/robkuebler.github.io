@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Time Series Forecasting With sktime – Robert Kübler</title>
+  <meta name="description" content="Learn how to optimize model hyperparameters and even the architecture in a few lines of code" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/advanced-time-series-forecasting-with-sktime-af8eabc76173" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Advanced Time Series Forecasting With sktime" />
+  <meta property="og:description" content="Learn how to optimize model hyperparameters and even the architecture in a few lines of code" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/advanced-time-series-forecasting-with-sktime/" />
+  <meta property="article:published_time" content="2024-11-11" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Advanced Time Series Forecasting With sktime</h1>
+      <p class="lead">Learn how to optimize model hyperparameters and even the architecture in a few lines of code</p>
+      <p class="meta"><time datetime="2024-11-11">November 11, 2024</time> · 6 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Time Series Forecasting</span><span class="tag tag--on-brand">Sktime</span><span class="tag tag--on-brand">Python</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-IRO3Gw2zZu4Yk3ne.webp" alt="Photo by Johnny on Unsplash" width="5055" height="3370" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@johnny69px?utm_source=medium&amp;utm_medium=referral" rel="noopener">Johnny</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>In my previous article, we explored the basics of time series forecasting with sktime, looking at how to leverage this powerful library for straightforward forecasting tasks. Now, it’s time to take our journey further and dive into the advanced techniques that can help you optimize your forecasts and improve their accuracy. In this follow-up, we’ll explore how to build more sophisticated models, tune hyperparameters, and even do model architecture search with sktime.</p>
+<p><a href="https://towardsdatascience.com/convenient-time-series-forecasting-with-sktime-bb82375e846c" rel="noopener">Convenient Time Series Forecasting with sktime</a></p>
+<h2>Recap</h2>
+<p>First, for an easy start, let me demonstrate the basic sktime workflow again. This time, we will use the <strong>Longley dataset</strong>, which is <a href="https://www.sktime.net/en/stable/api_reference/auto_generated/sktime.datasets.load_longley.html" rel="noopener">part of sktime</a> (BSD-3 license). It contains various US macroeconomic variables from the years 1947 to 1962 and looks like this:</p>
+<figure><img src="img/1-i8GL7DJAjDLgKUsVPMkyGQ.webp" alt="The entire dataset. Image by the author, data by J. W. Longley." width="501" height="627" loading="lazy"><figcaption>The entire dataset. Image by the author, data by J. W. Longley.</figcaption></figure>
+<p>The columns represent the following variables:</p>
+<ul><li><strong>GNPDEFL</strong>: Gross National Product deflator</li><li><strong>GNP</strong>: Gross National Product</li><li><strong>UNEMP</strong>: Number of unemployed individuals</li><li><strong>ARMED</strong>: Size of the armed forces</li><li><strong>POP</strong>: Population</li><li><strong>TOTEMP</strong>: Total employment</li></ul>
+<p>For this article, we can set aside the specific meanings of these variables and simply treat them as six time series that are correlated. Our goal is to forecast TOTEMP using the other variables. So, let us load the data, split it, and visualize it.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">from</span> sktime.datasets <span class="hljs-keyword">import</span> load_longley
+<span class="hljs-keyword">from</span> sktime.forecasting.model_selection <span class="hljs-keyword">import</span> temporal_train_test_split
+<span class="hljs-keyword">from</span> sktime.utils <span class="hljs-keyword">import</span> plot_series
+
+
+y, X = load_longley()
+
+y_train, y_test, X_train, X_test = temporal_train_test_split(y, X, test_size=<span class="hljs-number">5</span>)
+
+plot_series(y_train, y_test, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Test&quot;</span>])</code></pre></div>
+<figure><img src="img/1-rD__3rEjYYbr3Qc7KMNLoA.webp" alt="Image by the author." width="1333" height="351" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In the previous article, we didn’t use any exogenous variable <em>X</em>, so let’s begin by ignoring it here as well. We’ll start by building an ARIMA model that uses only <em>y</em> up to the year 1957, where the data split occurs.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.forecasting.arima <span class="hljs-keyword">import</span> ARIMA
+
+
+arima = ARIMA()
+arima.fit(y_train)
+y_pred = arima.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>))
+
+plot_series(y_train, y_test, y_pred, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Test&quot;</span>, <span class="hljs-string">&quot;Prediction&quot;</span>])</code></pre></div>
+<figure><img src="img/1-2vY1_QZhNxCppgKz_XuVEQ.webp" alt="Image by the author." width="1333" height="351" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Not a great fit, also partly because by default <code>ARIMA</code> is just an AR(1) model. However, let us use exogenous variables <em>X</em> to create a better forecast instead of tweaking hyperparameters. It is as easy as that:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>arimax = ARIMA()
+arimax.fit(y_train, X_train)
+y_pred_x = arimax.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>), X=X_test)
+
+plot_series(y_train, y_test, y_pred_x, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Test&quot;</span>, <span class="hljs-string">&quot;Prediction with exogenous variables&quot;</span>])</code></pre></div>
+<figure><img src="img/1-z-yx3HF_gIzKG2LCmeY1PQ.webp" alt="Image by the author." width="1333" height="351" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Adding exogenous data results in a much better fit on the test set! However, note that we also need the values of <em>X</em> when calling the <code>predict</code> method. If these values aren’t available, we’ll need to forecast them separately—a task that can be challenging in itself.</p>
+<h2>Pipelines</h2>
+<p>Now, let’s explore how to build more sophisticated pipelines rather than simply fitting a single model in a one-step process. This approach is similar to scikit-learn, where we can construct a pipeline that imputes missing values, standardizes numerical features, one-hot encodes categorical variables, and trains a <code>KNeighborsRegressor</code> at the end.</p>
+<p>To demonstrate the power of pipelines, we’ll replace <code>ARIMA</code> with scikit-learn’s <code>GradientBoostingRegressor</code> in a recursive approach. In this setup, we train a model for one-step-ahead forecasts and then recursively call the model to generate forecasts further into the future:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.forecasting.compose <span class="hljs-keyword">import</span> make_reduction
+<span class="hljs-keyword">from</span> sklearn.ensemble <span class="hljs-keyword">import</span> GradientBoostingRegressor
+
+gb_forecaster = make_reduction(GradientBoostingRegressor(), window_length=<span class="hljs-number">4</span>)
+gb_forecaster.fit(y_train, X_train)
+y_pred = gb_forecaster.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>), X=X_test)
+
+plot_series(y_train, y_test, y_pred, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Test&quot;</span>, <span class="hljs-string">&quot;GradientBoostingRegressor (recursive)&quot;</span>])</code></pre></div>
+<figure><img src="img/1-GcCD0et8Cojz8qHYFikT0g.webp" alt="Image by the author." width="1333" height="351" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The fit is poor, but the reason for this is simple. Since this isn’t always on the radar of many data science practitioners, let me highlight a fundamental characteristic of decision tree-based algorithms:</p>
+<blockquote>Trees can ever output values that are higher or lower than any target that they have seen during training.</blockquote>
+<p>This means that using tree-based algorithms without additional adjustments will result in poor models when there’s a trend in the data, as we see here.</p>
+<h3>Dealing with trends</h3>
+<p>There are several ways to help the tree produce more meaningful values, including:</p>
+<ul><li>imposing a trend, or</li><li>differencing the data.</li></ul>
+<p>Imposing a trend means that you fit a really simple model, such as a line, through the data <em>y </em>and subtract it from <em>y</em>, giving you detrended targets <em>y</em>’ = <em>y</em> — detrend(<em>y</em>). Then, you train the model on <em>y</em>’. While it is easy to do with numpy or scikit-learn, it is even easier with sktime.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.transformations.series.detrend <span class="hljs-keyword">import</span> Detrender
+
+
+detrender = Detrender().fit(y_train)
+detrended_y = detrender.transform(y_train)
+plot_series(y_train, y_train - detrended_y, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Trend&quot;</span>])</code></pre></div>
+<figure><img src="img/1-KsSB5eEk4T8dmnwK7lpeCw.webp" alt="Image by the author." width="1333" height="351" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The actual detrended time series — subtracting the orange from the blue line — looks like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>plot_series(detrended_y, labels=[<span class="hljs-string">&quot;Detrended&quot;</span>])</code></pre></div>
+<figure><img src="img/1-rJVqp3H559--5Cn4qCJTsA.webp" alt="Image by the author." width="1336" height="356" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You can see that the time series no longer shows a trend, making it easier to train a tree-based model. Fortunately, you don’t need to manually detrend the time series, train a model on the detrended version, and then reintroduce the trend — sktime has you covered!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.forecasting.compose <span class="hljs-keyword">import</span> TransformedTargetForecaster
+
+
+forecaster = make_reduction(GradientBoostingRegressor(), window_length=<span class="hljs-number">4</span>)
+pipeline = TransformedTargetForecaster([
+    (<span class="hljs-string">&quot;Detrend&quot;</span>, Detrender()),
+    (<span class="hljs-string">&quot;Forecast&quot;</span>, forecaster)
+])
+pipeline.fit(y_train, X_train)
+
+y_pred = pipeline.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>), X=X_test)
+
+plot_series(y_train, y_test, y_pred, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Test&quot;</span>, <span class="hljs-string">&quot;Prediction&quot;</span>])</code></pre></div>
+<figure><img src="img/1-Pym2of97teqb3jyVxz1uXQ.webp" alt="Image by the author." width="1333" height="351" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Much better! Also, note that without changing any hyperparameters, you get a linear trend. You can also change it to polynomial trends, an exponential trend, square root trend, and many more. You can even use Prophet’s trend logic using <a href="https://www.sktime.net/en/stable/api_reference/auto_generated/sktime.forecasting.trend.ProphetPiecewiseLinearTrendForecaster.html" rel="noopener">ProphetPiecewiseLinearTrendForecaster</a>, if you like.</p>
+<blockquote><strong><em>Note:</em></strong><em> You can also use the * operator to create </em><code><em>TransformedTargetForecaster</em></code><em> pipelines! Just do </em><code><em>Detrender() * forecaster</em></code><em> and see the magic!</em></blockquote>
+<p>As an alternative to imposing a trend, we can use differencing, which is precisely what the “I” in ARIMA represents. Essentially, instead of forecasting <em>y</em> directly, you forecast <code>y.diff()</code> in pandas logic — that is, the difference between two consecutive time series values.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.transformations.series.difference <span class="hljs-keyword">import</span> Differencer
+
+
+differencer = Differencer().fit(y_train)
+detrended_y = differencer.transform(y_train)
+plot_series(detrended_y, labels=[<span class="hljs-string">&quot;Difference&quot;</span>])</code></pre></div>
+<figure><img src="img/1-JC-goVAT2-7nVPwTZwN5jQ.webp" alt="Image by the author." width="1336" height="351" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>And with this object, you can just change the old pipeline to</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>pipeline = TransformedTargetForecaster([
+    (<span class="hljs-string">&quot;Difference&quot;</span>, Differencer()),
+    (<span class="hljs-string">&quot;Forecast&quot;</span>, forecaster)
+])</code></pre></div>
+<p>if you want.</p>
+<h3>Imputation and more</h3>
+<p>Let us assume that there are missing values in the time series <em>y</em>, and your model does not how to handle it. You can easily impute by using skime’s versatile <code>Imputer</code> class.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.transformations.series.impute <span class="hljs-keyword">import</span> Imputer
+
+
+y = pd.Series([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, np.nan, <span class="hljs-number">5</span>])
+imputer = Imputer(method=<span class="hljs-string">&quot;linear&quot;</span>)
+imputer.fit_transform(y)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># 0    1.0</span>
+<span class="hljs-comment"># 1    2.0</span>
+<span class="hljs-comment"># 2    3.0</span>
+<span class="hljs-comment"># 3    4.0</span>
+<span class="hljs-comment"># 4    5.0</span>
+<span class="hljs-comment"># dtype: float64</span></code></pre></div>
+<p>You can also just add it to the pipeline to let it grow even further:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>pipeline = TransformedTargetForecaster([
+    (<span class="hljs-string">&quot;Impute&quot;</span>, Imputer()),
+    (<span class="hljs-string">&quot;Difference&quot;</span>, Differencer()),
+    (<span class="hljs-string">&quot;Forecast&quot;</span>, forecaster)
+])</code></pre></div>
+<p>Or we can add a log transformation as well:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.transformations.series.boxcox <span class="hljs-keyword">import</span> LogTransformer
+
+
+pipeline = TransformedTargetForecaster([
+    (<span class="hljs-string">&quot;Impute&quot;</span>, Imputer()),
+    (<span class="hljs-string">&quot;Log&quot;</span>, LogTransformer()),
+    (<span class="hljs-string">&quot;Difference&quot;</span>, Differencer()),
+    (<span class="hljs-string">&quot;Forecast&quot;</span>, forecaster)
+])</code></pre></div>
+<p>There are many more transformations available, and I recommend exploring the <a href="https://www.sktime.net/en/stable/api_reference/transformations.html" rel="noopener">API reference of sktime</a>. For now, though, let’s shift our focus to hyperparameter optimization.</p>
+<h2>Hyperparameter Optimization</h2>
+<p>Alright, we’ve chained several transformations, each consisting of different objects. Each of these objects has a set of hyperparameters, and naturally, we want to find the combination that yields the best results. Let us take a look at our pipeline again:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>pipeline = TransformedTargetForecaster([
+    (<span class="hljs-string">&quot;Impute&quot;</span>, Imputer()),
+    (<span class="hljs-string">&quot;Log&quot;</span>, LogTransformer()),
+    (<span class="hljs-string">&quot;Difference&quot;</span>, Differencer()),
+    (<span class="hljs-string">&quot;Forecast&quot;</span>, make_reduction(GradientBoostingRegressor()))
+])</code></pre></div>
+<p>We can use <code>pipeline.get_params()</code> to see all the hyperparameters we can tune.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>...
+<span class="hljs-string">&#x27;Impute__forecaster&#x27;</span>: <span class="hljs-literal">None</span>,
+<span class="hljs-string">&#x27;Impute__method&#x27;</span>: <span class="hljs-string">&#x27;drift&#x27;</span>,
+...
+<span class="hljs-string">&#x27;Log__offset&#x27;</span>: <span class="hljs-number">0</span>,
+<span class="hljs-string">&#x27;Log__scale&#x27;</span>: <span class="hljs-number">1</span>,
+<span class="hljs-string">&#x27;Difference__lags&#x27;</span>: <span class="hljs-number">1</span>,
+<span class="hljs-string">&#x27;Difference__memory&#x27;</span>: <span class="hljs-string">&#x27;all&#x27;</span>,
+<span class="hljs-string">&#x27;Difference__na_handling&#x27;</span>: <span class="hljs-string">&#x27;fill_zero&#x27;</span>,
+...
+<span class="hljs-string">&#x27;Forecast__window_length&#x27;</span>: <span class="hljs-number">10</span>,
+<span class="hljs-string">&#x27;Forecast__estimator__alpha&#x27;</span>: <span class="hljs-number">0.9</span>,
+<span class="hljs-string">&#x27;Forecast__estimator__ccp_alpha&#x27;</span>: <span class="hljs-number">0.0</span>,
+<span class="hljs-string">&#x27;Forecast__estimator__criterion&#x27;</span>: <span class="hljs-string">&#x27;friedman_mse&#x27;</span>,
+...</code></pre></div>
+<p>Just like scikit-learns <code>GridSearchCV</code> or <code>RandomizedSearchCV</code> , sktime offers <code><a href="https://www.sktime.net/en/stable/api_reference/auto_generated/sktime.forecasting.model_selection.ForecastingGridSearchCV.html" rel="noopener">ForecastingGridSearchCV</a></code> , <code><a href="https://www.sktime.net/en/stable/api_reference/auto_generated/sktime.forecasting.model_selection.ForecastingRandomizedSearchCV.html" rel="noopener">ForecastingRandomizedSearchCV</a></code> , and even <code><a href="https://www.sktime.net/en/stable/api_reference/auto_generated/sktime.forecasting.model_selection.ForecastingOptunaSearchCV.html" rel="noopener">ForecastingOptunaSearchCV</a></code> . Let us stick with the grid search version for now. Here we go:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.forecasting.model_selection <span class="hljs-keyword">import</span> ForecastingGridSearchCV
+<span class="hljs-keyword">from</span> sktime.split <span class="hljs-keyword">import</span> ExpandingWindowSplitter
+
+pipeline = TransformedTargetForecaster([
+    (<span class="hljs-string">&quot;Impute&quot;</span>, Imputer()),
+    (<span class="hljs-string">&quot;Log&quot;</span>, LogTransformer()),
+    (<span class="hljs-string">&quot;Difference&quot;</span>, Differencer()),
+    (<span class="hljs-string">&quot;Forecast&quot;</span>, make_reduction(GradientBoostingRegressor()))
+])
+
+<span class="hljs-comment"># forecast 4 steps</span>
+cv = ExpandingWindowSplitter(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>), initial_window=<span class="hljs-number">5</span>)
+
+grid = ForecastingGridSearchCV(
+    forecaster=pipeline,
+    cv=cv,
+    param_grid={
+        <span class="hljs-string">&quot;Forecast__window_length&quot;</span>: [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>],
+        <span class="hljs-string">&quot;Forecast__estimator__learning_rate&quot;</span>: [<span class="hljs-number">0.1</span>, <span class="hljs-number">0.05</span>, <span class="hljs-number">0.01</span>],
+        <span class="hljs-string">&quot;Log__scale&quot;</span>: [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>],
+    }
+)
+
+grid.fit(y_train, X_train)</code></pre></div>
+<p>Just like in scikit-learn, we can get the best parameters via <code>grid.best_params_</code> :</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>{<span class="hljs-string">&#x27;Forecast__estimator__learning_rate&#x27;</span>: <span class="hljs-number">0.01</span>,
+ <span class="hljs-string">&#x27;Forecast__window_length&#x27;</span>: <span class="hljs-number">2</span>,
+ <span class="hljs-string">&#x27;Log__scale&#x27;</span>: <span class="hljs-number">1</span>}</code></pre></div>
+<p>And make predictions using</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>y_pred = grid.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>), X=X_test)
+
+plot_series(y_train, y_test, y_pred, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Test&quot;</span>, <span class="hljs-string">&quot;Prediction&quot;</span>])</code></pre></div>
+<figure><img src="img/1-aU1gHwJLBp14GRuvW_6CYQ.webp" alt="Image by the author." width="1333" height="351" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>Optimize the architecture</h3>
+<p>A great feature of sktime is that we can optimize not only the hyperparameters but also the steps in the pipeline. For example, we’ve included a log transformer in the pipeline — should we keep it, or would it be better to exclude it? sktime offers the <code><a href="https://www.sktime.net/en/latest/api_reference/auto_generated/sktime.transformations.compose.OptionalPassthrough.html" rel="noopener">OptionalPassthrough</a></code> class to answer this question in an easy way:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.transformations.compose <span class="hljs-keyword">import</span> OptionalPassthrough
+
+
+pipeline = TransformedTargetForecaster([
+    (<span class="hljs-string">&quot;Impute&quot;</span>, Imputer()),
+    (<span class="hljs-string">&quot;Log&quot;</span>, OptionalPassthrough(LogTransformer())), <span class="hljs-comment"># maybe use log</span>
+    (<span class="hljs-string">&quot;Difference&quot;</span>, Differencer()),
+    (<span class="hljs-string">&quot;Forecast&quot;</span>, make_reduction(GradientBoostingRegressor()))
+])
+
+grid = ForecastingGridSearchCV(
+    forecaster=pipeline,
+    cv=cv,
+    param_grid={
+        <span class="hljs-string">&quot;Forecast__window_length&quot;</span>: [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>],
+        <span class="hljs-string">&quot;Forecast__estimator__learning_rate&quot;</span>: [<span class="hljs-number">0.1</span>, <span class="hljs-number">0.05</span>, <span class="hljs-number">0.01</span>],
+        <span class="hljs-string">&quot;Log__passthrough&quot;</span>: [<span class="hljs-literal">True</span>, <span class="hljs-literal">False</span>], <span class="hljs-comment"># use log?</span>
+    }
+)
+
+grid.fit(y_train, X_train)</code></pre></div>
+<p>This can fundamentally change the architecture of the model and is a very powerful way to build your own AutoML pipeline.</p>
+<p>Another architectural choice to consider is the order of the <strong>Log </strong>and <strong>Difference </strong>steps. It might be better to apply <strong>Difference </strong>first and then <strong>Log</strong>. However, you don’t want to manually define both versions. The problem grows as you add more steps to permute since you can reorder <em>n</em> steps in <em>n</em>! ways, which quickly becomes unmanageable. Let’s check out the <code>Permute</code> class!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.forecasting.compose <span class="hljs-keyword">import</span> Permute
+
+
+pipeline = TransformedTargetForecaster([
+    (<span class="hljs-string">&quot;Impute&quot;</span>, Imputer()),
+    (<span class="hljs-string">&quot;Log&quot;</span>, OptionalPassthrough(LogTransformer())),
+    (<span class="hljs-string">&quot;Difference&quot;</span>, Differencer()),
+    (<span class="hljs-string">&quot;Forecast&quot;</span>, make_reduction(GradientBoostingRegressor()))
+])
+
+permute = Permute(pipeline)
+
+grid = ForecastingGridSearchCV(
+    forecaster=permute,
+    cv=cv,
+    param_grid={
+        <span class="hljs-string">&quot;permutation&quot;</span>: [
+            [<span class="hljs-string">&quot;Impute&quot;</span>, <span class="hljs-string">&quot;Log&quot;</span>, <span class="hljs-string">&quot;Difference&quot;</span>, <span class="hljs-string">&quot;Forecast&quot;</span>],
+            [<span class="hljs-string">&quot;Impute&quot;</span>, <span class="hljs-string">&quot;Difference&quot;</span>, <span class="hljs-string">&quot;Log&quot;</span>, <span class="hljs-string">&quot;Forecast&quot;</span>],
+        ],
+        <span class="hljs-string">&quot;estimator__Forecast__window_length&quot;</span>: [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>],
+        <span class="hljs-string">&quot;estimator__Forecast__estimator__learning_rate&quot;</span>: [<span class="hljs-number">0.1</span>, <span class="hljs-number">0.05</span>, <span class="hljs-number">0.01</span>],
+        <span class="hljs-string">&quot;estimator__Log__passthrough&quot;</span>: [<span class="hljs-literal">True</span>, <span class="hljs-literal">False</span>],
+    }
+)
+
+grid.fit(y_train, X_train)</code></pre></div>
+<p>I think this flexibility is crazy! In our toy example, this is the result:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>{<span class="hljs-string">&#x27;estimator__Forecast__estimator__learning_rate&#x27;</span>: <span class="hljs-number">0.01</span>,
+ <span class="hljs-string">&#x27;estimator__Forecast__window_length&#x27;</span>: <span class="hljs-number">1</span>,
+ <span class="hljs-string">&#x27;estimator__Log__passthrough&#x27;</span>: <span class="hljs-literal">True</span>,
+ <span class="hljs-string">&#x27;permutation&#x27;</span>: [<span class="hljs-string">&#x27;Impute&#x27;</span>, <span class="hljs-string">&#x27;Log&#x27;</span>, <span class="hljs-string">&#x27;Difference&#x27;</span>, <span class="hljs-string">&#x27;Forecast&#x27;</span>]}</code></pre></div>
+<p>So, essentially, our pipeline consists of imputation, differencing, and the actual forecasting step. The optimal window length is 1, and the learning rate has been reduced from the default 0.1 to 0.01.</p>
+<h2>Conclusion</h2>
+<p>sktime stands out as a powerful tool for time series forecasting, offering a highly flexible and user-friendly framework that enables the seamless construction and optimization of complex pipelines. Whether you’re adding exogenous variables, experimenting with transformations like differencing and detrending, or fine-tuning hyperparameters, sktime allows you to quickly assemble the necessary components and optimize them with just a few lines of code.</p>
+<p>Its ability to handle model architecture searches, such as testing different transformations or reordering steps, makes it a great choice for anyone looking to build sophisticated time series forecasting models.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/advanced-time-series-forecasting-with-sktime-af8eabc76173">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Test Your Unit Tests – Robert Kübler</title>
+  <meta name="description" content="A brief introduction to mutation testing" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/how-to-test-your-unit-tests-afe18d6e19d8" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Test Your Unit Tests" />
+  <meta property="og:description" content="A brief introduction to mutation testing" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/how-to-test-your-unit-tests/" />
+  <meta property="article:published_time" content="2023-01-16" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">How to Test Your Unit Tests</h1>
+      <p class="lead">A brief introduction to mutation testing</p>
+      <p class="meta"><time datetime="2023-01-16">January 16, 2023</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Unit Testing</span><span class="tag tag--on-brand">Mutation Testing</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-UmJ84hR-2s_ycFpz.webp" alt="Photo by Erik Mclean on Unsplash" width="5472" height="3648" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@introspectivedsgn?utm_source=medium&amp;utm_medium=referral" rel="noopener">Erik Mclean</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>In</span> my last article, I talked about how unit testing is an essential aspect of the work of a data scientist because incorrect code leads to faulty analyses. One way to improve unit testing is to use <strong>property-based testing</strong> alongside <strong>example-based testing</strong>, i.e. the <em>normal</em> way of unit testing. You can check out my last article here:</p>
+<p><a href="https://towardsdatascience.com/stop-hardcoding-your-unit-tests-e6643dfd254b" rel="noopener">Stop Hardcoding Your Unit Tests</a></p>
+<p>After publishing this article, I <a href="https://medium.com/@dotcom.software/mutation-testing-is-also-an-amazing-technique-to-verify-if-weve-missed-any-edge-cases-in-our-unit-e3c63cae1a06" rel="noopener">got a response</a> from <strong>.com software </strong>pointing me to <strong>mutation testing</strong>, which I want to explain to you today. Long story short:</p>
+<blockquote>Mutation testing allows you to spot weak tests.</blockquote>
+<p>Weak tests are tests that give you a wrong sense of security because they pass <strong>even if you know that they should not pass</strong>, the king of them being <code>assert True</code> . Replacing these tests makes your whole test suite more meaningful and trustworthy.</p>
+<p>Now, let’s see what this is all about!</p>
+<h2>Weak Tests</h2>
+<p>Consider this very simple function:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">mean</span>(<span class="hljs-params">x, y</span>):
+    <span class="hljs-keyword">return</span> (x+y) / <span class="hljs-number">2</span></code></pre></div>
+<p>Let us assume that you want to write a unit test despite the simplicity of this function. A <em>test_mean.py</em> file could look like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">mean</span>(<span class="hljs-params">x, y</span>):
+    <span class="hljs-keyword">return</span> (x+y) / <span class="hljs-number">2</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">test_mean</span>():
+    <span class="hljs-keyword">assert</span> mean(<span class="hljs-number">4</span>, <span class="hljs-number">0</span>) == <span class="hljs-number">2</span></code></pre></div>
+<p>Calling <code>pytest test_mean.py</code> would then of course result in a passing test. Everything is green and we even got 100% coverage! Time to move on to the next feature, right? <strong>No!</strong></p>
+<p>Let us take a close look at the assertion in the test code instead: the second argument to the function is zero, meaning that the <code>y</code> in the function is basically ignored. The input has a special shape that lets the test pass easier than anticipated. For example, it would even pass if the function was</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">definitely_not_the_mean</span>(<span class="hljs-params">x, y</span>): 
+    <span class="hljs-keyword">return</span> (x-y) / <span class="hljs-number">2</span> <span class="hljs-comment"># test_mean still passes</span></code></pre></div>
+<p>Even after this simple <strong>mutation of the function </strong>— changing a plus to a minus —<strong> </strong><code>test_mean</code> still passes.</p>
+<blockquote><strong>This should not happen, i</strong>f the test is any good, it should fail whenever we change the definition of the function!</blockquote>
+<p>A test like this is as good as a metal detector that makes a noise even when presented with wood. That’s why we call <code>test_mean</code> a <strong>weak test</strong>.</p>
+<p>This weak test might be easy to spot here but if you write code that is slightly more involved, you might create weak examples by accident and not even notice it, giving you a false sense of security.</p>
+<h2>Mutation Testing</h2>
+<p>We can use <strong>mutation testing</strong> to spot weak tests. The idea of mutation testing is quite old already: it was originally proposed by Richard Lipton as a student in 1971. It is also very simple, it is so simple in fact that I gave it away already in the last chapter.</p>
+<blockquote>Mutate (apply small changes to) the source code of the function that you want to test and see if the tests still pass. If they do, they are weak. If they fail (and didn’t fail for the original function), they survived and might be strong.</blockquote>
+<p>You have seen one mutation already, a change from + to -. Besides that, you can change:</p>
+<ul><li>- to +</li><li>/ to * or vice versa,</li><li>≥ to &gt; or even &lt;,</li><li>≤ to &lt; or even &gt;</li><li>= to != or vice versa</li><li>add or subtract 1 from integers</li><li>add some random characters to strings</li><li>…</li></ul>
+<p>you get the idea. Just simple tweaks that <strong>still produce valid source code</strong>, changing the original function that you want to test into something slightly different.</p>
+<p>Of course, you can do this manually and change your source code a couple of times, always followed by a <code>pytest</code> . But since this is no fun, <a href="https://github.com/boxed/mutmut" rel="noopener">people created a package to do just that automatically</a> and log the results.</p>
+<h2>Mutmut for Convenient Mutation Testing</h2>
+<p><a href="https://github.com/boxed" rel="noopener">Anders Hovmöller aka boxed</a> and a lot of other contributors created a package called <a href="https://github.com/boxed/mutmut" rel="noopener">mutmut</a> to do the work for you.</p>
+<p>First, install it via <code>pip install mutmut</code> . Then you have to extract the function(s) that you want to test into a file, let’s call it <em>function.py</em>. Let’s also still assume that the test is in <em>test_mean.py</em>. Then you can call</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>mutmut run --paths-to-mutate function.py</code></pre></div>
+<p>and it will create some mutations of your <em>function.py </em>containing the <em>mean</em> function that we want to test.</p>
+<blockquote><em>If you open </em>function.py<em> in an editor that constantly reloads the file while mutmut is running, you can even see how the file gets changed live! But don’t worry: mutmut will create a copy of the original file first before it makes modifications.</em></blockquote>
+<p>The output will look like this:</p>
+<figure><img src="img/1-RkzIBoze61DaN55XVpweWw.webp" alt="Image by the author." width="1705" height="1066" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You can see several things here, especially <strong>at the bottom</strong>:</p>
+<ol><li>Three mutants were created. (<em>side note: + to -, / to *, 2 to 3 in our case</em>)</li><li>Two out of these three mutants were <em>killed</em>, meaning that the unit test that passed before failed after the file was changed, which is good 🎉.</li><li>One mutant survived, meaning that the test still passed although the source code changed. This is bad 🙁. We have even seen this survivor already:</li></ol>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">mean</span>(<span class="hljs-params">x, y</span>): 
+    <span class="hljs-keyword">return</span> (x-y) / <span class="hljs-number">2</span> <span class="hljs-comment"># the surviving mutant</span></code></pre></div>
+<p>You can also create an HTML report via <code>mutmut html</code> and open it in a browser:</p>
+<figure><img src="img/1-tw-2owSrzAfp85ohPdQmZw.webp" alt="Image by the author." width="580" height="397" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The design could be better, but it contains the main information about the survivors.</p>
+<blockquote><strong><em>Note:</em></strong><em> Sometimes two weak single tests can make one better test suite. For example, if you add the assertion </em><code><em>assert mean(-1, 1) == 0</em></code><em> — another weak test as the mutant </em><code><em>return (x+y) * 2</em></code><em> would survive — in total no mutant would survive mutmut’s procedure, improving the test suite.</em></blockquote>
+<h2>Conclusion</h2>
+<p>In this article, we have seen that passing tests and even 100% test coverage can be deceiving. A passing test is nice, but if it still passes even after changing the function that is being tested, this is a red flag that indicates that the test might be weak.</p>
+<p>Mutation testing offers a structured way of changing (mutating) the function. The Python library mutmut even allows us to change our source code automatically (a backup is created beforehand) and check which tests still pass (🙁) and which ones fail after the mutation (🎉).</p>
+<p>This hardens your test suite, which in turn lets you produce the correct code that is necessary for faultless analyses.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/how-to-test-your-unit-tests-afe18d6e19d8">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

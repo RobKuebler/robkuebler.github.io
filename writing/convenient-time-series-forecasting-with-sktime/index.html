@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convenient Time Series Forecasting with sktime – Robert Kübler</title>
+  <meta name="description" content="How to make forecasting as easy as a walk in the park" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/convenient-time-series-forecasting-with-sktime-bb82375e846c" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Convenient Time Series Forecasting with sktime" />
+  <meta property="og:description" content="How to make forecasting as easy as a walk in the park" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/convenient-time-series-forecasting-with-sktime/" />
+  <meta property="article:published_time" content="2024-09-25" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Convenient Time Series Forecasting with sktime</h1>
+      <p class="lead">How to make forecasting as easy as a walk in the park</p>
+      <p class="meta"><time datetime="2024-09-25">September 25, 2024</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Time Series Analysis</span><span class="tag tag--on-brand">Sktime</span><span class="tag tag--on-brand">Machine Learning</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-Dh0GinkUd4438CI1.jpg" alt="Photo by Christel F. on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@christelsphotos?utm_source=medium&amp;utm_medium=referral" rel="noopener">Christel F.</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Ah, time series forecasting. It’s the quintessential task for many data scientists, somewhat universal across various industries. This field is so valuable because if you have a crystal ball to see some key numbers ahead of time, you can use that information to get a head start and prepare for what’s coming down the pipeline.</p>
+<figure><img src="img/1-G4Eeb3aeBtbyI822DATCZA.webp" alt="Image by the author." width="2324" height="1730" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Consider a call center: forecasting call volume allows for optimized staffing, ensuring efficient handling of customer inquiries. In retail, predicting when an item will go out of stock enables timely reordering, preventing lost sales and maximizing revenue. And of course, the holy grail of stock market prediction: if you could do this, you would be rich.</p>
+<p>In this article, I want to show you how to do it the easy way using the awesome library <a href="https://www.sktime.net/" rel="noopener">sktime</a>, the scikit-learn of time series forecasting.</p>
+<h2>Why Not Just Use scikit-learn?</h2>
+<p>Fair question! It’s kind of like asking, “Why use a fancy food processor when I have a knife and a cutting board?”. Sure, you <em>could</em> chop everything by hand, but the food processor is designed specifically for that task and makes it way easier and faster. Let’s see how our food processor called sktime can help us.</p>
+<figure><img src="img/1-YhN921dVinPhUlYWL5J6Zw.webp" alt="Image by the author." width="3023" height="923" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Assume that we are given a <strong>history of data points</strong> <strong><em>y</em></strong> = (<em>y</em>(1), <em>y</em>(2), …, <em>y</em>(<em>T</em>)). We want to use them to predict the next time step <em>y</em>(<em>T </em>+ 1). <em>T</em> might be today, and <em>T</em> + 1 the day tomorrow.</p>
+<h3>Modeling via regression</h3>
+<p>We can use standard machine learning techniques to create forecasts, but we have to rephrase the forecasting problem as a regression problem first. We have seen that in time series forecasting, we only use a vector <strong><em>y</em></strong> to predict another value, while in supervised machine learning, we need features and labels to train a model. Luckily, the translation is quite simple:</p>
+<figure><img src="img/1-im9vl80ZVVIF42I4vULFNQ.webp" alt="Animation by the author." width="1920" height="756" loading="lazy"><figcaption>Animation by the author.</figcaption></figure>
+<p>Here, we use a <strong>sliding window approach</strong> using the first three <em>y </em>values as features and the fourth as the label. These numbers of features and labels are hyperparameters that you can tune later.</p>
+<h3>Manual Implementation</h3>
+<p>It is straightforward to implement the logic from above:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">reduce</span>(<span class="hljs-params">time_series: np.ndarray, n_lags: <span class="hljs-built_in">int</span></span>):
+    X = []
+    y = []
+
+    <span class="hljs-keyword">for</span> window_start <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(time_series) - n_lags):
+        X.append(time_series[window_start : window_start + n_lags])
+        y.append(time_series[window_start + n_lags])
+
+    <span class="hljs-keyword">return</span> np.array(X), np.array(y)</code></pre></div>
+<p>Here, I have just implemented the special case with a single label. You can use it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>ts = np.array([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>, <span class="hljs-number">7</span>, <span class="hljs-number">8</span>])
+X, y = reduce(ts, n_lags=<span class="hljs-number">3</span>)
+
+<span class="hljs-built_in">print</span>(X)
+<span class="hljs-built_in">print</span>(y)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [[1 2 3]</span>
+<span class="hljs-comment">#  [2 3 4]</span>
+<span class="hljs-comment">#  [3 4 5]</span>
+<span class="hljs-comment">#  [4 5 6]</span>
+<span class="hljs-comment">#  [5 6 7]]</span>
+<span class="hljs-comment">#</span>
+<span class="hljs-comment"># [4 5 6 7 8]</span></code></pre></div>
+<p>You can now take any supervised model you like and train it on (<strong><em>X</em></strong>, <strong><em>y</em></strong>). So, why do we need another library for that again? Well, in this easy case, everything is fine with our custom code, but if we want to:</p>
+<ul><li>forecast several time steps with a special logic,</li><li>preprocess the time series, or</li><li>use time series methods that don’t rely on scikit-learn models</li></ul>
+<p>we’ll be thankful for sktime’s flexibility. Let us see what I mean by that.</p>
+<h2>Introduction to sktime</h2>
+<p>I have told you now how awesome sktime is, but I still owe you the proof. So, let us express the sliding window logic and the model training with sktime’s syntax.</p>
+<h3>First example</h3>
+<p>Let us import some functionality and data. We will use the classical <strong>airline</strong> <strong>dataset</strong> created by Box &amp; Jenkins that comes with sktime (BSD-3 license). It contains the monthly number of airline passengers over time, starting from January 1949. We want to extrapolate the passenger numbers into the future, so as an airline, we could deploy enough airplanes.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LinearRegression
+<span class="hljs-keyword">from</span> sktime.datasets <span class="hljs-keyword">import</span> load_airline
+<span class="hljs-keyword">from</span> sktime.forecasting.compose <span class="hljs-keyword">import</span> make_reduction
+
+y = load_airline()</code></pre></div>
+<figure><img src="img/1-K00e9yGTv61_Ks8YcQ0sLw.webp" alt="Image by the author." width="1482" height="367" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Now, we can train the model using the sliding window approach like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>ml_model = make_reduction(LinearRegression(), window_length=<span class="hljs-number">12</span>)
+ml_model.fit(y)</code></pre></div>
+<p>That’s it. We use a <strong>window length</strong> of 12 — meaning that we use the past 12 months to forecast the next one — because we can observe yearly seasonality. We can also tune this number, but 12 is good already. Now, sktime lets us create nice plots using the function <code>plot_series</code> :</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.utils.plotting <span class="hljs-keyword">import</span> plot_series
+
+plot_series(
+    y, <span class="hljs-comment"># plot the history</span>
+    ml_model.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">13</span>)), <span class="hljs-comment"># plot the prediction</span>
+    labels=[<span class="hljs-string">&quot;History&quot;</span>, <span class="hljs-string">&quot;Forecast&quot;</span>]
+)</code></pre></div>
+<figure><img src="img/1-C8ffQ4tczD0-Bzzq_e10zg.webp" alt="Image by the author." width="1482" height="371" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>A few things to mention here. First, look how easy it is to make predictions. We can just call <code>.predict</code> and give it the (relative) time steps we are interested in. <code>fh</code> stand for <strong>forecasting horizon</strong>, and in order to forecast the next 12 months, we can set it to [1, 2, …, 11, 12].</p>
+<p>The <code>.predict</code> method yields a pandas series with a consistent time index which enables the plot function to properly align the original time series and the forecast.</p>
+<h3>Under the hood</h3>
+<p>We have developed a linear regression model designed to predict just the subsequent time step. So, how have we forecasted twelve steps ahead? There are multiple methods to accomplish this, but sktime’s default method is <strong>recursive forecasting</strong>. Here is how it functions: Initially, we forecast the next time step, which is straightforward.</p>
+<figure><img src="img/1-jHqhetFJfGwlPG1uSSvSDQ.webp" alt="Image by the author." width="1309" height="436" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>To predict the second one, we treat the first prediction we have created as an <strong>actual input</strong>.</p>
+<figure><img src="img/1-kZlNE2iBmPviCKTFoKT-fw.webp" alt="Image by the author." width="1288" height="436" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Just repeat this process until you have created as many predictions as you need!</p>
+<blockquote><strong>Note:</strong> I won’t go into great detail about the recursive approach. Just bear in mind that eventually, the model begins to make predictions based only on its previous forecasts, which might reduce the accuracy as we predict further ahead. sktime also offers other methods such as <strong>direct forecasting</strong>, which uses a separate model for each time step, and <strong>multiforecasting</strong>, where a single model predicts multiple time steps at once.</blockquote>
+<h3>Classic time series models</h3>
+<p>If you want to try out classical models such as ARIMA, Exponential Smoothing (ETS), or TBATS, sktime got you covered as well. For example, if you want to train a triple exponential smoothing (Holt-Winters) with multiplicative trend and seasonality, you can do it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.forecasting.exp_smoothing <span class="hljs-keyword">import</span> ExponentialSmoothing
+
+classical_model = ExponentialSmoothing(trend=<span class="hljs-string">&quot;mul&quot;</span>, seasonal=<span class="hljs-string">&quot;mul&quot;</span>)
+classical_model.fit(y)</code></pre></div>
+<p>You can also plot the two forecasts in the same image, just to eyeball which one looks better.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>plot_series(
+    y,
+    ml_model.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">37</span>)),
+    classical_model.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">37</span>)),
+    labels=[<span class="hljs-string">&quot;History&quot;</span>, <span class="hljs-string">&quot;ML Forecast&quot;</span>, <span class="hljs-string">&quot;ETS Forecast&quot;</span>]
+)</code></pre></div>
+<figure><img src="img/1-2rAJwjZtzOXO_CvCrWhb6w.webp" alt="Image by the author." width="1494" height="367" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We observe that both forecasts begin somewhat similarly, but the peaks in the exponential smoothing (ETS) version appear to escalate more rapidly. In my view, both forecasts seem plausible; however, to determine which one is objectively better, we would need to conduct a more thorough analysis using performance metrics. Let’s do it!</p>
+<h3>Cross-validation</h3>
+<p>We can import some more functions and classes to measure performance properly.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.forecasting.model_evaluation <span class="hljs-keyword">import</span> evaluate
+<span class="hljs-keyword">from</span> sktime.performance_metrics.forecasting <span class="hljs-keyword">import</span> MeanSquaredError, MeanAbsolutePercentageError, MeanAbsoluteError
+<span class="hljs-keyword">from</span> sktime.split <span class="hljs-keyword">import</span> ExpandingWindowSplitter
+
+
+cv = ExpandingWindowSplitter(
+    initial_window=<span class="hljs-number">36</span>,
+    step_length=<span class="hljs-number">12</span>,
+    fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">13</span>)
+)
+
+metrics = [
+    MeanAbsolutePercentageError(), <span class="hljs-comment"># MAPE</span>
+    MeanSquaredError(square_root=<span class="hljs-literal">True</span>), <span class="hljs-comment"># RMSE by setting square_root = True, otherwise MSE</span>
+    MeanAbsoluteError() <span class="hljs-comment"># MAE</span>
+]
+
+ml_evaluation = evaluate(ml_model, cv, y, scoring=metrics)
+classical_evaluation = evaluate(classical_model, cv, y, scoring=metrics)</code></pre></div>
+<p>We evaluate it using an expanding window. It starts with a length of 36 months, we shift it by 12 months always, and we always predict 12 months ahead. Visually:</p>
+<figure><img src="img/1-_y3bUyjHr4m8RLNbL3KrFQ.webp" alt="Blue is the train, orange the test period. Image by the author." width="1457" height="461" loading="lazy"><figcaption>Blue is the train, orange the test period. Image by the author.</figcaption></figure>
+<p>For these 9 different train-test splits, we get the following results for the linear regression model:</p>
+<figure><img src="img/1-IuX9jBNC2Od7V68EaHlZqg.webp" alt="Image by the author." width="1000" height="353" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>For each of the 9 splits, we can see MAPE, RMSE, and MAE on the test set. Furthermore, sktime gives the fit and prediction time durations as well as some information about the training dataset. Similarly, for the exponential smoothing model, we get:</p>
+<figure><img src="img/1-dZ-E-j3JJRX8O2ewixDMDg.webp" alt="Image by the author." width="992" height="338" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Since it is a bit hard to parse, let us just take the mean per dataframe to boil down the information. If we visualize the RMSE and MAE, we get:</p>
+<figure><img src="img/1-oAw4Bf_ElOaa2VarrcfK_g.webp" alt="Image by the author." width="814" height="432" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>So, in this case, ETS wins. However, keep in mind that the linear regression model is not tuned. One fundamental hyperparameter to play around with is the window length. You can also use sktime for feature engineering, e.g., creating running means or standard deviations.</p>
+<h2>Conclusion</h2>
+<p>In this article, I have shown how simple it is to employ sktime for daily forecasting tasks. It is as user-friendly as scikit-learn, and you can even integrate your preferred scikit-learn models to make predictions!</p>
+<p>However, we have only explored the basic features of sktime. In a future article, we will tackle:</p>
+<ul><li>transforming target variables,</li><li>utilizing pipelines,</li><li>performing hyperparameter tuning,</li><li>feature engineering,</li><li>and much more.</li></ul>
+<p>Additionally, sktime provides tools for reconciling forecasts, which is useful when working with <strong>hierarchical time series</strong>. Find out more here:</p>
+<p><a href="https://towardsdatascience.com/how-to-forecast-hierarchical-time-series-75f223f79793" rel="noopener">How to Forecast Hierarchical Time Series</a></p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/convenient-time-series-forecasting-with-sktime-bb82375e846c">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

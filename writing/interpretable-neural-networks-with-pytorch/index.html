@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interpretable Neural Networks With PyTorch – Robert Kübler</title>
+  <meta name="description" content="Learn how to build feedforward neural networks that are interpretable by design using PyTorch" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/interpretable-neural-networks-with-pytorch-76f1c31260fe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Interpretable Neural Networks With PyTorch" />
+  <meta property="og:description" content="Learn how to build feedforward neural networks that are interpretable by design using PyTorch" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/interpretable-neural-networks-with-pytorch/" />
+  <meta property="article:published_time" content="2021-12-17" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Interpretable Neural Networks With PyTorch</h1>
+      <p class="lead">Learn how to build feedforward neural networks that are interpretable by design using PyTorch</p>
+      <p class="meta"><time datetime="2021-12-17">December 17, 2021</time> · 11 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Pytorch</span><span class="tag tag--on-brand">Artificial Intelligence</span><span class="tag tag--on-brand">Neural Networks</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-zdCUsn8cL-9QL7pO.webp" alt="Photo by Jan Schulz # Webdesigner Stuttgart on Unsplash" width="5184" height="3456" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@wombat?utm_source=medium&amp;utm_medium=referral" rel="noopener">Jan Schulz # Webdesigner Stuttgart</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>There are several approaches to rate machine learning models, two of them being <strong>accuracy</strong> and <strong>interpretability</strong>. A model with high accuracy is what we usually call a <em>good</em> model, it learned the relationship between the inputs <em>X</em> and outputs <em>y</em> well.</p>
+<p>If a model has high interpretability or explainability, we understand how the model makes a prediction and how we can <strong>influence</strong> this prediction by changing input features. While it is hard to say how the output of a deep neural network behaves when we increase or decrease a certain feature of the input, for a linear model it is extremely easy: if you increase the feature by one, the output increases by the coefficient of that feature. Easy.</p>
+<p>Now, you have probably often heard something like this:</p>
+<blockquote>“There are interpretable models an there are well-performing models.” — someone who doesn’t know it better</blockquote>
+<p>However, if you have read my article about the <a href="https://github.com/interpretml/interpret" rel="noopener">Explainable Boosting Machine</a> (EBM), then you already know that this is not true. The EBM is an example of a model that has a great performance while being interpretable.</p>
+<p><a href="https://towardsdatascience.com/the-explainable-boosting-machine-f24152509ebb" rel="noopener">The Explainable Boosting Machine</a></p>
+<p>For my old article, I created the following figure displaying how we can place some models in the <em>interpretability-accuracy space</em>.</p>
+<figure><img src="img/1-x23MFtoABy_qd8Zmk6IOXA.webp" alt="Image by the author." width="489" height="327" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In particular, I placed the deep neural networks (omitting the <em>deep</em>) more in the<strong> very accurate, but hard-to-explain</strong> region. Sure, you can mitigate the interpretability issue to some extent by using libraries like <a href="https://github.com/slundberg/shap" rel="noopener">shap</a> or <a href="https://github.com/marcotcr/lime" rel="noopener">lime</a>, but these approaches come with their own set of assumptions and problems. So, let us take another path and create a neural network architecture that is interpretable by design in this article.</p>
+<blockquote><strong><em>Disclaimer:</em></strong> <em>The architecture that I am about to present just came to my mind. I did not know if there is literature about it already, at least I could not find anything. However, </em><a href="https://medium.com/@kristpapas?source=post_info_responses---------4-----------------------" rel="noopener">Krist Papas</a> <em>pointed out that this idea can be found in the paper </em><a href="https://arxiv.org/abs/2004.13912" rel="noopener">Neural Additive Models: Interpretable Machine Learning with Neural Nets</a> <em>[1]</em> <em>by</em> <em>Rishabh Agarwal et al. Thanks!</em></blockquote>
+<h2>Interpretable Architecture Idea</h2>
+<p><em>Please note that I expect that you know how feedforward neural networks work. I will not give a full introduction here because there are many great resources about it already.</em></p>
+<p>Consider the following toy neural network, having three input nodes <em>x</em>₁, <em>x</em>₂, <em>x</em>₃, a single output node <em>ŷ</em>, and three hidden layers with six nodes each. I omitted bias terms here.</p>
+<figure><img src="img/1-ZWc9P5DlaFlSaAZvyf9A2A.webp" alt="Image by the author." width="1202" height="581" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The problem with this architecture for interpretability is that the inputs get all completely mixed together because of the fully connected layers. Each single input node influences all hidden layer nodes, and this influence gets more complicated the deeper we go into the network.</p>
+<h3>Inspired by Trees</h3>
+<p>It is usually the same for tree-based models because a decision tree can potentially use every feature to create a split if we do not restrict it. For example, standard gradient boosting and its derivations like <a href="https://xgboost.readthedocs.io/en/stable/" rel="noopener">XGBoost</a>, <a href="https://lightgbm.readthedocs.io/en/latest/" rel="noopener">LightGBM</a>, and <a href="https://catboost.ai/" rel="noopener">CatBoost</a> are not really interpretable on their own.</p>
+<p>However, you can make gradient boosting interpretable by using <strong>decision trees that only depend on a single feature</strong>, as done with the EBM (read my article about it! 😎).</p>
+<p>Restricting the trees like this does not hurt the performance too much in many cases, but enables us to visualize the feature impacts like this:</p>
+<figure><img src="img/1-nfrKuUAD3gWPIEiNuNFd-A.webp" alt="The output of interpretml ’s show function. Image by the author." width="1050" height="463" loading="lazy"><figcaption>The output of <strong>interpretml</strong>’s show function. Image by the author.</figcaption></figure>
+<p>Just take a look at the top part of the graphic with the blue line. It shows the impact of feature_4 on the output in some regression problem. On the <em>x</em>-axis, you can see the range of feature_4. The <em>y</em>-axis shows the <strong>Score</strong>, which is the value by how much the output is changed. The histogram below shows you the distribution of feature_4.</p>
+<p>We can see the following from the graphic:</p>
+<ul><li>If feature_4 is about 0.62, the output increases by about 10 compared to feature_4 being 0.6 or 0.65.</li><li>If feature_4 is larger than 0.66, the impact on the output is negative.</li><li>Changing feature_4 in the range 0.4 to 0.56 a bit does change the output much.</li></ul>
+<p>The final prediction of the model is then just the sum of the different feature scores. This behavior is similar to Shapley values but without the need to compute them. Great, right? Now, let me show you how we can do the same for neural networks.</p>
+<h3>Remove Edges</h3>
+<p>So, if the problem is that the inputs of the neural network get scattered all around the hidden layers because of too many edges, let us just remove some. In particular, we have to remove edges that allow information from one feature to flow to another feature. Deleting only these <em>spilling edges</em>, the toy neural network from above becomes:</p>
+<figure><img src="img/1-d4edVAlal7OmIGOhz3P0vQ.webp" alt="Image by the author." width="1482" height="581" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We created three separate <strong>blocks</strong> for the three input variables, each block being a fully connected network with a single partial output <em>ŷᵢ. </em>As the last step, these<em> ŷᵢ </em>are summed, and a bias (omitted in the graphic) is added to produce the final output <em>ŷ</em>.</p>
+<p>We introduced the partial outputs to be able to create the same kind of plots that the EBM allows. One single block in the picture above allows for one plot: <em>xᵢ </em>goes in<em>, ŷᵢ </em>comes out. We will see how to do this later.</p>
+<p>Here we already have the complete architecture! I think it is quite easy to understand it in theory, but let us also implement it. In this way, you are happy because you can employ neural networks, and the business is happy because the neural networks are interpretable.</p>
+<h2>Implementation in PyTorch</h2>
+<p>I do not expect that you are completely familiar with <a href="https://pytorch.org/" rel="noopener">PyTorch</a>, so I will explain some basics on the way that will help you understand our custom implementation. If you know the PyTorch basics, you can skip the <strong>Fully Connected Layers</strong> section. If you have not installed PyTorch, <a href="https://pytorch.org/" rel="noopener">choose your version here</a>.</p>
+<h3>Fully Connected Layers</h3>
+<p>These layers are also known as <strong>linear</strong> in PyTorch or <strong>dense </strong>in <a href="https://keras.io/" rel="noopener">Keras</a>. They connect <em>n</em> input nodes to <em>m</em> output nodes using <em>nm</em> edges with multiplication weights. This is basically a matrix multiplication plus an addition of a bias term, as you can see in the following two code snippets:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> torch
+
+torch.manual_seed(<span class="hljs-number">0</span>) <span class="hljs-comment"># keep things reproducible</span>
+
+x = torch.tensor([<span class="hljs-number">1.</span>, <span class="hljs-number">2.</span>]) <span class="hljs-comment"># create an input array</span>
+linear_layer = torch.nn.Linear(<span class="hljs-number">2</span>, <span class="hljs-number">3</span>) <span class="hljs-comment"># define a linear layer</span>
+
+<span class="hljs-built_in">print</span>(linear_layer(x)) <span class="hljs-comment"># putting the input array into the layer</span>
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># tensor([ 0.7393, -1.0621,  0.0441], grad_fn=&lt;AddBackward0&gt;)</span></code></pre></div>
+<p>This is how you can create fully connected layers and apply them to PyTorch tensors. You can get the matrix that is used for the multiplication via <code>linear_layer.weight</code> and the bias via <code>linear_layer.bias</code> . Then you can do</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(linear_layer.weight @ x + linear_layer.bias) <span class="hljs-comment"># @ = matrix mult</span>
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># tensor([ 0.7393, -1.0621,  0.0441], grad_fn=&lt;AddBackward0&gt;)</span></code></pre></div>
+<p>Nice, it’s the same! Now, the great part about PyTorch, Keras, and co. is that you can stack many of these layers together to create a neural network. In PyTorch, you can achieve this stacking via <code>torch.nn.Sequential</code> . To recreate the dense network from above, you could do a simple</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model = torch.nn.Sequential(
+    torch.nn.Linear(<span class="hljs-number">3</span>, <span class="hljs-number">6</span>),
+    torch.nn.ReLU(),
+    torch.nn.Linear(<span class="hljs-number">6</span>, <span class="hljs-number">6</span>),
+    torch.nn.ReLU(),
+    torch.nn.Linear(<span class="hljs-number">6</span>, <span class="hljs-number">6</span>),
+    torch.nn.ReLU(),
+    torch.nn.Linear(<span class="hljs-number">6</span>, <span class="hljs-number">1</span>),
+)
+
+<span class="hljs-built_in">print</span>(model(torch.randn(<span class="hljs-number">4</span>, <span class="hljs-number">3</span>))) <span class="hljs-comment"># feed it 4 random 3-dim. vectors</span></code></pre></div>
+<blockquote><strong><em>Note:</em></strong><em> I have not shown you how to train this network so far, it is just the definition of the architecture, including the initialization of the parameters. But you can feed the network three dimensional inputs and receive one dimensional outputs.</em></blockquote>
+<p>Since we want to create our own layer, let us practice with something easy first: recreating PyTorch’s <code>Linear</code> layer. Here is how you can do it:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> torch
+<span class="hljs-keyword">import</span> math
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">MyLinearLayer</span>(torch.nn.Module):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, in_features, out_features</span>):
+        <span class="hljs-built_in">super</span>().__init__()
+        self.in_features = in_features
+        self.out_features = out_features
+        
+        <span class="hljs-comment"># multiplicative weights</span>
+        weights = torch.Tensor(out_features, in_features)
+        self.weights = torch.nn.Parameter(weights)
+        torch.nn.init.kaiming_uniform_(self.weights) 
+        
+        <span class="hljs-comment"># bias</span>
+        bias = torch.Tensor(out_features)
+        self.bias = torch.nn.Parameter(bias)
+        bound = <span class="hljs-number">1</span> / math.sqrt(in_features)
+        torch.nn.init.uniform_(self.bias, -bound, bound)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">forward</span>(<span class="hljs-params">self, x</span>):
+        <span class="hljs-keyword">return</span> x @ self.weights.t() + self.bias</code></pre></div>
+<p>This code deserved some explanation. We introduce the weights of the linear layer by</p>
+<ol><li>creating a PyTorch tensor (containing all zeroes, but this does not matter)</li><li>registering it as a learnable parameter to the layer meaning that gradient descent can update it during the training, and then</li><li>initializing the parameters.</li></ol>
+<p>Initializing the parameters of a neural network is a whole topic on its own, so we will not go down the rabbit hole. If it bothers you too much, you can also initialize it differently, for example via using a standard normal distribution <code>torch.randn(out_features, in_features)</code> , but chances are that training is slower then. Anyway, we do the same for the bias.</p>
+<p>Then, the layer needs to know the mathematical operations it should perform in the <code>forward</code> method. This is just the linear operation, i.e. a matrix multiplication and addition of the bias.</p>
+<p>Okay, now we are ready to implement the layer for our interpretable neural network!</p>
+<h3>Block Linear Layers</h3>
+<p>We now design a <code>BlockLinear</code> layer that we will use in the following way: First, we start with <em>n</em> features. The <code>BlockLinear</code> layer should then create <em>n</em> blocks consisting of <em>h</em> hidden neurons. To simplify things, <em>h</em> is the same in each block, but you can generalize this of course. In total, the first hidden layer will consist of <em>nh</em> neurons, but also only <em>nh</em> edges are connected to them (instead of <em>n</em>²<em>h </em>for a fully connected layer)<em>. </em>To understand it better, see the picture from above again. here, <em>n </em>= 3, <em>h </em>= 2.</p>
+<figure><img src="img/1-d4edVAlal7OmIGOhz3P0vQ.webp" alt="Image by the author." width="1482" height="581" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Then — after using some non-linearity like ReLU — we will put another <code>BlockLinear</code> layer behind this one because the different blocks should not be merged again. We repeat this a lot until we use a <code>Linear</code> layer at the end to tie everything up again.</p>
+<h3>Implementation of the Block Linear Layer</h3>
+<p>Let us get to the code. It is quite similar to our custom-made linear layer, so the code should not be too intimidating.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">BlockLinear</span>(torch.nn.Module):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, n_blocks, in_features, out_features</span>):
+        <span class="hljs-built_in">super</span>().__init__()
+        self.n_blocks = n_blocks
+        self.in_features = in_features
+        self.out_features = out_features
+        self.block_weights = []
+        self.block_biases = []
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_blocks):
+            block_weight = torch.Tensor(out_features, in_features)
+            block_weight = torch.nn.Parameter(block_weight)
+            torch.nn.init.kaiming_uniform_(block_weight)
+            self.register_parameter(
+                <span class="hljs-string">f&#x27;block_weight_<span class="hljs-subst">{i}</span>&#x27;</span>,
+                block_weight
+            )
+            self.block_weights.append(block_weight)
+            block_bias = torch.Tensor(out_features)
+            block_bias = torch.nn.Parameter(block_bias)
+            bound = <span class="hljs-number">1</span> / math.sqrt(in_features)
+            torch.nn.init.uniform_(block_bias, -bound, bound)
+            self.register_parameter(
+                <span class="hljs-string">f&#x27;block_bias_<span class="hljs-subst">{i}</span>&#x27;</span>,
+                block_bias
+            )
+            self.block_biases.append(block_bias)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">forward</span>(<span class="hljs-params">self, x</span>):
+        block_size = x.size(<span class="hljs-number">1</span>) // self.n_blocks
+        x_blocks = torch.split(
+            x,
+            split_size_or_sections=block_size,
+            dim=<span class="hljs-number">1</span>
+        )
+        block_outputs = []
+        <span class="hljs-keyword">for</span> block_id <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(self.n_blocks):
+            block_outputs.append(
+                x_blocks[block_id] @ self.block_weights[block_id].t() + self.block_biases[block_id]
+            )
+        <span class="hljs-keyword">return</span> torch.cat(block_outputs, dim=<span class="hljs-number">1</span>)</code></pre></div>
+<p>The first lines are similar to what we have seen in our homemade linear layer, just repeated <code>n_blocks</code> times. This creates an independent linear layer for each block.</p>
+<p>In the forward method, we get an <code>x</code> as a single tensor that we have to split into blocks again first using <code>torch.split</code> . As an example, a block size of 2 does the following: <code>[1, 2, 3, 4, 5, 6] -&gt; [1, 2], [3, 4], [5, 6]</code> . We then apply the independent linear transformations to the different blocks and glue the results together using <code>torch.cat</code> . Done!</p>
+<h3>Training the Interpretable Neural Network</h3>
+<p>Now, we have all the ingredients to define our interpretable neural network. We just have to create a dataset first:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>X = torch.randn(<span class="hljs-number">1000</span>, <span class="hljs-number">3</span>)
+y = <span class="hljs-number">3</span>*X[:, <span class="hljs-number">0</span>] + <span class="hljs-number">2</span>*X[:, <span class="hljs-number">1</span>]**<span class="hljs-number">2</span> + X[:, <span class="hljs-number">2</span>]**<span class="hljs-number">3</span> + torch.randn(<span class="hljs-number">1000</span>)
+y = y.reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)</code></pre></div>
+<p>We can see that we deal with a three-dimensional dataset consisting of a thousand samples here. The true relationship is linear if you square feature 1 and cube feature 2 — and this is what we want to recover with our model! So, let us define a small model that should be able to capture this relationship.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">Model</span>(torch.nn.Module):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-built_in">super</span>().__init__()
+        
+        self.features = torch.nn.Sequential(
+            BlockLinear(<span class="hljs-number">3</span>, <span class="hljs-number">1</span>, <span class="hljs-number">20</span>),
+            torch.nn.ReLU(),
+            BlockLinear(<span class="hljs-number">3</span>, <span class="hljs-number">20</span>, <span class="hljs-number">20</span>),
+            torch.nn.ReLU(),
+            BlockLinear(<span class="hljs-number">3</span>, <span class="hljs-number">20</span>, <span class="hljs-number">20</span>),
+            torch.nn.ReLU(),
+            BlockLinear(<span class="hljs-number">3</span>, <span class="hljs-number">20</span>, <span class="hljs-number">1</span>),
+        )
+        
+        self.lr = torch.nn.Linear(<span class="hljs-number">3</span>, <span class="hljs-number">1</span>)
+        
+    <span class="hljs-keyword">def</span> <span class="hljs-title">forward</span>(<span class="hljs-params">self, x</span>):
+        x_pre = self.features(x)
+        <span class="hljs-keyword">return</span> self.lr(x_pre)
+    
+model = Model()</code></pre></div>
+<p>I split the model into two steps:</p>
+<ol><li>Computing the partial outputs <em>ŷᵢ </em>with <code>self.features</code> and then</li><li>Compute the final prediction <em>ŷ </em>as a weighted sum of the<em> ŷᵢ </em>with <code>self.lr</code> .</li></ol>
+<p>This makes it easier to extract the feature explanations. In the definition of <code>self.features</code> you can see that we create a neural network with three blocks because we have three features in the dataset. For each block, we create many hidden layers with 20 neurons per block.</p>
+<p>Now, we can create a simple training loop:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>optimizer = torch.optim.Adam(model.parameters())
+criterion = torch.nn.MSELoss()
+
+<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2000</span>):
+    optimizer.zero_grad()
+    y_pred = model(X)
+    loss = criterion(y, y_pred)
+    loss.backward()
+    optimizer.step()
+    <span class="hljs-keyword">if</span> i % <span class="hljs-number">100</span> == <span class="hljs-number">0</span>:
+        <span class="hljs-built_in">print</span>(loss)</code></pre></div>
+<p>Basically, we choose Adam as an optimizer, the MSE as the loss, and then do standard gradient descent, i.e. erase the old gradient with <code>optimzer.zero_grad()</code> , compute the predictions, compute the loss, and differentiate the loss via <code>loss.backward()</code> and update the model parameters via <code>optimizer.step()</code> . You can see the training loss decline over time. We do not care about validation or test sets here. The <strong>training</strong> <em>r</em>² should be larger than 0.95 at the end.</p>
+<p>We can now print the model explanations via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+
+x = torch.linspace(-<span class="hljs-number">5</span>, <span class="hljs-number">5</span>, <span class="hljs-number">100</span>).reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
+x = torch.hstack(<span class="hljs-number">3</span>*[x])
+
+<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>):
+    plt.plot(
+        x[:, <span class="hljs-number">0</span>].detach().numpy(),
+        model.get_submodule(<span class="hljs-string">&#x27;lr&#x27;</span>).weight[<span class="hljs-number">0</span>][i].item() * model.get_submodule(<span class="hljs-string">&#x27;features&#x27;</span>)(x)[:, i].detach().numpy())
+    plt.title(<span class="hljs-string">f&#x27;Feature <span class="hljs-subst">{i+<span class="hljs-number">1</span>}</span>&#x27;</span>)
+    plt.show()</code></pre></div>
+<p>and get</p>
+<figure><img src="img/1-hs8cW_plBWB52DWe5V8bBg.webp" alt="" width="445" height="308" loading="lazy"></figure>
+<figure><img src="img/1-GcWuUiG4bzVrJio3YRwsuw.webp" alt="" width="433" height="308" loading="lazy"></figure>
+<figure><img src="img/1-BKFtqgAHXXppxwA3xBo-_g.webp" alt="Images by the author." width="445" height="308" loading="lazy"><figcaption>Images by the author.</figcaption></figure>
+<p>This looks pretty neat! The model figures out that the impact of feature 1 is linear, the impact of feature 2 is quadratic and the impact of feature 3 is cubic. And not only that, <strong>the model is able to show it to us</strong>, which is the great thing about the whole construction!</p>
+<blockquote><strong>You can even throw the network away and make predictions solely based on these charts!</strong></blockquote>
+<p>As an example, let us estimate the output of the network for <em>x</em> = (2, -2, 0).</p>
+<ul><li><em>x</em>₁ = 2 translates into a <strong>+5</strong> for the prediction, based on the first figure.</li><li><em>x</em>₂ = -2 translates to a <strong>+9</strong> for the prediction, based on the second figure.</li><li><em>x</em>₃ = 0 translates to a <strong>+0</strong> for the prediction, based on the third figure.</li><li>There is still a <strong>bias</strong> from the last linear layer that you can access via <code>model.get_submodule('lr').bias</code> this has to be added as well, but it should be small.</li></ul>
+<p>In total, your prediction should be around <em>ŷ </em><strong>≈ </strong>5 + 9 + 0 + bias <strong>≈ </strong>14, which is fairly accurate.</p>
+<p>You can also see what you have to do to minimize the output: choose small values for feature 1, values close to zero for feature 2, and small values for feature 3. This is something that you usually cannot see just by looking at the neural network, but with the score functions, we can. That is one huge benefit of interpretability.</p>
+<p>Note that the learned score functions from above can only be confident for regions where we <strong>actually had training data</strong>. In our dataset, we actually only observed values between -3 and 3 for each feature. Therefore, we can see that we did not get perfect <em>x</em>² and <em>x</em>³ polynomials on the edges. But I think it is still impressive that the directions of the graphs are about right. To fully appreciate this, compare it to the results of the EBM:</p>
+<figure><img src="img/1-oAs9mZDbFvvn6CZQqgPezA.webp" alt="" width="700" height="450" loading="lazy"></figure>
+<figure><img src="img/1-r6fnINfQVmLZKNEPUObpKg.webp" alt="Images by the author." width="700" height="450" loading="lazy"><figcaption>Images by the author.</figcaption></figure>
+<p><strong>The curves are blocky, and the extrapolation is just a straight line to both sides, which is one of the main disadvantages of tree-based methods.</strong></p>
+<h2>Conclusion</h2>
+<p>In this article, we have talked about the interpretability of models, and how neural networks and gradient boosting fail to deliver it. While the authors of the <em>interpret</em> package created the EBM, an interpretable gradient boosting algorithm, I presented to you a method to create interpretable neural networks.</p>
+<p>We then implemented it in PyTorch, which was a bit code-heavy, but nothing too crazy. As for the EBM, we could extract the learned score functions per feature that we can even use to make predictions.</p>
+<p><strong>The actual trained model is not even necessary anymore, which makes it possible to deploy and use it on weak hardware. </strong>This is because we only have to store one lookup table per feature, which is light on memory. Using a grid size of <em>g</em> per lookup table results in <strong>storing only <em>O</em>(<em>n</em>_features * <em>g</em>) elements</strong> instead of potentially millions or even billions of model parameters. Making predictions is cheap as well: just add some numbers from the lookup tables. Since this has a <strong>time complexity of only</strong> <strong><em>O</em>(<em>n</em>_features)</strong> lookups and additions, it is much faster than a forward pass through the network.</p>
+<h2>References</h2>
+<p>[1] R. Agarwal, L. Melnick, N. Frosst, X. Zhang, B. Lengerich, R. Caruana, and G. Hinton, <a href="https://arxiv.org/abs/2004.13912" rel="noopener">Neural Additive Models: Interpretable Machine Learning with Neural Nets</a> (2020)</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/interpretable-neural-networks-with-pytorch-76f1c31260fe">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

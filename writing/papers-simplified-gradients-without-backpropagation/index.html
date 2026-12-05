@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papers Simplified: »Gradients without Backpropagation« – Robert Kübler</title>
+  <meta name="description" content="How to evaluate a function and compute an approximation of its gradient in one go" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/papers-simplified-gradients-without-backpropagation-96e8533943fc" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Papers Simplified: »Gradients without Backpropagation«" />
+  <meta property="og:description" content="How to evaluate a function and compute an approximation of its gradient in one go" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/papers-simplified-gradients-without-backpropagation/" />
+  <meta property="article:published_time" content="2022-02-21" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Papers Simplified: »Gradients without Backpropagation«</h1>
+      <p class="lead">How to evaluate a function and compute an approximation of its gradient in one go</p>
+      <p class="meta"><time datetime="2022-02-21">February 21, 2022</time> · 9 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Gradient Descent</span><span class="tag tag--on-brand">Neural Networks</span><span class="tag tag--on-brand">Machine Learning</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-bI6UTvavv7MruFQO.webp" alt="Photo by 愚木混株 cdd20 on Unsplash" width="3000" height="2000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@cdd20?utm_source=medium&amp;utm_medium=referral" rel="noopener">愚木混株 cdd20</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>In this article, we will take a look at a <a href="https://arxiv.org/abs/2202.08587" rel="noopener">recent paper</a> published by Atılım Güneş Baydin, Barak A. Pearlmutter, Don Syme, Frank Wood, and Philip Torr, published on February 17, 2022 —<strong> Gradients without Backpropagation</strong>. <a href="https://arxiv.org/abs/2202.08587" rel="noopener">You can find it here</a>.</p>
+<p>This paper is still under review, so it might change a bit later on. Still, the core idea, which is very neat, should remain intact. Let’s read the abstract from the paper:</p>
+<blockquote>Using backpropagation to compute gradients of objective functions for optimization has remained a mainstay of machine learning. Backpropagation, or reverse-mode differentiation, is a special case within the general family of automatic differentiation algorithms that also includes the forward mode. We present a method to compute gradients based solely on the directional derivative that one can compute exactly and efficiently via the forward mode. We call this formulation the <strong>forward gradient</strong>, an unbiased estimate of the gradient that can be evaluated in a single forward run of the function, <strong>entirely eliminating the need for backpropagation in gradient descent</strong>. We demonstrate forward gradient descent in a range of problems, showing <strong>substantial savings in computation</strong> and enabling <strong>training up to twice as fast</strong> in some cases.</blockquote>
+<p>Sounds good so far, right? Now, I will give you some intuition on how and why this approach actually works. I will also explain some of the important mathematical concepts on the way, for the folks who feel a bit insecure with it. Let’s dig right in.</p>
+<h2>Prerequisites</h2>
+<p>Before we start our journey, let us recap a few things that are important to know to put the whole topic into perspective. Let us assume that we want to <strong>optimize some objective function <em>f</em>,<em> </em></strong>just imagine minimizing the loss function in the case of a neural network.</p>
+<p><em>f</em> has a lot, potentially billion of parameters <em>θ</em>, therefore this task is quite hard to do. Still, smart people managed to invent many algorithms to solve this problem, among them <em>first-order</em> methods like <strong>gradient descent</strong>, but also<strong> </strong><em>higher-order</em> optimization algorithms such as <strong>Newton’s method</strong>.</p>
+<p>However, since the authors focused on the former, we will do the same.</p>
+<h3>The Need for Gradients</h3>
+<p>Chances are that you know the <em>usual</em> way of doing gradient descent. With this, I mean algorithms such as Stochastic Gradient Descent (SGD), RMSProp, Adam, Adamax, etc. that are readily available in software libraries like Tensorflow, PyTorch, or scikit-learn.</p>
+<p>All of these different optimizing algorithms rely on one common ingredient: the <strong>gradient of the objective function <em>f</em></strong> denoted as<strong><em> </em></strong>∇<em>f</em>(<em>θ</em>). The difference between the aforementioned algorithms is how they proceed with the gradient. For example, the simplest algorithm SGD starts with a random <em>θ </em>and then<em> </em>updates it with the simple update rule <em>θ </em>← <em>θ - α</em>·∇<em>f</em>(<em>θ</em>) until convergence, i.e. <em>θ </em>or<em> f</em>(<em>θ</em>)<em> </em>do not change too much anymore.<em> </em>Here, <em>α</em> is the learning rate<em>.</em></p>
+<p>RMSProp,<em> </em>Adam, and co. take the gradient as well but do more elaborate computations which result in faster convergence <em>very often</em>. Consider the following animation, which is an oldie, but goldie:</p>
+<figure><img src="img/1-Y2KPVGrVX9MQkeI8Yjy59Q.gif" alt="Great animation from Alec Radford ." width="620" height="480" loading="lazy"><figcaption>Great animation from <a href="https://www.reddit.com/r/MachineLearning/comments/2gopfa/visualizing_gradient_optimization_techniques/cklhott/" rel="noopener">Alec Radford</a>.</figcaption></figure>
+<h3>Backpropagation</h3>
+<p>Let us stick with neural networks now. The <em>usual</em> way of computing the gradient ∇<em>f</em>(<em>θ</em>) there is by using a technique called <strong>backpropagation</strong>, which is essentially the chain rule from calculus. Don’t worry, we don’t talk about that too long, and will spare you lengthy calculations. Just look at the following simple example function: <em>f</em>(<em>θ</em>₁<em>, θ</em>₂<em>, θ</em>₃<em>) = (θ</em>₁<em> + θ</em>₂<em>) </em>·<em> θ</em>₃.</p>
+<p>Computing the gradient using backpropagation works like this:</p>
+<ol><li><strong>Forward pass:</strong> Plug <em>θ </em>into<em> </em>f, receive <em>f</em>(<em>θ</em>)<em>.</em></li><li><strong>Backward pass:</strong> Starting from <em>f</em>(<em>θ</em>), compute the gradient going backward.</li></ol>
+<p>Let us plug in the numbers <em>θ = </em>(3, -1, 2) for the forward pass and then see what happens in our toy network:</p>
+<figure><img src="img/1-qiHVFP1yXZx92FOFYuwr6g.webp" alt="The forward pass. Animation created by me." width="591" height="401" loading="lazy"><figcaption>The forward pass. Animation created by me.</figcaption></figure>
+<figure><img src="img/1-kLA6DXPVWisggd2FfQZDKg.webp" alt="The backward pass. Animation created by me. The blue 1 on the right is an initial gradient value." width="591" height="434" loading="lazy"><figcaption>The backward pass. Animation created by me. The blue 1 on the right is an initial gradient value.</figcaption></figure>
+<p>The forward pass computes an output of 4 from left to right, very easy. The backward pass then computes all the gradients from right to left. We are only interested in the last gradients though, in our case ∇<em>f</em>(<em>θ</em>) = (2, 2, 2). The result is correct since direct calculation gives us ∇<em>f</em>(<em>θ</em>) = (<em>θ</em>₃, <em>θ</em>₃, <em>θ</em>₁<em> + θ</em>₂).</p>
+<blockquote><strong>Note:</strong> Computing the gradient directly is a luxury that we do not have when dealing with billions of parameters in a convoluted formula.</blockquote>
+<blockquote>So far so good, but this means that we have to go through the network twice. Can we compute the function output as well as the gradient in a single forward pass?</blockquote>
+<p>Well, the authors of the paper propose a simple way of doing just that! But we still need one ingredient to understand their method.</p>
+<h3>Directional Derivatives</h3>
+<p>This might sound scary if you have never dealt with them before but let me explain it to you in a simple way. From school, you know how to take derivatives of functions in one variable, right? The definition for when <strong><em>θ</em> is a scalar</strong><em> </em>is as follows:</p>
+<figure><img src="img/1-Ai__c2u7kSzdzu264UffWA.webp" alt="Image created by me." width="1009" height="176" loading="lazy"><figcaption>Image created by me.</figcaption></figure>
+<p>This value <em>f’</em>(<em>θ</em>) is then just the <strong>slope of the tangent</strong> of the graph in point <em>θ, </em>i.e. a single real number.</p>
+<p>Now, when dealing with neural networks, our function <em>f</em> does not have a single input, but potentially billions, remember? Thus, we have to find a more general definition for the derivative in this case. Of course, mathematicians got us covered already. The directional derivative of <em>f</em> with respect to a vector <em>v</em> at a point <em>θ</em> is defined as</p>
+<figure><img src="img/1-cG-vWVRCamH38dewahSZoQ.webp" alt="Image created by me." width="1199" height="176" loading="lazy"><figcaption>Image created by me.</figcaption></figure>
+<p>Why do we need a <em>v</em>? Well, in higher dimensions, we have a lot of options to define tangents of graphs. Take the paraboloid as an example: in the black dot on the surface of this shape, we can define as many tangents as we like.</p>
+<figure><img src="img/1-ViGJCXNoM45XWtiALFMJJA.webp" alt="Original picture from Wikipedia . The beautiful tangent lines were added by me." width="1024" height="880" loading="lazy"><figcaption>Original picture from <a href="https://de.wikipedia.org/wiki/Paraboloid" rel="noopener">Wikipedia</a>. The beautiful tangent lines were added by me.</figcaption></figure>
+<p>If we choose some <em>v = </em>(<em>v</em>₁<em>, v</em>₂)<em>, </em>the tangent will point in the same direction, just with an additional <em>z</em>-coordinate, i.e. (<em>v</em>₁<em>, v</em>₂, <em>s</em>). This slope<em> s </em>happens to be ∇<em>ᵥf</em>(<em>θ</em>), by the way.</p>
+<p>Anyway, if you’re not into geometry, just remember that ∇<em>ᵥf</em>(<em>θ</em>) is a scalar as well, just as <em>f’</em>(<em>θ</em>). For each <em>v,</em> it is a different number, indicating the slope of <em>f</em> in the direction of <em>v</em>. One can prove the following now:</p>
+<figure><img src="img/1-fPC5dh0n3rmYyF5w_fzE2w.webp" alt="Image created by me. The dot denotes the dot product of two vectors." width="695" height="83" loading="lazy"><figcaption>Image created by me. The dot denotes the dot product of two vectors.</figcaption></figure>
+<p>Here, ∇<em>f</em>(<em>θ</em>) is the usual gradient of <em>f</em>. Easy to remember, right? From left to right, the small subscript <em>v</em> just jumps to the side. A quick sanity check: The left side is a scalar, and the right side as well because it is the dot product of two vectors.</p>
+<p>Great, now we have everything to understand the paper!</p>
+<h2>The Forward Gradient</h2>
+<p>So, given a function <em>f</em>, the authors define another function <em>gᵥ</em> that they call a <strong>forward gradient</strong>.</p>
+<blockquote><strong>Note:</strong> The authors omit the subscript v in their paper, but I find it useful to put it there. It reminds us that the forward gradient depends on some v.</blockquote>
+<figure><img src="img/1-bcQwp-WTlbvYlqtYDvGf3w.webp" alt="Image created by me." width="1167" height="83" loading="lazy"><figcaption>Image created by me.</figcaption></figure>
+<p>We can see that<em> gᵥ</em> takes a vector <em>θ </em>and outputs another vector again, some scaled version of <em>v </em>(<strong>remember:</strong><em> </em>∇<em>ᵥf</em>(<em>θ</em>) is a scalar). <strong>We also need <em>θ </em>and<em> v</em> to have the same dimension.</strong></p>
+<p>But this looks more complicated than before, it even introduces another vector <em>v</em>! How to choose <em>v</em> to make <em>gᵥ </em>even useful? The answer is simple: independently sample each component of <em>v</em> as a standard Gaussian <em>N</em>(0, 1). Now, you might wonder why this is useful because this just creates a lot of random vectors. The authors showed the following using some nice-to-follow math:</p>
+<figure><img src="img/1-yIK51dhkKdIrCGPI9sFBmQ.webp" alt="Straight from the paper." width="742" height="86" loading="lazy"><figcaption>Straight from the paper.</figcaption></figure>
+<p>This is fancy language for the following:</p>
+<blockquote>If you sample a lot of v, compute the corresponding forward gradients, and then average these forward gradients, you end up with a pretty good approximation of the true gradient.</blockquote>
+<p>Let us verify this statement with some simple code. We define the function <em>f</em>(<em>θ</em>₁<em>, θ</em>₂) = <em>θ</em>₁² + <em>θ</em>₂² for which we want to compute the gradient in the point <em>θ = </em>(2, 1)<em>.</em></p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+f = <span class="hljs-keyword">lambda</span> theta: theta[:, <span class="hljs-number">0</span>]**<span class="hljs-number">2</span> + theta[:, <span class="hljs-number">1</span>]**<span class="hljs-number">2</span>
+theta = np.array([[<span class="hljs-number">2</span>, <span class="hljs-number">1</span>]])</code></pre></div>
+<blockquote><strong><em>Note: </em></strong><em>I made the function take several inputs at once, i.e. batches of inputs.</em></blockquote>
+<p>So far, so good. Before we continue, let us compute the gradient ourselves. We have ∇<em>f</em>(<em>θ</em>₁<em>, θ</em>₂) = (2<em>θ</em>₁, 2<em>θ</em>₂), so ∇<em>f</em>(2<em>, 1</em>) = (4, 2).</p>
+<p>We can also verify this via computing directional derivatives using the <em>canonical basis</em>, i.e. all vectors with all zeroes except for a single 1.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>h = <span class="hljs-number">0.00001</span>
+v = np.array([[<span class="hljs-number">1</span>, <span class="hljs-number">0</span>], [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>]])
+
+(f(theta + h*v) - f(theta)) / h <span class="hljs-comment"># approximate derivative</span>
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># array([4.00001, 2.00001])</span></code></pre></div>
+<p>Now, let us compute a lot of random vectors <em>v</em> and compute the forward gradients <em>gᵥ:</em></p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>np.random.seed(<span class="hljs-number">0</span>) <span class="hljs-comment"># set a seed to keep it reproducible</span>
+
+v = np.random.randn(<span class="hljs-number">1_000_000</span>, <span class="hljs-number">2</span>) <span class="hljs-comment"># a million vectors of size 2</span>
+grad_v_f = ((f(theta + h*v) - f(theta)) / h) <span class="hljs-comment"># ∇ᵥf(θ)</span>
+g = grad_v_f.reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>) * v <span class="hljs-comment"># scale v with grad_f to compute g</span></code></pre></div>
+<blockquote><strong>Important note:</strong> The way I calculate∇ ᵥf<em>(</em>θ<em>) </em>is not that good. It is just an approximation to the true directional derivative and even numerically unstable. As the authors say, <strong>there is a way to</strong> <strong>compute ∇ ᵥf<em>(</em>θ<em>) </em>together with f<em>(</em>θ<em>) </em>in a single forward pass using forward mode automatic differentiation</strong>, but unfortunately, they don’t provide a source for this claim.</blockquote>
+<blockquote><a href="https://medium.com/@hussein.a?source=responses-----96e8533943fc----0-------------------------------" rel="noopener">Hussein Abdulrahman</a> pointed out that PyTorch uses dual numbers, for example. Thanks!</blockquote>
+<p>I will not go too much into details, but <strong>dual numbers</strong> are similar to complex numbers <em>a</em> + <em>bi</em>, but instead of having an imaginary number <em>i</em> with the property <em>i</em>² = -1, we deal with numbers <em>a</em> + <em>bɛ</em> with <em>ɛ</em> having the property that <em>ɛ</em>² = 0 but <em>ɛ </em>≠ 0. For these numbers, we have <em>f</em>(<em>a</em> + <em>bɛ</em>)<em> = f</em>(<em>a</em>)<em> + f’</em>(<em>a</em>)<em>bɛ </em>for <em>well-behaved</em> functions<em> f </em>with a single input<em>. </em>It naturally extends to functions with multiple inputs, and in this case, we receive (after renaming the variables) <em>f</em>(<em>θ</em> + <em>ɛv</em>)<em> = f</em>(<em>θ</em>)<em> + ɛ</em>∇<em>f</em>(<em>θ</em>)<em>v</em>,<em> </em>exactly what we need.</p>
+<p>In <code>g</code> , a lot of random vectors are stored now, but according to the theorem, their average should be close to ∇<em>f</em>(2<em>, 1</em>) = (4, 2). Let’s see.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>g.mean(axis=<span class="hljs-number">0</span>)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># array([3.99433963, 2.00797197])</span></code></pre></div>
+<p>Looks good! But we didn’t expect anything less from mathematics. 😎 We can even visualize the forward gradients <em>gᵥ:</em></p>
+<figure><img src="img/1-_4qGsKxPDg1zvGUtHkq8Ww.webp" alt="Image created by me." width="1074" height="523" loading="lazy"><figcaption>Image created by me.</figcaption></figure>
+<p>We can see that there is quite a spread around the true value (4, 2), but still, the algorithm seems to work nicely, as demonstrated via experiments the authors conducted. But before we come to them, let me copy the complete algorithm from the paper, just because it is nice and short.</p>
+<figure><img src="img/1-B7wLlt0HzIs6hxSxaFjGUg.webp" alt="Straight from the paper." width="738" height="548" loading="lazy"><figcaption>Straight from the paper.</figcaption></figure>
+<p>This basically a vanilla gradient descent, just using another approach to compute the gradient. And, as the authors mention as well, this is just the beginning: It is straightforward to create forward gradient versions of Adam, RMSProp, and any other algorithm that uses gradients. So, stay tuned for the <strong><em>Fadam</em></strong> algorithm at some point.</p>
+<p>The only interesting thing that the scientific community still has to figure out is if the noise introduced by the forward gradients is breaking the more advanced algorithms such as Adam. For SGD, it works quite well, so let’s check out the experiments.</p>
+<h2>Experiments</h2>
+<blockquote><strong>Disclaimer:</strong> I copy all images from the paper now.</blockquote>
+<figure><img src="img/1-j1yTCWtIzQNRh_DUsLK9xQ.webp" alt="" width="1545" height="722" loading="lazy"></figure>
+<figure><img src="img/1-vMwZK3AdeFTKQptAN9wrUA.webp" alt="" width="1525" height="352" loading="lazy"></figure>
+<figure><img src="img/1-YMVM2x4XPOJyL_UT-I8NtA.webp" alt="" width="1521" height="627" loading="lazy"></figure>
+<figure><img src="img/1-6ZlUv_IRcMKD2PYpZ9RV3A.webp" alt="Straight from the paper." width="1521" height="341" loading="lazy"><figcaption>Straight from the paper.</figcaption></figure>
+<p>This definitely looks promising. Especially for the more complicated neural networks, forward gradients yield similar performance using less time than their backpropagation counterparts. Just be careful because there is always the possibility that the authors do not show us a case where their algorithm does not work well.</p>
+<h2>Conclusion</h2>
+<p>In this article, I reviewed the recent paper <a href="https://arxiv.org/abs/2202.08587" rel="noopener"><strong>Gradients without Backpropagation</strong></a> with you. The authors show how to do gradient descent only using a single forward pass instead of backpropagating through the network. This saves time and does not increase memory consumption.</p>
+<p>The authors implemented their approach in PyTorch, however, I am still waiting for them to publish it. All in all, I think it is a nicely written paper with a beautiful and neat idea that is easy to understand and even implement.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/papers-simplified-gradients-without-backpropagation-96e8533943fc">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

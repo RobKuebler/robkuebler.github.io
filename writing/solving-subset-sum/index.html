@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solving Subset Sum – Robert Kübler</title>
+  <meta name="description" content="Let us fire different algorithm paradigms on this problem!" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/solving-the-subset-sum-problem-2f0eab761103" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Solving Subset Sum" />
+  <meta property="og:description" content="Let us fire different algorithm paradigms on this problem!" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/solving-subset-sum/" />
+  <meta property="article:published_time" content="2023-11-14" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Solving Subset Sum</h1>
+      <p class="lead">Let us fire different algorithm paradigms on this problem!</p>
+      <p class="meta"><time datetime="2023-11-14">November 14, 2023</time> · 7 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Subset Sum Problem</span><span class="tag tag--on-brand">Knapsack Problem</span><span class="tag tag--on-brand">Algorithms</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-AYcOSrPsQ2RZZs5R.webp" alt="Photo by Liana Mikah on Unsplash" width="6720" height="4480" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@lianamikah?utm_source=medium&amp;utm_medium=referral" rel="noopener">Liana Mikah</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>The subset sum problem is one of the most well-known problems for theoretical computer scientists. Even if you don’t stumble upon this one in your daily work, it is still a nice problem to demonstrate different solution strategies that you can utilize for the concrete computational problems you might be facing.</p>
+<h2>Definition</h2>
+<p>The problem goes as follows:</p>
+<blockquote>You have a list of integers and another target integer. Is there a sublist of your input list such that its sum equals the target?</blockquote>
+<p>This calls for an example. Imagine your inputs are numbers = [5, 2, -1, 3, 3] and target = 5. Then the answer would be a clear <strong>yes </strong>since you can simply take the list [5]. Other <em>proofs</em> that the answer is yes are the solutions [2, 3] and [-1, 3, 3].</p>
+<p><strong>Note:</strong> [5, 5, 5] is not a sublist of the input since 5 only appears once. On the other side [3, 3] is a sublist.</p>
+<p>This problem is an <em>NP</em>-complete classic, meaning that there is likely no polynomial time algorithm to solve it. So, it is even more fun to throw algorithms at it and see what we can achieve here!</p>
+<h2>Algorithms</h2>
+<p>Let us now design some algorithms to solve this problem, and also analyze their time and space complexity. Before we start, let us write some code to generate subset sum instances.</p>
+<h3>Data generation</h3>
+<p>We will generate a list with <code>n</code> numbers, where each number will be between 0 and <code>bound</code> . Negative numbers work as well, but let’s stay positive here.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> random
+
+
+n = <span class="hljs-number">10</span>
+bound = <span class="hljs-number">10000</span>
+
+random.seed(<span class="hljs-number">0</span>) <span class="hljs-comment"># so you get the same random numbers as me</span>
+numbers = [random.randint(<span class="hljs-number">0</span>, bound) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+solution_mask = [random.randint(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+solution = [number <span class="hljs-keyword">for</span> bit, number <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(solution_mask, numbers) <span class="hljs-keyword">if</span> bit]
+
+t = <span class="hljs-built_in">sum</span>([bit*number <span class="hljs-keyword">for</span> bit, number <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(solution_mask, numbers)])</code></pre></div>
+<p>Here, we generate random numbers and also a random solution. The output should be</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang"></span><button class="code-copy" type="button">Copy</button></div><pre><code>([6311, 6890, 663, 4242, 8376, 7961, 6634, 4969, 7808, 5866], 13593)</code></pre></div>
+<p>The solution is [663, 7961, 4969], by the way. We also want to <strong>retrieve the solution</strong>, and not only a yes or no answer. Also: one solution is enough, even if there are several others.</p>
+<h3>Brute-force search</h3>
+<p>Let us start with a simple baseline that you should always try out before you do anything fancy: <strong>trying out all the possible sublists</strong>. This is a good habit because you can</p>
+<ol><li>get warm with the problem, and</li><li>even use this simple method to build a unit test for your more complex algorithms.</li></ol>
+<p>So, let us start! We want to enumerate all sublists, so let us write a function for that.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> combinations
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">all_sublists</span>(<span class="hljs-params">numbers</span>):
+    <span class="hljs-keyword">for</span> length <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(numbers)+<span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> combination <span class="hljs-keyword">in</span> combinations(numbers, length):
+            <span class="hljs-keyword">yield</span> combination</code></pre></div>
+<p><strong>Note:</strong> In Python, this is called an <strong>iterator</strong>. It creates all sublists without keeping them in memory at the same time.</p>
+<p>You can use it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">for</span> sublist <span class="hljs-keyword">in</span> all_sublists([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]):
+    <span class="hljs-built_in">print</span>(sublist)
+
+<span class="hljs-comment"># Ouput:</span>
+<span class="hljs-comment"># ()</span>
+<span class="hljs-comment"># (1,)</span>
+<span class="hljs-comment"># (2,)</span>
+<span class="hljs-comment"># (3,)</span>
+<span class="hljs-comment"># (1, 2)</span>
+<span class="hljs-comment"># (1, 3)</span>
+<span class="hljs-comment"># (2, 3)</span>
+<span class="hljs-comment"># (1, 2, 3)</span></code></pre></div>
+<p>Now, we can do the following:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">bruteforce</span>(<span class="hljs-params">numbers, t</span>):
+    <span class="hljs-keyword">for</span> sublist <span class="hljs-keyword">in</span> all_sublists(numbers): <span class="hljs-comment"># O(2^n)</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">sum</span>(sublist) == t: <span class="hljs-comment"># O(n), better implementation could do it in O(1)</span>
+            <span class="hljs-keyword">return</span> sublist</code></pre></div>
+<p>Easy, right? You check all the sublists and always test if the corresponding sum is <code>t</code> . If it cannot find anything, this function will return nothing, or better to say: an implicit <code>None</code> .</p>
+<p>The worst-case run time of this algorithm is <em>O</em>(<em>n</em>·2<em>ⁿ</em>) since there are 2<em>ⁿ </em>different sublists to test, and the memory complexity is <em>O</em>(<em>n</em>). Executing <code>bruteforce(numbers, t)</code> gives us the desired solution very fast, so why even bother with other algorithms? Well, try increasing <em>n</em> to 30 and run it again. It will take much longer since the exponential run time is kicking in.</p>
+<h3>Meet-in-the-middle</h3>
+<p>I will now show you another algorithm that improves the run time by <em>a lot </em>but uses much more memory than before. This is also called a <strong>time-memory trade-off</strong>. The idea is the following:</p>
+<p>Let us assume that the numbers are [1, 2, 4, 6, 7, 1] and the target is 12. We can see that a solution is [<strong>1</strong>, <strong>4</strong>, <strong>7</strong>], i.e., 12 = 1 + 4 + 7. You can now split the numbers into the two sublists [<strong>1</strong>, 2, <strong>4</strong>] and [6, <strong>7</strong>, 1]. The solution will consist partially of elements from the first list and the second list. In our case: 12 = (1 + 4) + (7).</p>
+<p><strong>Now, the whole magic about meet-in-the-middle algorithms lies in the observation that we can write the last equation as 12 — (1 + 4) = 7.</strong></p>
+<p>Why? Because now we can</p>
+<ol><li>enumerate all the sublists from the first half of the numbers and compute their sums</li><li>enumerate all the sublists from the second half of the numbers and compute their sums, and then</li><li>check if anywhere we have target — first_half_sum = second_half_sum.</li></ol>
+<p>In our small example, we would first enumerate the sublists of the first half of our input numbers [1, 2, 4]:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>() <span class="hljs-number">0</span>
+(<span class="hljs-number">1</span>,) <span class="hljs-number">1</span>
+(<span class="hljs-number">2</span>,) <span class="hljs-number">2</span>
+(<span class="hljs-number">4</span>,) <span class="hljs-number">4</span>
+(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>) <span class="hljs-number">3</span>
+(<span class="hljs-number">1</span>, <span class="hljs-number">4</span>) <span class="hljs-number">5</span> <span class="hljs-comment"># part of the solution</span>
+(<span class="hljs-number">2</span>, <span class="hljs-number">4</span>) <span class="hljs-number">6</span>
+(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">4</span>) <span class="hljs-number">7</span></code></pre></div>
+<p>and the same for the second half of the input numbers [6, 7, 1]:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>() <span class="hljs-number">0</span>
+(<span class="hljs-number">6</span>,) <span class="hljs-number">6</span>
+(<span class="hljs-number">7</span>,) <span class="hljs-number">7</span> <span class="hljs-comment"># part of the solution</span>
+(<span class="hljs-number">1</span>,) <span class="hljs-number">1</span>
+(<span class="hljs-number">6</span>, <span class="hljs-number">7</span>) <span class="hljs-number">13</span>
+(<span class="hljs-number">6</span>, <span class="hljs-number">1</span>) <span class="hljs-number">7</span>
+(<span class="hljs-number">7</span>, <span class="hljs-number">1</span>) <span class="hljs-number">8</span>
+(<span class="hljs-number">6</span>, <span class="hljs-number">7</span>, <span class="hljs-number">1</span>) <span class="hljs-number">14</span></code></pre></div>
+<p>and we can see that 12 minus 5 from the first enumeration equals 7 from the second enumeration. To make things easier, we can also compute the target minus the sum instead of just the sum, so we can check for equality. For example, if we don’t store the sum of the lists of the second half enumeration, but target minus the sum, we get</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>() <span class="hljs-number">12</span>
+(<span class="hljs-number">6</span>,) <span class="hljs-number">6</span>
+(<span class="hljs-number">7</span>,) <span class="hljs-number">5</span> <span class="hljs-comment"># equals the 5 from the first enumeration, easier to check</span>
+(<span class="hljs-number">1</span>,) <span class="hljs-number">11</span>
+(<span class="hljs-number">6</span>, <span class="hljs-number">7</span>) -<span class="hljs-number">1</span>
+(<span class="hljs-number">6</span>, <span class="hljs-number">1</span>) <span class="hljs-number">5</span>
+(<span class="hljs-number">7</span>, <span class="hljs-number">1</span>) <span class="hljs-number">4</span>
+(<span class="hljs-number">6</span>, <span class="hljs-number">7</span>, <span class="hljs-number">1</span>) -<span class="hljs-number">2</span></code></pre></div>
+<p>Long story short, in code you get the following:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">meet_in_the_middle</span>(<span class="hljs-params">numbers, t</span>):
+    n = <span class="hljs-built_in">len</span>(numbers)
+    lookup_table = {} <span class="hljs-comment"># store the sublists of the first half here</span>
+
+    <span class="hljs-keyword">for</span> numbers_left <span class="hljs-keyword">in</span> all_sublists(numbers[:n//<span class="hljs-number">2</span>]): <span class="hljs-comment"># O(2^(n/2) time</span>
+        t_1 = <span class="hljs-built_in">sum</span>(numbers_left)
+        lookup_table[t_1] = numbers_left <span class="hljs-comment"># O(2^(n/2) memory</span>
+
+    <span class="hljs-keyword">for</span> numbers_right <span class="hljs-keyword">in</span> all_sublists(numbers[n//<span class="hljs-number">2</span>:]): <span class="hljs-comment"># O(2^(n/2) time</span>
+        t_2 = <span class="hljs-built_in">sum</span>(numbers_right) <span class="hljs-comment"># O(n)</span>
+        t_1 = t - t_2 <span class="hljs-comment"># equivalent to t = t1 + t2</span>
+        <span class="hljs-keyword">if</span> t_1 <span class="hljs-keyword">in</span> lookup_table: <span class="hljs-comment"># fast O(1) lookup since it is a dictionary (hash table)</span>
+            <span class="hljs-keyword">return</span> lookup_table[t_1] + numbers_right</code></pre></div>
+<p><strong>Note:</strong> I only store the sublists of the first half, the second one is computed on the fly.</p>
+<p>The run time of this algorithm is <em>O</em>(<em>n</em>·2⁰˙⁵<em>ⁿ</em>) (0.5 in the exponent), and so is the memory complexity, since we only compute sublists from lists that are half as long as the input list. It’s a huge speedup, but the memory requirements of this algorithm can make it impractical if the list length <em>n</em> gets too large.</p>
+<h3>Dynamic programming</h3>
+<p>This paradigm is probably more known than the one before. Basically, you define a recursive procedure to find your solution. To save runtime, intermediate results will be stored in a table. Let’s see how this works.</p>
+<p>The hard part is usually to find a good recursive statement. In the subset sum case, we could define the variable <strong>Solution(<em>i, s</em>)<em> </em></strong>which contains a sublist of the input numbers up to index <em>i</em> that sums to <em>s</em>.</p>
+<p>For example, if numbers = [1, 3, -3, 4] and target = 4, then Solution(2, 4) = [1, 3] because you can use the first 2 elements of the numbers to get the sum 4. However, Solution(2, 8) is empty because you cannot reach a sum of 8 only using the first 2 elements of the list. But then you have Solution(3, 8) = [1, 3, 4], and this is also the solution we search for because we want to allow using all of the numbers in the input list. In general, we are always only interested in the value Solution(<em>n</em>, target) where <em>n</em> is the input list length.</p>
+<p>We now want to build the following table:</p>
+<figure><img src="img/1-Llhn34tiTOh01wjlpk04PA.webp" alt="Image by the author." width="829" height="586" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The observation is that we can build this table efficiently row by row with the following recursive formula:</p>
+<figure><img src="img/0-kYJMNrlSPX763PDA.webp" alt="Image by the author." width="669" height="31" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The reasoning behind this formula is the following: if you want to find a sublist within the first <em>i</em> numbers that sum to <em>s, </em>you have two possibilities:</p>
+<ol><li>Either you could do it with the first <em>i </em>- 1 elements already, meaning you don’t need the <em>i</em>-th number — let’s call it numbers<em>ᵢ</em> — from the list, or</li><li>you need numbers<em>ᵢ</em>, and in this case, you have to check if you can achieve a target sum of <em>s</em> - numbers<em>ᵢ </em>using the first <em>i</em> - 1 elements.</li></ol>
+<p>The recursion starts with Solution(0, 0) = [], the empty list.</p>
+<p>The code works like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">dynamic_programming</span>(<span class="hljs-params">numbers, t</span>):
+    n = <span class="hljs-built_in">len</span>(numbers)
+    table = [[<span class="hljs-literal">None</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(t+<span class="hljs-number">1</span>)] <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n+<span class="hljs-number">1</span>)] <span class="hljs-comment"># time and space O(n*t)</span>
+    table[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = () <span class="hljs-comment"># empty list yields a sum of 0</span>
+
+    <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n+<span class="hljs-number">1</span>): <span class="hljs-comment"># O(n)</span>
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(t+<span class="hljs-number">1</span>): <span class="hljs-comment"># O(t)</span>
+            <span class="hljs-keyword">if</span> table[j-<span class="hljs-number">1</span>][i] <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>: <span class="hljs-comment"># case 1</span>
+                table[j][i] = table[j-<span class="hljs-number">1</span>][i]
+            <span class="hljs-keyword">elif</span> i - numbers[j-<span class="hljs-number">1</span>] &gt;= <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> table[j-<span class="hljs-number">1</span>][i - numbers[j-<span class="hljs-number">1</span>]] <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>: <span class="hljs-comment"># case 2</span>
+                table[j][i] = table[j-<span class="hljs-number">1</span>][i - numbers[j-<span class="hljs-number">1</span>]] + (numbers[j-<span class="hljs-number">1</span>],)
+
+    <span class="hljs-keyword">return</span> table[n][t]</code></pre></div>
+<p>You can see that the run time and space are <em>O</em>(<em>n</em>·<em>t</em>) where <em>n</em> is the list length and <em>t</em> is the target sum. It looks polynomial but <em>technically</em>, <em>t</em> is given as a binary string, so we would need a run time like <em>O</em>(<em>n</em>·log(<em>t</em>)) to call it polynomial — instead, we got <em>O</em>(<em>n</em>·2^(log(<em>t</em>))). Still, if the target sum is small enough, this algorithm might be really fast. I think it is really interesting that this algorithm depends on the target sum, while the others do not.</p>
+<p>So, if you have huge lists, let’s say of length 100, but your target is quite small, it might be your best bet you try the dynamic programming approach.</p>
+<h2>Conclusion</h2>
+<p>We have defined the subset sum problem and solved it exactly using three fundamentally different algorithms. Some are light on memory, some are faster — there is always a tradeoff. You can find the summary of the analyses here:</p>
+<figure><img src="img/1-kZXP1RSXnzIrstybZ4LJHw.webp" alt="The algorithms’ performances, dropping the O. n = input list length, t = target sum. Image by the author." width="1042" height="542" loading="lazy"><figcaption>The algorithms’ performances, dropping the O. n = input list length, t = target sum. Image by the author.</figcaption></figure>
+<p>You can see that if the target is small, use dynamic programming. It will work perfectly, for example, for <em>n</em> = 1000 and <em>t</em> = 1000, while the other two algorithms will not. However, if <em>t</em> is huge and <em>n</em> is quite small, use brute-force or meet-in-the-middle. If brute-force is too slow, and you have enough RAM to spare, use meet-in-the-middle.</p>
+<p>However, note that there are of course way better algorithms to solve this problem.</p>
+<ul><li>There is the <a href="https://en.wikipedia.org/wiki/Subset_sum_problem#cite_note-8" rel="noopener">Schroeppel-Shamir algorithm</a> that is <strong>strictly better than Meet-in-the-middle</strong>. It has the same run time, but a smaller memory footprint of about <em>O</em>(2⁰˙²⁵<em>ⁿ</em>) (ignoring polynomial factors). This is maybe something for another article.</li><li>There is an <a href="https://arxiv.org/abs/1612.02788" rel="noopener">algorithm by Bansal et al.</a> that uses a polynomial amount of memory, but is <strong>faster than O(2<em>ⁿ</em>)</strong>. Their exponent is 0.86<em>n</em> instead of <em>n, </em>but they also ignore polynomial factors in the input size. Still, asymptotically, it is strictly better than brute-force.</li></ul>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/solving-the-subset-sum-problem-2f0eab761103">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

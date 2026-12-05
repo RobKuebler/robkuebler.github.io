@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recommender Systems From Implicit Feedback Using TensorFlow Recommenders – Robert Kübler</title>
+  <meta name="description" content="When customers don’t explicitly tell you what they want" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/recommender-systems-from-implicit-feedback-using-tensorflow-recommenders-8ba36a976c57" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Recommender Systems From Implicit Feedback Using TensorFlow Recommenders" />
+  <meta property="og:description" content="When customers don’t explicitly tell you what they want" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/recommender-systems-from-implicit-feedback-using-tensorflow-recommenders/" />
+  <meta property="article:published_time" content="2023-11-05" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Recommender Systems From Implicit Feedback Using TensorFlow Recommenders</h1>
+      <p class="lead">When customers don’t explicitly tell you what they want</p>
+      <p class="meta"><time datetime="2023-11-05">November 5, 2023</time> · 9 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Recommendation System</span><span class="tag tag--on-brand">Recommender Systems</span><span class="tag tag--on-brand">TensorFlow</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-aSDGYVg8AOB3dDxj.webp" alt="Photo by Noom Peerapong on Unsplash" width="4896" height="3264" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@imnoom?utm_source=medium&amp;utm_medium=referral" rel="noopener">Noom Peerapong</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Making recommendations is actually not that hard. You just have to check how your customers rated your products, for example using 1 to 5 stars, and then train a <strong>regression</strong> model on top of it. Right?</p>
+<figure><img src="img/1-ugqo160UD_n2otAnqWYbRA.webp" alt="A typical dataset that you would like to have. Image by the author." width="411" height="290" loading="lazy"><figcaption>A typical dataset that you would like to have. Image by the author.</figcaption></figure>
+<p>Okay, we might have to deal with embeddings if we don’t have any numerical user or movie features, but we have seen how to do that in my earlier article:</p>
+<p><a href="https://towardsdatascience.com/introduction-to-embedding-based-recommender-systems-956faceb1919" rel="noopener">Introduction to Embedding-Based Recommender Systems</a></p>
+<p>We will also need embeddings in this article, so I suggest reading the article above before you continue.</p>
+<h2>Implicit Feedback</h2>
+<p>However, sometimes we are not in the lucky position of having <strong>explicit</strong> user feedback, such as stars, thumbs up or down, or similar. This happens quite a lot in retail, where we know which customer bought which item, but not if they actually liked it. The only things we get from the customers are <strong>implicit signals about their interest</strong> in this product.</p>
+<blockquote>If they bought (watched, consumed, …) the product, they have showed interest in it. If not, they were <strong>maybe</strong> not interested, but maybe just didn’t know about it yet. We cannot tell.</blockquote>
+<p>This sounds like we can treat a classification problem. Interested = 1, not interested = 0. However, this is the small problem that we cannot be sure if a 0 (not interested) is <strong>really </strong>a zero. It can also be that the customer just never had the chance to buy it, but would actually like to.</p>
+<p>Let us go back to the movies and assume that we don’t have any ratings. We only know which user watched which movie.</p>
+<figure><img src="img/1-v-ankaZ8K-h6k3xAZKNiyQ.webp" alt="Alice watched Gaußzilla and The Markov Chainsaw Massacre, for example. Image by the author." width="391" height="261" loading="lazy"><figcaption>Alice watched Gaußzilla and The Markov Chainsaw Massacre, for example. Image by the author.</figcaption></figure>
+<p>There are at least two ways we can proceed from here.</p>
+<ol><li>Just treat all missing values as zero and then train a binary classifier.</li><li>Use a pairwise loss function to ensure that the similarity between a user and a movie they watched is higher than the similarity between the same user and a movie they did <strong>not</strong> watch.</li></ol>
+<h3>Treat all missing values as zero</h3>
+<p>This is the simplest solution. From the incomplete table above, you would create the following dataset:</p>
+<blockquote><strong><em>Note: A</em></strong><em> = Alice, </em><strong><em>B</em></strong><em> = Bob, </em><strong><em>C</em></strong><em> = Charlie, </em><strong><em>G</em></strong><em> = Gauß, </em><strong><em>E</em></strong><em> = Euler, </em><strong><em>M</em></strong><em> = Markov</em></blockquote>
+<figure><img src="img/1-VtQXrRwBVa2sXeZt3tdWJQ.webp" alt="Image by the author." width="241" height="391" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You can interpret the <strong>Watched</strong> column as a label for whether the user is <strong>interested in the movie or not</strong>. From this table, you would deduce that, for example, user <strong>A</strong> does like movie <strong>G</strong>, but not movie <strong>E</strong>,<strong> </strong>which is a bold statement given the data. Maybe <strong>A</strong> does not know about <strong>E</strong> yet. Or even worse, it’s actually on <strong>A</strong>’s watchlist, but did not have time to watch it.</p>
+<p>A problem on the technical side with this approach is that the model learns to say 0 to almost any (user, movie) input because most <strong>Watched </strong>values are typically zero. Imagine that you have a dataset of 1,000,000 users and 100,000 movies. How many different movies does the average user watch? Maybe 1000? Then you <strong>1%</strong> of all Watched labels being 1. So you have a heavily imbalanced dataset, which is nothing bad per se. However, since we<strong> artificially create the zeros</strong>, it can lead to bad performance.</p>
+<p>A computational problem is that this dataset gets huge. 1,000,000 users times 100,000 movies means you have a dataset with 100,000,000,000 rows. And often, you have more movies and items in your database. In this case, you don’t put all the zero target rows into your dataset, but you <strong>subsample, also known as negative sampling</strong>. For example, if you have 1,000,000,000 rows with target 1 in your dataset (= transactions that happened), you could subsample 1,000,000,000 negative samples (= transactions that never happened) as well. Then you have a nice dataset you can train on.</p>
+<p>This works, but often not optimally since you make the problem harder than it has to be. You don’t have to predict a Watched label perfectly. You only want to rank movies for each user, i.e., you want to be able to say “User <strong>A</strong> likes movie <strong>G</strong> more than movie <strong>E</strong>”. The second approach gives us just that.</p>
+<h3>Use a pairwise loss function</h3>
+<p>In this approach, we do not tell the model that a user does or does not like a specific movie. We phrase it more carefully:</p>
+<blockquote>If a user A watched a movie G, but did not watch another movie E, we only say that A is more interested in G than in E.</blockquote>
+<p>This allows us to tackle an easier target. Now, let us start with some formulas, so we can better understand how this intuition translates into an algorithm.</p>
+<p>We will train a model that works with <strong>embeddings </strong>again. Let us assume that we have embeddings for user <strong>A</strong>, for movie <strong>G,</strong> and movie <strong>E</strong>. If <strong>A</strong> watched <strong>G</strong>, but not <strong>E, </strong>we simply want that</p>
+<figure><img src="img/1-P5WUO_RQkp3vWmFf2CxRuA.webp" alt="Image by the author." width="218" height="22" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>where the <em>e</em>’s are the embeddings and · is the dot product. This implies that for user <strong>A</strong>, movie <strong>G</strong> is somehow <strong>better </strong>than movie <strong>E</strong>. But it is less drastic than saying “<strong>A</strong> likes <strong>G</strong> but does not like <strong>E</strong>” as in the binary classification case.</p>
+<p>Training something like this sounds way more complicated than training a binary classifier, but several libraries get us covered. I will show you how to do it with <a href="https://www.tensorflow.org/recommenders" rel="noopener"><strong>TensorFlow Recommenders</strong></a> since this is the most flexible library that I know. Another library worth mentioning that is easy to use, but inflexible is <a href="https://benfred.github.io/implicit/" rel="noopener">implicit</a>.</p>
+<h2>Training With TensorFlow Recommenders</h2>
+<p>We will now see how easy it is to put this logic described before into code. Just to play with open cards,<strong> </strong>I’m following the <a href="https://www.tensorflow.org/recommenders/examples/basic_retrieval" rel="noopener">guide from the official TFRS website</a>. I just tried to make it more concise.</p>
+<h3><em>Preparations and data generation</em></h3>
+<p>First, let us do a</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>pip install tensorflow tensorflow-recommenders tensorflow-datasets</code></pre></div>
+<p>and then we can load some data via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> tensorflow_datasets <span class="hljs-keyword">as</span> tfds
+<span class="hljs-keyword">import</span> tensorflow_recommenders <span class="hljs-keyword">as</span> tfrs
+<span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
+
+ratings = (
+    tfds.load(<span class="hljs-string">&quot;movielens/100k-ratings&quot;</span>, split=<span class="hljs-string">&quot;train&quot;</span>)
+    .<span class="hljs-built_in">map</span>(<span class="hljs-keyword">lambda</span> x: {
+        <span class="hljs-string">&quot;movie_title&quot;</span>: x[<span class="hljs-string">&quot;movie_title&quot;</span>],
+        <span class="hljs-string">&quot;user_id&quot;</span>: x[<span class="hljs-string">&quot;user_id&quot;</span>],
+    })
+    .shuffle(<span class="hljs-number">10000</span>)
+)
+
+ratings_df = tfds.as_dataframe(ratings)</code></pre></div>
+<p><code>ratings</code> is a TensorFlow dataset that is always a bit tedious to handle. For memory-efficient training of huge datasets, you have to use it, though. But for our small example, I try to stay in the friendly dataframe world as much as possible, hence I convert the dataset to the dataframe <code>ratings_df</code> . The data looks like this:</p>
+<figure><img src="img/1-_T1GxWNto5yYsuZOT_30kg.webp" alt="Image by the author." width="544" height="540" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>Model definition</h3>
+<p>We will build a model that has two parts:</p>
+<ul><li>a user model</li><li>a movie model</li></ul>
+<p>These models should take a user or movie respectively, and turn it into an embedding, i.e., a bunch of floats.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>embedding_dimension = <span class="hljs-number">32</span>
+
+user_model = tf.keras.Sequential([
+  tf.keras.layers.StringLookup(vocabulary=ratings_df[<span class="hljs-string">&quot;user_id&quot;</span>].unique()),
+  tf.keras.layers.Embedding(ratings_df[<span class="hljs-string">&quot;user_id&quot;</span>].nunique() + <span class="hljs-number">1</span>, embedding_dimension)
+])
+
+movie_model = tf.keras.Sequential([
+  tf.keras.layers.StringLookup(vocabulary=ratings_df[<span class="hljs-string">&quot;movie_title&quot;</span>].unique()),
+  tf.keras.layers.Embedding(ratings_df[<span class="hljs-string">&quot;movie_title&quot;</span>].nunique() + <span class="hljs-number">1</span>, embedding_dimension)
+])</code></pre></div>
+<p>Using these two components, we can define the complete model like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">MovielensModel</span>(tfrs.Model):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, user_model, movie_model, task</span>):
+        <span class="hljs-built_in">super</span>().__init__()
+        self.movie_model = movie_model
+        self.user_model = user_model
+        self.task = task
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">compute_loss</span>(<span class="hljs-params">self, features, training=<span class="hljs-literal">False</span></span>):
+        user_embeddings = self.user_model(features[<span class="hljs-string">&quot;user_id&quot;</span>])
+        positive_movie_embeddings = self.movie_model(features[<span class="hljs-string">&quot;movie_title&quot;</span>])
+
+        <span class="hljs-keyword">return</span> self.task(user_embeddings, positive_movie_embeddings)</code></pre></div>
+<p>We can see how the model consists of <code>user_model</code> and <code>movie_model</code> . We will set this <code>task</code> attribute to a <strong>retrieval task</strong>, which is implementing exactly what we want. There is also another type of task, called a <strong>ranking task</strong> that you can use when you have explicit feedback such as ratings. We will not look into this further in this article.</p>
+<p>You can also see that some loss is computed. The input is a dictionary named <code>features</code> that is supposed to look like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>features = {
+    <span class="hljs-string">&quot;user_id&quot;</span>: [<span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-string">&quot;C&quot;</span>],
+    <span class="hljs-string">&quot;movie_title&quot;</span>: [<span class="hljs-string">&quot;G&quot;</span>, <span class="hljs-string">&quot;E&quot;</span>, <span class="hljs-string">&quot;M&quot;</span>],
+}</code></pre></div>
+<p>It contains a bunch of user IDs as well as a bunch of movie titles. In this example, user <strong>A</strong> watched <strong>G</strong>, user <strong>B</strong> watched <strong>E</strong>, and user <strong>C</strong> watched <strong>M</strong>. We only have <strong>positive examples</strong> here, i.e., movie sessions that happened in the past.</p>
+<p>The users and movies are turned into embeddings and then some loss is computed. I will go into detail later, but be assured that it is doing what we want it to do.</p>
+<p>The architecture of the model is like in my other article:</p>
+<figure><img src="img/1-NRXXvnO9sgl7CibZqFMYZA.webp" alt="Image by the author." width="1174" height="1169" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>Fitting the model</h3>
+<p>We can use a nice TFRS prediction class in the end, but for it to work, we need a unique movie list as a TensorFlow dataset.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-comment"># a TensorFlow dataset</span>
+unique_movies = tf.data.Dataset.from_tensor_slices(ratings_df[<span class="hljs-string">&quot;movie_title&quot;</span>].unique())</code></pre></div>
+<p>Using this dataset, we can define the task that I talked about before:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>task = tfrs.tasks.Retrieval()</code></pre></div>
+<p>We can now fit the model!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Makefile</span><button class="code-copy" type="button">Copy</button></div><pre><code>model = MovielensModel(user_model, movie_model, task)
+model.compile(optimizer=tf.keras.optimizers.Adagrad(learning_rate=0.1))
+
+model.fit(ratings.batch(10000).cache(), epochs=5)</code></pre></div>
+<p>You will see something like this in the end:</p>
+<figure><img src="img/1-b0_hn1BR2NBkMTiJgUbUMA.webp" alt="Image by the author." width="1170" height="90" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>It is hard to give meaning to the <code>loss</code> , but the smaller the better. I will go into a bit more detail soon, but let us use our model first to predict some movies!</p>
+<h3>Prediction time</h3>
+<p>First, you have to define something called an <strong>index</strong>. You can then use this index to get predictions.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>index = tfrs.layers.factorized_top_k.BruteForce(model.user_model)
+
+index.index_from_dataset(
+  tf.data.Dataset.<span class="hljs-built_in">zip</span>((unique_movies.batch(<span class="hljs-number">100</span>), unique_movies.batch(<span class="hljs-number">100</span>).<span class="hljs-built_in">map</span>(model.movie_model)))
+)</code></pre></div>
+<p><strong>Note: </strong>You don’t use <code>model</code> anymore. You only used it to adjust the parameters for <code>user_model</code> and <code>movie_model</code> , and now you use these two submodels directly. You can basically throw the TFRS model <code>model</code> away at this point.</p>
+<p>Now, you can pass a user to <code>index</code> . The index will</p>
+<ol><li>turn this user ID into an embedding — this is possible because you passed it <code>user_model</code> — and then</li><li>compute the embedding for each movie — this is possible because of executing the <code>index_from_dataset</code> function — and then</li><li>output the movie titles whose embeddings are closest to the user embedding.</li></ol>
+<p><strong>Note:</strong> It is doing an exact nearest neighbor search under the hood, which can be slow. It also supports an approximate nearest neighbor search using <a href="https://github.com/google-research/google-research/tree/master/scann" rel="noopener">ScaNN</a>. You can use it by typing <code>ScaNN</code> instead of <code>BruteForce</code> .</p>
+<p>It works like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>_, titles = index(tf.constant([<span class="hljs-string">&quot;99&quot;</span>]))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Recommendations for user 99: <span class="hljs-subst">{titles[<span class="hljs-number">0</span>, :<span class="hljs-number">3</span>]}</span>&quot;</span>)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># Recommendations for user 99: [b&#x27;Sunset Park (1996)&#x27; b&#x27;Happy Gilmore (1996)&#x27; b&#x27;High School High (1996)&#x27;]</span></code></pre></div>
+<p>Nice! You are now ready to use the model.</p>
+<h3>Loose ends</h3>
+<p>There is still something I promised I would get into: this <code>task</code> and the loss it outputs. It is not very well documented (yet) what is happening inside, but I looked at the source code to see what is going on. <a href="https://github.com/tensorflow/recommenders/blob/7caed557b9d5194202d8323f2d4795231a5d0b1d/tensorflow_recommenders/tasks/retrieval.py#L119" rel="noopener">You can find the source code I’m referring to here</a>.</p>
+<p>I will explain it to you using a small example batch.</p>
+<figure><img src="img/1-6kO8i9spSTzVEY204vtsOw.webp" alt="The batch going into the model. Image by the author." width="242" height="322" loading="lazy"><figcaption>The batch going into the model. Image by the author.</figcaption></figure>
+<p>It goes into the model, and then embeddings for each user and movie are created using <code>user_model</code> and <code>movie_model</code> . These embeddings go into the retrieval task object.</p>
+<p>In the <code>task</code> , all user embeddings are multiplied (dot product) with all movie embeddings. This can be done by a simple matrix multiplication, where the movie matrix is transposed first. Let us assume that we use two-dimensional embeddings to save some space.</p>
+<figure><img src="img/1-zhMdmFwHjVcIKvwkUIviSw.webp" alt="Image by the author." width="1048" height="382" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The matrix product is</p>
+<figure><img src="img/1-scUejxyQLag60PxxZnypBQ.webp" alt="Image by the author." width="526" height="306" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Now, the reasoning is as follows: From the data, we know that</p>
+<ul><li>Alice watched Gauß,</li><li>Bob watched Euler, and</li><li>Charlie watched Markov.</li></ul>
+<p>That’s why we would like the corresponding numbers in the cells (<strong>A</strong>, <strong>G</strong>), (<strong>B</strong>, <strong>E</strong>), (<strong>C</strong>, <strong>M</strong>) — this is the main diagonal — to have the highest numbers. In this small example, we are way off.</p>
+<p>To quantify this, they do another step: the authors of TFRS do a row-wise softmax.</p>
+<figure><img src="img/1-MPGkHD0wXweHXOC7TxYwyQ.webp" alt="After a row-wise softmax. Note that the sum of each row is 1. Image by the author." width="526" height="306" loading="lazy"><figcaption>After a row-wise softmax. Note that the sum of each row is 1. Image by the author.</figcaption></figure>
+<p>Now, the observation is: if the elements on the main diagonal in the previous matrix are way higher than the other numbers, then the “softmaxed” matrix is close to the <strong>identity matrix</strong>.</p>
+<figure><img src="img/1-xpv5a3sgx_HCheN33LfVRQ.webp" alt="The optimal identity matrix. Image by the author." width="362" height="242" loading="lazy"><figcaption>The optimal identity matrix. Image by the author.</figcaption></figure>
+<p>This is because if you take the softmax of an array if one number is way higher than the others, this number will be close to 1. So the other numbers must be close to zero. Just try it out:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>x = np.array([1, 2, 10])
+np.exp(x) / np.exp(x).<span class="hljs-built_in">sum</span>() <span class="hljs-comment"># softmax</span>
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># array([1.23353201e-04, 3.35308764e-04, 9.99541338e-01])</span></code></pre></div>
+<p>So, the loss then comes from comparing the matrix from above with the identity matrix. To be precise, the categorical cross-entropy loss is used. But not the mean across the rows, but the <strong>sum</strong>, <a href="https://github.com/tensorflow/recommenders/blob/7caed557b9d5194202d8323f2d4795231a5d0b1d/tensorflow_recommenders/tasks/retrieval.py#L84" rel="noopener">see here</a>. That’s why the loss numbers are always so high. The larger the batches are, the larger the losses will be. So don’t be confused if the losses are suddenly super low, just because you changed the batch size from 10,000 to 1,000 or something similar.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have learned how to utilize implicit feedback data to build a recommender system. To do this, we used TensorFlow Recommenders since it scales well, and is very expressive: you can take any submodel — as long as it outputs an embedding — and stick them together to jointly train them using the <code>tfrs.Model</code>class.</p>
+<p>After training, you can use a convenient class to make actual predictions. If you use ScaNN, this should be quite fast, but if you need a search on steroids, you can use dedicated vector databases like <a href="https://qdrant.tech/" rel="noopener">Qdrant</a>. You give it the user and movie embeddings from the trained models, and it does the search for you.</p>
+<p>We have also taken a glimpse into the internals of the library to understand where the to-be-minimized loss is coming from, so this library is no pure magic anymore.</p>
+<p>If you want to learn how to assess the quality of an implicit feedback recommender, please refer to my other article:</p>
+<p><a href="https://towardsdatascience.com/the-guide-to-recommender-metrics-c5d72193ea2b" rel="noopener">The Guide to Recommender Metrics</a></p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/recommender-systems-from-implicit-feedback-using-tensorflow-recommenders-8ba36a976c57">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

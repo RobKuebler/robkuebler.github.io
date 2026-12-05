@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Upgraded Marketing Mix Modeling in Python – Robert Kübler</title>
+  <meta name="description" content="Make my mediocre marketing mix model much more mighty" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/an-upgraded-marketing-mix-modeling-in-python-5ebb3bddc1b6" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="An Upgraded Marketing Mix Modeling in Python" />
+  <meta property="og:description" content="Make my mediocre marketing mix model much more mighty" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/an-upgraded-marketing-mix-modeling-in-python/" />
+  <meta property="article:published_time" content="2021-09-23" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">An Upgraded Marketing Mix Modeling in Python</h1>
+      <p class="lead">Make my mediocre marketing mix model much more mighty</p>
+      <p class="meta"><time datetime="2021-09-23">September 23, 2021</time> · 12 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Artificial Intelligence</span><span class="tag tag--on-brand">Marketing Mix Modeling</span><span class="tag tag--on-brand">Machine Learning</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-BJvBREjljN7FQ10G.webp" alt="Photo by Peter Nguyen on Unsplash" width="3872" height="2592" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@peterng1618?utm_source=medium&amp;utm_medium=referral" rel="noopener">Peter Nguyen</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>Flashback</h2>
+<p>In my last article, I introduced you to the world of marketing mix modeling. If you have not read it so far, please do before you proceed.</p>
+<p><a href="https://towardsdatascience.com/introduction-to-marketing-mix-modeling-in-python-d0dd81f4e794" rel="noopener">Introduction to Marketing Mix Modeling in Python</a></p>
+<p>There, we have created a <strong>linear</strong> <strong>regression</strong> model that is able to predict sales based on raw advertising spends in several advertising channels, such as TV, radio, and web banners. As a machine learning practitioner, such a model is already lovely on its own. Even better, it also makes business people happy because the model lets us calculate ROIs, allowing us to judge how well each channel performed.</p>
+<p>However, our simple linear regression model from last time had some issues that we will resolve in this article. Let me paraphrase them for you:</p>
+<ol><li>The performance of our first model could be better.</li><li>Our first model behaves unrealistically. Increasing the spendings to infinity also increases the sales to infinity, which makes no sense because people can only spend a finite amount of money on our product.</li><li>Optimizing becomes trivial, useless, and unrealistic as well. We would now put all the money into the channel with the highest linear regression coefficient to maximize sales given a fixed budget.</li></ol>
+<h2>Advertising 😉</h2>
+<p>I created a small library where I implemented the ideas from the rest of the article and even more. install it via <code>pip install mamimo</code> and check out how to use it here:</p>
+<p><a href="https://towardsdatascience.com/a-small-python-library-for-marketing-mix-modeling-mamimo-100f31666e18" rel="noopener">A Small Python Library For Marketing Mix Modeling: MaMiMo</a></p>
+<h2>Fixing the Problems</h2>
+<p>To circumvent these problems, we can do some clever <strong>feature engineering</strong> that allows us to incorporate some marketing domain knowledge into the model. Do not worry; marketing experience is not required to understand these concepts — they come pretty naturally. The following techniques will improve performance and make the model more realistic.</p>
+<h3>Advertising Adstock</h3>
+<p>This feature engineering that we will do is a crucial component called <a href="https://en.wikipedia.org/wiki/Advertising_adstock" rel="noopener"><strong>advertising adstock</strong></a><em>, </em>a term coined by Simon Broadbent [1]. It is a fancy word that encapsulates two simple concepts:</p>
+<ol><li>We assume that the more money you spend on advertising, the higher your sales get. However, the increase gets weaker the more we spend. For example, increasing the TV spends from 0 € to 100,000 € increases our sales a lot, but increasing it from 100,000,000 € to 100,100,000 € does not do that much anymore. This is called a <strong>saturation effect</strong> or the<em> </em><strong>effect of diminishing returns</strong><em>.</em></li><li>If you spend money on advertising week <em>T</em>, often people will not immediately buy your product, but a few (let us say <em>x</em>) weeks later. This is because the product might be expensive, and people want to think about it carefully or compare it to similar products from other companies. Whatever the reason might be, the sale in week <em>T + x </em>is partially caused by the advertising you played in week <em>T, </em>so it should also get some credits. This is called the <strong>carryover</strong> or <strong>lagged effect</strong>.</li></ol>
+<p>Both facts are pretty easy to understand, and business people dig them.</p>
+<blockquote>Our new model is still linear, but with adstock features instead of raw spendings as input. This makes the model much stronger while keeping it interpretable.</blockquote>
+<h3>Building Saturation and Carryover Effects in scikit-learn</h3>
+<p>Unfortunately for us, scikit-learn does not contain these transformations because they are not of cross-industry interest. But since both transformations are not complicated, it is an excellent opportunity to practice writing scikit-learn compatible estimators.</p>
+<p>If this is your first time doing that, you can check out my other article just about that topic. The article is about regressors rather than transformers, but the approach is similar.</p>
+<p><a href="https://towardsdatascience.com/build-your-own-custom-scikit-learn-regression-5d0d718f289" rel="noopener">Build your own custom scikit-learn Regression</a></p>
+<p>So, let’s start with the easier one: the saturation effect.</p>
+<h3>Creating a Saturation Effect</h3>
+<p>We want to create a transformation (=mathematical function) with the following properties:</p>
+<ol><li>If the spendings are 0, the <em>saturated spendings</em> are also 0.</li><li>The transformation is monotonically increasing, i.e., the higher the input spendings, the higher the saturated output spendings.</li><li>The saturated values do not grow to infinity. Instead, they are upper bounded by some number, let us say 1.</li></ol>
+<p><strong>In short, we want something like this:</strong></p>
+<figure><img src="img/1-5I09TDswHmIJ76DlbaozAg.webp" alt="Image by the author." width="813" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>There are many ways to get functions like this. In the picture you see the function 1-exp(-0.7<em>x</em>), for example. So let us use this function template and generalize it to 1-exp(-<em>ax</em>) for some <em>a </em>&gt; 0. <em>a</em> is a hyperparameter that we can tune afterward because usually, we do not know the shape of the saturation function.</p>
+<blockquote><strong><em>Note:</em></strong><em> There are many more standard saturations functions, such as the </em><strong><em>Adbudg</em></strong><em> and </em><strong><em>Hill</em></strong><em> functions, but let us stick with the </em><strong><em>exponential</em></strong><em> function</em><strong><em> </em></strong><em>for simplicity.</em></blockquote>
+<p>A nice side-effect: We are able to output the saturation curves in the end, so we know if it makes sense to spend more money or if <em>the channel is saturated</em> already. From the picture above, investing more than eight seems useless.</p>
+<p>So, let’s code this. In fact, it is just this simple little class:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">ExponentialSaturation</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, a=<span class="hljs-number">1.</span></span>):
+        self.a = a
+        
+    <span class="hljs-keyword">def</span> <span class="hljs-title">transform</span>(<span class="hljs-params">self, X</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> - np.exp(-self.a*X)</code></pre></div>
+<p>However, we will add some sanity checks for the inputs to make it scikit-learn compliant. This bloats up the code a bit, but this price is comparatively low.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.base <span class="hljs-keyword">import</span> BaseEstimator, TransformerMixin
+<span class="hljs-keyword">from</span> sklearn.utils.validation <span class="hljs-keyword">import</span> check_is_fitted, check_array
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">ExponentialSaturation</span>(BaseEstimator, TransformerMixin):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, a=<span class="hljs-number">1.</span></span>):
+        self.a = a
+        
+    <span class="hljs-keyword">def</span> <span class="hljs-title">fit</span>(<span class="hljs-params">self, X, y=<span class="hljs-literal">None</span></span>):
+        X = check_array(X)
+        self._check_n_features(X, reset=<span class="hljs-literal">True</span>) <span class="hljs-comment"># from BaseEstimator</span>
+        <span class="hljs-keyword">return</span> self
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">transform</span>(<span class="hljs-params">self, X</span>):
+        check_is_fitted(self)
+        X = check_array(X)
+        self._check_n_features(X, reset=<span class="hljs-literal">False</span>) <span class="hljs-comment"># from BaseEstimator</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> - np.exp(-self.a*X)</code></pre></div>
+<p>It still needs improvement because we should also implement a check for <em>a</em> being larger than zero, but this is something you can easily do on your own. With the <code>ExponentialSaturation</code> transformer, we can do the following:</p>
+<figure><img src="img/1-hgHVvbOuRoQyMxW2mUNZww.webp" alt="Image by the author." width="452" height="319" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This one was not too bad, right? Let us now move on to the next effect.</p>
+<h3>Creating a Carryover Effect</h3>
+<p>This one is slightly more tricky. Let me use an example to show you what we want to achieve. We are given a series of spendings over time, such as</p>
+<blockquote>(16, 0, 0, 0, 0, 4, 8, 0, 0, 0),</blockquote>
+<p>meaning that we spent 16 in the first week, nothing from week 2 to 5, 4 in week 6, etc.</p>
+<p>We now want that spendings in one week to get partially carried over to the following weeks in an <strong>exponential</strong> fashion. This means: In week 1 there is a spend of 16. Then we carry over 50%, meaning</p>
+<ul><li>0.5 * 16 = 8 to week 2,</li><li>0.5² * 16 = 4 to week 3,</li><li>0.5³ * 16 = 2 to week 4,</li><li>…</li></ul>
+<p>This introduces two hyperparameters: the <strong>strength</strong> (how much gets carried over?) and the <strong>length</strong> (how long does it get carried over?) of the carryover effect. If we use a <strong>strength of 50%</strong> and a <strong>length of 2</strong>, the spending sequence from above becomes</p>
+<blockquote>(16, 8, 4, 0, 0, 4, 10, 5, 2, 0).</blockquote>
+<p>I believe that you can write some loops to implement this behavior; a nice and fast way is using convolutions, though. I will not explain it in detail, so just take the code as a present.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> scipy.signal <span class="hljs-keyword">import</span> convolve2d
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">ExponentialCarryover</span>(BaseEstimator, TransformerMixin):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, strength=<span class="hljs-number">0.5</span>, length=<span class="hljs-number">1</span></span>):
+        self.strength = strength
+        self.length = length
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">fit</span>(<span class="hljs-params">self, X, y=<span class="hljs-literal">None</span></span>):
+        X = check_array(X)
+        self._check_n_features(X, reset=<span class="hljs-literal">True</span>)
+        self.sliding_window_ = (
+            self.strength ** np.arange(self.length + <span class="hljs-number">1</span>)
+        ).reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
+        <span class="hljs-keyword">return</span> self
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">transform</span>(<span class="hljs-params">self, X: np.ndarray</span>):
+        check_is_fitted(self)
+        X = check_array(X)
+        self._check_n_features(X, reset=<span class="hljs-literal">False</span>)
+        convolution = convolve2d(X, self.sliding_window_)
+        <span class="hljs-keyword">if</span> self.length &gt; <span class="hljs-number">0</span>:
+            convolution = convolution[: -self.length]
+        <span class="hljs-keyword">return</span> convolution</code></pre></div>
+<p>You can see that the class takes the strength and length. During the fit, it creates a sliding window that gets used by the convolve2d function, doing magically just what we want. If you know convolutional layers from CNNs, this is exactly what happens here. Graphically, it does the following:</p>
+<figure><img src="img/1-8AEZKG-bjymGEHHa-k-YuQ.webp" alt="Image by the author." width="656" height="192" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<blockquote><strong><em>Note:</em></strong><em> There are many more ways to create a carryover as well. The decay does not have to be exponential. And maybe the peak of the advertising effect is not reached on the day the money was spent, but always the next week. You can express all of these variations by changing the sliding window accordingly.</em></blockquote>
+<p>Let us combine both saturation and carryover effects to create a more realistic marketing mix model.</p>
+<h2>The Final Model</h2>
+<p>We will use different saturations and carryovers for each channel. This makes sense because a TV ad usually sticks longer in your head than a banner you see online, for example. From a high-level perspective, the model will look like this:</p>
+<figure><img src="img/1-ZitGnL3nODgKcdM7xKPqug.webp" alt="Image by the author." width="875" height="486" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Note that the blue pipeline is just a function of the TV spendings, the orange one of radio spendings, and the purple one of banner spendings. We can efficiently implement this in scikit-learn using the <code>ColumnTransformer</code> and <code>Pipeline</code> classes. The <code>ColumnTransformer</code> allows us to use a different transformation for each ad channel while the <code>Pipeline</code> enables us to chain operations for a single channel. Take a second to understand the following snippet:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.compose <span class="hljs-keyword">import</span> ColumnTransformer
+<span class="hljs-keyword">from</span> sklearn.pipeline <span class="hljs-keyword">import</span> Pipeline
+<span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LinearRegression
+
+adstock = ColumnTransformer(
+    [
+     <span class="hljs-comment">#### TV block ####</span>
+     (<span class="hljs-string">&#x27;tv_pipe&#x27;</span>, Pipeline([
+                           (<span class="hljs-string">&#x27;carryover&#x27;</span>, ExponentialCarryover()),
+                           (<span class="hljs-string">&#x27;saturation&#x27;</span>, ExponentialSaturation())
+     ]), [<span class="hljs-string">&#x27;TV&#x27;</span>]),
+     (<span class="hljs-string">&#x27;radio_pipe&#x27;</span>, Pipeline([
+                           (<span class="hljs-string">&#x27;carryover&#x27;</span>, ExponentialCarryover()),
+                           (<span class="hljs-string">&#x27;saturation&#x27;</span>, ExponentialSaturation())
+     ]), [<span class="hljs-string">&#x27;Radio&#x27;</span>]),
+     (<span class="hljs-string">&#x27;banners_pipe&#x27;</span>, Pipeline([
+                           (<span class="hljs-string">&#x27;carryover&#x27;</span>, ExponentialCarryover()),
+                           (<span class="hljs-string">&#x27;saturation&#x27;</span>, ExponentialSaturation())
+     ]), [<span class="hljs-string">&#x27;Banners&#x27;</span>]),
+    ],
+    remainder=<span class="hljs-string">&#x27;passthrough&#x27;</span>
+)
+
+model = Pipeline([
+                  (<span class="hljs-string">&#x27;adstock&#x27;</span>, adstock),
+                  (<span class="hljs-string">&#x27;regression&#x27;</span>, LinearRegression())
+])</code></pre></div>
+<p>The most difficult part is the <code>ColumnTransformer</code>. Let me explain how you can read the marked <strong>TV block</strong>.<strong> </strong>It just says:</p>
+<blockquote>Apply the pipeline to the column ‘TV’ and name this part ‘tv_pipe’. The pipeline is just the adstock transformation.</blockquote>
+<p>Nothing more is going on there. And in the end, we use this big preprocessing step and add a simple <code>LinearRegression</code> to the end to have an actual regressor. So, let us <a href="https://github.com/Garve/datasets/blob/4576d323bf2b66c906d5130d686245ad205505cf/mmm.csv" rel="noopener"><strong>load the data</strong></a> again and do some training.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> cross_val_score, TimeSeriesSplit
+
+data = pd.read_csv(
+    <span class="hljs-string">&#x27;https://raw.githubusercontent.com/Garve/datasets/4576d323bf2b66c906d5130d686245ad205505cf/mmm.csv&#x27;</span>,
+    parse_dates=[<span class="hljs-string">&#x27;Date&#x27;</span>],
+    index_col=<span class="hljs-string">&#x27;Date&#x27;</span>
+)
+
+X = data.drop(columns=[<span class="hljs-string">&#x27;Sales&#x27;</span>])
+y = data[<span class="hljs-string">&#x27;Sales&#x27;</span>]
+
+model.fit(X, y)
+
+<span class="hljs-built_in">print</span>(cross_val_score(model, X, y, cv=TimeSeriesSplit()).mean())
+
+<span class="hljs-comment"># Output: ~0.55</span></code></pre></div>
+<blockquote><strong><em>Note:</em></strong><em> We do not use the standard </em>k<em>-fold cross-validation here because we are dealing with time series data. </em><code><em>TimeSeriesSplit</em></code><em> is a more reasonable thing to do, and you can read more about it </em><a href="https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split" rel="noopener"><em>here</em></a><em>.</em></blockquote>
+<p>It works! However, the model is still quite bad, with a cross-validated <em>r</em>² of about<strong> 0.55, </strong>while the old, simpler model had one of 0.72. This is because we used the default and hence non-optimal parameters for each channel, namely<em> a</em> = 1 for saturation, a carryover strength of 0.5, and a length of 2.</p>
+<p>So, let us tune all the adstock parameters!</p>
+<h3>Hyperparameter Tuning</h3>
+<p>I will use <a href="https://optuna.readthedocs.io/en/stable/" rel="noopener">Optuna</a>, an advanced library for optimization tasks. Among many other things, it offers a scikit-learn-compatible <code>OptunaSearchCV</code> class that you can see as a drop-in replacement of scikit-learn’s <code><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html" rel="noopener">GridSearchCV</a></code> and <code><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.RandomizedSearchCV.html" rel="noopener">RandomizedSearchCV</a></code> .</p>
+<p>In a nutshell, <code>OptunaSearchCV</code> is a much smarter version of <code>RandomizedSearchCV</code> . While <code>RandomizedSearchCV</code> walks around randomly only, <code>OptunaSearchCV</code> walks around randomly at first but then checks hyperparameter combinations that look most promising.</p>
+<p>Check out the code that is quite close to what you are used to writing in scikit-learn:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> optuna.integration <span class="hljs-keyword">import</span> OptunaSearchCV
+<span class="hljs-keyword">from</span> optuna.distributions <span class="hljs-keyword">import</span> FloatDistribution, IntDistribution
+
+tuned_model = OptunaSearchCV(
+    estimator=model,
+    param_distributions={
+        <span class="hljs-string">&#x27;adstock__tv_pipe__carryover__strength&#x27;</span>: FloatDistribution(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-string">&#x27;adstock__tv_pipe__carryover__length&#x27;</span>: IntDistribution(<span class="hljs-number">0</span>, <span class="hljs-number">6</span>),
+        <span class="hljs-string">&#x27;adstock__tv_pipe__saturation__a&#x27;</span>: FloatDistribution(<span class="hljs-number">0</span>, <span class="hljs-number">0.01</span>),
+        <span class="hljs-string">&#x27;adstock__radio_pipe__carryover__strength&#x27;</span>: FloatDistribution(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-string">&#x27;adstock__radio_pipe__carryover__length&#x27;</span>: IntDistribution(<span class="hljs-number">0</span>, <span class="hljs-number">6</span>),
+        <span class="hljs-string">&#x27;adstock__radio_pipe__saturation__a&#x27;</span>: FloatDistribution(<span class="hljs-number">0</span>, <span class="hljs-number">0.01</span>),
+        <span class="hljs-string">&#x27;adstock__banners_pipe__carryover__strength&#x27;</span>: FloatDistribution(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-string">&#x27;adstock__banners_pipe__carryover__length&#x27;</span>: IntDistribution(<span class="hljs-number">0</span>, <span class="hljs-number">6</span>),
+        <span class="hljs-string">&#x27;adstock__banners_pipe__saturation__a&#x27;</span>: FloatDistribution(<span class="hljs-number">0</span>, <span class="hljs-number">0.01</span>),
+    },
+    n_trials=<span class="hljs-number">1000</span>,
+    cv=TimeSeriesSplit(),
+    random_state=<span class="hljs-number">0</span>
+)</code></pre></div>
+<p>You tell Optuna to optimize <code>model</code> . It does so by using all parameters you specify in <code>param_distributions</code> . Because our model is quite nested, i.e., there are pipelines in a column transformer that itself is in a pipeline again, we have to specify precisely which hyperparameter we want to tune. This is done via strings such as <code>adstock__tv_pipe__carryover__strength</code> , where <strong>two underscores</strong> separate different levels of the complete model. You find the words <code>adstock</code> , <code>tv_pipe</code> , <code>carryover</code> all in the model specification, while <code>strength</code> is a parameter of the <code>ExponentialCarryover</code> transformer.</p>
+<p>Then, you find some distributions. <code>FloatDistribution(0, 1)</code> means that it should look for <strong>float</strong> parameters between 0 and 1. By the same logic, <code>IntDistribution(0, 6)</code> searches for <strong>integer</strong> values between 0 and 6 (not 5!). Thus we tell the model only to consider carryover length less or equal to six weeks, which is just a choice we make.</p>
+<p>We try <code>n_trials=1000</code> different combinations of parameters and evaluate using a <code>TimeSeriesSplit</code> again. Keep the results reproducible by setting <code>random_state=0</code> . <em>Done!</em> This should be enough to understand the code.</p>
+<h3>Performance Check</h3>
+<p>Let us check the performance using this optimized model named <code>tuned_model</code> . <strong>Be careful — this takes a long time. </strong>You can reduce the <code>n_trials</code> to 100 to get a worse solution much faster.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(cross_val_score(tuned_model, X, y, cv=TimeSeriesSplit()))
+
+<span class="hljs-comment"># Output: array([0.847353, 0.920507, 0.708728, 0.943805, 0.908159])</span></code></pre></div>
+<p><strong>Update: Currently, I get an error when executing the Optuna version. Probably the library changed a lot in the meantime. If you can’t get it to work, use this version instead of the Optuna one:</strong></p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> RandomizedSearchCV
+<span class="hljs-keyword">from</span> scipy.stats <span class="hljs-keyword">import</span> uniform, randint
+
+tuned_model = RandomizedSearchCV(
+    estimator=model,
+    param_distributions={
+        <span class="hljs-string">&#x27;adstock__tv_pipe__carryover__strength&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-string">&#x27;adstock__tv_pipe__carryover__length&#x27;</span>: randint(<span class="hljs-number">0</span>, <span class="hljs-number">6</span>),
+        <span class="hljs-string">&#x27;adstock__tv_pipe__saturation__a&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">0.01</span>),
+        <span class="hljs-string">&#x27;adstock__radio_pipe__carryover__strength&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-string">&#x27;adstock__radio_pipe__carryover__length&#x27;</span>: randint(<span class="hljs-number">0</span>, <span class="hljs-number">6</span>),
+        <span class="hljs-string">&#x27;adstock__radio_pipe__saturation__a&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">0.01</span>),
+        <span class="hljs-string">&#x27;adstock__banners_pipe__carryover__strength&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>),
+        <span class="hljs-string">&#x27;adstock__banners_pipe__carryover__length&#x27;</span>: randint(<span class="hljs-number">0</span>, <span class="hljs-number">6</span>),
+        <span class="hljs-string">&#x27;adstock__banners_pipe__saturation__a&#x27;</span>: uniform(<span class="hljs-number">0</span>, <span class="hljs-number">0.01</span>),
+    },
+    n_iter=<span class="hljs-number">1000</span>,
+    cv=TimeSeriesSplit(),
+    random_state=<span class="hljs-number">0</span>
+)</code></pre></div>
+<p>The mean cross-validated<em> r</em>² is <strong>0.87, </strong>which is a considerable improvement compared to the unoptimized model (0.55) and our old plain linear model from the last article (0.72). Let us now refit the model and see what it has learned.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>tuned_model.fit(X, y)</code></pre></div>
+<p>The optimal hyperparameters are the following:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(tuned_model.best_params_)
+<span class="hljs-built_in">print</span>(tuned_model.best_estimator_.named_steps[<span class="hljs-string">&#x27;regression&#x27;</span>].coef_)
+<span class="hljs-built_in">print</span>(tuned_model.best_estimator_.named_steps[<span class="hljs-string">&#x27;regression&#x27;</span>].intercept_)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># Hyperparameters = {</span>
+<span class="hljs-comment"># &#x27;adstock__tv_pipe__carryover__strength&#x27;: 0.5248878517291329</span>
+<span class="hljs-comment"># &#x27;adstock__tv_pipe__carryover__length&#x27;: 4</span>
+<span class="hljs-comment"># &#x27;adstock__tv_pipe__saturation__a&#x27;: 1.4649722346562529e-05</span>
+<span class="hljs-comment"># &#x27;adstock__radio_pipe__carryover__strength&#x27;: 0.45523455448406197</span>
+<span class="hljs-comment"># &#x27;adstock__radio_pipe__carryover__length&#x27;: 0</span>
+<span class="hljs-comment"># &#x27;adstock__radio_pipe__saturation__a&#x27;: 0.0001974038926379962</span>
+<span class="hljs-comment"># &#x27;adstock__banners_pipe__carryover__strength&#x27;: 0.3340342963936898</span>
+<span class="hljs-comment"># &#x27;adstock__banners_pipe__carryover__length&#x27;: 0</span>
+<span class="hljs-comment"># &#x27;adstock__banners_pipe__saturation__a&#x27;: 0.007256873558015173</span>
+<span class="hljs-comment"># }</span>
+<span class="hljs-comment">#</span>
+<span class="hljs-comment"># Coefficients = [27926.6810003   4114.46117033  2537.18883927]</span>
+<span class="hljs-comment"># Intercept = 5348.966158957056</span></code></pre></div>
+<h3>Using the Model for New Data</h3>
+<p>In case you want to create forecasts for a new spending table, you can proceed like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>X_new = pd.DataFrame({
+    <span class="hljs-string">&#x27;TV&#x27;</span>: [<span class="hljs-number">10000</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>],
+    <span class="hljs-string">&#x27;Radio&#x27;</span>: [<span class="hljs-number">0</span>, <span class="hljs-number">3000</span>, <span class="hljs-number">0</span>],
+    <span class="hljs-string">&#x27;Banners&#x27;</span>: [<span class="hljs-number">1000</span>, <span class="hljs-number">1000</span>, <span class="hljs-number">1000</span>]
+})
+
+tuned_model.predict(X_new)</code></pre></div>
+<p>Note that the <strong>prediction always starts out with an adstock of zero</strong>, i.e. the model does not know about any carryovers from the past unless you put it into your prediction data frame. For example, if you want to know the sales in week <em>w</em>, and you feed the model only the spendings of week <em>w</em>, it will not consider carryovers from the weeks <em>w</em>-1, <em>w</em>-2, … before. <strong>You have to include the weeks before as well if you want the model to build up an adstock</strong>, even if you are only interested in the prediction for the last observation.</p>
+<p>You can even extend the training data with more features that are not spendings, so-called <em>control variables</em>. If you do not specify any preprocessing in the <code>ColumnTransformer</code> object, the raw values will directly get passed to the <code>LinearRegression</code> and be considered for training and predictions.</p>
+<h2>Interpreting the Model</h2>
+<p>Using the data from above, we can create some pretty pictures that help us get insights from the model.</p>
+<h3>Saturation Effects</h3>
+<p>If we plug in the values for the saturation transformers, we get the following:</p>
+<figure><img src="img/1-DDLH8iaJ7mYHqXAhfAotyw.webp" alt="Image by the author." width="1011" height="381" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<ul><li>We can see that the model thinks that the channel TV is still quite <em>undersaturated — </em>spending more here might benefit sales. Note that our maximum TV spending was about 15000.</li><li>Radio looks more saturated, but increasing the spendings here still seems reasonable. The maximum spending in this channel was about 7700.</li><li>The banners look <em>oversaturated</em>. The maximum spending here was about 2500, with a function value of nearly 1 already. Higher spendings do not seem to accomplish much.</li></ul>
+<h3>Carryover Effects</h3>
+<p>If we plug in the values for the carryover transformers, we get the following:</p>
+<figure><img src="img/1-7iIWN2Tb2BG3FJqmW6iKmw.webp" alt="Image by the author." width="1019" height="381" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>It seems that TV advertisings still affect sales four weeks later after the initial spending. This is much longer than the effect of radio and web banner spendings that quickly wears off in the same week.</p>
+<h3>Channel Contributions</h3>
+<p>As in the last article, we can calculate the contributions of each channel to the sales for each day. The code is slightly more complex than before because the model got more complicated as well. Anyway, here is a working version:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>adstock_data = pd.DataFrame(
+    tuned_model.best_estimator_.named_steps[<span class="hljs-string">&#x27;adstock&#x27;</span>].transform(X),
+    columns=X.columns,
+    index=X.index
+)
+
+weights = pd.Series(
+    tuned_model.best_estimator_.named_steps[<span class="hljs-string">&#x27;regression&#x27;</span>].coef_,
+    index=X.columns
+)
+
+base = tuned_model.best_estimator_.named_steps[<span class="hljs-string">&#x27;regression&#x27;</span>].intercept_
+
+unadj_contributions = adstock_data.mul(weights).assign(Base=base)
+adj_contributions = (unadj_contributions
+                     .div(unadj_contributions.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">1</span>), axis=<span class="hljs-number">0</span>)
+                     .mul(y, axis=<span class="hljs-number">0</span>)
+                    )
+
+ax = (adj_contributions[[<span class="hljs-string">&#x27;Base&#x27;</span>, <span class="hljs-string">&#x27;Banners&#x27;</span>, <span class="hljs-string">&#x27;Radio&#x27;</span>, <span class="hljs-string">&#x27;TV&#x27;</span>]]
+      .plot.area(
+          figsize=(<span class="hljs-number">16</span>, <span class="hljs-number">10</span>),
+          linewidth=<span class="hljs-number">1</span>,
+          title=<span class="hljs-string">&#x27;Predicted Sales and Breakdown&#x27;</span>,
+          ylabel=<span class="hljs-string">&#x27;Sales&#x27;</span>,
+          xlabel=<span class="hljs-string">&#x27;Date&#x27;</span>
+      )
+     )
+    
+handles, labels = ax.get_legend_handles_labels()
+ax.legend(
+    handles[::-<span class="hljs-number">1</span>], labels[::-<span class="hljs-number">1</span>],
+    title=<span class="hljs-string">&#x27;Channels&#x27;</span>, loc=<span class="hljs-string">&quot;center left&quot;</span>,
+    bbox_to_anchor=(<span class="hljs-number">1.01</span>, <span class="hljs-number">0.5</span>)
+)</code></pre></div>
+<p>The output:</p>
+<figure><img src="img/1-P8GhRUvumytu1op-hQ2rng.webp" alt="Image by the author." width="1211" height="674" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Compared to the old picture, the baseline is not so wiggly anymore because the model can explain the sales better with the given channel spendings. Here is the <strong>old</strong> one:</p>
+<figure><img src="img/0-jqL9gs9e3sVHZJtw.webp" alt="The old model. Image by the author." width="1211" height="674" loading="lazy"><figcaption>The <strong>old</strong> model. Image by the author.</figcaption></figure>
+<h2><strong>Summary and Outlook</strong></h2>
+<p>In this article, we have taken our old and simple linear model and improved it by not relying on the raw channel spendings but on adstocks. The adstocks are transformed spendings that reflect the real world more realistically by introducing saturation and carryover effects.</p>
+<p>We even did a concise implementation of both concepts that can be used within the scikit-learn ecosystem in a plug-and-play manner.</p>
+<p>The last thing we did was tune the model and then take a look at what it has learned. We got some interesting insights in the form of pictures that people can easily understand, making this model both accurate and interpretable.</p>
+<p><strong>However, there are still some loose ends:</strong></p>
+<ol><li>We have talked about optimizing spendings and how this was not possible with the old model. Well, with the new one it is, but I will not go into detail here. In short, treat our <code>tuned_model</code> as a black-box function and optimize it with a program of your choice, for example, <strong>Optuna</strong> or <strong>scipy.optimize.minimize</strong>. Add some budget constraints to the optimization, such as the sum of spendings should be less than 1,000,000.</li><li>Feeding <strong>non-spending</strong> data into the model might improve it even more. Take the <strong>day of the week</strong>, the <strong>month</strong>, or the <strong>price of the product </strong>we want to sell, for example. Especially the price is an essential driver for sales: A regular iPhone offered for 10000 € would not generate many sales, while one for 100 € would be out of stock in a blink of an eye. Time features like the month can be interesting for seasonal products like fans or hot chocolate. Or special days like Christmas. Gather your thoughts, and make sure to add everything that can influence the sales!</li></ol>
+<h2>References</h2>
+<p>[1] S. Broadbent, One way TV advertisements work (1979). <em>Journal of the Market Research Society</em>, <em>21</em>(3), pp.139–166.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/an-upgraded-marketing-mix-modeling-in-python-5ebb3bddc1b6">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Linear Programming – Robert Kübler</title>
+  <meta name="description" content="Recognize linear program problems and solve them in Python with CVXPY" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/introduction-to-linear-programming-b6647d20d5f6" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Introduction to Linear Programming" />
+  <meta property="og:description" content="Recognize linear program problems and solve them in Python with CVXPY" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/introduction-to-linear-programming/" />
+  <meta property="article:published_time" content="2021-06-10" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Introduction to Linear Programming</h1>
+      <p class="lead">Recognize linear program problems and solve them in Python with CVXPY</p>
+      <p class="meta"><time datetime="2021-06-10">June 10, 2021</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Linear Programming</span><span class="tag tag--on-brand">Algorithms</span><span class="tag tag--on-brand">Python</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-uJ8czSiS3nwAa_07.webp" alt="Photo by Karoline Stk on Unsplash" width="4928" height="3264" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@kstock?utm_source=medium&amp;utm_medium=referral" rel="noopener">Karoline Stk</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>Motivation</h2>
+<p>Imagine that, for whatever reason, you want to do a diet consisting of apples and strawberries only. You don’t really favor one fruit over the other, but you want to make sure that you…</p>
+<ol><li>get enough vitamin C and</li><li>get enough calories.</li></ol>
+<p>In addition to having a different amount of vitamin C and calories, apples and strawberries also come with a different price tag. So it’s natural to ask for the <strong>cheapest</strong> diet that fulfills both of your <em>constraints</em>.</p>
+<h2>Numerical example</h2>
+<p>Let’s say that you want to consume at least <strong>300 mg of vitamin C</strong> (which is way too much, but it makes the problem nicer) each day, as well as at least <strong>2000 calories</strong>. The fruit data looks like this:</p>
+<figure><img src="img/1-nAphSye8N5qpMDunP8_oaQ.webp" alt="Image by the author." width="523" height="491" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>How can you find the optimal combination of apples and strawberries now? It is always good to start with variables: We denote the mass of apples you consume each day as <em>A</em>, and the mass of strawberries as <em>S </em>(both in 100 g units)<em>. </em>Since <em>A</em> and <em>S</em> are quantities, <strong>they should both be greater or equal to zero</strong>.</p>
+<p>With these definitions, we can write the costs in terms of <em>A</em>, <em>S</em>, and the prices: <strong><em>c</em> = 0.3*<em>A</em> + 0.4*<em>S</em></strong>. <em>c</em> should be minimized, but this is easy so far: <em>Don’t eat anything, spend 0€. </em>However, we did not incorporate our nutrition constraints at the moment. They are <strong>4.6*<em>A</em> + 58.8*<em>S</em> ≥ 300</strong> and <strong>52*<em>A</em> + 33*<em>S</em> ≥ 2000</strong>. The diet <em>A </em>= 0, <em>S </em>= 0 violates these constraints and is hence not a solution.</p>
+<blockquote>The problem above is a simple case of a <em>linear program</em> with two variables and four constraints which can be solved via <em>linear programming</em>.</blockquote>
+<p>In a leaner notation, we have to solve the following problem:</p>
+<figure><img src="img/1-k2h3fDemqjntoIUuhIoAIw.webp" alt="Image by the author." width="1270" height="570" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You can find an exact definition <a href="https://en.wikipedia.org/wiki/Linear_programming" rel="noopener">on Wikipedia</a>.</p>
+<blockquote>Note: <em>It is called a linear program because the minimization term is linear, </em><strong><em>not</em></strong><em> because the constraints are linear.</em></blockquote>
+<p>There are several ways to tackle this problem. To get some intuition, we will first go through a graphical solution method. This is only possible because we only have two variables that we can draw on a plane. In higher dimensions, we need to employ different algorithms to get to a solution.</p>
+<h2>Graphical Solution</h2>
+<p>We are able to draw the constraints that we have. For example, the constraint 4.6*<em>A</em> + 58.8*<em>S</em> ≥ 300<strong> </strong>can be visualized as follows:</p>
+<figure><img src="img/1-gAyAInA1A8G52FJdcj4s1w.webp" alt="Image by the author." width="814" height="526" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The bold orange line is just the equation 4.6*<em>A</em> + 58.8*<em>S</em> = 300. Since we have the greater equal sign, not only the points on the line but also each point above the line respects this constraint as well.</p>
+<p>Let us add the calories constraint as well:</p>
+<figure><img src="img/1-Z_GfMsm7Mr03k8J2Obumdw.webp" alt="Image by the author." width="813" height="525" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Also, we have the constraints that <em>A</em> and <em>S</em> should be positive, but that’s how I restricted the plot anyway. This means that the solution that we search for <strong>has to be somewhere in the top right region</strong> with the crosshatch pattern because only these points respect all the constraints. We call this region the <em>feasible region</em>.</p>
+<p>Ok, we know <strong>where</strong> to look now, but what was the goal again? <strong>Minimizing 0.3*<em>A</em> + 0.4*<em>S</em>!</strong></p>
+<p>We can now blindly plug in some values from the feasible region but as there is an infinite amount of points we can’t expect to get the correct solution. For example, <em>A </em>= 60, <em>S </em>= 3 is a candidate. The costs for this diet are 0.3*60 + 0.4*3 = 19.2 € and it consists of <strong>6 kg of apples and 300 g strawberries</strong>.</p>
+<blockquote>6 kg of apples a day keeps every doctor forever away.</blockquote>
+<figure><img src="img/1-Qb3UDyXa35Zxt8U68G-WFQ.webp" alt="Image by the author." width="814" height="526" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Can you think of a better candidate? To minimize the costs, small values of <em>A</em> and <em>S</em> are favorable, so how we move from the ✖ to the bottom and left?</p>
+<figure><img src="img/1-hDbGbo6mwXFWcVFfamlqgA.webp" alt="Image by the author." width="814" height="526" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Let’s plug it in, the point is around <em>A </em>= 37, <em>S </em>= 2.2. The costs of this diet are 0.3*37 + 0.4*2.2 ≈ 12 €, which is about 7 € cheaper than the first diet! And as a nice side effect, we only have to eat 3.7 kg of apples a day. May this be the best solution?</p>
+<p>Well, yes! There is some nice theory now that says the following:</p>
+<blockquote>The optimal solution is always in a corner of the feasible region.</blockquote>
+<p>Let us check the other corner at around <em>A </em>≈ 65, <em>S </em>= 0. The costs here are around 0.3*65 = 19.5 €, again higher than the costs of the other corner. <strong>Thus, we have found the optimal solution graphically. </strong>And it wasn’t even that difficult.</p>
+<h2>Using CVXPY to solve the problem</h2>
+<p>As I said before, we could solve it because we have two variables. In higher dimensions, we cannot draw some lines and check out corners. In these cases, we need to rely on algorithms that solve these kinds of problems. Some of them being the <a href="https://en.wikipedia.org/wiki/Linear_programming#Simplex_algorithm_of_Dantzig" rel="noopener">simplex algorithm of Dantzig</a> or the family of <a href="https://en.wikipedia.org/wiki/Linear_programming#Interior_point" rel="noopener">interior point methods</a>, which I won’t describe here. Instead, let us use the Python library <a href="https://www.cvxpy.org/" rel="noopener"><strong>CVXPY</strong></a> to do the heavy lifting.</p>
+<p>After a <code>pip install cvxpy</code> you can solve the diet problem above with the following few lines:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> cvxpy <span class="hljs-keyword">as</span> cp
+
+A = cp.Variable()
+S = cp.Variable()
+
+objective = cp.Minimize(<span class="hljs-number">0.3</span>*A + <span class="hljs-number">0.4</span>*S)
+
+constraints = [
+    <span class="hljs-number">4.6</span>*A + <span class="hljs-number">58.8</span>*S &gt;= <span class="hljs-number">300</span>,
+    <span class="hljs-number">52</span>*A + <span class="hljs-number">33</span>*S &gt;= <span class="hljs-number">2000</span>,
+    A &gt;= <span class="hljs-number">0</span>,
+    S &gt;= <span class="hljs-number">0</span>
+]
+
+linear_program = cp.Problem(objective, constraints)
+
+result = linear_program.solve()
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;A = <span class="hljs-subst">{A.value:<span class="hljs-number">.2</span>f}</span>, S = <span class="hljs-subst">{S.value:<span class="hljs-number">.2</span>f}</span>, costs = <span class="hljs-subst">{result:<span class="hljs-number">.2</span>f}</span>&#x27;</span>)</code></pre></div>
+<p>This short program outputs <em>A</em> = 37.06, <em>S</em> = 2.20, costs = 12.00, which confirms that our graphical solution was indeed correct!</p>
+<p>And just look how beautiful the interface of the CVXPY library is. It can’t get much leaner than that. You tell it to minimize and give it the formula, you provide a simple list of constraints that you can write easily and you create a problem instance, which you then solve. You can clearly see all of the formulas we have used before already.</p>
+<p>There are other great packages as well, another famous one being <a href="https://coin-or.github.io/pulp/" rel="noopener">PuLP</a>. However, I think that the CVXPY syntax is still the best in town.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have seen that linear programs are not a special style of computer programs, but rather an optimization problem. We formulated a simple toy problem and solved it using two different approaches.</p>
+<ol><li>The graphical method that only works with at most two variables, but is simple to understand and apply manually.</li><li>Advanced algorithms that are hidden within awesome high-level linear program libraries such as CVXPY.</li></ol>
+<p>CVXPY can even solve more general problems than linear programming, for example, <a href="https://en.wikipedia.org/wiki/Quadratic_programming" rel="noopener">quadratic programming</a> where the minimization formula is quadratic. It can also solve linear programs with certain constraints that make the solution much harder, such as that the variables have to be <strong>integers</strong>, or only <strong>0/1</strong>. These problems are even <a href="https://en.wikipedia.org/wiki/NP-completeness" rel="noopener">NP-complete</a>, which usually means that solving large instances becomes infeasible. But <a href="https://www.cvxpy.org/" rel="noopener">CVXPY</a> tries its best anyway.</p>
+<p>As a final note, there are more interesting linear programs than the one we covered, of course. For example, check out the <a href="https://en.wikipedia.org/wiki/Stigler_diet" rel="noopener">Stigler diet</a> which is a similar problem, but with much more food and nutrients. Anyway, you are able to spot linear programs now and can act accordingly to solve them!</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/introduction-to-linear-programming-b6647d20d5f6">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

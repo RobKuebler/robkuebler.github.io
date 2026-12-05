@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Improvement Heuristics for the Traveling Salesman Problem in Python – Robert Kübler</title>
+  <meta name="description" content="Do not take the first best tour your heuristic algorithm spits out. Locally improve it!" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/improvement-heuristics-for-the-traveling-salesman-problem-in-python-d89c07f218b2" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Improvement Heuristics for the Traveling Salesman Problem in Python" />
+  <meta property="og:description" content="Do not take the first best tour your heuristic algorithm spits out. Locally improve it!" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/improvement-heuristics-for-the-traveling-salesman-problem-in-python/" />
+  <meta property="article:published_time" content="2023-11-03" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Improvement Heuristics for the Traveling Salesman Problem in Python</h1>
+      <p class="lead">Do not take the first best tour your heuristic algorithm spits out. Locally improve it!</p>
+      <p class="meta"><time datetime="2023-11-03">November 3, 2023</time> · 4 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Algorithms</span><span class="tag tag--on-brand">Traveling Salesman</span><span class="tag tag--on-brand">Heuristics</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-rbo4aDI1HjpsKeSx.webp" alt="Photo by Pietro De Grandi on Unsplash" width="5979" height="3986" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@peter_mc_greats?utm_source=medium&amp;utm_medium=referral" rel="noopener">Pietro De Grandi</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>Recap</h2>
+<p>I defined the Traveling Salesman Problem (TSP) in earlier articles, such as this one:</p>
+<p><a href="https://medium.com/all-about-algorithms/simple-heuristics-for-the-traveling-salesman-problem-in-python-995d491c5521" rel="noopener">Simple Heuristics for the Traveling Salesman Problem in Python</a></p>
+<p>In short: There are <em>n</em> cities (or other interesting locations) on a map. Solving the TSP means finding the shortest tour through all of these cities, and then returning to the start city again. Each city should only be visited once, except for the starting city.</p>
+<figure><img src="img/1-O43V5eXsApqI21OKkJeCrA.webp" alt="A tour starting in San Francisco, then going to Los Angeles, Sedona, the Grand Canyon, Las Vegas, and Death Valley, and back to San Francisco. Image by the author." width="1168" height="541" loading="lazy"><figcaption>A tour starting in San Francisco, then going to Los Angeles, Sedona, the Grand Canyon, Las Vegas, and Death Valley, and back to San Francisco. Image by the author.</figcaption></figure>
+<h2>Improvement Heuristics</h2>
+<p>In my other article, I showed you how to come up with initial solutions using so-called <strong>constructive heuristics</strong>. You start with nothing but <em>n</em> cities, and the output is an approximate solution for the TSP.</p>
+<p>Now, we try to improve an approximate solution using a second set of heuristics, called <strong>improvement heuristics</strong>. Here, the idea is to take the existing tour and improve it by making small changes.</p>
+<p>Let us look at some examples.</p>
+<h3>Swap heuristic</h3>
+<p>Let us assume that we have a tour consisting of 5 cities, that we got from some other algorithm, let’s say 1–2–4–5–3–1. The easiest thing to do is to take two cities (except for the starting city 1) and swap their position in this tour. For example, swapping 4 and 3 would give us the tour 1–2–3–5–4–1. We can then check if this is better than before. If yes, keep this new improved tour and repeat this procedure until you cannot improve it anymore.</p>
+<p>This approach is a special form of <a href="https://en.wikipedia.org/wiki/Hill_climbing" rel="noopener">hill climbing</a>. From a starting point, you try to make a small step in some direction that improves the result. Then you iterate until no direction yields a better result than what you already have. If you cannot proceed anymore, you have reached a local optimum (and if you are lucky, even a global one).</p>
+<p>To write the algorithm down, let us first define a toy problem and the corresponding distance matrix, i.e. the distance between each pair of cities.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> math
+<span class="hljs-keyword">import</span> random
+
+random.seed(<span class="hljs-number">123</span>)
+
+cities = [(random.random(), random.random()) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">30</span>)]
+
+distance_matrix = [
+    [
+        math.sqrt((start_city[<span class="hljs-number">0</span>] - end_city[<span class="hljs-number">0</span>])**<span class="hljs-number">2</span> + (start_city[<span class="hljs-number">1</span>] - end_city[<span class="hljs-number">1</span>])**<span class="hljs-number">2</span>)
+        <span class="hljs-keyword">for</span> end_city <span class="hljs-keyword">in</span> cities
+    ]
+    <span class="hljs-keyword">for</span> start_city <span class="hljs-keyword">in</span> cities
+]</code></pre></div>
+<p>Let us also assume that we have an initial tour already, as output from the algorithms in my other article.</p>
+<figure><img src="img/1-482znPdo5OzINNUQW8QA2g.webp" alt="Initial solution. Image by the author." width="576" height="439" loading="lazy"><figcaption>Initial solution. Image by the author.</figcaption></figure>
+<p>This was the best result from the greedy insertion heuristic. This initial tour result is given as a dictionary <code>{"tour": [0, 28, ..., 7, 4], "length": 4.95...}</code> .</p>
+<p>Let us improve this result by swapping some edges of the tour. The code to do this is the following:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-comment"># used for updating the length when swapping cities</span>
+<span class="hljs-comment"># this allows us to recompute the length in O(1) instead of O(n)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title">compute_costs_around_some_cities</span>(<span class="hljs-params">distance_matrix, tour, indices</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>((distance_matrix[tour[index-<span class="hljs-number">1</span>]][tour[index]] + distance_matrix[tour[index]][tour[index+<span class="hljs-number">1</span>]] <span class="hljs-keyword">for</span> index <span class="hljs-keyword">in</span> indices))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">swap_step</span>(<span class="hljs-params">distance_matrix, initial_result</span>):
+    best_result = initial_result
+    <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(initial_result[<span class="hljs-string">&quot;tour&quot;</span>])-<span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, j):
+            new_tour = initial_result[<span class="hljs-string">&quot;tour&quot;</span>].copy()
+            
+            <span class="hljs-comment"># by swapping cities, four edges of the tour get destroyed, calculate their lengths</span>
+            lost_length = compute_costs_around_some_cities(distance_matrix, new_tour, (i, j))
+            
+            <span class="hljs-comment"># swap the cities</span>
+            new_tour[i], new_tour[j] = new_tour[j], new_tour[i]
+            
+            <span class="hljs-comment"># by swapping cities, four edges of the tour get created, calculate their lengths</span>
+            added_length = compute_costs_around_some_cities(distance_matrix, new_tour, (i, j))
+            
+            <span class="hljs-comment"># like this, the length can be computed in constant time instead of O(n)</span>
+            new_length = initial_result[<span class="hljs-string">&quot;length&quot;</span>] - lost_length + added_length
+            
+            new_result = {
+                <span class="hljs-string">&quot;tour&quot;</span>: new_tour,
+                <span class="hljs-string">&quot;length&quot;</span>: new_length
+            }
+            
+            <span class="hljs-keyword">if</span> new_result[<span class="hljs-string">&quot;length&quot;</span>] &lt; best_result[<span class="hljs-string">&quot;length&quot;</span>]:
+                best_result = new_result
+                
+    <span class="hljs-keyword">return</span> best_result</code></pre></div>
+<p>Note that this only does a single step. It tries to create a better tour from the given tour. But maybe we can repeat this procedure as long as possible, or at least until we do not want to wait anymore.</p>
+<p>Here is a generic function that does just this.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">hill_climb</span>(<span class="hljs-params">distance_matrix, initial_result, step_function, max_iter</span>):
+    best_result = initial_result
+    counter = <span class="hljs-number">0</span>
+    
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+        new_result = step_function(distance_matrix, best_result)
+        counter += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> new_result[<span class="hljs-string">&quot;length&quot;</span>] &lt; best_result[<span class="hljs-string">&quot;length&quot;</span>] <span class="hljs-keyword">and</span> counter &lt;= max_iter:
+            best_result = new_result
+        <span class="hljs-keyword">else</span>:
+            <span class="hljs-keyword">return</span> best_result</code></pre></div>
+<p>We can now call</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>improved_result = hill_climb(distance_matrix, result, swap_step, max_iter=<span class="hljs-number">100</span>)</code></pre></div>
+<p>and receive an optimized tour:</p>
+<figure><img src="img/1-0VOObQAE1YZC18n5p2K_ig.webp" alt="Optimized solution. Image by the author." width="576" height="439" loading="lazy"><figcaption>Optimized solution. Image by the author.</figcaption></figure>
+<p>It changed the tour two times, one time it switched the cities 18 and 9, and in the second step the cities 1 and 7.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>[<span class="hljs-number">0</span>, <span class="hljs-number">28</span>, <span class="hljs-number">12</span>, <span class="hljs-number">11</span>, <span class="hljs-number">15</span>, <span class="hljs-number">17</span>, <span class="hljs-number">21</span>, <span class="hljs-number">25</span>, <span class="hljs-number">14</span>, <span class="hljs-number">19</span>, <span class="hljs-number">20</span>, <span class="hljs-number">22</span>, <span class="hljs-number">16</span>, <span class="hljs-number">18</span>, <span class="hljs-number">9</span>, <span class="hljs-number">27</span>, <span class="hljs-number">5</span>, <span class="hljs-number">3</span>, <span class="hljs-number">29</span>, <span class="hljs-number">13</span>, <span class="hljs-number">24</span>, <span class="hljs-number">4</span>, <span class="hljs-number">10</span>, <span class="hljs-number">2</span>, <span class="hljs-number">26</span>, <span class="hljs-number">8</span>, <span class="hljs-number">1</span>, <span class="hljs-number">7</span>, <span class="hljs-number">23</span>, <span class="hljs-number">6</span>, <span class="hljs-number">0</span>]
+[<span class="hljs-number">0</span>, <span class="hljs-number">28</span>, <span class="hljs-number">12</span>, <span class="hljs-number">11</span>, <span class="hljs-number">15</span>, <span class="hljs-number">17</span>, <span class="hljs-number">21</span>, <span class="hljs-number">25</span>, <span class="hljs-number">14</span>, <span class="hljs-number">19</span>, <span class="hljs-number">20</span>, <span class="hljs-number">22</span>, <span class="hljs-number">16</span>, <span class="hljs-number">9</span>, <span class="hljs-number">18</span>, <span class="hljs-number">27</span>, <span class="hljs-number">5</span>, <span class="hljs-number">3</span>, <span class="hljs-number">29</span>, <span class="hljs-number">13</span>, <span class="hljs-number">24</span>, <span class="hljs-number">4</span>, <span class="hljs-number">10</span>, <span class="hljs-number">2</span>, <span class="hljs-number">26</span>, <span class="hljs-number">8</span>, <span class="hljs-number">1</span>, <span class="hljs-number">7</span>, <span class="hljs-number">23</span>, <span class="hljs-number">6</span>, <span class="hljs-number">0</span>]
+[<span class="hljs-number">0</span>, <span class="hljs-number">28</span>, <span class="hljs-number">12</span>, <span class="hljs-number">11</span>, <span class="hljs-number">15</span>, <span class="hljs-number">17</span>, <span class="hljs-number">21</span>, <span class="hljs-number">25</span>, <span class="hljs-number">14</span>, <span class="hljs-number">19</span>, <span class="hljs-number">20</span>, <span class="hljs-number">22</span>, <span class="hljs-number">16</span>, <span class="hljs-number">9</span>, <span class="hljs-number">18</span>, <span class="hljs-number">27</span>, <span class="hljs-number">5</span>, <span class="hljs-number">3</span>, <span class="hljs-number">29</span>, <span class="hljs-number">13</span>, <span class="hljs-number">24</span>, <span class="hljs-number">4</span>, <span class="hljs-number">10</span>, <span class="hljs-number">2</span>, <span class="hljs-number">26</span>, <span class="hljs-number">8</span>, <span class="hljs-number">7</span>, <span class="hljs-number">1</span>, <span class="hljs-number">23</span>, <span class="hljs-number">6</span>, <span class="hljs-number">0</span>]</code></pre></div>
+<figure><img src="img/1-LPZIZilPWn2WoLtWTNPqcQ.webp" alt="The incremental changes. Image by the author." width="640" height="480" loading="lazy"><figcaption>The incremental changes. Image by the author.</figcaption></figure>
+<p>Let us now check out a second simple heuristic, which can be used to produce better tours.</p>
+<h3>Two-opt heuristic</h3>
+<p>This one is kind of similar to the swap heuristic, but instead of just swapping two cities, <strong>the order of the cities between the two cities is reversed</strong>.</p>
+<p>As an example, if you start with 1–<strong>2</strong>–4–5–<strong>3</strong>–1, then a two-opt step could be 1–<strong>3</strong>–5–4–<strong>2</strong>–1. 2 and 3 were swapped, but also the path 4–5 in the middle was reversed.</p>
+<p>The strength of this heuristic is that it can <em>untangle </em>the tour: if the path crosses itself, very often this heuristic can do something about it, like here:</p>
+<figure><img src="img/1-4dLUGEsV5MuMot5itbi9Fg.webp" alt="Starting with the nearest city heuristic, which has 3 locations where the path crosses itself. The two-opt heuristic untangles this. Image by the author." width="640" height="480" loading="lazy"><figcaption>Starting with the nearest city heuristic, which has 3 locations where the path crosses itself. The two-opt heuristic untangles this. Image by the author.</figcaption></figure>
+<p>You can implement it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">two_opt_step</span>(<span class="hljs-params">distance_matrix, initial_result</span>):
+    best_result = initial_result
+    <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(initial_result[<span class="hljs-string">&quot;tour&quot;</span>])-<span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, j-<span class="hljs-number">1</span>):
+            start = initial_result[<span class="hljs-string">&quot;tour&quot;</span>][:i]
+            middle = initial_result[<span class="hljs-string">&quot;tour&quot;</span>][i:j]
+            end = initial_result[<span class="hljs-string">&quot;tour&quot;</span>][j:]
+            new_result = {
+                <span class="hljs-string">&quot;tour&quot;</span>: start + <span class="hljs-built_in">list</span>(<span class="hljs-built_in">reversed</span>(middle)) + end,
+                <span class="hljs-string">&quot;length&quot;</span>: initial_result[<span class="hljs-string">&quot;length&quot;</span>] \
+                    - distance_matrix[start[-<span class="hljs-number">1</span>]][middle[<span class="hljs-number">0</span>]] \
+                    - distance_matrix[middle[-<span class="hljs-number">1</span>]][end[<span class="hljs-number">0</span>]] \
+                    <span class="hljs-comment"># - sum((distance_matrix[middle[k]][middle[k+1]] for k in range(len(middle)-1))) \</span>
+                    + distance_matrix[start[-<span class="hljs-number">1</span>]][middle[-<span class="hljs-number">1</span>]] \
+                    + distance_matrix[middle[<span class="hljs-number">0</span>]][end[<span class="hljs-number">0</span>]] \
+                    <span class="hljs-comment"># + sum((distance_matrix[middle[k+1]][middle[k]] for k in range(len(middle)-1)))</span>
+            }
+            
+            <span class="hljs-keyword">if</span> new_result[<span class="hljs-string">&quot;length&quot;</span>] &lt; best_result[<span class="hljs-string">&quot;length&quot;</span>]:
+                best_result = new_result
+                
+    <span class="hljs-keyword">return</span> best_result</code></pre></div>
+<p><strong>Note: </strong>I commented out two lines. These lines are necessary if your distance matrix is not symmetric, i.e., there might be a case where going from city <em>i</em> to city <em>j</em> has a different cost than going from <em>j</em> to <em>i. </em>This might be sensible to model if in one direction you have to go uphill, while in the other, you go downhill. However, if it is symmetric, as in our example, you can omit these two lines, which speeds up the computation.</p>
+<p>Using the nearest city heuristic (with a starting city of 0) and then applying two-opt, you end up with the following tour:</p>
+<figure><img src="img/1-4Rot0tmb_18jOAApvp5cwA.webp" alt="The best tour so far. Image by the author." width="576" height="439" loading="lazy"><figcaption>The best tour so far. Image by the author.</figcaption></figure>
+<p>We can also check out what happens when we start with a messy tour.</p>
+<figure><img src="img/1-p9Ab3D6X42DM85_r3zBLmg.webp" alt="Starting badly. But it is going well from there. Image by the author." width="640" height="480" loading="lazy"><figcaption>Starting badly. But it is going well from there. Image by the author.</figcaption></figure>
+<p>Hypnotizing. Even with a very bad start, this heuristic can come up with something good. The swap heuristic is not as good at untangling.</p>
+<figure><img src="img/1-H3FAJiootaH2SubByeljhg.webp" alt="Starting badly. Still not very good in the end. Image by the author." width="640" height="480" loading="lazy"><figcaption>Starting badly. Still not very good in the end. Image by the author.</figcaption></figure>
+<h2>Conclusion</h2>
+<p>In this article, I have shown you how you can use improvement heuristics to improve existing tours. Tours that you obtained using other heuristics potentially. In a sense, you can use the two types of metrics orthogonally, leading to a two-stage meta-algorithm:</p>
+<ol><li>Start with a constructive heuristic.</li><li>Improve the result with an improvement heuristic.</li></ol>
+<p>That said, there are many more, also better improvement heuristics than the ones I introduced here. For example, there is also a <a href="https://en.wikipedia.org/wiki/3-opt" rel="noopener">three-opt heuristic</a>. And the so-called <a href="https://en.wikipedia.org/wiki/Lin%E2%80%93Kernighan_heuristic" rel="noopener">Lin–Kernighan heuristic</a>, a generalization of two-opt and three-opt.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/improvement-heuristics-for-the-traveling-salesman-problem-in-python-d89c07f218b2">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

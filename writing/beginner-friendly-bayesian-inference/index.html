@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beginner-friendly Bayesian Inference – Robert Kübler</title>
+  <meta name="description" content="Let’s do Bayesian inference hands-on with a classical coin example!" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/beginner-friendly-bayesian-inference-2e2839a9ae18" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Beginner-friendly Bayesian Inference" />
+  <meta property="og:description" content="Let’s do Bayesian inference hands-on with a classical coin example!" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/beginner-friendly-bayesian-inference/" />
+  <meta property="article:published_time" content="2020-12-19" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Beginner-friendly Bayesian Inference</h1>
+      <p class="lead">Let’s do Bayesian inference hands-on with a classical coin example!</p>
+      <p class="meta"><time datetime="2020-12-19">December 19, 2020</time> · 7 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Bayesian Statistics</span><span class="tag tag--on-brand">Bayesian Machine Learning</span><span class="tag tag--on-brand">Mathematics</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-Zs5OS-ZloeOkEKp8.webp" alt="Photo by Jon Sailer on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@eyefish73?utm_source=medium&amp;utm_medium=referral" rel="noopener">Jon Sailer</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>Motivation</h2>
+<p>If you have read my article “<a href="https://towardsdatascience.com/a-gentle-introduction-to-bayesian-inference-6a7552e313cb" rel="noopener">A gentle Introduction to Bayesian Inference</a>” (I hope you did!), you already know a bit about the Bayesian approach.</p>
+<p><a href="https://towardsdatascience.com/a-gentle-introduction-to-bayesian-inference-6a7552e313cb" rel="noopener">A gentle Introduction to Bayesian Inference</a></p>
+<p>In short:</p>
+<blockquote>If you are going Bayesian, you start with a prior belief, update this belief using observed data and end up with a posterior belief.</blockquote>
+<p>This approach feels very natural because this is what we humans do: We start off with a certain worldview, for example, because of what our parents told us. During the course of our life, we then gather different experiences that change these beliefs.</p>
+<p>However, expressing these things mathematically might feel a bit complicated for many people. In my other article “<a href="https://towardsdatascience.com/a-gentle-introduction-to-bayesian-inference-6a7552e313cb" rel="noopener">A gentle Introduction to Bayesian Inference</a>” (I promise, this was the last time 😉), we have seen a toy example where the prior, as well as the posterior belief, could only take two different values. This allowed us to compute everything by hand without much effort.</p>
+<p>In this article, I will present to you a slightly more complex example of Bayesian inference, which is still easy enough for Bayesians in training to understand.</p>
+<h2>The Famous Coin Example</h2>
+<p>Imagine that you flip a coin with 0 on one and 1 on the other side a hundred times and write down the results. You end up with</p>
+<blockquote>1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0</blockquote>
+<p>These are 57 ones and 43 zeroes. You ask yourself:</p>
+<blockquote>What is the probability θ of receiving 1? Is this coin fair?</blockquote>
+<p>A very intuitive answer is the following: for 57 out of 100 tosses we got a 1, so the probability should be around 57%. However, we don’t know if the coin is fair — maybe it is, because 57% is not so far away from 50%, right? To make an educated guess, we would have to conduct a hypothesis test and calculate some p-value (<em>ewww</em>).</p>
+<p>Before we go Bayesian, let us start answering this question using a simple maximum likelihood approach. This is not a waste of resources since we need to compute the likelihood for the Bayesian approach anyway, according to the Bayes theorem:</p>
+<figure><img src="img/1-eWB1B9MCjG7ZNxXumpsblw.webp" alt="The Bayes theorem. θ is the parameter of the model, data is the observed data. This formula is the heart of Bayesian statistics." width="780" height="411" loading="lazy"><figcaption>The Bayes theorem. θ is the parameter of the model, data is the observed data. This formula is the heart of Bayesian statistics.</figcaption></figure>
+<h3>Maximum Likelihood Approach</h3>
+<p>This approach involves</p>
+<ol><li>computing the likelihood function <em>p</em>(data<em> | θ</em>) and then</li><li>finding the parameter <em>θ</em> that maximizes this function.</li></ol>
+<p>Here, <em>θ</em> is the probability of the coin showing 1, i.e. it can take values between 0 and 1. So, what is <em>p</em>(data<em> | θ</em>) now? Let us start slowly: The likelihood for a single coin is given as follows by definition</p>
+<figure><img src="img/1-h02s9eYRpW8zA55PxctDeg.webp" alt="Note that the probabilities add up to 1." width="1156" height="207" loading="lazy"><figcaption>Note that the probabilities add up to 1.</figcaption></figure>
+<p>Let us also assume that coin tosses are stochastically independent of one another, meaning that the result of one toss does not influence the result of others. This makes sense intuitively, but it also simplifies the calculations a lot, as you can see when computing the likelihood for the three tosses 0, 1, 0, for example:</p>
+<figure><img src="img/1-j-BLhG4DWsxCoodkWJnK8g.webp" alt="Only the number of zeroes and ones is important, not the order!" width="1780" height="94" loading="lazy"><figcaption>Only the number of zeroes and ones is important, not the order!</figcaption></figure>
+<p>Because of this independence, we can compute the likelihood as just the product of the single events (coin shows 0, coin shows 1, coin shows 0).</p>
+<p>Using the same logic for our observed data of 100 coin tosses, we end up with</p>
+<figure><img src="img/1-Q6qBzc094wKCz8Ct2zYP7Q.webp" alt="The data is 1, 1, 0, &lt;95 more tosses&gt;, 1, 0" width="2104" height="95" loading="lazy"><figcaption>The data is 1, 1, 0, &lt;95 more tosses&gt;, 1, 0</figcaption></figure>
+<p>Nice! We finished step 1 of the maximum likelihood approach. Step 2 only involves maximizing this likelihood with respect to <em>θ. </em>One way to do this easily is to take the logarithm of the likelihood and differentiate this with respect to <em>θ.</em> We won’t do this here, but I will tell you the result: <strong>57%</strong>. Big surprise! The maximum likelihood estimate is exactly our naive estimate for <em>θ. </em>Note that this is often, but not always the case.</p>
+<p>Let us now enter Bayes.</p>
+<h3>The Bayesian Approach</h3>
+<p>Let me paste the formula again and plug in what we know so far:</p>
+<figure><img src="img/1-zFxFyo31t3ceip23fweHwQ.webp" alt="" width="1321" height="431" loading="lazy"></figure>
+<p>Ok, to calculate the posterior <em>p</em>(<em>θ </em>| data), we still need <em>p</em>(<em>θ</em>) and <em>p</em>(data).</p>
+<p>Let us first discuss our prior distribution<em> p</em>(<em>θ</em>):</p>
+<blockquote>Being able to choose a prior is both a curse and a blessing. If you have prior knowledge about <em>θ, it’s awesome since you can bake it right into the result of your analysis. However, if you don’t have prior knowledge you still have to provide a prior, as it is a necessary input to the formula.</em></blockquote>
+<p>There are several ways to choose a prior, the only constraint is that it is a distribution on the interval [0, 1] in our case since <em>θ </em>is a probability. Otherwise, the possibilities are endless: Do we assume the coin to be kind of fair? Or maybe is it biased towards 0? Towards 1? Towards 0 or 1, and we don’t know which side? Or is every value even equiprobable? Distributions reflecting these fuzzy feelings could look like this:</p>
+<figure><img src="img/1-z5Y7acKqJi0dH61mTHRbLQ.webp" alt="Different prior distributions representing a variety of prior beliefs." width="1601" height="550" loading="lazy"><figcaption>Different prior distributions representing a variety of prior beliefs.</figcaption></figure>
+<p>These priors look quite different, but there is a distribution that captures all of these various shapes: the <a href="https://en.wikipedia.org/wiki/Beta_distribution" rel="noopener">beta distribution</a> with the density function</p>
+<figure><img src="img/1-JsYXgVZn--YKTaYWl7nMGA.webp" alt="" width="1351" height="189" loading="lazy"></figure>
+<p>for <em>θ </em>between 0 and 1<em>. </em>The B is the beta function, and its only purpose is to ensure that the probability under the density curve is 1, i.e.</p>
+<figure><img src="img/1-YxHzemOOPx36-DhjYN25eg.webp" alt="" width="1157" height="208" loading="lazy"></figure>
+<p>From left to right, the parameters (<em>a</em>, <em>b</em>) used for the graphics are: (10, 10), (1, 10), (0.5, 0.5) and (1, 1). What would a reasonable prior be? Well, it always depends. If you don’t expect that someone is desperately trying to cheat you, maybe you would take a beta prior with <em>a</em>=2 and <em>b</em>=2, i.e. the leftmost curve. Let’s plug it into the Bayes formula and use B(2, 2)=1/6:</p>
+<figure><img src="img/1-qPT8ikqcvdmxGKx08B71PQ.webp" alt="" width="1788" height="473" loading="lazy"></figure>
+<p>The only missing part left is <em>p</em>(data). Sadly, this is usually the most difficult part of the whole Bayesian process. It’s in fact so hard that there are several programs and libraries only for solving this problem available, among them <a href="https://docs.pymc.io/" rel="noopener">PyMC3</a> which we will see in action another time.</p>
+<p>Luckily, our prior and likelihood play together very well (we call them <strong>conjugate</strong>): the form of <em>p</em>(<em>θ </em>| data) looks kind of like a beta distribution again, with parameters <em>a’</em>=59 and <em>b’</em>=45. Probability theory tells us now that the denominator <em>just fits</em> this distribution, i.e. is equal to<em> </em>B(59, 45). Thus, the posterior distribution is also a beta distribution with different parameters.</p>
+<figure><img src="img/1-_FUZpyCJ6XUT5OLKeFSgPw.webp" alt="" width="1550" height="189" loading="lazy"></figure>
+<p>The graph looks like this:</p>
+<figure><img src="img/1-vA6nmQGc0OO5xfbalQz95Q.webp" alt="" width="920" height="373" loading="lazy"></figure>
+<p>We can see that <em>θ </em>should be around 0.57, which is the mode (the point with the highest value) of this distribution, but there is also quite some uncertainty. Values like 0.5 also look reasonable, and they could also be 0.6. What we can say for sure is that the <em>θ </em>lies within the interval [0.455, 0.695] with 99% probability, i.e. 99% of the area under this density curve is inside of these bounds for <em>θ. </em>I used scipy to compute this, I couldn’t read these values off from the picture in such detail. 😉</p>
+<p>And this might be your answer already. If you need a single number though, just use the mode or the expected value of the distribution. Here, both are around 0.57, which coincides with the maximum likelihood estimator. However, we also got an interval (a so-called <strong>credible interval</strong>) for free, which is a big plus for the Bayesian method. One question remains. Is the coin fair? Well, maybe, 0.5 is still quite probable, according to the picture.</p>
+<blockquote>We need to flip the coin more often, as this would narrow down the curve even further until ultimately 0.5 would be out of reach.</blockquote>
+<figure><img src="img/1-sfhZ86JUAmovPkmauCDMzQ.webp" alt="" width="936" height="389" loading="lazy"></figure>
+<p>Note that there is nothing special about our prior <em>a </em>= 2 and <em>b </em>= 2. If we take any other prior, we always get beta distribution posteriors, just with different parameters. If we take all four priors from above, for example, the four posteriors look like this:</p>
+<figure><img src="img/1-t-fdU3r2FBoD__gxsTOiRA.webp" alt="The resulting different posterior distributions." width="1588" height="550" loading="lazy"><figcaption>The resulting different posterior distributions.</figcaption></figure>
+<p>What do you see here?</p>
+<p>The posterior distributions are kind of similar! And all of these posteriors look reasonable. They all say that <em>θ </em>should be slightly higher than 0.5<em>. </em>In fact, I used the parameter <strong>0.55</strong> for generating the data.<em> </em>This highlights a nice and important property of the Bayesian approach:</p>
+<blockquote>Given enough data, even a bad prior can be changed to a good posterior.</blockquote>
+<h2>Conclusion</h2>
+<p>We have seen how to apply the Bayesian method to a classical coin problem. You can see this method as an extension to the maximum likelihood approach that:</p>
+<ol><li>lets you incorporate prior knowledge (if you don’t know, use a flat/constant prior)</li><li>outputs a distribution instead of a single value which is beneficial if you want to provide lower and upper bounds for estimates and</li><li>approaches the maximum likelihood approach given enough data.</li></ol>
+<p>The only downside to this approach is the difficulty of the computation. It was easy for us now, because we could use closed-solution formulas. However, if we deal with unfriendly distributions, or mix incompatible likelihood/prior distributions, things get out of hand quickly. For this, we need libraries like PyMC3, Stan, Edward, or Pyro, among others. Let’s test them in the future!</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/beginner-friendly-bayesian-inference-2e2839a9ae18">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>
