@@ -99,6 +99,61 @@ typography:
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.6
+  deck-cell:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  deck-small:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  deck-body:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  deck-lead:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  deck-h3:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  deck-h2:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  deck-h1:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2.5rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  deck-title:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2.875rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  deck-stat:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "3.5rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  deck-title-lg:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "4rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  deck-stat-xl:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "4.5rem"
+    fontWeight: 400
+    lineHeight: 1.45
 rounded:
   xs: "3px"
   sm: "6px"
@@ -255,7 +310,7 @@ Sizes below are given in px at the browser default. The CSS writes every `font-s
 - `.h3` — 22px, 600, lh 1.3. Card and entry titles.
 - `.stat` — clamp(34–48px), 700, tabular figures; a `.unit` suffix takes `--accent-strong`.
 - `.lead` — 21px, lh 1.6. `body` — 17px, lh 1.65. `.small` — 15px. `.caption` — 13px, 500.
-- `.eyebrow` — Figtree 13px, 700, uppercase, +0.08em, `--accent-text`. The only uppercase text on the site. A label inside a component on sub-pages (not used on the home page), never a kicker above a section headline.
+- `.eyebrow` — Figtree 13px, 700, uppercase, +0.08em, `--accent-text`. The only uppercase text on the site. A label inside a component on sub-pages (not used on the home page), never a kicker above a section headline on site pages. Slide decks are the exception: there an eyebrow above the slide title marks the section (e.g. "PyTorch", "How not to do it"), and it is dropped where it only restates the title.
 
 Body text never runs wider than `--measure` (56ch, which renders as about 75 characters of Figtree: `ch` is the width of a "0", wider than an average letter). Numbers that line up (periods, stats, view counts, prices) use `font-variant-numeric: tabular-nums`.
 
@@ -353,6 +408,8 @@ Decks share one framework: start a new one by copying `presentations/_template.h
 - `/assets/deck.css`: a copy of the `shared.css` token block (keep it in sync) plus the reveal.js chrome and every shared slide component. Tokens and type scale (`--type-eyebrow` … `--type-title-lg`, `--pad-*`); `.frame` (56/72/48px padding), `.grow`, the eyebrow-and-title block, `.src`, `.faint`, `.lg`/`.sm`, `.mt`/`.mb`; layout (`.row`, `.grid` with `.g2`–`.g5`, `.g53`); `.card` (`.accent`, `.meta`), `.statement`, `.step-num`, `.chat`/`.bubble`, `.tok` token chips, `.cmp` table, `.ctx`/`.fc`/`.plum`/`.bad` emphasis colours, `.mark`; the `.cover` layout with the circle motif and its geometry, centred dark dividers, the closing `.contact` QR row; code and syntax rules; one fragment fade; the `?print-pdf` rules.
 - `/assets/deck.js`: `Deck.start({ plugins })` sets the canvas (1280×720, `margin: 0`, `center: false`), fade transitions, `c/t` slide numbers, the hash guard for sandboxed previews, `?read` (every build step at once), and each slide's own `--bg` as reveal's background so it survives PDF export. `Deck.token('--lake-700')` reads a token for charts.
 - Head order in every deck: `reset.css`, `reveal.css`, `fonts.css`, `deck.css`. KaTeX loads after `fonts.css` in decks that need it.
+
+**Deck type scale** (canvas rem; use the tokens, never a literal): `--type-cell` 12px (heatmap-cell data labels only), `--type-small` 17px (captions, table text, sources; the floor for anything the audience must read), `--type-body` 18px, `--type-lead` 20px, `--type-h3` 24px, `--type-subtitle` 26px, `--type-h2` 32px, `--type-h1` 40px, `--type-title` 46px, `--type-stat` 56px, `--type-title-lg` 64px, `--type-stat-xl` 72px. Text colour in slide markup goes through the `.fg-*` classes in `deck.css`, not inline `style="color:…"`. Chart SVGs get `role="img"` and an `aria-label`; decorative ones `aria-hidden="true"`.
 
 Each deck keeps only what exists for one of its slides in an inline `<style>` (a chart, a diagram, the embedding plot); a rule used by two decks moves into `deck.css`. Build steps are plain `.fragment`s with no entrance animations on slide load; widgets driven by clicks count `.fragment.step` markers (hence the heading badge is `.step-num`). No hex values in deck CSS or markup (pre-rendered Shiki spans and reveal's `data-background-color` attribute are the two exceptions). Both decks use the fixed 1280×720 canvas, and slide sizes are written in rem against it. Eyebrows are written in sentence case in the source (CSS uppercases them) and nothing else is uppercase, including diagram labels. Mermaid diagrams are restyled with the semantic tokens and Figtree. Linen ground, white cards, Forest-ink headings in Bricolage, Figtree for body and labels, JetBrains Mono for code only, eyebrows in `--accent-text`, a Marigold progress bar. Fonts load from `/assets/fonts/fonts.css`. In reveal.js, set `data-theme="dark"` on the `<section>` of title, section and closing slides (never a `.dark` class); content slides stay light. Where the two decks differ, `tsfm-intro` is the reference style (600-weight Bricolage headings, eyebrow above the title, white cards on Linen, sunken code wells). Title slides carry the circle motif (a large Evergreen disc and a small Marigold disc bleeding off a corner). Code highlighting uses the design system's `code-*` tokens (light steps, all ≥4.9:1 on Linen and white): keywords and operators Plum (`plum-700`), functions, classes and builtins Lake (`lake-700`), strings Terracotta (`terracotta-700`), numbers and literals Evergreen (`evergreen-700`), comments `neutral-700` italic; everything else, including `self` and parameters, is Forest ink (`evergreen-950`) and punctuation `neutral-700`. Pre-rendered Shiki code carries these as inline colours; reveal.js highlight.js decks override the `.hljs-*` classes. Text that needs de-emphasis takes `--faint`, never `opacity`.
 

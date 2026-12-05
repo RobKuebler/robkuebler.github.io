@@ -16,7 +16,7 @@
 /* Tokens, reveal chrome, layout, card/chat/token/table components, motif geometry, fragments, PDF: /assets/deck.css.
    Deck-local: licence labels and the chart/diagram rules. */
 
-.lic { display: block; font-family: var(--font-text); font-size: 1.125rem; font-weight: 600; color: var(--text-muted); margin-top: 10px; }
+.lic { display: block; font-family: var(--font-text); font-size: var(--type-body); font-weight: 600; color: var(--text-muted); margin-top: 10px; }
 .lic::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: currentColor; margin-right: 8px; vertical-align: 1px; }
 .lic.open { color: var(--success-text); }
 .lic.nc { color: var(--bad); }
@@ -145,7 +145,7 @@ svg a:hover tspan { text-decoration-color: currentColor; }
     <p class="eyebrow">Time-LLM, GPT4TS &amp; friends · 2023–24</p>
     <h2>Attempt 3: wrap a frozen LLM in small adapters</h2>
     <div class="grow">
-      <div class="row" style="justify-content:center; gap:12px; font-size:1.125rem; text-align:center">
+      <div class="row" style="justify-content:center; gap:12px; font-size:var(--type-body); text-align:center">
         <div class="card">your<br>series</div><span class="faint">→</span>
         <div class="card" style="border:2px solid var(--text)">input adapter<br><strong>trained</strong></div><span class="faint">→</span>
         <div class="card" style="padding:24px 28px; border:2px dashed var(--text-subtle)">LLM<br><span class="faint" style="font-size:1rem">LLaMA-7B / GPT-2</span><br><span class="faint"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></svg> frozen</span></div><span class="faint">→</span>
@@ -931,8 +931,15 @@ function scaleDemo(scaled) {
 const VIZ = { analogy, timeline, kernelsynth: kernelSynth, patches, covariates,
   'cmp-weekly730': () => cmpChart('weekly730'), 'cmp-weekly14': () => cmpChart('weekly14'), 'cmp-payday730': () => cmpChart('payday730', 640, 350),
   'scale-raw': () => scaleDemo(false), 'scale-scaled': () => scaleDemo(true) };
-document.querySelectorAll('[data-viz]').forEach(d => (d.innerHTML = VIZ[d.dataset.viz]()));
-document.querySelectorAll('[data-plot]').forEach(d => (d.innerHTML = plot(JSON.parse(d.dataset.plot))));
+// Charts are drawn here, so label each one for assistive tech: data-alt if given, else the slide heading.
+const labelChart = d => {
+  const svg = d.querySelector('svg'); if (!svg) return;
+  const h = d.closest('section')?.querySelector('h2');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', d.dataset.alt || (h ? h.textContent.trim() + ' (chart)' : 'Chart'));
+};
+document.querySelectorAll('[data-viz]').forEach(d => { d.innerHTML = VIZ[d.dataset.viz](); labelChart(d); });
+document.querySelectorAll('[data-plot]').forEach(d => { d.innerHTML = plot(JSON.parse(d.dataset.plot)); labelChart(d); });
 // Charts are images to screen readers, named after their slide's heading
 document.querySelectorAll('[data-viz] > svg, [data-plot] > svg').forEach(svg => {
   const h = svg.closest('section').querySelector('h1, h2');
