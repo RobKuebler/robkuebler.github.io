@@ -44,7 +44,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-UmJ84hR-2s_ycFpz.webp" alt="Photo by Erik Mclean on Unsplash" width="5472" height="3648" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@introspectivedsgn?utm_source=medium&amp;utm_medium=referral" rel="noopener">Erik Mclean</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p><span>In</span> my last article, I talked about how unit testing is an essential aspect of the work of a data scientist because incorrect code leads to faulty analyses. One way to improve unit testing is to use <strong>property-based testing</strong> alongside <strong>example-based testing</strong>, i.e. the <em>normal</em> way of unit testing. You can check out my last article here:</p>
 <p><a href="https://towardsdatascience.com/stop-hardcoding-your-unit-tests-e6643dfd254b" rel="noopener">Stop Hardcoding Your Unit Tests</a></p>
 <p>After publishing this article, I <a href="https://medium.com/@dotcom.software/mutation-testing-is-also-an-amazing-technique-to-verify-if-weve-missed-any-edge-cases-in-our-unit-e3c63cae1a06" rel="noopener">got a response</a> from <strong>.com software </strong>pointing me to <strong>mutation testing</strong>, which I want to explain to you today. Long story short:</p>
@@ -96,8 +95,6 @@
 <p>In this article, we have seen that passing tests and even 100% test coverage can be deceiving. A passing test is nice, but if it still passes even after changing the function that is being tested, this is a red flag that indicates that the test might be weak.</p>
 <p>Mutation testing offers a structured way of changing (mutating) the function. The Python library mutmut even allows us to change our source code automatically (a backup is created beforehand) and check which tests still pass (🙁) and which ones fail after the mutation (🎉).</p>
 <p>This hardens your test suite, which in turn lets you produce the correct code that is necessary for faultless analyses.</p>
-<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
-<p><strong>As the last point, if you</strong></p>
       </div>
     </div>
   </article>

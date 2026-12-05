@@ -46,7 +46,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-aSDGYVg8AOB3dDxj.webp" alt="Photo by Noom Peerapong on Unsplash" width="4896" height="3264" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@imnoom?utm_source=medium&amp;utm_medium=referral" rel="noopener">Noom Peerapong</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p>Making recommendations is actually not that hard. You just have to check how your customers rated your products, for example using 1 to 5 stars, and then train a <strong>regression</strong> model on top of it. Right?</p>
 <figure class="table" data-src="img/1-ugqo160UD_n2otAnqWYbRA.webp"><div class="tbl-box"><div class="tbl-wrap" role="region" tabindex="0" aria-label="Table"><table class="tbl tbl--plain"><thead><tr><th scope="col">User</th><th scope="col">Movie</th><th scope="col">Rating</th></tr></thead><tbody><tr><td>Alice</td><td>Gaußzilla</td><td>1</td></tr><tr><td>Bob</td><td>Euler's Baby</td><td>5</td></tr><tr><td>Charlie</td><td>The Markov Chainsaw Massacre</td><td>4</td></tr></tbody></table></div></div><figcaption>A typical dataset that you would like to have. Image by the author.</figcaption></figure>
 <p>Okay, we might have to deal with embeddings if we don’t have any numerical user or movie features, but we have seen how to do that in my earlier article:</p>
@@ -197,7 +196,6 @@ np.exp(x) / np.exp(x).<span class="hljs-built_in">sum</span>() <span class="hljs
 <p>We have also taken a glimpse into the internals of the library to understand where the to-be-minimized loss is coming from, so this library is no pure magic anymore.</p>
 <p>If you want to learn how to assess the quality of an implicit feedback recommender, please refer to my other article:</p>
 <p><a href="https://towardsdatascience.com/the-guide-to-recommender-metrics-c5d72193ea2b" rel="noopener">The Guide to Recommender Metrics</a></p>
-<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
       </div>
     </div>
   </article>

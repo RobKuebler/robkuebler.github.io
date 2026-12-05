@@ -47,7 +47,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-smnbuHfvUXCXJRpM.webp" alt="Photo by Federico Beccari on Unsplash" width="5477" height="3651" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@federize?utm_source=medium&amp;utm_medium=referral" rel="noopener">Federico Beccari</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p>Shortest path finding is fundamental in computer science because it forms the basis for various algorithms and applications, ranging from network routing protocols to graph analysis. In real life, this problem is crucial for logistics and communication networks, where you have to find efficient routes and minimize travel times.</p>
 <p>Because this problem is so essential, a lot of people thought about how to solve it. This resulted in a zoo of algorithms, all with different assumptions and runtimes. In this article, I want to show you how the <strong>Bellman-Ford algorithm</strong> works and how to implement it in Python and also Rust.</p>
 <h2><strong>(Shimbel-)Bellman-Ford(-Moore)</strong> Algorithm</h2>
@@ -166,7 +165,6 @@ prev[start] = start
 <p>In this article, we have learned how to find the shortest path lengths <strong>and </strong>the shortest paths from one node to all nodes. In order to do this, we have chosen the Bellman-Ford algorithm. It is an easy, general, and efficient algorithm that you can implement quickly and that does not use much additional memory.</p>
 <p>While there is a faster algorithm — namely Dijkstra’s algorithm — we cannot use it for our example since <strong>Dijkstra assumes positive edge weights</strong>. That’s why forced ourselves to use another algorithm by sprinkling in some negative edge weights. 😉</p>
 <p>So, whenever you have to implement a shortest path algorithm or use a library that does it for you, you know how it works under the hood.</p>
-<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
       </div>
     </div>
   </article>
