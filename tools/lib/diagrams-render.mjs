@@ -3,6 +3,7 @@
 import { createRequire } from 'node:module';
 const katex = createRequire(import.meta.url)('../../assets/vendor/katex-0.16.11/katex.min.js');
 let uid = 0;
+export const resetIds = () => { uid = 0; }; // ids are per page, so apply_diagrams resets per article and re-runs stay stable
 const f = (n) => Math.round(n * 100) / 100;
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
