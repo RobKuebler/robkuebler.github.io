@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Deck title</title>
+<meta name="author" content="Dr. Robert Kübler">
+
+<!-- Same four stylesheets, same order, in every deck. -->
+<link rel="stylesheet" href="/assets/vendor/reveal.js-5.1.0/reset.css">
+<link rel="stylesheet" href="/assets/vendor/reveal.js-5.1.0/reveal.css">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/deck.css">
+
+<style>
+/* Everything shared lives in /assets/deck.css. Only rules that exist for one slide of this deck go here
+   (one chart, one diagram). Colours and sizes come from tokens: no hex, no px font sizes. */
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- 1 · Cover: dark, circle motif, left-aligned. Title, one-line promise, your name. -->
+<section data-theme="dark">
+  <div class="motif" aria-hidden="true"><div class="disc"></div><div class="hop"></div></div>
+  <div class="frame cover" style="justify-content:center">
+    <h1>Deck title,<br>at most three lines</h1>
+    <p class="sub">One line that says what the audience gets</p>
+    <p class="name">Dr. Robert Kübler</p>
+  </div>
+  <aside class="notes">Opening line, timing, who this is for.</aside>
+</section>
+
+<!-- 2 · Content slide: eyebrow, h2 headline that is a statement, .grow centres the body, .src cites the source. -->
+<section>
+  <div class="frame">
+    <p class="eyebrow">The status quo</p>
+    <h2>A headline that states the point</h2>
+    <div class="grow">
+      <div class="grid g3">
+        <div class="card"><h3>One</h3><p>Short text, 1–2 lines.</p></div>
+        <div class="card"><h3>Two</h3><p>Short text, 1–2 lines.</p></div>
+        <div class="card accent"><h3>Three</h3><p class="meta">Meta line</p><p>The one card to look at.</p></div>
+      </div>
+    </div>
+    <p class="lg fragment">A build step appears on click: <strong>bold for the key phrase</strong>.</p>
+    <p class="src">Author, Title. Venue, Year.</p>
+  </div>
+  <aside class="notes">What to say, what each click reveals.</aside>
+</section>
+
+<!-- 3 · Section divider: dark, centred. "Part N" eyebrow, h1, one line. -->
+<section data-theme="dark">
+  <div class="frame">
+    <p class="eyebrow">Part 1</p>
+    <h1>Section title</h1>
+    <p class="mt">One line about this part</p>
+  </div>
+</section>
+
+<!-- 4 · Statement slide: one sentence, <span class="mark"> is the single Marigold underline on the slide. -->
+<section>
+  <div class="frame" style="justify-content:center; align-items:center; text-align:center">
+    <div class="statement">One big sentence with a <span class="mark">key phrase</span>.</div>
+    <p class="fragment lg" style="margin-top:44px">Follow-up that lands on click.</p>
+  </div>
+</section>
+
+<!-- 5 · Code slide: highlight.js (add RevealHighlight below). Keep to ~12 lines. -->
+<!--
+<section>
+  <div class="frame">
+    <p class="eyebrow">Try it yourself</p>
+    <h2>Zero-shot forecast in one call</h2>
+    <div class="grow"><pre><code class="language-python" data-trim data-noescape>x = 1</code></pre></div>
+  </div>
+</section>
+-->
+
+<!-- N · Closing: dark, centred, QR codes (one .item per link; 190×190 images, a caption in a span). -->
+<section data-theme="dark">
+  <div class="frame">
+    <h1>Thanks. Questions?</h1>
+    <p class="mt" style="font-size:1.625rem">Dr. Robert Kübler</p>
+    <div class="contact">
+      <!-- <a href="https://example.com/"><img src="data:image/png;base64,…" alt="QR code for example.com"><span>example.com</span></a> -->
+    </div>
+  </div>
+  <aside class="notes">Point to the QR codes; the ?read link shows every build step at once.</aside>
+</section>
+
+</div></div>
+
+<script src="/assets/vendor/reveal.js-5.1.0/reveal.js"></script>
+<script src="/assets/vendor/reveal.js-5.1.0/plugin/notes/notes.js"></script>
+<script src="/assets/vendor/reveal.js-5.1.0/plugin/highlight/highlight.js"></script>
+<script src="/assets/deck.js"></script>
+<script>
+// Deck.start() sets the 1280×720 canvas, fade transition, slide numbers, ?read and the per-slide background.
+// Charts read colours with Deck.token('--lake-700'), never hex.
+Deck.start({ plugins: [RevealHighlight] });
+</script>
+</body>
+</html>
