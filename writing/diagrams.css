@@ -148,6 +148,7 @@
 .dg-fo { display: flex; align-items: center; height: 100%; white-space: nowrap; line-height: 1.25; color: var(--dg-ink); font-family: var(--font-text); }
 .dg-fo .katex { font-size: 1.15em; }
 .dg-fo.dg-nl .katex { font-size: 1.3em; }
+.dg-fo .katex .accent { color: inherit; } /* shared.css has a global .accent colour that would tint KaTeX hats */
 .dg-fo.dg-el, .dg-fo.dg-free, .dg-fo.dg-caption { color: var(--text-muted); }
 .dg-fo.dg-note { color: var(--dg-note); }
 .k-solid .dg-fo, .k-solid.dg-fo { color: var(--dg-on-solid); }
@@ -193,3 +194,32 @@
 .dg-gs0.dg-gx { stop-color: var(--lake-500); stop-opacity: 1; }
 .dg-gsm.dg-gx { stop-color: var(--plum-500); stop-opacity: 1; }
 .dg-gs1.dg-gx { stop-color: var(--error-500); stop-opacity: 1; }
+
+/* plot (data-space charts): axes, grid, series colours via the same category tokens */
+.dg-plot .dg-grid { fill: none; stroke: var(--border); stroke-width: 1px; }
+.dg-plot .dg-ax { fill: none; stroke: var(--dg-line); stroke-width: 1.25px; stroke-linecap: square; }
+.dg-tick { fill: var(--text-muted); font-size: calc(0.8125rem * var(--dg-boost, 1)); font-variant-numeric: tabular-nums; }
+.dg-lg-t { fill: var(--text); }
+.dg-p-lg { fill: var(--dg-bg); fill-opacity: 0.9; stroke: var(--border); stroke-width: 1px; rx: var(--radius-sm); }
+.dg-p-line { fill: none; stroke-width: 2.25px; stroke-linecap: round; stroke-linejoin: round; }
+.dg-p-bold { stroke-width: 3.25px; } .dg-p-thin { stroke-width: 1.25px; }
+.dg-p-pt { stroke-width: 1px; stroke: var(--dg-bg); fill-opacity: 0.9; }
+.dg-p-pt.dg-p-open { fill: var(--dg-bg); stroke-width: 1.5px; fill-opacity: 1; }
+.dg-p-bar { fill-opacity: 0.8; stroke-width: 1px; }
+.dg-p-band { stroke: none; }
+.dg-p-cell { fill: var(--dg-solid); stroke: var(--dg-bg); stroke-width: 1px; }
+.dg-p-cl { font-size: calc(0.8125rem * var(--dg-boost, 1)); fill: var(--text); } .dg-p-cl.dg-p-on { fill: var(--dg-on-solid); }
+.dg-s-solid { stroke: var(--dg-stroke); } .dg-f-solid { fill: var(--dg-stroke); }
+.dg-s-c1 { stroke: var(--category-1-text); } .dg-f-c1 { fill: var(--category-1-text); }
+.dg-s-c2 { stroke: var(--category-2-text); } .dg-f-c2 { fill: var(--category-2-text); }
+.dg-s-c3 { stroke: var(--category-3-text); } .dg-f-c3 { fill: var(--category-3-text); }
+.dg-s-c4 { stroke: var(--category-4-text); } .dg-f-c4 { fill: var(--category-4-text); }
+.dg-s-hi { stroke: var(--dg-hi-stroke); } .dg-f-hi { fill: var(--dg-hi); }
+.dg-s-muted { stroke: var(--text-subtle); } .dg-f-muted { fill: var(--text-subtle); }
+.dg-s-ink { stroke: var(--text); } .dg-f-ink { fill: var(--text); }
+.dg-p-hatch { fill: var(--dg-bg); }
+.dg-gsc-solid { stop-color: var(--dg-stroke); } .dg-gsc-c1 { stop-color: var(--category-1-text); } .dg-gsc-c2 { stop-color: var(--category-2-text); } .dg-gsc-c3 { stop-color: var(--category-3-text); } .dg-gsc-c4 { stop-color: var(--category-4-text); }
+.dg-p-cbar { stroke: none; }
+
+/* n1: struck-through list items (to-do list figures) */
+.dg-strike { text-decoration: line-through; }

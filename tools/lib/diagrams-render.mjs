@@ -12,7 +12,8 @@ export function rich(s) {
   return esc(s)
     .replace(/\^(\{[^}]+\}|[A-Za-z0-9])/g, (_, g) => '<tspan class="dg-sub" dy="-0.4em">' + g.replace(/[{}]/g, '') + '</tspan><tspan dy="0.4em">&#8203;</tspan>')
     .replace(/\*([^*]+)\*/g, '<tspan class="dg-v">$1</tspan>')
-    .replace(/_(\{[^}]+\}|[A-Za-z0-9])/g, (_, g) => '<tspan class="dg-sub" dy="0.28em">' + g.replace(/[{}]/g, '') + '</tspan><tspan dy="-0.28em">&#8203;</tspan>');
+    .replace(/(?<!\\)_(\{[^}]+\}|[A-Za-z0-9])/g, (_, g) => '<tspan class="dg-sub" dy="0.28em">' + g.replace(/[{}]/g, '') + '</tspan><tspan dy="-0.28em">&#8203;</tspan>')
+    .replace(/\\_/g, '_'); // backslash before _ keeps a literal underscore (snake_case names)
 }
 // Labels may contain $TeX$ segments (KaTeX, same as the articles). Those labels become a foreignObject with HTML.
 export const tex = (t, display = false) => katex.renderToString(t, { throwOnError: false, output: 'html', displayMode: display, strict: 'ignore', trust: (c) => c.command === '\\htmlClass' });
@@ -50,7 +51,7 @@ function clip(n, tx, ty, gap) {
 const quad = (p0, c, p1, t) => [(1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1]];
 
 function arrowAttr(id, e) { return e.arrow === false ? '' : ' marker-end="url(#' + id + (e.hi ? 'h' : 'a') + ')"'; }
-const ecls = (e) => 'dg-e' + (e.hi ? ' dg-e-hi' : '') + (e.dash ? ' dg-e-dash' : '') + (e.kind ? ' dg-k-' + e.kind : '');
+const ecls = (e) => 'dg-e' + (e.hi ? ' dg-e-hi' : '') + (e.dash ? ' dg-e-dash' : '') + (e.bold ? ' dg-e-bold' : '') + (e.thin ? ' dg-e-thin' : '') + (e.kind ? ' dg-k-' + e.kind : '');
 
 function edgeSvg(e, N, id) {
   const a = N[e.from], b = N[e.to];
@@ -288,3 +289,174 @@ export function stage(spec) {
   return wrap({ ...spec, body, id, frames: fr.length, step: spec.step });
 }
 renderers.stage = stage;
+
+
+// ---------- plot: data-space charts (scatter, lines, bars/histograms, bands, heat cells) with real axes ----------
+// spec: {w,h,label,xlabel,ylabel,xlim,ylim,xticks,yticks,xfmt,yfmt,xcat,ycat,grid,legend:'tr'|'tl'|'br'|'bl'|false,margin:{l,r,t,b},layers:[...]}
+// layers (drawn in order; data coordinates, y up). color: solid|c1|c2|c3|c4|hi|muted|ink (default cycles per labelled layer)
+//  {kind:'line', pts:[[x,y]]|fn:(x)=>y, from,to,n, dash, thin, bold, label, color}   {kind:'step', pts}
+//  {kind:'scatter', pts:[[x,y,colorOverride?]], r, label, color, open, opacity}
+//  {kind:'bars', xs, ys, width, label, color, y0}   (histograms: xs = bin centres, width = bin width)   {kind:'hbars', ys, xs, height}
+//  {kind:'band', pts:[[x,lo,hi]]|lo:fn,hi:fn,from,to,n, color, opacity}   {kind:'region', x:[a,b], y:[c,d], color, opacity, hatch}
+//  {kind:'hline'|'vline', at, dash, color, label}   {kind:'text', x,y,text,anchor,color}   {kind:'arrow', from:[x,y], to:[x,y]}
+//  {kind:'heat', z:[[...]] (row 0 on top), fmt, labels:true}  uses xcat/ycat for the tick labels
+//  {kind:'mask', rects:[[x0,x1,y0,y1]], color, opacity}  many rectangles as one path (decision regions)   scatter points may be [x, y, color, opacity]
+//  spec.colorbar {lo,hi,label,ticks,color} (opacity ramp, give margin.r ~ 96)   type 'plots': {panels:[plotSpec,...], gap, label} side-by-side panels
+// deterministic data helper for synthetic plots
+export function rng(seed = 1) {
+  let s = (seed >>> 0) || 1;
+  const u = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+  u.normal = (m = 0, sd = 1) => { let a = 0; while (!a) a = u(); return m + sd * Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * u()); };
+  return u;
+}
+const PCOL = ['solid', 'c1', 'c4', 'c2', 'c3'];
+function niceTicks(lo, hi, n = 5) {
+  const span = hi - lo || 1, raw = span / n, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p;
+  const step = (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p, out = [];
+  for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-9; v += step) out.push(Math.round(v / step) * step);
+  return out;
+}
+const fmtNum = (v) => { const a = Math.abs(v); if (a >= 1e5 || (a > 0 && a < 1e-3)) return String(v.toExponential(0)).replace('e+', 'e'); return String(Math.round(v * 1e6) / 1e6).replace('-', '−'); };
+export function plot(spec) {
+  const id = 'dg' + ++uid, W = spec.w || 620, H = spec.h || 340, layers = spec.layers || [];
+  const m = { l: spec.ylabel ? 62 : 46, r: 16, t: 14, b: spec.xlabel ? 52 : 34, ...(spec.title ? { t: 34 } : {}), ...(spec.noaxes ? { l: 8, r: 8, t: 8, b: 8 } : {}), ...(spec.margin || {}) };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const heat = layers.find((l) => l.kind === 'heat');
+  const lineFn = (l) => { const a = l.from ?? spec.xlim?.[0] ?? 0, b = l.to ?? spec.xlim?.[1] ?? 1, n = l.n || 120; return Array.from({ length: n + 1 }, (_, i) => { const x = a + (b - a) * i / n; return [x, l.fn(x)]; }); };
+  const ptsOf = (l) => (l.fn ? lineFn(l) : l.pts);
+  const bandPts = (l) => (l.lo ? (() => { const a = l.from ?? spec.xlim?.[0] ?? 0, b = l.to ?? spec.xlim?.[1] ?? 1, n = l.n || 120; return Array.from({ length: n + 1 }, (_, i) => { const x = a + (b - a) * i / n; return [x, l.lo(x), l.hi(x)]; }); })() : l.pts);
+  let xs = [], ys = [];
+  for (const l of layers) {
+    if (l.kind === 'line' || l.kind === 'step' || l.kind === 'scatter') for (const p of ptsOf(l)) { xs.push(p[0]); ys.push(p[1]); }
+    else if (l.kind === 'bars') { l.xs.forEach((x) => { xs.push(x - l.width / 2, x + l.width / 2); }); l.ys.forEach((y) => ys.push(y)); ys.push(l.y0 ?? 0); }
+    else if (l.kind === 'hbars') { l.ys.forEach((y) => { ys.push(y - l.height / 2, y + l.height / 2); }); l.xs.forEach((x) => xs.push(x)); xs.push(0); }
+    else if (l.kind === 'band') for (const p of bandPts(l)) { xs.push(p[0]); ys.push(p[1], p[2]); }
+    else if (l.kind === 'region') { xs.push(...l.x); ys.push(...l.y); }
+  }
+  let xlim = spec.xlim, ylim = spec.ylim;
+  if (heat) { xlim = [0, heat.z[0].length]; ylim = [0, heat.z.length]; }
+  const ext = (a, pad) => { const lo = Math.min(...a), hi = Math.max(...a), d = (hi - lo || 1) * pad; return [lo - d, hi + d]; };
+  xlim ||= ext(xs, 0.05); ylim ||= ext(ys, 0.06);
+  const X = (v) => m.l + (v - xlim[0]) / (xlim[1] - xlim[0]) * pw, Y = (v) => m.t + ph - (v - ylim[0]) / (ylim[1] - ylim[0]) * ph;
+  const xt = spec.xcat ? spec.xcat.map((_, i) => i + 0.5) : spec.xticks || niceTicks(xlim[0], xlim[1], pw < 400 ? 4 : 6);
+  const yt = spec.ycat ? spec.ycat.map((_, i) => ylim[1] - i - 0.5) : spec.yticks || niceTicks(ylim[0], ylim[1], 5);
+  const xf = spec.xfmt || fmtNum, yf = spec.yfmt || fmtNum;
+  const cid = id + 'c';
+  let s = '<clipPath id="' + cid + '"><rect x="' + m.l + '" y="' + m.t + '" width="' + pw + '" height="' + ph + '"/></clipPath>';
+  // grid + axes
+  if (spec.grid !== false && !heat && !spec.noaxes) {
+    s += xt.map((v) => '<path class="dg-grid" d="M' + f(X(v)) + ' ' + m.t + ' V' + (m.t + ph) + '"/>').join('') + yt.map((v) => '<path class="dg-grid" d="M' + m.l + ' ' + f(Y(v)) + ' H' + (m.l + pw) + '"/>').join('');
+  }
+  let ci = 0; const colOf = (l) => l.color || PCOL[ci++ % PCOL.length]; // colours cycle over layers that draw data
+  const legend = [];
+  const layerSvg = layers.map((l) => {
+    const col = ['hline', 'vline', 'region', 'text', 'arrow', 'heat', 'field'].includes(l.kind) ? (l.color || 'muted') : colOf(l);
+    if (l.label) legend.push({ label: l.label, col, kind: l.kind, dash: l.dash });
+    const lw = (l.bold ? ' dg-p-bold' : l.thin ? ' dg-p-thin' : '') + (l.dash ? ' dg-e-dash' : '');
+    if (l.kind === 'line' || l.kind === 'step') {
+      const P = ptsOf(l); let d = '';
+      if (l.kind === 'step') P.forEach((p, i) => { d += (i ? ' H' + f(X(p[0])) + ' V' : 'M') + (i ? f(Y(p[1])) : f(X(p[0])) + ' ' + f(Y(p[1]))); });
+      else d = 'M' + P.map((p) => f(X(p[0])) + ' ' + f(Y(p[1]))).join(' L');
+      return '<path class="dg-p-line dg-s-' + col + lw + '" d="' + d + '"' + (l.opacity != null ? ' style="stroke-opacity:' + l.opacity + '"' : '') + ' clip-path="url(#' + cid + ')"/>';
+    }
+    // dense: thousands of tiny dots as one path of round-capped zero-length strokes (noisy clouds)
+    if (l.kind === 'scatter' && l.dense) return '<path class="dg-p-line dg-s-' + col + '" style="stroke-width:' + (l.r || 1.1) * 2 + 'px;stroke-opacity:' + (l.opacity ?? 0.7) + '" d="' + l.pts.map((p) => 'M' + f(X(p[0])) + ' ' + f(Y(p[1])) + 'h0.1').join('') + '" clip-path="url(#' + cid + ')"/>';
+    if (l.kind === 'scatter' && l.marker === 'x') return '<g clip-path="url(#' + cid + ')">' + l.pts.map((p) => { const cx = X(p[0]), cy = Y(p[1]), k = l.r || 7; return '<path class="dg-p-line dg-p-bold dg-s-' + (p[2] || col) + '" d="M' + f(cx - k) + ' ' + f(cy - k) + ' L' + f(cx + k) + ' ' + f(cy + k) + ' M' + f(cx - k) + ' ' + f(cy + k) + ' L' + f(cx + k) + ' ' + f(cy - k) + '"/>'; }).join('') + '</g>';
+    // markers (n12): triangles (tri, tridown, trileft, triright) and squares, so classes can differ by shape as well as colour
+    if (l.kind === 'scatter' && ['tri', 'tridown', 'trileft', 'triright', 'square'].includes(l.marker)) return '<g clip-path="url(#' + cid + ')">' + l.pts.map((p) => { const cx = X(p[0]), cy = Y(p[1]), k = l.r || 5, q = { tri: [[0, -1.2], [-1, 0.8], [1, 0.8]], tridown: [[0, 1.2], [-1, -0.8], [1, -0.8]], trileft: [[-1.2, 0], [0.8, -1], [0.8, 1]], triright: [[1.2, 0], [-0.8, -1], [-0.8, 1]], square: [[-0.9, -0.9], [0.9, -0.9], [0.9, 0.9], [-0.9, 0.9]] }[l.marker]; return '<path class="dg-p-pt dg-f-' + (p[2] || col) + ' dg-s-' + (p[2] || col) + '" d="M' + q.map(([a, b]) => f(cx + a * k) + ' ' + f(cy + b * k)).join(' L') + ' Z"/>'; }).join('') + '</g>';
+    // field: fn(x,y) -> colour key or null, painted as row runs on an nx*ny grid (decision regions)
+    if (l.kind === 'field') { const nx = l.nx || 160, ny = l.ny || 100; let o = ''; for (let j = 0; j < ny; j++) { const y = ylim[1] - (j + 0.5) / ny * (ylim[1] - ylim[0]); let run = null, start = 0; for (let i = 0; i <= nx; i++) { const k = i < nx ? l.fn(xlim[0] + (i + 0.5) / nx * (xlim[1] - xlim[0]), y) : null; if (k !== run) { if (run) o += '<rect class="dg-f-' + run + '" x="' + f(m.l + start / nx * pw) + '" y="' + f(m.t + j / ny * ph - 0.3) + '" width="' + f((i - start) / nx * pw + 0.3) + '" height="' + f(ph / ny + 0.6) + '" shape-rendering="crispEdges"/>'; run = k; start = i; } } } return '<g clip-path="url(#' + cid + ')"><g opacity="' + (l.opacity ?? 0.25) + '">' + o + '</g></g>'; }
+    if (l.kind === 'scatter') return '<g clip-path="url(#' + cid + ')">' + l.pts.map((p) => '<circle class="dg-p-pt' + (l.open ? ' dg-p-open' : '') + ' dg-f-' + (p[2] || col) + ' dg-s-' + (p[2] || col) + '" cx="' + f(X(p[0])) + '" cy="' + f(Y(p[1])) + '" r="' + (l.r || 3.5) + '"' + (p[3] != null ? ' style="fill-opacity:' + p[3] + '"' : l.opacity != null ? ' fill-opacity="' + l.opacity + '"' : '') + '/>').join('') + (l.labels ? l.pts.map((p, i) => '<text class="dg-t dg-p-cl dg-p-on" x="' + f(X(p[0])) + '" y="' + f(Y(p[1])) + '" text-anchor="middle" dominant-baseline="central">' + esc(l.labels[i]) + '</text>').join('') : '') + '</g>';
+    if (l.kind === 'bars') return l.xs.map((x, i) => { const y0 = l.y0 ?? 0, a = Y(Math.max(l.ys[i], y0)), b = Y(Math.min(l.ys[i], y0)); return '<rect class="dg-p-bar dg-f-' + col + ' dg-s-' + (l.outline || col) + '" x="' + f(X(x - l.width / 2)) + '" y="' + f(a) + '" width="' + f(Math.max(0.5, X(x + l.width / 2) - X(x - l.width / 2) - (l.gap ?? 1))) + '" height="' + f(Math.max(0, b - a)) + '"' + (l.fills?.[i] ? ' data-c="' + l.fills[i] + '"' : '') + '/>'; }).join('');
+    if (l.kind === 'hbars') return l.ys.map((y, i) => '<rect class="dg-p-bar dg-f-' + col + ' dg-s-' + col + '" x="' + f(X(0)) + '" y="' + f(Y(y + l.height / 2)) + '" width="' + f(Math.max(0, X(l.xs[i]) - X(0))) + '" height="' + f(Math.abs(Y(y - l.height / 2) - Y(y + l.height / 2)) - 1) + '"/>').join('');
+    if (l.kind === 'band') { const P = bandPts(l); return '<path class="dg-p-band dg-f-' + col + '" style="fill-opacity:' + (l.opacity ?? 0.25) + '" d="M' + P.map((p) => f(X(p[0])) + ' ' + f(Y(p[2]))).join(' L') + ' L' + P.slice().reverse().map((p) => f(X(p[0])) + ' ' + f(Y(p[1]))).join(' L') + ' Z" clip-path="url(#' + cid + ')"/>'; }
+    if (l.kind === 'region') return '<rect class="dg-p-band dg-f-' + col + (l.hatch ? ' dg-p-hatch' : '') + '" style="fill-opacity:' + (l.opacity ?? 0.22) + '" x="' + f(X(l.x[0])) + '" y="' + f(Y(l.y[1])) + '" width="' + f(X(l.x[1]) - X(l.x[0])) + '" height="' + f(Y(l.y[0]) - Y(l.y[1])) + '" clip-path="url(#' + cid + ')"/>';
+    if (l.kind === 'hline') return '<path class="dg-p-line dg-s-' + col + lw + '" d="M' + m.l + ' ' + f(Y(l.at)) + ' H' + (m.l + pw) + '"/>';
+    if (l.kind === 'vline') return '<path class="dg-p-line dg-s-' + col + lw + '" d="M' + f(X(l.at)) + ' ' + m.t + ' V' + (m.t + ph) + '"/>';
+    if (l.kind === 'text') return text(X(l.x), Y(l.y), l.text, { cls: 'dg-free dg-halo' + (l.cls ? ' ' + l.cls : ''), anchor: l.anchor || 'middle' });
+    if (l.kind === 'arrow') return '<path class="dg-e dg-e-thin" d="M' + f(X(l.from[0])) + ' ' + f(Y(l.from[1])) + ' L' + f(X(l.to[0])) + ' ' + f(Y(l.to[1])) + '" marker-end="url(#' + id + 'a)"/>';
+    if (l.kind === 'mask') { // (n7) many data-space rectangles [x0, x1, y0, y1] of one colour as a single path, so overlaps do not stack opacity
+      return '<path class="dg-p-band dg-f-' + col + '" style="fill-opacity:' + (l.opacity ?? 0.22) + '" d="' + l.rects.map(([a, b, c, d]) => 'M' + f(X(a)) + ' ' + f(Y(c)) + ' H' + f(X(b)) + ' V' + f(Y(d)) + ' H' + f(X(a)) + ' Z').join('') + '" clip-path="url(#' + cid + ')"/>';
+    }
+    if (l.kind === 'disc') { // (n12) data-space circle or ring {cx, cy, r, r0?, color, opacity}; contour bands of radial functions
+      const rx = l.r / (xlim[1] - xlim[0]) * pw, ry = l.r / (ylim[1] - ylim[0]) * ph, cx = X(l.cx), cy = Y(l.cy), ring = (a, b) => 'M' + f(cx - a) + ' ' + f(cy) + ' a' + f(a) + ' ' + f(b) + ' 0 1 0 ' + f(2 * a) + ' 0 a' + f(a) + ' ' + f(b) + ' 0 1 0 ' + f(-2 * a) + ' 0Z';
+      const r0 = l.r0 ? [l.r0 / (xlim[1] - xlim[0]) * pw, l.r0 / (ylim[1] - ylim[0]) * ph] : null;
+      return '<path class="dg-p-band dg-f-' + col + '" fill-rule="evenodd" style="fill-opacity:' + (l.opacity ?? 0.2) + '" d="' + ring(rx, ry) + (r0 ? ring(r0[0], r0[1]) : '') + '" clip-path="url(#' + cid + ')"/>';
+    }
+    if (l.kind === 'heat') {
+      const flat = l.z.flat(), lo = l.lo ?? Math.min(...flat), hi = l.hi ?? Math.max(...flat), cw = pw / l.z[0].length, ch = ph / l.z.length;
+      return l.z.map((row, r) => row.map((v, c) => {
+        const t = hi === lo ? 1 : (v - lo) / (hi - lo), on = t > 0.55;
+        return '<rect class="dg-p-cell" x="' + f(m.l + c * cw) + '" y="' + f(m.t + r * ch) + '" width="' + f(cw) + '" height="' + f(ch) + '" style="fill-opacity:' + f(0.06 + 0.94 * (l.invert ? 1 - t : t)) + '"/>' + (l.labels ? '<text class="dg-t dg-p-cl' + ((l.invert ? !on : on) ? ' dg-p-on' : '') + '" x="' + f(m.l + (c + 0.5) * cw) + '" y="' + f(m.t + (r + 0.5) * ch) + '" text-anchor="middle" dominant-baseline="central">' + esc(l.fmt ? l.fmt(v) : fmtNum(v)) + '</text>' : '');
+      }).join('')).join('');
+    }
+    return '';
+  });
+  s += layerSvg.join('');
+  // frame, ticks (spec.axes === false: bare chart without frame and ticks)
+  if (spec.axes !== false) s += '<path class="dg-ax" d="M' + m.l + ' ' + m.t + ' V' + (m.t + ph) + ' H' + (m.l + pw) + '"/>';
+  if (spec.axes !== false) s += xt.map((v, i) => '<path class="dg-ax" d="M' + f(X(v)) + ' ' + (m.t + ph) + ' v4"/>' + '<text class="dg-tick" x="' + f(X(v)) + '" y="' + (m.t + ph + 8) + '" text-anchor="middle" dominant-baseline="hanging">' + esc(spec.xcat ? spec.xcat[i] : xf(v)) + '</text>').join('');
+  if (spec.axes !== false) s += yt.map((v, i) => '<path class="dg-ax" d="M' + m.l + ' ' + f(Y(v)) + ' h-4"/>' + '<text class="dg-tick" x="' + (m.l - 8) + '" y="' + f(Y(v)) + '" text-anchor="end" dominant-baseline="central">' + esc(spec.noyl ? '' : spec.ycat ? spec.ycat[i] : yf(v)) + '</text>').join('');
+  if (spec.title) s += text(m.l + pw / 2, m.t / 2 + 2, spec.title, { cls: 'dg-caption' });
+  if (spec.xlabel) s += text(m.l + pw / 2, H - 12, spec.xlabel, { cls: 'dg-free' });
+  if (spec.ylabel) s += '<g transform="rotate(-90 14 ' + f(m.t + ph / 2) + ')">' + text(14, m.t + ph / 2, spec.ylabel, { cls: 'dg-free' }) + '</g>';
+  // colorbar (n7): spec.colorbar = {lo, hi, label, color, ticks}; pairs with scatter points [x, y, color, opacity] where opacity = 0.18 + 0.82 * (v - lo) / (hi - lo). Needs margin.r >= 90.
+  if (spec.colorbar) {
+    const cb = spec.colorbar, cc = cb.color || 'solid', bx = m.l + pw + 18, bw = 14, ct = cb.ticks || niceTicks(cb.lo, cb.hi, 5), CY = (v) => m.t + ph - (v - cb.lo) / (cb.hi - cb.lo) * ph;
+    s += '<linearGradient id="' + id + 'cb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" class="dg-gsc-' + cc + '" style="stop-opacity:0.18"/><stop offset="1" class="dg-gsc-' + cc + '" style="stop-opacity:1"/></linearGradient>';
+    s += '<rect class="dg-p-cbar" x="' + bx + '" y="' + m.t + '" width="' + bw + '" height="' + ph + '" style="fill:url(#' + id + 'cb)"/>';
+    s += ct.map((v) => '<path class="dg-ax" d="M' + (bx + bw) + ' ' + f(CY(v)) + ' h4"/><text class="dg-tick" x="' + (bx + bw + 8) + '" y="' + f(CY(v)) + '" text-anchor="start" dominant-baseline="central">' + esc(fmtNum(v)) + '</text>').join('');
+    if (cb.label) s += '<g transform="rotate(-90 ' + (W - 10) + ' ' + f(m.t + ph / 2) + ')">' + text(W - 10, m.t + ph / 2, cb.label, { cls: 'dg-free' }) + '</g>';
+  }
+  // legend
+  if (legend.length && spec.legend !== false) {
+    const pos = spec.legend || 'tr', rowH = 22, lw = 24, tw = Math.max(...legend.map((e) => e.label.length)) * 7.4 + lw + 22, lh = legend.length * rowH + 10;
+    const lx = pos.includes('r') ? m.l + pw - tw - 8 : m.l + 8, ly = pos.includes('t') ? m.t + 8 : m.t + ph - lh - 8;
+    s += '<rect class="dg-p-lg" x="' + f(lx) + '" y="' + f(ly) + '" width="' + f(tw) + '" height="' + lh + '"/>' + legend.map((e, i) => {
+      const cy = ly + 5 + rowH * (i + 0.5), sw = e.kind === 'scatter' ? '<circle class="dg-p-pt dg-f-' + e.col + ' dg-s-' + e.col + '" cx="' + (lx + 18) + '" cy="' + cy + '" r="4"/>' : e.kind === 'bars' || e.kind === 'region' || e.kind === 'band' ? '<rect class="dg-p-bar dg-f-' + e.col + ' dg-s-' + e.col + '" x="' + (lx + 8) + '" y="' + (cy - 5) + '" width="20" height="10"/>' : '<path class="dg-p-line dg-s-' + e.col + (e.dash ? ' dg-e-dash' : '') + '" d="M' + (lx + 8) + ' ' + cy + ' h20"/>';
+      return sw + text(lx + 36, cy, e.label, { cls: 'dg-tick dg-lg-t', anchor: 'start' });
+    }).join('');
+  }
+  return wrap({ w: W, h: H, body: s, label: spec.label, id, cls: 'dg-plot' });
+}
+renderers.plot = plot;
+
+// plotgrid (n1): several plots side by side. spec: {w,h (per panel),cols,gap,label,panels:[plot specs]}; panels may have 'title'. Axes are per panel; use 'noyl' to hide y tick labels on inner panels.
+const inner = (svg) => svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+export function plotgrid(spec) {
+  const id = 'dg' + ++uid, cols = spec.cols || spec.panels.length, gap = spec.gap ?? 14, W = spec.w || 640, ph = spec.h || 260, pw = (W - gap * (cols - 1)) / cols, rows = Math.ceil(spec.panels.length / cols);
+  // spec.legend (n7): one shared legend row above the panels, [{label, color, kind:'line'|'dash'|'point'}]
+  const LH = spec.legend ? 30 : 0; let lx = 8, lg = '';
+  for (const e of spec.legend || []) {
+    const c = e.color || 'solid';
+    lg += (e.kind === 'point' ? '<circle class="dg-p-pt dg-f-' + c + ' dg-s-' + c + '" cx="' + (lx + 10) + '" cy="14" r="4"/>' : '<path class="dg-p-line dg-s-' + c + (e.kind === 'dash' ? ' dg-e-dash' : '') + '" d="M' + lx + ' 14 h20"/>') + text(lx + 28, 14, e.label, { cls: 'dg-tick dg-lg-t', anchor: 'start' });
+    lx += e.label.length * 7.4 + 54;
+  }
+  const body = lg + spec.panels.map((p, i) => '<g transform="translate(' + f((i % cols) * (pw + gap)) + ' ' + f(LH + Math.floor(i / cols) * (ph + gap)) + ')">' + inner(plot({ w: pw, h: ph, ...p })) + '</g>').join('');
+  return wrap({ w: W, h: LH + rows * ph + (rows - 1) * gap, body, label: spec.label, id, cls: 'dg-plot' });
+}
+renderers.plotgrid = plotgrid;
+// plotframes (n1): the same plot stepping through frames (each frame is a full plot spec). spec: {w,h,label,step,frames:[plot specs]}
+export function plotframes(spec) {
+  const id = 'dg' + ++uid, W = spec.w || 620, H = spec.h || 340;
+  // spec.base (n12): a plot spec drawn once underneath every frame (shared background, axes). It shifts the frame children, so use it together with spec.auto (self-running, JS-driven).
+  const body = (spec.base ? '<g>' + inner(plot({ w: W, h: H, ...spec.base })) + '</g>' : '') + spec.frames.map((p, i) => '<g class="dg-frame" style="--i:' + i + '">' + inner(plot({ w: W, h: H, ...p })) + '</g>').join('');
+  return wrap({ w: W, h: H, body, label: spec.label, id, cls: 'dg-plot', frames: spec.frames.length, step: spec.step });
+}
+renderers.plotframes = plotframes;
+
+// ---------- pie: slices:[{label,value,color}], names outside, shares inside ----------
+export function pie(spec) {
+  const id = 'dg' + ++uid, W = spec.w || 400, H = spec.h || 300, cx = W / 2, cy = H / 2, R = Math.min(W / 2 - 90, H / 2 - 24), tot = spec.slices.reduce((a, s) => a + s.value, 0);
+  let a0 = -Math.PI / 2, s = '';
+  const P = (a, k) => [cx + Math.cos(a) * k, cy + Math.sin(a) * k];
+  spec.slices.forEach((sl, i) => {
+    const a1 = a0 + sl.value / tot * 2 * Math.PI, col = sl.color || PCOL[i % PCOL.length], [x0, y0] = P(a0, R), [x1, y1] = P(a1, R), am = (a0 + a1) / 2;
+    s += '<path class="dg-p-bar dg-f-' + col + ' dg-s-' + col + '" style="stroke:var(--dg-bg);stroke-width:2px" d="M' + f(cx) + ' ' + f(cy) + ' L' + f(x0) + ' ' + f(y0) + ' A' + R + ' ' + R + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + f(x1) + ' ' + f(y1) + ' Z"/>';
+    const [ix, iy] = P(am, R * 0.62), [ox, oy] = P(am, R + 14), c = Math.cos(am);
+    s += text(ix, iy, Math.round(sl.value / tot * 100) + '%', { cls: 'dg-p-cl dg-p-on' }) + text(ox, oy, sl.label, { cls: 'dg-free', anchor: c > 0.25 ? 'start' : c < -0.25 ? 'end' : 'middle' });
+    a0 = a1;
+  });
+  return wrap({ w: W, h: H, body: s, label: spec.label, id, cls: 'dg-plot' });
+}
+renderers.pie = pie;

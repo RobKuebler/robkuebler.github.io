@@ -1,0 +1,84 @@
+{
+ "a-performant-recommender-system-without-cold-start-problem/img/1-Uiu7vrL7EvruSHWRbnJ-Mw.webp": {
+  "kind": "plain",
+  "index": 1,
+  "label": "Results of the models on the CrossValidated and MovieLens datasets, in warm and cold start settings; higher is better",
+  "colgroups": [
+   [
+    "",
+    1
+   ],
+   [
+    "CrossValidated",
+    2
+   ],
+   [
+    "MovieLens",
+    2
+   ]
+  ],
+  "head": [
+   "",
+   "Warm",
+   "Cold",
+   "Warm",
+   "Cold"
+  ],
+  "rows": [
+   [
+    "LSI-LR",
+    "0.662",
+    "0.660",
+    "0.686",
+    "0.690"
+   ],
+   [
+    "LSI-UP",
+    "0.636",
+    "0.637",
+    "0.687",
+    "0.681"
+   ],
+   [
+    "MF",
+    "0.541",
+    "0.508",
+    "0.762",
+    "0.500"
+   ],
+   [
+    "LightFM (tags)",
+    "0.675",
+    "0.675",
+    "0.744",
+    "0.707"
+   ],
+   [
+    "LightFM (tags + ids)",
+    "0.682",
+    "0.674",
+    {
+     "t": "0.763",
+     "b": 1
+    },
+    {
+     "t": "0.716",
+     "b": 1
+    }
+   ],
+   [
+    "LightFM (tags + about)",
+    {
+     "t": "0.695",
+     "b": 1
+    },
+    {
+     "t": "0.696",
+     "b": 1
+    },
+    "",
+    ""
+   ]
+  ]
+ }
+}

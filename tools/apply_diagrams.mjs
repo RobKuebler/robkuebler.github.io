@@ -32,7 +32,7 @@ for (const [article, list] of Object.entries(byArticle)) {
     const again = new RegExp('<figure[^>]*>\\s*<img src="img/' + esc(man[s.old[0]].src.replace('img/', '')) + '"[^>]*>(<figcaption>[\\s\\S]*?</figcaption>)?\\s*</figure>', 'g');
     html = html.replace(again, (_, c) => '<figure class="diagram" data-src="' + man[s.old[0]].src + '">' + render(s.spec, { boost: boost.has(s.old.join(',')) }) + (c || '') + '</figure>');
     for (const f of figs.slice(1)) html = html.replace(f.re, () => '');
-    if (s.animated) anim = true;
+    if (s.animated || fig.includes('dg-anim')) anim = true; // step-through figures need diagrams.js
     done++;
   }
   if (!html.includes('/writing/diagrams.css')) html = html.replace(/(<link rel="stylesheet" href="\/writing\/writing.css" \/>)/, '$1\n  <link rel="stylesheet" href="/writing/diagrams.css" />');

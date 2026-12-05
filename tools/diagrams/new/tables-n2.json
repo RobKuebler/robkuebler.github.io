@@ -1,0 +1,169 @@
+{
+ "building-a-simple-auto-encoder-via-decision-trees/img/1-8KElG2oUEo22n8p8VtEo5Q.webp": {
+  "kind": "plain",
+  "index": 1,
+  "pre": "Time cost in seconds. Encoding and decoding are measured in seconds per sample.",
+  "colgroups": [
+   [
+    "",
+    1
+   ],
+   [
+    "MNIST",
+    3
+   ],
+   [
+    "CIFAR-10",
+    3
+   ]
+  ],
+  "head": [
+   "Model",
+   "Train",
+   "Encoding",
+   "Decoding",
+   "Train",
+   "Encoding",
+   "Decoding"
+  ],
+  "rows": [
+   [
+    "$\\mathrm{eForest}$",
+    "19.951",
+    "0.225",
+    "0.968",
+    "59.926",
+    "0.717",
+    "2.062"
+   ],
+   [
+    "$MLP_2$",
+    "274.471",
+    "0.009",
+    "0.006",
+    "1055.958",
+    "0.015",
+    "0.012"
+   ],
+   [
+    "CNN",
+    "249.958",
+    "0.011",
+    "0.010",
+    "280.034",
+    "0.01",
+    "0.01"
+   ],
+   [
+    "SWWAE",
+    "355.743",
+    "0.001",
+    "0.001",
+    "373.080",
+    "0.001",
+    "0.001"
+   ]
+  ]
+ },
+ "building-a-simple-auto-encoder-via-decision-trees/img/1-fNFCHpAenYfY5oNPCh8vYg.webp": {
+  "kind": "plain",
+  "index": 1,
+  "pre": "Performance comparison for model reuse, measured by MSE.",
+  "head": [
+   "Model",
+   "CIFAR train, MNIST test",
+   "MNIST train, Omniglot test"
+  ],
+  "rows": [
+   [
+    "$MLP_2$",
+    "1898.76",
+    "596.24"
+   ],
+   [
+    "CNN-AE",
+    "2657.69",
+    "1280.60"
+   ],
+   [
+    "SWW-AE",
+    "1612.62",
+    "213.87"
+   ],
+   [
+    "$\\mathrm{eForest}^s$",
+    "652.38",
+    "270.54"
+   ],
+   [
+    "$\\mathrm{eForest}^u$",
+    {
+     "t": "90.43",
+     "b": 1
+    },
+    {
+     "t": "12.80",
+     "b": 1
+    }
+   ]
+  ]
+ },
+ "building-a-simple-auto-encoder-via-decision-trees/img/1-Zrhfl1xoWdtO6kGRLe99Gg.webp": {
+  "kind": "plain",
+  "index": 1,
+  "pre": "Performance comparison, measured by MSE. The superscripts $s$ and $u$ denote supervised and unsupervised, respectively.",
+  "head": [
+   "Model",
+   "MNIST",
+   "CIFAR-10"
+  ],
+  "rows": [
+   [
+    "$MLP_1$",
+    "266.85",
+    "1284.98"
+   ],
+   [
+    "$MLP_2$",
+    "163.97",
+    "1226.52"
+   ],
+   [
+    "CNN-AE",
+    "768.02",
+    "865.63"
+   ],
+   [
+    "SWW-AE",
+    "159.8",
+    "590.76"
+   ],
+   [
+    "$\\mathrm{eForest}^s_{500}$",
+    "1386.96",
+    "1623.93"
+   ],
+   [
+    "$\\mathrm{eForest}^s_{1000}$",
+    "701.99",
+    "567.64"
+   ],
+   [
+    "$\\mathrm{eForest}^u_{500}$",
+    "27.39",
+    "579.337"
+   ],
+   [
+    "$\\mathrm{eForest}^u_{1000}$",
+    {
+     "t": "6.86",
+     "b": 1
+    },
+    {
+     "t": "153.68",
+     "b": 1
+    }
+   ]
+  ]
+ }
+}
