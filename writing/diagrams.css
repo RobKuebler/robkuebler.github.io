@@ -1,0 +1,195 @@
+/* Conceptual figures (see tools/lib/diagrams-render.mjs). Aliases over shared.css tokens only: no colour is defined here. */
+.diagram {
+  container-type: inline-size;
+  --dg-ink: var(--text);
+  --dg-line: var(--text-subtle);
+  --dg-bg: var(--bg);
+  --dg-fill: var(--primary-soft);
+  --dg-stroke: var(--primary);
+  --dg-solid: var(--primary);
+  --dg-on-solid: var(--on-primary);
+  --dg-hi: var(--accent);
+  --dg-hi-stroke: var(--accent-strong);
+  --dg-on-hi: var(--on-accent);
+  --dg-plain: var(--surface);
+  --dg-plain-stroke: var(--border-strong);
+  --dg-note: var(--primary-text);
+  text-align: center;
+}
+.diagram > svg { display: block; margin-inline: auto; max-width: 100%; height: auto; overflow: visible; font-family: var(--font-text); }
+
+.dg-t { fill: var(--dg-ink); font-size: calc(0.9375rem * var(--dg-boost, 1)); font-weight: 500; font-variant-numeric: tabular-nums; }
+.dg-nl { font-size: calc(1.0625rem * (1 + (var(--dg-boost, 1) - 1) * 0.4)); font-weight: 600; }
+.dg-el { font-size: calc(0.9375rem * var(--dg-boost, 1)); fill: var(--text-muted); }
+.dg-halo { paint-order: stroke; stroke: var(--dg-bg); stroke-width: 6px; stroke-linejoin: round; }
+.dg-note { font-size: calc(0.8125rem * var(--dg-boost, 1)); font-weight: 700; fill: var(--dg-note); }
+.dg-free { font-size: calc(0.9375rem * var(--dg-boost, 1)); fill: var(--text-muted); }
+.dg-pl { font-size: calc(1rem * var(--dg-boost, 1)); font-weight: 600; }
+.dg-cap { font-family: var(--font-display); font-size: calc(1.125rem * var(--dg-boost, 1)); font-weight: 600; fill: var(--primary-text); }
+.dg-caption { font-size: calc(0.9375rem * var(--dg-boost, 1)); font-weight: 600; fill: var(--text-muted); }
+.dg-v { font-style: italic; }
+.dg-sub { font-size: 0.72em; }
+
+/* nodes: kinds are the only colour switch */
+.dg-n rect, .dg-n circle, .dg-n.dg-inset { fill: var(--dg-fill); stroke: var(--dg-stroke); stroke-width: 1.5px; }
+.dg-n rect { rx: var(--radius-md); }
+.dg-inset { rx: var(--radius-sm); }
+.k-solid > :is(rect, circle), .dg-pt.k-solid { fill: var(--dg-solid); stroke: var(--dg-solid); }
+.k-solid text { fill: var(--dg-on-solid); }
+.k-plain > :is(rect, circle) { fill: var(--dg-plain); stroke: var(--dg-plain-stroke); }
+.k-hi > :is(rect, circle), .dg-inset.k-hi { fill: var(--dg-hi); stroke: var(--dg-hi-stroke); }
+.k-hi text, .k-hi-t { fill: var(--dg-on-hi); }
+.k-win > :is(rect, circle), .dg-inset.k-win { fill: var(--dg-hi); stroke: var(--dg-hi-stroke); }
+.k-win text, .k-win-t { fill: var(--dg-on-hi); }
+.k-c1 > :is(rect, circle) { fill: var(--category-1-bg); stroke: var(--category-1-text); }
+.k-c2 > :is(rect, circle) { fill: var(--category-2-bg); stroke: var(--category-2-text); }
+.k-c3 > :is(rect, circle) { fill: var(--category-3-bg); stroke: var(--category-3-text); }
+.k-c4 > :is(rect, circle) { fill: var(--category-4-bg); stroke: var(--category-4-text); }
+.k-muted > :is(rect, circle) { fill: var(--surface-sunken); stroke: var(--border-strong); }
+.dg-pt { stroke: var(--dg-bg); stroke-width: 2px; }
+.dg-n polygon { fill: var(--dg-fill); stroke: var(--dg-stroke); stroke-width: 1.5px; stroke-linejoin: round; }
+.k-c1 > polygon { fill: var(--category-1-bg); stroke: var(--category-1-text); } .k-c2 > polygon { fill: var(--category-2-bg); stroke: var(--category-2-text); } .k-c3 > polygon { fill: var(--category-3-bg); stroke: var(--category-3-text); } .k-c4 > polygon { fill: var(--category-4-bg); stroke: var(--category-4-text); } .k-plain > polygon { fill: var(--dg-plain); stroke: var(--dg-plain-stroke); } .k-solid > polygon { fill: var(--dg-solid); stroke: var(--dg-solid); }
+.dg-pt.k-soft { fill: var(--dg-fill); stroke: var(--dg-stroke); stroke-width: 1.5px; } .dg-pt.k-plain { fill: var(--dg-plain); stroke: var(--dg-plain-stroke); stroke-width: 1.5px; } .dg-pt.k-c3 { fill: var(--category-3-text); } .dg-pt.k-c2 { fill: var(--category-2-text); }
+.dg-pt.k-c1 { fill: var(--category-1-text); } .dg-pt.k-c4 { fill: var(--category-4-text); } .dg-pt.k-hi { fill: var(--dg-hi); stroke: var(--dg-hi-stroke); }
+
+/* strokes */
+.dg-e, .dg-sep, .dg-div, .dg-brace, .dg-curve { fill: none; stroke: var(--dg-line); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+.dg-e-hi { stroke: var(--dg-stroke); stroke-width: 2.5px; }
+.dg-e-dash, .dg-sep { stroke-dasharray: 5 5; }
+.dg-e-bold { stroke-width: 2.5px; }
+.dg-e-thin { stroke-width: 1.25px; }
+.dg-div { stroke: var(--dg-stroke); stroke-width: 1px; }
+.dg-bar { fill: var(--dg-fill); stroke: var(--dg-stroke); stroke-width: 1.5px; rx: var(--radius-md); }
+.dg-curve { stroke: var(--dg-stroke); stroke-width: 3px; }
+.dg-ah { fill: none; stroke: var(--dg-line); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+.dg-ah-hi { stroke: var(--dg-stroke); stroke-width: 2px; }
+
+/* animated figures: frames stack; each is visible for one step of the loop */
+.dg-frame { opacity: 0; animation-duration: calc(var(--n) * var(--step)); animation-delay: calc(var(--i) * var(--step)); animation-iteration-count: infinite; animation-timing-function: step-end; animation-fill-mode: none; }
+.dg-anim:hover .dg-frame { animation-play-state: paused; }
+@keyframes dg-seq-2 { 0%, 49.99% { opacity: 1; } 50.00%, 100% { opacity: 0; } }
+.dg-anim[style*="--n:2;"] .dg-frame { animation-name: dg-seq-2; }
+@keyframes dg-seq-3 { 0%, 33.32% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
+.dg-anim[style*="--n:3;"] .dg-frame { animation-name: dg-seq-3; }
+@keyframes dg-seq-4 { 0%, 24.99% { opacity: 1; } 25.00%, 100% { opacity: 0; } }
+.dg-anim[style*="--n:4;"] .dg-frame { animation-name: dg-seq-4; }
+@keyframes dg-seq-5 { 0%, 19.99% { opacity: 1; } 20.00%, 100% { opacity: 0; } }
+.dg-anim[style*="--n:5;"] .dg-frame { animation-name: dg-seq-5; }
+@keyframes dg-seq-6 { 0%, 16.66% { opacity: 1; } 16.67%, 100% { opacity: 0; } }
+.dg-anim[style*="--n:6;"] .dg-frame { animation-name: dg-seq-6; }
+@keyframes dg-seq-7 { 0%, 14.28% { opacity: 1; } 14.29%, 100% { opacity: 0; } }
+.dg-anim[style*="--n:7;"] .dg-frame { animation-name: dg-seq-7; }
+@keyframes dg-seq-8 { 0%, 12.49% { opacity: 1; } 12.50%, 100% { opacity: 0; } }
+.dg-anim[style*="--n:8;"] .dg-frame { animation-name: dg-seq-8; }
+
+/* JS step controls take over from the loop */
+.dg-manual .dg-frame { animation: none; opacity: 0; }
+.dg-manual[data-step="0"] .dg-frame:nth-child(2) { opacity: 1; }
+.dg-manual[data-step="1"] .dg-frame:nth-child(3) { opacity: 1; }
+.dg-manual[data-step="2"] .dg-frame:nth-child(4) { opacity: 1; }
+.dg-manual[data-step="3"] .dg-frame:nth-child(5) { opacity: 1; }
+.dg-manual[data-step="4"] .dg-frame:nth-child(6) { opacity: 1; }
+.dg-manual[data-step="5"] .dg-frame:nth-child(7) { opacity: 1; }
+.dg-manual[data-step="6"] .dg-frame:nth-child(8) { opacity: 1; }
+.dg-manual[data-step="7"] .dg-frame:nth-child(9) { opacity: 1; }
+.dg-controls { display: flex; justify-content: center; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+.dg-controls .btn { min-width: var(--control-md); padding-inline: var(--space-3); }
+.dg-count { min-width: 6.5rem; font-size: calc(0.9375rem * var(--dg-boost, 1)); font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  .dg-frame, .dg-anim .dg-frame { animation: none; opacity: 0; }
+  .dg-frame:last-child, .dg-anim .dg-frame:last-child { opacity: 1; }
+}
+
+/* stage figures (batch b1): table nodes, tinted strokes, more animation steps */
+.dg-tbl rect { rx: var(--radius-sm); }
+.dg-tbl .dg-tbl-h { fill: var(--dg-solid); stroke: var(--dg-solid); }
+.dg-tbl .dg-tbl-ht { fill: var(--dg-on-solid); font-size: calc(0.875rem * var(--dg-boost, 1)); font-weight: 600; }
+.dg-tbl .dg-tbl-t { font-size: calc(0.875rem * var(--dg-boost, 1)); font-weight: 500; }
+.dg-ln-c1 { stroke: var(--category-1-text); } .dg-ln-c2 { stroke: var(--category-2-text); } .dg-ln-c3 { stroke: var(--category-3-text); } .dg-ln-c4 { stroke: var(--category-4-text); } .dg-ln-hi { stroke: var(--dg-hi-stroke); }
+.dg-vs { font-family: var(--font-display); font-size: calc(2.25rem * var(--dg-boost, 1)); font-weight: 700; fill: var(--accent-text); }
+.dg-big { font-family: var(--font-display); font-size: calc(1.125rem * var(--dg-boost, 1)); font-weight: 600; fill: var(--text); }
+.dg-n.k-ghost > :is(rect, circle) { fill: none; stroke: none; }
+.dg-n.k-none { display: none; }
+@keyframes dg-seq-9 { 0%, 11.10% { opacity: 1; } 11.11%, 100% { opacity: 0; } }
+.dg-anim[style*="--n:9;"] .dg-frame { animation-name: dg-seq-9; }
+@keyframes dg-seq-10 { 0%, 9.99% { opacity: 1; } 10.00%, 100% { opacity: 0; } }
+.dg-anim[style*="--n:10;"] .dg-frame { animation-name: dg-seq-10; }
+@keyframes dg-seq-11 { 0%, 9.08% { opacity: 1; } 9.09%, 100% { opacity: 0; } }
+.dg-anim[style*="--n:11;"] .dg-frame { animation-name: dg-seq-11; }
+.dg-manual[data-step="8"] .dg-frame:nth-child(10) { opacity: 1; }
+.dg-manual[data-step="9"] .dg-frame:nth-child(11) { opacity: 1; }
+.dg-manual[data-step="10"] .dg-frame:nth-child(12) { opacity: 1; }
+/* filled dot kinds for small point-like nodes (generic) */
+.k-c1s > circle { fill: var(--category-1-text); stroke: var(--dg-bg); stroke-width: 1.5px; }
+.k-c2s > circle { fill: var(--category-2-text); stroke: var(--dg-bg); stroke-width: 1.5px; }
+
+/* shapes + extra kinds (b2) */
+.k-hidden { display: none; }
+.k-dash > :is(rect, circle) { fill: none; stroke: var(--dg-line); stroke-width: 1.5px; stroke-dasharray: 5 5; }
+.dg-k-c1 { stroke: var(--category-1-text); } .dg-k-c2 { stroke: var(--category-2-text); } .dg-k-c3 { stroke: var(--category-3-text); } .dg-k-c4 { stroke: var(--category-4-text); }
+.dg-k-hi { stroke: var(--dg-hi-stroke); } .dg-k-solid { stroke: var(--dg-stroke); } .dg-k-muted { stroke: var(--border-strong); }
+.dg-pt.k-c3 { fill: var(--category-3-text); } .dg-pt.k-muted { fill: var(--text-subtle); }
+.dg-math { font-size: calc(1.75rem * var(--dg-boost, 1)); font-weight: 500; }
+
+/* b4 additions: dashed regions, polygon kinds, coloured annotation text/strokes */
+.k-dashed > :is(rect, polygon) { fill: none; stroke: var(--dg-line); stroke-width: 1.5px; stroke-dasharray: 5 5; }
+.k-muted > polygon { fill: var(--surface-sunken); stroke: var(--border-strong); }
+.k-hi > polygon { fill: var(--dg-hi); stroke: var(--dg-hi-stroke); }
+.dg-pt.k-muted { fill: var(--surface-sunken); stroke: var(--border-strong); stroke-width: 1.5px; }
+.dg-tc1 { fill: var(--category-1-text); } .dg-tc2 { fill: var(--category-2-text); } .dg-tc3 { fill: var(--category-3-text); } .dg-tc4 { fill: var(--category-4-text); }
+.dg-e-c1 { stroke: var(--category-1-text); }
+.dg-sm { font-size: calc(0.8125rem * var(--dg-boost, 1)); }
+.dg-num { font-size: calc(1.5rem * var(--dg-boost, 1)); font-weight: 600; }
+
+/* phones: the figure shrinks to fit, so lift the text to keep it readable */
+@container (max-width: 520px) { .dg-svg.dg-boost { --dg-boost: 1.35; } }
+
+/* KaTeX labels inside figures */
+.dg-fo { display: flex; align-items: center; height: 100%; white-space: nowrap; line-height: 1.25; color: var(--dg-ink); font-family: var(--font-text); }
+.dg-fo .katex { font-size: 1.15em; }
+.dg-fo.dg-nl .katex { font-size: 1.3em; }
+.dg-fo.dg-el, .dg-fo.dg-free, .dg-fo.dg-caption { color: var(--text-muted); }
+.dg-fo.dg-note { color: var(--dg-note); }
+.k-solid .dg-fo, .k-solid.dg-fo { color: var(--dg-on-solid); }
+.k-hi .dg-fo, .k-win .dg-fo { color: var(--dg-on-hi); }
+.dg-fo-box { overflow: visible; }
+.dg-math { display: block; overflow-x: auto; padding-block: var(--space-2); font-size: 1.15rem; }
+.dg-math .katex-display { margin: 0; }
+/* \htmlClass{dg-mark}{...} inside a label: soft ring around a highlighted token */
+.dg-mark { background: var(--category-1-bg); box-shadow: 0 0 0 1.5px var(--category-1-text); border-radius: 0.5em; padding: 0 0.1em; }
+/* coloured text for KaTeX labels (the SVG fill classes do not reach HTML) */
+.dg-fo.dg-tc1 { color: var(--category-1-text); } .dg-fo.dg-tc2 { color: var(--category-2-text); } .dg-fo.dg-tc3 { color: var(--category-3-text); } .dg-fo.dg-tc4 { color: var(--category-4-text); }
+
+/* node icons (camera) and soft two-colour gradient fills (scene boxes with grad) */
+.dg-ico { fill: var(--dg-ink); stroke: none; }
+.k-solid .dg-ico { fill: var(--dg-on-solid); }
+.dg-gs0 { stop-color: var(--category-4-text); stop-opacity: 0.45; }
+.dg-gsm { stop-color: var(--category-2-text); stop-opacity: 0.5; }
+.dg-gs1 { stop-color: var(--category-1-text); stop-opacity: 0.45; }
+
+/* review additions: soft Marigold kind, lake filled dots, pushpins, comic VS */
+.k-hisoft > :is(rect, circle, polygon) { fill: color-mix(in srgb, var(--dg-hi) 26%, transparent); stroke: var(--dg-hi-stroke); }
+.k-c4s > circle { fill: var(--category-4-text); stroke: var(--dg-bg); stroke-width: 1.5px; }
+.dg-pin { --pin: var(--category-1-text); }
+.dg-pin.k-c2 { --pin: var(--category-2-text); } .dg-pin.k-c3 { --pin: var(--category-3-text); } .dg-pin.k-c4 { --pin: var(--category-4-text); }
+.dg-pin path { fill: none; stroke: var(--dg-line); stroke-width: 2px; stroke-linecap: round; }
+.dg-pin circle { fill: var(--pin); stroke: var(--dg-bg); stroke-width: 1.5px; }
+.dg-vs-sf { font-family: var(--font-display); font-size: calc(4.75rem * var(--dg-boost, 1)); font-weight: 800; font-style: italic; letter-spacing: -0.04em; fill: var(--accent); stroke: var(--text); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke fill; transform-box: fill-box; transform-origin: center; transform: rotate(-7deg) skewX(-10deg); filter: drop-shadow(3px 3px 0 var(--category-1-text)); }
+
+/* auto loops are driven by diagrams.js (one class toggle per tick); without JS they rest on the last frame */
+.dg-auto .dg-frame { animation: none !important; opacity: 0; }
+.dg-auto:not(.dg-running) .dg-frame:last-child { opacity: 1; }
+.dg-auto .dg-frame.dg-on { opacity: 1; }
+
+/* joined tables in scenes: tinted row bands, an open outer frame and hairline dividers */
+.dg-n.dg-band rect { stroke: none; rx: 0; }
+.dg-bar-open { fill: none; }
+/* two-class dots with strong contrast: Evergreen (dark) and Marigold (light) */
+.k-gs > circle { fill: var(--dg-solid); stroke: var(--dg-solid); stroke-width: 1.5px; }
+.k-ms > circle { fill: var(--dg-hi); stroke: var(--dg-hi-stroke); stroke-width: 1.5px; }
+/* table cells (sharp boxes) in one line colour and weight, whatever their fill */
+.dg-uniform .dg-n rect[style*="rx:0"] { stroke: var(--border-strong); stroke-width: 1px; }
+/* full-strength gradient (gradFull): left lake, middle plum, right red, from the primitive scales */
+.dg-gs0.dg-gx { stop-color: var(--lake-500); stop-opacity: 1; }
+.dg-gsm.dg-gx { stop-color: var(--plum-500); stop-opacity: 1; }
+.dg-gs1.dg-gx { stop-color: var(--error-500); stop-opacity: 1; }
