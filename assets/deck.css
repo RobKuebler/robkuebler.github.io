@@ -288,6 +288,7 @@ html, body, .reveal-viewport { background: var(--bg); }
   --pad-top: 56px; --pad-x: 72px; --pad-bottom: 48px;
   /* Slide type scale on the 1280×720 canvas */
   --type-eyebrow: 0.9375rem; --type-small: 1.0625rem; --type-body: 1.125rem; --type-subtitle: 1.625rem; --type-title: 2.875rem; --type-title-lg: 4rem;
+  --type-lead: 1.25rem; --type-h3: 1.5rem; --type-h2: 2rem; --type-h1: 2.5rem; --type-stat: 3.5rem; --type-stat-xl: 4.5rem; --type-cell: 0.75rem;
 }
 .reveal .slides .frame { height: 100%; box-sizing: border-box; padding: var(--pad-top) var(--pad-x) var(--pad-bottom); display: flex; flex-direction: column; }
 .reveal .slides .grow { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
@@ -396,3 +397,16 @@ svg .fragment:not(.visible) { opacity: 0; }
 /* PDF export (?print-pdf) */
 html.print-pdf .reveal .slides > .pdf-page > section { height: 720px !important; min-height: 720px; }
 html.print-pdf .frame { height: 720px; }
+
+/* Text colour utilities for deck markup (replace inline style="color:var(--x)") */
+.reveal .slides .fg-border { color: var(--border); }
+.reveal .slides .fg-evergreen-700 { color: var(--evergreen-700); }
+.reveal .slides .fg-evergreen-950 { color: var(--evergreen-950); }
+.reveal .slides .fg-lake-700 { color: var(--lake-700); }
+.reveal .slides .fg-link { color: var(--link); }
+.reveal .slides .fg-neutral-700 { color: var(--neutral-700); }
+.reveal .slides .fg-plum-700 { color: var(--plum-700); }
+.reveal .slides .fg-primary-hover { color: var(--primary-hover); }
+.reveal .slides .fg-terracotta-text { color: var(--terracotta-text); }
+.reveal .slides .fg-text { color: var(--text); }
+.reveal .slides .fg-text-subtle { color: var(--text-subtle); }
