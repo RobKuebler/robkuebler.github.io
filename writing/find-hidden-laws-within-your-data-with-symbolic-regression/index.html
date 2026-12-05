@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Hidden Laws Within Your Data with Symbolic Regression – Robert Kübler</title>
+  <meta name="description" content="Automatically discover fundamental formulas like Kepler and Newton" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/find-hidden-laws-within-your-data-with-symbolic-regression-ebe55c1a4922" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Find Hidden Laws Within Your Data with Symbolic Regression" />
+  <meta property="og:description" content="Automatically discover fundamental formulas like Kepler and Newton" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/find-hidden-laws-within-your-data-with-symbolic-regression/" />
+  <meta property="article:published_time" content="2024-02-09" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Find Hidden Laws Within Your Data with Symbolic Regression</h1>
+      <p class="lead">Automatically discover fundamental formulas like Kepler and Newton</p>
+      <p class="meta"><time datetime="2024-02-09">February 9, 2024</time> · 7 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Evolutionary Algorithms</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-GShQbNoxffVn-6ir.webp" alt="Photo by NASA on Unsplash" width="5200" height="2500" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@nasa?utm_source=medium&amp;utm_medium=referral" rel="noopener">NASA</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>As machine learning practitioners, we usually have a dataset (<em>X</em>, <em>y</em>), and we want to find a function <em>M</em>— also known as a model — such that <em>M</em>(<em>X</em>) ≈ <em>y</em>. Typically, we do not care about the <strong>functional form</strong> of <em>M</em><strong>. </strong>As far as we are concerned,<strong> </strong>our model can be a neural network, a tree-based algorithm, or something completely different — as long as the performance on the test set is good, we are happy.</p>
+<p>However, if we use complex models like these, we might miss out on interesting patterns, maybe even <strong>fundamental physics or economic laws </strong>within our data. In order to do better, I will show you how to build models using <strong>symbolic regression</strong>.<strong> </strong>These models have the property that they consist of only a few terms and can be (re-)implemented easily wherever you want. Let us see what I mean by that.</p>
+<h2>A Physics Experiment</h2>
+<p>Let us assume that we are an experimental physicist and want to find out how long it takes for an object to reach the ground when we drop it from some height <em>h</em>. For example, if you drop an object (<em>that is heavy enough not to be influenced by air resistance</em>) from a height of <em>h</em> = 1.5 m, it will take about <em>t</em> = 0.55 s until it reaches the ground. Try it out!</p>
+<p>However, this is only true for Earth, or other celestial bodies with a <em>gravitational acceleration</em> of<em> g =</em> 9.8067 m/s². The moon, for example, has a gravitational acceleration of 1.625 m/s², and dropping the same object there from 1.5m would take a longer time of about 1.36s, which should align with what you know from movies.</p>
+<p>Now, our task is to find a <strong>general formula <em>t</em>(<em>h</em>, <em>g</em>)</strong> that tells us how long the object needs to reach the ground. This is nothing more than building a model that takes the values height <em>h</em> and gravitational acceleration <em>g</em> and predicts time <em>t</em>. <em>Dear physicists, please bear with me.</em> 😃</p>
+<h3>Collect data and train a model</h3>
+<p>Let us assume that we were flying around with our spaceship, and dropped a few things from different heights and different planets, always measuring how long takes to reach the ground. Here are the first rows of the measurements:</p>
+<figure><img src="img/1-jVNd3lLoZwoP7wGDsS2MhQ.webp" alt="Image by the author." width="235" height="421" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We can now split it into train and test, and then train a standard machine learning model.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> sklearn.ensemble <span class="hljs-keyword">import</span> RandomForestRegressor
+<span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> train_test_split
+
+data = pd.read_csv(<span class="hljs-string">&quot;https://raw.githubusercontent.com/Garve/towards_data_science/main/Symbolic%20Regression/free_fall.csv&quot;</span>)
+X = data[[<span class="hljs-string">&quot;h&quot;</span>, <span class="hljs-string">&quot;g&quot;</span>]]
+y = data[<span class="hljs-string">&quot;t&quot;</span>]
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=<span class="hljs-number">123</span>)
+
+rf = RandomForestRegressor(random_state=<span class="hljs-number">123</span>).fit(X_train, y_train)
+<span class="hljs-built_in">print</span>(rf.score(X_test, y_test))
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># 0.9874788707086176</span></code></pre></div>
+<p>Cool, so we have built a model that learned the underlying pattern very well. But… what is that pattern?</p>
+<h3>Model interpretation</h3>
+<p>It is hard to tell since the actual formula that lives within the model is quite complicated. We can try to see what it has learned using <strong>Shapley values</strong>. It is not really necessary to know what they are for this article, but if you are still interested, I recommend checking out my other article:</p>
+<p><a href="https://towardsdatascience.com/shapley-values-clearly-explained-a7f7ef22b104" rel="noopener">Shapley Values Clearly Explained</a></p>
+<p>Basically, they let you determine <strong>how the different features drive the model output</strong>. Using the awesome library <code>shap</code>, you can do the following:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-comment"># !pip install shap</span>
+<span class="hljs-keyword">import</span> shap
+
+te = shap.TreeExplainer(rf, feature_names=[<span class="hljs-string">&quot;h&quot;</span>, <span class="hljs-string">&quot;g&quot;</span>])
+shapley_values = te(X)
+shap.plots.scatter(shap_values=shapley_values)</code></pre></div>
+<figure><img src="img/1-3Ozp57Xy8X2b9MJVGWCTyQ.webp" alt="Image by the author." width="1005" height="453" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>On the left side, you can see that higher values of <em>h</em> result in higher model outputs, i.e., higher values of <em>t</em>. On the right side, you can see that lower values of <em>g</em> produce higher values of <em>t</em> according to the model. Both observations make sense: if we drop an object from a higher place, it will take longer until it reaches the ground. And if the object gets pulled towards the ground with a stronger force, it will reach the ground faster.</p>
+<p>Usually, we are happy with a result like this and can deploy the model. Still, we can argue that this approach has a few issues:</p>
+<ul><li>the model is quite complicated, there is <strong>zero theoretical insight</strong>,</li><li>and because of this, we have to <strong>deploy it as a scikit-learn model</strong>, i.e.,<strong> </strong>we cannot just reimplement it easily when our deployment service does not like scikit-learn models.</li></ul>
+<p>Let us see how we can build another model that fixes both issues.</p>
+<h2>Symbolic Regression</h2>
+<p>We can utilize a technique called <strong>symbolic regression</strong> that tries to find <strong>simple algebraic expressions</strong> that describe the data. For example, the output of a model training on a dataset with the features <em>x</em>₁, <em>x</em>₂, and <em>x</em>₃ with the target <em>y</em> could be <em>y</em> = √<em>x</em>₁ + sin(<em>x</em>₂/(<em>x</em>₃+1)) or <em>y</em> = exp(<em>x</em>₁²) - <em>x</em>₂. Let us see how it fares on our “free fall” dataset.</p>
+<p>There are many packages for symbolic regression, for example, <a href="https://gplearn.readthedocs.io/en/stable/" rel="noopener">gplearn</a> and <a href="https://github.com/MilesCranmer/PySR" rel="noopener">PySR</a>. I will use gplearn here since it is slightly easier to use, but it has not been updated for 2 years now, unfortunately. PySR is in active development but uses Julia under the hood, so you have another dependency.</p>
+<h3>Fitting symbolic regression</h3>
+<p>First, let us install gplearn via <code>pip install gplearn</code> . Then, we can define a <code>SymbolicRegressor</code> and specify a set of operations — such as addition, or taking a logarithm — that it can use within the formula.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> gplearn.genetic <span class="hljs-keyword">import</span> SymbolicRegressor
+
+
+sr = SymbolicRegressor(
+    function_set=(
+        <span class="hljs-string">&quot;add&quot;</span>,
+        <span class="hljs-string">&quot;sub&quot;</span>,
+        <span class="hljs-string">&quot;mul&quot;</span>,
+        <span class="hljs-string">&quot;div&quot;</span>,
+        <span class="hljs-string">&quot;sqrt&quot;</span>,
+        <span class="hljs-string">&quot;log&quot;</span>,
+        <span class="hljs-string">&quot;abs&quot;</span>,
+        <span class="hljs-string">&quot;neg&quot;</span>,
+    ),
+    random_state=<span class="hljs-number">0</span>,
+)
+
+sr.fit(X_train, y_train)</code></pre></div>
+<p>The model now tries to find a formula that</p>
+<ul><li>is simple, but</li><li>also describes the data well, i.e., with a small loss.</li></ul>
+<p>In my case, this is the result:</p>
+<figure><img src="img/1-Uiugp1RviPIGC7RzTUgJdg.webp" alt="Image by the author." width="345" height="111" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>which is the ugly version of</p>
+<figure><img src="img/1-3n8zA7JzerbaNIeiII1iZg.webp" alt="Image by the author." width="430" height="96" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>since <em>x</em>₀ = <em>h</em> and <em>x</em>₁ = <em>g</em>. Apart from having a <strong>test <em>r</em>² of over 0.999</strong>, this is actually the <strong>correct physics formula</strong> that <a href="https://www.google.com/search?q=free+fall+formula" rel="noopener">describes falling objects</a> without air resistance! You might also find the equivalent formula <em>h</em> = 0.5 · <em>g</em> · <em>t</em>² in literature.</p>
+<blockquote>We have rediscovered what smart physicists found out hundreds of years ago, but without any physics knowledge!</blockquote>
+<p>And don’t only take it from me. The authors of PySR <a href="https://arxiv.org/abs/2305.01582" rel="noopener">published a paper</a> in which they show how many more physical laws could be rediscovered. On page 16, you can see this table:</p>
+<figure><img src="img/1-9jmJvtDj1k2G7w5b-FEDzw.webp" alt="From https://arxiv.org/pdf/2305.01582.pdf ." width="1045" height="730" loading="lazy"><figcaption>From <a href="https://arxiv.org/pdf/2305.01582.pdf" rel="noopener">https://arxiv.org/pdf/2305.01582.pdf</a>.</figcaption></figure>
+<p>In the column, you can see a bunch of symbolic regression libraries. On the left side, there are physical laws. The fractions in the cells are the number of correct expressions rediscovered, divided by the number of total trials. Here are the formulas:</p>
+<figure><img src="img/1-0ub_P8AXVgO8aU__o03LMw.webp" alt="From https://arxiv.org/pdf/2305.01582.pdf ." width="748" height="339" loading="lazy"><figcaption>From <a href="https://arxiv.org/pdf/2305.01582.pdf" rel="noopener">https://arxiv.org/pdf/2305.01582.pdf</a>.</figcaption></figure>
+<p>Planck’s law and the Rydberg formula were too hard to discover for any library. Still, (only) PySR was doing a good job in the other cases. gnlearn was not part of the comparison.</p>
+<h3>How does this sorcery work?</h3>
+<p>So, the functional form of our model can be completely crazy. This is fundamentally different from what happens in neural networks, where the formula itself is fixed, and only the parameters are adjusted. Or from tree-based algorithms such as gradient boosting, where the result is always a piecewise constant function.</p>
+<p>Long story short, people use <strong>evolutionary algorithms</strong> under the hood that would be too long to cover in this article. These are heavily randomized and heuristic processes that are extremely hard to analyze. Still, they can work quite well in practice, as we have seen above. If you want to have a beginner article about evolutionary algorithms, check out my other one:</p>
+<p><a href="https://towardsdatascience.com/an-extensible-evolutionary-algorithm-example-in-python-7372c56a557b" rel="noopener">An extensible Evolutionary Algorithm Example in Python</a></p>
+<p>If you don’t feel like reading it now, here is the gist of it for our current use case:</p>
+<ol><li>Start with a bunch of simple random formulas, e.g. <em>t = h</em>, <em>t = g², t = g + h, t = </em>√<em>h, …</em></li><li>Check how good they are using a loss function, e.g. mean squared error.</li><li>Pick some of the best formulas and <strong>combine </strong>them, e.g. combining <em>t = h </em>and<em> t = g² </em>could result in <em>t = h + g². </em>Or combining<em> t = </em>√<em>h </em>and<em> t = h </em>· <em>g </em>could result in <em>t = </em>√(<em>h </em>· <em>g</em>).</li><li>You can also <strong>mutate</strong> them, e.g. slightly changing <em>t = </em>√(<em>h</em>·<em>g</em>) to <em>t = </em>√(<em>h </em>+ <em>g</em>).</li><li>Now, you have a new set of formulas and can go to step 1 again. Or, if you can spot a very good formula already, stop.</li></ol>
+<p>How these steps are implemented depends on the library you use. You have a lot of freedom to design these steps, making writing these algorithms really fun. The PySR authors describe their specific version of evolutionary algorithms in <a href="https://arxiv.org/abs/2305.01582" rel="noopener">their paper</a> as well.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have seen how easy it is to build models with meaningful formulas. In our example, not only the performance in the test set was better.</p>
+<blockquote>Since our model is just a simple formula, using this model anywhere is trivial.</blockquote>
+<p>For example, you can go to SQL and write this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">SQL</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">SELECT</span>
+  h,
+  g,
+  <span class="hljs-built_in">SQRT</span>(<span class="hljs-number">2</span> <span class="hljs-operator">*</span> h <span class="hljs-operator">/</span> g) <span class="hljs-keyword">AS</span> t_pred
+<span class="hljs-keyword">FROM</span>
+  your_table</code></pre></div>
+<p>and here we go! You can also reimplement this formula in any programming language of your choice easily.</p>
+<p>Sure, the formula is not always short or describes the data well. In this case, you could always add more operations the algorithm can choose from, like the sine, the exponential function, or you can even create your own small building blocks. This could help create a crisp formula again.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/find-hidden-laws-within-your-data-with-symbolic-regression-ebe55c1a4922">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

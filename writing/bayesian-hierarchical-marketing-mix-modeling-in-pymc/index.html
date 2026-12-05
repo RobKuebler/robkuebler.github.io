@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayesian Hierarchical Marketing Mix Modeling in PyMC – Robert Kübler</title>
+  <meta name="description" content="Learn how to build MMMs for different countries the right way" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/bayesian-hierarchical-marketing-mix-modeling-in-pymc-684f6024e57a" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Bayesian Hierarchical Marketing Mix Modeling in PyMC" />
+  <meta property="og:description" content="Learn how to build MMMs for different countries the right way" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/bayesian-hierarchical-marketing-mix-modeling-in-pymc/" />
+  <meta property="article:published_time" content="2022-07-25" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Bayesian Hierarchical Marketing Mix Modeling in PyMC</h1>
+      <p class="lead">Learn how to build MMMs for different countries the right way</p>
+      <p class="meta"><time datetime="2022-07-25">July 25, 2022</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Bayesian Statistics</span><span class="tag tag--on-brand">Pymc</span><span class="tag tag--on-brand">Marketing Mix Modeling</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-UAUwlqs4Seck0i5b.jpg" alt="Photo by Annie Spratt on Unsplash" width="4000" height="2667" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@anniespratt?utm_source=medium&amp;utm_medium=referral" rel="noopener">Annie Spratt</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>I</span>magine that you work in a marketing department and want to investigate if your advertising investments paid off. People who read my other articles know how to do this: <strong>marketing mix modeling! </strong>This method is fascinating because it also works in a <a href="https://www.gartner.com/en/marketing/insights/articles/three-steps-for-marketers-to-prepare-for-a-cookieless-world" rel="noopener">cookieless world</a>.</p>
+<p><a href="https://towardsdatascience.com/introduction-to-marketing-mix-modeling-in-python-d0dd81f4e794" rel="noopener">Introduction to Marketing Mix Modeling in Python</a></p>
+<p>I have also covered Bayesian marketing mix modeling, a way to get more robust models and uncertainty estimates for everything you forecast.</p>
+<p><a href="https://towardsdatascience.com/bayesian-marketing-mix-modeling-in-python-via-pymc3-7b2071f6001a" rel="noopener">Bayesian Marketing Mix Modeling in Python via PyMC3</a></p>
+<p>The Bayesian approach works exceptionally well for <strong>homogeneous data, </strong>meaning that the effects of your advertising spendings are comparable across your dataset. But what happens when we have a heterogeneous dataset, for example, spendings across <strong>several countries</strong>? Two obvious ways to deal with it are the following:</p>
+<ol><li>Ignore the fact that there are several countries in the dataset and build a <strong>single big model</strong>.</li><li>Build <strong>one model per country</strong>.</li></ol>
+<p>Unfortunately, both methods have their disadvantages. Long story short: Ignoring the country leaves you with a too-coarse model; probably, it will be <strong>underfitting</strong>. On the other hand, if you build a model per country, you might end up with too many models to keep track of. And even worse, if some countries don’t have many data points, your model there might <strong>overfit</strong>.</p>
+<p>Usually, it is more efficient to create a hybrid model that is somewhat between these two approaches: <strong>Bayesian hierarchical modeling</strong>! You can read more about it here as well:</p>
+<p><a href="https://towardsdatascience.com/bayesian-hierarchical-modeling-in-pymc3-d113c97f5149" rel="noopener">Bayesian Hierarchical Modeling in PyMC3</a></p>
+<p>How can we benefit from this in our case exactly, you ask? For example, Bayesian hierarchical modeling could produce a model where the <em>TV carryover</em> values in neighboring countries are <strong>not too far apart</strong>, which counters overfitting effects.</p>
+<p>However, if the data suggests that parameters are, in fact, completely different, the Bayesian hierarchical model will be able to pick this up as well, given enough data.</p>
+<p>In the following, I will show you how to combine the <strong>Bayesian marketing mix modeling (BMMM)</strong> with the <strong>Bayesian hierarchical modeling (BHM)</strong> approach to create a — maybe you guessed it — a <strong>Bayesian hierarchical marketing mix model (BHMMM)</strong> in Python using PyMC.</p>
+<blockquote>BHMMM = BMMM + BHM</blockquote>
+<p>Researchers from the former Google Inc. have also written a paper about this idea that I encourage you to <a href="https://static.googleusercontent.com/media/research.google.com/de//pubs/archive/46000.pdf" rel="noopener">check out later</a> as well. [1] You should be able to understand this paper quite well after you have understood my articles about BMMM and BHM.</p>
+<p>Note that I do not use PyMC<strong><em>3</em> </strong>anymore but PyMC, which is a facelift of <a href="https://www.pymc.io/blog/v4_announcement.html#v4_announcement" rel="noopener">this great library</a>. Fortunately, if you knew PyMC3 before, you can also pick up on PyMC. Let’s get started!</p>
+<h2>Preparations</h2>
+<p>First, we will load a synthetic dataset I made up, which is acceptable for training purposes.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>dataset_link = <span class="hljs-string">&quot;https://raw.githubusercontent.com/Garve/datasets/fdb81840fb96faeda5a874efa1b9bbfb83ce1929/bhmmm.csv&quot;</span>
+
+data = pd.read_csv(dataset_link)
+
+X = data.drop(columns=[<span class="hljs-string">&quot;Sales&quot;</span>, <span class="hljs-string">&quot;Date&quot;</span>])
+y = data[<span class="hljs-string">&quot;Sales&quot;</span>]</code></pre></div>
+<figure><img src="img/1-vEJ1kXU3IdhK_j32P9gmmg.webp" alt="The data created by the author. Image by the author." width="598" height="487" loading="lazy"><figcaption>The data created by the author. Image by the author.</figcaption></figure>
+<p>Now, let me copy over some functions from <a href="https://towardsdatascience.com/bayesian-marketing-mix-modeling-in-python-via-pymc3-7b2071f6001a" rel="noopener">my other article</a>, one for computing exponential saturation and one for dealing with carryovers. I adjusted them — i.e., I changed <code>theano.tensor</code> to <code>aesara.tensor</code>, and <code>tt</code> to <code>at</code> — to work with the new PyMC.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> aesara.tensor <span class="hljs-keyword">as</span> at
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">saturate</span>(<span class="hljs-params">x, a</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> - at.exp(-a*x)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">carryover</span>(<span class="hljs-params">x, strength, length=<span class="hljs-number">21</span></span>):
+    w = at.as_tensor_variable(
+        [at.power(strength, i) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(length)]
+    )
+    
+    x_lags = at.stack(
+        [at.concatenate([
+            at.zeros(i),
+            x[:x.shape[<span class="hljs-number">0</span>]-i]
+        ]) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(length)]
+    )
+    
+    <span class="hljs-keyword">return</span> at.dot(w, x_lags)</code></pre></div>
+<p>We can start modeling now.</p>
+<h2>BHMMM Building</h2>
+<p>Before starting with the full model, we could start by building separate models just to see what happens and to have a baseline.</p>
+<h3>Separate Models</h3>
+<p>If we follow the methodology from <a href="https://towardsdatascience.com/bayesian-marketing-mix-modeling-in-python-via-pymc3-7b2071f6001a" rel="noopener">here</a>, we get the following for Germany:</p>
+<figure><img src="img/1-jJQ-7A5OoVZugw9GNIywJg.webp" alt="Model prediction for Germany. Image by the author." width="1314" height="519" loading="lazy"><figcaption>Model prediction for Germany. Image by the author.</figcaption></figure>
+<p>Quite an excellent fit. However, for Switzerland, we only have 20 observations, so the predictions are not too great:</p>
+<figure><img src="img/1-XSNQTum9C6IgC9Yi5a_lFA.webp" alt="Model prediction for Switzerland. Image by the author." width="1314" height="519" loading="lazy"><figcaption>Model prediction for Switzerland. Image by the author.</figcaption></figure>
+<p>This is precisely the reason why the <em>separate models approach</em> is sometimes problematic. There is reason to believe that the people in Switzerland are not entirely different from those in Germany regarding the impact of media on them, and a model should be able to capture this.</p>
+<p>We can also see what the <strong>Switzerland model</strong> has learned about the parameters:</p>
+<figure><img src="img/1-go8JDie77HeldRyqKv0zVA.webp" alt="Posteriors for the Switzerland model. Image by the author." width="1331" height="1125" loading="lazy"><figcaption>Posteriors for the Switzerland model. Image by the author.</figcaption></figure>
+<p>The posteriors are still quite wide due to the lack of Switzerland data points. You can see this from the <code>car_</code> parameters on the right: <strong>the 94% HDI of the carryovers nearly spans across the entire possible range between 0 and 1</strong>.</p>
+<p>Let us build a proper BHMMM now so especially Switzerland can benefit from the larger amount of data that we have from Germany and Austria.</p>
+<h3>PyMC Implementation</h3>
+<p>We introduce some<strong> hyperpriors</strong> that shape the underlying distribution over all countries. For example, the carryover is modeled using a Beta distribution. This distribution has two parameters <em>α</em> and <em>β</em>,<em> </em>and we reserve two hyperpriors <code>car_alpha</code> and <code>car_beta</code> to model these.</p>
+<p>In Line 15, you can see how the hyperpriors are used then to define the carryover per country and channel. Furthermore, I use more tuning steps than usual — 3000 instead of 1000 — because the model is quite complex. Having more tuning steps gives the model an easier time inferring.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">with</span> pm.Model() <span class="hljs-keyword">as</span> bhmmm:
+    <span class="hljs-comment"># Hyperpriors</span>
+    coef_lam = pm.Exponential(<span class="hljs-string">&quot;coef_lam&quot;</span>, lam=<span class="hljs-number">10</span>)
+    sat_lam = pm.Exponential(<span class="hljs-string">&quot;sat_lam&quot;</span>, lam=<span class="hljs-number">10</span>)
+    car_alpha = pm.Exponential(<span class="hljs-string">&quot;car_alpha&quot;</span>, lam=<span class="hljs-number">0.01</span>)
+    car_beta = pm.Exponential(<span class="hljs-string">&quot;car_beta&quot;</span>, lam=<span class="hljs-number">0.01</span>)
+    base_lam = pm.Exponential(<span class="hljs-string">&quot;base_lam&quot;</span>, lam=<span class="hljs-number">10</span>)
+
+    <span class="hljs-comment"># For each country</span>
+    <span class="hljs-keyword">for</span> country <span class="hljs-keyword">in</span> X[<span class="hljs-string">&quot;Country&quot;</span>].unique():
+        X_ = X[X[<span class="hljs-string">&quot;Country&quot;</span>] == country]
+        channel_contributions = []
+
+        <span class="hljs-comment"># For each channel, like in the case without hierarchies</span>
+        <span class="hljs-keyword">for</span> channel <span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;TV&quot;</span>, <span class="hljs-string">&quot;Radio&quot;</span>, <span class="hljs-string">&quot;Banners&quot;</span>]:
+            coef = pm.Exponential(<span class="hljs-string">f&quot;coef_<span class="hljs-subst">{channel}</span>_<span class="hljs-subst">{country}</span>&quot;</span>, lam=coef_lam)
+            sat = pm.Exponential(<span class="hljs-string">f&quot;sat_<span class="hljs-subst">{channel}</span>_<span class="hljs-subst">{country}</span>&quot;</span>, lam=sat_lam)
+            car = pm.Beta(<span class="hljs-string">f&quot;car_<span class="hljs-subst">{channel}</span>_<span class="hljs-subst">{country}</span>&quot;</span>, alpha=car_alpha, beta=car_beta)
+
+            channel_data = X_[channel].values
+            channel_contribution = pm.Deterministic(
+                <span class="hljs-string">f&quot;contribution_<span class="hljs-subst">{channel}</span>_<span class="hljs-subst">{country}</span>&quot;</span>,
+                coef * saturate(carryover(channel_data, car), sat),
+            )
+
+            channel_contributions.append(channel_contribution)
+
+        base = pm.Exponential(<span class="hljs-string">f&quot;base_<span class="hljs-subst">{country}</span>&quot;</span>, lam=base_lam)
+        noise = pm.Exponential(<span class="hljs-string">f&quot;noise_<span class="hljs-subst">{country}</span>&quot;</span>, lam=<span class="hljs-number">0.001</span>)
+
+        sales = pm.Normal(
+            <span class="hljs-string">f&quot;sales_<span class="hljs-subst">{country}</span>&quot;</span>,
+            mu=<span class="hljs-built_in">sum</span>(channel_contributions) + base,
+            sigma=noise,
+            observed=y[X_.index].values,
+        )
+
+    trace = pm.sample(tune=<span class="hljs-number">3000</span>)</code></pre></div>
+<p>And that’s it!</p>
+<h3>Checking the Output</h3>
+<p>Let us only examine how well the model captures the data.</p>
+<figure><img src="img/1-e6kRCev6xl5JM8u4Yp2sLw.webp" alt="" width="1314" height="519" loading="lazy"></figure>
+<figure><img src="img/1-u9hjOcCNI0BJT5Wp0DXn5w.webp" alt="BHMMM prediction results of Germany and Austria. Image by the author." width="1314" height="519" loading="lazy"><figcaption>BHMMM prediction results of Germany and Austria. Image by the author.</figcaption></figure>
+<p>I will not conduct any real checks with metrics now, but from the plots, we can see that the performance of Germany and Austria looks quite well.</p>
+<p>If we compare Switzerland from the BHMMM to the version of the BMMM from before, we can also see that it looks so much better now.</p>
+<figure><img src="img/1-cphV9pCcFEuoST1n-mdVBA.webp" alt="" width="1317" height="519" loading="lazy"></figure>
+<figure><img src="img/1-Ht-3Cqi_uaZWp26XAm8ivQ.webp" alt="BHMMM (left) and BMMM (right) prediction results of Switzerland. Image by the author." width="1314" height="519" loading="lazy"><figcaption>BHMMM (left) and BMMM (right) prediction results of Switzerland. Image by the author.</figcaption></figure>
+<p>This is only possible because we have given Switzerland some context using the data of other similar countries.</p>
+<p>We can also see how the posteriors of the carryovers of Switzerland narrowed down:</p>
+<figure><img src="img/1-Xo8IYtsZeDrWNN1okWc3pA.webp" alt="Image by the author." width="1357" height="1125" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Some distributions are still a bit wild, and we would have to look deeper into how to fix this. There might be sampling issues, or the priors might be bad, among other things. However, we will not do that here.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have taken a quick look at two different Bayesian concepts:</p>
+<ul><li>Bayesian marketing mix modeling to analyze marketing spendings, as well as</li><li>Bayesian hierarchical modeling.</li></ul>
+<p>Combining both approaches, we forged an even better Bayesian marketing mix model. This is especially handy if you deal with some hierarchy, for example, when building a marketing mix model for several related countries.</p>
+<p>This method works so well because <strong>it gives the model context</strong>: if you tell the model to provide a forecast for one country, it can take the information about other countries into account. This is crucial if the model has to operate on an otherwise too-small dataset.</p>
+<p>Another thought I want to give you on your way is the following: In this article, we used a <strong>country hierarchy</strong>. However, you can also think of other hierarchies, for example, a <strong>channel hierarchy</strong>. A channel hierarchy can arise if you say that different channels should behave not too differently, for instance, if your model <strong>not only takes banner spendings</strong> but <strong>banner spendings on website A</strong> and <strong>banner spendings on website B</strong>, where the user behavior of websites A and B are not too different.</p>
+<h2>References</h2>
+<p>[1] Y. Sun, Y. Wang, Y. Jin, D. Chan, J. Koehler, <a href="https://static.googleusercontent.com/media/research.google.com/de//pubs/archive/46000.pdf" rel="noopener">Geo-level Bayesian Hierarchical Media Mix Modeling</a> (2017)</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/bayesian-hierarchical-marketing-mix-modeling-in-pymc-684f6024e57a">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

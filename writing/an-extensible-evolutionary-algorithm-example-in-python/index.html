@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An extensible Evolutionary Algorithm Example in Python – Robert Kübler</title>
+  <meta name="description" content="Learning how to write an easy evolutionary algorithm from scratch in less than 50 lines of code that you can use for your projects. Two examples included!" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/an-extensible-evolutionary-algorithm-example-in-python-7372c56a557b" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="An extensible Evolutionary Algorithm Example in Python" />
+  <meta property="og:description" content="Learning how to write an easy evolutionary algorithm from scratch in less than 50 lines of code that you can use for your projects. Two examples included!" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/an-extensible-evolutionary-algorithm-example-in-python/" />
+  <meta property="article:published_time" content="2020-01-15" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">An extensible Evolutionary Algorithm Example in Python</h1>
+      <p class="lead">Learning how to write an easy evolutionary algorithm from scratch in less than 50 lines of code that you can use for your projects. Two examples included!</p>
+      <p class="meta"><time datetime="2020-01-15">January 15, 2020</time> · 14 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Evolutionary Algorithms</span><span class="tag tag--on-brand">Travelling Salesman</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-ZNEUOm7oSytFiJMJ.webp" alt="Photo by Johannes Plenio on Unsplash" width="4041" height="2274" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@jplenio?utm_source=medium&amp;utm_medium=referral" rel="noopener">Johannes Plenio</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>E</span>volutionary Algorithms are special methods to solve computational problems, such as optimization problems. They often yield very good results in a reasonable amount of time without us having to put a lot of thought into the problem-specific properties. Usually, we only have to adjust some parameters and then let a quite general framework run and bring us a solution. You will see how to implement such a general framework in Python in this article.</p>
+<p>This is especially interesting when dealing with extremely difficult problems, such as <a href="https://en.wikipedia.org/wiki/NP-completeness" rel="noopener">NP-complete</a> ones. These are relevant real-life problems that many companies have to solve every day for which we do not know any efficient algorithm. One of these problems is the optimization version of the <a href="https://en.wikipedia.org/wiki/Travelling_salesman_problem" rel="noopener">Travelling Salesman Problem</a> (TSP), which is phrased like this:</p>
+<blockquote>A salesman wants to sell his goods in n cities. He starts in city 1, visits each of the other n-1 cities exactly once in some order and returns to city 1 again. What is the best order to visit the cities in order to minimize the travelling distance?</blockquote>
+<p>We will pick up this problem later again as a non-trivial example of applying our Evolutionary Algorithm. But before we go there, let us see what Evolutionary Algorithms are and how to apply them to an easy example.</p>
+<blockquote>If you just want to see the code, visit my <a href="https://github.com/Garve/Evo" rel="noopener">GitHub page</a>! ;)</blockquote>
+<h2>An Interesting Example: MarI/O</h2>
+<p>A fun application of Evolutionary Algorithms is MarI/O built by <a href="https://www.youtube.com/channel/UC8aG3LDTDwNR1UQhSn9uVrw" rel="noopener">Seth Bling</a>, based on the “NEAT” paper [3]. A complex Neural network architecture is built from scratch using an Evolutionary Algorithm to play the classic <a href="https://en.wikipedia.org/wiki/Super_Mario_World" rel="noopener">Super Mario World</a>. <em>Nostalgia kicks in.</em></p>
+<p><a href="https://www.youtube.com/watch?v=qv6UVOQ0F44" rel="noopener">Watch the video on YouTube</a></p>
+<h2>Evolutionary Algorithms</h2>
+<p>We will now see how to develop an Evolutionary Algorithm to solve a simple <em>function maximization problem, </em>i.e. we want to find an input <em>x</em> that maximizes the output of a given function <em>f</em>. For <em>f(x, y)=-(x²+y²) </em>the unique solution would be <em>(x, y)=(0, 0)</em>, for example.</p>
+<p>This algorithm can be easily adapted to solve the TSP and other problems as well. But first, let us see what an Evolutionary Algorithm actually is.</p>
+<h3>Motivation</h3>
+<p>Evolutionary Algorithms are designed to resemble the evolution found in nature. Among other things, these three concepts are the core of evolution:</p>
+<ol><li>There is a population of individuals.</li><li>Individuals can reproduce and die. Any of these things happening is determined by its <em>fitness</em>. The higher the fitness, the longer the individual’s properties (DNA) stay in the population, either by the individual itself or its offspring.</li><li>Individuals can mutate, i.e. alter their properties a bit.</li></ol>
+<p>We can use these concepts to create a <em>meta-algorithm, </em>i.e. an algorithm that internally uses other algorithms we have yet to specify<em>, </em>to solve our problem. Don’t worry, we will fill it with life immediately.</p>
+<h3>The Meta-Algorithm</h3>
+<ol><li><strong>Generate an initial population of individuals randomly.</strong></li><li><strong>Evaluate the fitness of each individual in the population.</strong></li><li><strong>Repeat as often as you like:<br/>a) Select individuals with a good fitness score for reproduction.<br/>b) Let them produce offspring.<br/>c) Mutate these offspring.<br/>d) Evaluate the fitness of each individual in the population.<br/>f) Let the individuals with a bad fitness score die.</strong></li><li><strong>Pick the individual with the highest fitness as the solution.</strong></li></ol>
+<p>Wait, this is quite general, isn’t it? There are <strong>a lot</strong> of things that have to be specified.</p>
+<blockquote>What are the individuals?<br/>How many individuals are in the first population and how are they generated?<br/>Which fitness score?<br/>How many parents produce how many offsprings? And how exactly?<br/>How to mutate?<br/>How many individuals die?<br/>Repeat how often?</blockquote>
+<p>Let us now use the problem of maximizing a function to show how we can concretely implement a meta-algorithm.</p>
+<h3>An easy Starting Example</h3>
+<p>Let us use the function <em>f(x)=-x(x-1)(x-2)(x-3)(x-4)</em> on the interval [0, 4] as an example. We wish to find some value to maximize this function. A potential problem might be the local maximum at around 1.4, which we do not want to find!</p>
+<figure><img src="img/1-Q95YzaBvNTixfi38hiXlzQ.webp" alt="The x maximizing f is about 3.6, with a maximal value of also about 3.6." width="705" height="466" loading="lazy"><figcaption>The<em> x </em>maximizing<em> f </em>is about<em> </em>3.6, with a maximal value of also about 3.6.</figcaption></figure>
+<p>Let us see if we can reproduce this using an Evolutional Algorithm. So, let us start answering all the open questions.</p>
+<h3>What are the individuals?</h3>
+<blockquote>The individuals are <strong>always</strong> <strong>potential solution</strong>s to the problem.</blockquote>
+<p>In our example, <strong>numbers between 0 and 4</strong>, since we only consider this function on this interval. This one was easy, right? It will not get much harder than this, I promise.</p>
+<h3>How many individuals are in the first population and how are they generated?</h3>
+<blockquote>The number of individuals is a hyperparameter you have to make up. If you have no clue about what the solution could be, choose the initial population as random as possible.</blockquote>
+<p>In our case, how about we use <strong>10</strong> random individuals, with random meaning <strong>uniformly drawn numbers between 0 and 4</strong>?</p>
+<p>I expect using uniformly random elements to be a good choice since we can cover the entire solution space quite well. If we use, for example, a normal distribution with a mean of 1.4, maybe we would push our solution to be the wrong local maximum around 1.4 as well.</p>
+<figure><img src="img/1-QL1kKPQmXIGlOkDErE5dkw.webp" alt="I have started with the individuals about 0.596, 1.067, 1.184, 1.431, 1.641, 1.792, 2.068, 2.495, 3.169, and 3.785." width="705" height="466" loading="lazy"><figcaption>I have started with the individuals about 0.596, 1.067, 1.184, 1.431, 1.641,<br/> 1.792, 2.068, 2.495, 3.169, and 3.785.</figcaption></figure>
+<h3>Which fitness score?</h3>
+<blockquote>We have to make this one up, too. Our solution should have the highest fitness score.</blockquote>
+<p>We want to maximize our function <em>f</em>, so we can just use <strong>our function <em>f</em> itself</strong>.</p>
+<figure><img src="img/1-tDxXML8Inney46cKgC0K2Q.webp" alt="The right-most individual has the highest fitness score of about 3.1. Some individuals have fitness scores of about 1 and three individuals even have a negative fitness score." width="705" height="466" loading="lazy"><figcaption>The right-most individual has the highest fitness score of about 3.1. Some individuals have fitness scores of about 1 and three individuals even have a negative fitness score.</figcaption></figure>
+<h3>How many parents produce how many offsprings? And how exactly?</h3>
+<blockquote>We have to make this one up, too. All of it.</blockquote>
+<p>In our example, we could always use two individuals to produce one offspring. We could also let them produce more, but let us start easily here. So, if we have <strong>two individuals</strong> (also called <em>parents</em>), their <strong>offspring</strong> could just be the <strong>mean of them</strong>. The offspring of a 1.1 and a 3.5 could be a 2.3, for example. In total, let us produce <strong>three children</strong>, using six distinct parents in total (i.e. each parent only has exactly one partner).</p>
+<p>Again, these are all things that I arbitrarily decided. You can use other strategies to conduct this step, too! Use one or three parents per offspring, make parents get five children, and play round.</p>
+<p>The six individuals with the highest fitness are the numbers 1.792, 1.184, 3.169, 1.641, 1.431, and 3.785 (in increasing order of fitness). Now, let’s say that 2 neighbors in this list get offspring:</p>
+<ul><li>1.792 with 1.184: <strong>1.488</strong></li><li>3.169 with 1.641: <strong>2.405</strong></li><li>1.431 with 3.785: <strong>2.608</strong></li></ul>
+<figure><img src="img/1-MYTFH-d-PQ5LSlc3Ean4_A.webp" alt="The miracle of life!" width="705" height="466" loading="lazy"><figcaption>The miracle of life!</figcaption></figure>
+<h3>How to mutate?</h3>
+<blockquote>Alter the offsprings a little bit probabilistically. This is a good way to explore more possible solutions in different places and don’t go the wrong way deterministically.</blockquote>
+<p>In our case, we can just add <strong>Gaussian noise</strong> to each offspring. Maybe a <strong>mean of zero</strong> and a <strong>standard deviation of 0.25</strong> is fine. Also, remember:</p>
+<p>The individuals have to be potential solutions! So, the mutation must not push the children out of the feasible interval [0, 4]. If this happens, set the children to the closest edge of the interval.</p>
+<figure><img src="img/1-8f3zPdkwbgvNycPJx3tz0g.webp" alt="The orange points shifted a bit after the mutation." width="705" height="466" loading="lazy"><figcaption>The orange points shifted a bit after the mutation.</figcaption></figure>
+<h3>How many individuals die?</h3>
+<blockquote>As many as you like. Maybe it’s good to keep the population the same size over the steps, since otherwise the population size might explode or everyone dies at some point.</blockquote>
+<p>Since we have 13 individuals in the population now, let three of them die and we end up with 10 again. Let us pick the ones with the <strong>worst fitness, </strong>which are the old individuals <strong>0.596 and 2.495 </strong>as well as the<strong> </strong>newly created individual<strong> 2.121</strong>. 😔</p>
+<figure><img src="img/1-pPvKMWPkQlLwreDWMwHW-Q.webp" alt="The circle of life." width="705" height="466" loading="lazy"><figcaption>The circle of life.</figcaption></figure>
+<h3>Repeat how often?</h3>
+<blockquote>As often as you like. Just check sometimes, until you see that the solutions don’t get better anymore.</blockquote>
+<p>Maybe let us fix <strong>50 epochs</strong> and see what happens. After our artificial evolution worked all the way through, we can check all the individuals and pick the one with the highest score as the solution to our problem.</p>
+<p>The evolution up to epoch no. 50 looks like this:</p>
+<figure><img src="img/1-lNTHolf65dZRG0ccJ7csHA.webp" alt="" width="864" height="576" loading="lazy"></figure>
+<p>We can see that the algorithm worked! But it looks like it was a close call. Up to epoch 25, the population was gathering around the other local maximum at around <em>x </em>= 1.4. Luckily, we had an individual far away at 4, which managed to pull the population to the right side, starting from epoch 25.</p>
+<p>We can also see this shift around epoch 25 when looking at the fitness score of the best individuals in the population in each epoch.</p>
+<figure><img src="img/1-qEdFfqsUI76zZfNHPpt3cQ.webp" alt="It skyrocketed at around epoch 25." width="720" height="496" loading="lazy"><figcaption>It skyrocketed at around epoch 25.</figcaption></figure>
+<h3>Discussion</h3>
+<p>Okay, so we have seen how the algorithm worked and that we even got the correct answer (or at least a very good approximation) in the end! There was a bit of luck involved, but this will always be the same. We could have been even unluckier and our initial population could have started around the local maximum at <em>x </em>= 1.4. Then it would have been very unlikely that individuals would have broken out of this region, as in this example:</p>
+<figure><img src="img/1-7csB3nPHD95FYf6PMD6nOQ.webp" alt="A failed attempt. The algorithm only finds the wrong local maximum." width="864" height="576" loading="lazy"><figcaption>A failed attempt. The algorithm only finds the wrong local maximum.</figcaption></figure>
+<p>It can still be the case that a mutation pushes an individual to the right side, which in turn pulls more individuals with it. But this is highly unlikely since a mutation pushes an individual by at most 0.75 in any direction with probability &gt; 99% since the standard deviation was 0.25.</p>
+<p>So, is it good to use a more extreme mutation? Well, if we exaggerate, the individuals just jump all over the place or gather in the two corners <em>x </em>= 0 and <em>x </em>= 4. So we have to be a bit careful about choosing the parameters here.</p>
+<blockquote>From a theoretical standpoint, you can see an evolutionary algorithm as a heavily randomized algorithm. The initial population is random, individuals generate offspring via more or less complicated operations, the offspring mutate using randomness and all of this is repeated hundreds, thousands, millions of times.</blockquote>
+<blockquote>Therefore, it is very hard to analyze these algorithms and give any theoretical bounds on their success probability or the quality of their results. For very easy algorithms this is possible, such as the <em>(1 + 1) evolutionary algorithm [1] </em>for maximizing extremely simple functions or an algorithm for solving the <em>Simplified Multiobjective Knapsack Problem [2], </em>but examples like this are rarely seen.</blockquote>
+<blockquote>However, if a run did not work, just try it again with the same or other parameters.</blockquote>
+<h2>Implementation in Python</h2>
+<p>Here, I will share my implementation with you. I tried to make it general and abstract, so you can easily use it for your purposes.</p>
+<p>If you have never used <strong>A</strong>bstract <strong>B</strong>ase <strong>C</strong>lasses before, don’t worry. The class <code>Individual</code> is only there to tell you which interface you have to use for the objects that represent your individuals. Your individuals need a value (the payload, the potential solution), you have to implement a random initialization, a mutation, and a pair function.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python · restored from the GitHub repo</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">from</span> abc <span class="hljs-keyword">import</span> ABC, abstractmethod
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">Individual</span>(ABC):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(self, value=<span class="hljs-literal">None</span>, init_params=<span class="hljs-literal">None</span>):
+        self.value = value <span class="hljs-keyword">if</span> value <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">else</span> self._random_init(init_params)
+
+    @abstractmethod
+    <span class="hljs-keyword">def</span> <span class="hljs-title">pair</span>(self, other, pair_params):
+        <span class="hljs-keyword">pass</span>
+
+    @abstractmethod
+    <span class="hljs-keyword">def</span> <span class="hljs-title">mutate</span>(self, mutate_params):
+        <span class="hljs-keyword">pass</span>
+
+    @abstractmethod
+    <span class="hljs-keyword">def</span> <span class="hljs-title">_random_init</span>(self, init_params):
+        <span class="hljs-keyword">pass</span>
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">Optimization</span>(Individual):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">pair</span>(self, other, pair_params):
+        <span class="hljs-keyword">return</span> Optimization(pair_params[<span class="hljs-string">&#x27;alpha&#x27;</span>] * self.value + (<span class="hljs-number">1</span> - pair_params[<span class="hljs-string">&#x27;alpha&#x27;</span>]) * other.value)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">mutate</span>(self, mutate_params):
+        self.value += np.random.normal(<span class="hljs-number">0</span>, mutate_params[<span class="hljs-string">&#x27;rate&#x27;</span>], mutate_params[<span class="hljs-string">&#x27;dim&#x27;</span>])
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(self.value)):
+            <span class="hljs-keyword">if</span> self.value[i] &lt; mutate_params[<span class="hljs-string">&#x27;lower_bound&#x27;</span>]:
+                self.value[i] = mutate_params[<span class="hljs-string">&#x27;lower_bound&#x27;</span>]
+            <span class="hljs-keyword">elif</span> self.value[i] &gt; mutate_params[<span class="hljs-string">&#x27;upper_bound&#x27;</span>]:
+                self.value[i] = mutate_params[<span class="hljs-string">&#x27;upper_bound&#x27;</span>]
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">_random_init</span>(self, init_params):
+        <span class="hljs-keyword">return</span> np.random.uniform(init_params[<span class="hljs-string">&#x27;lower_bound&#x27;</span>], init_params[<span class="hljs-string">&#x27;upper_bound&#x27;</span>], init_params[<span class="hljs-string">&#x27;dim&#x27;</span>])
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">Population</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(self, size, fitness, individual_class, init_params):
+        self.fitness = fitness
+        self.individuals = [individual_class(init_params=init_params) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(size)]
+        self.individuals.sort(key=<span class="hljs-keyword">lambda</span> x: self.fitness(x))
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">replace</span>(self, new_individuals):
+        size = <span class="hljs-built_in">len</span>(self.individuals)
+        self.individuals.extend(new_individuals)
+        self.individuals.sort(key=<span class="hljs-keyword">lambda</span> x: self.fitness(x))
+        self.individuals = self.individuals[-size:]
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">get_parents</span>(self, n_offsprings):
+        mothers = self.individuals[-<span class="hljs-number">2</span> * n_offsprings::<span class="hljs-number">2</span>]
+        fathers = self.individuals[-<span class="hljs-number">2</span> * n_offsprings + <span class="hljs-number">1</span>::<span class="hljs-number">2</span>]
+
+        <span class="hljs-keyword">return</span> mothers, fathers
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">Evolution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(self, pool_size, fitness, individual_class, n_offsprings, pair_params, mutate_params, init_params):
+        self.pair_params = pair_params
+        self.mutate_params = mutate_params
+        self.pool = Population(pool_size, fitness, individual_class, init_params)
+        self.n_offsprings = n_offsprings
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">step</span>(self):
+        mothers, fathers = self.pool.get_parents(self.n_offsprings)
+        offsprings = []
+
+        <span class="hljs-keyword">for</span> mother, father <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(mothers, fathers):
+            offspring = mother.pair(father, self.pair_params)
+            offspring.mutate(self.mutate_params)
+            offsprings.append(offspring)
+
+        self.pool.replace(offsprings)</code></pre></div>
+<p>Then the Pool and Evolution classes take care of the rest. I also implemented the function maximization example, to show you what this can look like. I used a few more parameters there, but if you replace all lower bounds with 0, upper bounds with 4, rate with 0.25, dim with 1, and alpha = 0.5, you end up exactly with our example again.</p>
+<p>You can use these classes like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python · restored from the GitHub repo</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> evo <span class="hljs-keyword">import</span> Evolution, Optimization
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">fitness</span>(opt):
+    <span class="hljs-keyword">return</span> -opt.value[<span class="hljs-number">0</span>] * (opt.value[<span class="hljs-number">0</span>] - <span class="hljs-number">1</span>) * (opt.value[<span class="hljs-number">0</span>] - <span class="hljs-number">2</span>) * (opt.value[<span class="hljs-number">0</span>] - <span class="hljs-number">3</span>) * (opt.value[<span class="hljs-number">0</span>] - <span class="hljs-number">4</span>)
+
+
+evo = Evolution(
+    pool_size=<span class="hljs-number">10</span>, fitness=fitness, individual_class=Optimization, n_offsprings=<span class="hljs-number">3</span>,
+    pair_params={<span class="hljs-string">&#x27;alpha&#x27;</span>: <span class="hljs-number">0.5</span>},
+    mutate_params={<span class="hljs-string">&#x27;lower_bound&#x27;</span>: <span class="hljs-number">0</span>, <span class="hljs-string">&#x27;upper_bound&#x27;</span>: <span class="hljs-number">4</span>, <span class="hljs-string">&#x27;rate&#x27;</span>: <span class="hljs-number">0.25</span>, <span class="hljs-string">&#x27;dim&#x27;</span>: <span class="hljs-number">1</span>},
+    init_params={<span class="hljs-string">&#x27;lower_bound&#x27;</span>: <span class="hljs-number">0</span>, <span class="hljs-string">&#x27;upper_bound&#x27;</span>: <span class="hljs-number">4</span>, <span class="hljs-string">&#x27;dim&#x27;</span>: <span class="hljs-number">1</span>}
+)
+n_epochs = <span class="hljs-number">50</span>
+
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_epochs):
+    evo.step()
+
+<span class="hljs-built_in">print</span>(evo.pool.individuals[-<span class="hljs-number">1</span>].value)</code></pre></div>
+<p>And off you go!</p>
+<p>So far we have gained some confidence with a small toy problem, but now it is time to get back to the difficult TSP again.</p>
+<h2>The Travelling Salesman Problem</h2>
+<p>The TSP is all about finding the shortest round trip through <em>n </em>cities. Use these, as an example:</p>
+<figure><img src="img/1-uiu5Z0zaoX5VmIST4KX5CQ.webp" alt="Ten cities on a map." width="710" height="484" loading="lazy"><figcaption>Ten cities on a map.</figcaption></figure>
+<p>The solution to the TSP looks like this:</p>
+<figure><img src="img/1-jLmu1J8F3Popqb8m_tPE2g.webp" alt="The shortest round trip visiting all cities." width="710" height="484" loading="lazy"><figcaption>The shortest round trip visiting all cities.</figcaption></figure>
+<h3>Some quick Facts</h3>
+<p>There exist numerous algorithms to solve this one. They range from <em>exhaustive search </em>(trying out all ways) to more complicated algorithms. However, all of these methods are slow, and if <a href="https://en.wikipedia.org/wiki/P_versus_NP_problem" rel="noopener">P≠NP</a>, we can not expect any fast algorithm to emerge, ever.</p>
+<p>The exhaustive search will let you solve problems up to maybe 15 cities if you can wait for a few days. Other methods like the <a href="https://en.wikipedia.org/wiki/Held%E2%80%93Karp_algorithm" rel="noopener">Held-Karp algorithm</a> let you solve instances up to 50 cities, optimistically.</p>
+<p>If you drop the need for the solution to be the best, <a href="https://en.wikipedia.org/wiki/Christofides_algorithm" rel="noopener">Christofides Algorithm</a> from 1976 will give you a solution <strong>in a short amount of time</strong> that is <strong>provably</strong> at most 50% longer than the shortest round trip.</p>
+<blockquote>Think about why this is an awesome result: <strong>We don’t even know the shortest round trip length</strong>, but still we can say that the round trip return by this algorithm is less than 50% longer than this unknown solution!</blockquote>
+<p>But now, let us get you what you have waited for: an Evolutionary Algorithm for solving TSP!</p>
+<h2>An Evolutionary Algorithm for solving TSP</h2>
+<p>This time, we start off with 20 cities. The amount is still low enough to solve it with the Held-Karp algorithm, so we can even check if we got the best solution in the end! Here is the map:</p>
+<figure><img src="img/1-jR79xxTv8OXGnTVtggNztw.webp" alt="Twenty cities on a map. Let’s not even bother trying an exhaustive search on this one. Maybe these cities don’t even exist anymore until we get the shortest round trip." width="710" height="484" loading="lazy"><figcaption>Twenty cities on a map. Let’s not even bother trying an exhaustive search on this one. Maybe these cities don’t even exist anymore until we get the shortest round trip.</figcaption></figure>
+<p>Now, we have to answer all the questions again. Let us first answer the easier “number questions” (hyperparameters that we can easily adjust if things don’t workout):</p>
+<ul><li>How many epochs?<strong> 1000</strong></li><li>How many starting individuals? <strong>100</strong></li><li>How many parents? <strong>60</strong> (two produce one offspring, like before)</li><li>How many offsprings? <strong>30</strong></li><li>How many dying individuals? <strong>30</strong></li></ul>
+<p>The exciting questions are dealing with the implementation of a class <code>TSP</code> that we have to define now. What are the individuals? How does the random initialization work? The paring? The mutation? What is the fitness score?</p>
+<h3>The initial Population</h3>
+<p>Let’s start with a basic one: <strong>What are the individuals here? </strong>Protip: It’s not the cities. Again:</p>
+<blockquote>The individuals are always potential solutions to the problem.</blockquote>
+<p>In the case of TSP, we search for a short round trip. With “short”, we mean the sum of the Euclidean distances between every two cities in the round trip. We can represent such a round trip as a list of <em>n </em>numbers, e.g. (0, 3, 1) reads as “Start from city 0, then go to city 3, from there to city 1, then back to city 0.”. So, our <strong>individuals are lists of numbers</strong>, containing each number from 0 to <em>n</em>-1 exactly once, i.e.<strong> permutations on {0, 1, 2, …, n-1}</strong>.</p>
+<blockquote>Within the whole process, we have to maintain this property. There is no point in keeping individuals in the population that don’t represent a feasible solution to the problem since it clogs the population, and we might even pick it in the end, giving us an invalid solution.</blockquote>
+<p>And how to initialize them? Well, just take a random permutation of the numbers from 0 to <em>n</em>-1. This should do the job.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">_random_init</span>(<span class="hljs-params">self, init_params</span>):
+    <span class="hljs-keyword">return</span> np.random.choice(
+        a=<span class="hljs-built_in">range</span>(init_params[<span class="hljs-string">&#x27;n_cities&#x27;</span>]),
+        size=init_params[<span class="hljs-string">&#x27;n_cities&#x27;</span>],
+        replace=<span class="hljs-literal">False</span>
+    )</code></pre></div>
+<p>Let us continue with the mutation procedure.</p>
+<h3>Mutation</h3>
+<p>So, how can we alter a round trip in a simple way? Imagine we have a round trip through five cities, for example (3, 1, 4, 2, 0). An easy way is to just randomly swap out two elements. Our example could mutate to (0, 1, 4, 2, 3) or (3, 4, 1, 2, 0). We can also swap more than one time and make a hyperparameter <code>rate</code> out of it comparable to the standard deviation in the function maximization example before.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">mutate</span>(<span class="hljs-params">self, mutate_params</span>):
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(mutate_params[<span class="hljs-string">&#x27;rate&#x27;</span>]):
+        i, j = np.random.choice(
+            a=<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(self.value)),
+            size=<span class="hljs-number">2</span>,
+            replace=<span class="hljs-literal">False</span>)
+        self.value[i], self.value[j] = self.value[j], self.value[i]</code></pre></div>
+<p>It is clear that this kind of mutation preserves the property, that individuals are permutations, i.e. feasible solutions.</p>
+<p>The most interesting thing here is probably the <code>pair</code> function.</p>
+<h3>Pairing</h3>
+<p>Let us assume that we have the following individuals which we want to use as parents:</p>
+<figure><img src="img/1-8sNC3PW97gWuFcNevdS1wQ.webp" alt="" width="383" height="202" loading="lazy"></figure>
+<p>The way you can do this is the following: You copy the right half of the second individual into the right half of the first individual.</p>
+<figure><img src="img/1-v8Q2Nm0C2T-FuhV5XUflyw.webp" alt="The right half of the first individual gets replaced. The 4 replaces the old 5, 2 replaces 3, and 3 replaces 1." width="390" height="272" loading="lazy"><figcaption>The right half of the first individual gets replaced. The 4 replaces the old 5, 2 replaces 3, and 3 replaces 1.</figcaption></figure>
+<p>We want to use the altered first individual as the offspring now, but this does not work as-is since there are duplicate numbers now. Hence, the left half of the altered first individual has to be repaired first. We can do it like this:</p>
+<p>The 4 that was inserted into the right half kicked out the 5 that was there before. So, let us replace the 4 in the left half with this 5 since it is missing now. Doing the same with 2 that kicked out a 3 gives the following:</p>
+<figure><img src="img/1-bez7Gr9OJ-78Ct4yG1-xtw.webp" alt="" width="390" height="272" loading="lazy"></figure>
+<p>But there is the next problem: We have number 3 two times now. But we can repeat this procedure several more times until we get a feasible individual again. The 3 is the problem. It initially kicked out the 1. So replace the 3 from the left half with a 1, and voila: <strong>the offspring is (0, 5, 1, 4, 2, 3)</strong>.</p>
+<h3>Implementation</h3>
+<p>In total, our class <code>TSP</code> looks like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python · restored from the GitHub repo</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">TSP</span>(Individual):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">pair</span>(self, other, pair_params):
+        self_head = self.value[:<span class="hljs-built_in">int</span>(<span class="hljs-built_in">len</span>(self.value) * pair_params[<span class="hljs-string">&#x27;alpha&#x27;</span>])].copy()
+        self_tail = self.value[<span class="hljs-built_in">int</span>(<span class="hljs-built_in">len</span>(self.value) * pair_params[<span class="hljs-string">&#x27;alpha&#x27;</span>]):].copy()
+        other_tail = other.value[<span class="hljs-built_in">int</span>(<span class="hljs-built_in">len</span>(other.value) * pair_params[<span class="hljs-string">&#x27;alpha&#x27;</span>]):].copy()
+
+        mapping = {other_tail[i]: self_tail[i] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(self_tail))}
+
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(self_head)):
+            <span class="hljs-keyword">while</span> self_head[i] <span class="hljs-keyword">in</span> other_tail:
+                self_head[i] = mapping[self_head[i]]
+
+        <span class="hljs-keyword">return</span> TSP(np.hstack([self_head, other_tail]))
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">mutate</span>(self, mutate_params):
+        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(mutate_params[<span class="hljs-string">&#x27;rate&#x27;</span>]):
+            i, j = np.random.choice(<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(self.value)), <span class="hljs-number">2</span>, replace=<span class="hljs-literal">False</span>)
+            self.value[i], self.value[j] = self.value[j], self.value[i]
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">_random_init</span>(self, init_params):
+        <span class="hljs-keyword">return</span> np.random.choice(<span class="hljs-built_in">range</span>(init_params[<span class="hljs-string">&#x27;n_cities&#x27;</span>]), init_params[<span class="hljs-string">&#x27;n_cities&#x27;</span>], replace=<span class="hljs-literal">False</span>)</code></pre></div>
+<p>Here I also introduced another hyperparameter alpha, which decides where to split the individuals. For my example, I used alpha=0.5.</p>
+<h3>Fitness Score</h3>
+<p>Since we want to minimize the round trip length, we can just use <strong>minus the length of the round trip </strong>as the fitness score.</p>
+<h2>Experiments</h2>
+<p>Let us solve the TSP with 20 cities! I used the following code: I defined a fitness function, a function to compute the round trip length, and a function to compute the distance matrix (pairwise distances between two cities).</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python · restored from the GitHub repo</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">from</span> evo <span class="hljs-keyword">import</span> Evolution, TSP
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">tsp_fitness_creator</span>(cities):
+    matrix = []
+    <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> cities:
+        row = []
+        <span class="hljs-keyword">for</span> city_ <span class="hljs-keyword">in</span> cities:
+            row.append(np.linalg.norm(city - city_))
+        matrix.append(row)
+    distances = np.array(matrix)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">fitness</span>(tsp):
+        res = <span class="hljs-number">0</span>
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(tsp.value)):
+            res += distances[tsp.value[i], tsp.value[(i + <span class="hljs-number">1</span>) % <span class="hljs-built_in">len</span>(tsp.value)]]
+        <span class="hljs-keyword">return</span> -res
+
+    <span class="hljs-keyword">return</span> fitness
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">compute_distances</span>(cities):
+    distances = []
+    <span class="hljs-keyword">for</span> from_city <span class="hljs-keyword">in</span> cities:
+        row = [np.linalg.norm(from_city - to_city) <span class="hljs-keyword">for</span> to_city <span class="hljs-keyword">in</span> cities]
+        distances.append(row)
+    <span class="hljs-keyword">return</span> np.array(distances)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">route_length</span>(distances, route):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(
+        distances[route[i], route[(i + <span class="hljs-number">1</span>) % <span class="hljs-built_in">len</span>(route)]]
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(route))
+    )
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">plot_route</span>(cities, route, distances):
+    length = route_length(distances, route)
+
+    plt.figure(figsize=(<span class="hljs-number">12</span>, <span class="hljs-number">8</span>))
+    plt.scatter(x=cities[:, <span class="hljs-number">0</span>], y=cities[:, <span class="hljs-number">1</span>], s=<span class="hljs-number">1000</span>, zorder=<span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(cities)):
+        plt.text(cities[i][<span class="hljs-number">0</span>], cities[i][<span class="hljs-number">1</span>], <span class="hljs-built_in">str</span>(i), horizontalalignment=<span class="hljs-string">&#x27;center&#x27;</span>, verticalalignment=<span class="hljs-string">&#x27;center&#x27;</span>, size=<span class="hljs-number">16</span>,
+                 c=<span class="hljs-string">&#x27;white&#x27;</span>)
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(route)):
+        plt.plot([cities[route[i]][<span class="hljs-number">0</span>], cities[route[(i + <span class="hljs-number">1</span>) % <span class="hljs-built_in">len</span>(route)]][<span class="hljs-number">0</span>]],
+                 [cities[route[i]][<span class="hljs-number">1</span>], cities[route[(i + <span class="hljs-number">1</span>) % <span class="hljs-built_in">len</span>(route)]][<span class="hljs-number">1</span>]], <span class="hljs-string">&#x27;k&#x27;</span>, zorder=<span class="hljs-number">0</span>)
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(route)&gt;<span class="hljs-number">0</span>:
+        plt.title(<span class="hljs-string">f&#x27;Visiting {len(route)} cities in length {length:.2f}&#x27;</span>, size=<span class="hljs-number">16</span>)
+    <span class="hljs-keyword">else</span>:
+        plt.title(<span class="hljs-string">f&#x27;{len(cities)} cities&#x27;</span>, size=<span class="hljs-number">16</span>)
+    plt.show()
+
+
+cities = np.array([[<span class="hljs-number">35</span>, <span class="hljs-number">51</span>],
+                   [<span class="hljs-number">113</span>, <span class="hljs-number">213</span>],
+                   [<span class="hljs-number">82</span>, <span class="hljs-number">280</span>],
+                   [<span class="hljs-number">322</span>, <span class="hljs-number">340</span>],
+                   [<span class="hljs-number">256</span>, <span class="hljs-number">352</span>],
+                   [<span class="hljs-number">160</span>, <span class="hljs-number">24</span>],
+                   [<span class="hljs-number">322</span>, <span class="hljs-number">145</span>],
+                   [<span class="hljs-number">12</span>, <span class="hljs-number">349</span>],
+                   [<span class="hljs-number">282</span>, <span class="hljs-number">20</span>],
+                   [<span class="hljs-number">241</span>, <span class="hljs-number">8</span>],
+                   [<span class="hljs-number">398</span>, <span class="hljs-number">153</span>],
+                   [<span class="hljs-number">182</span>, <span class="hljs-number">305</span>],
+                   [<span class="hljs-number">153</span>, <span class="hljs-number">257</span>],
+                   [<span class="hljs-number">275</span>, <span class="hljs-number">190</span>],
+                   [<span class="hljs-number">242</span>, <span class="hljs-number">75</span>],
+                   [<span class="hljs-number">19</span>, <span class="hljs-number">229</span>],
+                   [<span class="hljs-number">303</span>, <span class="hljs-number">352</span>],
+                   [<span class="hljs-number">39</span>, <span class="hljs-number">309</span>],
+                   [<span class="hljs-number">383</span>, <span class="hljs-number">79</span>],
+                   [<span class="hljs-number">226</span>, <span class="hljs-number">343</span>]])
+
+fitness = tsp_fitness_creator(cities)
+distances = compute_distances(cities)
+
+evo = Evolution(
+    pool_size=<span class="hljs-number">100</span>, fitness=fitness, individual_class=TSP, n_offsprings=<span class="hljs-number">30</span>,
+    pair_params={<span class="hljs-string">&#x27;alpha&#x27;</span>: <span class="hljs-number">0.5</span>},
+    mutate_params={<span class="hljs-string">&#x27;rate&#x27;</span>: <span class="hljs-number">1</span>},
+    init_params={<span class="hljs-string">&#x27;n_cities&#x27;</span>: <span class="hljs-number">20</span>}
+)
+n_epochs = <span class="hljs-number">1000</span>
+
+hist = []
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_epochs):
+    hist.append(evo.pool.fitness(evo.pool.individuals[-<span class="hljs-number">1</span>]))
+    evo.step()
+
+plt.plot(hist)
+plt.show()
+
+plot_route(cities, route=evo.pool.individuals[-<span class="hljs-number">1</span>].value, distances=distances)</code></pre></div>
+<p>For me, the fitness function behaved like this:</p>
+<figure><img src="img/1-w_ECKu_x3cNimBd8yW1A4A.webp" alt="" width="738" height="496" loading="lazy"></figure>
+<p>And here are the best individuals per epoch:</p>
+<figure><img src="img/1-pN3WVbHI4WECZd-aKIgh3Q.webp" alt="The evolution of the solution. After epoch 400 nothing changes anymore." width="864" height="576" loading="lazy"><figcaption>The evolution of the solution. After epoch 400 nothing changes anymore.</figcaption></figure>
+<p>And the solution that we have from around epoch 400 is even the best solution we can get for these 20 cities! I checked this using the Held-Karp algorithm implementation by <a href="https://github.com/CarlEkerot/held-karp/blob/master/held-karp.py" rel="noopener">Carl Ekerot</a>.</p>
+<h3>More Cities!</h3>
+<p>For the last act, let us try something really difficult. Not only 10 or 20 cities but <strong>100</strong>, which is way too much for any exact algorithm to handle.</p>
+<figure><img src="img/1-MsooP1NtkU9DjfIjwBDs8g.webp" alt="" width="600" height="398" loading="lazy"></figure>
+<figure><img src="img/1-4u4gl0CAonHCzVoifd1UzQ.webp" alt="From a very chaotic to a much cleaner and shorter round trip." width="600" height="398" loading="lazy"><figcaption>From a very chaotic to a much cleaner and shorter round trip.</figcaption></figure>
+<p>I can not tell you if this is the fastest round trip, but for me, it definitely seems like a good one!</p>
+<h2>Conclusion</h2>
+<p>In this article, we have seen how Evolutionary Algorithms work using two examples: maximizing a function and solving the Travelling Salesman problem. Evolutionary Algorithms are usually used to solve difficult problems to which we do not know exact answers. The algorithms can be very fast and yield accurate results. The implementation is easy and you don’t have to be an expert in the field your problem is from, e.g. you don’t have to read papers from the past 20 years of TSP research to write a decently performing algorithm.</p>
+<p>Sadly, it is very hard to obtain any theoretical results, because Evolutionary Algorithms often work with a lot of randomness interacting in complicated ways. Thus, we can not know if the solution given is good or bad, we can only check if it is good enough for our use case. In the 100 cities example, if our goal was to travel to each city in length of 150,000 or less, the algorithm has given us a perfect answer.</p>
+<h2>References</h2>
+<p>[1] S. Droste, T. Jansen, and I. Wegener, <a href="https://www.sciencedirect.com/science/article/pii/S0304397501001827" rel="noopener">On the analysis of the (1+1) evolutionary algorithm</a> (2002), Theoretical Computer Science, Volume 276, Issues 1–2, 6 April 2002, Pages 51–81</p>
+<p>[2] M. Laumanns, L. Thiele, and E. Zitzler, <a href="https://sop.tik.ee.ethz.ch/publicationListFiles/ltz2004b.pdf" rel="noopener">Running Time Analysis of Evolutionary Algorithms on a Simplified Multiobjective Knapsack Problem</a> (2004), Natural Computing 3, 37–51</p>
+<p>[3] K. Stanley, R. Miikkulainen, <a href="http://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf" rel="noopener"><em>Evolving Neural Networks through Augmenting Topologies</em></a><em> </em>(2002)<em>, </em>Evolutionary Computation 10(2) 2002, S. 99–127</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/an-extensible-evolutionary-algorithm-example-in-python-7372c56a557b">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

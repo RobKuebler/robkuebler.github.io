@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Embedding-Based Recommender Systems – Robert Kübler</title>
+  <meta name="description" content="Learn to build a simple matrix factorization recommender in TensorFlow" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/introduction-to-embedding-based-recommender-systems-956faceb1919" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Introduction to Embedding-Based Recommender Systems" />
+  <meta property="og:description" content="Learn to build a simple matrix factorization recommender in TensorFlow" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/introduction-to-embedding-based-recommender-systems/" />
+  <meta property="article:published_time" content="2023-01-25" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Introduction to Embedding-Based Recommender Systems</h1>
+      <p class="lead">Learn to build a simple matrix factorization recommender in TensorFlow</p>
+      <p class="meta"><time datetime="2023-01-25">January 25, 2023</time> · 10 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Recommendation System</span><span class="tag tag--on-brand">Recommender Systems</span><span class="tag tag--on-brand">Machine Learning</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-pjEFvw--i98JiVO3.webp" alt="Photo by Johannes Plenio on Unsplash" width="6000" height="3894" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/es/@jplenio?utm_source=medium&amp;utm_medium=referral" rel="noopener">Johannes Plenio</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>T</span>hey are everywhere: these sometimes fantastic, sometimes poor, and sometimes even funny <strong>recommendations</strong> on major websites like Amazon, Netflix, or Spotify, telling you what to buy, watch or listen to next. While <strong>recommender systems</strong> are convenient for us users — we get inspired to try new things — <strong>the companies especially benefit</strong> from them.</p>
+<p>To understand to which extent, let us take a look at some numbers from the paper <a href="https://arxiv.org/abs/1908.08328" rel="noopener"><strong>Measuring the Business Value of Recommender Systems</strong></a> by Dietmar Jannach and Michael Jugovac [1]. From their paper:</p>
+<ul><li><strong>Netflix:</strong> “75 % of what people watch is from some sort of recommendation” (<a href="https://netflixtechblog.com/netflix-recommendations-beyond-the-5-stars-part-1-55838468f429" rel="noopener">this one is even from Medium!</a>)</li><li><strong>Youtube:</strong> “60 % of the clicks on the home screen are on the recommendations”</li><li><strong>Amazon:</strong> “about 35 % of their sales originate from cross-sales (i.e., recommendation)”, where <em>their</em> means Amazon</li></ul>
+<p>In this paper [1] you can find more interesting statements about increased CTRs, engagement, and sales that you can get from employing recommender systems.</p>
+<p>So, it seems like recommenders are the greatest thing since sliced bread, and I also agree that recommenders are one of the best and most interesting things that emerged from the field of machine learning. That’s why in this article, I want to show you</p>
+<ul><li>how to design an easy <em>collaborative</em> recommender (matrix factorization)</li><li>how to implement it in TensorFlow</li><li>what the advantages and disadvantages are.</li></ul>
+<blockquote>You can find the code on <a href="https://github.com/Garve/Towards-Data-Science---Notebooks/blob/main/TDS%20-%20Introduction%20to%20Embedding-Based%20Recommender%20Systems.ipynb" rel="noopener">my Github</a>.</blockquote>
+<p>Before we start, let us grab some data we can play with.</p>
+<h2>Getting the Data</h2>
+<p>If you don’t have it yet, get <strong>tensorflow_datasets</strong> via <code>pip install tensorflow-datasets</code> . You can download any dataset they offer, but we will stick to a true classic: movielens! We take the smallest version of the movielens data consisting of 1,000,000 rows, so training is faster later.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> tensorflow_datasets <span class="hljs-keyword">as</span> tfds
+
+
+data = tfds.load(<span class="hljs-string">&quot;movielens/1m-ratings&quot;</span>)</code></pre></div>
+<p><code>data</code> is a dictionary containing TensorFlow DataSets, which are great. But to keep it simpler, let’s cast it into a pandas dataframe, so everyone is on the same page.</p>
+<blockquote><strong><em>Note:</em></strong><em> Usually, you would keep it as a TensorFlow dataset, especially if the data gets even larger since pandas is extremely hungry on your RAM. Do not try do convert it to a pandas dataframe for the 25,000,000 version of the movielens dataset!</em></blockquote>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>df = tfds.as_dataframe(data[<span class="hljs-string">&quot;train&quot;</span>])
+<span class="hljs-built_in">print</span>(df.head(<span class="hljs-number">5</span>))</code></pre></div>
+<figure><img src="img/1-P4uOPfeXP9A4CLwUoTMcGg.webp" alt="Image by the author." width="1416" height="213" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<blockquote><strong><em>⚠️ Warning:</em></strong><em> Don’t print the entire dataframe since this is a styled dataframe that’s configured to display all 1,000,000 rows by default!</em></blockquote>
+<p>We can see an abundance of data. Each row consists of a</p>
+<ul><li>user (<strong>user_id</strong>),</li><li>a movie (<strong>movie_id</strong>),</li><li>the rating that the user gave to the movie (<strong>user_rating</strong>), expressed as an integer between 1 and 5 (stars), and</li><li>a lot more features about the user and movie.</li></ul>
+<blockquote><em>In this tutorial, let us only use the bare minimum: </em><strong><em>user_id</em></strong><em>, </em><strong><em>movie_id,</em></strong><em> and </em><strong><em>user_rating </em></strong><em>since very often this is the only data we have. Having more features about users and movies is usually a luxary, so let us directly deal with the harder, but broadly applicable case.<br/>Recommender trained on this kind of interaction data are called </em><strong><em>collaborative — </em></strong><em>a model is trained on the interactions of many users to make recommendations for a single user. </em>One for all, all for one!</blockquote>
+<p>We will also keep the <strong>timestamp</strong> to conduct a temporal train-test split since this resembles how we train in real life: we train now, but we want the model to work well tomorrow. So we should evaluate the model quality like this as well.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>filtered_data = (
+    df
+    .<span class="hljs-built_in">filter</span>([<span class="hljs-string">&quot;timestamp&quot;</span>, <span class="hljs-string">&quot;user_id&quot;</span>, <span class="hljs-string">&quot;movie_id&quot;</span>, <span class="hljs-string">&quot;user_rating&quot;</span>])
+    .sort_values(<span class="hljs-string">&quot;timestamp&quot;</span>)
+    .astype({<span class="hljs-string">&quot;user_id&quot;</span>: <span class="hljs-built_in">int</span>, <span class="hljs-string">&quot;movie_id&quot;</span>: <span class="hljs-built_in">int</span>, <span class="hljs-string">&quot;user_rating&quot;</span>: <span class="hljs-built_in">int</span>}) <span class="hljs-comment"># nicer types</span>
+    .drop(columns=[<span class="hljs-string">&quot;timestamp&quot;</span>]) <span class="hljs-comment"># don&#x27;t need the timestamp anymore</span>
+)
+
+train = filtered_data.iloc[:<span class="hljs-number">900000</span>] <span class="hljs-comment"># chronologically first 90% of the dataset</span>
+test = filtered_data.iloc[<span class="hljs-number">900000</span>:]  <span class="hljs-comment"># chronologically last 10% of the dataset</span></code></pre></div>
+<p><code>filtered_data</code> contains</p>
+<figure><img src="img/1-tHCtmDgZrVG6ZMczPaG1-w.webp" alt="Image by the author." width="297" height="462" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>Cold Start Problem</h3>
+<p>If we split the data in any way, we may run into something called the <strong>cold start problem</strong>, meaning that some users or movies are only present in the test set, but not in the training set. In our case, funnily enough, user 1 is such an example.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(train.query(<span class="hljs-string">&quot;user_id == 1&quot;</span>).shape[0])
+<span class="hljs-built_in">print</span>(test.query(<span class="hljs-string">&quot;user_id == 1&quot;</span>).shape[0])
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># 0</span>
+<span class="hljs-comment"># 53</span></code></pre></div>
+<p>It is a bit like a category of a categorical feature that only appears in the test set. It makes learning harder, but still, the model has to deal with it somehow. The recommender that we will build soon is quite prone to the cold start problem, but there are other types of recommenders that can deal with new users or movies in a better way. This is something for another article, though.</p>
+<p>Let’s build train and test dataframes and move on.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>X_train = train.drop(columns=[<span class="hljs-string">&quot;user_rating&quot;</span>])
+y_train = train[<span class="hljs-string">&quot;user_rating&quot;</span>]
+
+X_test = test.drop(columns=[<span class="hljs-string">&quot;user_rating&quot;</span>])
+y_test = test[<span class="hljs-string">&quot;user_rating&quot;</span>]</code></pre></div>
+<h2>Embeddings Crash Course</h2>
+<p>Now that we know what the data looks like, let us define the model <strong>signature</strong>, meaning what goes in and what comes out. In our case, it is quite simple: The input should be a <strong>user_id</strong> and a <strong>movie_id</strong>, and the output should be the <strong>user_rating</strong>, i.e. how the user rates the movie.</p>
+<figure><img src="img/1-GetUkPxNAyqdM3rFcvh84w.webp" alt="Image by the author." width="1533" height="284" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>But what could such a model look like? This is a tough one, especially for data science beginners. The <strong>users and movies are categories</strong>, even if we encoded them as integers. So, treating them like numbers and merely training a model with them is not purposeful.</p>
+<h3>Something Horrible!</h3>
+<p>For the curious readers, I will do it anyway. The following is an example of how <strong>not</strong> to do it:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang"></span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-comment"># BAD BAD BAD BAD BAD BAD BAD BAD BAD BAD BAD BAD BAD BAD BAD</span>
+
+from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.metrics import mean_absolute_error
+
+hgb <span class="hljs-punctuation">=</span> HistGradientBoostingRegressor<span class="hljs-punctuation">(</span>random_state<span class="hljs-punctuation">=</span><span class="hljs-number">0</span><span class="hljs-punctuation">)</span>
+hgb.fit<span class="hljs-punctuation">(</span>X_train, y_train<span class="hljs-punctuation">)</span>
+print<span class="hljs-punctuation">(</span>hgb.score<span class="hljs-punctuation">(</span>X_test, y_test<span class="hljs-punctuation">)</span>, mean_absolute_error<span class="hljs-punctuation">(</span>y_test, hgb.predict<span class="hljs-punctuation">(</span>X_test<span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span>
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># 0.07018701410615702 0.8508620798953698</span>
+
+<span class="hljs-comment"># BAD BAD BAD BAD BAD BAD BAD BAD BAD BAD BAD BAD BAD BAD BAD</span></code></pre></div>
+<p>The <em>r</em>² is about 0.07, which is about as good as a regressor that only outputs the mean of the ratings, independently of the user and movie inputs. The mean absolute error is about 0.85, meaning that we miss the true rating by about 0.85 stars on average.</p>
+<p>Instead of doing it like this, I will show you how to use embeddings to build a more meaningful and better model.</p>
+<h3>One-Hot Encoding as a Special Case of Embeddings</h3>
+<p>One way to encode categorical variables such as our users or movies is with vectors, i.e. a tuple of numbers — called <strong>embeddings</strong> in this context. This is a useful technique to keep in mind, not only for recommender systems but <strong>whenever you deal with categorical data</strong>.</p>
+<figure><img src="img/1-zroxNyeeb6EjRFQcTnVdEw.webp" alt="Image by the author." width="1059" height="118" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>A very simple example of turning categories into numbers is <strong>one-hot/dummy encoding. </strong>However,<strong> </strong>the resulting embeddings are <strong>high-dimensional</strong> for high-cardinality categorical features, leading us right into the <a href="https://en.wikipedia.org/wiki/Curse_of_dimensionality" rel="noopener">curse of dimensionality</a> trap when trying to work with them.</p>
+<p>Another drawback is that each pair of two vectors have the same distance from each other. As an example, if you take a feature with three categories that are encoded as [1, 0, 0], [0, 1, 0], and [0, 0, 1], each category has the same distance to each other category in common metrics such as Euclidean and other <a href="https://en.wikipedia.org/wiki/Minkowski_distance" rel="noopener">Mikowski distances</a>, or cosine similarity. This might be fine for nominal features, but for <strong>ordinal</strong> features such as <em>hot</em>, <em>mild,</em> or <em>cold</em> weather, it would be nicer if <em>hot</em> is closer to <em>mild</em> than <em>cold</em>.</p>
+<p>Clearly, this is bad, so we have to think of something different.</p>
+<h3>The Real Deal</h3>
+<blockquote><strong>Embeddings allow us to create shorter vectors with more meaning than one-hot encoded vectors.</strong></blockquote>
+<p>They are readily available within deep learning frameworks such as TensorFlow and PyTorch. On a very high level, they work like this:</p>
+<ol><li>You specify an <strong>embedding dimension</strong>, i.e. how long the vector should be. This is a hyperparameter that you could tune, among others.</li><li>The embeddings for each category get initialized randomly, just as any other weight in your neural network.</li><li>Training pushes the embeddings to be more useful to the model.</li></ol>
+<p>This is actually not a conceptionally new operation since you can <strong>simulate</strong> it by <strong>first one-hot encoding</strong> the category and <strong>then using a linear (dense) layer</strong> without activation function and bias. The embedding layer is just more performant since it’s just doing a lookup instead of calculating a matrix product as done in the linear layer.</p>
+<figure><img src="img/1-XLsUjb5vIncSV8rwIZDEyw.webp" alt="Image by the author." width="2417" height="952" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h2>Building the Model</h2>
+<p>So, now that we have all of the ingredients, let’s build a model! First, we will define the high-level architecture of the model, and then we will build it in TensorFlow, although it is similarly easy in PyTorch if you prefer this.</p>
+<h3>Architecture</h3>
+<p>Alright, so two categorical variables (<strong>user_id</strong> and <strong>movie_id</strong>) enter the model, then we embed them. We end up with two vectors, preferably of the same length. In the end, we want to end up with a single number, the <strong>user_rating</strong>.</p>
+<blockquote><strong><em>Note:</em></strong><em> We will model it as a regression problem, but you can also see it as a classification task.</em></blockquote>
+<p>So, how can we make a single number out of two vectors of the same length? There are many ways, but one of the easiest and most efficient ones is by just taking the <strong>dot product</strong>.</p>
+<figure><img src="img/1-oUuGtctC8t3KtmVKYLh6XA.webp" alt="Image by the author." width="1273" height="229" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<blockquote><strong><em>Note:</em></strong><em> The approach that we will be taking in the following is also called </em><strong><em>matrix factorization</em></strong><em> since we compute dot products all over the place, just as if you multiply two matrices.</em></blockquote>
+<p>Nothing too crazy, I would argue. Now we are able to look at how the model should work:</p>
+<figure><img src="img/1-qoHI_J7Qfl9XH9H_vWkibA.webp" alt="Image by the author." width="1289" height="1298" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>As a formula, we created this:</p>
+<figure><img src="img/1-DyjwZR08xi1YXfD08u9EaQ.webp" alt="Image by the author." width="507" height="60" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>which reads as <strong>“the rating of movie <em>m</em> from user <em>u</em> equals embedding of user <em>u</em> dot product embedding of movie <em>m</em>”</strong>.</p>
+<h3>Implementation in TensorFlow, Version One</h3>
+<p>The implementation is actually a piece of cake if you know basic TensorFlow. The only thing to pay attention to is that the embedding layers want the categories to be represented as integers from 1 to <em>number_of_categories</em>. Very often you find people populating some dictionary like {“user_8323”: 1, “user_1122”: 2, …} and an inverse dictionary like {1: “user_8323”, 2: “user_1122”, …} to achieve this, but TensorFlow has some nice layers to take care of them as well. We will use the <code><a href="https://www.tensorflow.org/api_docs/python/tf/keras/layers/IntegerLookup" rel="noopener">IntegerLookup</a></code> here. A nice feature of this layer: unknown categories get mapped to 0 by default.</p>
+<p>Before we start, we have to grab all the unique users and movies <strong>from the training set</strong> first.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>all_users = train[<span class="hljs-string">&quot;user_id&quot;</span>].unique()
+all_movies = train[<span class="hljs-string">&quot;movie_id&quot;</span>].unique()</code></pre></div>
+<p>Using the functional API of Keras, you can implement the above ideas like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
+
+<span class="hljs-comment"># user pipeline</span>
+user_input = tf.keras.layers.Input(shape=(<span class="hljs-number">1</span>,), name=<span class="hljs-string">&quot;user&quot;</span>)
+user_as_integer = tf.keras.layers.IntegerLookup(vocabulary=all_users)(user_input)
+user_embedding = tf.keras.layers.Embedding(input_dim=<span class="hljs-built_in">len</span>(all_users)+<span class="hljs-number">1</span>, output_dim=<span class="hljs-number">32</span>)(user_as_integer)
+
+<span class="hljs-comment"># movie pipeline</span>
+movie_input = tf.keras.layers.Input(shape=(<span class="hljs-number">1</span>,), name=<span class="hljs-string">&quot;movie&quot;</span>)
+movie_as_integer = tf.keras.layers.IntegerLookup(vocabulary=all_movies)(movie_input)
+movie_embedding = tf.keras.layers.Embedding(input_dim=<span class="hljs-built_in">len</span>(all_movies)+<span class="hljs-number">1</span>, output_dim=<span class="hljs-number">32</span>)(movie_as_integer)
+
+<span class="hljs-comment"># dot product</span>
+dot = tf.keras.layers.Dot(axes=<span class="hljs-number">2</span>)([user_embedding, movie_embedding])
+flatten = tf.keras.layers.Flatten()(dot)
+
+<span class="hljs-comment"># model input/output definition</span>
+model = tf.keras.Model(inputs=[user_input, movie_input], outputs=flatten)
+
+model.<span class="hljs-built_in">compile</span>(loss=<span class="hljs-string">&quot;mse&quot;</span>, metrics=[tf.keras.metrics.MeanAbsoluteError()])</code></pre></div>
+<p>Since we gave the user and movie input layers nice names, we can train the model like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model.fit(
+    x={
+        <span class="hljs-string">&quot;user&quot;</span>: X_train[<span class="hljs-string">&quot;user_id&quot;</span>],
+        <span class="hljs-string">&quot;movie&quot;</span>: X_train[<span class="hljs-string">&quot;movie_id&quot;</span>]
+    },
+    y=y_train.values,
+    batch_size=<span class="hljs-number">256</span>,
+    epochs=<span class="hljs-number">100</span>,
+    validation_split=<span class="hljs-number">0.1</span>, <span class="hljs-comment"># for early stopping</span>
+    callbacks=[
+        tf.keras.callbacks.EarlyStopping(patience=<span class="hljs-number">1</span>, restore_best_weights=<span class="hljs-literal">True</span>)
+    ],
+)
+
+<span class="hljs-comment"># Output (for me):</span>
+<span class="hljs-comment"># ...</span>
+<span class="hljs-comment"># Epoch 18/100</span>
+<span class="hljs-comment"># 3165/3165 [==============================] - 8s 3ms/step - loss: 0.7357 - mean_absolute_error: 0.6595 - val_loss: 11.4699 - val_mean_absolute_error: 2.9923</span></code></pre></div>
+<p>We could evaluate this model on the test set now, but we can already see here that it’s probably quite bad because <code>val_mean_absolute_error</code> is about 3. That means that we are on average 3 stars off, which is horrible in a 5-star system. This is even worse than our bad model from before, which is quite an achievement. 😅 But why is that? Let’s explore this in the next section.</p>
+<h3>Implementation in TensorFlow, Version Two</h3>
+<p>We have built a regression model that can potentially output any real number so far. It is very hard for the model to learn that it should output numbers in the special range between 1 to 5 but we can make it easier for the model with a simple trick: just squash the output range as we do it for logistic regression. Just instead of a [0, 1] interval, let’s scale and shift it to [1, 5].</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>user_input = tf.keras.layers.Input(shape=(<span class="hljs-number">1</span>,), name=<span class="hljs-string">&quot;user&quot;</span>)
+user_as_integer = tf.keras.layers.IntegerLookup(vocabulary=all_users)(user_input)
+user_embedding = tf.keras.layers.Embedding(input_dim=<span class="hljs-built_in">len</span>(all_users) + <span class="hljs-number">1</span>, output_dim=<span class="hljs-number">32</span>)(user_as_integer)
+
+movie_input = tf.keras.layers.Input(shape=(<span class="hljs-number">1</span>,), name=<span class="hljs-string">&quot;movie&quot;</span>)
+movie_as_integer = tf.keras.layers.IntegerLookup(vocabulary=all_movies)(movie_input)
+movie_embedding = tf.keras.layers.Embedding(input_dim=<span class="hljs-built_in">len</span>(all_movies) + <span class="hljs-number">1</span>, output_dim=<span class="hljs-number">32</span>)(movie_as_integer)
+
+dot = tf.keras.layers.Dot(axes=<span class="hljs-number">2</span>)([user_embedding, movie_embedding])
+flatten = tf.keras.layers.Flatten()(dot)
+
+<span class="hljs-comment"># this is new!</span>
+squash = tf.keras.layers.Lambda(<span class="hljs-keyword">lambda</span> x: <span class="hljs-number">4</span>*tf.nn.sigmoid(x) + <span class="hljs-number">1</span>)(flatten) 
+
+model = tf.keras.Model(inputs=[user_input, movie_input], outputs=squash)
+
+model.<span class="hljs-built_in">compile</span>(loss=<span class="hljs-string">&quot;mse&quot;</span>, metrics=[tf.keras.metrics.MeanAbsoluteError()])</code></pre></div>
+<p>As a formula:</p>
+<figure><img src="img/1-ZxoWZShnErr9Zd-SuqrTyA.webp" alt="Image by the author." width="878" height="85" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>where <em>σ</em> is the sigmoid function. Training is as above and evaluating it on the test set gives us</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model.evaluate(
+    x={<span class="hljs-string">&quot;user&quot;</span>: X_test[<span class="hljs-string">&quot;user_id&quot;</span>], <span class="hljs-string">&quot;movie&quot;</span>: X_test[<span class="hljs-string">&quot;movie_id&quot;</span>]},
+    y=y_test
+)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [...] loss: 0.9701 - mean_absolute_error: 0.7683</span></code></pre></div>
+<p>This is much better than the model before and also our bad baseline. In case you want an <em>r</em>² score as well:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.metrics <span class="hljs-keyword">import</span> r2_score
+
+r2_score(
+    y_test,
+    model.predict(
+        {<span class="hljs-string">&quot;user&quot;</span>: X_test[<span class="hljs-string">&quot;user_id&quot;</span>], <span class="hljs-string">&quot;movie&quot;</span>: X_test[<span class="hljs-string">&quot;movie_id&quot;</span>]}
+    ).ravel()
+)
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># 0.1767611765807019</span></code></pre></div>
+<p>Let’s do a small final adjustment to end up with an even better model.</p>
+<h3>Implementation in TensorFlow, Final Version</h3>
+<p>Additionally to the embeddings, we can also associate a <strong>bias term</strong> to each movie and user. This captures that some users tend to give only rather positive (or negative) ratings, and also that some movies only tend to get positive (or negative) reviews. This way, the <strong>biases</strong> can do the <strong>rough work</strong> while the <strong>embeddings</strong> do the <strong>fine-tuning</strong>. For example, a user that mostly gives 4 stars for everything will have some fixed bias, a <strong>single number, and no vector</strong>. The embeddings then only have to focus on explaining why this user sometimes gives 3 or 5 stars.</p>
+<p>The formula then becomes</p>
+<figure><img src="img/1-dteiAlidamG3-rf4qmtkyQ.webp" alt="Image by the author." width="1260" height="85" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>where <em>bᵤ </em>and<em> bₘ </em>are the biases of user <em>u </em>and movie <em>m</em> respectively. As code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Makefile</span><button class="code-copy" type="button">Copy</button></div><pre><code>user_input = tf.keras.layers.Input(shape=(1,), name=<span class="hljs-string">&quot;user&quot;</span>)
+user_as_integer = tf.keras.layers.IntegerLookup(vocabulary=all_users)(user_input)
+user_embedding = tf.keras.layers.Embedding(input_dim=len(all_users) + 1, output_dim=32)(user_as_integer)
+user_bias = tf.keras.layers.Embedding(input_dim=len(all_users) + 1, output_dim=1)(user_as_integer)
+
+movie_input = tf.keras.layers.Input(shape=(1,), name=<span class="hljs-string">&quot;movie&quot;</span>)
+movie_as_integer = tf.keras.layers.IntegerLookup(vocabulary=all_movies)(movie_input)
+movie_embedding = tf.keras.layers.Embedding(input_dim=len(all_movies) + 1, output_dim=32)(movie_as_integer)
+movie_bias = tf.keras.layers.Embedding(input_dim=len(all_movies) + 1, output_dim=1)(movie_as_integer)
+
+dot = tf.keras.layers.Dot(axes=2)([user_embedding, movie_embedding])
+add = tf.keras.layers.Add()([dot, user_bias, movie_bias])
+flatten = tf.keras.layers.Flatten()(add)
+squash = tf.keras.layers.Lambda(lambda x: 4 * tf.nn.sigmoid(x) + 1)(flatten)
+
+model = tf.keras.Model(inputs=[user_input, movie_input], outputs=squash)
+
+
+model.compile(loss=<span class="hljs-string">&quot;mse&quot;</span>, metrics=[tf.keras.metrics.MeanAbsoluteError()])</code></pre></div>
+<p>If you like the <code>plot_model</code> output of Keras:</p>
+<figure><img src="img/1-6IP06tm3MmhxMsIseyQWCw.webp" alt="Image by the author." width="1087" height="737" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-EIahK7B632FWylKMIakJ6Q.webp" alt="Image by the author, created with https://netron.app/ ." width="1276" height="324" loading="lazy"><figcaption>Image by the author, created with <a href="https://netron.app/" rel="noopener">https://netron.app/</a>.</figcaption></figure>
+<p>As already indicated, the model performance improves again.</p>
+<ul><li>MSE ≈ 0.89</li><li>MAE ≈ 0.746</li><li><em>r</em>² ≈ 0.245</li></ul>
+<p>Nice! We got the lowest MAE and MSE (and hence the highest <em>r</em>²) with this version.</p>
+<h3>Making Predictions</h3>
+<p>In order to answer questions like “What would user 1 rate movie 2 and movie 3?”, you can do a simple</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model.predict({<span class="hljs-string">&quot;user&quot;</span>: tf.constant([[<span class="hljs-number">1</span>], [<span class="hljs-number">1</span>]]), <span class="hljs-string">&quot;movie&quot;</span>: tf.constant([[<span class="hljs-number">2</span>], [<span class="hljs-number">3</span>]])})
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># array([[3.0344076],</span>
+<span class="hljs-comment">#        [2.9140234]], dtype=float32)</span></code></pre></div>
+<p>In order to get all ratings of user 1, you could do</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model.predict({
+    <span class="hljs-string">&quot;user&quot;</span>: tf.ones_like(all_movies.reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)), <span class="hljs-comment"># fill user 1 in many times</span>
+    <span class="hljs-string">&quot;movie&quot;</span>: all_movies.reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
+})</code></pre></div>
+<h2>Conclusion</h2>
+<p>In this article, we have seen that recommenders have a large impact on businesses, that’s why there are widely used. Building a good recommender is not as straightforward as other models since you often have to deal with high-cardinality categorical features, rendering simple tricks like one-hot encoding useless.</p>
+<p>We learned how to circumvent this problem by using embeddings in our neural network architecture. We added some more simple tricks to end up with a not-to-shabby matrix factorization model, even without tuning any hyperparameters. We could improve the model even further by</p>
+<ul><li>optimizing the embedding dimension (that we just set to 32 so far)</li><li>applying regularization to the embeddings</li><li>building a proper time-split validation set, not a random one as we did</li><li>retraining it on the complete training dataset (including the validation set) after we know the best hyperparameters</li></ul>
+<p>One of the biggest advantages is that we can apply the model in most contexts since we only need interaction (rating) data of users and movies. We do not need to know any more things about the users and movies, such as age, gender, genre, … so usually, we can get going immediately.</p>
+<p>The price that we pay for this is that we cannot output meaningful embeddings for unknown users or movies — the <strong>cold start problem</strong>. The model will output <em>something</em>, but the quality will be horrible.</p>
+<p>However, if we happen to have user and movie data, we can do smarter things and incorporate these features in a straightforward way as well. This mitigates the cold start problem and might even improve the model on known users and movies. You can read about it here:</p>
+<p><a href="https://towardsdatascience.com/a-performant-recommender-system-without-cold-start-problem-69bf2f0f0b9b" rel="noopener">A Performant Recommender System Without Cold Start Problem</a></p>
+<h2>References</h2>
+<p>[1] D. Jannach and M. Jugovac, <a href="https://arxiv.org/abs/1908.08328" rel="noopener">Measuring the Business Value of Recommender Systems</a> (2019), ACM Transactions on Management Information Systems (TMIS) 10.4 (2019): 1–23</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/introduction-to-embedding-based-recommender-systems-956faceb1919">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Marketing Mix Modeling in Python – Robert Kübler</title>
+  <meta name="description" content="Which advertising spendings are really driving your sales?" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/introduction-to-marketing-mix-modeling-in-python-d0dd81f4e794" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Introduction to Marketing Mix Modeling in Python" />
+  <meta property="og:description" content="Which advertising spendings are really driving your sales?" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/introduction-to-marketing-mix-modeling-in-python/" />
+  <meta property="article:published_time" content="2021-09-22" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Introduction to Marketing Mix Modeling in Python</h1>
+      <p class="lead">Which advertising spendings are really driving your sales?</p>
+      <p class="meta"><time datetime="2021-09-22">September 22, 2021</time> · 6 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Marketing</span><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Artificial Intelligence</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-VRhnhZwVGyIzBf2g.webp" alt="Photo by Tim Johnson on Unsplash" width="3984" height="2656" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@mangofantasy?utm_source=medium&amp;utm_medium=referral" rel="noopener">Tim Johnson</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>A Primer on Advertising</h2>
+<p>To keep a business running, spending money on advertising is crucial, regardless of whether the company is small or already established. And the number of ad spendings in the industry is enormous:</p>
+<figure><img src="img/1-BSv3LKN2fkSlQJ8ynTlplQ.webp" alt="Source: https://www.webstrategiesinc.com/blog/how-much-budget-for-online-marketing-in-2014 ( article updated in 2020)" width="1107" height="652" loading="lazy"><figcaption>Source: <a href="https://www.webstrategiesinc.com/blog/how-much-budget-for-online-marketing-in-2014" rel="noopener">https://www.webstrategiesinc.com/blog/how-much-budget-for-online-marketing-in-2014</a> (<strong>article updated in 2020)</strong></figcaption></figure>
+<p>These volumes make it necessary to spend each advertising dollar wisely. However, this is easier said than done, or as US retail magnate <strong>John Wanamaker</strong> or UK industrialist <strong>Lord Leverhulme </strong>put it about a hundred years ago:</p>
+<blockquote>“Half the money I spend on advertising is wasted; the trouble is I don’t know which half.”</blockquote>
+<p>You might think this is less of a problem nowadays, but strangely enough, it still persists. Luckily, we have access to a lot of data and powerful computers to change this state of affairs through advanced analyses, such as <strong>Attribution Modeling</strong> or<strong> Marketing Mix Modeling</strong>. In this article, we will focus on the latter because it has the considerable advantage of working<strong> in a </strong><a href="https://www.gartner.com/en/marketing/insights/articles/three-steps-for-marketers-to-prepare-for-a-cookieless-world" rel="noopener"><strong>cookieless world</strong></a> we are heading into.</p>
+<h2>An Example Dataset and Simple Modeling</h2>
+<p>Imagine now that <strong>you</strong> are responsible for the marketing budget of some established company. To increase sales, you play advertising in three different <em>advertising channels:</em></p>
+<ul><li><strong>TV</strong>,</li><li><strong>radio</strong> and</li><li><strong>web banners</strong>.</li></ul>
+<h3>The Data</h3>
+<p>Each week, you decide to spend some amount of money on each channel or not. Additionally, you get to observe the number of sales each week. The data collected for 200 weeks might look like this:</p>
+<figure><img src="img/1-7HqDDy3UyN8QnkoksHxw-g.webp" alt="Image by the author." width="386" height="452" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>All numbers from the table are in a currency of your choice; I’ll use € from now on. <a href="https://github.com/Garve/datasets/blob/4576d323bf2b66c906d5130d686245ad205505cf/mmm.csv" rel="noopener"><strong>You can get the above file here.</strong></a></p>
+<p>From the tiny sneak peek above, we can see that there are a lot of weeks without TV advertising (71%) and some without radio ads (54%). Web banners are only disabled in around 24% of the observations, making it the most frequently used channel.</p>
+<p>However, when we make TV spendings, they tend to be higher than radio spendings, which in turn are higher than web banner advertising spendings. Furthermore, there are sales all the time.</p>
+<p>Now, before we start modeling, let us clarify the goal first.</p>
+<h3>The Goal</h3>
+<p>In the end, we want to be able to answer questions such as</p>
+<blockquote>How much of the 15,904.11 € sales in the week ending on 2021–10–10 (see table above) was generated by TV advertising? And how much by radio and web banners? And what is the baseline, i.e. the number of sales we would have had without any advertising?</blockquote>
+<figure><img src="img/1-pMl6Z2o8UV6oeTqwaVizow.webp" alt="A potential result. Image by the author." width="268" height="231" loading="lazy"><figcaption>A potential result. Image by the author.</figcaption></figure>
+<p>If our model can do this, we can also use it to compute ROIs and optimize spending, which is what companies ultimately want. With this goal in mind, we can restrict ourselves to <strong>additive </strong>models, i.e., models of the form</p>
+<blockquote>Sales = f(TV) + g(Radio) + h(Banners) + Base</blockquote>
+<p>because they let us decompose the sales easily. The sales are just the sum of some function that only depends on the TV spendings, another function that only depends on radio spendings, another function that only depends on web banner spendings and a (constant) baseline.</p>
+<p>Models such as <strong>random forests</strong>, <strong>gradient boosting,</strong> or (plain and simple feed-forward) <strong>neural networks</strong> are <strong>unsuitable</strong> here, as we cannot get such a decomposition out of them.</p>
+<blockquote><strong><em>Note:</em></strong><em> Sure, there are Shapley values that </em>kind of<em> do what we want, but often the contributions according to the Shapley values are negative, which is something unreasonable that marketing people do not want to hear.</em></blockquote>
+<p>A candidate that gives us an additive contribution for each channel is an old friend — linear regression, the simplest representative of additive models!</p>
+<p><strong>You can find the follow-up article with a more elaborated model here:</strong></p>
+<blockquote><a href="https://towardsdatascience.com/an-upgraded-marketing-mix-modeling-in-python-5ebb3bddc1b6" rel="noopener"><strong>https://towardsdatascience.com/an-upgraded-marketing-mix-modeling-in-python-5ebb3bddc1b6</strong></a></blockquote>
+<h3>Modeling via Linear Regression</h3>
+<p>After storing the data from above in the variable <code>data</code> , we do the following:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LinearRegression
+<span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> cross_val_score, TimeSeriesSplit
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+data = pd.read_csv(
+    <span class="hljs-string">&#x27;https://raw.githubusercontent.com/Garve/datasets/4576d323bf2b66c906d5130d686245ad205505cf/mmm.csv&#x27;</span>,
+    parse_dates=[<span class="hljs-string">&#x27;Date&#x27;</span>],
+    index_col=<span class="hljs-string">&#x27;Date&#x27;</span>
+)
+
+X = data.drop(columns=[<span class="hljs-string">&#x27;Sales&#x27;</span>])
+y = data[<span class="hljs-string">&#x27;Sales&#x27;</span>]
+
+lr = LinearRegression()
+
+<span class="hljs-built_in">print</span>(cross_val_score(lr, X, y, cv=TimeSeriesSplit()))
+
+<span class="hljs-comment"># Output: [0.69594303 0.69302285 0.66850729 0.78807363 0.73512387]</span></code></pre></div>
+<blockquote><strong><em>Note:</em></strong><em> We do not use the standard </em>k<em>-fold cross-validation here because we are dealing with time series data. </em><code><em>TimeSeriesSplit</em></code><em> is a more reasonable thing to do, and you can read more about it </em><a href="https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split" rel="noopener"><em>here</em></a><em>.</em></blockquote>
+<p>Well, this looks reasonable already, although it could be better. But this model lets us break up the sales as we wanted to, as the formula is simply</p>
+<blockquote>Sales = 0.36 * TV + 0.49 * Radio + 1.23 * Banners + 6678.40</blockquote>
+<p>We can get the coefficients and the intercept via a simple</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>lr.fit(X, y) <span class="hljs-comment"># refit the model with the complete dataset</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&#x27;Coefficients:&#x27;</span>, lr.coef_)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&#x27;Intercept:&#x27;</span>, lr.intercept_)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># Coefficients: [0.35968382 0.48833246 1.2159193 ]</span>
+<span class="hljs-comment"># Intercept: 6678.396933606161</span></code></pre></div>
+<h3>Breaking Down the Sales</h3>
+<p>To illustrate the computation of the contributions, let us consider a single week:</p>
+<figure><img src="img/1-6acYmzG0Cb97gdN7rJkzyA.webp" alt="Image by the author." width="402" height="77" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Let us plug in the numbers and see what we get:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(lr.predict(([[<span class="hljs-number">11543.58</span>, <span class="hljs-number">4615.35</span>, <span class="hljs-number">2518.88</span>]])))
+
+<span class="hljs-comment"># Output: [16147.01594158]</span></code></pre></div>
+<p>This is not exactly the actual answer of 15904.11 from the table above, but let us stick with it for now. We can now see that the (unadjusted) contribution of TV is</p>
+<blockquote>coef_TV * spendings_TV = 0.36 * 11543.58 = 4155.69,</blockquote>
+<p>and for the other channels accordingly. Now, the contributions sum up to the model prediction 16147.0159, which is not the true target of 15904.11, so let us just multiply the contributions and baseline by a correction factor of correction_factor = 15904.11 / 16147.0159 ≈ 0.985, and everything is fine. We get</p>
+<blockquote>contribution_TV = correction_factor * 4155.69 = 4089.57.</blockquote>
+<p>We also get</p>
+<ul><li>contribution_radio = 2219.92 and</li><li>contribution_banners = 3016.68</li><li>base = 6577.93.</li></ul>
+<p>Adding everything up yields the observed label as we want it:</p>
+<blockquote>4089.57 + 2219.93 + 3016.68 + 6577.93 = 15904.11.</blockquote>
+<p>We can generate a nice contribution plot for all observations like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>weights = pd.Series(
+    lr.coef_,
+    index=X.columns
+)
+
+base = lr.intercept_
+
+unadj_contributions = X.mul(weights).assign(Base=base)
+
+adj_contributions = (unadj_contributions
+                     .div(unadj_contributions.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">1</span>), axis=<span class="hljs-number">0</span>)
+                     .mul(y, axis=<span class="hljs-number">0</span>)
+                    ) <span class="hljs-comment"># contains all contributions for each day</span>
+
+ax = (adj_contributions[[<span class="hljs-string">&#x27;Base&#x27;</span>, <span class="hljs-string">&#x27;Banners&#x27;</span>, <span class="hljs-string">&#x27;Radio&#x27;</span>, <span class="hljs-string">&#x27;TV&#x27;</span>]]
+      .plot.area(
+          figsize=(<span class="hljs-number">16</span>, <span class="hljs-number">10</span>),
+          linewidth=<span class="hljs-number">1</span>,
+          title=<span class="hljs-string">&#x27;Predicted Sales and Breakdown&#x27;</span>,
+          ylabel=<span class="hljs-string">&#x27;Sales&#x27;</span>,
+          xlabel=<span class="hljs-string">&#x27;Date&#x27;</span>)
+     )
+
+handles, labels = ax.get_legend_handles_labels()
+ax.legend(
+    handles[::-<span class="hljs-number">1</span>], labels[::-<span class="hljs-number">1</span>],
+    title=<span class="hljs-string">&#x27;Channels&#x27;</span>, loc=<span class="hljs-string">&quot;center left&quot;</span>,
+    bbox_to_anchor=(<span class="hljs-number">1.01</span>, <span class="hljs-number">0.5</span>)
+)</code></pre></div>
+<p>The output is:</p>
+<figure><img src="img/1-taA3yHhH_Lre-7NplCwu6g.webp" alt="Image by the author." width="1211" height="674" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We can see (or compute) that the baseline is around 6500 sales each day, banners and radio contribute about 2500 on average whenever they are active, and TV around 3500 when it is active. Nice!</p>
+<h3>Computing the Return on Investment (ROI)</h3>
+<p>We can now determine which channel was the best in terms of ROI, a number that measures the efficiency. The formula is simple:</p>
+<blockquote>channel_ROI = Sales from the channel / channel spendings</blockquote>
+<p>With the code snippets from above, we already have all the data we need for the computation. You can calculate the TV ROI as follows:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>sales_from_tv = adj_contributions[<span class="hljs-string">&#x27;TV&#x27;</span>].<span class="hljs-built_in">sum</span>()
+spendings_on_tv = data[<span class="hljs-string">&#x27;TV&#x27;</span>].<span class="hljs-built_in">sum</span>()
+tv_roi = sales_from_tv / spendings_on_tv
+<span class="hljs-comment"># tv_roi is around 0.36</span></code></pre></div>
+<p>Simple as that. An ROI of less than 1 means that the channel performed poorly. For the TV ROI, we can say:</p>
+<blockquote>For each 1 € we spent on TV, we got 36 cents back.</blockquote>
+<p>We do not want to make that kind of deal too often if we want the company to survive. On the other hand, the banners have an ROI of 1.21 which is much better. It seems that this channel worked quite well in the period that we considered.</p>
+<h3>Problems With This Simple Approach</h3>
+<p>While the above approach seems reasonable, it has certain shortcomings that we have to address:</p>
+<ol><li>The performance could be better. Sometimes, we can do nothing about bad performance because it depends on the data a lot, but we should try our best anyway.</li><li>Even more severe: The model itself definitely does <strong>not</strong> reflect reality. According to the linear formula, we can drive sales as high as we want by spending more and more money on advertising. Since the banners have a high coefficient of 1.23, for each 1 € we spend in this channel, we generate 1.23 € additional sales. Repeat for infinite money; customers will hate this trick!</li><li>Optimizing becomes trivial and unrealistic as well. We would now put all the money into the web banners channel to maximize sales because it has the highest coefficient. We would abandon TV and radio advertising altogether, which may not be the right thing to do if the company wants to retain its awareness among people.</li></ol>
+<p>We will solve all these problems in the follow-up article. Stay tuned!</p>
+<h2>Summary and Outlook</h2>
+<p>We have seen that companies use a significant proportion of their revenues for advertising to encourage customers to buy their products. However, using the marketing budget efficiently takes work, a hundred years ago as well as today. It is not easy to figure out how much a particular TV ad spending influenced the sales, whether it was worth it, and how to optimize it for next time.</p>
+<p>To solve this problem, we created a small marketing mix model that allowed us to break down the observed sales into shares: a TV, radio, banner, and base share. These channel contributions let us compute ROIs that allowed us to see how each channel performed.</p>
+<p>Nevertheless, this model is too simple to capture reality, creating many problems. But we will learn how to circumvent those by making the model slightly more complex but still interpretable.</p>
+<p><strong>You can find the follow-up article here:</strong></p>
+<p><a href="https://towardsdatascience.com/an-upgraded-marketing-mix-modeling-in-python-5ebb3bddc1b6" rel="noopener">An Upgraded Marketing Mix Modeling in Python</a></p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/introduction-to-marketing-mix-modeling-in-python-d0dd81f4e794">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

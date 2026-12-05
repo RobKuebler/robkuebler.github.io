@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Autoencoders – Robert Kübler</title>
+  <meta name="description" content="How to streamline your data with Tensorflow" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/introduction-to-autoencoders-b6fc3141f072" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Introduction to Autoencoders" />
+  <meta property="og:description" content="How to streamline your data with Tensorflow" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/introduction-to-autoencoders/" />
+  <meta property="article:published_time" content="2022-05-16" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Introduction to Autoencoders</h1>
+      <p class="lead">How to streamline your data with Tensorflow</p>
+      <p class="meta"><time datetime="2022-05-16">May 16, 2022</time> · 9 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Artificial Intelligence</span><span class="tag tag--on-brand">Autoencoder</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-uHa6X3ieK7AoglYr.jpg" alt="Photo by Tim Stief on Unsplash" width="2500" height="1670" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@timstief?utm_source=medium&amp;utm_medium=referral" rel="noopener">Tim Stief</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>I</span>magine that you have a dataset (<em>X</em>, <em>y</em>) containing a <strong>huge amount of features</strong> that you want to use to solve a task such as regression or classification. While having more <strong>observations</strong> is always better, including too many <strong>features</strong> in a model can be counterproductive, be it for interpretability or even the model's performance. Consider this easy example:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+np.random.seed(<span class="hljs-number">0</span>)
+
+X = np.random.randn(<span class="hljs-number">1000</span>, <span class="hljs-number">900</span>)
+y = <span class="hljs-number">2</span>*X[:, <span class="hljs-number">0</span>] + <span class="hljs-number">1</span> + <span class="hljs-number">0.1</span>*np.random.randn(<span class="hljs-number">1000</span>)</code></pre></div>
+<p>Here, we have created a dataset (<em>X</em>, <em>y</em>) containing 1000 samples with 900 features <em>x</em>₀, …, <em>x</em>₈₉₉ each. The truth we want to learn is <em>y</em> = 2<em>x</em>₀ + 1, and since the error is small, linear regression should achieve an <em>r</em>² of close to 1. However, conducting a cross-validation yields</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LinearRegression
+<span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> cross_val_score
+
+<span class="hljs-built_in">print</span>(cross_val_score(LinearRegression(), X, y))
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [0.88558154 0.87775961 0.87564832 0.86230888 0.8796105]</span></code></pre></div>
+<p>The <em>r</em>² on unseen data is about 0.87, quite far from 1. We can see more clearly how bad this is by conducting the same analysis when restricting the model to use <strong>only the first ten variables</strong>:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(cross_val_score(LinearRegression(), X[:, :<span class="hljs-number">10</span>], y))
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [0.99701015 0.99746395 0.99780414 0.99752536 0.99745693]</span></code></pre></div>
+<p>We can see that throwing away features improves the performance to about 0.997. This means that even a simple algorithm like linear regression can drown in features.</p>
+<p>There are several techniques to reduce the number of features, popular ones being</p>
+<ul><li>merely dropping some features according to a rule such as univariate analysis (i.e., correlation with the target <em>y</em>) or to an importance score (<em>p</em>-value, feature importance from tree-based algorithms, Shapley values, …), and</li><li><a href="https://en.wikipedia.org/wiki/Principal_component_analysis" rel="noopener">principal component analysis</a> (PCA) that transforms the data into a lower-dimensional space using a special linear map (i.e., multiplying the data matrix <em>X</em> with another matrix <em>W</em>). Note that we <strong>do not need <em>y</em></strong> here.</li></ul>
+<p>In this article, we will learn another method that <strong>generalizes PCA</strong>: <a href="https://en.wikipedia.org/wiki/Kernel_principal_component_analysis" rel="noopener">Kernel PCA</a>.</p>
+<p>Just kidding, I mean <strong>Autoencoders</strong>, of course! <em>(Kernel PCA is a valid choice, though.)</em></p>
+<h2>Autoencoders</h2>
+<p>So, how do these mysterious autoencoders work, and why should we care in the first place? Let us find out.</p>
+<h3>Intuition</h3>
+<p>Oftentimes, the data at hand contains <strong>redundancies</strong> that can easily be compressed without much loss of information. Think of a dataset with features like <strong>height in cm</strong> and <strong>height in m</strong>. Both features contain the same information, but if they have different kinds of noise, it might hurt model performance. So, it is better to pick one of these two.</p>
+<p>While this case was obvious, autoencoders can find more subtle redundancies and <em>compress them away</em>. We hope that the so-called <strong>information bottleneck</strong> in the middle of the autoencoder (the latent space, see below) does not filter out essential information but only redundancies. And an easy check is by looking at the <strong>reconstruction error</strong> between all of the <em>x</em> and <em>x</em>’. It is getting more concrete in a second.</p>
+<h3>Definition</h3>
+<p>There is no real mathematical definition of an autoencoder — at least, I could not find one. I can give you a good enough intuition, though.</p>
+<p>An autoencoder consists of <strong>two functions <em>e</em> (short for encoder) and <em>d</em> (short for decoder),</strong> which should behave as follows:</p>
+<ol><li><em>e</em> takes an observation <em>x </em>with <em>n</em> features as input and maps it to a <strong>lower-dimensional</strong> vector <em>z</em> of dimension <em>m</em> ≤ <em>n</em>, called the <em>latent vector</em> of <em>x</em>.</li><li><em>d</em> takes the latent vector <em>z</em> and outputs an <em>x</em>’ with dimension <em>n</em> again.</li></ol>
+<p>Additionally, we want <strong><em>x</em> and <em>x</em>’ to be close, i.e., <em>x</em> ≈ <em>x</em>’, </strong>meaning that the <strong>reconstruction error should be small</strong>.<strong> </strong>In plain language:</p>
+<blockquote>The encoder compresses a raw observation x<em>.</em> The decoder unpacks it again. This process of packing and unpacking should not distort x too much (on average).</blockquote>
+<figure><img src="img/1-i5orBqdUvImHl8GNJZ2V4w.webp" alt="Image by the author." width="1442" height="1132" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Compression tools like zip and rar try to achieve the same, but with the stricter condition that <em>x = x’. </em>PNG is another <em>lossless</em> format, while formats like jpeg or mp3 are not lossless, but <em>good enough</em> for humans not to see a difference, at least if the compression is not too aggressive, i.e., <em>m</em> is not too small.</p>
+<p>Before we turn to a general autoencoder, let us repeat what PCA does on a high level — and when it fails.</p>
+<h3>Why Bother?</h3>
+<p>Okay, so we know that having too many features <em>can</em> be a negative thing. We have also talked about PCA being able to reduce the number of features. However, PCA — being a linear transformation — has limited expressiveness. As a reminder of how PCA works:</p>
+<figure><img src="img/1-eFHbACcAVjCWgLoMKSLqQA.webp" alt="Image by the author." width="3140" height="2326" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<blockquote><em>In the language of autoencoders, the </em><strong><em>bottom left image shows the encodings</em></strong><em> (it is only one dimension instead of two), and the </em><strong><em>bottom right image shows the decodings </em></strong><em>(back in the original dimension of two). Both top images contain the raw input data.</em></blockquote>
+<p>If the data is close to being in a <em>linear subspace </em>(i.e., line, plane, hyperplane)<em> </em>of dimension <em>m, </em>PCA with <em>m</em> components works very well. However, if not, we might lose a lot of information about the original data, as we can see here:</p>
+<figure><img src="img/1-Pm2Hs91awOm9K4LaO0lgew.webp" alt="Image by the author." width="3140" height="2347" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Alright, if the simplicity of linear transformations is the bottleneck, let us use more complex encoders and decoders! A straightforward way to achieve this is by using neural networks, so let’s go.</p>
+<blockquote><strong><em>Note:</em></strong><em> Usually, when people talk about autoencoders they mean </em><strong><em>autoencoders based on neural networks</em></strong><em>. But this is by far not the only choice: everything is allowed as long as you have a decoder and an encoder. For example, you can check out an exotic autoencoder based on decision trees below. However, in this article, I will stick with the </em>conventional<em> autoencoders.</em></blockquote>
+<p><a href="https://towardsdatascience.com/building-a-simple-auto-encoder-via-decision-trees-28ba9342a349" rel="noopener">Building a simple Auto Encoder via Decision Trees</a></p>
+<h2>Implementation in Tensorflow</h2>
+<p>It’s coding time! First, let us do something basic by defining a dataset <em>X</em> with four features in the following way:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
+
+tf.random.set_seed(<span class="hljs-number">0</span>) <span class="hljs-comment"># keep things reproducible</span>
+
+Z = tf.random.uniform(shape=(<span class="hljs-number">10000</span>, <span class="hljs-number">1</span>), minval=-<span class="hljs-number">5</span>, maxval=<span class="hljs-number">5</span>)
+X = tf.concat([Z**<span class="hljs-number">2</span>, Z**<span class="hljs-number">3</span>, tf.math.sin(Z), tf.math.exp(Z)], <span class="hljs-number">1</span>)</code></pre></div>
+<p>If you think about it, how and into how many dimensions could you compress <em>X</em>? What is necessary to reconstruct <em>X</em> with fewer features?</p>
+<p>Well, we only need <em>Z</em>, i.e., <strong>a single feature</strong>. <em>X</em> does not contain more information than <em>Z, </em>and we can get the features of <em>X </em>by merely applying some deterministic function to <em>Z</em>.</p>
+<p>The encoder could figure out how to find the <em>inverses</em> of the functions, i.e., getting from <em>x</em> = (<em>z</em>², <em>z</em>³, <em>sin</em>(<em>z</em>), <em>exp</em>(<em>z</em>)) to <em>z. </em>The decoder could learn to take a number<em> z </em>and turn it into<em> x’ = </em>(<em>z</em>², <em>z</em>³, <em>sin</em>(<em>z</em>), <em>exp</em>(<em>z</em>)) again.</p>
+<p>Did you notice how I used the word <strong><em>could</em></strong> here? This would be the obvious solution for us because we know how <em>X</em> was generated from <em>Z</em>. However, an autoencoder does not know this and might find another way to compress the data. For example, it could find a way to compress <em>x</em> = (<em>z</em>², <em>z</em>³, <em>sin</em>(<em>z</em>), <em>exp</em>(<em>z</em>)) into <em>z - </em>3, and the decoder could learn to decode this again; it is just as good.</p>
+<p>Okay, so we should be able to build a well-performing autoencoder with only a single latent dimension. We can do this via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">AutoEncoder</span>(tf.keras.Model):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-built_in">super</span>().__init__()
+        
+        self.encoder = tf.keras.Sequential([
+            tf.keras.layers.Dense(<span class="hljs-number">100</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+            tf.keras.layers.Dense(<span class="hljs-number">100</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+            tf.keras.layers.Dense(<span class="hljs-number">100</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+            tf.keras.layers.Dense(<span class="hljs-number">1</span>), <span class="hljs-comment"># compress into 1 dimension</span>
+        ])
+        self.decoder = tf.keras.Sequential([
+            tf.keras.layers.Dense(<span class="hljs-number">100</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+            tf.keras.layers.Dense(<span class="hljs-number">100</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+            tf.keras.layers.Dense(<span class="hljs-number">100</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+            tf.keras.layers.Dense(<span class="hljs-number">4</span>), <span class="hljs-comment"># unpack into 4 dimensions</span>
+        ])
+    <span class="hljs-keyword">def</span> <span class="hljs-title">call</span>(<span class="hljs-params">self, x</span>):
+        latent_x = self.encoder(x) <span class="hljs-comment"># compress</span>
+        decoded_x = self.decoder(latent_x) <span class="hljs-comment"># unpack</span>
+        <span class="hljs-keyword">return</span> decoded_x
+
+tf.random.set_seed(<span class="hljs-number">0</span>) <span class="hljs-comment"># keep things reproducible</span>
+
+ae = AutoEncoder()
+
+ae.<span class="hljs-built_in">compile</span>(
+    optimizer=tf.keras.optimizers.Adam(learning_rate=<span class="hljs-number">0.0001</span>),
+    loss=<span class="hljs-string">&#x27;mse&#x27;</span>
+)
+
+ae.fit(
+    X, <span class="hljs-comment"># input</span>
+    X, <span class="hljs-comment"># equals output</span>
+    validation_split=<span class="hljs-number">0.2</span>, <span class="hljs-comment"># prevent overfitting</span>
+    epochs=<span class="hljs-number">1000</span>,
+    callbacks=[
+        tf.keras.callbacks.EarlyStopping(patience=<span class="hljs-number">10</span>) <span class="hljs-comment"># early stop</span>
+    ]
+)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [...]</span>
+<span class="hljs-comment"># Epoch 69/1000</span>
+<span class="hljs-comment"># 250/250 [==============================] - 0s 1ms/step - loss:          # 0.0150 - val_loss: 0.0276</span></code></pre></div>
+<p>Looks good! The model could learn the underlying structure! We can also check the maximum error the autoencoder makes via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(tf.reduce_max(tf.math.<span class="hljs-built_in">abs</span>(X-ae(X))))
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># tf.Tensor(0.89660645, shape=(), dtype=float32)</span></code></pre></div>
+<p>That is alright, considering that some features go into the hundreds. Now that we know how autoencoders work let us do something more fun.</p>
+<h3>Compressing Numbers</h3>
+<p>A classic example of autoencoders is using the MNIST dataset of handwritten digits. Let us grab the dataset via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>(X_train, _), (X_test, _) = tf.keras.datasets.mnist.load_data()
+X_train = X_train.reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">28</span>, <span class="hljs-number">28</span>, <span class="hljs-number">1</span>) / <span class="hljs-number">255.</span> <span class="hljs-comment"># value range=[0,1]</span>
+X_test = X_test.reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">28</span>, <span class="hljs-number">28</span>, <span class="hljs-number">1</span>) / <span class="hljs-number">255.</span>   <span class="hljs-comment"># shape=(28, 28, 1)</span></code></pre></div>
+<p>and plot a few numbers:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+
+<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>):
+    plt.imshow(X_train[i])
+    plt.show()</code></pre></div>
+<figure><img src="img/1-NrwSEeEP18rFrlH0W5-tzA.webp" alt="" width="251" height="248" loading="lazy"></figure>
+<figure><img src="img/1-kmvUPr3MVKvANdnx48tGhg.webp" alt="" width="251" height="248" loading="lazy"></figure>
+<figure><img src="img/1-mvZGUCMax4sc25T2nWettw.webp" alt="Digits from the MNIST dataset. Image by the author." width="251" height="248" loading="lazy"><figcaption>Digits from the MNIST dataset. Image by the author.</figcaption></figure>
+<p>As we can see, the dataset consists of handwritten digits, 28x28 pixels, to be exact. Since each pixel is a feature, we are facing a 28*28=<strong>784 dimensional</strong> dataset, which is even <em>very low</em> for an image dataset.</p>
+<p>We will now build an autoencoder for this dataset. But why should we even succeed? The answer is that handwritten digits are a tiny<strong> subset</strong> of all potential 28x28 pixel pictures. They have very special pixel patterns. As an example, the following would never be considered numbers, although they are 28x28 pixel images:</p>
+<figure><img src="img/1-9TlkrpAv4Aw6xLLXecZF4g.webp" alt="" width="251" height="248" loading="lazy"></figure>
+<figure><img src="img/1-w1Sv9VU2NHIols9zdPRAcQ.webp" alt="" width="251" height="248" loading="lazy"></figure>
+<figure><img src="img/1-MO7Quf0gHeLLk2G6bnKBHg.webp" alt="Not digits. Image by the author." width="251" height="248" loading="lazy"><figcaption>Not digits. Image by the author.</figcaption></figure>
+<p>But how many dimensions do we need to express the MNIST dataset? Unfortunately, there is no general answer to this. Usually, we try to make the dimension as small as possible such that the reconstruction (decoding) is <em>good enough</em>.</p>
+<p>We could now build another simple feedforward autoencoder again, and I encourage you to do so. What we will do instead is to build an autoencoder using <strong>convolutional layers</strong> because we deal with image data here. These kinds of autoencoders are then conveniently called <strong>convolutional autoencoders</strong>. Straight to the point, right?</p>
+<p>Note that the pixel values of the images are between 0 and 1 for faster and stable training, and the shape of a single image is (<em>height</em> = 28, <em>width</em> = 28, <em>channels</em> = 1) for the convolutional layers to work.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> tensorflow.keras <span class="hljs-keyword">import</span> layers
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">ConvolutionalAutoEncoder</span>(tf.keras.Model):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-built_in">super</span>().__init__()
+        
+        self.encoder = tf.keras.Sequential([
+            layers.Conv2D(<span class="hljs-number">4</span>, <span class="hljs-number">5</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+            layers.Conv2D(<span class="hljs-number">4</span>, <span class="hljs-number">5</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+            layers.Conv2D(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+        ])
+        self.decoder = tf.keras.Sequential([
+            layers.Conv2DTranspose(<span class="hljs-number">4</span>, <span class="hljs-number">5</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+            layers.Conv2DTranspose(<span class="hljs-number">4</span>, <span class="hljs-number">5</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+            layers.Conv2DTranspose(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>, activation=<span class="hljs-string">&#x27;sigmoid&#x27;</span>),
+        ])
+    <span class="hljs-keyword">def</span> <span class="hljs-title">call</span>(<span class="hljs-params">self, x</span>):
+        latent_x = self.encoder(x)
+        decoded_x = self.decoder(latent_x)
+        <span class="hljs-keyword">return</span> decoded_x
+
+tf.random.set_seed(<span class="hljs-number">0</span>)
+
+ae = ConvolutionalAutoEncoder()
+
+ae.<span class="hljs-built_in">compile</span>(optimizer=<span class="hljs-string">&#x27;adam&#x27;</span>, loss=<span class="hljs-string">&#x27;bce&#x27;</span>)
+
+ae.fit(
+    X_train, 
+    X_train,
+    batch_size=<span class="hljs-number">128</span>,
+    epochs=<span class="hljs-number">1000</span>,
+    validation_data=(X_test, X_test),
+    callbacks=[
+        tf.keras.callbacks.EarlyStopping(patience=<span class="hljs-number">1</span>)
+    ]
+)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [...]</span>
+<span class="hljs-comment"># Epoch 12/1000</span>
+<span class="hljs-comment"># 469/469 [==============================] - 91s 193ms/step - loss: # 0.0815 - val_loss: 0.0813</span></code></pre></div>
+<p>We can check out how large the latent space is via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(ae.summary())</code></pre></div>
+<p>We see an output shape of (None, 16, 16, 1) there for the first layer, which is the encoder, meaning that the output is 16 * 16 * 1 = 256-dimensional, and can also be interpreted as a 16x16 pixel image with a single channel.</p>
+<p>Before we continue, we can also manually check some image reconstructions:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>n = <span class="hljs-number">10</span>
+
+decoded_images = ae.predict(X_test[:n])
+latent_images = ae.encoder(X_test[:n])
+
+plt.figure(figsize=(<span class="hljs-number">20</span>, <span class="hljs-number">4</span>))
+
+<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+    ax = plt.subplot(<span class="hljs-number">3</span>, n, i + <span class="hljs-number">1</span>)
+    plt.imshow(X_test[i])
+    ax.get_xaxis().set_visible(<span class="hljs-literal">False</span>)
+    ax.get_yaxis().set_visible(<span class="hljs-literal">False</span>)
+    
+    ax = plt.subplot(<span class="hljs-number">3</span>, n, i + <span class="hljs-number">1</span> + n)
+    plt.imshow(latent_images[i] / tf.reduce_max(latent_images[i]))
+    ax.get_xaxis().set_visible(<span class="hljs-literal">False</span>)
+    ax.get_yaxis().set_visible(<span class="hljs-literal">False</span>)
+    ax = plt.subplot(<span class="hljs-number">3</span>, n, i + <span class="hljs-number">1</span> + <span class="hljs-number">2</span>*n)
+    plt.imshow(decoded_images[i])
+    ax.get_xaxis().set_visible(<span class="hljs-literal">False</span>)
+    ax.get_yaxis().set_visible(<span class="hljs-literal">False</span>)
+    
+plt.show()</code></pre></div>
+<figure><img src="img/1-yg_9Y4BhWpvIoYnWulOcqg.webp" alt="Top row: Original, middle row: compressed, bottom row: reconstructed. Image by the author." width="1103" height="235" loading="lazy"><figcaption>Top row: Original, middle row: compressed, bottom row: reconstructed. Image by the author.</figcaption></figure>
+<p>Looks decent overall! It has some problems here and there, for example, with the 2, but building a better network architecture might make it better. We can also see that the latent versions of the original images still closely resemble the original digits, just with a worse resolution because it is 16x16 instead of 28x28 pixels. This is not always the case, but here, the autoencoder found this to be a good compression.</p>
+<p>What I find interesting is that the autoencoder learns that <strong>the border of the images does not contain useful information</strong>. It just zooms into the numbers so that they fill out the complete image, which makes sense — I would probably do the same as a human. However, as always with neural networks, it does not have to be like this. Here, it is just a nice little coincidence.</p>
+<h3>More Architectures</h3>
+<p>We have seen <em>vanilla</em> autoencoders now, as well as a convolutional autoencoder. You have probably guessed already that by changing the autoencoder structure, we can also create <strong>LSTM autoencoders or sequence-to-sequence autoencoders</strong>, <strong>transformer autoencoders</strong>, and many more.</p>
+<p>There are also <strong>sparse autoencoders </strong>that punish the encoder if it uses too many of the latent dimensions at once. You can do this by adding an activity regularizer to the layer(s) via the <code>activity_regularizer</code> keyword.</p>
+<p>The main idea is always the same, though: Take an input and make it smaller. Then make it large again as good as you can, basically like in every crime series (it’s real!):</p>
+<figure><img src="img/1-85dy4ubnWcina-uux-P3qw.webp" alt="Image by trustno2 on https://imgur.com/gallery/zVq9W7u ." width="624" height="349" loading="lazy"><figcaption>Image by <a href="https://imgur.com/user/trustno2" rel="noopener">trustno2 </a>on <a href="https://imgur.com/gallery/zVq9W7u" rel="noopener">https://imgur.com/gallery/zVq9W7u</a>.</figcaption></figure>
+<p>Another noteworthy type of autoencoder that I really like is the <strong>variational autoencoder. </strong>It is not only able to reconstruct data but even to <strong>create new data</strong>, which makes it a <strong>generative model</strong>. Using them, you can create hypnotizing pictures such as</p>
+<figure><img src="img/1-GOHZCt0vYIDciBNv8dkDoQ.webp" alt="https://www.tensorflow.org/tutorials/generative/cvae" width="557" height="558" loading="lazy"><figcaption><a href="https://www.tensorflow.org/tutorials/generative/cvae" rel="noopener">https://www.tensorflow.org/tutorials/generative/cvae</a></figcaption></figure>
+<h2>Conclusion</h2>
+<p>We have seen that data can come with a lot of redundancy. This increases the memory and computing power needed to process said data, and it might even degrade the performance of models. Often we can get away by dropping some features or using methods like PCA.</p>
+<p>However, these methods can be too simple to extract the relevant information from the data properly — they underfit. To tackle this problem, we can use autoencoders that can transform the data in a way that is as complicated as we need it. Most of the time, we build autoencoders using neural networks, but other approaches exist, such as<a href="https://towardsdatascience.com/building-a-simple-auto-encoder-via-decision-trees-28ba9342a349" rel="noopener"> decision trees</a>.</p>
+<p>We have then seen how to build a vanilla and a convolutional autoencoder with Tensorflow in a few lines of code. You have also seen that more autoencoder types exist, depending on how you define your encoder and decoder.</p>
+<p>You can now start to explore autoencoders on your own, play around with them, and see if you can benefit from them for your problems. Have fun!</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/introduction-to-autoencoders-b6fc3141f072">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

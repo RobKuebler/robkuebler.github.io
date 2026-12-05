@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constructive Heuristics for the Vehicle Routing Problem – Robert Kübler</title>
+  <meta name="description" content="Deliver your goods to your customers like a pro" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/constructive-heuristics-for-the-vehicle-routing-problem-3ffc5d713133" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Constructive Heuristics for the Vehicle Routing Problem" />
+  <meta property="og:description" content="Deliver your goods to your customers like a pro" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/constructive-heuristics-for-the-vehicle-routing-problem/" />
+  <meta property="article:published_time" content="2023-11-15" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Constructive Heuristics for the Vehicle Routing Problem</h1>
+      <p class="lead">Deliver your goods to your customers like a pro</p>
+      <p class="meta"><time datetime="2023-11-15">November 15, 2023</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Vehicle Routing Problem</span><span class="tag tag--on-brand">Traveling Salesman</span><span class="tag tag--on-brand">Algorithms</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-uXTQoXbKE4CbiaTs.webp" alt="Photo by Bruno van der Kraan on Unsplash" width="4608" height="3072" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@brunovdkraan?utm_source=medium&amp;utm_medium=referral" rel="noopener">Bruno van der Kraan</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>Motivation</h2>
+<p>Imagine that you work in a company that also has three truck drivers to deliver products to customers. The truck drivers are doing their best to cope with the increasing demand, but now they are turning to you to optimize their route. Each of the three needs a list of customers to visit, <strong>including the order</strong>. They all start their journey <strong>from the same depot</strong>, and they want to <strong>visit each customer only once</strong>. At the end of the day, everyone has to <strong>return to the depot</strong> again to load their trucks for the next day.</p>
+<figure><img src="img/1-MJyhup3pE4iV8oE3cHGQpA.webp" alt="You can see that the depot is the central location. The three tours start from there. Image by the author." width="576" height="408" loading="lazy"><figcaption>You can see that the depot is the central location. The three tours start from there. Image by the author.</figcaption></figure>
+<p>This problem is a simple case of the <strong>vehicle routing problem</strong> (VRP), a problem that is related to the traveling salesman problem as discussed here:</p>
+<p><a href="https://medium.com/all-about-algorithms/simple-heuristics-for-the-traveling-salesman-problem-in-python-995d491c5521" rel="noopener">Simple Heuristics for the Traveling Salesman Problem in Python</a></p>
+<p>But while you only have a single “truck” in the TSP, you can have several ones in the VRP.</p>
+<h3>Some facts</h3>
+<p>The vehicle routing problem is an <em>NP</em>-complete problem, meaning that there is probably no polynomial time algorithm to solve it. This follows directly from the fact that it is a generalization of the traveling salesman problem. And if the TSP is <em>NP</em>-hard already, so is the VRP.</p>
+<p>The easiest algorithm would be brute-force, i.e., we try all different possible assignments to the drivers as well as orders in which each of them can visit their customers. But how many possibilities are there? For the TSP we got <em>n</em>!, and that is what we should retrieve from our general formula with <em>k</em> drivers for <em>k</em> = 1.</p>
+<blockquote><strong><em>Here is a short version of the math:</em></strong><em> if you assign </em>n<em>₁ to driver 1, </em>n<em>₂ to driver 2, …, </em>nₖ<em> to driver </em>k<em>, then there are </em>n<em>! permutations, just as in the TSP case. But how many ways are there to assign the </em>nᵢ<em> customers to driver </em>i<em> for all </em>i<em>? It turns out that there are C(</em>n<em>-1, </em>k<em>-1) ways, where C is the binomial coefficient — meaning that we have C(</em>n<em>-1, </em>k<em>-1)·</em>n<em>! permutations we have to try, which is </em>O<em>(</em>nᵏ<em>⁻¹·</em>n<em>!). This is valid if each driver should get at least 1 customer to serve, so there are no empty tours. And for </em>k<em> = 1 we get </em>n<em>! again since C(</em>n<em>, 0) = 1.</em></blockquote>
+<p>Let us write some heuristics that are faster than this!</p>
+<h2>Constructive Heuristics</h2>
+<p>Since the run time of a naive brute-force algorithm is too high, we want to settle with algorithms that might not be optimal but are much faster. So, let us create a map with some locations to visit first.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+
+plt.style.use(<span class="hljs-string">&quot;fivethirtyeight&quot;</span>)
+random.seed(<span class="hljs-number">123</span>)
+
+cities = [(<span class="hljs-number">0.5</span>, <span class="hljs-number">0.5</span>)] + [(random.random(), random.random()) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">30</span>)]
+
+plt.scatter(
+    [city[<span class="hljs-number">0</span>] <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> cities],
+    [city[<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> cities],
+)
+plt.axis(<span class="hljs-string">&quot;off&quot;</span>)</code></pre></div>
+<p>I used the same data in my TSP article, here I just added the starting depot at position (0.5, 0.5).</p>
+<figure><img src="img/1-DoenXecyVpzO8jhCPvYvDQ.webp" alt="Image by the author." width="540" height="389" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Since you need the distances between the cities to do this comfortably, let us pre-compute them.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> math
+
+distance_matrix = [
+    [
+        math.sqrt((start_city[<span class="hljs-number">0</span>] - end_city[<span class="hljs-number">0</span>])**<span class="hljs-number">2</span> + (start_city[<span class="hljs-number">1</span>] - end_city[<span class="hljs-number">1</span>])**<span class="hljs-number">2</span>)
+        <span class="hljs-keyword">for</span> end_city <span class="hljs-keyword">in</span> cities
+    ]
+    <span class="hljs-keyword">for</span> start_city <span class="hljs-keyword">in</span> cities
+]</code></pre></div>
+<h3>Nearest city heuristic</h3>
+<p>Just as in my TSP article, a simple solution is to always move to the city closest to where some driver is now. At the beginning, each driver is at the depot. We find the closest city to this one and assign it to driver 1 as their first destination. In the second iteration, we have to find the city that is closest to either driver 1 or the depot. If it is closer to the depot than driver 1, assign it to driver 2 as their first destination. If it is closer to the current location of driver 1, then they have to visit this city as well since it is close anyway.</p>
+<p>So, in each iteration, you have to check all the cities and append it to the tour of driver <em>i</em> with the closest last city so far. If the three drivers have the tours [[0, 1, 2], [0, 3], [0]], and we want to insert city 4, we append it to driver 1’s tour (after the 2), to driver 2’s tour (after the 3) and driver 3’s tour (after the 0) and see which distance is the shortest: 2–4, 3–4, or 0–4.</p>
+<p>You basically start with tours for each driver that only contain the depot and successively make them longer.</p>
+<figure><img src="img/1-IrOcJn0kNGCOjQUuCude9Q.webp" alt="Our idea visualized. Image by the author." width="640" height="480" loading="lazy"><figcaption>Our idea visualized. Image by the author.</figcaption></figure>
+<p>You can implement this idea like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">nearest_city</span>(<span class="hljs-params">distance_matrix, depot, n_vehicles</span>):
+    unvisited_cities = <span class="hljs-built_in">set</span>(<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(distance_matrix))) - {depot}
+    tours = [[depot] <span class="hljs-keyword">for</span> vehicle <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_vehicles)]
+    lengths = [<span class="hljs-number">0</span> <span class="hljs-keyword">for</span> vehicle <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_vehicles)]
+
+    <span class="hljs-keyword">while</span> unvisited_cities:  <span class="hljs-comment"># O(n)</span>
+        min_distance, closest_city, best_vehicle = <span class="hljs-built_in">min</span>(
+            (
+                (distance_matrix[tours[vehicle][-<span class="hljs-number">1</span>]][city], city, vehicle)
+                <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> unvisited_cities
+                <span class="hljs-keyword">for</span> vehicle <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_vehicles)
+            ),
+            key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">0</span>],
+        )  <span class="hljs-comment"># O(kn)</span>
+        tours[best_vehicle].append(closest_city)
+        lengths[best_vehicle] += min_distance
+        unvisited_cities.remove(closest_city)
+
+    <span class="hljs-keyword">return</span> [
+        {<span class="hljs-string">&quot;tour&quot;</span>: tours[vehicle] + [depot], <span class="hljs-string">&quot;length&quot;</span>: lengths[vehicle] + distance_matrix[tours[vehicle][-<span class="hljs-number">1</span>]][depot]}
+        <span class="hljs-keyword">for</span> vehicle <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_vehicles)
+    ]</code></pre></div>
+<p>Let us plot the result!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">plot</span>(<span class="hljs-params">result, cities, colors=<span class="hljs-string">&quot;rgbcmyk&quot;</span></span>):
+    plt.scatter(
+        [city[<span class="hljs-number">0</span>] <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> cities],
+        [city[<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> cities],
+    )
+    
+    total_length = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> vehicle <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(result)):
+        plt.plot(
+            [cities[result[vehicle][<span class="hljs-string">&quot;tour&quot;</span>][i]][<span class="hljs-number">0</span>] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(result[vehicle][<span class="hljs-string">&quot;tour&quot;</span>]))],
+            [cities[result[vehicle][<span class="hljs-string">&quot;tour&quot;</span>][i]][<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(result[vehicle][<span class="hljs-string">&quot;tour&quot;</span>]))],
+            c=colors[vehicle], linewidth=<span class="hljs-number">1</span>, zorder=-<span class="hljs-number">1</span>
+        )
+        total_length += result[vehicle][<span class="hljs-string">&quot;length&quot;</span>]
+
+    plt.title(<span class="hljs-string">f&quot;Length = <span class="hljs-subst">{total_length:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+
+    plt.axis(<span class="hljs-string">&quot;off&quot;</span>)
+
+
+result = nearest_city(distance_matrix, depot=<span class="hljs-number">0</span>, n_vehicles=<span class="hljs-number">3</span>)
+plot(result, cities)</code></pre></div>
+<figure><img src="img/1-fayMd83ry7TzcaPrjOeccA.webp" alt="Image by the author." width="576" height="439" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>I am not sure if this result is optimal but it looks very reasonable! The run time of this algorithm is <em>O</em>(<em>k·n</em>²) since finding the best city and tour to insert costs time <em>O</em>(<em>k·n</em>) and we have to do it for each city, i.e., <em>n</em> times, also see the comments in the code. Regarding the memory requirement, we only have to store the output, which is <em>O</em>(<em>n</em>+<em>k</em>).</p>
+<h3>Greedy insertion heuristic</h3>
+<p>This one is also analogous to the TSP version. All drivers start with incomplete tours [0], where 0 is the depot. These are <strong>sub-tours</strong>, i.e., tours that do not visit all cities. You want to add cities to these subtours until all subtours of all drivers together contain every city.</p>
+<p>Assume that we have 10 cities, and we created the following sub-tours so far for drivers 1, 2, and 3:</p>
+<ol><li>0–1–3–0</li><li>0–2–7–6–0</li><li>0–4–0</li></ol>
+<p>We now want to insert city 5 somewhere. We could do this in the following places:</p>
+<ol><li>0–<strong>5</strong>–1–3–0, 0–1–<strong>5</strong>–3–0, 0–1–3–<strong>5</strong>–0</li><li>0–<strong>5</strong>–2–7–6–0, 0–2–<strong>5</strong>–7–6–0, 0–2–7–<strong>5</strong>–6–0, 0–2–7–6–<strong>5</strong>–0</li><li>0–<strong>5</strong>–4–0, 0–4–<strong>5</strong>–0</li></ol>
+<p>We do the same for the other remaining cities 8, 9, and 10, and then pick the city, tour, and position within the tour which increases the sum of all the tour lengths the least. Repeat until all cities are inserted into some tour.</p>
+<figure><img src="img/1-vhwENerfSmOHwsoHyDxeIA.webp" alt="Image by the author." width="640" height="480" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>I will show you how to implement it now. Be aware, that it looks quite complicated, but it is the natural extension of the TSP. if you have trouble following the code, check out my article about constructive heuristics for the TSP that I linked above.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">greedy_insert</span>(<span class="hljs-params">distance_matrix, depot, n_vehicles</span>):
+    unvisited_cities = <span class="hljs-built_in">set</span>(<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(distance_matrix))) - {depot}
+    tours = [[depot, depot] <span class="hljs-keyword">for</span> vehicle <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_vehicles)]
+    lengths = [<span class="hljs-number">0</span> <span class="hljs-keyword">for</span> vehicle <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_vehicles)]
+
+    <span class="hljs-keyword">while</span> unvisited_cities:  <span class="hljs-comment"># O(n)</span>
+        best_length, best_city, best_vehicle, best_i = <span class="hljs-built_in">min</span>(
+            (
+                (
+                    lengths[vehicle]
+                    - distance_matrix[tours[vehicle][i - <span class="hljs-number">1</span>]][tours[vehicle][i]]
+                    + distance_matrix[tours[vehicle][i - <span class="hljs-number">1</span>]][city]
+                    + distance_matrix[city][tours[vehicle][i]],
+                    city,
+                    vehicle,
+                    i,
+                )
+                <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> unvisited_cities  <span class="hljs-comment"># O(n)</span>
+                <span class="hljs-keyword">for</span> vehicle <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_vehicles)  <span class="hljs-comment"># O(k)</span>
+                <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(tours[vehicle]))  <span class="hljs-comment"># O(n)</span>
+            ),
+            key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">0</span>],
+        )
+        tours[best_vehicle] = tours[best_vehicle][:best_i] + [best_city] + tours[best_vehicle][best_i:]
+        lengths[best_vehicle] = best_length
+        unvisited_cities.remove(best_city)
+
+    <span class="hljs-keyword">return</span> [{<span class="hljs-string">&quot;tour&quot;</span>: tours[vehicle], <span class="hljs-string">&quot;length&quot;</span>: lengths[vehicle]} <span class="hljs-keyword">for</span> vehicle <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_vehicles)]</code></pre></div>
+<p>The result does not look as nice as the nearest neighbor heuristic, but it is still quite good:</p>
+<figure><img src="img/1-ockWhY7lQdRFuSLUc5LQAA.webp" alt="Image by the author." width="576" height="439" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The algorithm has a time complexity of <em>O</em>(<em>k·n</em>³), and a space complexity of <em>O</em>(<em>n</em>+<em>k</em>) for storing the result.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have generalized the traveling salesman problem by introducing a fleet of salesmen that have to visit all the cities exactly once, excluding the starting city.</p>
+<p>It is a very natural problem that delivery companies have to solve on a daily basis. As with many interesting problems, it is also <em>NP</em>-complete, so usually, we have to resort to heuristic algorithms. These algorithms will probably not yield the optimal answer, but a sufficiently good one, if the heuristic is good enough and the data is not too difficult to handle.</p>
+<p>We could also improve each of the tours again, using strategies such as 2-opt, as we did for the TSP in this article:</p>
+<p><a href="https://medium.com/all-about-algorithms/improvement-heuristics-for-the-traveling-salesman-problem-in-python-d89c07f218b2" rel="noopener">Improvement Heuristics for the Traveling Salesman Problem in Python</a></p>
+<p>And since we have several tours, you can even try to <strong>merge tours of different drivers</strong>!</p>
+<h3>Extensions</h3>
+<p>You can make the VRP even harder by introducing challenges such as</p>
+<ul><li><strong>time windows:</strong> you cannot deliver your goods at any time, but only in certain time intervals</li><li><strong>heterogeneous fleet:</strong> maybe some of your trucks can carry a heavier load than others, or cannot drive as far</li><li><strong>multiple depots:</strong> assigning drivers to different starting depots adds more complexity</li></ul>
+<p>We might tackle this in a future article!</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/constructive-heuristics-for-the-vehicle-routing-problem-3ffc5d713133">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

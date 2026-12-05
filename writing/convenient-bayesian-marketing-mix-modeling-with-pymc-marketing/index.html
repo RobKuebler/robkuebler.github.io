@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convenient Bayesian Marketing Mix Modeling With PyMC Marketing – Robert Kübler</title>
+  <meta name="description" content="A new and shiny library from the PyMC team worth trying out" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/convenient-bayesian-marketing-mix-modeling-with-pymc-marketing-8b02a9a9c4aa" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Convenient Bayesian Marketing Mix Modeling With PyMC Marketing" />
+  <meta property="og:description" content="A new and shiny library from the PyMC team worth trying out" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/convenient-bayesian-marketing-mix-modeling-with-pymc-marketing/" />
+  <meta property="article:published_time" content="2023-04-13" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Convenient Bayesian Marketing Mix Modeling With PyMC Marketing</h1>
+      <p class="lead">A new and shiny library from the PyMC team worth trying out</p>
+      <p class="meta"><time datetime="2023-04-13">April 13, 2023</time> · 4 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Pymc</span><span class="tag tag--on-brand">Marketing Mix Modeling</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-ZVrkZ4ASlzUZ9vwb.webp" alt="Photo by Nathan Fertig on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@nathanfertig?utm_source=medium&amp;utm_medium=referral" rel="noopener">Nathan Fertig</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>Y</span>ou can tell the importance of a topic by how many big companies are releasing software packages on it. In the field of marketing mix modeling,</p>
+<ul><li>Google released <a href="https://github.com/google/lightweight_mmm" rel="noopener">LMMM</a></li><li>Meta released <a href="https://github.com/facebookexperimental/Robyn" rel="noopener">Robyn</a></li><li>PyMC Labs released <a href="https://github.com/pymc-labs/pymc-marketing" rel="noopener">PyMC Marketing</a></li><li>(and I released <a href="https://github.com/Garve/mamimo" rel="noopener">mamimo</a> 😇)</li></ul>
+<p>Even better than marketing mix modeling is <strong>Bayesian marketing mix modeling, </strong>which Google’s and PyMC Labs’ libraries provide. While LMMM is certainly interesting as well, today, we will focus on PyMC Marketing.</p>
+<p>In this article, you will learn how easy it is to build a state-of-the-art Bayesian marketing mix model nowadays!</p>
+<p>In case you need a refresher, please check out my old article that tells you what Bayesian marketing mix modeling is all about.</p>
+<p><a href="https://towardsdatascience.com/bayesian-marketing-mix-modeling-in-python-via-pymc3-7b2071f6001a" rel="noopener">Bayesian Marketing Mix Modeling in Python via PyMC3</a></p>
+<h2>The Manual Process</h2>
+<p>In my old article (see above), I coded a Bayesian marketing mix model myself. To do this, I needed to define a function for the carryover effect of media spending, which was cumbersome. Still using the older PyMC3, it looked like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> theano.tensor <span class="hljs-keyword">as</span> tt
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">carryover</span>(<span class="hljs-params">x, strength, length</span>):
+    w = tt.as_tensor_variable(
+        [tt.power(strength, i) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(length)]
+    )
+    
+    x_lags = tt.stack(
+        [tt.concatenate([
+            tt.zeros(i),
+            x[:x.shape[<span class="hljs-number">0</span>]-i]
+        ]) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(length)]
+    )
+    
+    <span class="hljs-keyword">return</span> tt.dot(w, x_lags)</code></pre></div>
+<p>This one works, but it is not easy to parse and may also need to be more efficient. Also, using Theano in PyMC is outdated, as I would have to use PyTensor now, a fork of Aesara based on Theano. A complicated history, it seems.</p>
+<p>So I am happily relying on more professional and general code now to achieve my goals. I learned a lot by checking out how <a href="https://github.com/pymc-labs/pymc-marketing/blob/main/pymc_marketing/mmm/transformers.py" rel="noopener">they implemented the carryover effect</a>.</p>
+<p>Before continuing, ensure you have the packages pymc and pymc-marketing installed. I installed PyMC using mamba as described <a href="https://github.com/pymc-labs/pymc-marketing/blob/main/README.md" rel="noopener">in their Github</a> and then installed pymc-marketing via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>pip install pymc-marketing</code></pre></div>
+<h2>PyMC Marketing</h2>
+<p>Let us revisit our old example <a href="https://towardsdatascience.com/bayesian-marketing-mix-modeling-in-python-via-pymc3-7b2071f6001a" rel="noopener">from my Bayesian marketing mix modeling article</a>. We start by importing a dataset that I synthetically created.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+data = pd.read_csv(
+  <span class="hljs-string">&#x27;https://raw.githubusercontent.com/Garve/datasets/4576d323bf2b66c906d5130d686245ad205505cf/mmm.csv&#x27;</span>,
+  parse_dates=[<span class="hljs-string">&#x27;Date&#x27;</span>]
+)</code></pre></div>
+<p>The data looks like this:</p>
+<figure><img src="img/1-Blz8GA3TnrW4FIDcwT6yFQ.webp" alt="Image by the author." width="427" height="462" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>Model Definition</h3>
+<p>Now, let’s get our star on stage and define the model:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> pymc_marketing.mmm <span class="hljs-keyword">import</span> DelayedSaturatedMMM
+
+
+mmm = DelayedSaturatedMMM(
+    data=data,
+    target_column=<span class="hljs-string">&quot;Sales&quot;</span>,
+    date_column=<span class="hljs-string">&quot;Date&quot;</span>,
+    channel_columns=[<span class="hljs-string">&quot;TV&quot;</span>, <span class="hljs-string">&quot;Radio&quot;</span>, <span class="hljs-string">&quot;Banners&quot;</span>],
+)</code></pre></div>
+<p>This creates a model with saturations and carryover effects per channel, similar to what I did manually before. That’s why I will not go into detail about how this model works from a mathematical perspective.</p>
+<p>We can now visualize what we have created:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pymc <span class="hljs-keyword">as</span> pm
+
+
+
+pm.model_to_graphviz(model=mmm.model)</code></pre></div>
+<figure><img src="img/1-TDfQEhiPZr8aAoC9GN9czA.webp" alt="Image by the author." width="800" height="926" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Here, we can see that the adstock (carryover) is first applied, then the saturation. We have three parameters <code>alpha</code>, <code>beta_channel</code>, and <code>lam</code> per channel, where</p>
+<ul><li><code>alpha</code> is the carryover rate that is between 0 and 1,</li><li><code>lam</code> is the saturation rate, and</li><li><code>beta_channel</code> is the actual linear regression coefficient.</li></ul>
+<p>To give a bit more context, the abridged model formula is</p>
+<figure><img src="img/1--2cEsXojOHEMQwQcCfUXJA.webp" alt="Image by the author." width="1840" height="175" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>where <em>c</em> runs over all different channels.</p>
+<h3>Model Fit</h3>
+<p>Fitting the model is as easy as in scikit-learn:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>mmm.fit()</code></pre></div>
+<h3>Model Inference</h3>
+<p>After the model is trained, we can check the parameters as follows:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> arviz <span class="hljs-keyword">as</span> az
+
+
+az.summary(
+    data=mmm.fit_result,
+    var_names=[<span class="hljs-string">&quot;intercept&quot;</span>, <span class="hljs-string">&quot;beta_channel&quot;</span>, <span class="hljs-string">&quot;alpha&quot;</span>,  <span class="hljs-string">&quot;lam&quot;</span>, <span class="hljs-string">&quot;sigma&quot;</span>]
+)</code></pre></div>
+<p>I got something like this:</p>
+<figure><img src="img/1-xcGjWYfiDgc9uxSeNbRKOQ.webp" alt="Image by the author." width="783" height="421" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Judging from the 1.0s in the <strong>r_hat</strong> column, we can see that the chains seem to have converged just fine, i.e., the results in the rest of the table are reliable.</p>
+<p>We can also check what the model believes are the correct values for all parameters. For example, the channel TV carryover <code>alpha[TV]</code> is between 0.465 and 0.515 with a 94% probability, as seen in the columns <strong>hdi_3% and hdi_97%</strong>. If the model had to decide on a single number, it would be 0.49, as you can see in the <strong>mean</strong> column.</p>
+<blockquote><strong><em>Note: </em></strong><em>For creating this dataset, I used saturation values of 0.5 for TV, 0.2 for radio, and 0 for banners. Our PyMC model was able to pick this up quite decently!</em></blockquote>
+<p>For the visual folks:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>mmm.plot_channel_parameter(param_name=<span class="hljs-string">&quot;alpha&quot;</span>, figsize=(<span class="hljs-number">9</span>, <span class="hljs-number">5</span>))</code></pre></div>
+<figure><img src="img/1-BvDxdgroz_flbciIoriL7A.webp" alt="Image by the author." width="884" height="486" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We can even check out the channel contributions using the convenient method</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>mmm.plot_channel_contribution_share_hdi()</code></pre></div>
+<figure><img src="img/1-MyFkENCQnFEd4mxy2IZNeA.webp" alt="Image by the author." width="619" height="463" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>According to the model, TV is responsible for about 40% of the <strong>additional</strong> sales (additional to the base), radio for about 26%, and banners for about 34%.</p>
+<h3>Posterior Predictive Check</h3>
+<p>We can do a posterior predictive check, i.e., sampling predictions (blue), and see how well they follow the model (black).</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>mmm.plot_posterior_predictive(original_scale=<span class="hljs-literal">True</span>)</code></pre></div>
+<figure><img src="img/1-IGK6usOkCvMrFCCvSLKZCQ.webp" alt="Image by the author." width="806" height="527" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Looks like a good fit! We can even decompose the signal into a baseline and the channel contributions via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>mmm.plot_components_contributions()</code></pre></div>
+<figure><img src="img/1-AylGjQf2nwGcRZjZ1pvh0Q.webp" alt="Image by the author." width="1009" height="527" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Insightful, but in addition, it might be helpful to add the following to the library as well:</p>
+<figure><img src="img/0-uk78V7YSHxf6FpC0.webp" alt="Image by the author." width="963" height="536" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>I opened a pull request that is currently still open. You can check it out <a href="https://github.com/pymc-labs/pymc-marketing/pull/247" rel="noopener">here</a>.</p>
+<blockquote><strong><em>Update: </em></strong><em>It was merged! You can use it with </em><code><a href="https://github.com/pymc-labs/pymc-marketing/blob/a59a89c41e7a1166c61ed2ca4293ff792d726622/pymc_marketing/mmm/base.py#L503" rel="noopener"><em>plot_grouped_contribution_breakdown_over_time</em></a></code><em> method. Happy to have contributed! 😄</em></blockquote>
+<h2><strong>Conclusion</strong></h2>
+<p>Bayesian marketing mix modeling is currently <strong>the</strong> best way to find out which of your marketing channels perform well and which don’t. Building such a model is not too complicated, but still by far not as straightforward as clicking together a scikit-learn model.</p>
+<p>Luckily, the new <a href="https://www.pymc-marketing.io/en/latest/" rel="noopener">PyMC Marketing</a> makes Bayesian marketing mix modeling a breeze compared to what we had to manually code before.</p>
+<p>Don't get me wrong, I like coding, and it is crucial that <strong>you</strong> know how to code it as well. But still, it is nice to have a well-maintained package that presumably gets even more common marketing mix model functionalities in the future.</p>
+<p>And I only covered <strong>some</strong> of the functionalities. PyMC Marketing can even:</p>
+<ul><li>efficiently deal with control variables by passing a list of columns via the <code>control_columns</code> into the <code>DelayedSaturatedMMM</code> class</li><li>plot saturation curves via <code>mmm.plot_contribution_curves()</code></li><li>calculate the ROAS, although it is still manual work.</li></ul>
+<p>For more information, check out <a href="https://www.pymc-marketing.io/en/stable/notebooks/mmm/mmm_example.html" rel="noopener">this great notebook</a> by the PyMC people.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/convenient-bayesian-marketing-mix-modeling-with-pymc-marketing-8b02a9a9c4aa">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

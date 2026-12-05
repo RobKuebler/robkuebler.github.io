@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finding Lower Bounds with the Paley-Zygmund Inequality – Robert Kübler</title>
+  <meta name="description" content="When Markov isn’t enough: How to prove that an event happens with high probability" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/finding-lower-bounds-with-the-paley-zygmund-inequality-2265c12ef320" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Finding Lower Bounds with the Paley-Zygmund Inequality" />
+  <meta property="og:description" content="When Markov isn’t enough: How to prove that an event happens with high probability" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/finding-lower-bounds-with-the-paley-zygmund-inequality/" />
+  <meta property="article:published_time" content="2025-12-05" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Finding Lower Bounds with the Paley-Zygmund Inequality</h1>
+      <p class="lead">When Markov isn’t enough: How to prove that an event happens with high probability</p>
+      <p class="meta"><time datetime="2025-12-05">December 5, 2025</time> · 4 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Mathematics</span><span class="tag tag--on-brand">Probability Theory</span><span class="tag tag--on-brand">Probability</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-wMPK4VJXYw5Dur0C.webp" alt="Photo by Austin Hervias on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@ahervias77?utm_source=medium&amp;utm_medium=referral" rel="noopener">Austin Hervias</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>In probability theory, there are a lot of inequalities that help us bound probabilities when we do not know the exact distribution of our data. You probably know the most famous one, <strong>Markov’s Inequality</strong>. It is the go-to tool when you want to find an <strong>upper bound</strong> for a probability.</p>
+<p>As a short recap, it goes as follows:</p>
+<blockquote><em>If X is a non-negative random variable and a &gt; 0, then the probability that X is at least a is less than or equal to the expected value of X divided by a, i.e., P(X</em><strong>≥</strong><em>a) </em>≤<em> E(X)/a.</em></blockquote>
+<p>As an example, if you know the average IQ of a population is 100, you can immediately say that at most 50% of the people have an IQ of 200 or more, i.e., P(<em>X</em>≥200) ≤ E(<em>X</em>)/200 = 100/200 = 0.5. The beauty of this inequality is that this statement is <strong>always true, no matter how the IQ is distributed.</strong></p>
+<p>But what if we need <strong>lower bounds</strong> of a random variable? Maybe <em>X</em> being large is a good event, and we want to give a lower bound on its happening. We need something like</p>
+<figure><img src="img/1-jQVclI3kfkVJ3Ol8nQVjzg.webp" alt="Image by the author." width="372" height="98" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Markov is useless here. It can only tell us that the probability is small, but not that it is big.</p>
+<h2>Enter Paley-Zygmund</h2>
+<p>This is where the <strong>Paley-Zygmund Inequality</strong> comes into play. It allows us to establish a <strong>lower bound</strong> on the probability that a random variable is relatively large.</p>
+<p>Just like Markov, it requires that our random variable <strong><em>X</em> is non-negative</strong>. However, we need a bit more information now. We need to know (or bound) the <strong>variance</strong> Var(<em>X</em>).</p>
+<p>The inequality states the following for</p>
+<ul><li><em>X</em> being a non-negative random variable and</li><li><em>θ</em> between 0 and 1:</li></ul>
+<figure><img src="img/1-3l0E3J7ldXnvxOAnv8NEMQ.webp" alt="Image by the author." width="976" height="157" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>A useful special case is setting <em>θ</em> = 0, which enables us to say that <em>X</em> is larger than zero with at least a certain probability. Or, in other words — since <em>X</em> is a non-negative random variable — it gives us an upper bound of <em>X</em> being zero. In this case, the formula simplifies to</p>
+<figure><img src="img/1-TZ1-6kPdV6BesOQO2QLhSQ.webp" alt="Image by the author." width="921" height="142" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>So, if the expected value E(<em>X</em>) is large and the variance Var(<em>X</em>) isn’t too big, then <em>X</em> must be non-zero with a good probability.</p>
+<p>Before we give the proof, let us use the Paley-Zygmund inequality to bound a concrete probability without knowing too much about the random variable.</p>
+<h3>Assets</h3>
+<p>Imagine you are an investor looking at a very risky asset class, let’s say some new crypto tokens or startups. You don’t know the distribution of returns, but you have some summary statistics from the past.</p>
+<p>Let <em>X</em> be your return on investment.</p>
+<ul><li>You know the <strong>average return</strong> is actually quite good: E(<em>X</em>) = 1,000€.</li><li>But you also know it is very volatile: E(X²) = 5,000,000€.</li></ul>
+<p>Now, a friend tells you: “Sure, the average is high, but that is just because of one lucky shot. I bet in 99.9% of cases you get nothing, i.e., zero return.”</p>
+<blockquote>Can we prove him wrong?</blockquote>
+<p>Using Markov, we can’t. But with <strong>Paley-Zygmund</strong>, we can calculate the minimum probability of making <em>some</em> profit (return &gt; 0):</p>
+<figure><img src="img/1-qYQbZJ3MSequvMG_67py1w.webp" alt="Image by the author." width="672" height="143" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>So, even in the worst case, there is at least a <strong>20% chance</strong> that the return is positive. Your friend is wrong to assume it is basically nil.</p>
+<p>If the asset were more stable — let’s say the second moment was only 2,000,000 — our lower bound would increase to 50%. This makes sense: if the distribution is tighter around the mean, we can be more confident that <em>X</em> is not zero.</p>
+<h2>The Proof</h2>
+<p>The proof is actually quite elegant and relies on another famous inequality: <a href="https://en.wikipedia.org/wiki/Cauchy%E2%80%93Schwarz_inequality#Probability_theory" rel="noopener"><strong>Cauchy-Schwarz</strong></a>. It comes in many flavors, but for random variables, we get the following from it:</p>
+<figure><img src="img/1-ajjR31uqICk5HlSn4OH4lQ.webp" alt="An implication of Cauchy-Schwarz. Image by the author." width="573" height="83" loading="lazy"><figcaption>An implication of Cauchy-Schwarz. Image by the author.</figcaption></figure>
+<p>With this, we get (also see <a href="https://en.wikipedia.org/wiki/Paley%E2%80%93Zygmund_inequality#Related_inequalities" rel="noopener">here</a>):</p>
+<figure><img src="img/1-XZcVGMhx80zAVjX3wrgYtQ.webp" alt="Image by the author." width="1232" height="181" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Rearranging the terms, i.e., bringing P(<em>X </em>&gt; θE(<em>X</em>)) on one side, gives us</p>
+<figure><img src="img/1-k7T14v77aRPfTgT3tJ6Fhg.webp" alt="Image by the author." width="922" height="291" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h2>Conclusion</h2>
+<p>While Markov restricts the probability of extreme outliers from above, Paley-Zygmund gives you the power to argue in the other direction. It opens up the possibility to prove that an event is <strong>not rare</strong> or that a random variable is <strong>not zero</strong>. This is often the missing puzzle piece when you want to show that a certain structure exists or that an algorithm produces a non-trivial result with decent probability.</p>
+<p>It is a very standard tool in the so-called <a href="https://medium.com/cantors-paradise/the-probabilistic-method-6e949f62ae09" rel="noopener"><strong>probabilistic method</strong></a>, where you want to show that a certain object exists (probability &gt; 0). If you can compute the first and second moments, you are good to go!</p>
+<p>What I really like about this inequality is how <strong>elementary</strong> it is. Just like Markov’s Inequality, it does not require you to know the full distribution of your data, which is rarely the case in the real world anyway. You only need one additional piece of information compared to Markov: the <strong>second moment</strong>.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/finding-lower-bounds-with-the-paley-zygmund-inequality-2265c12ef320">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

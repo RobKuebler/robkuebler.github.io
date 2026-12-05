@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Methods for Causal Inference – Robert Kübler</title>
+  <meta name="description" content="Use your favorite models in combination with meta-learners to make valid causal statements" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/easy-methods-for-causal-inference-bb5d3da4f8ca" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Easy Methods for Causal Inference" />
+  <meta property="og:description" content="Use your favorite models in combination with meta-learners to make valid causal statements" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/easy-methods-for-causal-inference/" />
+  <meta property="article:published_time" content="2024-02-20" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Easy Methods for Causal Inference</h1>
+      <p class="lead">Use your favorite models in combination with meta-learners to make valid causal statements</p>
+      <p class="meta"><time datetime="2024-02-20">February 20, 2024</time> · 8 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Causal Inference</span><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Uplift Modeling</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-Lw1K4qUxCLXjWUxS.webp" alt="Photo by Mika Baumeister on Unsplash" width="5884" height="3923" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@kommumikation?utm_source=medium&amp;utm_medium=referral" rel="noopener">Mika Baumeister</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Imagine that you have built an awesome machine learning model that can forecast your target value with great accuracy. In some cases, your job might be over at this point. However, often the business does not only want to know what <strong>will </strong>happen but how to <strong>influence </strong>the outcome as well. True to the motto:</p>
+<blockquote>Knowing the future is silver, being able to change it is golden.</blockquote>
+<p>This simple truth goes without saying, you know it from your personal life. Knowing the lottery numbers for the next week is good, but only if you can <strong>adjust </strong>your numbers accordingly.</p>
+<p>As a business example, take the problem of <strong>customer churn</strong>, i.e., customers who stop doing business with you. Knowing that a customer wants to leave you is good, but the real question is: how to prevent this customer from churning?</p>
+<p>The business wants some way of <strong>intervention </strong>for example by giving out a coupon or granting this customer some kind of membership upgrade. Something that the business can influence to decrease the probability of churn.</p>
+<p>If <em>x</em> = “give the customer a coupon” and <em>y</em> = churn probability, we want to be able to make <strong>causal statements: If I do <em>x</em>, what happens with <em>y</em>? </strong>People also like to call it <strong>what-if scenarios</strong>. <em>x</em> is called a <strong>treatment variable</strong>.</p>
+<figure><img src="img/0-9lLYmOLkeFYd0oEJ.webp" alt="Image by the author." width="642" height="200" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This is <strong>more difficult than making correlational statements</strong>. Observing that ice cream sales correlate with shark attacks is easy. But does one cause the other? Probably not. It is rather the good weather that drives people to buy ice cream and take a swim in the sea, exposing them to sharks. So, closing all ice cream parlors as a way to decrease shark attacks will most likely not work.</p>
+<p>In this article, I will show you how to reach the correct conclusions. The methods I am going to show you are <strong>extremely simple</strong> to carry out on an algorithmic level: it just involves training models and post-processing their predictions slightly. However, in causal inference, you have to be careful which features to include during training. <strong>More is not always better. </strong>That’s why I will first show you a simple tool to check which features you should include and only then the actual methods.</p>
+<h2>Be Careful With These Features</h2>
+<p>Let us take another example from one of my other articles. You can read it here, but I will also shortly recap it as well:</p>
+<p><a href="https://towardsdatascience.com/the-need-for-causal-inference-4c7c612dde91" rel="noopener">The Need for Causal Inference</a></p>
+<p>Assume that we have a dataset about employees in a company. We know their <strong>Sense of duty</strong>, the <strong>Overtime </strong>they work, the <strong>Income </strong>they have, and their <strong>Happiness</strong>.</p>
+<figure><img src="img/0-3NDqoP7VJcGryoXE.webp" alt="Image by the author." width="406" height="242" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You want to answer the following question:</p>
+<blockquote>How does overtime influence income?</blockquote>
+<p>Here, <strong>Overtime </strong>is our treatment, and <strong>Income </strong>is the outcome. If you have never heard about causal inference before, the solution seems so obvious:</p>
+<ol><li>train a model with all features <strong>Sense of duty</strong>, <strong>Overtime</strong>, and <strong>Happiness </strong>to predict <strong>Income</strong>, and then</li><li>plug in many numbers for <strong>Overtime </strong>to see how <strong>Income </strong>changes.</li></ol>
+<p>If the model has a good predictive power, this should work out, right?</p>
+<blockquote>Unfortunately, not.</blockquote>
+<p>This is not universally true, as I have demonstrated in my other article from above. The reason is that the typical machine learning models <strong>only learn correlations, not causations</strong>. If you are not careful, the model will learn to lower ice cream sales in order to reduce the number of shark attacks.</p>
+<p>However, by carefully selecting your features, the above method still works! Your feature set has to be what is called a <strong>sufficient adjustment set.</strong> Let us see what that means.</p>
+<h3>Sufficient adjustment sets</h3>
+<p>The concept of sufficient adjustment sets is pretty theoretical, and I will not go into detail in this article since I could fill a whole article series about it. I just want to point you to <a href="https://www.dagitty.net/dags.html" rel="noopener">https://www.dagitty.net/dags.html</a> where you can check yourself if your features form a sufficient adjustment set.</p>
+<p>First of all, you have to specify a <strong>causal graph</strong>, which is by far the <strong>hardest part of doing causal inference</strong>. This is a graph that tells you which feature <em>potentially </em>influences which other features. For the data above, let us assume the following causal structure:</p>
+<figure><img src="img/1-nAhUJenitf8RO21UIXgFDg.webp" alt="Image by the author. From https://www.dagitty.net/ ." width="775" height="562" loading="lazy"><figcaption>Image by the author. From <a href="https://www.dagitty.net/" rel="noopener">https://www.dagitty.net/</a>.</figcaption></figure>
+<p>This graph encodes the following assumptions:</p>
+<ol><li>The sense of duty influences how much overtime somebody works, as well as the income. (<em>If I have a high sense of duty, I might work longer, and also harder or more diligently, which might lead to higher income.</em>)</li><li>Overtime influences happiness and income. (<em>Too much overtime makes people unhappy, but results in more money.</em>)</li><li>Income influences happiness as well. (<em>More money, more happiness!</em>)</li></ol>
+<p>There are also more hidden assumptions that you can recognize by the <strong>absence </strong>of arrows. For example, the graph encodes that income does not influence overtime, or happiness does not influence the sense of duty. We also assume that no other factors influence income or any of the other variables, which is a quite strong assumption.</p>
+<blockquote>You can debate whether these assumptions make sense or not. They are often not verifiable, which makes causal reasoning so damn hard. But for our purposes, let us go with this graph since it is sensible enough.</blockquote>
+<p>Ok, so we have decided on a <strong>causal structure</strong> of our dataset. Again, this was the hard part, and you have to be careful here. Finding a sufficient adjustment set now — the set that makes our naive method of training a model and plugging in different values for the treatment variable — is a purely graph theoretic task. Dagitty can help us with that for now.</p>
+<h3>Dagitty</h3>
+<p>You can easily click together the graph from the image above. Then, in the top left corner, you can flag</p>
+<ul><li>Overtime as <strong>Exposure</strong> (treatment), i.e., the thing you want to play around with to see how it changes the outcome, and</li><li>Income as <strong>Outcome</strong>.</li></ul>
+<p>The website will tell you that<strong> Sense of duty is a sufficient adjustment set</strong> in the top right corner.</p>
+<figure><img src="img/1-oPTr_9P0gspHEe3dunFepw.webp" alt="Image by the author." width="337" height="339" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You can now click <strong>Sense of duty</strong> and flag it as <strong>Adjusted</strong>, and the same box will tell you that you adjusted correctly. If you set <strong>Happiness </strong>to <strong>Adjusted </strong>as well, it will say that you adjusted incorrectly.</p>
+<h3>What this means for you</h3>
+<p>You should <strong>only train a model with the features</strong></p>
+<ul><li>Overtime and</li><li>Sense of duty.</li></ul>
+<p>You should <strong>not include Happiness</strong>, you should <strong>not omit Sense of duty</strong>,<strong> </strong>if you want to make causal statements about how<strong> Overtime </strong>influences <strong>Income.</strong></p>
+<blockquote>Again, more features is not always better in causality.</blockquote>
+<p>For the remainder of this article, let us make the following simple assumption: <strong>All features in our dataset form a sufficient adjustment set.</strong></p>
+<h2>Meta-Learners</h2>
+<p>Now, the last part got longer than anticipated, sorry for that. However, it is necessary since otherwise, you might use supposedly simple methods to come to the wrong conclusions. But with our sufficient adjustment set assumption — <strong>that you should always think about before you do anything causal</strong>—everything will work out. Let us now get real, and see how to find causal effects.</p>
+<p>Meta-learners are the easiest method to compute causal effects for data scientists, quote me on that. Basically, you can take any machine learning model that you know and love, and plug it into another algorithm — the meta-learner — that uses this model to output the causal effects.</p>
+<p>The meta algorithms that I am about to show you are simple to implement yourself, but you can also use libraries such as <a href="https://econml.azurewebsites.net/" rel="noopener">EconML</a> or <a href="https://causalml.readthedocs.io/en/latest/about.html" rel="noopener">CausalML</a> to achieve the same thing with fewer lines of code. But nothing is better than knowing what is going on under the hood, right?</p>
+<h3>Binary treatment</h3>
+<p>So far, I did not specify what kind of variable the treatment (Overtime, Coupon, …) is. In the following, I will assume that the <strong>treatment is binary</strong> since most meta-learners only work with those.</p>
+<p>Note that this is often no problem since you can always discretize continuous features like overtime as “works less/more than 3 hours overtime a week”. A treatment such as “customer got coupon” comes as binary already.</p>
+<p>In this case, we can see what the <strong>uplift </strong>of our intervention/treatment is: what happens if we do a certain action vs. what happens if we don’t.</p>
+<h3>S-learner</h3>
+<p>Remember the naive method I proposed, i.e., just training a model and plugging in different values for your treatment variable? This is what is called an <strong>S-learner</strong>, where S stands for single. In the case of a binary <strong>treatment <em>T</em></strong>, we plug in 1 and 0 for <em>T</em> and subtract the results. That’s it already.</p>
+<p>First, train:</p>
+<figure><img src="img/1-s21XzWdKBuyh9kSJWlNlgA.webp" alt="Image by the author." width="1642" height="771" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p><em>T</em> is just one of our features, but the special one that we want to toggle to see how it influences the outcome. After training, we use the model like this:</p>
+<figure><img src="img/1-_AzdG39NQFEMHB5iGevKWA.webp" alt="Image by the author." width="2474" height="781" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Then, for each row, we get an estimate for the uplift, i.e., the result of setting the treatment from 0 to 1.</p>
+<h3>T-learner</h3>
+<p>This one is simple as well. When using the T-learner — the T stands for two — you train two models. One on the part of the dataset where <em>T</em> = 1, and one on the dataset where <em>T</em> = 0.</p>
+<figure><img src="img/1-SI4w1lowTURiipAMaXqhnQ.webp" alt="Image by the author." width="1649" height="1126" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Then, use it in the natural way:</p>
+<figure><img src="img/1-DCM8E9qHEa_aZmcbcygjcA.webp" alt="Image by the author." width="2216" height="771" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>If you have these treatment effects, you can compute any other statistic you want, such as:</p>
+<ul><li>the average treatment effect over all observations, or</li><li>conditional treatment effects in subgroups of the observations.</li></ul>
+<h2>Implementation</h2>
+<p>Let us implement both learners, so you see how easy it is. First, let us load the data.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>!pip install polars
+<span class="hljs-keyword">import</span> polars <span class="hljs-keyword">as</span> pl
+
+
+data = pl.read_csv(<span class="hljs-string">&quot;https://raw.githubusercontent.com/Garve/datasets/main/causal_data.csv&quot;</span>)</code></pre></div>
+<p>The data looks like this:</p>
+<figure><img src="img/1-F-9We-ntfRizR2gtQZLZOA.webp" alt="Image by the author." width="511" height="522" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>S-learner</h3>
+<p>Now, train a single model including the treatment variable.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.ensemble <span class="hljs-keyword">import</span> HistGradientBoostingRegressor
+
+
+model = HistGradientBoostingRegressor()
+X = data.select(pl.<span class="hljs-built_in">all</span>().exclude(<span class="hljs-string">&quot;y&quot;</span>))
+y = data.select(<span class="hljs-string">&quot;y&quot;</span>).to_numpy().ravel()
+
+model.fit(X.to_numpy(), y)</code></pre></div>
+<p>Now, plug in the train data — or any other dataset with the same format — one time replacing <strong>t</strong> with all ones, and all zeroes.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>X_all_treatment = X.with_columns(t=<span class="hljs-number">1</span>).to_numpy() <span class="hljs-comment"># set treatment to one</span>
+X_all_control = X.with_columns(t=<span class="hljs-number">0</span>).to_numpy() <span class="hljs-comment"># set treatment to zero</span>
+
+treatment_effects = model.predict(X_all_treatment) - model.predict(X_all_control)
+
+<span class="hljs-built_in">print</span>(treatment_effects)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [ 0.02497236  3.95121282  4.15999904 ...  3.89655012  0.04411704</span>
+<span class="hljs-comment">#  -0.06875453]</span></code></pre></div>
+<p>You can see that for some rows, the treatment increased the output by 4, but for some, it did not. With a simple</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(treatment_effects.mean())</code></pre></div>
+<p>you will find out that the average treatment effect is around 2. So, if you would treat every individual in your dataset, your outcome would increase by around 2 on average compared to if nobody gets any treatment.</p>
+<h3>T-learner</h3>
+<p>Here, we will train two models.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model_0 = HistGradientBoostingRegressor()
+model_1 = HistGradientBoostingRegressor()
+
+data_0 = data.<span class="hljs-built_in">filter</span>(pl.col(<span class="hljs-string">&quot;t&quot;</span>) == <span class="hljs-number">0</span>)
+data_1 = data.<span class="hljs-built_in">filter</span>(pl.col(<span class="hljs-string">&quot;t&quot;</span>) == <span class="hljs-number">1</span>)
+
+X_0 = data_0.select([<span class="hljs-string">&quot;x1&quot;</span>, <span class="hljs-string">&quot;x2&quot;</span>, <span class="hljs-string">&quot;x3&quot;</span>]).to_numpy()
+y_0 = data_0.select(<span class="hljs-string">&quot;y&quot;</span>).to_numpy().ravel()
+X_1 = data_1.select([<span class="hljs-string">&quot;x1&quot;</span>, <span class="hljs-string">&quot;x2&quot;</span>, <span class="hljs-string">&quot;x3&quot;</span>]).to_numpy()
+y_1 = data_1.select(<span class="hljs-string">&quot;y&quot;</span>).to_numpy().ravel()
+
+model_0.fit(X_0, y_0)
+model_1.fit(X_1, y_1)
+
+data_without_treatment = data.select([<span class="hljs-string">&quot;x1&quot;</span>, <span class="hljs-string">&quot;x2&quot;</span>, <span class="hljs-string">&quot;x3&quot;</span>]).to_numpy()
+treatment_effects = model_1.predict(data_without_treatment) - model_0.predict(data_without_treatment)</code></pre></div>
+<p>The results are similar to the S-learner’s output.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have learned that estimating causal effects is not as trivial as one might think. The methodology of the S-learner is very natural and easy to implement, but it only yields valid causal insights if the training features form a sufficient adjustment set. The same is true for the T-learner, another option for coming to causal conclusions.</p>
+<p>Both methods have their strength and weaknesses. When doing S-learning, the model could choose to ignore the treatment feature, for example. In this case, the predicted treatment effects would all be zero, even if the truth is different. The T-learner has the problem that one of the two datasets could be really small. If there are only 10 observations with a treatment value of 1, you probably cannot trust this model too much.</p>
+<p>There are other methods, such as the <a href="https://arxiv.org/abs/1706.03461" rel="noopener">X-learner by Künzet et al.</a> to address these problems, and we might cover them in a future post.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/easy-methods-for-causal-inference-bb5d3da4f8ca">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

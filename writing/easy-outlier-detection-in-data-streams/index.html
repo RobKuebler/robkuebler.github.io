@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Outlier Detection in Data Streams – Robert Kübler</title>
+  <meta name="description" content="A simple approach to find unusual values in data streams with an implementation in Python" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/easy-outlier-detection-in-data-streams-3089bfefe528" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Easy Outlier Detection in Data Streams" />
+  <meta property="og:description" content="A simple approach to find unusual values in data streams with an implementation in Python" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/easy-outlier-detection-in-data-streams/" />
+  <meta property="article:published_time" content="2020-02-10" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Easy Outlier Detection in Data Streams</h1>
+      <p class="lead">A simple approach to find unusual values in data streams with an implementation in Python</p>
+      <p class="meta"><time datetime="2020-02-10">February 10, 2020</time> · 6 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Streaming</span><span class="tag tag--on-brand">Outlier Detection</span><span class="tag tag--on-brand">Time Series Analysis</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/1-zH63bvaRgCtSmdi0PX5upg.webp" alt="" width="1353" height="558" loading="lazy"></figure>
+<p><span>In</span> my last article, I have explained the concept of <a href="https://towardsdatascience.com/introduction-to-streaming-algorithms-b71808de6d29" rel="noopener">Streaming Algorithms</a> and gave numerous examples of how to apply them. One of them was to calculate the rolling mean of a data stream without saving the elements from the stream. Now, I want to extend this example and present to you another use-case of streaming algorithms in the context of <em>Outlier Detection</em>.</p>
+<p>A problem like this can arise when we monitor the power consumption of a machine to detect any unusual behavior. If we see an increase of outliers (unusual observation), it might be an indicator of a default of this machine and might be worth inspecting.</p>
+<h2>Definition and Example</h2>
+<p>Outliers can be defined in various ways. In this article, we will use the following definition:</p>
+<blockquote>An element in a data stream of numbers is considered an outlier if it is not within 3 standard deviations from the mean of the elements seen so far.</blockquote>
+<p>This calls for a small example. Let us assume that we get the data 3, 2, 4, 3, 5, 3, 2, 10, 2, 3, 1, in this order. Let us further assume that we <strong>start with a mean and variance (and hence standard deviation) of zero</strong>, i.e. the first element will always be treated as an outlier if unequal zero.</p>
+<p>So, <strong>3 is considered an outlier</strong>, because <em>3 &gt; 0+3*0. </em>Now we update the mean and the variance according to the elements seen so far, which is only the number 3. So the <strong>new mean is 3 and the variance is 0</strong>.</p>
+<p>Then we see a 2. We have <em>2 &gt; 3+3*0,</em> so also <strong>2 is considered an outlier</strong>. This makes sense because we have only seen a 3 so far, so any other number does not fit the pattern. The<strong> mean gets updated to <em>(3+2)/2=2.5</em></strong><em> </em>and the variance to <em>((3–2.5)²+(2–2.5)²)/2 = 0.25</em>, which means a <strong>standard deviation of 0.5</strong>.</p>
+<p>Now we see a 4. This number is <strong>not an outlier</strong> (i.e. <em>normal</em>) since 2.5–3*0.5≤4 ≤2.5+3*0.5. The <strong>mean gets updated to (3+2+4)/3=3 </strong>and the variance to ((3–3)²+(2–3)²+(4–3)²)/3 = 2/3<strong>,</strong> hence the <strong>standard deviation to about 0.81</strong>.</p>
+<p>The following numbers 3, 5, 3, and 2 are considered <em>normal</em>. Intuitively, we would consider the following number 10 an outlier again. Let us see what the algorithm does. The mean at this point is about 3.1 and the standard deviation is about 1. Since <em>10 &gt; 3.1+3*1</em>, 10 is considered an outlier, as we hoped for.</p>
+<p>If you continue with the last 3 elements, you will see that they are all normal.</p>
+<p><strong>The Problem: </strong>To calculate the mean and standard deviation, we have to memorize all elements seen so far. If we have a system that outputs thousands or millions of elements per day, this is not an option.</p>
+<h2><strong>Streaming Algorithms to the Rescue</strong></h2>
+<p>One way to solve this problem is to use a Streaming Algorithm that updates its internal state after each scanned element from the data stream. The internal state consists of the mean and the variance of all elements seen so far at any point, starting with a mean and variance of zero before seeing any element. To be precise, let <em>mₙ </em>be the mean and <em>vₙ</em> be the variance after seeing the <em>n</em>-th element of the data stream, with the additional definition <em>m₀=v₀=0</em>.</p>
+<h3>Computing the Mean</h3>
+<p>In my article about <a href="https://towardsdatascience.com/introduction-to-streaming-algorithms-b71808de6d29" rel="noopener">Streaming Algorithms</a>, we have seen how to update the mean only using the old mean, the latest element being scanned, and the number of elements seen so far. This means that we only have to store<strong> two</strong> numbers with this approach at any time, not <em>n</em> as with the naive approach. Let me show it again, denoting the <em>i</em>-th incoming elements of the data stream as <em>aᵢ:</em></p>
+<figure><img src="img/1-a4smjMY9fmqZOnf8dbg7zQ.webp" alt="" width="1271" height="99" loading="lazy"></figure>
+<p>This formula was not difficult to develop, right? With it, we have a baseline of the size of the elements we expect. Now we just need the standard deviation that we can put around the mean to classify out incoming examples into outliers and normal data points. We do this by computing the variance and then just taking the square root of it to get to the standard deviation.</p>
+<h3>Computing the Variance</h3>
+<p>We can find a recursive formula without much effort in this case, too. First, the variance after seeing <em>n </em>elements is given as</p>
+<figure><img src="img/1-_G3UBZI8kpTd6C4O_tqCdg.webp" alt="" width="549" height="121" loading="lazy"></figure>
+<p>Let us try to write this in terms of the <em>n</em>, <em>vₙ, </em>and the latest element again. Since the variance depends on the mean, we also want to include <em>mₙ. </em>Before we start, let us rearrange this formula to make things easier:</p>
+<figure><img src="img/1-8jLUxnXkoegQHvLJLy-x4A.webp" alt="" width="509" height="121" loading="lazy"></figure>
+<p>Now, the goal is to get <em>vₙ </em>in there. One way to proceed is to start with the following easy rearrangement to isolate the sum of squares up until index <em>n</em>, which also appears as a term in <em>vₙ</em>:</p>
+<figure><img src="img/1-V6f7iM0nO5Dk2tooEMnlwg.webp" alt="" width="690" height="114" loading="lazy"></figure>
+<p>This is equivalent to</p>
+<figure><img src="img/1-dSosXLr2kl01AB45ckuisw.webp" alt="" width="949" height="114" loading="lazy"></figure>
+<p>which in turn results in</p>
+<figure><img src="img/1-kMzzYm2Eym-PJm33mZTiSA.webp" alt="" width="643" height="96" loading="lazy"></figure>
+<p>Now, that we have the formulas, let us see how it works in Python!</p>
+<h2>Implementation in Python</h2>
+<p>We can implement the above explanations in the following way:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">StreamingMeanAndVariance</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self</span>):
+        self.mean = <span class="hljs-number">0</span>
+        self.variance = <span class="hljs-number">0</span>
+        self.n_elements = <span class="hljs-number">0</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">update</span>(<span class="hljs-params">self, element</span>):
+        self.variance = ((self.variance + self.mean ** <span class="hljs-number">2</span>) * self.n_elements + element ** <span class="hljs-number">2</span>) / (self.n_elements + <span class="hljs-number">1</span>)
+        self.mean = ((self.mean * self.n_elements) + element) / (self.n_elements + <span class="hljs-number">1</span>)
+        self.variance = self.variance - self.mean ** <span class="hljs-number">2</span>
+        self.n_elements += <span class="hljs-number">1</span></code></pre></div>
+<p>A note on this: The first line of the <code>update</code> method computes the variance, but <strong>without subtracting the current mean squared. </strong>In the second line, the current mean is calculated. In the third line, it is then subtracted from the variance since this was still missing in the first line.</p>
+<p>To use it, we do</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+m = StreamingMeanAndVariance()
+n = <span class="hljs-number">10000</span>
+
+<span class="hljs-keyword">for</span> i, s <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(np.random.randn(n)):
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> - <span class="hljs-number">3</span> &lt;= (s - m.mean) / np.sqrt(m.variance) &lt;= <span class="hljs-number">3</span>:
+        <span class="hljs-built_in">print</span>(i, s)
+    m.update(s)</code></pre></div>
+<p>This will scan the data stream, which consists of 10000 normally distributed numbers in this example (we denote this as <strong><em>N</em>(0, 1)</strong>), and prints outliers whenever they occur.</p>
+<p>If you plot the intervals of normal points together with the mean (in yellow), you get the following picture:</p>
+<figure><img src="img/1-Ii7YjVQmcZGcsz9FMQRmbw.webp" alt="In blue, you can see the measurements. The region in green contains the normal points, and measurements outside of it (indicated in red) are considered outliers. In yellow, you can see the expected values (mean)." width="1353" height="884" loading="lazy"><figcaption>In blue, you can see the measurements. The region in green contains the normal points, and measurements outside of it (indicated in red) are considered outliers. In yellow, you can see the expected values (mean).</figcaption></figure>
+<h2>Discussion</h2>
+<p>The algorithm does what we expect! However, we did not see how it handles a shift in distribution so far, but only standard normally distributed numbers at all times.</p>
+<p>Let us test how the algorithm behaves when we do the following:</p>
+<ul><li>After 10% of observations, we shift the distribution from <em>N</em>(0, 1) to <em>N</em>(2,1)</li><li>After another 40%, we shift the distribution from <em>N</em>(2, 1) to <em>N</em>(-2, 1)</li></ul>
+<p>The result looks like this:</p>
+<figure><img src="img/1-edQdw_VELnzMiT4zRKJ8qg.webp" alt="Everything adapts slowly to the new data." width="1353" height="884" loading="lazy"><figcaption>Everything adapts slowly to the new data.</figcaption></figure>
+<h3>The Good</h3>
+<p>This looks promising! Everything adapts automatically to the new data. When the mean of the data shifts from 0 to 2, we can see a lot of outliers, which makes sense. The more observations have of the new mean of 2, the fewer outliers are detected since being around 2 <em>is the new normal</em>.</p>
+<p>When changing the mean from 2 to -2, we can see even more outliers, since the change is much more severe. So far, so good.</p>
+<h3>The Bad</h3>
+<p>If you look at the right half of the plot, you can see that the adaption to the new data is quite slow. The mean and the standard deviation will go to the correct level again after some time, as you can see since the yellow line (mean) drops and also the green region gets narrower again. But until it levels out, no outliers are detected.</p>
+<p>To tackle this problem, we could only use the last <em>k</em> samples to compute the mean and standard deviation, since this breaks the influence of the first measurements. If we set <em>k</em> to infinity, we get our algorithm from before.</p>
+<p>The lower we set <em>k</em>, the faster the algorithm will adapt to new data. However, setting <em>k</em> too small might result in discarding outliers, since the algorithm thinks that the new data <em>is just like this</em>. In the extreme case of setting <em>k=1, </em>no element is considered an outlier, since only the latest element is considered.</p>
+<p>Depending on the use case, maybe several hundred or thousand should be fine.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have seen how to build a very simple outlier detection mechanism for data streams. Our algorithm does not need to store all the measurements, making it applicable very easily, also on extremely restricted hardware and with only constant storage. The algorithm even adapts to changes in the data, so manual updates are not necessary.</p>
+<p>The only thing to tweak is the adaption rate, which we did not cover in this article, but is an easy thing to do.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/easy-outlier-detection-in-data-streams-3089bfefe528">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papers Simplified: »Anticorrelated Noise Injection for Improved Generalization« – Robert Kübler</title>
+  <meta name="description" content="Learn how adding noise during gradient update helps generalize, including an implementation in TensorFlow" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/papers-simplified-anticorrelated-noise-injection-for-improved-generalization-8dd379af059c" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Papers Simplified: »Anticorrelated Noise Injection for Improved Generalization«" />
+  <meta property="og:description" content="Learn how adding noise during gradient update helps generalize, including an implementation in TensorFlow" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/papers-simplified-anticorrelated-noise-injection-for-improved-generalization/" />
+  <meta property="article:published_time" content="2022-08-18" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Papers Simplified: »Anticorrelated Noise Injection for Improved Generalization«</h1>
+      <p class="lead">Learn how adding noise during gradient update helps generalize, including an implementation in TensorFlow</p>
+      <p class="meta"><time datetime="2022-08-18">August 18, 2022</time> · 7 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Gradient Descent</span><span class="tag tag--on-brand">Neural Networks</span><span class="tag tag--on-brand">Machine Learning</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0--lbSr2hQLR0kYjPh.webp" alt="Photo by WrongTog on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@wrongtog?utm_source=medium&amp;utm_medium=referral" rel="noopener">WrongTog</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>In this article, we will check out a paper published by Antonio Orvieto, Hans Kersting, Frank Proske, Francis Bach, and Aurelien Lucchi, submitted on February 06, 2022. It is called <strong>Anticorrelated Noise Injection for Improved Generalization </strong>[1], and <a href="https://arxiv.org/abs/2202.02831" rel="noopener">you can find it here</a>.</p>
+<p>I would summarize the paper like this:</p>
+<blockquote>When optimizing a complicated function using gradient descent (i.e. when training a neural network) , add noise during the gradient updates in a smart way.</blockquote>
+<p>Let's dive into the paper to see what a <em>smart way</em> compared to a <em>not-too-smart way</em> is. In the abstract, the authors write the following:</p>
+<blockquote>Injecting artificial noise into gradient descent (GD) is commonly employed to improve the performance of machine learning models. <strong>Usually, uncorrelated noise is used</strong> <strong>in such perturbed gradient descent (PGD)</strong> methods. It is, however, not known if this is optimal or whether other types of noise could provide better generalization performance. In this paper, we zoom in on the problem of <strong>correlating the perturbations of consecutive PGD steps</strong>. We consider a variety of objective functions for which we find that GD with anticorrelated perturbations <strong>(“Anti-PGD”) generalizes significantly better than GD and standard (uncorrelated) PGD</strong>. To support these experimental findings, we also derive a theoretical analysis that demonstrates that <strong>Anti-PGD moves to wider minima, while GD and PGD remain stuck in suboptimal regions or even diverge.</strong> This new connection between anticorrelated noise and generalization opens the field to novel ways to exploit noise for training machine learning models.</blockquote>
+<p>This really gets me thinking already. Not only does adding noise during gradient descent help. If this noise is <strong>correlated </strong>across the gradient descent steps, the optimization result is even better in some way. This method is called <strong>Anti-PGD</strong> by the authors.</p>
+<p>In this article, I will not explain to you all of the (exciting!) mathematical details. Instead, I will provide you with some implementations and pictures that should make it possible to understand the gist of the paper. I also gave my best to create an <strong>implementation of the optimizers mentioned in the paper</strong>, but use the code with care because I’m also not an expert in this regard. <strong>But I’m happy for any feedback</strong>!</p>
+<h2>Prerequisites</h2>
+<p>In order to understand what <strong>Anti-PGD (Anti-Perturbed Gradient Descent)</strong> is about, let us shortly recap how GD and the derived algorithms such as SGD and PGD work. I explained the important things about GD and SGD in the prerequisites section of this article</p>
+<p><a href="https://towardsdatascience.com/papers-simplified-gradients-without-backpropagation-96e8533943fc" rel="noopener">Papers Simplified: »Gradients without Backpropagation«</a></p>
+<p>but let me give you an abridged version.</p>
+<h3>Gradient Descent</h3>
+<p>Let us assume that we want to minimize a function <em>f </em>with a gradient denoted as ∇<em>f</em>(<em>θ</em>). Then, GD randomly initializes the model’s parameters <em>θ </em>and then iteratively updates it with the simple update rule <strong><em>θ </em>← <em>θ — α</em>·∇<em>f</em>(<em>θ</em>)</strong> until convergence, i.e. <em>θ </em>or<em> f</em>(<em>θ</em>)<em> </em>do not change too much anymore.<em> α</em> is the learning rate<em>.</em></p>
+<p>For <strong>convex functions</strong>, GD is guaranteed to find the global — which is also the unique local — minimum, if the learning rate is small enough. This is the case when doing linear regression with the L2 loss, for example. For <strong>non-convex functions</strong>, GD might get stuck in one of the (many) local minima.</p>
+<figure><img src="img/1-8bAa0NHwFHOXuvZcd7g9WQ.webp" alt="Image by me." width="1879" height="1511" loading="lazy"><figcaption>Image by me.</figcaption></figure>
+<h3>Stochastic Gradient Descent</h3>
+<p>SGD does the same, but it <strong>estimates</strong> ∇<em>f</em>(<em>θ</em>) rather than computing it exactly as done in GD. This has several advantages:</p>
+<ul><li><strong>uses less RAM</strong> because we do not need to parse the complete dataset to compute a gradient</li><li><strong>faster convergence</strong> <strong>(in the number of epochs)</strong> because in each epoch about dataset_size / batch_size gradient updates happen</li><li><strong>it tends to find better local minima compared to GD</strong>, according to Robert Kleinberg, Yuanzhi Li, and Yang Yuan [2].</li></ul>
+<p>The third point is definitely not obvious, and you should check out <a href="https://arxiv.org/abs/1802.06175" rel="noopener">this paper</a> to dive deeper into this topic. Basically, going from GD to SGD <strong>smoothes out </strong>the function we want to optimize (let’s say <strong>minimize</strong> from now):</p>
+<figure><img src="img/1-CFHUOYKUqILcEVlNnwtcyg.webp" alt="Image by me." width="4105" height="1513" loading="lazy"><figcaption>Image by me.</figcaption></figure>
+<h3>Perturbed Gradient Descent</h3>
+<p>Here, we slightly change the update rule:</p>
+<figure><img src="img/1-j1oXfoZlfcUKm-F6KuE9Jw.webp" alt="Image by me." width="4748" height="1506" loading="lazy"><figcaption>Image by me.</figcaption></figure>
+<p>where the <em>ξₙ </em>(the <strong>perturbations</strong>)<em> </em>come from a <strong>centered normal distribution <em>N</em>(0, <em>σ</em>²), and are stochastically independently</strong>.<strong> </strong>Adding this noise during the gradient update might help the optimizer escape from local minima. Still, the authors could not observe that the models that are trained using PGD achieve a better generalization performance. Still, by giving this idea a little twist, the authors made it more useful.</p>
+<h2><strong>Anti-Perturbed Gradient Descent</strong></h2>
+<p>To be more precise, the authors argue that it is <strong>beneficial to have anti-correlated perturbations. </strong>The way they forge them cannot be simpler:</p>
+<figure><img src="img/1-_pSGEGo_5x7GrHaVfGuVZQ.webp" alt="Image by me." width="5622" height="347" loading="lazy"><figcaption>Image by me.</figcaption></figure>
+<p>where — again — the <em>ξₙ </em>come independently from an <em>N</em>(0, <em>σ</em>²) distribution. This is already enough to produce even perfectly anti-correlated perturbations, meaning that</p>
+<figure><img src="img/1-mQj6GiF7XCus5xelOr8xFg.webp" alt="Image from their paper." width="698" height="103" loading="lazy"><figcaption>Image from their paper.</figcaption></figure>
+<p>Here, <em>I</em> is just the identity matrix. To get an intuition on why this is true, imagine that the <em>ξₙ </em>are 1-dimensional. Then we can ignore the transposition and can compute</p>
+<figure><img src="img/1-vATNQmbLHLcvDca4ZxTlDQ.webp" alt="Image by me." width="4380" height="1413" loading="lazy"><figcaption>Image by me.</figcaption></figure>
+<p>The same holds true in higher dimensions. Nice!</p>
+<p>The authors then reason that these perturbations have the following effect on the minimization of the loss function <em>f </em>= <em>L</em>:</p>
+<figure><img src="img/1-PHotN8WVYnT_h3fFspVCyw.webp" alt="From their paper." width="746" height="436" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<blockquote><strong><em>Note:</em></strong><em> The </em><a href="https://en.wikipedia.org/wiki/Hessian_matrix" rel="noopener"><em>Hessian</em></a><em> of a function is just a generalized second derivative. For example, if you have the function </em>f<em>(</em>x<em>, </em>y<em>) = </em>xy³<em>, the Hessian is given as</em></blockquote>
+<figure><img src="img/1-2UQqST2GJpw156ZqrnR45w.webp" alt="Image by me." width="4380" height="744" loading="lazy"><figcaption>Image by me.</figcaption></figure>
+<blockquote><em>The trace Tr is just the sum of the main diagonal — from top left to bottom right, i.e. 0 + 6</em>xy<em>.</em></blockquote>
+<p>The main takeaway:</p>
+<blockquote>Instead of trying to minimize a loss function, we try to minimize the loss plus the size of its second derivative, which acts as a regularization term.</blockquote>
+<p>This is also related to how switching from GD to SGD smoothes the loss function.</p>
+<h3>How Anti-PGD Fares Against GD and PGD</h3>
+<p>Okay, we threw in some Hessian and a trace that we use for regularization now. But why though? Why is it beneficial to have exactly this regularizer? We will find out in this section!</p>
+<p>To give an intuition, the authors test their Anti-PGD on the so-called <strong>widening valley function</strong></p>
+<figure><img src="img/1-Jfhd3z1OBeN3OgGJZ6rAVA.webp" alt="Image by me." width="4056" height="342" loading="lazy"><figcaption>Image by me.</figcaption></figure>
+<p>that they try to minimize. And while minimizing this function is trivial (set v=0 or all u’s=0), the authors (and also I) argue that the minimum that we have at (0, 0, …, 0) is <em>somewhat better</em> than the minimum at (0, 100, 100, …, 100), for example. To see why, look at the screenshot from their paper:</p>
+<figure><img src="img/1-Cltm1F7ia4WJqbeEueYxOQ.webp" alt="From their paper." width="1530" height="631" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<p>On the left side, you can see a plot of the function. The minimum in the origin (0, …, 0) is surrounded by <strong>flat land</strong>, while the minima that are far away from the origin are in a valley that gets <strong>steeper and steeper</strong>. Here is a bigger picture from the graph:</p>
+<figure><img src="img/1-FapME8wfjA5ZvD9jIIpO1A.webp" alt="From their paper, with my annotations." width="2856" height="1880" loading="lazy"><figcaption>From their paper, with my annotations.</figcaption></figure>
+<p>So, in a sense, we would like our optimizer to find the minimum in the origin because it <em>feels safer</em>. If we wiggle the minimum at the origin a bit, we still end up with a small loss. However, if we go to the minimum (0, 100, …, 100), changing <em>v</em> a bit — e.g. from 0 to 0.1 — lets the <strong>loss skyrocket to 100<em>d</em> </strong>which gets worse the higher our dimension <em>d</em> is.</p>
+<blockquote>Of course, Anti-PGD finds the good minimum in the origin.</blockquote>
+<p>GD seems to find the next best thing, and <strong>PGD even walks towards the <em>dangerous</em> minima</strong> that are surrounded by high mountains. 😅</p>
+<p>Anti-PGD finds it because the trace of the Hessian tells it to:</p>
+<figure><img src="img/1-b4Sm9wGqWXogdSRnhAgszA.webp" alt="From their paper." width="732" height="130" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<p>where</p>
+<figure><img src="img/1-02gqKZ5CRgMEpla_McHkPg.webp" alt="Image by me." width="1530" height="228" loading="lazy"><figcaption>Image by me.</figcaption></figure>
+<p>If we add this as a regularizing term to <em>L</em>, the optimizer is forced to find the minimum (0, …, 0) because the optimizing objective becomes</p>
+<figure><img src="img/1-cXOMJQB3bHHO8K1lr09qOQ.webp" alt="Image by me." width="3306" height="1398" loading="lazy"><figcaption>Image by me.</figcaption></figure>
+<p>and this function minimized exactly for <em>u</em> = (0, … 0) and <em>v</em> = 0, nothing else.</p>
+<p>The authors claim that this is not only true for the widening valley function but that it is more of a general concept. From their paper:</p>
+<figure><img src="img/1-BgMrBu--NbQKpfy9YMzh1Q.webp" alt="From their paper." width="755" height="342" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<h3>Implementation</h3>
+<p>You can even try it out in practice because I <strong>implemented SGD</strong> (to get you started with how to write optimizers), <strong>PGD, and Anti-PGD</strong> to the <em>best of my knowledge</em>. If there are mistakes, please write a comment!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">SGD</span>(tf.keras.optimizers.Optimizer):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, learning_rate=<span class="hljs-number">0.01</span>, name=<span class="hljs-string">&quot;SGD&quot;</span>, **kwargs</span>):
+        <span class="hljs-built_in">super</span>().__init__(name, **kwargs)
+        self._set_hyper(<span class="hljs-string">&quot;learning_rate&quot;</span>, kwargs.get(<span class="hljs-string">&quot;lr&quot;</span>, learning_rate))
+
+<span class="hljs-meta">    @tf.function</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title">_resource_apply_dense</span>(<span class="hljs-params">self, grad, var</span>):
+        var_dtype = var.dtype.base_dtype
+        lr_t = self._decayed_lr(var_dtype)  <span class="hljs-comment"># learning rate decay</span>
+        new_var = var - grad * lr_t
+        var.assign(new_var)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">get_config</span>(<span class="hljs-params">self</span>):
+        base_config = <span class="hljs-built_in">super</span>().get_config()
+        <span class="hljs-keyword">return</span> {
+            **base_config,
+            <span class="hljs-string">&quot;learning_rate&quot;</span>: self._serialize_hyperparameter(<span class="hljs-string">&quot;learning_rate&quot;</span>),
+        }
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">PGD</span>(tf.keras.optimizers.Optimizer):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, learning_rate=<span class="hljs-number">0.01</span>, std=<span class="hljs-number">0.5</span>, name=<span class="hljs-string">&quot;PGD&quot;</span>, **kwargs</span>):
+        <span class="hljs-built_in">super</span>().__init__(name, **kwargs)
+        self._set_hyper(<span class="hljs-string">&quot;learning_rate&quot;</span>, kwargs.get(<span class="hljs-string">&quot;lr&quot;</span>, learning_rate))
+        self._set_hyper(<span class="hljs-string">&quot;std&quot;</span>, std)
+
+<span class="hljs-meta">    @tf.function</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title">_resource_apply_dense</span>(<span class="hljs-params">self, grad, var</span>):
+        var_dtype = var.dtype.base_dtype
+        lr_t = self._decayed_lr(var_dtype)
+        perturbation = tf.random.normal(var.shape)
+        new_var = var - grad * lr_t + self._get_hyper(<span class="hljs-string">&quot;std&quot;</span>, dtype=tf.float32) * lr_t * perturbation
+        var.assign(new_var)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">get_config</span>(<span class="hljs-params">self</span>):
+        base_config = <span class="hljs-built_in">super</span>().get_config()
+        <span class="hljs-keyword">return</span> {
+            **base_config,
+            <span class="hljs-string">&quot;learning_rate&quot;</span>: self._serialize_hyperparameter(<span class="hljs-string">&quot;learning_rate&quot;</span>),
+            <span class="hljs-string">&quot;std&quot;</span>: self._serialize_hyperparameter(<span class="hljs-string">&quot;std&quot;</span>)
+        }
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">AntiPGD</span>(tf.keras.optimizers.Optimizer):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, learning_rate=<span class="hljs-number">0.01</span>, std=<span class="hljs-number">0.5</span>, name=<span class="hljs-string">&quot;AntiPGD&quot;</span>, **kwargs</span>):
+        <span class="hljs-built_in">super</span>().__init__(name, **kwargs)
+        self._set_hyper(<span class="hljs-string">&quot;learning_rate&quot;</span>, kwargs.get(<span class="hljs-string">&quot;lr&quot;</span>, learning_rate))
+        self._set_hyper(<span class="hljs-string">&quot;std&quot;</span>, std)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">_create_slots</span>(<span class="hljs-params">self, var_list</span>):
+        <span class="hljs-keyword">for</span> var <span class="hljs-keyword">in</span> var_list:
+            self.add_slot(var, <span class="hljs-string">&quot;previous_perturbation&quot;</span>, initializer=<span class="hljs-string">&quot;random_normal&quot;</span>)
+
+<span class="hljs-meta">    @tf.function</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title">_resource_apply_dense</span>(<span class="hljs-params">self, grad, var</span>):
+        var_dtype = var.dtype.base_dtype
+        lr_t = self._decayed_lr(var_dtype)
+        previous_perturbation = self.get_slot(var, <span class="hljs-string">&quot;previous_perturbation&quot;</span>)
+        current_perturbation = tf.random.normal(var.shape)
+        perturbation_diff = current_perturbation - previous_perturbation
+        new_var = var - grad * lr_t + self._get_hyper(<span class="hljs-string">&quot;std&quot;</span>, dtype=tf.float32) * lr_t * perturbation_diff
+        previous_perturbation.assign(current_perturbation)
+        var.assign(new_var)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">get_config</span>(<span class="hljs-params">self</span>):
+        base_config = <span class="hljs-built_in">super</span>().get_config()
+        <span class="hljs-keyword">return</span> {
+            **base_config,
+            <span class="hljs-string">&quot;learning_rate&quot;</span>: self._serialize_hyperparameter(<span class="hljs-string">&quot;learning_rate&quot;</span>),
+            <span class="hljs-string">&quot;std&quot;</span>: self._serialize_hyperparameter(<span class="hljs-string">&quot;std&quot;</span>)
+        }</code></pre></div>
+<h2>Conclusion</h2>
+<p>In their paper, Antonio Orvieto, Hans Kersting, Frank Proske, Francis Bach, and Aurelien Lucchi have shown that adding noise during the gradient update might be beneficial for finding <em>better</em> minima. In the setting of machine learning, these are minima with good generalization capacities.</p>
+<p>However, the naive way of adding independent noise as done in PGD is not sufficient to find these minima — it is even <strong>counterproductive</strong>, and (S)GD seems to be a better choice. The authors recommend anti-correlated noise instead, yielding the <strong>Anti-PGD</strong> optimizer.</p>
+<p>The authors claim that it <em>probably</em> works well because:</p>
+<blockquote>flat minima = small Hessian = good generalization</blockquote>
+<p>but there is still a lot of research to be done. They even say that SGD might work so well because of the same effect:</p>
+<figure><img src="img/1-jh0aM9-5KemYRTpTjhrrng.webp" alt="From their paper." width="743" height="105" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<p>So, it seems that even for simple algorithms like SGD, there is still so much unclear. And we are not even at RMSprop, Adam, or <a href="https://towardsdatascience.com/papers-simplified-gradients-without-backpropagation-96e8533943fc" rel="noopener">Fadam</a> yet.</p>
+<figure><img src="img/1-MqITeoj5PxcFYeYDcXee4Q.webp" alt="Image by me." width="1146" height="777" loading="lazy"><figcaption>Image by me.</figcaption></figure>
+<h2>References</h2>
+<p>[1] Orvieto, A., Kersting, H., Proske, F., Bach, F. and Lucchi, A., 2022. <a href="https://arxiv.org/abs/2202.02831" rel="noopener">Anticorrelated noise injection for improved generalization</a>. <em>arXiv preprint arXiv:2202.02831</em></p>
+<p>[2] Kleinberg, B., Li, Y. and Yuan, Y., 2018, July. <a href="https://arxiv.org/abs/1802.06175" rel="noopener">An alternative view: When does SGD escape local minima?</a>. In <em>International Conference on Machine Learning</em> (pp. 2698–2707). PMLR.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/papers-simplified-anticorrelated-noise-injection-for-improved-generalization-8dd379af059c">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

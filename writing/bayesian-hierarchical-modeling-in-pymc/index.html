@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayesian Hierarchical Modeling in PyMC – Robert Kübler</title>
+  <meta name="description" content="Curing your model’s amnesia" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/bayesian-hierarchical-modeling-in-pymc3-d113c97f5149" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Bayesian Hierarchical Modeling in PyMC" />
+  <meta property="og:description" content="Curing your model’s amnesia" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/bayesian-hierarchical-modeling-in-pymc/" />
+  <meta property="article:published_time" content="2021-08-24" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Bayesian Hierarchical Modeling in PyMC</h1>
+      <p class="lead">Curing your model’s amnesia</p>
+      <p class="meta"><time datetime="2021-08-24">August 24, 2021</time> · 8 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Bayesian Statistics</span><span class="tag tag--on-brand">Artificial Intelligence</span><span class="tag tag--on-brand">Bayesian Machine Learning</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-uw-n_DSnqAtyFI9N.webp" alt="Photo by Rob Pumphrey on Unsplash" width="5760" height="3840" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@robpumphrey?utm_source=medium&amp;utm_medium=referral" rel="noopener">Rob Pumphrey</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>A Tale of Two Approaches</h2>
+<p>From time to time, you have the agony of choice when trying to do machine learning on a quite <strong>heterogeneous dataset</strong>. As an example of what I mean by that, consider a simple height of people dataset.</p>
+<figure><img src="img/1-nY6xNbZN-s3Jtag7BLcpCA.webp" alt="Image by the author." width="335" height="261" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The really important feature of this data is the height. However, we can also find two different groups here: men and women. The sub-dataset consisting of only men is <strong>homogenous</strong> on its own, and so is the sub-dataset consisting of only women, but putting both together creates a heterogeneous dataset.</p>
+<p>Given some heterogeneous data, you can either:</p>
+<ul><li>build one big model on your complete dataset, or</li><li>build several models on smaller, more homogenous parts of your dataset.</li></ul>
+<figure><img src="img/1-SMk3zSntAm5dTRjsnwO8wQ.webp" alt="Image by the author." width="911" height="511" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>Pros and Cons</h3>
+<p>Building one big model, also known as <strong>(complete) pooling</strong>, is usually the most effortless approach: you throw all samples together and forget about the different groups. However, if the big model is too simple, it can ignore the various nuances in the data, leading to <strong>underfitting</strong>. This problem can happen real quick when using highly interpretable models such as linear models. If you can and want to use black-box methods such as gradient boosting, the model can spot and learn the different sub-datasets by itself, but at the cost of reduced interpretability.</p>
+<p>Building several smaller models seems like a better idea: you slice your dataset into different more homogenous pieces and build a smaller model for each of them. The resulting model is then called an <strong>unpooled </strong>model. This way, each model can be good on a small portion of the data, and together they should form a decent model. The obvious drawback with this approach is that you have to fit many models, but an even more severe problem emerges when the small datasets get <em>too</em> small: <strong>overfitting</strong>.</p>
+<p>To illustrate this, imagine that our height dataset consists of 100 samples: 97 women and 3 men. We want to estimate the mean height in each group now by taking the sample mean of the heights. While the guess for the women should be pretty good, the result for the men will be highly unreliable because of the tiny amount of observations. The main problem is the following:</p>
+<blockquote>The sub-models are completely independent. Each sub-model that is trained does not pass any information to the other sub-models. In a sense, the total model forgets what it is doing on each sub-dataset.</blockquote>
+<h2>The Model’s Amnesia</h2>
+<p>While training isolated models <em>can</em> make sense in certain situations, sub-models sharing knowledge is better more often than not.</p>
+<p>As a real-life example, the waiting time to get a cheeseburger at <a href="https://de.wikipedia.org/wiki/McDonald%E2%80%99s" rel="noopener"><em>The Tavern to the Golden M</em></a> in Germany takes two minutes on average (I made up this number). If I go to France now, chances are that the average waiting time is not too far off from these two minutes. And probably the same goes for Japan. Sure, some countries are faster, and some are slower on average, but waiting for a cheeseburger for <strong>an hour</strong> should be a somewhat rare exception, regardless of the country. So, if I am hungry and want a cheeseburger in France, I have an expectation of how long I have to wait, and I will probably be kind of right. I can transfer knowledge learned from one group (Germany) to make predictions for another group (France). <em>The same goes for the heights dataset.</em></p>
+<h3>A Useful Default</h3>
+<p>Of course, you can also create situations where it is misleading to remember things that you have learned. The waiting time at the doctor’s office probably does not indicate the duration of the green phase of a traffic light, so you should not try to share the knowledge between these two unrelated variables.</p>
+<p>Nevertheless, if we are honest, we are usually not presented with data from entirely unrelated and random sources. Usually, it is rather consistent, just with some variations across groups like country, sex, shop, …, hence</p>
+<blockquote>I think sharing knowledge is often a good default.</blockquote>
+<p>So, how to give our model a better memory? Or, put another way, how to teach the sub-models to communicate and work together? There are several approaches to this, for example, <em>parameter</em> or <em>weight sharing</em> in the case of neural networks, which I will not elaborate on here.</p>
+<p>However, as you know from the title of this article, we will go Bayesian instead and learn how to do <strong>Bayesian hierarchical modeling</strong> as a possible solution to our problem. We will use <a href="https://docs.pymc.io/" rel="noopener">PyMC</a> again, as it is an excellent package.</p>
+<p>In case you have never heard of Bayesian statistics or PyMC and want to learn it, please check out my other introductory articles about this fascinating topic.</p>
+<p><a href="https://towardsdatascience.com/a-gentle-introduction-to-bayesian-inference-6a7552e313cb" rel="noopener">A gentle Introduction to Bayesian Inference</a></p>
+<p><a href="https://towardsdatascience.com/conducting-bayesian-inference-in-python-using-pymc3-d407f8d934a5" rel="noopener">Conducting Bayesian Inference in Python using PyMC3</a></p>
+<p><strong>Let’s go!</strong></p>
+<h2>Hierarchical Modeling in PyMC</h2>
+<p>First, we will revisit both the pooled and unpooled approaches in the <strong>Bayesian</strong> setting because it is</p>
+<ol><li>a nice exercise, and</li><li>the codebases of the unpooled and the hierarchical (also called <strong>partially pooled </strong>or <strong>multilevel</strong>) are quite similar.</li></ol>
+<p>Before we start, let us create a dataset to play around with. We will create a simple one-dimensional regression problem, i.e., there is a single feature and a single target. There are eight different groups, each with its own slope and a fixed intercept of zero.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+np.random.seed(<span class="hljs-number">0</span>) <span class="hljs-comment"># to keep it reproducible</span>
+
+mean_slope = <span class="hljs-number">2</span> <span class="hljs-comment"># the 8 different slopes have a mean of 2</span>
+
+slopes = np.random.normal(mean_slope, size=<span class="hljs-number">8</span>)
+groups = np.array(<span class="hljs-number">50</span>*[<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>] + <span class="hljs-number">5</span>*[<span class="hljs-number">7</span>])
+
+x = np.random.randn(<span class="hljs-number">355</span>)
+y = slopes[groups] * x + <span class="hljs-number">0.1</span>*np.random.randn(<span class="hljs-number">355</span>)</code></pre></div>
+<p>The <code>groups</code> variable contains the group each observation belongs to. There are fifty observations each for the groups 0 to 6. Then, there is the minority group number 7 at the end, with only five observations.</p>
+<p>As a small guide, to get the elements belonging to group 2, you can use <code>x[groups==2], y[groups==2]</code> . The slope of this sub-dataset is <code>slopes[2]</code> .</p>
+<p>To spice things up, let us add outliers to this minority group.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>y[-<span class="hljs-number">1</span>] = <span class="hljs-number">30</span> <span class="hljs-comment"># the last 5 observations are from minority group 7</span>
+y[-<span class="hljs-number">2</span>] = <span class="hljs-number">30</span></code></pre></div>
+<p>After importing our favorite Bayesian libraries</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pymc <span class="hljs-keyword">as</span> pm
+<span class="hljs-keyword">import</span> arviz <span class="hljs-keyword">as</span> az</code></pre></div>
+<p>we can start modeling!</p>
+<h3>Pooled Model</h3>
+<p>We will start gently by ignoring the groups and treating this dataset as one big block. A simple Bayesian linear regression without intercept in PyMC can look like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">with</span> pm.Model() <span class="hljs-keyword">as</span> pooled_model:
+    slope = pm.Normal(<span class="hljs-string">&#x27;slope&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">20</span>)
+    noise = pm.Exponential(<span class="hljs-string">&#x27;noise&#x27;</span>, <span class="hljs-number">0.1</span>)
+    
+    obs = pm.Normal(<span class="hljs-string">&#x27;obs&#x27;</span>, slope*x, noise, observed=y)
+    
+    pooled_trace = pm.sample(return_inferencedata=<span class="hljs-literal">True</span>)
+
+az.plot_posterior(pooled_trace, var_names=[<span class="hljs-string">&#x27;slope&#x27;</span>])</code></pre></div>
+<p>The output will be</p>
+<figure><img src="img/1-aieRAMQBIh3JiDSdNmeMpw.webp" alt="Image by the author." width="440" height="296" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This is useless because we only get a single slope, which is not surprising. The next best thing to do is to introduce one slope per group.</p>
+<h3>Unpooled Model</h3>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">with</span> pm.Model() <span class="hljs-keyword">as</span> unpooled_model:
+    slope = pm.Normal(<span class="hljs-string">&#x27;slope&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">20</span>, shape=<span class="hljs-number">8</span>)
+    noise = pm.Exponential(<span class="hljs-string">&#x27;noise&#x27;</span>, <span class="hljs-number">10</span>)
+    
+    obs = pm.Normal(<span class="hljs-string">&#x27;obs&#x27;</span>, slope[groups]*x, noise, observed=y)
+    
+    unpooled_trace = pm.sample(return_inferencedata=<span class="hljs-literal">True</span>)
+
+az.plot_posterior(unpooled_trace, var_names=[<span class="hljs-string">&#x27;slope&#x27;</span>])</code></pre></div>
+<p>We get eight different slopes now that were trained independently:</p>
+<figure><img src="img/1-VkZ9alm6aY4PwwhlOjqfNg.webp" alt="Image by the author." width="1995" height="668" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We can also plot only the 94% high-density intervals (HDI), i.e., short credible intervals containing 94% of the posterior mass in a single figure via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>az.plot_forest(unpooled_trace, var_names=[<span class="hljs-string">&#x27;slope&#x27;</span>], combined=<span class="hljs-literal">True</span>)</code></pre></div>
+<p>We get</p>
+<figure><img src="img/1-fQIgzqzapHA2VPSaGZr1hA.webp" alt="Image by the author." width="872" height="296" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You can see how groups 0 to 6 have small slopes, and group 7 is way out there. But this is totally wrong because all of our slopes should be around a value of <strong>two</strong>. What happened? Simple: we tricked the model by introducing outliers to the smallest group.</p>
+<p>This is the exact problem I was talking about earlier: the sub-model for group 7 has no chance, as it does not know what is going on in groups 0 to 6. It has no clue about the slopes usually being around a value of two.</p>
+<p>So, let us fix the problem.</p>
+<h3>Partially Pooled, aka Hierarchical Model</h3>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">with</span> pm.Model() <span class="hljs-keyword">as</span> hierarchical_model:
+    mu_slope = pm.Normal(<span class="hljs-string">&#x27;mu_slope&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>) <span class="hljs-comment"># hyperprior 1</span>
+    sigma_slope = pm.Exponential(<span class="hljs-string">&#x27;sigma_slope&#x27;</span>, <span class="hljs-number">13</span>) <span class="hljs-comment"># hyperprior 2</span>
+    
+    slope = pm.Normal(<span class="hljs-string">&#x27;slope&#x27;</span>, mu_slope, sigma_slope, shape=<span class="hljs-number">8</span>)
+    noise = pm.Exponential(<span class="hljs-string">&#x27;noise&#x27;</span>, <span class="hljs-number">10</span>)
+    
+    obs = pm.Normal(<span class="hljs-string">&#x27;obs&#x27;</span>, slope[groups]*x, noise, observed=y)
+    
+    hierarchical_trace = pm.sample(
+        return_inferencedata=<span class="hljs-literal">True</span>,
+        target_accept=<span class="hljs-number">0.995</span>
+    )
+
+az.plot_posterior(hierarchical_trace)</code></pre></div>
+<p>So, what is this now? In the unpooled model, we made up priors for the slopes via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>slope = pm.Normal(<span class="hljs-string">&#x27;slope&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">20</span>, shape=<span class="hljs-number">8</span>)</code></pre></div>
+<p>We told the model that the slopes should be around zero but with a relatively large standard deviation of twenty.</p>
+<p>In the hierarchical model, we define so-called <strong>hyperpriors</strong> to find a better mean and standard deviation for the slope priors. The critical part is only this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>mu_slope = pm.Normal(<span class="hljs-string">&#x27;mu_slope&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>)
+sigma_slope = pm.Exponential(<span class="hljs-string">&#x27;sigma_slope&#x27;</span>, <span class="hljs-number">13</span>)
+    
+slope = pm.Normal(<span class="hljs-string">&#x27;slope&#x27;</span>, mu_slope, sigma_slope, shape=<span class="hljs-number">8</span>)</code></pre></div>
+<p>We replace the zero with <code>mu_slope</code> and the twenty with <code>sigma_slope</code> , easy as that. These are also random variables, which we can learn using Bayesian inference. <code>mu_slope</code> and <code>sigma_slope</code> are called hyperpriors, the same way the maximum depth of a decision tree is called a hyperparameter, for example. Both of them are one <em>hierarchy level</em> above <code>slope</code> as they have to be evaluated first before <code>slope</code> can be calculated.</p>
+<blockquote>Note: I added <code>target_accept=0.995</code> to the <code>sample</code> method to improve the sampling, because sampling from this nested posterior is not as easy anymore as for the unpooled model. I can explain this further in another article.</blockquote>
+<p>The posteriors look like this:</p>
+<figure><img src="img/1-tDb95UIGeRIi_5JWsPuGuQ.webp" alt="Image by the author." width="1995" height="668" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-FYLou6Wb0NcKGuOZoKbvww.webp" alt="Image by the author." width="728" height="296" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This is still not perfect, but much closer to the truth than with the unpooled model. That is because the model also tries to figure out the slope mean using the <code>mu_slope</code> hyperprior. The true prior should be two, however, due to the outliers, the model believes that it is about three.</p>
+<figure><img src="img/1-Tk9TQ_A43wscWiHT6ymelg.webp" alt="Image by the author." width="440" height="296" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Still, the large slope of <strong>fifteen</strong> that we have seen in the unpooled model gets <em>pulled</em> towards this <code>mu_slope</code> of around three. This is also true for the other parameters:</p>
+<blockquote>In hierarchical modeling, all parameters are being pulled towards a global mean. This effect is known as shrinkage.</blockquote>
+<p>All in all, the hierarchical model is the clear winner. As the last step, let us compare the three models visually using the <strong>plate notation</strong>.</p>
+<h2>Comparing the Models Using Plate Notation</h2>
+<p>PyMC has the beautiful function <code>pm.model_to_graphviz(model)</code> to display your model nicely.</p>
+<figure><img src="img/1-v7dspfu3uZsWgn7wufKGyQ.webp" alt="Image by the author." width="2076" height="854" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>I like this representation because you can clearly see some kind of evolution of the models. In the pooled model, we start with a single slope. We then increase the number of slopes, indicated by the box with the number 8.</p>
+<blockquote>This notation is a shortcut for drawing 8 circles for the slopes. I guess the small box is supposed to be a table, with 8 plates stacked on top of each other that we view from above, hence the name.</blockquote>
+<p>The last step of this process is introducing a new layer of variables on top, the hyperpriors.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have discussed different modeling approaches when dealing with heterogeneous datasets. At first, I claimed that there are two ways: pooled and unpooled models. Clearly, after reading this article, we know better now.</p>
+<p>An interesting observation is that you can see hierarchical modeling as a <strong>generalization of unpooled modeling</strong>. If you set the hyperpriors to some <em>constant</em> random variables, you end up with the unpooled approach again. Otherwise, the hierarchical model does something different by keeping track of global parameters, such as <code>mu_slope</code> which serves as the seed for the actual parameters we want to estimate. As a nice side effect, we also get estimations for these global parameters. And if there is nothing worth sharing among the different groups, the hierarchical model will also learn this, which is neat. That’s why <strong>I believe you should use the hierarchical approach whenever you can instead of the unpooled one</strong>: usually it does not hurt.</p>
+<p>The only thing that can go wrong when using hierarchical modeling instead of unpooled modeling is that there are <strong>more parameters</strong> to estimate. Estimation also becomes computationally more complex because of the nested parameters. You have to use tricks like changing the MCMC sampling parameters or introducing so-called <em>non-centered</em> variables.</p>
+<p>A <strong>centered</strong> (<em>I would call it nested</em>) variable is something like <code>pm.Normal('X', a, b)</code> for two other random variables <code>a</code> and <code>b</code> , this is what we have used above. However, in the particular case of a normal distribution, you could also write <code>a + b*pm.Normal('X', 0, 1)</code> , which is equivalent from a statistical point of view, but a massive difference for the MCMC algorithm that computes the posterior distributions.</p>
+<p>Still, if you can overcome the computational issues, hierarchical modeling is often a path worth trying.</p>
+<p>As an additional resource, check out <a href="https://twiecki.io/blog/2014/03/17/bayesian-glms-3/" rel="noopener">this nice blog post</a> by Thomas Wiecki and Danne Elbers.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/bayesian-hierarchical-modeling-in-pymc3-d113c97f5149">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

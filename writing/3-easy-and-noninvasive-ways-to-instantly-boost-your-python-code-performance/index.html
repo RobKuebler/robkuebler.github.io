@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 easy and noninvasive Ways to instantly boost your Python Code Performance – Robert Kübler</title>
+  <meta name="description" content="A small guide for people who want faster code, but don’t want to dig into low-level optimizations." />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/3-easy-and-noninvasive-ways-to-instantly-boost-your-python-code-performance-b21cd823f37e" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="3 easy and noninvasive Ways to instantly boost your Python Code Performance" />
+  <meta property="og:description" content="A small guide for people who want faster code, but don’t want to dig into low-level optimizations." />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/3-easy-and-noninvasive-ways-to-instantly-boost-your-python-code-performance/" />
+  <meta property="article:published_time" content="2020-01-04" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">3 easy and noninvasive Ways to instantly boost your Python Code Performance</h1>
+      <p class="lead">A small guide for people who want faster code, but don’t want to dig into low-level optimizations.</p>
+      <p class="meta"><time datetime="2020-01-04">January 4, 2020</time> · 8 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Parallel Computing</span><span class="tag tag--on-brand">Performance</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-PCMV73GrdG6YRHFk.webp" alt="Photo by chuttersnap on Unsplash" width="6016" height="4016" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@chuttersnap?utm_source=medium&amp;utm_medium=referral" rel="noopener">chuttersnap</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>A common pattern I see is that people do not utilize the Python standard library enough. While this unnecessarily bloats the code and makes maintenance more difficult, it can also lead to <strong>inefficient and slow code</strong>. Therefore, in this article, I want to tackle the latter point and show you a few things that enable you to write faster code.</p>
+<blockquote>After the very simple optimizations I am going to show you, the programs can run thousands of times faster, for nearly zero effort from your side. This can be the difference between waiting for a minute or waiting for the whole day for a program to finish.</blockquote>
+<p>Since I am a mathematician, I like to deal with high-level problems. I don’t want to shift around bits and get the last percent of performance out of my code. I admire the engineers who can do that and I am happy that they give us so many great and efficient programs, but this is nothing I enjoy doing myself.</p>
+<p>However, sometimes I have to code something myself. It happens. And when it does, I use a few very simple tricks to speed things up without going too deep under the hood.</p>
+<p>Here is my advice to you.</p>
+<h2>1. Use Sets</h2>
+<p>Sets are useful for a lot of tasks. From a high level, you can see sets as lists that do not allow duplicate values. Writing</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>l = [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">3</span>, <span class="hljs-number">3</span>]
+s = <span class="hljs-built_in">set</span>(l)</code></pre></div>
+<p>will leave you with the set s = {1, 2, 3}. You can combine several sets into new sets, using <a href="https://en.wikipedia.org/wiki/Set_%28mathematics%29" rel="noopener">unions, intersections, complements, and symmetric differences</a>. You can check whether one set is contained in another set. The possibilities are endless!</p>
+<p>But what I <strong>really</strong> want to tell you is the following: Use sets whenever you want to check a bunch of elements if they are contained in a <em>list — </em><strong>sorry, set!</strong></p>
+<p>Imagine we get a bunch of random numbers less than 50,000 and we have to test if they are primes. Moreover, we want to check what the probability to draw a prime number is. So, let us first define the prime numbers up to 50,000.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">is_prime</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, n):
+        <span class="hljs-keyword">if</span> n%i == <span class="hljs-number">0</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+
+primes = [n <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, <span class="hljs-number">50000</span>) <span class="hljs-keyword">if</span> is_prime(n)]</code></pre></div>
+<p>Now, we can start computing the probability via <a href="https://en.wikipedia.org/wiki/Monte_Carlo_method" rel="noopener">Monte Carlo simulation</a>. This is done by dividing the number of prime numbers we have drawn by the total amount of numbers drawn.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>n_numbers = <span class="hljs-number">10000</span>
+counter = <span class="hljs-number">0</span>
+
+some_numbers_to_test = np.random.randint(<span class="hljs-number">0</span>, <span class="hljs-number">50000</span>, n_numbers)
+
+<span class="hljs-keyword">for</span> number <span class="hljs-keyword">in</span> some_numbers_to_test:
+    <span class="hljs-keyword">if</span> number <span class="hljs-keyword">in</span> primes:
+        counter += <span class="hljs-number">1</span>
+
+probability = counter / n_numbers
+<span class="hljs-built_in">print</span>(probability)</code></pre></div>
+<p>This code runs for about <strong>6 seconds </strong>on my machine, but we are working with a very small number here, so this <strong>should not happen</strong> at this point! I would expect milliseconds, maybe even nanoseconds.</p>
+<h3>The Problem</h3>
+<p>You guessed it, the problem is that <code>primes</code> is a list. Testing, if an element is contained in a list takes <strong>linear time in the length of the list </strong>on average, since every element has to be checked one after another! This means the following: If you have a list with 10,000 elements and it takes 1 second to search for an element, then it will take 100 seconds if you are searching for this element in a list containing 1,000,000 elements.</p>
+<p>Sure, we can get lucky and the element we search for is in the beginning, then searching is fast. But on average, we can expect our element to be somewhere in the middle, and in the worst case the <strong>element is not even in the list</strong>, and we look at all elements in the list.</p>
+<h3>The Solution</h3>
+<p>Use sets! The magic is that, internally, elements within sets get <a href="https://en.wikipedia.org/wiki/Hash_function" rel="noopener">hashed</a>. Simply speaking, you can see it as each element having a fixed address, kind of like in a normal array. This way, checking if an element is in a set boils down to hashing the element, looking at that address, knocking on the door and seeing if someone is there. This can be done in constant time (the hashing is usually negligible).</p>
+<p>Comparing searching times in lists vs sets gives the following results on my machine:</p>
+<figure><img src="img/1-pOhZUcsimbh7x67xZvSDwA.webp" alt="You can clearly see that the list searching time grows linearly, while the set searching time remains flat." width="720" height="496" loading="lazy"><figcaption>You can clearly see that the list searching time grows linearly, while the set searching time remains flat.</figcaption></figure>
+<p>So, let us fix our code in a very easy way:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>primes = <span class="hljs-built_in">set</span>(primes) <span class="hljs-comment"># &lt;- the fix!</span>
+
+n_numbers = <span class="hljs-number">10000</span>
+counter = <span class="hljs-number">0</span>
+
+some_numbers_to_test = np.random.randint(<span class="hljs-number">0</span>, <span class="hljs-number">50000</span>, n_numbers)
+
+<span class="hljs-keyword">for</span> number <span class="hljs-keyword">in</span> some_numbers_to_test:
+    <span class="hljs-keyword">if</span> number <span class="hljs-keyword">in</span> primes:
+        counter += <span class="hljs-number">1</span>
+
+probability = counter / n_numbers
+<span class="hljs-built_in">print</span>(probability)</code></pre></div>
+<p>Now the code runs in on <strong>2 milliseconds </strong>on my machine, a vast improvement of <strong>3000 times</strong>!</p>
+<blockquote>Note about the probability: It is actually around 1/ln(50,000)≈9.24% according to the <a href="https://en.wikipedia.org/wiki/Prime_number_theorem" rel="noopener">Prime Number Theorem</a>!</blockquote>
+<p>As you can see, boosting the code was very easy. It just takes a small addition of the <code>set</code> keyword.</p>
+<h2>2. Cache</h2>
+<p>Sometimes, especially when using recursive functions, some function values are computed over and over again. Take the Fibonacci sequence as an easy example.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">fibonacci</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n <span class="hljs-keyword">in</span> [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>]: <span class="hljs-comment"># a list is ok here ;)</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-keyword">return</span> fibonacci(n-<span class="hljs-number">2</span>) + fibonacci(n-<span class="hljs-number">1</span>)</code></pre></div>
+<p>Computing the 35th Fibonacci number takes around <strong>4 seconds</strong> on my machine, which is again quite slow. I don’t want to think about what happens when I calculate the 100th number. But why?</p>
+<h3>The Problem</h3>
+<p>If you execute it like this, it works, but it is also very inefficient since many function values get calculated over and over again. Take for example the execution tree of <code>fibonacci(4)</code> :</p>
+<figure><img src="img/1-fsbkiCygA6UFKKuaCmpNhQ.webp" alt="fibonacci(4) calls fibonacci(2) and fibonacci(3), and so on. I indicated the order of executions by small numbers next to the arrows." width="1071" height="451" loading="lazy"><figcaption>fibonacci(4) calls fibonacci(2) and fibonacci(3), and so on. I indicated the order of executions by small numbers next to the arrows.</figcaption></figure>
+<p>You can see that fibonacci(2) gets computed in two different places: The calls number 7 and 8 are redundant since these are exactly the same calls already done as the 2nd and 3rd calls.</p>
+<p>The problem gets even worse the higher the Fibonacci numbers get. The tree gets deeper, hence more and more duplicates and wasted re-calculations will arise. If we calculate fibonacci(<em>n</em>), we will re-calculate fib(2) <em>n</em>-2 times, for example. We will re-calculate fib(3) <em>n</em>-3 times, fib(4) <em>n</em>-4 times, etc., it’s a disaster.</p>
+<h3>The Solution</h3>
+<p>Import the <code>lru_cache</code>from <code>functools</code> ! This is a decorator that enables your function to store already computed values and reuse them when needed again. There is nothing else you have to do, just import it and decorate your function!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> lru_cache
+
+<span class="hljs-meta">@lru_cache()</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title">fibonacci</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n <span class="hljs-keyword">in</span> [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>]: <span class="hljs-comment"># a list is ok here ;)</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-keyword">return</span> fibonacci(n-<span class="hljs-number">2</span>) + fibonacci(n-<span class="hljs-number">1</span>)</code></pre></div>
+<p>Using this improvement, the execution tree looks more like this:</p>
+<figure><img src="img/1-pZUO1s-dPmAIdMYHM_JvUA.webp" alt="The last call will just read what fibonacci(2) is from the cache instead of computing it again manually." width="941" height="429" loading="lazy"><figcaption>The last call will just read what fibonacci(2) is from the cache instead of computing it again manually.</figcaption></figure>
+<p>You can also see the improvement in the running time. Computing the 35th Fibonacci number now takes <strong>0.05 milliseconds</strong>, which is about <strong>80000 times faster</strong> than before!</p>
+<p>So, caching definitely helps, although you have to keep in mind that you have enough storage on your machine.</p>
+<h2>3. Multi-Process and Multi-Thread</h2>
+<p>When nothing else helps, you can always continue as before, but do things in parallel or concurrently. Many resources tell you what the difference between multi-processing (parallelity) and multi-threading (concurrency) is.</p>
+<h3>A small Cooking Example</h3>
+<p>Imagine that you have to fry meat, chop vegetables and bake a cake.</p>
+<figure><img src="img/0-hOhDEKYkI4RfYRXd.webp" alt="Photo by Caroline Attwood on Unsplash" width="5472" height="3078" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@carolineattwood?utm_source=medium&amp;utm_medium=referral" rel="noopener">Caroline Attwood</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>If you are alone and you don’t know how to multi-task, maybe you first chop the vegetables, then bake the cake completely. Afterward, you start frying the meat. Of course, this is slow, but this is how your program usually operates.</p>
+<p>In comparison, parallelity is when you complete this task together with several cooks (processors). Someone from your team fries meat, another one chops vegetables, and a third one bakes the cake, all at the same time. This is much better already!</p>
+<blockquote>Using multi-processing (parallelity), several tasks are done in parallel. It works best when you have to deal with a lot of computationally heavy tasks, and the CPU is the bottleneck.</blockquote>
+<p>Concurrency is when you are on your own again, but much smart and/or more experienced. You put the cake in the oven, throw the meat in the pan, then cut the vegetables and finish before the meat is done. Then you continue with the meat and in the end, you deal with the cake again since it needs the most time. Concurrency is all about not idling around when you have to wait for a process to finish.</p>
+<blockquote>Using Multi-threading (concurrency), always a single task is done at the same time, but if there is a waiting time, the task is switched. It works best when you often have to wait for other processes to finish, and I/O is the bottleneck.</blockquote>
+<p>I made a small graphic for you to illustrate the differences:</p>
+<figure><img src="img/1--7LzM6g35SiN85TZC3V7Sg.webp" alt="In a sequential approach, every task is done one after the other. In the parallel approach, it’s the same, but more processors are working on it. In the concurrent approach, tasks are started, paused, resumed all over the place to reduce waiting times. This can also be done by a single CPU." width="775" height="1187" loading="lazy"><figcaption>In a sequential approach, every task is done one after the other. In the parallel approach, it’s the same, but more processors are working on it. In the concurrent approach, tasks are started, paused, resumed all over the place to reduce waiting times. This can also be done by a single CPU.</figcaption></figure>
+<p>If you are not sure whether to use multi-processing or multi-threading, just try both. The code is nearly the same in Python, <a href="https://docs.python.org/3/library/concurrent.futures.html" rel="noopener">just check this out</a>. It’s as easy as changing the word <em>ThreadPoolExecutor</em> for <em>ProcessPoolExecutor</em> or vice versa.</p>
+<p>This can happen because the distinction between having a CPU-bound or an I/O-bound task is not always clear. Take image processing for example. Imagine that you have a lot of bigger pictures on your disk and you want to apply some transformation to them.</p>
+<p>It’s hard to tell beforehand if loading the pictures is the bottleneck of the whole process, or the transformation itself.</p>
+<p>Now, let us get to a concrete example. Imagine that you want to grab the HTML code for some websites because you want to parse something from it. Your code could look like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> requests
+
+urls = [<span class="hljs-string">&#x27;https://google.com&#x27;</span>, <span class="hljs-string">&#x27;https://yahoo.com&#x27;</span>, <span class="hljs-string">&#x27;https://bing.com&#x27;</span>, <span class="hljs-string">&#x27;https://amazon.com&#x27;</span>]
+get_url = <span class="hljs-keyword">lambda</span> url: requests.get(url).content
+
+<span class="hljs-keyword">for</span> url <span class="hljs-keyword">in</span> urls:
+    get_url(url)</code></pre></div>
+<p>For me, this runs in about <strong>3.5 seconds</strong>. Again, this can be done more efficiently!</p>
+<h3>The Problem</h3>
+<p>You are being the cook that does not multitask! You request a website, wait until you got it, and then head over to the next one. Meanwhile, you just wait.</p>
+<p>Here is how to fix it.</p>
+<h3>The Solution</h3>
+<p>You can import Python’s <code>ThreadPoolExecutor</code> from the <code>concurrent.futures</code> package. Then you can use the <code>map</code> method to apply the <code>get_url</code> function to all URLs. The results get collected in the <em>iterator</em> <code>result</code> .</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> requests
+<span class="hljs-keyword">from</span> concurrent.futures <span class="hljs-keyword">import</span> ThreadPoolExecutor
+
+urls = [<span class="hljs-string">&#x27;https://google.com&#x27;</span>, <span class="hljs-string">&#x27;https://yahoo.com&#x27;</span>, <span class="hljs-string">&#x27;https://bing.com&#x27;</span>, <span class="hljs-string">&#x27;https://amazon.com&#x27;</span>]
+get_url = <span class="hljs-keyword">lambda</span> url: requests.get(url).content
+
+<span class="hljs-keyword">with</span> ThreadPoolExecutor(max_workers=<span class="hljs-number">4</span>) <span class="hljs-keyword">as</span> executor:
+    result = executor.<span class="hljs-built_in">map</span>(get_url, urls)</code></pre></div>
+<p>This way, you send a request to all websites and collect the responses as they come in. For me, it takes only <strong>1.6 seconds</strong> now, around <strong>twice as fast</strong> as before.</p>
+<h2>Bonus: Use smarter Algorithms</h2>
+<p>Often you can tweak the performance of your algorithms a bit by these simple and quite noninvasive methods. However, sometimes it is better to come up with a better algorithm.</p>
+<p>There are <a href="https://en.wikipedia.org/wiki/Primality_test" rel="noopener">better ways to check if a number is prime</a> than dividing it by all potential divisors (although this was not the problem in the first example). There are better ways to compute the Fibonacci sequence since there is a <a href="https://en.wikipedia.org/wiki/Fibonacci_number#Closed-form_expression" rel="noopener">closed formula</a> available for this!</p>
+<p>Keep your eyes open for smarter algorithms. You don’t have to come up with them yourself, but you should at least search for them and see if they really improve your performance! Probably you would also never use <a href="https://en.wikipedia.org/wiki/Bubble_sort" rel="noopener">Bubble Sort</a> in practice (I hope), but rely on <a href="https://en.wikipedia.org/wiki/Quicksort" rel="noopener">Quicksort</a> or another better sorting algorithm instead, if you happen to have to write a sorting method yourself.</p>
+<h2>Conclusion</h2>
+<p>We have seen a few simple ways to improve the performance of your problems nearly for free. These ways are high-level and can be implemented by everyone who knows a bit of Python. We have learned the following:</p>
+<ol><li><strong>Use sets: </strong>Or even more general, use the right data structure. Some structures are great for just writing stuff away, some data structures are great for reading entries (sets!).</li><li><strong>Cache:</strong> Don’t compute things over and over again. If you have the storage (usually you do), make use of it.</li><li><strong>Multi-process and multi-thread</strong>: Often you have to compute a function on a lot of different inputs. Just do it in parallel or concurrently, don’t let your CPUs rest!</li><li><strong>Use better algorithms</strong>: This one can be difficult to pull off, but always consider it. Either think about a better algorithm yourself or try to search for a suitable algorithm for your problem online.</li></ol>
+<p>If you put these tips into practice, you get your stuff done much faster and you have more time for dealing with new and exciting problems!</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/3-easy-and-noninvasive-ways-to-instantly-boost-your-python-code-performance-b21cd823f37e">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

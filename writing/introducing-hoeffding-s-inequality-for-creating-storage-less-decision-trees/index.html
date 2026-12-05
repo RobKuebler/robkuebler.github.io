@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introducing Hoeffding’s Inequality for creating Storage-less Decision Trees – Robert Kübler</title>
+  <meta name="description" content="Exploring what Hoeffding’s Inequality states and how to use it for creating a special class of Decision Trees using no storage: Hoeffding Trees." />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/introducing-hoeffdings-inequality-for-creating-storage-less-decision-trees-b5135e65e51e" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Introducing Hoeffding’s Inequality for creating Storage-less Decision Trees" />
+  <meta property="og:description" content="Exploring what Hoeffding’s Inequality states and how to use it for creating a special class of Decision Trees using no storage: Hoeffding Trees." />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/introducing-hoeffding-s-inequality-for-creating-storage-less-decision-trees/" />
+  <meta property="article:published_time" content="2019-12-27" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Introducing Hoeffding’s Inequality for creating Storage-less Decision Trees</h1>
+      <p class="lead">Exploring what Hoeffding’s Inequality states and how to use it for creating a special class of Decision Trees using no storage: Hoeffding Trees.</p>
+      <p class="meta"><time datetime="2019-12-27">December 27, 2019</time> · 11 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Decision Tree</span><span class="tag tag--on-brand">Big Data</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/1-ta2dSdHMn0xqTklF6_tmyA.webp" alt="© by my lovely wife Tinati Kübler" width="2042" height="1443" loading="lazy"><figcaption>© by my lovely wife <a href="https://dribbble.com/tinati" rel="noopener">Tinati Kübler</a></figcaption></figure>
+<h2>The Task</h2>
+<p><span>I</span>magine that you have a huge labeled dataset and you want to build a model for a prediction task. This can be Twitter, for example, where you have more Tweets (the features) than you can count including the corresponding number of likes (labels). Now you want to build a model that can predict whether a tweet will be liked more than 100 times or not, trained on all tweets written in the last year, i.e. we want to solve a <strong>classification task</strong>. A label of 1 means that the tweet has more than 100 likes, 0 otherwise.</p>
+<figure><img src="img/0-vZI1Avy11lt3CaRZ.webp" alt="Photo by Sara Kurfeß on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@stereophototyp?utm_source=medium&amp;utm_medium=referral" rel="noopener">Sara Kurfeß</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>You decide to use a Decision Tree or even something smart derived from it, like a Random Forest or Gradient Boosting. But Decision Trees, models based on them, and even other models share the following disadvantage:</p>
+<blockquote>You need the training data readily available in memory.</blockquote>
+<h2>The Problem</h2>
+<p>In the best case, the complete training data fits into your local machine’s memory. However, you realize that the tweets dataset is larger than 8–32GB, so you are out of luck. Maybe you have access to a cluster with 512GB of RAM, but this is not large enough, too.</p>
+<p>How large is the dataset actually? Let us do a rough estimation. <a href="https://blog.twitter.com/engineering/en_us/a/2013/new-tweets-per-second-record-and-how.html" rel="noopener">Twitter</a> itself and several other sources (<a href="https://www.internetlivestats.com/twitter-statistics/" rel="noopener">here</a> and <a href="https://www.dsayce.com/social-media/tweets-day/" rel="noopener">here</a>) report that there are around 6,000 Tweets per second. This means around 6,000 * 60² * 24 * 365 = 189,216,000,000‬ tweets per year. Let us assume that each tweet has a size of 140 bytes, one byte for each character in the <a href="https://en.wikipedia.org/wiki/Bag-of-words_model" rel="noopener">bag-of-words encoding</a>. <em>We ignore that each tweet might have some metadata attached and that we could also use bigrams, trigrams, etc.</em> This is a whopping 140 * 189,216,000,000‬ / 10⁹= <strong>26,490 GB of tweet data </strong>for a single year!</p>
+<p>So, using RAM is not an option. And even if you happen to own a hard disk big enough to fit the whole dataset, reading the data from it would make the training awfully slow, as you can see<a href="https://queue.acm.org/detail.cfm?id=1563874" rel="noopener"> here (Figure 3)</a>.</p>
+<p>Well, what to do?</p>
+<h2>The Solution</h2>
+<p>Pedro Domingos and Geoff Hulten from the Department of Computer Science &amp; Engineering of the University of Washington introduced a variant of Decision Trees — called <em>Hoeffding Trees </em>[1] — that can be used in a <em>streaming</em> fashion. This means that we have to <strong>parse the large training dataset only once</strong> and build the tree along the way.</p>
+<p>We don’t even have to store the samples used: We can grab them directly from Twitter (or any large database), process them by increasing some counters and forget about them again. Why this is possible can be explained using <em>Hoeffding’s Inequality</em>, giving the Hoeffding Trees their name.</p>
+<p>The high-level idea is that we do not have to look at all the samples, but only at a <strong>sufficiently large random subset</strong> at each splitting point in the Decision Tree algorithm. How large this subset has to be is the subject of the next section.</p>
+<p>I am writing this article since Domingos’ and Hulten’s paper is quite technical (and therefore, also precise) and I want to present a high-level, easy-to-understand view of why the authors’ method works.</p>
+<p>Also, if you do not want to deal with the math in the next sections, check out the last section for some code at least! There, I am using the package scikit-multiflow to use Hoeffding Trees.</p>
+<h2>Hoeffding’s Inequality</h2>
+<p>Let us examine what Hoeffding’s Inequality says and how we can utilize it to solve the storage problem.</p>
+<h3>Introduction</h3>
+<p><a href="https://en.wikipedia.org/wiki/Wassily_Hoeffding" rel="noopener">Wassily Hoeffding</a>, a Finnish statistician and one of the founders of nonparametric statistics, invented (building upon the ideas of <a href="https://en.wikipedia.org/wiki/Herman_Chernoff" rel="noopener">Herman Chernoff</a>) discovered an inequality [2] quantifying the following statement:</p>
+<blockquote>The sum (and also mean) of bounded random variables is tightly concentrated around its expected value.</blockquote>
+<p>Take a fair coin (probability of seeing heads = 0.5) that we flip 1000 times, for example. Define random variables <em>X₁, …, X₁₀₀₀</em> with</p>
+<figure><img src="img/1-ivy89QYzW2wR-i2F4qdk2A.webp" alt="" width="540" height="125" loading="lazy"></figure>
+<p>Then the number of heads — let us call it <em>X</em> — is just the sum of the <em>Xᵢ</em>’s. We already know that we can expect 500 times heads since</p>
+<figure><img src="img/1-i2BuJlLtIGUeum_a5nh9vg.webp" alt="The expectation of the Xᵢ ’s is the probability of them being equal to 1, which is 0.5 in our case. Furthermore, the expected value is linear , justifying the first equation." width="888" height="125" loading="lazy"><figcaption>The expectation of the <em>Xᵢ</em>’s is the probability of them being equal to 1, which is 0.5 in our case. Furthermore, the <a href="https://en.wikipedia.org/wiki/Expected_value" rel="noopener">expected value is linear</a>, justifying the first equation.</figcaption></figure>
+<p>Now Hoeffding’s Inequality got us covered: We also know that <em>X </em>will not deviate <em>much</em> from 500 <em>with high probability, </em>see the illustration below<em>. </em>We will see what “much” and “with high probability” mean in a second.</p>
+<figure><img src="img/1-qr213CUf2UIulR3_3_CKGg.webp" alt="You can see how concentrated the probability mass is around 500. The probability of seeing exactly 500 times heads is about 0.025." width="738" height="397" loading="lazy"><figcaption>You can see how concentrated the probability mass is around 500. The probability of seeing exactly 500 times heads is about 0.025.</figcaption></figure>
+<h3>The simplified Theorem</h3>
+<blockquote>Let X₁, …, Xₙ be independent Bernoulli random variables, i.e. each of them takes the values 0 or 1. Let X = X₁ + … + Xₙ be their sum. Then</blockquote>
+<figure><img src="img/1-cUAT_EYdOQfC04hnckD2Ig.webp" alt="Hoeffding’s Inequality for sums." width="587" height="61" loading="lazy"><figcaption>Hoeffding’s Inequality for sums.</figcaption></figure>
+<p><strong>Note:</strong> A more general formula holds, where the <em>Xᵢ</em>’s can be bounded between any real numbers <em>a</em> and <em>b </em>and don’t even have to be stochastically independent. But we work with the version presented here.</p>
+<p>Intuitively, the inequality makes sense: The larger <em>t</em> gets, i.e. the larger we allow the error to become, the more the probability of landing inside the interval or length 2<em>t</em> increases.</p>
+<p>But the real interesting thing is the following: The right side of the equation only includes the number of random variables <em>n</em> and the allowed error <em>t. </em><strong>The most important thing, the probability of the <em>Xᵢ</em>’s being equal to one, is nowhere to be found on the right-hand side of the inequality. The probabilities can be known or unknown to us, they can be the same for all <em>i</em> or not, it just does not matter. </strong>This is what makes this inequality so versatile and great to work with.</p>
+<p>Other inequalities with this property are the easier <a href="https://en.wikipedia.org/wiki/Markov%27s_inequality" rel="noopener">Markov’s Inequality</a> and <a href="https://en.wikipedia.org/wiki/Chebyshev%27s_inequality" rel="noopener">Chebyshev’s Inequality</a>, but the lower bounds on the right-hand side they give us are much worse. To be fair, these two inequalities do not need that our random variables are bounded. Hoeffding’s Inequality, however, uses the fact that the <em>Xᵢ</em>’s are bounded between 0 and 1.</p>
+<p>Taking the inequality, replacing <em>t</em> with <em>nt,</em> and dividing the inequality inside P(…) by <em>n</em> yields the Hoeffding Inequality for the mean:</p>
+<figure><img src="img/1-ddQ661O4bB3Y0I64Spt8Ig.webp" alt="Hoeffding’s Inequality for the mean." width="608" height="59" loading="lazy"><figcaption>Hoeffding’s Inequality for the mean.</figcaption></figure>
+<p>where</p>
+<figure><img src="img/1-BWaUpzJ4vUG5uPS1uM6-2Q.webp" alt="" width="246" height="114" loading="lazy"></figure>
+<h2>Applications</h2>
+<p>Let us see the inequalities in action now. First, we will talk about a very basic coin example. Then we will go to the second very important example of estimating shares, which we will need to understand why Hoeffding Trees work.</p>
+<h3>Back to the Coin Example (Sum)</h3>
+<p>Let’s say that we want to compute the probability of getting less than or equal to 450 or greater than or equal to 550 heads. Since 𝔼(<em>X</em>) = 500, we can set <em>t</em>=50 and end up with</p>
+<figure><img src="img/1-pc3wQyeD6wD28VhOg4esBA.webp" alt="" width="1214" height="66" loading="lazy"></figure>
+<p>This means that the probability of deviating less than 50 from the expected value is very high. The number of heads is extremely concentrated at around 500.</p>
+<h3>Estimating Shares (Mean)</h3>
+<p>Assume that there is a large pool of <em>N</em> balls, an unknown share <em>p</em> of them being white and the rest being black. A natural question might be: How large is the share <em>p</em> of white balls? If the pool size <em>N</em> is large enough (think of several billion), picking up every ball and checking it is not an option.</p>
+<p>Of course, the natural thing to do is to uniformly sample a few — let’s say <em>n — </em>balls with replacement and check them. If <em>w </em>of them are white, we would like to conclude that <em>p</em>≈<em>w/n</em>. But how large should our subsample be? What is a good size for <em>n</em>? Is 10 ok? 100? 1000?</p>
+<p>Well, it depends on <strong>how much deviation from <em>p</em></strong> you are fine with and <strong>how much confidence</strong> you need to be within this deviation. You can set two parameters:</p>
+<ul><li>an upper bound for the error on <em>p, </em>let’s call it <em>t </em>again</li><li>a lower bound for the probability of being within the interval centered around <em>p </em>with length 2<em>t, </em>let’s call it 1-<em>ɛ </em>for a small<em> ɛ&gt;0</em>.</li></ul>
+<blockquote>This means that t and ɛ are fixed, and we want to find a number n of examples, such that with probability at least 1-ɛ the fraction w/n does not differ from p by more than t.</blockquote>
+<p>We shall formalize this now. Let us define <em>n</em> random variables <em>X₁, …, Xₙ </em>with</p>
+<figure><img src="img/1-KvY7-D4QDti5qpt6LrhBYA.webp" alt="" width="501" height="125" loading="lazy"></figure>
+<p>Since we randomly draw balls with replacement, the probability of <em>Xᵢ </em>being 1 is exactly <em>p</em>, the unknown share. This is also exactly the expected value of <em>Xᵢ.</em></p>
+<figure><img src="img/1--_hDueEXotrfHeqoFfBmXA.webp" alt="" width="424" height="43" loading="lazy"></figure>
+<p>Let <em>X̅=w/n </em>be the mean of these Bernoulli variables again. Then we also have</p>
+<figure><img src="img/1-471RTqjzk0ceRsMQkR9a4Q.webp" alt="" width="758" height="125" loading="lazy"></figure>
+<p>and Hoeffding’s Inequality gives us</p>
+<figure><img src="img/1-HpKh6Ht35Z9lybh3urNsHA.webp" alt="" width="939" height="59" loading="lazy"></figure>
+<p>Now we want the right-hand side to be larger than 1-<em>ɛ, </em>which gives us a lower bound on <em>X̅=w/n </em>deviating from<em> p</em> by not more than <em>t</em> with a probability of at least<em> </em>1-<em>ɛ. </em>Thus, we have to solve the inequality</p>
+<figure><img src="img/1-rXYMZMFEyA0ib-PWS5BhZQ.webp" alt="" width="617" height="50" loading="lazy"></figure>
+<p>for <em>n</em>. Using some elementary operations, we get</p>
+<figure><img src="img/1-9NCYg_n6Guki_Xj0TkLmZw.webp" alt="" width="191" height="95" loading="lazy"></figure>
+<p>If we tolerate an absolute error of at most 1% from <em>p</em> with a probability of at least 99%, we have to set <em>t</em>=0.01 and <em>ɛ=</em>0.01, giving us a required subsample size of at least</p>
+<figure><img src="img/1-lgLxYLJOCPy1C2dJTblFGQ.webp" alt="" width="312" height="96" loading="lazy"></figure>
+<p>Let’s try it out in Python. We consider a pool of 30,000,000 balls, 10,000,000 of them being white (labeled 1) and 20,000,000 being black (labeled 0). So the real share of white balls is 0.3333… which we pretend we don’t know.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+np.random.seed(<span class="hljs-number">0</span>)
+<span class="hljs-comment"># Create a pool with 30 million entries, 10 million being a one (white ball) and 20 million being a zero (black ball).</span>
+<span class="hljs-comment"># This means that we have a share of 1/3=0.3333... white balls. </span>
+pool = <span class="hljs-number">200000000</span> * [<span class="hljs-number">0</span>] + <span class="hljs-number">100000000</span> * [<span class="hljs-number">1</span>]
+<span class="hljs-comment"># Set Hoeffding parameters.</span>
+t = <span class="hljs-number">0.01</span>
+eps = <span class="hljs-number">0.01</span>
+hoeffding_amount = <span class="hljs-built_in">int</span>(np.ceil(np.log(<span class="hljs-number">2</span> / eps) / (<span class="hljs-number">2</span> * t ** <span class="hljs-number">2</span>)))
+subsample = np.random.choice(pool, size=hoeffding_amount, replace=<span class="hljs-literal">True</span>)
+<span class="hljs-built_in">print</span>(subsample.mean())
+<span class="hljs-comment"># Result: 0.32975992752529065</span></code></pre></div>
+<p>Looks good! The error is only about 0.0035 &lt; 0.01 = <em>t</em>. But the probability for this to happen was at least 99% anyway, so why are we even celebrating? ;)</p>
+<blockquote>Note that instead of sampling, saving, and then taking the mean of the 26,492 samples, we can merely sample, increase a counter whenever we have drawn a white ball (a one) and then forget about the sample again. This way we only have to keep track of the counter and the total number of balls we looked at, making this a <strong>very memory-efficient memory</strong> algorithm (logarithmic in our subsample size <em>n</em>).</blockquote>
+<p>In total, we can say that a subsample of size around 26,500 is enough for determining the share of white balls with high confidence.</p>
+<h2>Going back to Machine Learning</h2>
+<p>In the last example, we have seen how to compute the share of white balls in a gigantic pool of black and white balls without checking the entire pool and without a large error with good probability.</p>
+<p>We will use this knowledge to train a Decision Tree without the need of having a large amount of training data available in memory, the problem we wanted to solve in the first place.</p>
+<p>But first, we have to repeat how a Decision Tree is built the usual way.</p>
+<h3>Building a Decision Tree the conventional Way</h3>
+<p>I will not go into much detail here about how the (better to say: any) Decision Tree algorithm works. There are many great videos and articles about that on the web and here on Medium.</p>
+<p>But if the complete training dataset fits into our memory, usually this is what happens in the first step in the algorithm:</p>
+<p>We calculate a measure of impurity <em>I₁</em> of the labels of the complete dataset, e.g. the <a href="https://en.wikipedia.org/wiki/Entropy_%28information_theory%29" rel="noopener">Shannon Entropy</a> for classification tasks, which we will also use now.</p>
+<figure><img src="img/1-2gGIXkPwoUGwPGYlBxrT7w.webp" alt="The formula of the Shannon Entropy. p is the share of samples labeled 1. If p is 0 or 1, meaning that the samples all have the same label , the impurity is 0. The entropy function (=impurity) takes its maximum when exactly half of the samples are labeled 1 and the other half labeled 0, which corresponds to p=0.5. As you can see, the formula is symmetric, i.e. I(p)=I(1-p), which means that we can also consider the share of black balls instead of white balls." width="744" height="100" loading="lazy"><figcaption>The formula of the Shannon Entropy. p is the share of samples labeled 1. If p is 0 or 1, <strong>meaning that the samples all have the same label</strong>, the impurity is 0. The entropy function (=impurity) takes its maximum when exactly half of the samples are labeled 1 and the other half labeled 0, which corresponds to p=0.5. As you can see, the formula is symmetric, i.e. I(p)=I(1-p), which means that we can also consider the share of black balls instead of white balls.</figcaption></figure>
+<figure><img src="img/1-K_NoYZ9QAE5ChBcfjNv4wA.webp" alt="" width="390" height="285" loading="lazy"></figure>
+<p>Then we take a feature <em>f</em> and a cut point <em>c. </em>Using these, we partition the complete dataset into two disjoint subsets:</p>
+<ul><li>One with all the samples where feature <em>f</em> has values smaller (or equal) than <em>c.</em></li><li>The other one with all the samples where feature <em>f</em> has values strictly greater than <em>c.</em></li></ul>
+<p>The impurity of these two sets is measured again and combined into a weighted average, giving a single impurity measure <em>I₂</em> for both sets. Then the <em>Information Gain </em>is calculated as <em>G </em>= <em>I₁ — I₂.</em></p>
+<p>Consider the following example of one split:</p>
+<figure><img src="img/1-TvZswZEIR19qeWBQwXQS5Q.webp" alt="In this small example, we start with five samples with three features each. We start by measuring the impurity, namely I₁ . Then we choose Feature 3 and a cut point of 4 to split the node. Doing this, the original five samples are distributed in the two children nodes. We measure the impurities of both nodes and combine them into a single number I₂. The Information Gain is then computed." width="968" height="798" loading="lazy"><figcaption>In this small example, we start with five samples with three features each. We start by measuring the impurity, namely <em>I₁</em>. Then we choose Feature 3 and a cut point of 4 to split the node. Doing this, the original five samples are distributed in the two children nodes. We measure the impurities of both nodes and combine them into a single number <em>I₂. The Information Gain is then computed.</em></figcaption></figure>
+<p><em>This is done for all features and all possible cut points and the one with the largest Information Gain G is chosen as the first split in the tree. We repeat this recursively for all leaves in the tree now until some stopping criterion is met (the impurity of a node is smaller than a threshold, the tree has reached a maximum depth, there are too few samples in a node, …).</em></p>
+<h3>Removing the Memory Requirement</h3>
+<p>Now, we have to simulate the behavior using fewer samples. As we have seen for the normal Decision Tree:</p>
+<blockquote>Only the share p of samples with label 1 matter to compute the impurity!</blockquote>
+<p>Fortunately, we can approximate this share <em>p</em> and <strong>hence the impurity</strong> using a subsample of the original training set, as discussed in the section about Hoeffding’s Inequality. Labels with label 1 are the white balls, and samples with label 0 are the black balls, in the language of the ball example.</p>
+<p>Considering a single split, we can approximate <em>I₁ </em>using only about 26,500 samples. However, for estimating <em>I₂</em>, we need <strong>26,500 in each child node</strong>. If we are lucky and the samples get split evenly into the two nodes, 2*26,500=53,000 samples are enough to start with. Otherwise, we might need more, but as long as we need less than several million samples, we’re better off than before. And even if we need a million: since we can stream them into the tree and keep track of some counters, we will not run into memory issues.</p>
+<p>This way we can safely train our model, even on every tweet made on Twitter. Happy large-scale training!</p>
+<p>If you want to know how this is done in detail, please read the paper [1]. The authors describe their algorithm in pseudo-code with all the counters necessary and they also give proof of how much the Hoeffding Tree is built via streaming the data, and the corresponding normal Decision Tree will deviate.</p>
+<h2>Conclusion</h2>
+<p>We have seen that training Decision Trees on extremely large training sets is infeasible. Overcoming this problem has taken subsampling the right amount of training samples and building the tree with incomplete, yet quite accurate information. This subsampling is justified by Hoeffding’s Inequality, giving these special Decision Trees also their names: Hoeffding Trees.</p>
+<p>Moreover, we <strong>do not even have to store the subsamples</strong>, we just have to keep track of how many samples with label one (white balls) we have seen while scanning the training data, which is an easy and effective way to reduce memory complexity even further.</p>
+<p>We have only seen vanilla Hoeffding Trees for classification tasks in this article. There also exist algorithms for Regression and even methods to counter the so-called <em>concept shift,</em> i.e. when the training distribution changes over time<em>.</em></p>
+<p>Luckily, these algorithms are all implemented by the developers of <a href="https://scikit-multiflow.github.io/scikit-multiflow/index.html" rel="noopener">scikit-multiflow</a> for Python! Let us do a quick test.</p>
+<h2>Playing around</h2>
+<p>First, do a fast</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>pip install scikit-multiflow</code></pre></div>
+<p>and then let us compare fitting a Hoeffding Tree on the complete training set (=enough RAM available) vs. passing in each sample one by one. More elaborate tests like this can also be found in [1].</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.datasets <span class="hljs-keyword">import</span> make_classification
+<span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> train_test_split
+<span class="hljs-keyword">from</span> skmultiflow.trees <span class="hljs-keyword">import</span> HoeffdingTree
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+res = []
+<span class="hljs-comment"># Create a dataset.</span>
+X, y = make_classification(<span class="hljs-number">10000</span>, random_state=<span class="hljs-number">123</span>)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=<span class="hljs-number">0.2</span>, random_state=<span class="hljs-number">123</span>)
+<span class="hljs-comment"># Define a tree for fitting the complete dataset and one for streaming.</span>
+ht_complete = HoeffdingTree()
+ht_partial = HoeffdingTree()
+<span class="hljs-comment"># Fit the complete dataset.</span>
+ht_complete.fit(X_train, y_train)
+ht_complete_score = ht_complete.score(X_test, y_test)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;Score when fitting at once: {ht_complete_score}&#x27;</span>)
+<span class="hljs-comment"># Streaming samples one after another.</span>
+timer = <span class="hljs-literal">False</span>
+j = <span class="hljs-number">0</span>
+<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(X_train)):
+    ht_partial.partial_fit(X_train[i].reshape(<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>), np.array([y_train[i]]))
+    res.append(ht_partial.score(X_test, y_test))
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;Score when streaming after {i} samples: {res[-1]}&#x27;</span>)
+    <span class="hljs-keyword">if</span> res[-<span class="hljs-number">1</span>] &gt;= ht_complete_score - <span class="hljs-number">0.01</span>:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;(Almost) full score reached! Continue for another {20 - j} samples.&#x27;</span>)
+        timer = <span class="hljs-literal">True</span>
+    <span class="hljs-keyword">if</span> timer:
+        j += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> j == <span class="hljs-number">20</span>:
+            <span class="hljs-keyword">break</span>
+<span class="hljs-comment"># Plot the scores after each sample.</span>
+plt.figure(figsize=(<span class="hljs-number">12</span>, <span class="hljs-number">6</span>))
+plt.plot([<span class="hljs-number">0</span>, i], [ht_complete_score, ht_complete_score], <span class="hljs-string">&#x27;--&#x27;</span>, label=<span class="hljs-string">&#x27;Hoeffding Tree built at once&#x27;</span>)
+plt.plot(res, label=<span class="hljs-string">&#x27;Incrementally built Hoeffding Tree&#x27;</span>)
+plt.xlabel(<span class="hljs-string">&#x27;Number of Samples&#x27;</span>, fontsize=<span class="hljs-number">15</span>)
+plt.ylabel(<span class="hljs-string">&#x27;Accuracy&#x27;</span>, fontsize=<span class="hljs-number">15</span>)
+plt.title(<span class="hljs-string">&#x27;Fitting a Hoeffding Tree at once (enough Memory available) vs fitting it via Streaming&#x27;</span>, fontsize=<span class="hljs-number">20</span>)
+plt.legend()</code></pre></div>
+<p>The resulting graphic might look like this:</p>
+<figure><img src="img/1-t59dxwe1XueNSsuphy6OqQ.webp" alt="We can see that building a Hoeffding Tree H directly yields an accuracy of about 91% (on a test set). If we build another Hoeffding Tree by feeding in each sample one after another, we can see that the performance approaches the performance of H. After about 50 samples, our streaming Hoeffding Tree has an accuracy of about 88% already. If we pass in more samples, 91% is reached at some point (for me it was after about 4000 samples out of the 8000 training samples)." width="733" height="394" loading="lazy"><figcaption>We can see that building a Hoeffding Tree H directly yields an accuracy of about 91% (on a test set). If we build another Hoeffding Tree by feeding in each sample one after another, we can see that the performance approaches the performance of H. After about 50 samples, our streaming Hoeffding Tree has an accuracy of about 88% already. If we pass in more samples, 91% is reached at some point (for me it was after about 4000 samples out of the 8000 training samples).</figcaption></figure>
+<h2>References</h2>
+<p>[1] P. Domingos and G. Hulten, <a href="https://homes.cs.washington.edu/~pedrod/papers/kdd00.pdf" rel="noopener">Mining High-Speed Data Streams</a> (2000), Proceedings of the Sixth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</p>
+<p>[2] W. Hoeffding, <a href="http://repository.lib.ncsu.edu/bitstream/1840.4/2170/1/ISMS_1962_326.pdf" rel="noopener">Probability inequalities for sums of bounded random variables</a> (1962), Journal of the American Statistical Association. 58 (301)</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/introducing-hoeffdings-inequality-for-creating-storage-less-decision-trees-b5135e65e51e">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

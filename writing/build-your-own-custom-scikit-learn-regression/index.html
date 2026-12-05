@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build your own custom scikit-learn Regression – Robert Kübler</title>
+  <meta name="description" content="Write a regressor and benefit from all the awesome tools of the scikit-learn ecosystem, such as pipelines, grid search, …" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/build-your-own-custom-scikit-learn-regression-5d0d718f289" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Build your own custom scikit-learn Regression" />
+  <meta property="og:description" content="Write a regressor and benefit from all the awesome tools of the scikit-learn ecosystem, such as pipelines, grid search, …" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/build-your-own-custom-scikit-learn-regression/" />
+  <meta property="article:published_time" content="2020-11-27" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Build your own custom scikit-learn Regression</h1>
+      <p class="lead">Write a regressor and benefit from all the awesome tools of the scikit-learn ecosystem, such as pipelines, grid search, …</p>
+      <p class="meta"><time datetime="2020-11-27">November 27, 2020</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Scikit Learn</span><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Hands On Tutorials</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-4rppiOjmyDLaE-sI.webp" alt="Photo by Osman Rana on Unsplash" width="5602" height="3735" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@osmanrana?utm_source=medium&amp;utm_medium=referral" rel="noopener">Osman Rana</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>If</span> Python is your programming language of choice for Data Science and Machine Learning, you have probably used the awesome <a href="https://scikit-learn.org/stable/index.html" rel="noopener"><strong>scikit-learn</strong></a> library already. I’m a big fan of this project myself due to its consistent API: You define some object such as a regressor, you fit, you predict, done. It cannot get much easier than this.</p>
+<p>While scikit-learn covers you by providing you with a whole range of useful algorithms out-of-the-box, at some point this selection will not be enough for you anymore. You might want to define your own transformers, regressors, and classifiers, and you want it to work together with scikit-learn pipelines and hyper-parameter optimizations such as grid search. You want it all. And if you are at this point in your career, this article is for you.</p>
+<p><strong><em>SPOILER: Get the complete code </em></strong><a href="https://github.com/Garve/TDS/blob/main/TDS%20-%20Own%20Regressors.ipynb" rel="noopener"><strong><em>here</em></strong></a><strong><em>.</em></strong></p>
+<h2>Own Regressor Examples</h2>
+<p>Let us now see how to implement our own regressors that work perfectly as a small gear in the large scikit-learn clockwork. We first start with something simple and turn to more sophisticated things later on.</p>
+<h3>Mean Regression</h3>
+<p>Let us implement the easiest regressor available, just to get started quickly and without getting lost in theoretical details. I call this the <em>Mean Regressor</em>, which discards all input features (which I call <em>X</em>) and only outputs the mean of the labels (which I call <em>y</em>). That’s the whole theory.</p>
+<p>The learning merely consists of computing the mean of <em>y</em> and storing the result inside of the model, the same way the coefficients in a Linear Regression are stored within the model. The most basic scikit-learn-conform implementation can look like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">from</span> sklearn.base <span class="hljs-keyword">import</span> BaseEstimator, RegressorMixin
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">MeanRegressor</span>(BaseEstimator, RegressorMixin):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">fit</span>(<span class="hljs-params">self, X, y</span>):
+        self.mean_ = y.mean()
+        <span class="hljs-keyword">return</span> self
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title">predict</span>(<span class="hljs-params">self, X</span>):
+        <span class="hljs-keyword">return</span> np.array(X.shape[<span class="hljs-number">0</span>]*[self.mean_])</code></pre></div>
+<p>Done. If you input <em>n</em> samples now, the output will be <em>n</em> times the same number, as it is supposed to be. Just try it out via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.datasets <span class="hljs-keyword">import</span> load_boston
+
+X, y = load_boston(return_X_y=<span class="hljs-literal">True</span>)
+
+l = MeanRegressor()
+l.fit(X, y)</code></pre></div>
+<p>followed by a</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>l.predict(X)</code></pre></div>
+<p>Which outputs 22.53280632 exactly 506 times, the size of the dataset. Do you know what’s cool? You can even use the <code>score</code>method, although you did not even define it anyway! It is done implicitly since you are using the classes <code>BaseEstimator</code> which is the base of all of your own regressors, classifiers, and transformers, as well as <code>RegressorMixin</code> (this one actually adds the <code>score</code> method!).</p>
+<p>The <code>score</code> method computed the <em>r</em>² score by default, and if you know a bit about it, you won’t be surprised by the following observation:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(l.score(X, y))
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># 0.0</span></code></pre></div>
+<h3>Constant Regression</h3>
+<p>Let us generalize our model slightly. Instead of always computing the mean, we want to add the possibility to add a parameter <em>c</em> during the model instantiation. The model will then output only <em>c</em>. If we don’t provide a parameter, the model should fall back on being the <code>MeanRegressor</code> .</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">ConstantRegressor</span>(BaseEstimator, RegressorMixin):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, c=<span class="hljs-literal">None</span></span>):
+        self.c = c
+        
+    <span class="hljs-keyword">def</span> <span class="hljs-title">fit</span>(<span class="hljs-params">self, X, y</span>):
+        <span class="hljs-keyword">if</span> self.c <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            self.const_ = y.mean()
+        <span class="hljs-keyword">else</span>:
+            self.const_ = self.c
+        <span class="hljs-keyword">return</span> self
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title">predict</span>(<span class="hljs-params">self, X</span>):
+        <span class="hljs-keyword">return</span> np.array(X.shape[<span class="hljs-number">0</span>]*[self.const_])</code></pre></div>
+<p>We just created a model with a hyperparameter! We can use it via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>X, y = load_boston(return_X_y=<span class="hljs-literal">True</span>)
+
+l = ConstantRegressor(<span class="hljs-number">10.</span>)
+
+l.fit(X, y)
+l.predict(X)</code></pre></div>
+<p>Again, check that the model really outputs the parameter <em>c </em>that you provide, and also that the <code>score</code> method works. In this case, if <em>c </em>is not<em> None </em>and also not the mean, the <em>r</em>² score is negative.</p>
+<p><strong>Quick excursion:</strong> The <em>r</em>² score is just designed that way. A model outputting the mean of the labels for any input feature always has an <em>r</em>² score of 0. A perfect model that hits all of the labels exactly has an <em>r</em>² score of 1. Usually, you land somewhere in between. And if you have a horrible model, which we just created, you can even get a negative <em>r</em>² score.</p>
+<p>Anyway, we have only seen basic functionality so far. Let us try a <code>GridSearch</code> now since our model has a hyperparameter.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> GridSearchCV
+
+grid = GridSearchCV(
+    estimator=ConstantRegressor(),
+    param_grid={
+        <span class="hljs-string">&#x27;c&#x27;</span>: np.linspace(<span class="hljs-number">0</span>, <span class="hljs-number">50</span>, <span class="hljs-number">100</span>)
+    },
+)
+
+grid.fit(X, y)</code></pre></div>
+<p>It works! You can check the best <em>c</em> according to the standard 5-fold cross-validation via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>grid.best_params_</code></pre></div>
+<p>Perfect!</p>
+<p>Now, before we continue with a more interesting model, let’s polish our code to make it truly scikit-learn-conform. I skipped just a bit of boiler-plate code which does some basic checks and input validations but is not needed for our model to run. The full and proper scikit-learn regressor should look like this (I highlighted the added lines)</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">from</span> sklearn.base <span class="hljs-keyword">import</span> BaseEstimator, RegressorMixin
+<span class="hljs-keyword">from</span> sklearn.utils.validation <span class="hljs-keyword">import</span> check_X_y, check_array, check_is_fitted
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">ConstantRegressor</span>(BaseEstimator, RegressorMixin):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, c=<span class="hljs-literal">None</span></span>):
+        self.c = c
+        
+    <span class="hljs-keyword">def</span> <span class="hljs-title">fit</span>(<span class="hljs-params">self, X, y</span>):
+        X, y = check_X_y(X, y)
+        
+        <span class="hljs-keyword">if</span> self.c <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            self.const_ = y.mean()
+        <span class="hljs-keyword">else</span>:
+            self.const_ = self.c
+        <span class="hljs-keyword">return</span> self
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title">predict</span>(<span class="hljs-params">self, X</span>):
+        check_is_fitted(self)
+        X = check_array(X)
+        
+        <span class="hljs-keyword">return</span> np.array(X.shape[<span class="hljs-number">0</span>]*[self.const_])</code></pre></div>
+<p>Not as bad as you expected, right? Basically, we have added the following (taken from their respective docstrings):</p>
+<blockquote><code>check_X_y</code> checks X and y for consistent length, enforces X to be 2D and y 1D. By default, X is checked to be non-empty and containing only finite values.<br/>Standard input checks are also applied to y, such as checking that y<br/>does not have np.nan or np.inf targets. […]</blockquote>
+<blockquote><code>check_array</code> does input validation on an array, list, sparse matrix or similar. By default, the input is checked to be a non-empty 2D array containing<br/>only finite values. If the dtype of the array is object, attempt<br/>converting to float, raising on failure.</blockquote>
+<blockquote><code>check_is_fitted</code> checks if the estimator is fitted by verifying the presence of<br/>fitted attributes (<strong>ending with a trailing underscore</strong>) and otherwise<br/>raises a NotFittedError with the given message. […] <strong>(that’s why we called our internal variable self.const_ and not only self.const!)</strong></blockquote>
+<p>With this knowledge, we can create a useful regressor now.</p>
+<h3>Least Absolute Deviation Regression</h3>
+<p>Something that I still miss in scikit-learn is the <a href="https://en.wikipedia.org/wiki/Least_absolute_deviations" rel="noopener">Least Absolute Deviation Regression</a>. Simply speaking, it is just a Linear Regression, but instead of minimizing the mean squared error (MSE), we minimize the mean absolute error (MAE).</p>
+<figure><img src="img/1-JopXp2g87AB11NjdpslZPQ.webp" alt="Here, y is the actual target and ŷ is the model outcome. n is the number of samples." width="2242" height="229" loading="lazy"><figcaption>Here, y<code> is the actual target and </code>ŷ<code> is the model outcome. n is the number of samples.</code></figcaption></figure>
+<p>This is useful because the MSE loss punishes high deviations from the true target, which means that outliers can influence the predictions a lot. The MAE loss, however, does not have this property which makes it a good tool to create more robust linear models.</p>
+<p>There are at least two ways to implement it:</p>
+<ul><li>via Gradient Descent</li><li>using <a href="https://www.scipy.org/" rel="noopener">scipy.optimize</a> (great numerical calculation library)</li><li>…</li></ul>
+<p>While I encourage you to compute the gradients of the loss function yourself and implement a simple Gradient Descent in your fit method, we will go for the other option. Our model will essentially be a wrapper around the <a href="https://www.scipy.org/" rel="noopener">scipy</a> package that lets us minimize functions. Let’s dive right into the code.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">from</span> scipy.optimize <span class="hljs-keyword">import</span> minimize
+<span class="hljs-keyword">from</span> sklearn.base <span class="hljs-keyword">import</span> BaseEstimator, RegressorMixin
+<span class="hljs-keyword">from</span> sklearn.utils.validation <span class="hljs-keyword">import</span> check_X_y, check_array, check_is_fitted
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">LADRegression</span>(BaseEstimator, RegressorMixin):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">fit</span>(<span class="hljs-params">self, X, y</span>):
+        X, y = check_X_y(X, y)
+        
+        d = X.shape[<span class="hljs-number">1</span>]
+        mae_loss = <span class="hljs-keyword">lambda</span> coefs: np.mean(np.<span class="hljs-built_in">abs</span>(y - X@coefs[:-<span class="hljs-number">1</span>] - coefs[-<span class="hljs-number">1</span>]))
+        *self.coef_, self.intercept_ = minimize(mae_loss, x0=np.array((d+<span class="hljs-number">1</span>)*[<span class="hljs-number">0.</span>])).x <span class="hljs-comment"># the heavy lifting</span>
+        
+        <span class="hljs-keyword">return</span> self
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title">predict</span>(<span class="hljs-params">self, X</span>):
+        check_is_fitted(self)
+        X = check_array(X)
+        
+        <span class="hljs-keyword">return</span> X@self.coef_ + self.intercept_</code></pre></div>
+<p>Let us do a small check if this implementation does the trick. What I usually do is create a small 1- or 2-dimensional dataset that I am able to plot.</p>
+<figure><img src="img/1-KNlSUwaLP3BNjEbss8LwSw.webp" alt="Here, we can see that the LAD Regression (red) yields a better fit since outliers do not affect the prediction as much as a normal Linear Regression (green). The Linear Regression gets pulled upwards by the three outliers at the top." width="1319" height="658" loading="lazy"><figcaption>Here, we can see that the LAD Regression (red) yields a better fit since outliers do not affect the prediction as much as a normal Linear Regression (green). The Linear Regression gets pulled upwards by the three outliers at the top.</figcaption></figure>
+<p>Looks good! Just as expected.</p>
+<p>We have created a regressor that optimizes a different loss function. Feel free to create even more regressors that suit your needs! For example, if you are in a setting where overestimation is 100 times worse than an underestimation, create a loss function that punishes overestimation much more, such as</p>
+<figure><img src="img/1-tpf-tGRC6CW8T6MeFu-LSA.webp" alt="" width="2163" height="250" loading="lazy"></figure>
+<p>and plug it in. Do you want to optimize for <a href="https://en.wikipedia.org/wiki/Mean_absolute_percentage_error" rel="noopener">MAPE</a>? Use</p>
+<figure><img src="img/1-pHavAhYph-CLoEaiRwa4nA.webp" alt="" width="1074" height="229" loading="lazy"></figure>
+<p>The possibilities are endless.</p>
+<h2>Outlook</h2>
+<p>The journey does not stop here. Of course, you can also build classifiers in the same fashion. Just use the <code>ClassifierMixin</code> . Or build a transformer (no, not Optimus Prime) such as <a href="https://en.wikipedia.org/wiki/Principal_component_analysis" rel="noopener">PCA</a> yourself using the <code>TransformerMixin</code> . You have all the tools you need, now. Good luck!</p>
+<h2>Conclusion</h2>
+<p>In this article, we have seen how to build our own scikit-learn regressors. Whenever you cannot find a particular regressor for your special problem, you can just build your own one and benefit from the rest of scikit-learn, such as pipelines and grid searches. The same goes for classification, transformations, clustering, <a href="https://scikit-learn.org/stable/modules/classes.html#module-sklearn.base" rel="noopener">and more</a>.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/build-your-own-custom-scikit-learn-regression-5d0d718f289">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

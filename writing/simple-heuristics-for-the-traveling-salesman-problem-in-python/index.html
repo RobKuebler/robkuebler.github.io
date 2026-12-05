@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Heuristics for the Traveling Salesman Problem in Python – Robert Kübler</title>
+  <meta name="description" content="Plan your next road trip with style!" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/simple-heuristics-for-the-traveling-salesman-problem-in-python-995d491c5521" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Simple Heuristics for the Traveling Salesman Problem in Python" />
+  <meta property="og:description" content="Plan your next road trip with style!" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/simple-heuristics-for-the-traveling-salesman-problem-in-python/" />
+  <meta property="article:published_time" content="2023-10-30" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Simple Heuristics for the Traveling Salesman Problem in Python</h1>
+      <p class="lead">Plan your next road trip with style!</p>
+      <p class="meta"><time datetime="2023-10-30">October 30, 2023</time> · 7 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Traveling Salesman</span><span class="tag tag--on-brand">Algorithms</span><span class="tag tag--on-brand">Heuristics</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-qCy1DjsLqQ9cKFjm.webp" alt="Photo by Dino Reichmuth on Unsplash" width="7952" height="5622" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@dinoreichmuth?utm_source=medium&amp;utm_medium=referral" rel="noopener">Dino Reichmuth</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>Motivation</h2>
+<p>The Traveling Salesman Problem (TSP) is a true classic among the exercises that computer science students have to analyze. The beauty of this problem is that it is quite tangible. If you have never heard of it, here is the intuition:</p>
+<p>Imagine you want to plan a road trip. You start in the airport of your destination country, then you want to visit a bunch of different locations. In the end, you have to return to the airport again, unfortunately. Since you don’t want to waste your time on the road itself, you have to optimize your route. It should be as short as possible, and you also don’t want to see the same place twice, apart from your starting point.</p>
+<p>And that, my friend, is the essence of the Traveling Salesman Problem.</p>
+<figure><img src="img/1-O43V5eXsApqI21OKkJeCrA.webp" alt="Some roadtrip tour in the US. Image by the author." width="1168" height="541" loading="lazy"><figcaption>Some roadtrip tour in the US. Image by the author.</figcaption></figure>
+<p>In this article, I will show you how to solve this problem using heuristics and simple Python code. Your key takeaway will be that coming up with a working solution even to very difficult problems does not have to be hard. Often it is good enough, and if not, you can still use your brain or the brains of others to improve your initial solution.</p>
+<h3>Some facts</h3>
+<p>Before we solve it ourselves, I want to stress that this problem is <em>NP-complete</em>, which means that there is <em>probably </em>no algorithm that solves this problem exactly in polynomial time.</p>
+<p>The easiest algorithm to solve it is brute force, i.e. try out all possible tours. How many are there? Let’s assume that you have <em>n</em> cities 1 to <em>n</em>. You can start in one of the <em>n</em> cities. Then you can go to one of the remaining <em>n</em>-1 cities. Then to the remaining <em>n</em>-2 cities, and so on. You end up with <em>n</em>! = <em>n </em>· (<em>n</em>-1) · (<em>n</em>-2) · … · 1 possibilities. Which is maybe manageable only for small values of <em>n</em>, say 20.</p>
+<p>There are also other, smarter exact algorithms such as the <a href="https://en.wikipedia.org/wiki/Held%E2%80%93Karp_algorithm" rel="noopener">Held-Karp algorithm</a> which provably finds the shortest tour in time <em>O</em>(<em>n</em>²·2<em>ⁿ</em>). This is much faster than brute force, even if the run time complexity is still horrible. The disadvantage of this algorithm is that the memory requirement is also exponential, which makes it hard to apply, even for medium-sized problems.</p>
+<p><strong>Note:</strong> There is no (classical) algorithm substantially faster than the Held-Karp algorithm. People are not even sure if you can solve it in time <em>O</em>(1.9999<em>ⁿ</em>)<em>.</em></p>
+<h2>Constructive Heuristics</h2>
+<p>So, we established that the problem seems quite hard to solve, at least if you want an exact solution. What we can do instead is settle with a <strong>non-optimal</strong> solution, as long as we don’t have to wait for it for too long. Of course, the result should not be too bad as well.</p>
+<p>Now is the time to get creative. If you have a map in front of you, with cities that you want to visit. How would you find a short route to visit them all, also assuming that you have to go all the way back to your starting place?</p>
+<figure><img src="img/1-bKsvvHZz_ganEk9pAFln7Q.webp" alt="The cities you want to visit. Image by the author." width="576" height="408" loading="lazy"><figcaption>The cities you want to visit. Image by the author.</figcaption></figure>
+<p>I created this data using the following code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+
+plt.style.use(<span class="hljs-string">&quot;fivethirtyeight&quot;</span>)
+random.seed(<span class="hljs-number">123</span>)
+
+cities = [(random.random(), random.random()) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">30</span>)]
+
+plt.scatter(
+    [city[<span class="hljs-number">0</span>] <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> cities],
+    [city[<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> cities],
+)
+plt.axis(<span class="hljs-string">&quot;off&quot;</span>)</code></pre></div>
+<h3>Nearest city heuristic</h3>
+<p>The most straightforward solution is to start somewhere, and then always move to the city closest to where you are now.</p>
+<figure><img src="img/1-5O_0y-3B7n_1eEI833H8MA.webp" alt="How the nearest city heuristic algorithm builds its tour. Image by the author." width="640" height="480" loading="lazy"><figcaption>How the nearest city heuristic algorithm builds its tour. Image by the author.</figcaption></figure>
+<p>You repeat this until you visit all the cities, and then you go back to the start.</p>
+<p>Since you need the distances between the cities to do this comfortably, let us pre-compute them.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> math
+
+distance_matrix = [
+    [math.sqrt((start_city[<span class="hljs-number">0</span>] - end_city[<span class="hljs-number">0</span>]) ** <span class="hljs-number">2</span> + (start_city[<span class="hljs-number">1</span>] - end_city[<span class="hljs-number">1</span>]) ** <span class="hljs-number">2</span>) <span class="hljs-keyword">for</span> end_city <span class="hljs-keyword">in</span> cities]
+    <span class="hljs-keyword">for</span> start_city <span class="hljs-keyword">in</span> cities
+]</code></pre></div>
+<p>Then you can take this intuition and turn it into the following, quite verbose code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">nearest_city_verbose</span>(<span class="hljs-params">distance_matrix, start</span>):
+    tour = [start]
+    total_length = <span class="hljs-number">0</span>
+    unvisited_cities = <span class="hljs-built_in">set</span>(<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(distance_matrix))) - {start}
+
+    <span class="hljs-keyword">while</span> unvisited_cities:
+        min_distance = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)  <span class="hljs-comment"># gets overwritten immediately</span>
+        closest_city = -<span class="hljs-number">1</span>  <span class="hljs-comment"># gets overwritten immediately</span>
+        <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> unvisited_cities:
+            distance = distance_matrix[tour[-<span class="hljs-number">1</span>]][city]  <span class="hljs-comment"># distance between last inserted city and new city</span>
+            <span class="hljs-keyword">if</span> distance &lt; min_distance:
+                min_distance = distance
+                closest_city = city
+
+        tour.append(closest_city)
+        total_length += min_distance
+        unvisited_cities.remove(closest_city)
+
+    <span class="hljs-keyword">return</span> {
+        <span class="hljs-string">&quot;tour&quot;</span>: tour + [start],  <span class="hljs-comment"># return to start</span>
+        <span class="hljs-string">&quot;length&quot;</span>: total_length + distance_matrix[tour[-<span class="hljs-number">1</span>]][start],  <span class="hljs-comment"># and don&#x27;t forget to add the length as well</span>
+    }</code></pre></div>
+<p>If you find this too lengthy, you can also use Python’s handy <code>min</code> function that can replace the inner loop.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">nearest_city</span>(<span class="hljs-params">distance_matrix, start</span>):
+    tour = [start]
+    total_length = <span class="hljs-number">0</span>
+    unvisited_cities = <span class="hljs-built_in">set</span>(<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(distance_matrix))) - {start}
+
+    <span class="hljs-keyword">while</span> unvisited_cities:
+        closest_city, min_distance = <span class="hljs-built_in">min</span>(
+            ((city, distance_matrix[tour[-<span class="hljs-number">1</span>]][city]) <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> unvisited_cities), key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">1</span>]
+        )
+        tour.append(closest_city)
+        total_length += min_distance
+        unvisited_cities.remove(closest_city)
+
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;tour&quot;</span>: tour + [start], <span class="hljs-string">&quot;length&quot;</span>: total_length + distance_matrix[tour[-<span class="hljs-number">1</span>]][start]}</code></pre></div>
+<p>Let us use this function to see what we get.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">plot</span>(<span class="hljs-params">result, cities</span>):
+    plt.scatter(
+        [city[<span class="hljs-number">0</span>] <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> cities],
+        [city[<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> cities],
+    )
+
+    plt.plot(
+        [cities[result[<span class="hljs-string">&quot;tour&quot;</span>][i]][<span class="hljs-number">0</span>] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(result[<span class="hljs-string">&quot;tour&quot;</span>]))],
+        [cities[result[<span class="hljs-string">&quot;tour&quot;</span>][i]][<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(result[<span class="hljs-string">&quot;tour&quot;</span>]))],
+        c=<span class="hljs-string">&quot;k&quot;</span>, linewidth=<span class="hljs-number">1</span>, zorder=-<span class="hljs-number">1</span>
+    )
+
+    plt.title(<span class="hljs-string">f&quot;Length = <span class="hljs-subst">{result[<span class="hljs-string">&#x27;length&#x27;</span>]:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+
+    plt.axis(<span class="hljs-string">&quot;off&quot;</span>)
+
+
+result = nearest_city(distance_matrix, start=<span class="hljs-number">0</span>) <span class="hljs-comment"># start with city 0</span>
+plot(result, cities)</code></pre></div>
+<figure><img src="img/1-Ja7o_nM4hTbSnQHeLkw72w.webp" alt="First solution. Image by the author." width="576" height="439" loading="lazy"><figcaption>First solution. Image by the author.</figcaption></figure>
+<p>It looks quite okay, but at least two weird things are going on.</p>
+<ol><li>This loop in the bottom right corner looks unnecessarily complicated.</li><li>This long journey that crosses two paths. It emerges because even the closest unvisited city is far away.</li></ol>
+<p>So, it does not look optimal, but I would argue that this is quite usable already.</p>
+<p><strong>Note:</strong> It might seem that the starting city does not matter since you make a round tour anyway. But it actually does! If you start with city 22, you get a shorter tour that also looks nicer visually:</p>
+<figure><img src="img/1-tpw4Ad0nAenRCrKt8vF2KQ.webp" alt="Not the picture of a bird, but a tour optimized over the starting city. Image by the author." width="576" height="439" loading="lazy"><figcaption>Not the picture of a bird, but a tour optimized over the starting city. Image by the author.</figcaption></figure>
+<p>Cool stuff! We don’t want to find the best starting city manually, so let us write a function that finds the minimum over all starting cities.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">nearest_city_with_best_start</span>(<span class="hljs-params">distance_matrix</span>): <span class="hljs-comment"># no &quot;start&quot; argument anymore</span>
+    n = <span class="hljs-built_in">len</span>(distance_matrix) <span class="hljs-comment"># number of cities</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">min</span>(
+        (nearest_city(distance_matrix, start) <span class="hljs-keyword">for</span> start <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)),
+        key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-string">&quot;length&quot;</span>]
+    )</code></pre></div>
+<p>Alright, so this is our first heuristic. Let us do another one as well that works differently, but is still easy to understand and implement.</p>
+<h3>Greedy insertion heuristic</h3>
+<p>Here, you don’t start with an empty path and make it longer with each step, but you start with a <strong>sub-tour</strong>, i.e., a tour that does not visit all cities. You want to add cities to this subtour until it contains all of the cities.</p>
+<p>Assume that you created a tour through some of the <em>n</em> cities already, let’s say <em>k</em>. What should the (<em>k</em>+1)-th city be, and where do you insert it into your yet incomplete tour? Well, one way to do it is to try all cities and all potential positions in your current incomplete tour.</p>
+<p>If your current tour is 0–4–2–3–0, for example, and you still have the cities 1 and 5 left, then create the following larger tours and pick the one that has the smallest length, i.e. one of</p>
+<p>0–<strong>1</strong>–4–2–3–0, 0–4–<strong>1</strong>–2–3–0, 0–4–2–<strong>1</strong>–3–0, 0–4–2–3–<strong>1</strong>–0</p>
+<p>0–<strong>5</strong>–4–2–3–0, 0–4–<strong>5</strong>–2–3–0, 0–4–2–<strong>5</strong>–3–0, 0–4–2–3–<strong>5</strong>–0</p>
+<p>The shortest of these is the next, extended tour. Repeat until you have a full tour.</p>
+<figure><img src="img/1-KwzSgPe-lGwtHQSt3W9sdA.webp" alt="" width="640" height="480" loading="lazy"></figure>
+<p>The code to implement this logic can be as follows:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">greedy_insert</span>(<span class="hljs-params">distance_matrix, start</span>):
+    unvisited_cities = <span class="hljs-built_in">set</span>(<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(distance_matrix))) - {start}
+    tour = [start, start]
+    total_length = <span class="hljs-number">0</span>
+
+    <span class="hljs-keyword">while</span> unvisited_cities:
+        total_length, best_i, best_city = <span class="hljs-built_in">min</span>(
+            (
+                (
+                    total_length
+                    - distance_matrix[tour[i - <span class="hljs-number">1</span>]][tour[i]]
+                    + distance_matrix[tour[i - <span class="hljs-number">1</span>]][city]
+                    + distance_matrix[city][tour[i]],
+                    i,
+                    city,
+                )
+                <span class="hljs-keyword">for</span> city <span class="hljs-keyword">in</span> unvisited_cities
+                <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(tour))
+            ),
+            key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">0</span>],
+        )
+        tour = tour[:best_i] + [best_city] + tour[best_i:]
+        unvisited_cities.remove(best_city)
+
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;tour&quot;</span>: tour, <span class="hljs-string">&quot;length&quot;</span>: total_length}
+         
+<span class="hljs-comment"># again, we can optimize over the starting city </span>
+<span class="hljs-keyword">def</span> <span class="hljs-title">greedy_insert_with_best_start</span>(<span class="hljs-params">distance_matrix</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">min</span>(
+        (greedy_insert(distance_matrix, start) <span class="hljs-keyword">for</span> start <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(distance_matrix))),
+        key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-string">&quot;length&quot;</span>]
+    )</code></pre></div>
+<p>Then we can do a</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>result = greedy_insert_with_best_start(distance_matrix)
+
+plot(result, cities)</code></pre></div>
+<p>and receive</p>
+<figure><img src="img/1-482znPdo5OzINNUQW8QA2g.webp" alt="Another good tour from the greedy insertion heuristic + start city optimization. Image by the author." width="576" height="439" loading="lazy"><figcaption>Another good tour from the greedy insertion heuristic + start city optimization. Image by the author.</figcaption></figure>
+<p>In this case, the nearest city heuristic is better, but in many other cases, the greedy insertion heuristic yields a better result.</p>
+<h3>Bonus: random walk</h3>
+<p>Just for the sake of completeness, here are some random tours and their lengths. We can see how much better our simple heuristics are, compared to these balls of yarn.</p>
+<figure><img src="img/1-dqi3veKr_EF5vbluA7NVww.webp" alt="" width="576" height="439" loading="lazy"></figure>
+<figure><img src="img/1-9QjIa_4i3xtEP6nGZ-poBQ.webp" alt="" width="576" height="439" loading="lazy"></figure>
+<figure><img src="img/1-ZeDDbnkWbh5q3b0MquuE6Q.webp" alt="Random tours. Image by the author." width="576" height="439" loading="lazy"><figcaption>Random tours. Image by the author.</figcaption></figure>
+<p>I produced them with</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">random_walk</span>(<span class="hljs-params">distance_matrix</span>):
+    n = <span class="hljs-built_in">len</span>(distance_matrix)
+    tour = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(n))
+    random.shuffle(tour)
+    tour.append(tour[<span class="hljs-number">0</span>])
+    
+    <span class="hljs-keyword">return</span> {
+        <span class="hljs-string">&quot;tour&quot;</span>: tour,
+        <span class="hljs-string">&quot;length&quot;</span>: <span class="hljs-built_in">sum</span>([distance_matrix[tour[i]][tour[i+<span class="hljs-number">1</span>]] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)])
+    }</code></pre></div>
+<h2>Optimality Guarantees</h2>
+<p>I found an interesting paper [1] where the authors show how bad the results from these heuristics are compared to the optimal solution. They prove that a nearest city heuristic result is at most 0.5·log₂(<em>n</em>) + 0.5 times as bad as the optimal one.</p>
+<figure><img src="img/1-ycwm_6pxnMedczmuAMFFSQ.webp" alt="From their paper." width="990" height="183" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<p>For the greedy insertion heuristic — which they call cheapest insertion heuristic — they get a factor of only 2.</p>
+<figure><img src="img/1-H5trcsjzkJveRbdYcM7aVA.webp" alt="From their paper." width="1386" height="222" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<p><strong>Note: </strong>Both of these bounds are quite tight, meaning that you can find input data such that the tours that the heuristics output are nearly as bad as suggested by the above inequalities. For example, you can find a map with cities such that the nearest neighbot heuristic outputs a solution that is 1/3·log₂(<em>n</em>) + 4/9 times as bad as the optimal solution.</p>
+<figure><img src="img/1-c9yULAK_tpsV2IVVDBaMeg.webp" alt="From their paper." width="1378" height="234" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<p>Also, for the greedy insertion heuristic:</p>
+<figure><img src="img/1-EZDuYVpJpUDVQgZ4xUVlAA.webp" alt="From their paper." width="1393" height="276" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<p>So, if you want to be on the safe side, the greedy insertion heuristic might be more suitable. As an example, if you have 64 cities and the optimal tour has a length of 10, the greedy insertion heuristic will give you a tour that has length at most 2 · 10 = 20. The nearest city (neighbor) heuristic might give you something that is 0.5·log₂(64) + 0.5 = 0.5·6 + 0.5 = 3.5 times longer in the worst case, i.e., length 35.</p>
+<p>I would still try them both and see which one is better for your data at hand. Just because one algorithm has a higher <strong>worst-case</strong> approximation factor doesn’t mean it is true for your data. Often, these numbers come from carefully constructed graphs that push the heuristics to the extreme. But usually, they perform much better on <em>natural </em>data.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have practically solved the traveling salesman problem using simple heuristics. These heuristics don’t necessarily find the best solution — <strong>even worse: it can be arbitrarily bad if you carefully construct a difficult dataset. </strong>But usually, the results are quite good, and the most important thing is that you get an answer fast.</p>
+<p>If you need some kind of guarantee, you can also resort to the <a href="https://en.wikipedia.org/wiki/Christofides_algorithm" rel="noopener">Christofides algorithm</a> that yields a solution that is at most 1.5 times longer than the optimal solution but gives you the result in run time <em>O</em>(<em>n</em>³). However, this algorithm is a bit more complex than what we have seen today, so implementation requires caution and more knowledge about graph algorithms.</p>
+<p>But the point of this article was that you can find simple solutions in a short time as well. The nearest city heuristic even runs in time <em>O</em>(<em>n</em>²) and the greedy insertion heuristic as I implemented it in time <em>O</em>(<em>n</em>³). If you optimize for the starting city as well, you receive another factor of <em>n</em>, unfortunately, since you can start with any of the <em>n</em> cities.</p>
+<p><strong>Note:</strong> In this article, I only showed you <em>constructive </em>heuristics. There are also other heuristics for improving already existing tours. I did some examples here:</p>
+<p><a href="https://medium.com/all-about-algorithms/improvement-heuristics-for-the-traveling-salesman-problem-in-python-d89c07f218b2" rel="noopener">Improvement Heuristics for the Traveling Salesman Problem in Python</a></p>
+<p>If you want to see how you can also solve the TSP using evolutionary algorithms, check out my other article!</p>
+<p><a href="https://towardsdatascience.com/an-extensible-evolutionary-algorithm-example-in-python-7372c56a557b" rel="noopener">An extensible Evolutionary Algorithm Example in Python</a></p>
+<h2>References</h2>
+<p>[1] Rosenkrantz, D. J., Stearns, R. E., &amp; Lewis, II, P. M. (1977). An analysis of several heuristics for the traveling salesman problem. <em>SIAM journal on computing</em>, <em>6</em>(3), 563–581. (<a href="https://www.researchgate.net/publication/220616869_An_Analysis_of_Several_Heuristics_for_the_Traveling_Salesman_Problem" rel="noopener"><strong>Link</strong></a>)</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/simple-heuristics-for-the-traveling-salesman-problem-in-python-995d491c5521">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

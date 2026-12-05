@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embrace Randomness for Creating Fast Algorithms – Robert Kübler</title>
+  <meta name="description" content="Are you really willing to wait for weeks for 100% certainty if you can already have 99.9% within a minute?" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/embrace-randomness-for-creating-fast-algorithms-3d874ebf635d" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Embrace Randomness for Creating Fast Algorithms" />
+  <meta property="og:description" content="Are you really willing to wait for weeks for 100% certainty if you can already have 99.9% within a minute?" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/embrace-randomness-for-creating-fast-algorithms/" />
+  <meta property="article:published_time" content="2023-05-09" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Embrace Randomness for Creating Fast Algorithms</h1>
+      <p class="lead">Are you really willing to wait for weeks for 100% certainty if you can already have 99.9% within a minute?</p>
+      <p class="meta"><time datetime="2023-05-09">May 9, 2023</time> · 6 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Probability</span><span class="tag tag--on-brand">Randomized Algorithm</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/1-6TvM7mD2aAjGMQjXZsZgWg.webp" alt="Created by the author on https://dreamstudio.ai/generate . The prompt contained “dice” but what I got were buildings and Swiss cheese, it seems. 😂" width="683" height="512" loading="lazy"><figcaption>Created by the author on <a href="https://dreamstudio.ai/generate" rel="noopener">https://dreamstudio.ai/generate</a>. The prompt contained “dice” but what I got were buildings and Swiss cheese, it seems. 😂</figcaption></figure>
+<p><span>R</span>andomized algorithms are a fascinating area of study in computer science. These algorithms use randomness to solve problems quickly and efficiently, usually <strong>outperforming deterministic algorithms</strong>.</p>
+<p>The catch: randomized algorithms <strong>may produce incorrect results</strong> with some probability, while their deterministic counterparts never err — given they are implemented correctly. However, the error probability is no big issue since we can systematically control it with careful analysis. We can even bring it down <strong>arbitrarily close to zero</strong> by repeatedly running the randomized algorithms.</p>
+<blockquote>Randomized algorithms give us tradeoffs between speed and correctness, which is a nice addition to the time-memory tradeoffs we usually have.</blockquote>
+<p>Since randomized algorithms have numerous applications in various vital fields, such as cryptography or machine learning, we will look at their foundations in this article to get you started for your own use cases. We will use Python for the programming parts, but feel free to follow along with any programming language of your choice.</p>
+<h2>Motivation</h2>
+<p>As an introductory example, let us use the problem of checking if the multiplication of two matrices worked.</p>
+<blockquote>Given three n×n matrices A, B, and C, check if C = A·B.</blockquote>
+<p>I took this example from the great book of <em>Mitzenmacher and Upfal</em> [1]. As in the book, let us assume that the matrices are defined <em>modulo</em> 2, i.e., contain only zeroes and ones with the special feature that <strong>1 + 1 = 0</strong>. The rest of the addition and multiplication works just as with real numbers.</p>
+<p>Check out the following matrix multiplication modulo 2 as an example:</p>
+<figure><img src="img/1-yAnWQDQ1Vo3_Vp5-DMPAyQ.webp" alt="Image by the author." width="1002" height="199" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In the top left corner of the right matrix, we used 1 + 1 = 0.</p>
+<p>Let us create some matrices before we check out the algorithms to solve this problem.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Makefile</span><button class="code-copy" type="button">Copy</button></div><pre><code>import numpy as np
+
+N = 2000
+
+np.random.seed(0)
+A = np.random.binomial(n=1, p=0.5, size=(N, N)) <span class="hljs-comment"># random binary matrix</span>
+B = np.random.binomial(n=1, p=0.5, size=(N, N)) <span class="hljs-comment"># random binary matrix</span>
+C = np.mod(A @ B, 2)
+
+C[N // 2, N // 2] = 1 - C[N // 2, N // 2] <span class="hljs-comment"># change C such that A·B ≠ C</span></code></pre></div>
+<h3>Deterministic Algorithm</h3>
+<p>The straightforward way to check if C = A · B is the following:</p>
+<ol><li>Compute C’ = A · B.</li><li>Check if C = C’.</li></ol>
+<p>Easy. The problem with this approach is that step 1 is relatively slow. If you implement the matrix multiplication naively, the run time becomes <em>Θ</em>(<em>n</em>³). If you really take it seriously and use the fastest algorithms, you can <a href="https://en.wikipedia.org/wiki/Computational_complexity_of_matrix_multiplication#Lower_bounds_for_%CF%89" rel="noopener">lower the exponent to about 2.37188</a> as of today.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">matrix_multiplication_correct_deterministic</span>(<span class="hljs-params">A, B, C</span>):
+    <span class="hljs-keyword">return</span> np.<span class="hljs-built_in">all</span>(np.mod(A @ B, <span class="hljs-number">2</span>) == C)</code></pre></div>
+<p>This takes about <strong>45 seconds</strong> on my machine, which is quite a lot already. The result is <code>False</code>, as expected.</p>
+<blockquote><strong><em>Note:</em></strong><em> Asymptotically, this is much better, but keep in mind that very often, we introduce some noticeable overhead in the form of constants that get hidden within the big-Oh notation. This means that using the more advanced algorithms often makes sense when the matrix dimensions reach several hundred or even thousand.</em></blockquote>
+<h2>Probabilistic Algorithm</h2>
+<p>What if I tell you that</p>
+<ol><li>we can do it in time <em>Θ</em>(<em>n</em>²) with a reasonable success probability</li><li>with an algorithm much simpler than any advanced matrix multiplication algorithm?</li></ol>
+<p>If you don’t believe me, read on. If you do, also read on.</p>
+<h3>Initial Version</h3>
+<p>The idea of the algorithm is as follows:</p>
+<blockquote>Choose a random binary vector r. If A · (B · r) ≠ C · r, then A·B ≠ C, definitely. Otherwise, maybe A · B = C.</blockquote>
+<p>Wow, that’s very easy as well, and the implementation is simple as well.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">matrix_multiplication_correct_probabilistic</span>(<span class="hljs-params">A, B, C</span>):
+    r = np.random.binomial(n=<span class="hljs-number">1</span>, p=<span class="hljs-number">0.5</span>, size=N) <span class="hljs-comment"># random binary vector</span>
+
+    <span class="hljs-keyword">return</span> np.<span class="hljs-built_in">all</span>(np.mod(A @ (B @ r), <span class="hljs-number">2</span>) == np.mod(C @ r, <span class="hljs-number">2</span>))</code></pre></div>
+<p>If you execute this algorithm, you will first notice that it is <em>fast</em>, about <strong>25 milliseconds</strong> for me, which is more than <strong>1000 times faster than before</strong>. That is because we only do matrix-vector multiplications here — three in total — with a run time of <em>Θ</em>(<em>n</em>²) each.</p>
+<p>However, if you execute it a few more times, you will see that in half of the cases, it returns <code>True</code>, and in the other half, <code>False</code>.</p>
+<blockquote>Congratulations, you have implemented a coin in a complicated way (so far).</blockquote>
+<h3>What went wrong?</h3>
+<p>The way we designed the matrices <em>A</em>, <em>B</em>, and <em>C</em>, we clearly have <em>A · B ≠ C</em>. Still, somehow in about 50% of the cases, we have <em>A</em> · (<em>B</em> · <em>r</em>) = <em>C · r</em>. This is a bad event we do not want since the algorithm outputs the wrong decision.</p>
+<p>We must change something about this to make this algorithm useful. But first — <em>and this is usually the most challenging part when designing probabilistic algorithms</em> — we have to upper-bound the error probability.</p>
+<blockquote><em>It turns out that whenever we have </em>A · B ≠ C<em>, the probability for a (uniformly) random binary </em>r<em> obeying </em>A · <em>(</em>B · r<em>)</em> = C<em> · </em>r<em> —</em><strong><em> this is a bad event when the algorithm fails</em></strong><em> — is less than 50%. In our special case, with only a single entry in </em>C<em> changed, it is exactly 50%. If we change even more values in </em>C<em>, the algorithm has a lower fail probability.</em></blockquote>
+<blockquote><strong><em>For the math nerds:</em></strong><em> The probability is </em>P<em>(fail) = 0.5^rank(</em>A · B - C<em>), so it follows that </em>P<em>(success) = P(</em>A · <em>(</em>B · r<em>)</em> ≠ C<em> · </em>r<em>) = 1 - 0.5^rank(</em>A · B - C<em>) in case of </em>A · B ≠ C.</blockquote>
+<p>We will not compute this here, meaning we will sweep the most challenging part under the rug. Be aware of that. The proof is not difficult in this case, yet it takes more time to understand than the actual algorithm, which is often the case.</p>
+<p>Furthermore, we have already seen empirically that it fails with a 50% probability. In summary, we have the following:</p>
+<figure><img src="img/1-Y-B-334Z8g4_xWdvWkwd8Q.webp" alt="The cells contain probabilities. Image by the author." width="402" height="578" loading="lazy"><figcaption>The cells contain probabilities. Image by the author.</figcaption></figure>
+<p>In words: if <em>A · B = C </em>(real answer = True), the probabilistic algorithm will always output the correct answer. Otherwise, it’s a coin flip in the worst case.</p>
+<h3>Boosting The Success Probability</h3>
+<p>The good news: we can use a technique called <em>boosting</em> to improve the success probability. This is just a fancy way of saying:</p>
+<blockquote>Choose k random binary vectors r. If A · (B · r) ≠ C · r for any of them, then A·B ≠ C, definitely. Otherwise, maybe we have A · B = C.</blockquote>
+<p>In code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">matrix_multiplication_correct_probabilistic_boosted</span>(<span class="hljs-params">A, B, C, k</span>):
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(k): <span class="hljs-comment"># many trials</span>
+        r = np.random.binomial(n=<span class="hljs-number">1</span>, p=<span class="hljs-number">0.5</span>, size=N)
+        <span class="hljs-keyword">if</span> np.<span class="hljs-built_in">any</span>(np.mod(A @ (B @ r), <span class="hljs-number">2</span>) != np.mod(C @ r, <span class="hljs-number">2</span>)): <span class="hljs-comment"># early stop, definitely A·B≠C</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre></div>
+<p>Intuitively, this repetition helps because the algorithm only mistakenly outputs <code>True</code> if it is really unlucky: all randomly chosen vectors <em>r</em> have to obey <em>A</em> · (<em>B</em> · <em>r</em>) = <em>C · r. </em><strong>Each and every one of them.</strong> For one, the probability was less than 0.5, so the probability for <em>k</em> independently samples <em>r</em> is less than 0.5<em>ᵏ </em>by the laws of probability.</p>
+<figure><img src="img/1--1bakkGt9D2cWH5rHGuhjQ.webp" alt="The cells contain probabilities. Image by the author." width="404" height="578" loading="lazy"><figcaption>The cells contain probabilities. Image by the author.</figcaption></figure>
+<p>Nice! And what does it cost? Only a factor of <em>k:</em></p>
+<blockquote>The run time of the boosted algorithm is <em>O</em>(<em>k</em> · <em>n</em>²).</blockquote>
+<p>Already setting <em>k</em> = 10 gives us an algorithm with a success probability of more than 99.9%, which is often more than enough.</p>
+<p>This algorithm still only takes a few milliseconds to execute. Sometimes a bit more than before (at most <em>k</em> = 10 times in our case), but often even the first tested <em>r</em> is enough to output <code>False</code> already, which results in a similar run time of about 25 milliseconds. Cool!</p>
+<h2>Conclusion</h2>
+<p>Randomized algorithms are efficient solutions for a variety of problems. However, they do come with the risk of producing incorrect results. Luckily, we can often lower this risk to nearly zero, but <strong>never precisely zero</strong>. If this is unacceptable in your use case, do not use them.</p>
+<p>In any other case, <strong>I encourage you to try to develop a probabilistic solution</strong>. As seen in the matrix multiplication example, coming up with an idea for a probabilistic algorithm can be extremely simple. Another simple example is checking if <a href="https://en.wikipedia.org/wiki/Polynomial_identity_testing" rel="noopener">two polynomials are equal</a> without resolving all the parenthesis.</p>
+<p>The most difficult part about probabilistic algorithms is the mathematics involved in calculating the success probability. If you can do it, you <strong>should</strong> do it because then you can be sure about how likely your algorithm is to work. With this knowledge, you can even set the parameters of your algorithm to achieve your target success probability, say, 99.9%.</p>
+<p>If you do not have the theoretical foundations, check at least empirically if the success probability is large enough. Or ask your friendly mathematician from next door. 😉</p>
+<p><strong>Bonus:</strong> And what about real-valued matrices? Easy, also just sample a random <em>r</em>, with each component normally distributed around zero. The resulting algorithm has a <em>likelihood</em> to succeed of 100%. Try it out! In this special case, you can have it fast <strong>and </strong>accurate.</p>
+<h2>References</h2>
+<p>[1] Mitzenmacher, M., &amp; Upfal, E. (2017). <em>Probability and computing: Randomization and probabilistic techniques in algorithms and data analysis</em>. Cambridge university press.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/embrace-randomness-for-creating-fast-algorithms-3d874ebf635d">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

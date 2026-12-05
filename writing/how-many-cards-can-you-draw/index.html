@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Many Cards Can You Draw? – Robert Kübler</title>
+  <meta name="description" content="A small probability theory exercise" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/how-many-cards-can-you-draw-74fba0e679d3" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How Many Cards Can You Draw?" />
+  <meta property="og:description" content="A small probability theory exercise" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/how-many-cards-can-you-draw/" />
+  <meta property="article:published_time" content="2025-07-11" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">How Many Cards Can You Draw?</h1>
+      <p class="lead">A small probability theory exercise</p>
+      <p class="meta"><time datetime="2025-07-11">July 11, 2025</time> · 6 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Mathematics</span><span class="tag tag--on-brand">Computer Science</span><span class="tag tag--on-brand">Puzzle</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-s7jt9NoEVCxuDO86.webp" alt="Photo by Samyam Kittur on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@ideawashy?utm_source=medium&amp;utm_medium=referral" rel="noopener">Samyam Kittur</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Let us check out a small probability theory problem I stumbled upon. It goes as follows:</p>
+<blockquote>Assume that you have a deck of n cards, numbered from 1 to n. You shuffle it and turn it face down. Now, you keep drawing cards until you get one that is smaller than the one you had before. What is the expected number of cards you will draw from the pile?</blockquote>
+<p>As a small example, imagine we have 10 cards. The following might happen:</p>
+<ol><li>You draw a 6. <em>The game continues, which is always the case for the first card.</em></li><li>You draw an 8. <em>The game continues, but it could have ended had you drawn a 5 or smaller.</em></li><li>You draw a 2. <em>Since it is smaller than 8, the game ends.</em></li></ol>
+<p>In total, you have drawn <strong>three cards:</strong> 6, 8, and 2.</p>
+<figure><img src="img/1-8FEkTeK0DeWxGilOkAQ-YA.webp" alt="The game ended after three cards. Image by the author." width="421" height="143" loading="lazy"><figcaption>The game ended after three cards. Image by the author.</figcaption></figure>
+<p>So, how many cards do we draw on average now? Let’s find out.</p>
+<h2>Initial Thoughts</h2>
+<p>Let <em>Cₙ</em> be the number of cards we draw. Since there are <em>n</em> cards in total, we trivially have <em>Cₙ</em> ≤ <em>n</em>, and hence<em> </em>E[<em>Cₙ</em>]<em> </em>≤<em> n. </em>Since we always draw at least one card, we have E[<em>Cₙ</em>] ≥ 1. Well, that’s pretty worthless, but it’s a start.</p>
+<p>Now, pause for a moment and think about what you expect the result to be. Will the expected number of cards:</p>
+<ul><li>Increase in <em>n</em>? For example, E[<em>Cₙ</em>] = √<em>n.</em></li><li>Be constant? For example, E[<em>Cₙ</em>] = 2.</li><li>Be something different?</li></ul>
+<p>Let us also think about easy cases like <em>n</em> = 1, 2, 3. For <em>n</em> = 1, we get E[<em>C</em>₁] = 1 since we always draw that one card. For <em>n</em> = 2, we get, we get E[<em>C</em>₂] = 2 since we even draw both cards. The case for <em>n</em> = 3 is a bit more interesting. Here, we can <strong>either draw two or three cards</strong>, depending on their order. It turns out that E[<em>C</em>₃] = (3 + 3 + 3 + 2 + 2 + 2) / 6 = 2.5.</p>
+<figure><img src="img/1-qhXLtSuZELLsk7zVwafUyA.webp" alt="All possible outcomes. In three cases, we draw all three cards. In the three other cases, we can only draw two cards. Image by the author." width="1029" height="475" loading="lazy"><figcaption>All possible outcomes. In three cases, we draw all three cards. In the three other cases, we can only draw two cards. Image by the author.</figcaption></figure>
+<p>Before we do the actual math for arbitrary <em>n</em> (and we <strong>will </strong>do the math), let us take the lazy route and simulate it in Python.</p>
+<h2>Simulation</h2>
+<p>So, it looks like the expected number of cards is increasing, but let’s see how fast. Here is the code for a single run of this experiment:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">run_experiment</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    cards = np.arange(<span class="hljs-number">1</span>, n+<span class="hljs-number">1</span>) <span class="hljs-comment"># create [1, 2, ..., n]</span>
+    np.random.shuffle(cards)
+
+    last_card = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;-inf&quot;</span>)
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        <span class="hljs-keyword">if</span> cards[i] &gt; last_card:
+            last_card = cards[i]
+        <span class="hljs-keyword">else</span>:
+            <span class="hljs-keyword">break</span> <span class="hljs-comment"># card is smaller than the last one, abort</span>
+
+    <span class="hljs-keyword">return</span> i+<span class="hljs-number">1</span></code></pre></div>
+<p>We can now let it run for some number of times and get the average value, as an approximation of the expected value we search for.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>n = <span class="hljs-number">3</span>
+n_trials = <span class="hljs-number">1000</span>
+
+np.array([run_experiment(n) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_trials)]).mean()</code></pre></div>
+<p>The result should be somewhat around 2.5, which is what we have established already.</p>
+<p>Once we have this simulator, let’s go crazy and put in <em>n</em> = 1000 and also increase the number of trials to get a more robust estimate.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>n = <span class="hljs-number">1000</span>
+n_trials = <span class="hljs-number">10000</span>
+
+np.array([run_experiment(n) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_trials)]).mean()</code></pre></div>
+<p>You might be surprised or not, but the result is <strong>around 2.72</strong>, which is not much higher that then 2.5 we have observed for <em>n</em> = 3. So, it looks like E[<em>Cₙ</em>] — the expected number of cards we draw — is in fact <strong>increasing</strong>, but it is also <strong>bounded </strong>by some value.</p>
+<blockquote>It turns out that this value is e!</blockquote>
+<p>Let us see why! ⚠️<strong>The next sections are focused on math only.</strong>️⚠️</p>
+<h2>Deriving the Upper Bound</h2>
+<p>There are many ways to do it, but for me, the easiest is to find an expression for the quantity P[<em>Cₙ </em>&gt;<em> k</em>] first. You might have two questions:</p>
+<ol><li>Isn’t this more complicated than just computing P[<em>Cₙ = k</em>]?</li><li>How does this even help us?</li></ol>
+<p>I will address both questions.</p>
+<ol><li>No, the expression for P[<em>Cₙ </em>&gt;<em> k</em>] is way easier to derive, as we will see in a second.</li><li>Typically, we want to compute E[<em>Cₙ</em>]<em> = </em>Σ <em>k</em>⋅P[<em>Cₙ = k</em>]. But there is an equivalent formula for positive integer random variables <em>X</em>:</li></ol>
+<figure><img src="img/1-CoUQPhbw3z51yns31hAJ4w.webp" alt="Alternative formula for the expected value. Image by the author." width="764" height="231" loading="lazy"><figcaption>Alternative formula for the expected value. Image by the author.</figcaption></figure>
+<p><em>I will motivate this formula later.</em> Since <em>Cₙ </em>is positive and has integer values as well we can directly use the quantity we derive in step 1 to solve the problem.</p>
+<h3>Compute P[<em>Cₙ </em>&gt;<em> k</em>]</h3>
+<p>In order to compute this probability, we make a combinatorial argument. First, since we randomly shuffle the cards, each permutation of the cards is equally likely. (1, 4, 2, 3) is as likely as (4, 2, 3, 1), for example. So we only have to</p>
+<ul><li>count the permutations that allow the game to continue for at least <em>k</em> cards,</li><li>count the number of all permutations, and</li><li>divide the first by the second number.</li></ul>
+<p>Let’s start with the easy one. How many permutations are there? <strong><em>n</em>!</strong></p>
+<p>And how many of them allow for an experiment of length (strictly) more than <em>k</em>? That’s where it gets tricky, but we will manage.</p>
+<p>First, imagine that you have the numbers 1, 2, …,<em> n </em>in front of you. Now, you can pick any <em>k</em> of these numbers and <strong>place them at the beginning of the sequence</strong>. There is only one way to arrange these <em>k</em> cards in order to have an experiment run of more than <em>k</em> draws: in increasing order. The remaining <em>n-k</em> cards can do whatever they want.</p>
+<p>Let’s do an example with <em>n</em> = 5 and <em>k</em> = 2: You start with (1, 2, 3, 4, 5). You choose 3 and 2. You now have to put these two numbers in the beginning, but in a way that we end up with an experiment that runs for more than 2 draws. If you would place them as (3, 2) in the beginning, the game would be over after two cards, but we want <strong>more than two</strong>! So you have to place them as (2, 3). And then, however the other numbers 1, 4, and 5 are arranged, we always have experiments that last for more than two draws.</p>
+<p>For example, the permutation (2, 3, 1, 4, 5) corresponds to an experiment that runs for three draws (it stops at 1). And (2, 3, 4, 5, 1) has a maximal length of 5 draws. Anyway, since 2 and 3 are in order, you always get at least 3 cards.</p>
+<p>These thoughts help us count the number of permutations that correspond to games of length &gt; <em>k</em>. First, we have <strong>chosen any <em>k</em> out of the <em>n</em> cards</strong>, which is possible in <strong>(<em>n</em> choose <em>k</em>) ways</strong>. Then, we have said that the remaining <em>n-k</em> cards can “do whatever they want”, which means that we can arrange them in (<em>n</em>-<em>k</em>)! different ways. Both choices can be done independently of each other, leading to</p>
+<figure><img src="img/1-_fsHDwwuDmAq6dZLctgSRA.webp" alt="Image by the author." width="634" height="199" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>many possible ways to get permutations that correspond to games with a length of more than <em>k</em>.</p>
+<p>Now, we can just divide this number by <em>n</em>! to end up with <strong>P[<em>Cₙ &gt; k</em>] = 1/<em>k</em>!</strong> ! (One ! for factorial, the second one for the end of the sentence.)</p>
+<blockquote><em>Note that this is only true for </em>k<em> &lt; </em>n<em>. For </em>k<em> ≥ </em>n<em>, we have P[</em>Cₙ<em> &gt; </em>k<em>] = 0.</em></blockquote>
+<figure><img src="img/1-XEzFsEdb6U9qmx5ZOkfs9g.webp" alt="You cannot draw more than n cards. Image by the author." width="1000" height="249" loading="lazy"><figcaption>You cannot draw more than n cards. Image by the author.</figcaption></figure>
+<h3>Compute E[<em>Cₙ</em>]</h3>
+<p>Let us combine what we have learned:</p>
+<figure><img src="img/1-tSaHhqbM6LIc0nvY9UHZhA.webp" alt="The final result. Image by the author." width="947" height="891" loading="lazy"><figcaption>The final result. Image by the author.</figcaption></figure>
+<p>Plugging in <em>n</em> = 1, 2, 3, we can recover the numbers from before.</p>
+<ol><li>E[<em>C</em>₁] = 1/0! = 1</li><li>E[<em>C</em>₂] = 1/0! + 1/1! = 2</li><li>E[<em>C</em>₃] = 1/0! + 1/1! + 1/2! = 2.5</li></ol>
+<h2>Final Remarks</h2>
+<p>I promised to tell you why the alternative formula for the expectation value is true. Here is the proof:</p>
+<figure><img src="img/1-IJZcvrfWQe3OSeYbR6gAMQ.webp" alt="Image by the author." width="2611" height="657" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In the top left, you can see a matrix full of entries of the form P[<em>X</em> = <em>k</em>]. In the bottom left, there are the column sums of this matrix. If you sum up all the column sums <em>k </em>⋅ P[<em>X</em> = <em>k</em>], you get the expected value in the bottom right corner, since this is the classical form of the formula for the expected value.</p>
+<p>But there is another way to sum all values up: first, compute the row sums (the values P[<em>X</em> &gt; <em>k</em>]) and then sum these up. That’s the equality we wanted to prove.</p>
+<h3>Homework</h3>
+<p>You can also derive a formula for P[<em>Cₙ = k</em>] now, in case you are still interested!</p>
+<p><strong>Hint:</strong> Note that P[<em>Cₙ = k</em>] + P[<em>Cₙ &gt; k</em>] = P[<em>Cₙ &gt; k </em>- 1].</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/how-many-cards-can-you-draw-74fba0e679d3">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

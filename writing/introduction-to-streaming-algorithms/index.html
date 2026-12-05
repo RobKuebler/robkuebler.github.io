@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Streaming Algorithms – Robert Kübler</title>
+  <meta name="description" content="A variety of Algorithms with Explanations and Implementations in Python" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/introduction-to-streaming-algorithms-b71808de6d29" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Introduction to Streaming Algorithms" />
+  <meta property="og:description" content="A variety of Algorithms with Explanations and Implementations in Python" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/introduction-to-streaming-algorithms/" />
+  <meta property="article:published_time" content="2020-01-29" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Introduction to Streaming Algorithms</h1>
+      <p class="lead">A variety of Algorithms with Explanations and Implementations in Python</p>
+      <p class="meta"><time datetime="2020-01-29">January 29, 2020</time> · 8 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Streaming</span><span class="tag tag--on-brand">Algorithms</span><span class="tag tag--on-brand">Efficiency</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-92HlYLk5N-nu6GgX.jpg" alt="Photo by Jon Flobrant on Unsplash" width="5472" height="3648" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@jonflobrant?utm_source=medium&amp;utm_medium=referral" rel="noopener">Jon Flobrant</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>In the past, more than today programming meant to always keep in mind memory restrictions. While having <strong>32 MB</strong> of RAM in the year 1990 was a fortune, nowadays sometimes even <strong>32 GB</strong> on a home computer is not enough. While hard disks, RAM, and GPU memories grew in size, so did the amount of data available. Therefore, it is still relevant to have a repertoire of memory-efficient algorithms.</p>
+<h2>Two Small Examples</h2>
+<p>A classic example is an Internet switch that monitors different IPs sending packages to each other. A common task for a switch is to find out the <em>heavy hitters</em>, i.e. a pair of two IP addresses where IP₁ communicates extremely often to IP₂, compared to the other pairs. This is interesting since this might be an indicator of a <a href="https://en.wikipedia.org/wiki/Denial-of-service_attack" rel="noopener">Denial-of-Service attack</a>.</p>
+<figure><img src="img/0-zWntPoHVm5y_Tz9R.webp" alt="Photo by Webaroo.com.au on Unsplash" width="5174" height="3244" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@webaroo?utm_source=medium&amp;utm_medium=referral" rel="noopener">Webaroo.com.au</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>This sounds like an easy problem, right? Just implement some mapping from IP pairs (IP₁, IP₂) to the number of communications originating from IP₁ to IP₂. In Python, this could be a dictionary, an instance of the Counter class or an adjacency matrix. Then you can search for the highest <em>k</em> counts in the data structure and output the corresponding IP addresses.</p>
+<figure><img src="img/1-ZThW8IcUdBjIF8ZAmmvDFA.webp" alt="42.42.42.42 talked suspiciously often to 182.162.77.12, and 154.78.122.56 to 43.111.23.122. It might be worth investigating this." width="689" height="407" loading="lazy"><figcaption>42.42.42.42 talked suspiciously often to 182.162.77.12, and 154.78.122.56 to 43.111.23.122. It might be worth investigating this.</figcaption></figure>
+<p>But now think about the size of these data structures. A bigger switch can receive requests from <strong>millions of IPs</strong> and routes them to as many other IPs.</p>
+<blockquote>This means that we might end up with counts for millions times millions of IP pairs.</blockquote>
+<p>This, paired with the usually low storage of a switch is fuel for a lot of trouble. It’s just impossible with this approach: we need an algorithm using less memory than storing everything. One way is using a <a href="https://en.wikipedia.org/wiki/Count%E2%80%93min_sketch" rel="noopener">Count-min Sketch</a>. You can also search for “heavy hitters” on YouTube and find some nice explanations and examples if you are interested.</p>
+<p>Now I hear some of you say:</p>
+<blockquote>Why would I care about network stuff? I‘m a Machine Learning guy, duh! — you</blockquote>
+<p>Well, there is another famous example from the Machine Learning world: <strong>Gradient Descent</strong>!</p>
+<p>If we deal with a small enough data set, it can fit into the (GPU) RAM completely, and we can use Batch Gradient Descent, i.e. put the complete data in the memory at once and process it. However, most of the time our working memory is too small, making it necessary to use the <em>Stochastic Gradient Descent</em> or the <em>Mini-Batch Gradient Descent</em>, which are examples of so-called <em>Streaming Algorithms</em>. Another example is the Hoeffding Tree Algorithm, which I described <a href="https://towardsdatascience.com/introducing-hoeffdings-inequality-for-creating-storage-less-decision-trees-b5135e65e51e" rel="noopener">here</a>.</p>
+<p>In this article, I want to show you a few examples of Streaming Algorithms, including Python implementations that you can use! Apart from making you aware of the problem, which I have already done. ;)</p>
+<h2><strong>Intuition</strong></h2>
+<p>With Streaming Algorithms, I refer to algorithms that are able to process an extremely large, maybe even <em>unbounded</em>, data set and compute some desired output using only a constant amount of RAM.</p>
+<p>If the data set is unbounded, we call it a <em>data stream. </em>In this case, if we stop processing the data stream at some position <em>n</em>, we expect our algorithm to have a <strong>solution corresponding to the data seen up to this point</strong>.</p>
+<p>In the following, just imagine that we either have an enormous data set on our hard disk that we want to process without loading it into our RAM at once (because we can’t) or that there is a source that outputs a data stream, for example, incoming tweets on Twitter. Both cases are handled the same way.</p>
+<p>I will phrase the upcoming examples in the language of large data sets since then we know that they are finite, and I don’t have to mention all the time that we stop reading a data stream.</p>
+<p>We further assume that we can pass over the data exactly <strong>once</strong>.</p>
+<h2><strong>A Gentle Start</strong></h2>
+<p>Let us get familiar with how we can design Streaming Algorithms using two simple examples.</p>
+<h3>Finding the Minimum</h3>
+<p>Imagine that there is an extremely large list of numbers, too large for your RAM. You want to find out the minimum of this list. In Python, classically you solve it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(<span class="hljs-built_in">min</span>(my_list))</code></pre></div>
+<p>But this assumes that <code>my_list</code> is in the RAM already. So, how can we approach this in another way? Maybe you have found a solution already:</p>
+<blockquote>Just read the data set number after number and update the minimum, whenever you find a smaller number.</blockquote>
+<p>To be more precise: You read the first element and declare it the minimum. Then you read the second element, and if it is smaller than the current minimum (first element), declare it the minimum. Else, do nothing.</p>
+<p>Then you read the third element, and if it is smaller than the current minimum, declare it the minimum. Else, do nothing.</p>
+<p>Then you read the fourth element, and if it is smaller than the current minimum, declare it the minimum. Else, do nothing.</p>
+<p>Ok, I stop it, you know where this is going. This basically works, because</p>
+<figure><img src="img/1-lcxBq9PE_nX791mRs-tXrQ.webp" alt="" width="966" height="112" loading="lazy"></figure>
+<p>Using this formula, you can easily show via <a href="https://en.wikipedia.org/wiki/Mathematical_induction" rel="noopener">induction</a> that the algorithm is correct. After reading the first element, the result is correct since <em>a</em>₁&lt;∞ and hence min(∞, <em>a</em>₁)=<em>a</em>₁. The induction step is exactly the formula (think about it!). But enough of this, let us get back on track.</p>
+<p>In Python, we can solve it using the following very simple class:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> inf
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">StreamingMinimum</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self</span>):
+        self.result = inf  <span class="hljs-comment"># Immediately replaced by the 1st element</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">update</span>(<span class="hljs-params">self, element</span>):
+        self.result = <span class="hljs-built_in">min</span>(self.result, element)</code></pre></div>
+<p>You can use it via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+stream = <span class="hljs-built_in">iter</span>(np.random.randn(<span class="hljs-number">10000</span>))  <span class="hljs-comment"># Simulate a stream</span>
+s = StreamingMinimum()
+
+<span class="hljs-keyword">for</span> element <span class="hljs-keyword">in</span> stream:
+    s.update(element)
+
+<span class="hljs-built_in">print</span>(s.result)</code></pre></div>
+<p>Easy, right? Let’s increase the difficulty a bit.</p>
+<h3>Finding the Mean</h3>
+<p>The same setting: big data set, but now we want to find the mean instead of the minimum.</p>
+<figure><img src="img/1-dWT5RecVbGG_96R_4gJANg.webp" alt="Of course, you knew the formula!" width="483" height="82" loading="lazy"><figcaption>Of course, you knew the formula!</figcaption></figure>
+<p>So, our problem now is the following:</p>
+<blockquote>How to compute the mean of <em>n+1 </em>elements when we already have the mean of the first<em> n </em>elements?</blockquote>
+<p>An easy solution is using the following identity that you would have probably come up with after thinking a little bit:</p>
+<figure><img src="img/1-1MvVbNYifOoVbkbhKimUtA.webp" alt="" width="1314" height="99" loading="lazy"></figure>
+<p>We can see that we don’t only have to store the old mean, but we also have to keep track of the number of elements <em>n,</em> since this is needed in the formula<em>.</em> In the case of computing the minimum, this was not necessary.</p>
+<p>Here is the class:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">StreamingMean</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self</span>):
+        self.result = <span class="hljs-number">0</span>
+        self.n = <span class="hljs-number">0</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">update</span>(<span class="hljs-params">self, element</span>):
+        self.result = (self.result * self.n + element) / (self.n+<span class="hljs-number">1</span>)
+        self.n += <span class="hljs-number">1</span></code></pre></div>
+<p>You can test this code again as before. Just use the <code>StreamingMean</code> class instead of <code>StreamingMinimum</code> .</p>
+<p>Sanity check: the result is around 0, what we can also expect with standard normally distributed random variables. And again: checking the correctness of this algorithm is an easy induction exercise.</p>
+<p>Since you know how it works now, let’s get to a more interesting algorithm.</p>
+<h2>Reservoir Sampling</h2>
+<p>Imagine that you have a large dataset and you want to uniformly sample an object. How could you do this? Well, if you know the size <em>n</em> of the data set, you can uniformly draw a random number <em>k</em> between 1 and <em>n, </em>scan the data set and take the <em>k</em>-th element<em>.</em></p>
+<p>But now imagine that you have a data stream and you have no clue in advance how many elements come in or when you want to stop reading the stream. Now it is getting difficult since you don’t know which range to draw your random index from. But this problem also has an easy solution, called <a href="https://en.wikipedia.org/wiki/Reservoir_sampling" rel="noopener">Reservoir Sampling</a>.</p>
+<blockquote>The idea is the following: You have a single box (the reservoir) for elements. When scanning the data stream, replace the content of the box with the current element with a certain probability.</blockquote>
+<figure><img src="img/1-iGwuIsjKFZN3vGu8Fmc23A.webp" alt="A prototypical reservoir. Source: Super Mario World" width="244" height="152" loading="lazy"><figcaption>A prototypical reservoir. Source: Super Mario World</figcaption></figure>
+<p>If I leave you alone with this idea, probably you could figure out the probability after some time. The goal after passing over <em>n</em> elements is to be able to have each element in the box with a probability of 1/<em>n</em>.</p>
+<p>In the easiest case, start with some constant probability <em>p</em>. But, for example, the probability of the first element being in the box after <em>n-1</em> more elements is only (1-<em>p</em>)<em>ⁿ, </em>which is exponentially small for any <em>p </em>&lt; 1 and not what we search for.</p>
+<p>One idea to fix this: We have to decrease the probability of a swap the longer we scan the sequence. What is a simple decay rate? How about 1/<em>n</em>? Let’s try.</p>
+<p>At first, the box is empty. We scan the first element and fill the box with the first element (with probability 1/1=1). So far so good.</p>
+<p>Now we get to the second element. We replace the content of the box with a probability of 1/2. After this step, the first element is in the box with a probability of 1/1 * 1/2 = 1/2, and the second element is inside the box with a probability of 1/2. Perfect! Let’s do another one.</p>
+<p>The third element is reached and it replaces the element within the box with probability 1/3. What is the probability that the first element is still in the box? It is the probability that it survived the <strong>first (ok, this is easy),</strong> <strong>second and third swap opportunity</strong>: 1/1 * 1/2 * 2/3 = 1/3. Looks good! And the second element? It had to survive the <strong>second and third swap opportunity, </strong>which happens with a probability of 1/2 * 2/3 = 1/3. It seems to work! And indeed, it does, as one can see with… <em>induction</em>!</p>
+<figure><img src="img/1-aKNfFphkeqkEmivHA3FkDw.webp" alt="" width="902" height="292" loading="lazy"></figure>
+<p>Here is the code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> random <span class="hljs-keyword">import</span> random
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">ReservoirSampler</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self</span>):
+        self.result = <span class="hljs-literal">None</span>
+        self.n = <span class="hljs-number">0</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">update</span>(<span class="hljs-params">self, element</span>):
+        self.n += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> random() &lt; <span class="hljs-number">1</span> / self.n:  <span class="hljs-comment"># Satisfied with prob. 1/n.</span>
+            self.result = element</code></pre></div>
+<p>We can do a quick check if it works. Let us repeatedly sample from a dataset of size 20. We expect to draw each element in about 5% of all cases.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>results = []
+
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1000000</span>):
+    r = ReservoirSampler()
+    <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">20</span>):
+        r.update(s)
+
+    results.append(r.result)</code></pre></div>
+<p>Visualizing <code>results</code> gives the following:</p>
+<figure><img src="img/1-DL4sIpfsuXlbIMrdX_l0CA.webp" alt="" width="955" height="488" loading="lazy"></figure>
+<p>We can see that each element got sampled in around 5% of all trials. Perfect!</p>
+<h2>Conclusion</h2>
+<p>We have seen that even nowadays memory-efficient algorithms are necessary. Clever tricks to process extremely large data sets are still relevant, and luckily, smart people have put a lot of effort into this field.</p>
+<p>In this article, I presented to you three quite simple examples of algorithms that should teach you how to approach the problem of extremely constrained memory.</p>
+<p>Next time, if your data does not fit into your RAM again, think about if there might be a way to process it in a streaming fashion!</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/introduction-to-streaming-algorithms-b71808de6d29">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

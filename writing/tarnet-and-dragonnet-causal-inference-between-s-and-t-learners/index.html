@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TARNet and Dragonnet: Causal Inference Between S- And T-Learners – Robert Kübler</title>
+  <meta name="description" content="Learn how to build neural networks for direct causal inference" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/tarnet-and-dragonnet-causal-inference-between-s-and-t-learners-0444b8cc65bd" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="TARNet and Dragonnet: Causal Inference Between S- And T-Learners" />
+  <meta property="og:description" content="Learn how to build neural networks for direct causal inference" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/tarnet-and-dragonnet-causal-inference-between-s-and-t-learners/" />
+  <meta property="article:published_time" content="2024-03-05" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">TARNet and Dragonnet: Causal Inference Between S- And T-Learners</h1>
+      <p class="lead">Learn how to build neural networks for direct causal inference</p>
+      <p class="meta"><time datetime="2024-03-05">March 5, 2024</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Causal Inference</span><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Neural Networks</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-AuAcVpCbIgvvkAnj.webp" alt="Photo by Geranimo on Unsplash" width="4807" height="3372" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@geraninmo?utm_source=medium&amp;utm_medium=referral" rel="noopener">Geranimo</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Building machine learning models is fairly easy nowadays, but often, making good predictions is not enough. On top, we want to make <strong>causal statements</strong> about <strong>interventions</strong>. Knowing with high accuracy that a customer will leave our company is good, but knowing what to do about it — for example sending a coupon — is much better. This is a bit more involved, and I explained the basics in my other article.</p>
+<p><a href="https://towardsdatascience.com/easy-methods-for-causal-inference-bb5d3da4f8ca" rel="noopener">Easy Methods for Causal Inference</a></p>
+<p>I recommend reading this article before you continue. I showed you how you can easily come to causal statements whenever your features form a <strong>sufficient adjustment set</strong>, which I will also assume for the rest of the article.</p>
+<p>The estimation works using so-called <strong>meta-learners.</strong> Among them, there are the S- and the T-learners, each with their own set of disadvantages. In this article, I will show you another approach that can be seen as a tradeoff between these two meta-learners that can give you better results.</p>
+<h2><strong>Recap: Meta-Learners</strong></h2>
+<p>Let us assume that you have a dataset (<em>X</em>, <em>t</em>, <em>y</em>), where <em>X</em> denotes some features, <em>t</em> is a distinct binary treatment, and <em>y</em> is the outcome. Let us briefly recap how the S- and T-learners work and when they don’t perform well.</p>
+<h3>S-learner</h3>
+<p>If you use an S-learner, you fix a model <em>M</em> and train it on the dataset such that <em>M</em>(<em>X</em>, <em>t</em>)<em> </em>≈<em> y</em>. Then, you compute</p>
+<blockquote>Treatment Effects = M(X, 1) - M(X, 0)</blockquote>
+<p>and that’s it.</p>
+<figure><img src="img/1-VympiJSzN5mTGEhcug4Xog.webp" alt="Image by the author." width="2549" height="861" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The problem with this approach is that the mode could choose to ignore the feature <em>t</em> completely. This typically happens if you already have hundreds of features in X, and <em>t</em> drowns in this noise. If this happens, the treatment effects will all be zero, although there might be a causal relationship between the treatment <em>t</em> and the outcome <em>y</em>.</p>
+<h3>T-learner</h3>
+<p>Here, you fix <strong>two </strong>model <em>M</em>₀<em> </em>and <em>M</em>₁<em>, </em>and train <em>M</em>₀ such that <em>M</em>₀(<em>X</em>₀)<em> </em>≈<em> y</em>₀<em> </em>and<em> M</em>₁(<em>X</em>₁)<em> </em>≈<em> y</em>₁.<em> </em>Here, (<em>X</em>₀, <em>y</em>₀) and (<em>X</em>₁, <em>y</em>₁) are the subsets of the dataset (<em>X</em>, <em>t</em>, <em>y</em>) where <em>t</em> = 0 and <em>t</em> = 1 respectively. Then, you compute</p>
+<blockquote>Treatment Effects = M₁(X) - M₀(X).</blockquote>
+<figure><img src="img/1-VVlQgEhTpIwiIhL8XNfizw.webp" alt="Image by the author." width="2486" height="1041" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Here, a problem arises if one of the two datasets is too small. For example, if there are not many treatments, then (<em>X</em>₁, <em>y</em>₁) will be really small, and the model <em>M</em>₁ might not generalize well.</p>
+<h2>TARNet</h2>
+<p>TARNet — short for Treatment-Agnostic Representation Network — is a simple neural network architecture by Shalit et al. in their paper <a href="https://arxiv.org/abs/1606.03976" rel="noopener">Estimating individual treatment effect: generalization bounds and algorithms</a>. You can describe it shortly as an S-learner <strong>forced to use the treatment feature <em>t </em></strong>because it is baked into the architecture. Here is how it works:</p>
+<figure><img src="img/1-P7vrrbos3NqEpqsLC4a0vA.webp" alt="Note: In this article, I simplify their model a bit by dropping their metric IPM. Still, it works just fine. Image by the author." width="2806" height="1097" loading="lazy"><figcaption><strong>Note:</strong> In this article, I simplify their model a bit by dropping their metric IPM. Still, it works just fine. Image by the author.</figcaption></figure>
+<p>You can see that first, there are some feed-forward layers to preprocess the input. Then, <strong><em>t</em> is explicitly used</strong> to decide which sub-network to choose on the right side. Note that we will only use this during training. If we have a trained model, we can use the model to output both versions at the same time — the prediction for <em>t</em> = 1 and <em>t</em> = 0 — and subtract them.</p>
+<h3>Implementation in TensorFlow</h3>
+<p>We will now learn how to implement it. If you know TensorFlow, you will see that it is straightforward and does not need much code. I will define a meta-model that does the following:</p>
+<ol><li>Take an input and process it with a <code>common_model</code> .</li><li>Take the result and process it via both the <code>control_model</code> and <code>treatment_model</code> .</li><li>Output the <code>control_model</code> result if <em>t </em>= 0, and the <code>treatment_model</code> output if <em>t</em> = 1.</li></ol>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
+
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">TARNet</span>(tf.keras.Model):
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, common_model, control_model, treatment_model</span>):
+        <span class="hljs-built_in">super</span>().__init__()
+        self.common_model = common_model
+        self.control_model = control_model
+        self.treatment_model = treatment_model
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">call</span>(<span class="hljs-params">self, inputs</span>):
+        x, t = inputs
+
+        <span class="hljs-comment"># Step 1</span>
+        split_point = common_model(x)
+        
+        <span class="hljs-comment"># Step 2</span>
+        control = self.control_model(split_point)
+        treatment = self.treatment_model(split_point)
+        
+        <span class="hljs-comment"># Step 3</span>
+        concat = tf.concat([control, treatment], axis=<span class="hljs-number">1</span>)
+        indices = tf.concat([tf.reshape(tf.<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(t)), (-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)), t], axis=<span class="hljs-number">1</span>)
+        selected_output = tf.gather_nd(concat, indices)
+        <span class="hljs-keyword">return</span> selected_output</code></pre></div>
+<p>You can pass in any base models that you like. For example, if you have your features <code>X</code> and da dedicated treatment vector <code>t</code> , as well as the labels <code>y</code> , you can instantiate and fit it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>common_model = tf.keras.Sequential(
+    [
+        tf.keras.layers.Dense(<span class="hljs-number">10</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+        tf.keras.layers.Dense(<span class="hljs-number">10</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+    ],
+)
+
+treatment_model = tf.keras.Sequential(
+    [
+        tf.keras.layers.Dense(<span class="hljs-number">10</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+        tf.keras.layers.Dense(<span class="hljs-number">1</span>),
+    ],
+)
+
+control_model = tf.keras.Sequential(
+    [
+        tf.keras.layers.Dense(<span class="hljs-number">10</span>, activation=<span class="hljs-string">&quot;relu&quot;</span>),
+        tf.keras.layers.Dense(<span class="hljs-number">1</span>),
+    ],
+)
+
+tar = TARNet(common_model, treatment_model, control_model)
+tar.<span class="hljs-built_in">compile</span>(loss=<span class="hljs-string">&quot;mse&quot;</span>)
+
+tar.fit(x=(X, t), y=y, epochs=<span class="hljs-number">3</span>)</code></pre></div>
+<p>Now, what’s better than a neural network with two heads? Right, a neural network with three heads!</p>
+<figure><img src="img/0-3jLOomhvnmBFwp2_.webp" alt="Created by the author using Leonardo AI." width="1024" height="576" loading="lazy"><figcaption>Created by the author using Leonardo AI.</figcaption></figure>
+<h2>Dragonnet</h2>
+<p>Dragonnet is a neat little extension of TARNet developed by Shi et al. in the paper <a href="https://arxiv.org/abs/1906.02120" rel="noopener">Adapting Neural Networks for the Estimation of Treatment Effects</a> in 2019. It is based on the following intuition:</p>
+<blockquote>You don’t need X itself, but only the information of X that is relevant for predicting whether a treatment was given or not.</blockquote>
+<p>I know that this is very abstract, but since we did not cover the theory about causality to make this statement precise, I am not going to slap random formulas in your face. You can find them in the paper if you are interested.</p>
+<p>The authors depict their method like this:</p>
+<figure><img src="img/1--L5MpFGpNkHZP7eCARl0OA.webp" alt="From their paper." width="598" height="369" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<p>Here, <em>g</em>(<em>x</em>) = P(<em>t </em>= 1 | <em>Z </em>= z), i.e., the probability that a treatment was given, also known as <strong>propensity score</strong>. The <em>Q</em>’s are the predictions for the cases <em>t</em> = 1 and <em>t</em> = 0 respectively, just like in TARNet.</p>
+<p>If you want to see how to implement Dragonnet, you can find the authors’ version <a href="https://github.com/claudiashi57/dragonnet/blob/2e51b2478854df389893bac85430bca5b70f5a26/src/experiment/models.py" rel="noopener"><strong>here</strong></a>.</p>
+<p>This small change of adding a third head that computes the probability of getting treated <strong>regularizes the network</strong> in a way that it can estimate uplifts more robustly than before. The network is forced to distill a good representation <em>Z</em> of the original data <em>X</em> such that the middle head can make good predictions for the propensity score.</p>
+<p>They quantify by doing experiments with synthetic data and summarize it as follows:</p>
+<figure><img src="img/1-Qp66KuU5nBPrmz6T8nhVkw.webp" alt="From their paper." width="1048" height="640" loading="lazy"><figcaption>From their paper.</figcaption></figure>
+<h2>Conclusion</h2>
+<p>We have seen that the S- and T-learners can be viewed as two extremes for computing causal impacts. Both have their drawbacks and sometimes it can be beneficial to have something in the middle.</p>
+<p>TARNet and Dragonnet fill in this gap — they function similarly to an S-Learner, but with a mechanism that forces them to use the treatment variable explicitly. This might lead to improved performance, but as so often: there is no free lunch, also in causal inference. There might be cases where the S- or T-learner performs best, but it is still important to know alternative approaches for uplift modeling.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/tarnet-and-dragonnet-causal-inference-between-s-and-t-learners-0444b8cc65bd">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

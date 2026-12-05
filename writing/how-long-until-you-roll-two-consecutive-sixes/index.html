@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Long Until You Roll Two Consecutive Sixes? – Robert Kübler</title>
+  <meta name="description" content="It is not 36." />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/how-long-until-you-roll-two-consecutive-sixes-e184292141d5" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How Long Until You Roll Two Consecutive Sixes?" />
+  <meta property="og:description" content="It is not 36." />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/how-long-until-you-roll-two-consecutive-sixes/" />
+  <meta property="article:published_time" content="2025-07-26" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">How Long Until You Roll Two Consecutive Sixes?</h1>
+      <p class="lead">It is not 36.</p>
+      <p class="meta"><time datetime="2025-07-26">July 26, 2025</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Mathematics</span><span class="tag tag--on-brand">Puzzle</span><span class="tag tag--on-brand">Probability</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-N0WwwrKq0d_yMClr.webp" alt="Photo by William Warby on Unsplash" width="3648" height="2736" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@wwarby?utm_source=medium&amp;utm_medium=referral" rel="noopener">William Warby</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Let us take a look at a seemingly simple probabilistic problem. It goes as follows:</p>
+<blockquote>You roll a fair standard die repeatedly, until you get two consecutive sixes. What is the expected number of rolls before the game ends?</blockquote>
+<figure><img src="img/1-FRXzmWxNlHMZvFbOah-HLw.webp" alt="One example game. Image by the author." width="897" height="102" loading="lazy"><figcaption>One example game. Image by the author.</figcaption></figure>
+<p>This looks like an easy one. You roll a six with probability 1/6, and if you want two sixes, that will be <em>p</em> = 1/36 since the rolls are independent of each other. The reciprocal value 1/<em>p</em> is the expected value, then, so 36. Right? <strong>Not so fast.</strong></p>
+<p>This argument is the solution for another problem where you roll two dice at the same time, waiting for a (6, 6) to appear. But we have to count the number of <strong>single die </strong>rolls! If we have to roll <strong>two</strong> dice 36 times on average, we get <strong>2</strong> · 36 = 72 total dice rolls.</p>
+<p>However, this 72 <strong>overestimates </strong>what we are searching for. You can see this by looking at the following example:</p>
+<figure><img src="img/1-WqW--WNWUPj-aX_wfLc4dQ.webp" alt="It took five double-rolls (i.e., 10 single-rolls) to get a (6, 6). Image by the author." width="1151" height="248" loading="lazy"><figcaption>It took five double-rolls (i.e., 10 single-rolls) to get a (6, 6). Image by the author.</figcaption></figure>
+<p>We were quite lucky to get two sixes after only 5 throws of both dice at the same time. But we can view this sequence now as a sequence of only 1 die.</p>
+<figure><img src="img/1-AAJo4gBHE8RAiiMckBhy1g.webp" alt="No artificial borders, since we roll the same die repeatedly. We won after five rolls already. Image by the author." width="1151" height="154" loading="lazy"><figcaption>No artificial borders, since we roll the same die repeatedly. We won after five rolls already. Image by the author.</figcaption></figure>
+<p>You can see that in our original game, we would have won after 5 rolls already, whereas in the alternative game with two dice at the same time, it took 10 rolls in total.</p>
+<p>So, how can we actually tackle this problem? Let’s find out! But first, let us do a quick simulation in Python.</p>
+<h2>Simulation</h2>
+<p>Let us do it a bit more generally. Instead of restricting ourselves to rolling two sixes, let’s do <em>n</em> sixes.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> random
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">experiment</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    rolls = [random.randint(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+
+    <span class="hljs-keyword">while</span> <span class="hljs-keyword">not</span> <span class="hljs-built_in">all</span>(roll == <span class="hljs-number">6</span> <span class="hljs-keyword">for</span> roll <span class="hljs-keyword">in</span> rolls[-n:]): <span class="hljs-comment"># check if last n rolls are 6</span>
+        rolls.append(random.randint(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>))
+
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(rolls)</code></pre></div>
+<p>Now, we can simulate our game:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>n = <span class="hljs-number">2</span>
+n_trials = <span class="hljs-number">10000</span>
+
+results = [experiment(n) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_trials)]
+
+<span class="hljs-built_in">sum</span>(results) / <span class="hljs-built_in">len</span>(results)</code></pre></div>
+<p>The result should be <strong>somewhere around 42</strong> (yes, really). That’s less than 72, as expected. Now, let’s do the math to find out if it’s really 42, and maybe even generalize the solution for an arbitrary consecutive length of <em>n</em>.</p>
+<h2>A Working Solution</h2>
+<p>To solve this problem, it’s good to think in terms of <strong>states</strong>, similar to what you do when dealing with discrete-time <em>Markov chains</em>. No worries if you have never worked with or even heard of Markov chains before; my solution will be quite elementary. The states are just a nice way to structure the problem and make it easier to understand.</p>
+<h3>States</h3>
+<p>So, what do I mean by states? For example, there could be <strong>state 0</strong> that describes that <strong>we have seen zero sixes so far</strong> — we still have to roll two sixes. We are in this state at the beginning of the game. No dice rolled yet, still two sixes to go. If we roll something that is not a six, we stay in this state. That roll doesn’t help us.</p>
+<p>However, if we roll our first six, things get interesting. We land in <strong>state 1,</strong> which corresponds to having <strong>seen one six</strong> already. Still one more to go. If we roll another six in this state, we go to state 2, which is the <strong>winning state</strong>! Otherwise, we go back to the beginning — state 0.</p>
+<p>You can also visualize this:</p>
+<figure><img src="img/1-IORWoE_Y3KPYCEHEH8vDAw.webp" alt="In state 2, you win. Image by the author." width="891" height="244" loading="lazy"><figcaption>In state 2, you win. Image by the author.</figcaption></figure>
+<p>I also put the <strong>transition probabilities</strong> there. You can see that you go from state 0 to state 1 with a probability of 1/6, for example.</p>
+<h3>Computing the expected value</h3>
+<p>Eventually, we are interested in the value E[<em>S</em>₀], the expected number of rolls when we start in state 0. According to the<a href="https://en.wikipedia.org/wiki/Law_of_total_expectation" rel="noopener"> law of total expectation</a>, we can now condition on what happens after the first roll.</p>
+<figure><img src="img/1-QnRAEf-OZZa8i7D_0BuU5Q.webp" alt="Image by the author." width="3604" height="84" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>It is easy to determine what P[next roll is six] and P[next roll is not six] are, namely 1/6 and 5/6, respectively. But what is E[<em>S</em>₀ | next roll is not six]? We have lost a roll stay, and in state 0, so E[<em>S</em>₀ | next roll is not six] = E[<em>S</em>₀] + 1. Similarly, for the other value, we get E[<em>S</em>₀ | next roll is six] = E[<em>S</em>₁] + 1 since we also do a roll (the +1), but now we still have to win the game starting from state 1.</p>
+<figure><img src="img/1-1emkrOOD5cB3sVtcXWedXw.webp" alt="Image by the author." width="1431" height="170" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>But what on earth is E[<em>S</em>₁] now? Isn’t that as difficult to compute as E[<em>S</em>₀]? Unfortunately, yes. But let’s still do what we did last time: condition on the next throw.</p>
+<figure><img src="img/1-fg8N3mRsWhm2VRjBcPrMZA.webp" alt="Image by the author." width="2337" height="170" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>With the same logic as before, we have E[<em>S</em>₁ | next roll is not six] = E[<em>S</em>₀] + 1, since again we do a roll, but go back to state 0. On the other hand, we have E[<em>S</em>₁ | next roll is six] = 1 since in this case we always win. We start in state 1, where we have seen a six already, and then the next roll is another six. We get</p>
+<figure><img src="img/1-bUTRbXtFp-xPvjZzkFir2Q.webp" alt="Image by the author." width="1075" height="170" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>So, what now? Instead of getting E[<em>S</em>₀], we have established two equations. Wow. But let me put them together, arrange them in another way:</p>
+<figure><img src="img/1-U9BoNWIIun7-xj14F7Zk6A.webp" alt="Welcome back to the school days! Image by the author." width="954" height="208" loading="lazy"><figcaption>Welcome back to the school days! Image by the author.</figcaption></figure>
+<p>Does this ring a bell? Let’s solve a linear system of equations! Then we even get E[<em>S</em>₁] for free, even if we didn’t ask for it. It turns out that</p>
+<ol><li><strong>E[<em>S</em>₀] = 42</strong> and</li><li>E[<em>S</em>₁] = 36.</li></ol>
+<h3>Generalization</h3>
+<p>So, if we can do it for <em>n</em> = 2, let’s do it for general <em>n</em> now! So, how long do we have to roll for three, four, five, … consecutive sixes?</p>
+<p>We can do the same arguments again:</p>
+<ul><li>If you are in state <em>i</em> and roll a six, you get to state <em>i</em> + 1.</li><li>If you ever don’t roll a six, you go back to state 0.</li><li>In state <em>n</em>, you win.</li></ul>
+<p>You get a larger linear system of equations, but it’s not a problem to solve it. But it is more satisfying to come up with an explicit formula for E[<em>S</em>₀], isn’t it?</p>
+<p>To do this, take a look at the result for the first few values of <em>n</em>:</p>
+<ul><li><em>n</em> = 1: E[<em>S</em>₀] = 6</li><li><em>n</em> = 2: E[<em>S</em>₀] = 42 = 6² + 6 and E[<em>S</em>₁] = 36 = 6²</li><li><em>n</em> = 3: E[<em>S</em>₀] = 258 = 6³ + 6² + 6, E[<em>S</em>₁] = 6³ + 6², and E[<em>S</em>₂] = 6³</li><li>…</li></ul>
+<p>Beautiful. It looks like this is the general pattern for arbitrary <em>n</em>:</p>
+<figure><img src="img/1-D71PUPVWR_8awbgTE5zs2g.webp" alt="Our solution candidate. Image by the author." width="636" height="240" loading="lazy"><figcaption>Our solution candidate. Image by the author.</figcaption></figure>
+<p>I added a superscript (<em>n</em>) to show that we work in a more general setting now. Let’s test if the general solution is indeed correct! These are the equations that come from our argument above:</p>
+<figure><img src="img/1-fpT-BQeEm5j7PybAlpdiTg.webp" alt="The first equation is valid for all i = 0, 1, …, n-1. Image by the author." width="1483" height="301" loading="lazy"><figcaption>The first equation is valid for all i = 0, 1, …, n-1. Image by the author.</figcaption></figure>
+<p>Let us plug our potential solution into the formula and verify that it fits. Our candidate fulfills the second equation since, in this case, we have an empty sum. So, let us check the first equation.</p>
+<figure><img src="img/1-OA61QAkvXY9arjdt_WTodw.webp" alt="Image by the author." width="1584" height="1141" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The last equation is correct since it is a <a href="https://en.wikipedia.org/wiki/Geometric_series" rel="noopener">geometric sum</a>. In general, we have</p>
+<figure><img src="img/1-ORVEAa_lxpXb-Pj2vIQkDQ.webp" alt="The geometric sum formula. Image by the author." width="570" height="253" loading="lazy"><figcaption>The geometric sum formula. Image by the author.</figcaption></figure>
+<p>for all <em>a</em> ≠ 1, as you can <a href="https://en.wikipedia.org/wiki/Geometric_series#/media/File:Geometric_progression_sum_visual_proof.svg" rel="noopener">see here</a>.</p>
+<p>So, we have proven that the general formula is indeed</p>
+<figure><img src="img/1-D71PUPVWR_8awbgTE5zs2g.webp" alt="Our verified solution candidate! Image by the author." width="636" height="240" loading="lazy"><figcaption>Our<strong> verified</strong> solution candidate! Image by the author.</figcaption></figure>
+<p>Using the geometric sum again, we can find a simple formula for the number we care about most:</p>
+<figure><img src="img/1-FmnpVlsiltWP0wbX3mrqfA.webp" alt="The final result. Note that for n = 1 we get 6, and for n = 2 we get 42. Just as expected. Image by the author." width="705" height="171" loading="lazy"><figcaption>The final result. Note that for n = 1 we get 6, and for n = 2 we get 42. Just as expected. Image by the author.</figcaption></figure>
+<h2>Homework</h2>
+<p>Think about a formula for a general success probability <em>p</em> instead of only 1/6.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/how-long-until-you-roll-two-consecutive-sixes-e184292141d5">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

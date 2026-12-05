@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Better-Than-Random Decisions in Uninformed Settings – Robert Kübler</title>
+  <meta name="description" content="Two envelopes with different amounts of money in them. Learn how to increase you winning chance!" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/better-than-random-decisions-in-uninformed-settings-3081d81ed2b8" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Better-Than-Random Decisions in Uninformed Settings" />
+  <meta property="og:description" content="Two envelopes with different amounts of money in them. Learn how to increase you winning chance!" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/better-than-random-decisions-in-uninformed-settings/" />
+  <meta property="article:published_time" content="2021-03-14" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Better-Than-Random Decisions in Uninformed Settings</h1>
+      <p class="lead">Two envelopes with different amounts of money in them. Learn how to increase you winning chance!</p>
+      <p class="meta"><time datetime="2021-03-14">March 14, 2021</time> · 4 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Mathematics</span><span class="tag tag--on-brand">Probability</span><span class="tag tag--on-brand">Riddles</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-AWCeWOyr6zEcn9hA.webp" alt="Photo by Anita Jankovic on Unsplash" width="5184" height="3456" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@dslr_newb?utm_source=medium&amp;utm_medium=referral" rel="noopener">Anita Jankovic</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>In this article, I want to introduce you to a simple problem with an easy-to-apply, yet awfully unintuitive solution. It is one kind of <em>envelope problem</em> and goes like this</p>
+<blockquote>There are two envelopes with some different amounts x and y of money in them. The envelopes look exactly the same and are randomly shuffled before they reach your hands.</blockquote>
+<figure><img src="img/1-bVyYn9hzIj-n4NSdB29-YA.webp" alt="Two envelopes, filled with money. Image by the author." width="628" height="142" loading="lazy"><figcaption>Two envelopes, filled with money. Image by the author.</figcaption></figure>
+<p>Now, you can open <strong>one</strong> of them and decide whether</p>
+<ul><li>to keep the money that is inside or</li><li>throw away the money that is inside (sorry, that’s the rules 😅), open the <strong>other</strong> envelope and keep the money inside of this one.</li></ul>
+<p>Of course, you try to maximize your reward by picking the best envelope.</p>
+<p>That’s it. It’s worth stressing out that <strong>you do not know the values of <em>x</em> and <em>y </em>in advance</strong>. If you did, the problem of picking the better envelope would be trivial. Also, let us assume that <em>x ≠ y </em>since otherwise both envelopes are <em>the best</em> and the chance of winning the bigger price is also 100%.</p>
+<h2>Problem Analysis</h2>
+<p>So, what to do? We don’t have any information: The letters are shuffled, look the same, and we don’t even know the amount of money that is inside. So there is not really a way to apply some strategy and boost the probability of success beyond 50%, right? Are we dealing with a lost cause?</p>
+<p><strong>Of course not. </strong>Otherwise, this article would not exist, duh! There are some easy strategies everyone could come up with:</p>
+<ol><li>Always stick with the first envelope.</li><li>Always switch the envelope.</li></ol>
+<p><strong>Spoiler:</strong> applying one of these two strategies leaves you off with a probability of 50% only of getting the bigger reward. That is because both envelopes were shuffled beforehand, nothing you can do about it.</p>
+<p>Let us now cover another strategy that is better suited to increase our success probability.</p>
+<h2>Increase the Chances</h2>
+<p>First, let us assume <em>x &lt; y</em>. Imagine that you know a number <em>z</em> that is between <em>x</em> and <em>y</em>.</p>
+<figure><img src="img/1-j_4TZlpa6BnSoJrUZ1U1OQ.webp" alt="" width="636" height="133" loading="lazy"></figure>
+<p>In this case, we could apply the following simple strategy:</p>
+<ol><li>Open an envelope.</li><li>If the amount inside is smaller than <em>z</em>, choose the other envelope.</li><li>Otherwise, stick with the initial envelope and call it a day.</li></ol>
+<p>Note that this strategy makes us certainly win. So, what’s the catch? <strong>We don’t have such a <em>z</em>.</strong> We need to adapt, so…</p>
+<blockquote>What about if we randomly sample some z and use this?</blockquote>
+<p>It sounds crazy but let us go through some code and the calculations to see how this can be any good. In the following, let’s assume that <strong><em>z</em> comes from a continuous distribution</strong>.</p>
+<h3>Implementation</h3>
+<p>If you are not convinced (and you shouldn’t!), just run this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+n_trials = <span class="hljs-number">10_000</span>
+x = <span class="hljs-number">10</span>
+y = <span class="hljs-number">50</span>
+
+n_successes = <span class="hljs-number">0</span>
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_trials):
+    picked_number = np.random.choice([x, y])
+    other_number = x + y - picked_number <span class="hljs-comment"># unknown</span>
+
+    z = np.random.exponential(<span class="hljs-number">5</span>)
+    <span class="hljs-keyword">if</span> z &gt; picked_number: <span class="hljs-comment"># switch</span>
+        picked_number = other_number
+
+    <span class="hljs-keyword">if</span> picked_number == <span class="hljs-built_in">max</span>(x, y):
+        n_successes += <span class="hljs-number">1</span>
+
+<span class="hljs-built_in">print</span>(n_successes / n_trials)</code></pre></div>
+<p>You will get a success probability of about 57%. Let us now do the math to compute the exact advantage.</p>
+<h3>Calculate the advantage</h3>
+<p>Let us consider two cases:</p>
+<ol><li>The first envelope we pick contains <em>x</em> (i.e. the smaller amount).</li><li>The first envelope we pick contains <em>y</em> (that is what we want).</li></ol>
+<p><strong>The case for <em>x </em>first:</strong> If we get <em>x</em> first, we have to switch the envelope to end up with <em>y</em>. When does this happen according to our strategy? It happens whenever our randomly sampled <em>z</em> is larger than <em>x. </em>This means that in this case, we win with a probability of <em>P</em>(<em>z &gt; x</em>).</p>
+<p><strong>The case for <em>y </em>first:</strong> If we get <em>y</em> first, we have to stick with the envelope. This happens whenever our randomly sampled <em>z</em> is smaller than y<em>. </em>This means that in this case, we win with a probability of <em>P</em>(<em>z &lt; y</em>).</p>
+<p>Since we land in both of these cases with a probability of 50% (the envelopes were shuffled), we end up with a total success probability of</p>
+<figure><img src="img/1-uOuh88jVgZiBmdTYZi8zQw.webp" alt="Image by the author." width="2739" height="882" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p><strong>We can see that this probability is at least 50%, and if <em>P</em>(<em>x </em>&lt;<em> z </em>&lt;<em> y</em>) &gt; 0, it’s even larger!</strong></p>
+<p>The magnitude of this advantage ranges</p>
+<ul><li>from 0% when <em>z</em> is never between <em>x</em> and <em>y</em></li><li>to 50% when <em>z</em> is always between <em>x</em> and <em>y.</em></li></ul>
+<p>Since we don’t know <em>x</em> and <em>y</em>, we will probably end up somewhere in between. Choosing any distribution that can take on any number makes this advantage definitely strictly greater than zero. Take the normal distribution, for example. For this distribution, we have <em>P</em>(<em>x </em>&lt; <em>z </em>&lt;<em> y</em>) &gt; 0, whatever <em>x</em> and <em>y</em> are.</p>
+<p><strong>The good thing:</strong> The further <em>x</em> and <em>y</em> are apart, the larger the advantage gets since it is easier to roll a number between them!</p>
+<h3>Incorporate more knowledge</h3>
+<p>In our special case, hopefully, <em>x</em> and <em>y</em> are at least positive numbers. Then, we could also use an exponential distribution not waste any probability density on negative numbers.</p>
+<blockquote>If you have more knowledge about the magnitudes of x and y, you can use this to narrow down the distribution of z even more!</blockquote>
+<p>If you know that both numbers are larger than zero and smaller than a million, for example, you can use the uniform distribution between 0 and 1,000,000.</p>
+<h2>Conclusion</h2>
+<p>We have shed light on a special type of envelope problem where we don’t have much data to deal with. Still, we could find a solution that allows us to get the larger reward with a probability that is greater than 50%.</p>
+<p>The beauty of this is that you can use this solution for many problems where you don’t have many clues. And it’s an extremely simple solution that people can understand even without knowing mathematics:</p>
+<blockquote>You create your own reference point by rolling a die (z) and act according to it.</blockquote>
+<p>This is what people naturally do anyway: You have to do a task, but got no instructions on what the goal could be? Well, imagine some <em>reasonable</em> goal, work towards it and see if you achieved it. If not, keep working; otherwise, stop.</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/better-than-random-decisions-in-uninformed-settings-3081d81ed2b8">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

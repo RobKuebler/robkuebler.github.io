@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yay or Nay: How Many People Do You Actually Need to Ask? – Robert Kübler</title>
+  <meta name="description" content="Understanding the Chernoff and Hoeffding bounds with the Mars Oxygen Referendum" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/yay-or-nay-how-many-people-do-you-actually-need-to-ask-c67f37a465b1" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Yay or Nay: How Many People Do You Actually Need to Ask?" />
+  <meta property="og:description" content="Understanding the Chernoff and Hoeffding bounds with the Mars Oxygen Referendum" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/yay-or-nay-how-many-people-do-you-actually-need-to-ask/" />
+  <meta property="article:published_time" content="2025-12-01" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Yay or Nay: How Many People Do You Actually Need to Ask?</h1>
+      <p class="lead">Understanding the Chernoff and Hoeffding bounds with the Mars Oxygen Referendum</p>
+      <p class="meta"><time datetime="2025-12-01">December 1, 2025</time> · 6 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Probability Theory</span><span class="tag tag--on-brand">Statistics</span><span class="tag tag--on-brand">Mathematics</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/1-A90hbBfmcgAYACBVPTkWXg.webp" alt="Image by the author using Gemini." width="1408" height="768" loading="lazy"><figcaption>Image by the author using Gemini.</figcaption></figure>
+<p>Imagine we are the campaign managers for the most critical vote in the history of our Mars Colony. It is the day of <strong>The Great Oxygen Referendum</strong>.</p>
+<p>The question on the ballot is simple:</p>
+<blockquote><em>Should we increase the oxygen levels in the biodome by 5%?</em></blockquote>
+<p>As data scientists, we want to know the pulse of the colony. We need to know if the residents are in favor or if they prefer the current air mixture. The colony has <strong>1,000,000 residents</strong>. Asking every single one of them before election day is impossible. It is too expensive, too slow, and administratively difficult.</p>
+<p>So we do what we always do in these situations. <strong>We take a sample.</strong></p>
+<figure><img src="img/1-Uy4obPGRWG2hFLADrDHdyg.webp" alt="Image by the author using Gemini." width="2816" height="1536" loading="lazy"><figcaption>Image by the author using Gemini.</figcaption></figure>
+<p>We decide to call <strong>500 random citizens</strong>. 300 say “Yes” and 200 say “No” to the oxygen increase. This gives us an approval rate of 60%. We might be tempted to celebrate, but a careful statistician knows that we have a problem.</p>
+<h3><strong>The Problem with Randomness</strong></h3>
+<p>The result we just got is random. It depends entirely on who picked up the phone. What if we just happened to call the only 300 people who really love oxygen? What if the other 999,500 people hate the idea?</p>
+<p>This is the fundamental anxiety of statistics. When we look at a subset of data, the result is a<strong> random variable</strong>. We cannot be 100% sure that our sample reflects reality. To illustrate this, I simulated querying 500 people with a true approval rate of 60% 10,000 times. Here is how a histogram might look like:</p>
+<figure><img src="img/1-gGGymoE2yZjQR0-5hwswjQ.webp" alt="Image by the author." width="620" height="457" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You can see that it spreads around the 60% quite a bit, reaching from around 52.5% up to 67.5%. This already shows us that asking 500 people might not be enough to get a good estimate of the real approval rate.</p>
+<h3><strong>Statistics to the Rescue</strong></h3>
+<p>We need a mathematical guarantee. We want to be able to say something like:</p>
+<blockquote>I am 95% confident that the true approval rating is between 59% and 61%.</blockquote>
+<p>In this article, we will see how certain inequality formulas come into play here. While the Central Limit Theorem tells us that our sample average approaches the true mean, these inequalities give us strict exponential bounds on the probability that our estimate is wrong. It allows us to calculate exactly how many people we need to ask to be confident within a specific margin of error.</p>
+<h3>Mathematical Model</h3>
+<p>Let us first translate our Mars referendum problem into mathematical language. We are interested in the true proportion of people who are in favor of the oxygen increase. We will call this unknown true proportion <em>p</em>. If 60% of the colony wants the increase, then <em>p</em> = 0.6. Our goal is to bound <em>p</em> as accurately as possible.</p>
+<p>To do this, we query <em>n</em> random people. We can define the response of the <em>i</em>-th person we ask as a random variable <em>Xᵢ</em>. Since the answer is binary (Yes or No), we model this as a <strong>Bernoulli variable</strong>.</p>
+<figure><img src="img/1-xu0NmwaD2O6yFmNGlgCJNA.webp" alt="Image by the author." width="723" height="193" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The probability that any specific person says “Yes” is exactly the true proportion <em>p = P</em>(<em>Xᵢ = 1</em>)<em>.</em></p>
+<p><strong>The assumption of independence</strong></p>
+<p>We assume that the random variables <em>X</em>₁, <em>X</em>₂, …, <em>Xₙ</em> are <strong>independent </strong>since our population is large (1,000,000) and our sample is relatively small.</p>
+<p><strong>The sample mean</strong></p>
+<p>It is natural to calculate the average of all <em>n</em> people we asked to get an estimate of <em>p</em>.</p>
+<figure><img src="img/1-EdhAlWGGG2ITlhbt4K0dIg.webp" alt="Image by the author." width="327" height="185" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This value is the share of people in our sample who said “Yes.” If we ask 500 people and 300 say “Yes,” then <em>X̅</em> = 0.6.</p>
+<p>We hope that our sample mean <em>X̅</em> is very close to the true mean <em>p</em>. However, since <em>X̅ </em>depends on random draws, it might deviate from <em>p</em>. We want to ensure that the distance between our estimate and the truth is small.</p>
+<p>Mathematically, we want to bound the probability that the error is larger than a small threshold <em>ε</em>.</p>
+<figure><img src="img/1-ezGJxd4g9k498L8YzM7XqA.webp" alt="Image by the author." width="432" height="100" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Here is what the Greek letters represent in our polling context.</p>
+<ul><li><strong>Margin of error <em>ε</em>.</strong> If we want to be accurate within 1%, then <em>ε</em> = 0.01.</li><li><strong>Confidence parameter <em>δ</em>.</strong> This is the probability that our poll is wrong. If we want to be 95% confident, then <em>δ</em> = 0.05.</li></ul>
+<p>So, the formula means:</p>
+<blockquote>I am (1 - <strong><em>δ</em></strong>) confident that the true approval rating is between <em>X̅ </em>- <strong><em>ε and </em></strong><em>X̅ </em><strong><em>+ ε</em></strong>.</blockquote>
+<p>Our objective is now clear. We need to find a sample size <em>n</em> large enough so that the probability of being “far off” (more than <em>ε</em>) is “very small” (less than <em>δ</em>).</p>
+<h3>Chernoff Bound</h3>
+<p>We have our problem set up. We want to ensure that the difference between our sample mean <em>X̅</em> and the true proportion <em>p</em> is small. To solve this, we turn to a famous result in probability theory known as the <a href="https://en.wikipedia.org/wiki/Chernoff_bound" rel="noopener"><strong>Chernoff bound</strong></a>. It has many forms, such as an additive and a multiplicative one. Also, there are tradeoffs between</p>
+<ul><li>tight bounds that are harder to handle since the expressions are complex, and</li><li>looser bounds with simpler formulas that make it easier to work with.</li></ul>
+<p>You can find the different forms on the websites that I linked. The important thing is that the inequality below follows from the formulas <a href="https://en.wikipedia.org/wiki/Chernoff_bound#Multiplicative_form_%28relative_error%29" rel="noopener">here</a>:</p>
+<figure><img src="img/1-GWxnbv2wUi_zs4ArE59Lng.webp" alt="Chernoff bound for our example. Image by the author." width="750" height="170" loading="lazy"><figcaption>Chernoff bound for our example. Image by the author.</figcaption></figure>
+<p>Here, you can see that the error of being more than <em>ε</em><strong><em> </em></strong>away from the true parameter <em>p</em> <strong>decreases exponentially in <em>n</em></strong>, which is great news! This is something much stronger than we get from <a href="https://en.wikipedia.org/wiki/Chebyshev%27s_inequality" rel="noopener">Chebyshev’s inequality</a>, for example.</p>
+<p>If we want to find the <em>n</em> that makes this probability smaller than <em>δ</em>, we can solve</p>
+<figure><img src="img/1-qqXsjrxhugkP_M2OycQE3w.webp" alt="Image by the author." width="428" height="186" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>which in turn yields</p>
+<figure><img src="img/1-giL786pBuzzwFxVNoQR2bQ.webp" alt="The minimum sample size according to the Chernoff bound. Image by the author." width="328" height="160" loading="lazy"><figcaption>The minimum sample size according to the Chernoff bound. Image by the author.</figcaption></figure>
+<p>where the brackets mean “round up to the next integer”.</p>
+<p>So, we need to query at least this number of people to ensure that we make an error more than <em>ε </em>with probability less than<em> δ. </em>For<em> ε</em> = 0.01, <em>δ</em> = 0.05, and <em>p</em> = 0.6, we get <strong><em>n</em> = 66,400</strong>, which is much bigger than the initial 500.</p>
+<blockquote><strong><em>And this approach even has another problem: we have to know p.</em></strong><em> But if you do the math, you can see that an </em><strong><em>upper bound</em></strong><em> for </em>p<em> is enough to know to get a valid minimum sample size. If you are unsure, you can use </em>p<em> = 1 in the worst case.</em></blockquote>
+<p>So, we have achieved what we wanted! But let me show you a different inequality that sometimes works better than Chernoff’s.</p>
+<h3>Hoeffding’s Inequality</h3>
+<p>There is another related inequality called <a href="https://en.wikipedia.org/wiki/Hoeffding%27s_inequality" rel="noopener"><strong>Hoeffding’s inequality</strong></a> that is also useful in our context. Hoeffding’s inequality can be applied more generally, but the bound is sometimes looser than Chernoff’s. However, in our case, this Hoeffding can give us an even better bound:</p>
+<figure><img src="img/1-UUOrUb8JdzZg8VkQn43fKw.webp" alt="Hoeffding’s inequality for our example. Image by the author." width="712" height="95" loading="lazy"><figcaption>Hoeffding’s inequality for our example. Image by the author.</figcaption></figure>
+<p>This resolves to a minimum sample size of</p>
+<figure><img src="img/1-uorCInJaMUf3Y3AEjz14pw.webp" alt="The minimum sample size according to the Hoeffding’s inequality. Image by the author." width="282" height="181" loading="lazy"><figcaption>The minimum sample size according to the Hoeffding’s inequality. Image by the author.</figcaption></figure>
+<p>For<em> ε</em> = 0.01 and <em>δ</em> = 0.05, we get <strong><em>n</em> = 18,445</strong>. Still big, but less than the over 60,000 from before.</p>
+<blockquote><strong><em>Homework for you:</em></strong><em> In general, you can show that Hoeffding’s inequality is better than Chernoff’s in our case if and only if </em>p<em> &gt; 1/6.</em></blockquote>
+<p>Here are some more examples for different values of <em>ε</em> and <em>δ:</em></p>
+<figure><img src="img/1-VwgZzEFwq4fjFlTnuBg5zg.webp" alt="Hoeffding results. Image by the author." width="777" height="477" loading="lazy"><figcaption>Hoeffding results. Image by the author.</figcaption></figure>
+<p>Here, you can see that <em>ε </em>has a bigger influence on the minimum sample size<em> </em>than <em>δ. </em>Once you go from 1% to 2%, the minimum sample sizes drop significantly. So, if you are willing to make a 2% error in the result, you can even get away with way fewer than 10,000 people, which is <strong>less than 1% of the population</strong>.</p>
+<h3>Conclusion</h3>
+<p>We have done the hard work. We defined our problem, derived the bound, and plugged in our desired constraints: a <strong>1% margin of error</strong> with <strong>95% confidence</strong>. The formula gives us a clear answer: <strong>18,445</strong>.</p>
+<p>We now know we only need to survey roughly <strong>1.8%</strong> of the population. By asking just over 18,000 people, we obtain the same scientific certainty as if we had asked hundreds of thousands, saving the colony massive amounts of oxygen and administrative effort.</p>
+<p>To that end, we have used Chernoff’s and Hoeffding’s inequalities, two related bounds that give exponential bounds as opposed to Chebyshev’s. In our case, Hoeffding’s was better, but this depends on the specific distributions at hand. It is typically wise to try both and see which one gives the lower minimal sample size.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/yay-or-nay-how-many-people-do-you-actually-need-to-ask-c67f37a465b1">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

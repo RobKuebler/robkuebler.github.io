@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staying Competitive With Linear Models – Robert Kübler</title>
+  <meta name="description" content="With the right features, a linear model can become a beast" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/staying-competitive-with-linear-models-19444bc3698e" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Staying Competitive With Linear Models" />
+  <meta property="og:description" content="With the right features, a linear model can become a beast" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/staying-competitive-with-linear-models/" />
+  <meta property="article:published_time" content="2021-08-09" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Staying Competitive With Linear Models</h1>
+      <p class="lead">With the right features, a linear model can become a beast</p>
+      <p class="meta"><time datetime="2021-08-09">August 9, 2021</time> · 10 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Artificial Intelligence</span><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Linear Regression</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-EEyB0gaqQ3ct08sZ.webp" alt="Photo by Z S on Unsplash" width="5922" height="3948" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@kovacsz1?utm_source=medium&amp;utm_medium=referral" rel="noopener">Z S</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>As</span> a data scientist, you have a lot of different types of shiny machine learning models to choose from. There are neural network models, gradient boosting models, bagging models, just to name a few main categories.</p>
+<p>In the shadows of these fellas, there also exist models like linear and logistic regression. Linear models are often merely used as a baseline in the best case and made fun of in the worst case. However, I think this is unjustified. In a nutshell, my plea is the following:</p>
+<figure><img src="img/1-BgW7Cc1BR2YqnmZyHOsmtg.webp" alt="Created on imgflip.com by the author." width="577" height="432" loading="lazy"><figcaption>Created on imgflip.com by the author.</figcaption></figure>
+<p>Let me explain what I mean by this by considering <strong>regression tasks</strong>, but remember that the same goes for classification tasks as well.</p>
+<p>First, I will show you what linear regression with <strong>bad</strong> features leads to, so you do not fall for it. Then, I will show you that linear regression is quite versatile and can be used for <strong>simulating complicated models</strong> if given <strong>good</strong> features. In the end, we will use linear regression for easy and effective time series forecasting.</p>
+<h3>Adding polynomial features (bad!)</h3>
+<p>We have probably done it all. One of the most common and easiest, yet horrible ways to create new features is by adding polynomial powers of the base features. Instead of only using the feature <em>x</em>, you also add <em>x</em>²<em>, x</em>³<em>, …</em> as features and then do a multivariate linear regression. Let us create a small one-dimensional dataset that is not linear in <em>x </em>to illustrate this, so everyone is on the same page.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+np.random.seed(<span class="hljs-number">123</span>)
+
+x = np.random.uniform(<span class="hljs-number">0</span>, <span class="hljs-number">10</span>, <span class="hljs-number">10</span>)
+y = <span class="hljs-number">3</span>*np.sin(x) + x + np.random.randn(<span class="hljs-number">10</span>)</code></pre></div>
+<p>A simple linear regression with <em>x</em> as the only feature yields a line that does not fit the data too well.</p>
+<figure><img src="img/1-F4gIxKRJwW4kIBbv_sPP2A.webp" alt="Image by the author." width="1059" height="520" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Let us add some polynomial terms up to the fourth power now.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LinearRegression
+<span class="hljs-keyword">from</span> sklearn.preprocessing <span class="hljs-keyword">import</span> PolynomialFeatures
+<span class="hljs-keyword">from</span> sklearn.pipeline <span class="hljs-keyword">import</span> make_pipeline
+
+lr = make_pipeline(
+    PolynomialFeatures(degree=<span class="hljs-number">4</span>),
+    LinearRegression()
+)
+    
+lr.fit(x.reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>), y)</code></pre></div>
+<p>We get this fit:</p>
+<figure><img src="img/1-OAowWC7l8S8hHR0mydxg-g.webp" alt="Image by the author." width="1071" height="520" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Much better, right? We can go even crazier by setting <code>degree=9</code> , and get the following:</p>
+<figure><img src="img/1-aAjBSnXRiP-QhXYybO5jAw.webp" alt="" width="1086" height="520" loading="lazy"></figure>
+<p>It’s hard to see but this is a perfect fit, it passes through all the points. Unfortunately, the curve is <em>swinging around</em> a lot. All of the labels <em>y</em> in the training set are between 0 and 12, but the model somehow predicts values larger than 10.000 for around <em>x</em> &lt; 1. Why? <strong>Because polynomial features are bad. </strong>And sadly, this is often where the linear regression journey ends.</p>
+<blockquote>“Linear models are for children, let’s move on to the good stuff. Models involving trees or feed-forward connections, you know!” — maybe you?</blockquote>
+<p>However, let me show you why thinking like this is wrong. It is possible to create linear models that behave exactly like neural networks or models based on decision trees. You just need <em>good</em> features, not polynomial ones.</p>
+<h2>Simulating Advanced Models</h2>
+<h3>Neural networks</h3>
+<p>As a quick reminder, this is an example of a simple feed-forward neural network with one hidden layer of size three that takes a single number <em>x</em> as an input and outputs a value <em>y </em>(without biases):</p>
+<figure><img src="img/1-opB36TJAEBFNZ2RCLTqFnQ.webp" alt="Image by the author." width="1122" height="642" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You can see that <em>x</em> enters the neural network. It then gets transformed using three different transformations <em>T</em>₁, <em>T</em>₂, and <em>T</em>₃, leaving us with three new values <em>x</em>₁ = <em>T</em>₁(<em>x</em>), <em>x</em>₂ = <em>T</em>₂(<em>x</em>), and <em>x</em>₃ = <em>T</em>₃(<em>x</em>). These transformations usually involve multiplications, summations, and some kind of non-linear activation functions, such as <a href="https://en.wikipedia.org/wiki/Rectifier_%28neural_networks%29" rel="noopener">ReLU</a> or <a href="https://en.wikipedia.org/wiki/Sigmoid_function" rel="noopener">Sigmoid</a>.</p>
+<p>These three derived values are then used as inputs for the final step of the neural network: multiplying them by some values <em>α</em> and then adding everything together. Hence, the final output is <em>y</em> = <em>α</em>₁<em>x</em>₁ + <em>α</em>₂<em>x</em>₂ + <em>α</em>₃<em>x</em>₃ = <em>α</em>₁<em>T</em>₁(<em>x</em>) + <em>α</em>₂<em>T</em>₂(<em>x</em>) + <em>α</em>₃<em>T</em>₃(<em>x</em>).</p>
+<blockquote>Observe how the last equation is just a linear model in the three new features <em>x</em>₁, <em>x</em>₂, and <em>x</em>₃!</blockquote>
+<p>This is the magic about neural networks: features are assembled automatically. We don’t have to handcraft them as we did with the polynomial features, the network learns them instead. But once we derived these new features, the last step is running a simple linear regression.</p>
+<p>Let’s see a concrete example using our small toy dataset.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.neural_network <span class="hljs-keyword">import</span> MLPRegressor
+
+mlpr = MLPRegressor(
+    hidden_layer_sizes=(<span class="hljs-number">3</span>,),
+    random_state=<span class="hljs-number">142</span>,
+    max_iter=<span class="hljs-number">10000</span>
+)
+mlpr.fit(x.reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>), y)</code></pre></div>
+<p>This yields the following output:</p>
+<figure><img src="img/1-eN4XZpvblNPELQ-g56B_yQ.webp" alt="Image by the author." width="1059" height="520" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This is all fine, but now I claim that we can recreate this output with a simple linear regression when using the right features. And we can get these features from the trained neural network. The following code simulates what the neural network is doing up to the middle part: it takes our 10 samples of one-dimensional input and turns them into 10 samples of three-dimensional smarter input.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>transformation_coefs = mlpr.coefs_[<span class="hljs-number">0</span>]
+transformation_biases = mlpr.intercepts_[<span class="hljs-number">0</span>]
+x_linear_transformation = x.reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>) @ transformation_coefs + transformation_biases <span class="hljs-comment"># linear transformation</span>
+x_clever = np.maximum(x_linear_transformation, <span class="hljs-number">0</span>) <span class="hljs-comment"># ReLU</span></code></pre></div>
+<p>Graphically, this happens:</p>
+<figure><img src="img/1-6-aNVNOYSI0wThobXLsy2Q.webp" alt="Image by the author." width="1248" height="868" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We can now use <code>x_clever</code> instead of <code>x</code> to train a linear regression model. The result is the following:</p>
+<figure><img src="img/1-mG3_khcAWj9wcaX6rx4ebw.webp" alt="Image by the author." width="1059" height="520" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Note that the linear regression fit is a bit different. It turns out that it follows the training data even better than the output of the neural network! This is due to the fact that the neural network has to optimize a lot of parameters at once — it has to focus on feature creation <strong>and</strong> the actual linear regression at the end. Especially the first step is responsible for the trouble, as it makes the fitting process optimizing a non-convex function, which is hard. On the other hand, finding the best parameters for linear regression is easy.</p>
+<p>So, in this case, we could even improve the performance a little bit, at least on the training set. We still have to watch out for overfitting, but this is not our topic here. <strong>The point is: With the right features, we were able to build a model that is as good as a neural network.</strong></p>
+<p>I hear you say already:</p>
+<blockquote>“Ok, so we train a neural network first. Then, we extract features from it to train a linear model, which is as good as the original neural network. Why not use the neural network directly?”</blockquote>
+<p>And you are right. We invested more work to create a linear model that is about as good as the original neural network. <strong>But I never said that finding good features is easy. This is actually the hard part about modeling in general.</strong></p>
+<p>The art is to come up with good features without having to peek into what some neural network is doing. And these features can also look completely different than what a neural network creates. We don’t have to use ReLU functions or anything like this. In our case, for example, sin(<em>x</em>) would make a great feature since we even used it in the data generation process.</p>
+<p>Anyway, we have seen how to simulate the output of a neural network using linear regression. Let us move on to trees now, as we can do the same there!</p>
+<h3>Decision trees</h3>
+<p>I will not introduce how decision trees work, as there are many great resources to brush up your knowledge about this. You only have to know that decision trees output piecewise constant functions. Let us train a decision tree with a depth of two.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.tree <span class="hljs-keyword">import</span> DecisionTreeRegressor
+
+dt = DecisionTreeRegressor(max_depth=<span class="hljs-number">2</span>)
+dt.fit(x.reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>), y)</code></pre></div>
+<p>The result is a piecewise constant function with (at most) 2^max_depth different values.</p>
+<figure><img src="img/1-D5r_gytolCD2GV54t9QLVw.webp" alt="Image by the author." width="1059" height="520" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>To extract features that allow us to simulate this function, the points where the function values change — the <em>splitting points</em> — are important. We can get them like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.tree <span class="hljs-keyword">import</span> plot_tree
+
+plot_tree(dt)</code></pre></div>
+<figure><img src="img/1-s_DvZtrTwNfnrQQaXGg5hg.webp" alt="Image by the author." width="528" height="333" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Furthermore, let us add two more points at -∞ and ∞. In total, we have splitting points at (-∞, 4.08, 6.18, 6.91, ∞), and the features we create will look like this:</p>
+<figure><img src="img/1-yplTB6CSMam9Hbtf30DBuQ.webp" alt="Image by the author." width="875" height="162" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Where (<em>a</em>₁=-∞<em>, a</em>₂<em>, a</em>₃,…, ∞) are the splitting points in ascending order.</p>
+<blockquote><strong><em>Note:</em></strong><em> This basically means that we bin the samples, see below.</em></blockquote>
+<p>With pandas, you can do it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+split_points = [-np.inf, <span class="hljs-number">4.076</span>, <span class="hljs-number">6.181</span>, <span class="hljs-number">6.906</span>, np.inf]
+
+x_clever = pd.get_dummies(
+    pd.cut(
+        x,
+        bins=split_points),
+    prefix=<span class="hljs-string">&#x27;x&#x27;</span>
+)</code></pre></div>
+<figure><img src="img/1-zcViB0f-MEcF2qAWq6PO6g.webp" alt="" width="1802" height="868" loading="lazy"></figure>
+<p>Doing linear regression with these new features gives us:</p>
+<figure><img src="img/1-1YL9jQ_gdyr5A9Ba2fTr0w.webp" alt="Image by the author." width="1059" height="520" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In this case, you cannot distinguish the original from the linear model, they are exactly the same. This is because a decision tree does not have the same numerical difficulties that a neural network has. <strong>So, we learned how to simulate a single decision tree with linear regression!</strong></p>
+<p>Again: coming up with these features is not trivial, but once you have them, everything is easy.</p>
+<p>And we could even continue from here: random forests, AdaBoost, gradient boosting, extra trees, … are all merely sums of decision trees with special weightings. Sums of piecewise constant functions are piecewise constant functions as well, just with potentially more splitting points. <strong>This means that we can also simulate these more advanced tree models with linear models as well, given the right features!</strong></p>
+<h2>Time Series Forecasting</h2>
+<p>So far, we have dealt with a lot of abstract stuff. Linear models are, in theory, as good as more complex models, given the <em>right</em> features. But how can these right features look, if we don’t want to use pre-trained neural networks or tree-based models?</p>
+<p>I think a simple, yet extremely useful domain to find an example is <strong>time series forecasting</strong>, an exercise that arises a lot in your daily data science job.</p>
+<h3>The data</h3>
+<p>Let us use some real data now. First, install sktime via <code>!pip install sktime</code> , a great library time series forecasting. We can get an air passenger dataset as follows:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.datasets <span class="hljs-keyword">import</span> load_airline
+
+y = load_airline()</code></pre></div>
+<p>The data looks like this:</p>
+<figure><img src="img/1-ICdZdHfcbiSDX-Pifg3KYA.webp" alt="Image by the author." width="1068" height="520" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>There are two things that should catch your eye:</p>
+<ol><li>there is an upward trend, and</li><li>there is yearly seasonality.</li></ol>
+<p>If people want to make a forecast, usually they choose statistical methods like <a href="https://en.wikipedia.org/wiki/Autoregressive_integrated_moving_average" rel="noopener">ARIMA</a>, SARIMA, SARIMAX, …, but I am not a huge fan of them because they are too complex. Let’s do something simple, with interpretable features and a simple linear model.</p>
+<h3>A simple linear model</h3>
+<p>To capture the upward trend, we can just create a feature that counts up. The earliest observation — in our case January 1949 — gets the value 0, February 1949 gets value 1, March 1949 gets values 3, …. In code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LinearRegression
+
+x = np.arange(<span class="hljs-built_in">len</span>(y)).reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
+lr = LinearRegression().fit(x, y)
+
+y_forecast = pd.Series(lr.predict(x), index=y.index)</code></pre></div>
+<p>The result looks like this:</p>
+<figure><img src="img/1-fk5eybhMRQbvZCDBaT5HMw.webp" alt="Image by the author." width="1068" height="520" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>It does not look horrible, especially considering that we have only added a single feature so far. To model the yearly seasonality, the easiest way is to create one-hot encoded variables for each month, one example being a feature “month_5” that has a value of 1 in month number 5 (May) and 0 else. You can do it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>X = pd.get_dummies(y.index.month, prefix=<span class="hljs-string">&#x27;month&#x27;</span>)
+X[<span class="hljs-string">&#x27;trend&#x27;</span>] = <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(y))
+X.index = y.index</code></pre></div>
+<figure><img src="img/1-9H9lI5USncsbhD5POfINZg.webp" alt="Image by the author." width="1174" height="513" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>These are really cheap features, but look what a linear model trained on them gives us:</p>
+<figure><img src="img/1-nvFPf0OtjRI5iMbUUCBmnQ.webp" alt="Image by the author." width="1068" height="520" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This is pretty decent. The model captures the trend and seasonality, and it is easy to continue this curve into the future. However, there is only last challenge: the intensity of the seasonality increases with time. Our model tries its best but still in the beginning our model <em>swings around</em> stronger, at the end weaker than the original time series. This is nothing we can fix with more features. But an easy way to deal with this is by</p>
+<ol><li>transforming the original labels <code>y</code> with a logarithm,</li><li>use linear regression on this new dataset, and then</li><li>transform the predictions back using exponentiation.</li></ol>
+<p>There is a neat way in scikit-learn to achieve these three steps without much overhead and keeping track of transformations:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.compose <span class="hljs-keyword">import</span> TransformedTargetRegressor
+<span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LinearRegression
+
+lr = TransformedTargetRegressor(
+    regressor=LinearRegression(),
+    func=np.log, <span class="hljs-comment"># use logarithm on the no. of passengers</span>
+    inverse_func=np.exp <span class="hljs-comment"># transform the data back with exp</span>
+)
+
+lr.fit(X, y)</code></pre></div>
+<p>The result is amazing with an<em> r</em>² of 0.98, <strong>on the training set</strong>, however.</p>
+<figure><img src="img/1-bwAfueGHlkV0E81CHDdVkw.webp" alt="Image by the author." width="1068" height="520" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>I hope you can enjoy how awesome this is! The model is still a simple linear model, even with the transformations. Furthermore, making up the features was trivial, yet the result is extremely accurate. A model like this is gold.</p>
+<figure><img src="img/1-grMW0-1SKkxphK41dOn-hQ.webp" alt="The complete model, simplified notation. Image by the author." width="1071" height="104" loading="lazy"><figcaption>The complete model, simplified notation. Image by the author.</figcaption></figure>
+<p>You can even create a longer time horizon and get forecasts for it.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>future = pd.date_range(
+    start=<span class="hljs-string">&#x27;1949-01-01&#x27;</span>,
+    end=<span class="hljs-string">&#x27;2021-12-31&#x27;</span>,
+    freq=<span class="hljs-string">&#x27;M&#x27;</span>
+)
+
+X_future = pd.get_dummies(future.month, prefix=<span class="hljs-string">&#x27;month&#x27;</span>)
+X_future[<span class="hljs-string">&#x27;trend&#x27;</span>] = <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(future))
+X_future.index = future</code></pre></div>
+<p>If we feed this to the model, we get forecasts between January of 1949 and December 2021.</p>
+<figure><img src="img/1-MfaHvilf8WROAWqoMFj45A.webp" alt="Image by the author." width="1113" height="520" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>According to the model we should nearly reach 1,000,000 flight passengers this year. However, this model was fed really old training data, and it also does not know about Covid-19, so take this prediction with a <strong>huge</strong> grain of salt. According to the numbers that I found, there were about 400,000 monthly air passengers in 2019, before Covid. Our model says something around 600,000, which is at least about the same magnitude as the truth. But this shows that the growth in the past was higher than nowadays, which makes sense. That is why the model overestimates the true number of air passengers.</p>
+<h2>Conclusion</h2>
+<p>We have seen that saying linear models are bad and complex models are good in terms of performance is wrong in general. With the right features, linear models can perform as well as neural networks or gradient boosting. Unfortunately, finding such good features is hard, but this is also what makes the job interesting. If a simple <em>fit/predict</em> on the raw data would always suffice, many data scientists would probably lose their job by tomorrow.</p>
+<p>Sometimes coming up with good features is easy though. When dealing with time series data, a good place to start is adding the month, day of the week, week of the month. Or special days like Christmas, Easter, Black Friday. And it is good to include a trend feature as well. This can be a number from zero to the number of observations minus one, as we have seen in the air passengers example. But this only lets us model a linear trend. We can also add a quadratic or root trend, all we have to do is apply some easy function, for example, 0, 1, 4, 9, …, (#observations-1)². Finding the right exponent, let it be 1, 2, 0.5, or something else is a typical use-case for hyperparameter tuning, you don’t have to try out everything by hand.</p>
+<p>So, craft some meaningful features and give linear models a try. This has the benefit that the model is easy to explain, it’s fast and robust, and you can be sure that linear regression is available for each programming language. This is <strong>not</strong> the case for advanced models like <a href="https://catboost.ai/" rel="noopener">CatBoost</a>, among others.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/staying-competitive-with-linear-models-19444bc3698e">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

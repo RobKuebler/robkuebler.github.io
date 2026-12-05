@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building a simple Auto Encoder via Decision Trees – Robert Kübler</title>
+  <meta name="description" content="How to build an Auto Encoder using random Decision Trees: eForest" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/building-a-simple-auto-encoder-via-decision-trees-28ba9342a349" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Building a simple Auto Encoder via Decision Trees" />
+  <meta property="og:description" content="How to build an Auto Encoder using random Decision Trees: eForest" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/building-a-simple-auto-encoder-via-decision-trees/" />
+  <meta property="article:published_time" content="2020-01-03" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Building a simple Auto Encoder via Decision Trees</h1>
+      <p class="lead">How to build an Auto Encoder using random Decision Trees: eForest</p>
+      <p class="meta"><time datetime="2020-01-03">January 3, 2020</time> · 10 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Autoencoder</span><span class="tag tag--on-brand">Decision Tree</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/1-5_lewXP4K8irbSFCOCdAIw.webp" alt="© by my lovely wife Tinati Kübler" width="2042" height="1443" loading="lazy"><figcaption>© by my lovely wife <a href="https://dribbble.com/tinati" rel="noopener">Tinati Kübler</a></figcaption></figure>
+<p>Decision trees are extremely versatile structures. You can use them for classification and regression (<em>CART, Random Forests, …</em>), for anomaly detection (<em>Isolation Forests, …</em>), and, as we will see, also for building <em>auto encoders, </em>among other constructions.</p>
+<blockquote>Disclaimer: I did not come up with this idea. This new tree-based auto encoder is due to Ji Feng and Zhi-Hua Zhou [1], and is called “<em>eForest</em>”. They presented their work at the AAAI-18.</blockquote>
+<p>However, I think the paper lacks some clarity on how to decompress elements from the latent space, which I will address in this article. I will also give an easy-to-digest introduction to all the ingredients used for creating an eForest.</p>
+<p>So, before we start, let’s do a quick recap of what decision trees and auto encoders are.</p>
+<h2>High-Level Recap of Important Concepts</h2>
+<h3>Decision Trees</h3>
+<p>A decision tree is a method to cluster a set of samples from an <em>n</em>-dimensional feature space into different bins. This is done by checking for certain constraints on the <em>n </em>features of the samples.</p>
+<p>Take the feature space <em>X = ℝ×ℝ×{0, 1}×{A, B, C},</em> and the samples <br/><em>(1.7, 4.3, 0, A), (2.2, 3.6, 1, B), (3.5, 2.6, 0, C)</em> and <em>(4.1, 1.9, 1, A)</em> living within <em>X</em> for example. I made up an example decision tree to sort these samples into four bins. Maybe the following picture is even self-explaining, even if you have never heard of decision trees before:</p>
+<figure><img src="img/1-DMngNJEHsjpcS8SaYT-8eA.webp" alt="A decision tree. In each node (blue diamonds) the set of samples is split into two disjoint subsets, depending on a feature fulfilling a special requirement or not. For example, in bin 4 we can find all samples with the first coordinate being strictly greater than 4 and the last coordinate being A or C (= not B)." width="720" height="603" loading="lazy"><figcaption>A decision tree. In each node (blue diamonds) the set of samples is split into two disjoint subsets, depending on a feature fulfilling a special requirement or not. For example, in bin 4 we can find all samples with the first coordinate being strictly greater than 4 and the last coordinate being A or C (= not B).</figcaption></figure>
+<p>In the end, the four samples get sorted into the four bins. Since a single sample cannot take two paths at once (a feature cannot be less or equal to 4 <strong>and</strong> strictly greater than 4), each sample gets sorted into exactly one bin.</p>
+<h3>Auto Encoders</h3>
+<p>Auto encoders are basically lossy compression algorithms. They allow data to be expressed by fewer bits, which in turn saves storage. It also speeds up (machine learning) algorithms using these compressed samples, since a shorter input size usually results in lower running time.</p>
+<p>Auto encoders consist of two algorithms:</p>
+<ul><li><strong>Encoder:</strong> Compresses data by removing redundancies and noise.</li><li><strong>Decoder:</strong> Tries to restore the original data from its compressed form.</li></ul>
+<p>To be more precise, the encoder projects a sample from the <em>n</em>-dimensional feature space to its compressed form in the <em>m</em>-dimensional so-called <em>latent space</em>, <strong>with <em>m &lt; n.</em></strong></p>
+<p>The decoder takes a sample from the <em>m</em>-dimensional latent space and decompresses it again into the <em>n</em>-dimensional feature space.</p>
+<p>A <strong>good auto encoder</strong> should be able to</p>
+<ol><li>take a sample <em>x</em></li><li>compress it to <em>x’ = e(x)</em></li><li>and decompress it again to <em>x’’ = d(x’) </em>with the property <em>x ≈ x’’ = d(e(x)).</em></li></ol>
+<p>This means that packing and unpacking a sample <em>x</em> should not alter it too much. Of course, this should hold for any <em>x</em> of the feature space.</p>
+<p>Usually, we can not expect to receive a perfect reconstruction of <em>x. </em>Take <em>n=1</em> and <em>m=0</em> (i.e. the latent space only consists of a single point <em>x’</em>) for example. Two different samples <em>x₁</em> and <em>x₂</em> will be sent to the same point <em>x’</em> in the latent space by any encoder. So, in the best case, any decoder can only restore <em>x’</em> to <em>x₁</em> or <em>x₂</em> and therefore gets one decoding wrong. If <em>x’</em> gets decompressed to some other <em>x</em>, the decoder even got both samples wrong.</p>
+<p>A popular representative of auto encoders is the <em>Principal Component Analysis</em> (<em>PCA</em>) which linearly maps data from <em>n</em> to <em>m</em> dimensions and back, although people usually only use the encoder to reduce the dimension of the data.</p>
+<h2>A Toy Example: eTree</h2>
+<p>Let us now see how to build an auto encoder out of decision trees. I claim that <strong>we have already seen an eForest mapping</strong> into a latent space of dimension 1 in this article! Let’s call this an <em>eTree</em>.</p>
+<h3>Encoding</h3>
+<p>Scroll back to the decision tree example picture, or let me do it for you:</p>
+<figure><img src="img/1-DMngNJEHsjpcS8SaYT-8eA.webp" alt="Shortcut to the picture above. Really, it’s the same decision tree again." width="720" height="603" loading="lazy"><figcaption>Shortcut to the picture above. Really, it’s the same decision tree again.</figcaption></figure>
+<p>We see that each of the four samples gets sorted into one of four bins.</p>
+<blockquote>The core idea is to use the number of the bin the sample gets mapped into as the encoding.</blockquote>
+<p>So <em>(1.7, 4.3, 0, A)</em> and <em>(2.2, 3.6, 1, B)</em> get encoded as 1, <em>(3.5, 2.6, 0, C)</em> gets encoded as 2 and <em>(4.1, 1.9, 1, A)</em> is encoded as 4, or in short: <br/><em>e((1.7, 4.3, 0, A))=e((2.2, 3.6, 1, B))=1, e((3.5, 2.6, 0, C))=2 </em>and <br/><em>e((4.1, 1.9, 1, A))=4, </em>where<em> e </em>is the eTree encoder we just introduced.</p>
+<p>Easy, right?</p>
+<p>The problem begins when we want to decode this number again.</p>
+<h3>Decoding</h3>
+<p>In [1] the authors introduce <em>rules</em> and so-called <em>MCRs</em> to conduct the decoding<em>. </em>The concept is not difficult, but I found it hard to understand from the paper at first. So, let me explain it differently.</p>
+<p>Let us assume that we get the encoding 1, i.e. there is an <em>x</em> from the feature space with <em>e(x)=1 </em>where e is the eTree encoder. Following the unique path leading into bin 1, we pick up what I will call <em>clues </em>about the input<em> x.</em></p>
+<p>Landing in bin 1 requires</p>
+<ol><li><strong>Clue 1:</strong><em> X₁</em> to be less or equal to 4 and</li><li><strong>Clue 2:</strong><em> X₂ </em>to be greater or equal to 3,</li></ol>
+<p>i.e. we know that <em>x</em> looks something like this:</p>
+<figure><img src="img/1-PrFH04LSRzpTJ_fDKdlHRQ.webp" alt="" width="365" height="43" loading="lazy"></figure>
+<p>or, to be more precise, we can deduce that</p>
+<figure><img src="img/1-J3fYFkk0pIUq25zF-awhAA.webp" alt="" width="750" height="43" loading="lazy"></figure>
+<p>Then we have to pick <em>any </em>element from this <strong>set of potential candidates</strong> and use this as the decoding. We can do this in a deterministic or probabilistic way, it does not matter.</p>
+<p>One way, that is also used in [1] is the <em>minimum pick</em>. Just pick the minimum of each set, and if the set is an interval without a minimum, pick the right bound of it. Using this deterministic rule, we would decode 1 to <em>(4, 3, 0, A)</em> (assuming <em>A&lt;B&lt;C</em>). Other easy methods include picking the maximum or the mean or just sampling randomly from the set.</p>
+<p>In our example, the set of potential candidates for decoding 1 is quite large, so we can expect the reconstruction to be quite bad. One way to counter this is to make the tree deeper, i.e. use more splits. More splits generate more clues which in turn generate smaller candidate sets. Let us use one more split in our toy example:</p>
+<figure><img src="img/1-NqJN1EXe4kj7y0cLr9kJQA.webp" alt="Toy eTree with one more level. The encoding can now take values from 1 to 5." width="892" height="733" loading="lazy"><figcaption>Toy eTree with one more level. The encoding can now take values from 1 to 5.</figcaption></figure>
+<p>Here, an encoding of 1 would be decoded into one of</p>
+<figure><img src="img/1-SyiGXIe87i6wh-_TYRGo4Q.webp" alt="" width="692" height="43" loading="lazy"></figure>
+<p>which leaves less room for messing up the first feature now, giving a lower reconstruction error. Other ways to improve decoding are to embed knowledge about the feature space, e.g. sometimes features are always greater than zero or less than some bounds like 1 or 255 (picture data), so we can remove bounds that are infinity or minus infinity.</p>
+<p>But making the decision tree deeper and deeper is no sustainable solution since we will run into overfitting problems then, as in regression and classification tasks. Yet, so far we are still using only one dimension! So, what can we do?</p>
+<h2>eForest</h2>
+<p>Let us connect more decision trees in parallel for encoding! Then every single tree gives us a dimension in the latent space and the bin number of each tree is the feature value. Consider the following example with 3 trees:</p>
+<figure><img src="img/1-yvdKw0HT7WN6jZ3CZ1MVEA.webp" alt="An eForest consisting of three decision trees. The bold arrows indicate the paths that x takes." width="1954" height="462" loading="lazy"><figcaption>An eForest consisting of three decision trees. The bold arrows indicate the paths that x takes.</figcaption></figure>
+<p>Each of the three decision trees gives us one coordinate of the latent space, 3 in this example. Each feature in the latent can be 1, 2, 3, or 4 in our case. But it is also fine if each decision tree has a different number of bins, in general.</p>
+<p>So, let us imagine that our input <em>x </em>is encoded to <em>(2, 1, 1)</em> in the latent space, and we wish to decode it now. We only have to collect all the clues again and put them together to create a set of potential candidates.</p>
+<p>The clues are:</p>
+<ul><li>From Tree 1, bin 2:<br/>- <em>X₁ </em>is less or equal to 4<em><br/>- X</em>₂ is less than 3</li><li>From Tree 2, bin 1:<br/>- <em>X₁ </em>is greater or equal to 2<em><br/>- X</em>₃ is equal to 0</li><li>From Tree 3, bin 1:<br/>- <em>X₄ </em>is equal to C <br/>- <em>X</em>₂ is greater than 1</li></ul>
+<p>Putting everything together gives us</p>
+<figure><img src="img/1-8PkgEeozGrwi_k-kzrZx0w.webp" alt="" width="534" height="43" loading="lazy"></figure>
+<p>So the minimum decoding would give us <em>d(x)=(2, 1, 0, C).</em></p>
+<p>That is nearly everything there is to understanding eForests! What is still missing is how to actually <strong>train the eForest</strong>, but this is a short one:</p>
+<blockquote>Use random decision trees, i.e. trees that use random features and random cut-off points (from a reasonable range) for splitting.</blockquote>
+<p>That is how I also made up my examples. There was no fancy algorithm involved.</p>
+<p>Now, let us move to some experiments to see if they are any good in terms of performance.</p>
+<h2>Experiments</h2>
+<p>The authors of [1] conducted several experiments, among them image encoding, where CNN auto encoders shine. I will directly paste the results, tables, and images from [1].</p>
+<blockquote>You can find the code used for the experiments on <a href="https://github.com/kingfengji/eForest" rel="noopener">GitHub</a>.</blockquote>
+<p>The datasets are the classical MNIST with <em>28x28x1=784</em> features (1 color channel) and CIFAR-10 with <em>32x32x3=3072</em> features (3 color channels).</p>
+<h3><strong>About the Auto Encoders used in the Experiments</strong></h3>
+<p>MLP is the “normal” auto encoder using several linear layers. The exact specifications can be taken from [1], but MLP₁ uses a latent space of dimension 500 and MLP₂ of 1000.<br/>CNN-AE is a <em>Convolutional auto encoder</em>, i.e. it uses convolutions internally. It follows<a href="https://blog.keras.io/building-autoencoders-in-keras.html" rel="noopener"> this specification</a>. The SWW-AE is a fancier CNN-AE.<br/>eForestˢ₅₀₀ is an eForest also utilizing the labels of the samples, which we didn’t cover here. It compresses the input data to 500 features (with subscript 1000 compresses it to 1000 dimensions).<br/>Finally, eForestᵘ₅₀₀ is the eForest as discussed in this article. The subscript number indicates the dimension of the latent space again.</p>
+<h3>Reconstruction Errors</h3>
+<p>The results look promising! The reconstruction errors for the MNISt and CIFAR-10 datasets are quite low. From [1]:</p>
+<figure><img src="img/1-Zrhfl1xoWdtO6kGRLe99Gg.webp" alt="" width="750" height="481" loading="lazy"></figure>
+<figure><img src="img/1-riQpzE8Vr1ZXVpcst1GA7g.webp" alt="" width="637" height="532" loading="lazy"></figure>
+<figure><img src="img/1-2dOzUQ_hoDPKxFlqidyvaQ.webp" alt="The original test samples (first rows) and the reconstructed samples." width="625" height="534" loading="lazy"><figcaption>The original test samples (first rows) and the reconstructed samples.</figcaption></figure>
+<p>But one has to conduct further experiments to check if the eForests are overfitting or not. At least the authors did <em>model reusing</em> and ended up with good results, which is a good indicator that the eForest generalizes well and didn’t merely learn the training samples by heart. Model reusing means training a model on one training set and evaluating it on a <strong>different training set</strong>.</p>
+<figure><img src="img/1-fNFCHpAenYfY5oNPCh8vYg.webp" alt="" width="746" height="371" loading="lazy"></figure>
+<figure><img src="img/1-Kk6YLdzmEa8ibJ79TfzAcA.webp" alt="" width="720" height="438" loading="lazy"></figure>
+<figure><img src="img/1-93w42b73WmPlh9DnGCV4yg.webp" alt="The original test samples (first rows) and the reconstructed samples. All models were trained on some training sets and tested on different training sets! The results look good when using eForests." width="734" height="440" loading="lazy"><figcaption>The original test samples (first rows) and the reconstructed samples. All models were trained on some training sets and tested on different training sets! The results look good when using eForests.</figcaption></figure>
+<blockquote>I just don’t understand why the authors used a latent space of dimension 1000 for the MNIST dataset when the original data is of dimension 28*28=784 only. Using 500 dimensions would have been more meaningful, in my opinion. But even if we use this artificial setting: The eForest performs better than other methods and neark achieves lossless compressing, what I would also expect.</blockquote>
+<h3>Computation Efficiency</h3>
+<p>The training time is incredibly low compared to the other methods. However, the encoding and decoding take more time, which still leaves room for optimization, according to the authors. From [1]:</p>
+<figure><img src="img/1-8KElG2oUEo22n8p8VtEo5Q.webp" alt="" width="752" height="470" loading="lazy"></figure>
+<h2>My Proof-of-Concept Implementation</h2>
+<p>Since the algorithm is quite easy, I tried to implement it myself. I didn’t even have to start from scratch since <a href="https://scikit-learn.org/stable/" rel="noopener">scikit-learn</a> <em>kind of</em> already comes with the encoder!</p>
+<p>The class <a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomTreesEmbedding.html" rel="noopener">RandomTreesEmbedding</a> also creates numerous random decision trees and encodes inputs <em>x</em> depending on the bin they land in. However, they use a binary encoding, which bloats the latent space dimension. Using my example with three trees and 4 bins per tree the encoding would be <em>(0, 1, 0, 0 | 1, 0, 0, 0 | 1, 0, 0, 0)</em> instead of <em>(2, 1, 1), </em>i.e. the latent space would have a <strong>dimension of twelve instead of just three</strong>. But converting the binary representation to a single number per tree is easy, once you know the number of leaves per tree. Luckily, scikit-learn got us covered here and provides a method for this.</p>
+<p>Thus, implementing the encoding part is simple! You can also see it from the short<code>encode</code>method in my code. It is merely</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">SQL</span><button class="code-copy" type="button">Copy</button></div><pre><code>output <span class="hljs-operator">=</span> self.random_trees_embedding.transform(X)
+indices <span class="hljs-operator">=</span> []
+<span class="hljs-keyword">start</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+<span class="hljs-keyword">for</span> estimator <span class="hljs-keyword">in</span> self.random_trees_embedding.estimators_:
+    n_leaves <span class="hljs-operator">=</span> estimator.get_n_leaves()
+    indices.append(output[:, <span class="hljs-keyword">start</span>:<span class="hljs-keyword">start</span> <span class="hljs-operator">+</span> n_leaves].argmax(axis<span class="hljs-operator">=</span><span class="hljs-number">1</span>))
+    <span class="hljs-keyword">start</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">start</span> <span class="hljs-operator">+</span> n_leaves
+<span class="hljs-keyword">return</span> np.array(indices).transpose()</code></pre></div>
+<p>The decoding took me a bit more time, and it is also inefficient the way I did it, please bear with me! :D I just needed a quick proof-of-concept.</p>
+<p>You can find my code <a href="https://github.com/Garve/TreeAutoEncoder/blob/master/rted.py" rel="noopener">here</a>. Please, feel free to improve it!</p>
+<p>My graphical results:</p>
+<figure><img src="img/1-zzpPr1q9EoBSgdFu97G46g.webp" alt="" width="697" height="351" loading="lazy"></figure>
+<figure><img src="img/1-wu2vRYE0sJ9aJCfdZIr_5g.webp" alt="" width="697" height="351" loading="lazy"></figure>
+<figure><img src="img/1-aw3Wqct8TQz9f2Vuy2zmMA.webp" alt="" width="697" height="351" loading="lazy"></figure>
+<figure><img src="img/1-6-dKEcCRxX3qNHLyfMbczg.webp" alt="" width="697" height="351" loading="lazy"></figure>
+<figure><img src="img/1-a1raRx2U-XXRLdMihuplbw.webp" alt="" width="697" height="351" loading="lazy"></figure>
+<figure><img src="img/1-9P6U1fU0aF4LfFELiJIFvw.webp" alt="" width="697" height="351" loading="lazy"></figure>
+<figure><img src="img/1-qVo7uk6VI85HjJAVsxL_3Q.webp" alt="" width="697" height="351" loading="lazy"></figure>
+<figure><img src="img/1-ZD42h76PFabNQudLPLfEYg.webp" alt="" width="697" height="351" loading="lazy"></figure>
+<figure><img src="img/1-bkvG9F7He3aDyUaV-pO5ww.webp" alt="" width="697" height="351" loading="lazy"></figure>
+<figure><img src="img/1-ulabSu9Hpy7iScaXxbScNA.webp" alt="" width="697" height="351" loading="lazy"></figure>
+<p>I think the reconstructions look fine, so probably my decoding works. But please, review the code before you use it for anything productive.</p>
+<p>And if you want the real deal, go to the official clone of the implementation on <a href="https://github.com/kingfengji/eForest" rel="noopener">GitHub</a> and work with this. But be prepared to create a virtual environment and patch some scikit-learn files manually.</p>
+<h2>Conclusion</h2>
+<p>We have seen how to build an auto encoder with decision trees. It is an auto encoder with a unique, yet easy-to-understand design that can be trained blazingly fast. Moreover, the reconstruction accuracy can compete with well-established Convolutional auto encoders.</p>
+<p>On the other hand, the encoding and decoding speed is still low and the eForest has to be tested on real data sets in the wild. Maybe you can be the one to write an article about it. :)</p>
+<h2>References</h2>
+<p>[1] J. Feng and Z. Zhou, <a href="https://arxiv.org/pdf/1709.09018.pdf" rel="noopener">AutoEncoder by Forest</a> (2017), Thirty-Second AAAI Conference on Artificial Intelligence</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/building-a-simple-auto-encoder-via-decision-trees-28ba9342a349">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

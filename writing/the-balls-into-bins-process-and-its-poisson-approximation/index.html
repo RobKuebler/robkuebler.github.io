@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The ‘Balls Into Bins’ Process and Its Poisson Approximation – Robert Kübler</title>
+  <meta name="description" content="A simple, yet flexible process to model numerous problems" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/the-balls-into-bins-process-and-its-poisson-approximation-e38d11bdf283" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The ‘Balls Into Bins’ Process and Its Poisson Approximation" />
+  <meta property="og:description" content="A simple, yet flexible process to model numerous problems" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/the-balls-into-bins-process-and-its-poisson-approximation/" />
+  <meta property="article:published_time" content="2021-01-04" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">The ‘Balls Into Bins’ Process and Its Poisson Approximation</h1>
+      <p class="lead">A simple, yet flexible process to model numerous problems</p>
+      <p class="meta"><time datetime="2021-01-04">January 4, 2021</time> · 8 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Probability</span><span class="tag tag--on-brand">Poisson</span><span class="tag tag--on-brand">Approximation</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-IaJEDG0COvHfg8Ob.webp" alt="Photo by Sharon McCutcheon on Unsplash" width="5616" height="3744" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@sharonmccutcheon?utm_source=medium&amp;utm_medium=referral" rel="noopener">Sharon McCutcheon</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>Introduction</h2>
+<p>In this article, I want to introduce you to a neat and simple stochastic process that goes as follows:</p>
+<blockquote>m balls are thrown randomly into n bins. The target bin for each of the m balls is determined uniformly and independently of the other throws.</blockquote>
+<figure><img src="img/1-MUYndhSRgxj8HvxFVme2aQ.webp" alt="Image by Author." width="621" height="140" loading="lazy"><figcaption>Image by Author.</figcaption></figure>
+<p>Sounds easy enough, right? However, some famous mathematical, as well as computer science problems can be described and analyzed using this process. Among them:</p>
+<ol><li><strong>Birthday paradox:</strong> If there are <em>m</em> people in a room, what is the probability of two of them having the same birthday? We assume that the birthdays are uniformly distributed over <em>n</em>=365 days.<br/><em>Translated into balls and bins: What is the probability that at least one of the bins contains at least two of the balls?</em></li><li><strong>Coupon collector’s problem: </strong>A collector wants to collect all of <em>n</em> distinct stickers. Whenever he buys a package, he gets one sticker in a uniformly random and independent manner. What is the expected number of packages he has to buy to collect all <em>n</em> stickers?<br/><em>Translated into balls and bins: How many balls do we have to throw until all bins contain at least one ball in expectation?</em></li><li><strong>Dynamic resource allocation: </strong>Important websites are not stored on merely a single but on <em>n</em> servers. That is because if one server crashes the website should still be available. One reason for a crash might be that too many of <em>m</em> people use the same server trying to access the website. But how to prevent that? It’s impossible to oversee millions of people acting independently and properly route them to servers with a low load in real-time, especially since these people don’t communicate with each other. One very easy way to do this is to uniformly distribute the users onto the <em>n</em> servers. But is it good? What is the maximum load of any of these servers?<br/><em>Translated into balls and bins: What is the (expected) maximum load across all bins after all balls were thrown?</em></li></ol>
+<p>Now, we will first analyze this problem and check out some interesting properties!</p>
+<h2>Quick Wins</h2>
+<p>Let us deal with the easy things at first. If you know a bit about probabilities, the following results should not surprise you.</p>
+<h3>The Number of Balls in a particular Bin</h3>
+<p>We have <em>m</em> balls. The probability of one ball landing in a particular bin is 1/<em>n</em>. Therefore, the number of balls <em>Nᵢ</em> bin <em>i</em> is binomially distributed with parameters <em>m</em> and 1/<em>n </em>for each<em> i.</em></p>
+<figure><img src="img/1-AoTKAdSqtHXrPK8W6twVLA.webp" alt="" width="1227" height="200" loading="lazy"></figure>
+<p>In particular,</p>
+<ul><li>we expect <em>m</em>/<em>n </em>balls<em> </em>in this bin and</li><li>the probability of the bin staying empty is (1–1/<em>n</em>)<em>ᵐ.</em></li></ul>
+<h3>The Number of Throws until a Ball lands in a particular Bin</h3>
+<p>Since each ball lands in bin <em>i </em>with probability 1/<em>n, </em>the number of throws until bin<em> i </em>is not empty anymore is geometrically distributed with parameter 1/<em>n.</em></p>
+<p>We see that things are uncomplicated if you want to answer questions about single bins. However, most interesting questions, including the three aforementioned ones, involve statements about <strong>all bins at once</strong>.</p>
+<p><em>Any bin with two balls? Does every bin have at least one ball? What is the maximum load of any bin?</em></p>
+<blockquote>The problem is that the numbers of balls in the bins are stochastically dependent on each other.</blockquote>
+<p>To demonstrate this, imagine that all of the <em>m</em> balls have landed in bin 1. The number of balls in bins 2 to <em>n</em> is determined now: it is zero. This dependence makes tackling the three problems from the introduction more difficult, but not impossible.</p>
+<h2>Harder Problems</h2>
+<p>Let’s take a look at the three problems from the introduction.</p>
+<h3><em>What is the probability that one bin contains two balls?</em></h3>
+<p>Probably you have seen this one in the birthday paradox setting with <em>n</em>=365 and something like <em>m</em>=23. We denote the event “all bins contain less than two balls” as <em>E, </em>the counter-event of what we actually ask for. Then you can argue like this:</p>
+<ul><li>After the first throw, the probability for <em>E</em> is 1=1–0/<em>n</em>.</li><li>The second throw is not allowed to land in the bin of the first ball, thus the probability for <em>E</em> after two throws is (1–0/<em>n</em>)*(1–1/<em>n</em>).</li><li>The third throw is not allowed to land in the bin of the first two balls, thus the probability for <em>E</em> after two throws is (1–0/<em>n</em>)*(1–1/<em>n</em>)*(1–2/<em>n</em>).</li><li>…</li></ul>
+<p>In total, we get</p>
+<figure><img src="img/1-ve-_TjHDjnppSvmhkl4wWg.webp" alt="" width="779" height="242" loading="lazy"></figure>
+<p>A small sanity check: For <em>m&gt;n</em> the probability should be zero according to the <a href="https://en.wikipedia.org/wiki/Pigeonhole_principle" rel="noopener">pigeonhole principle</a>. The formula above reflects this since the factor for <em>m</em>=<em>n</em>+1 is zero, thus the whole product is. Nice!</p>
+<p>So the answer to our initial question is 1-<em>P</em>(<em>E</em>).</p>
+<h3><em>How many balls to throw until all bins contain a ball in expectation?</em></h3>
+<p>A simple argument is as follows:</p>
+<ul><li>The number <em>X</em>₁ of throws until one bin is filled is Geo(1) distributed, i.e. after a single throw, one bin will be filled, obviously.</li><li>From there, the number <em>X</em>₂ of throws until some second bin contains a ball is Geo(1–1/<em>n</em>) distributed since with probability 1/<em>n </em>a ball lands in the first filled bin again. But with probability 1–1/<em>n, </em>the ball lands in some other bin, the second filled bin.</li><li>From there, the number <em>X</em>₃ of throws until some third bin contains a ball is Geo(1–2/<em>n</em>) distributed since with probability 2/<em>n </em>a ball lands in the first or second filled bin again. But with probability 1–2/<em>n, </em>the ball lands in some other bin, the third filled bin.</li><li>…</li></ul>
+<p>Since a Geo(<em>p</em>) distributed random variable has a mean of 1/<em>p</em>, the expected number of throws until all <em>n</em> bins are filled is</p>
+<figure><img src="img/1-z0DFEqs9rwP_NMqjga66aQ.webp" alt="" width="2458" height="250" loading="lazy"></figure>
+<p>where the sum is called the <a href="https://en.wikipedia.org/wiki/Harmonic_series_%28mathematics%29" rel="noopener">harmonic sum</a>. For large <em>n</em>, it can be approximated by</p>
+<figure><img src="img/1-8qCC6iXGJrTCYWH4Yy1hdA.webp" alt="" width="633" height="229" loading="lazy"></figure>
+<p>where γ≈0.5772 is the <a href="https://en.wikipedia.org/wiki/Euler%E2%80%93Mascheroni_constant" rel="noopener">Euler–Mascheroni constant</a>. So, in total the expected number of throws is about <strong><em>n*</em>(ln(<em>n</em>)+0.5772)</strong>.</p>
+<p>If you studied maths, you have probably encountered both problems and knew their solution already. At least it was like this for me. The third problem and its solution, however, surprised me.</p>
+<h3><em>What is the expected maximum load across all bins?</em></h3>
+<p>I will give you the solution to this problem without proof. Let <em>M</em>ₘ,ₙ be the expectation of the maximum in any bin. From the paper <a href="http://www.dblab.ntua.gr/~gtsat/collection/scheduling/Balls%20into%20Bins%20A%20Simple%20and%20Tight%20Anal.pdf" rel="noopener"><em>“Balls into Bins” — A Simple and Tight Analysis</em></a><em> </em>by<em> </em>Martin Raab and Angelika Steger, it follows <strong>for large <em>n</em></strong>:</p>
+<figure><img src="img/1-k8NrOhkipu4NoyBwJl3MgQ.webp" alt="" width="1610" height="299" loading="lazy"></figure>
+<p>Especially the case for <em>m</em>=<em>n</em> got me. What I expected was a constant, maybe. If I throw a million balls into a million bins, I expect a few bins to stay empty, so of course, the maximum load should be larger than one. But here we see that it’s not just a constant, but a slowly growing function in <em>n</em>.</p>
+<p>Now, what I want to tell you is the following: Solving these problems was definitely harder than the problems that deal with a single bin only. Especially for computing the expected maximum load, a lot of technical arguments are needed.</p>
+<p>What I want to show you now is a method to deal with the balls into bins problem in a general way. As with everything in life, this comes with a price, unfortunately — looser bounds for the results we derive with this method. Furthermore, we cannot answer every question using this method. Let us see what this means.</p>
+<h2>The Poisson Approximation</h2>
+<blockquote>The Poisson approximation method lets us upper-bound the probability of events in the balls into bins setting in an easy way.</blockquote>
+<h3>The Method</h3>
+<p>The <strong>awesome</strong> book “<em>Probability and Computing</em>” by Michael Mitzenmacher and Eli Upfal recommends the following steps:</p>
+<ol><li>Pretend that the number of balls in each bin is <strong>independently</strong> Poisson distributed with parameter <em>m</em>/<em>n.</em></li><li>Calculate the probability <em>q</em> of some event of your interest in this easier setting.</li><li>For the probability <em>p</em> of this event in the real balls into bins setting we have</li></ol>
+<figure><img src="img/1-TDxqTVlgmzkgVcmokbsYWw.webp" alt="" width="434" height="85" loading="lazy"></figure>
+<p>where we call “e times the square root” the <strong>penalty factor</strong>.</p>
+<p>Great, right? This implies for example, that rare events in the Poisson setting are also rare in the original setting.</p>
+<blockquote>This procedure is great because we don’t have to care about dependencies among the number of balls in the bins anymore. Everything is independent and following a simple Poisson distribution.</blockquote>
+<p>Of course, this inequality is not always meaningful, e.g. if <em>q</em> is a fixed number like 0.5. But if you can apply it, you can easily develop upper bounds for rare events without putting too much effort into the analysis.</p>
+<p><strong>You might ask:</strong> Why Poisson? And why <em>m</em>/<em>n</em>? A hand-waving argument is the following: We have said that the number of balls in a bin is Bin(<em>m</em>, 1/<em>n</em>) distributed. Such a distribution can be approximated (under certain conditions) using a Poisson distribution with the same mean, which is <em>m</em>/<em>n</em>.</p>
+<h3>Application to a New Problem</h3>
+<p>Let us consider the extended birthday problem as an easy example to solve with this method.</p>
+<blockquote>There are 20 people in a room. What is — at most — the probability that 3 of them share the same birthday?</blockquote>
+<p>This problem is hard to solve analytically. Try it yourself. Therefore, it’s a good playing ground for testing the Poisson approximation. Framed into the balls and bins setting:</p>
+<blockquote>20 balls are thrown into 365 bins. What is — at most — the probability of having 3 balls in one bin?</blockquote>
+<p>So, let’s do it the Poisson way. In the independent Poisson setting, and with <em>m</em>=20 and <em>n</em>=365 we have</p>
+<figure><img src="img/1-IZ-l6Hrx6LyJ77_SkkN8Dg.webp" alt="" width="2532" height="607" loading="lazy"></figure>
+<p>Multiplying this with the penalty factor we get</p>
+<figure><img src="img/1-uwNyuplz_Hp8ehvzTThcRA.webp" alt="" width="842" height="94" loading="lazy"></figure>
+<p>Nice! This bound, however, is extremely loose. According to <a href="https://www.dcode.fr/birthday-problem" rel="noopener">this site</a>, the real probability is about <strong>1%</strong>. This is due to the square root factor, which blows up the probability a lot.</p>
+<p>But luckily, there is another upper bound without a square root factor! Also from the book “<em>Probability and Computing</em>”:</p>
+<blockquote>If the considered probability is increasing (or decreasing) in <em>m</em>, the penalty factor is 2.</blockquote>
+<p>If you think about it, you will see that we are in the increasing case. The more persons we have, the likelier it is to have 3 with the same birthday. Using the lower penalty factor, the Poisson approximation yields an upper bound of only <strong>1.9%, </strong>which is close to the real probability of around 1%. Perfect!</p>
+<h2>Conclusion</h2>
+<p>We have seen an introduction to the balls into bins problem, which arises in several settings that do not seem related at first sight. It connects the birthday paradox with the coupon collector’s problem, for example.</p>
+<p>Computing probabilities in this process can be cumbersome. Therefore, we have taken a look at the Poisson approximation for the balls into bins process. This approximation allows for easy computations of upper bounds of probabilities. However, these bounds might be quite bad since we get a rather large penalty factor. But there are also problems that require a smaller penalty factor of 2, as we have seen in the last example.</p>
+<p>You can now frame some of your challenges as balls into bins problems and bound probabilities in this process using the Poisson approximation!</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/the-balls-into-bins-process-and-its-poisson-approximation-e38d11bdf283">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

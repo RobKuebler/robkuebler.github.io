@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Forecast Hierarchical Time Series – Robert Kübler</title>
+  <meta name="description" content="A beginner’s guide to forecast reconciliation" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/how-to-forecast-hierarchical-time-series-75f223f79793" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Forecast Hierarchical Time Series" />
+  <meta property="og:description" content="A beginner’s guide to forecast reconciliation" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/how-to-forecast-hierarchical-time-series/" />
+  <meta property="article:published_time" content="2024-08-20" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">How to Forecast Hierarchical Time Series</h1>
+      <p class="lead">A beginner’s guide to forecast reconciliation</p>
+      <p class="meta"><time datetime="2024-08-20">August 20, 2024</time> · 10 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Time Series Forecasting</span><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Statistics</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-GyVVTbgotH-DhGPH.webp" alt="Photo by Krista Mangulsone on Unsplash" width="2896" height="1704" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@krista?utm_source=medium&amp;utm_medium=referral" rel="noopener">Krista Mangulsone</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Imagine you’re a data scientist at a charming little pet shop specializing in just five products: two varieties of cat food and three types of dog food. Your mission? To help this small business flourish by accurately forecasting the weekly sales for each product. The goal is to provide a comprehensive sales forecast — total sales, as well as detailed predictions for cat food and dog food sales, and even individual product sales.</p>
+<h3>The Data</h3>
+<p>You have data on the sales of the different types of cat food A and B, as well as the different types of dog food C, D, and E for 200 days. Lucky for us, the data is exceptionally <strong>clean</strong>, with <strong>no missing values</strong>, and <strong>no outliers</strong>. Also, there is <strong>no trend</strong>. It looks like this:</p>
+<figure><img src="img/1-Kw5v9UbGllnsLjV55tdOlQ.webp" alt="Image by the author." width="822" height="452" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<blockquote><strong><em>Note:</em></strong><em> </em><strong><em>I generated the data myself.</em></strong></blockquote>
+<p>In addition to the individual sales, we also have the aggregated sales for all cat food products, all dog food products, and all products. We call such a collection of time series <strong>hierarchical time series</strong>. In our case, they <strong>respect the following sales hierarchy</strong>:</p>
+<figure><img src="img/1-rZlr2UG_4vWEc6UPHiAZpw.webp" alt="Image by the author." width="4030" height="1885" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The individual sales A, B, C, D, and E are at the <strong>bottom</strong> of the hierarchy, the total sales are at the <strong>top</strong>.</p>
+<p>This structure translates to the following equations:</p>
+<ul><li>sales_cat_A + sales_cat_B = sales_cat,</li><li>sales_dog_C + sales_dog_D + sales_dog_E = sales_dog,</li><li>sales_dog + sales_cat = sales_total.</li></ul>
+<p>So far so good.</p>
+<h3>Modeling</h3>
+<p>Now, the idea is to train a model for each of the eight time series and call it a day. You <strong>train the model on the first 140 days and try to predict the remaining 60</strong>. You want to produce forecasts for the next 60 days as well. After playing around it a bit, this is what you came up with (using <em>exponential smoothing with an additive trend</em>):</p>
+<figure><img src="img/1-xCW31CgJcHb4d1bAJftNIQ.webp" alt="Image by the author." width="1478" height="1469" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The performance on the test set (days 140–200) looks quite good, so you decide to send the forecasts for days 200–260 to your stakeholders. But a day later, you receive the following message:</p>
+<blockquote>“Hi, thanks again for these awesome forecasts! But there is something weird about them: Somehow they don’t add up. For example, if I add the predicted sales of products A and B, I don’t get the predicted sales of the whole cat food category. Can you please look into that again?” — Bob</blockquote>
+<p>Sweating, you look at the first few rows of your produced outputs:</p>
+<figure><img src="img/1-fJ48AqSus8eD_Zm5AkvPsg.webp" alt="Image by the author." width="835" height="227" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You calculate the first row in the cat food category by hand: 93.85 + 160.42 = 254.27, but the direct model for <strong>sales_cat </strong>says 254.45, which is only 0.18 off, but still, it is not the same. Which numbers should you trust now?</p>
+<blockquote><strong><em>Note: </em></strong><em>Often, when the time series are harder to learn, and the numbers get bigger, you can also be </em><strong><em>off by a few thousand</em></strong><em> or even worse.</em></blockquote>
+<h2>Forecast Reconciliation</h2>
+<p>Oh damn, that makes sense from a technical perspective. You have just trained eight independent time series, so it would have been a miracle if they magically added up to one another. But don’t despair, there is a quite simple technique to save the day: <strong>forecast reconciliation</strong>!</p>
+<p>The goal is to adjust the outputs that you have just created in a way that they respect the hierarchy again. The goal:</p>
+<blockquote>Individual cat food product sale forecasts add up to the cat food sale forecast. Individual dog food product sale forecasts add up to the dog food sale forecast. Last but not least, cat and dog food sales forecasts add up to the total sales forecast.</blockquote>
+<p>Forecast reconciliation sounds complicated, but it is a technique that comes in many flavors, some of which are very simple to understand and implement. Let us start with the easiest one.</p>
+<h3>Bottom-Up</h3>
+<p>The natural thing to do for me is to only forecast the individual product sales of A, B, C, D, and E — the <strong>bottom forecasts </strong>— and then add them up according to the hierarchy to create the forecasts of the higher levels.</p>
+<p>So, basically:</p>
+<ul><li>sales_cat_forecast := sales_cat_A_forecast + sales_cat_B_forecast,</li><li>sales_dog_forecast := sales_dog_C_forecast + sales_dog_D_forecast + sales_dog_E_forecast,</li><li>sales_total_forecast := sales_dog_forecast + sales_cat_forecast.</li></ul>
+<p>This also means that you <strong>only have to train five models instead of eight</strong>. So, you can take your individual product forecasts again and just add up a bunch of columns.</p>
+<figure><img src="img/1-qFKfFO-v03wt5Cg61ua9RQ.webp" alt="The individual (bottom) level forecasts. Image by the author." width="567" height="222" loading="lazy"><figcaption>The individual (bottom) level forecasts. Image by the author.</figcaption></figure>
+<p>Now, you can add a column <strong>sales_cat </strong>by just summing <strong>sales_cat_A </strong>and <strong>sales_cat_B</strong>. Doing the same for <strong>sales_dog </strong>and finally <strong>sales_total</strong>, you create <strong>bottom-up reconciled forecasts</strong>:</p>
+<figure><img src="img/1-BiClTDU98NtOksw1fibvRw.webp" alt="Bottom-up reconciled forecasts. Image by the author." width="843" height="218" loading="lazy"><figcaption>Bottom-up reconciled forecasts. Image by the author.</figcaption></figure>
+<p>Per definition, your forecasts respect the hierarchy now! 🎉 That was easy, right?</p>
+<blockquote>But what happens with the quality of your forecasts in the higher hierarchy levels if you do that?</blockquote>
+<p>Sure, at the bottom level, your forecasts are as good as before. But what is better on the higher, more aggregated levels? The direct modeling approach from before, or summing up forecasts from lower levels? The answer, as so often: <strong>It depends.</strong></p>
+<p>Some time series are hard to forecast, but the disaggregated, lower series might be easier. In this case, the bottom-up approach — apart from giving you coherent forecasts — could even improve the forecast quality.</p>
+<p>But sometimes, the disaggregated time series are very jumpy and hard to predict, while on an aggregated level, forecasting would be simpler. Here, a direct model is better from the performance perspective.</p>
+<p>In our small example, the result for <strong>sales_total </strong>looks like this:</p>
+<figure><img src="img/1-muB-JGLABGidCN1l4JL6dA.webp" alt="Image by the author." width="1482" height="402" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Not a big difference visually, but in numbers, the direct forecast has a test MSE of 2547, while the reconciled bottom-up forecast has a higher MSE of 2699.</p>
+<h3>Top-Down</h3>
+<p>Where there is a bottom-up, there must also be a top-down. It is simple as well, but for me, it does not come as naturally as the bottom-up approach. In this approach, you <strong>only forecast a single time series: the topmost one</strong>! Once you have this, you can break it down to get forecasts for the lower levels. The idea is the following:</p>
+<blockquote>Assume you have an overall forecast for the total sales, and you know that historically, 40% of the sales come from cat food and 60% from dog food. Then, you can just multiply the total sales forecast by 40% to get the cat food sales, and multiply it by 60% to get the dog food sales.</blockquote>
+<p>You can do the same one level lower. If you know that 20% of the cat food sales come from product A and 80% from product B, multiply the cat food sales forecast by 20% to get a forecast for cat food product A, and multiply it by 80% to get a forecast for cat food product B. If you do it like that, you get a set of forecasts that respect the sales hierarchy.</p>
+<p>So, you start with your direct model forecast of <strong>sales_total</strong>:</p>
+<figure><img src="img/1-ixWW1fmomcYLBUv2QymBDw.webp" alt="Image by the author." width="143" height="227" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>compute the percentages from historical data, and end up with the following:</p>
+<figure><img src="img/1-dVu56IuxDRi5Iwp52cCCCQ.webp" alt="Image by the author." width="828" height="220" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>However, the big problem that I have with this method is that all the time series that you create are <strong>perfectly positively correlated by construction.</strong></p>
+<figure><img src="img/1-xiuz8nBFllRNZJ518_prZw.webp" alt="Image by the author." width="620" height="462" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Of course, there could be cases where all products behave the same way, but usually, this is very unlikely. Think about a department store selling fans and heaters. In summer, they sell a lot of fans, but rarely any heater. In winter, it is the other way around. This means that the time series are negatively correlated, if one goes up, the other goes down.</p>
+<p>With the top-down approach, both time series can only have the same pattern, i.e., both go up together or both go down together. That’s why you have to be careful if you want to use the top-down approach.</p>
+<p>Here is a comparison between a direct forecast and the top-down reconciled forecast for <strong>sales_cat_A</strong>:</p>
+<figure><img src="img/1-qm1qB7eSnlyjNLmqB7hcLw.webp" alt="The top-down forecast is way off. Image by the author." width="1482" height="402" loading="lazy"><figcaption>The top-down forecast is way off. Image by the author.</figcaption></figure>
+<blockquote><strong><em>Note:</em></strong><em> There is also the </em><strong><em>middle-out</em></strong><em> approach, where you forecast time series on a level in the middle and work yourself up or down again, as described in the bottom-up and top-down approaches. However, it has the same disadvantage as the top-down approach for the lower levels.</em></blockquote>
+<h2>General Reconciliation</h2>
+<p>Ok, cool, so we have seen two simple techniques to reconcile forecasts. Just presented like this they look quite different, but they follow a general pattern that can be used to develop even better forecast reconciliation techniques!</p>
+<p>We can describe this general reconciliation as matrix multiplication with some matrix <strong><em>A</em></strong>, turning the raw, incoherent forecasts into reconciled ones.</p>
+<figure><img src="img/1-r5ubShTn_8FJPaf9ODGP8Q.webp" alt="Image by the author." width="709" height="77" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In order to find <strong><em>A</em></strong>, we define two other matrices first.</p>
+<h3>Summing Matrix</h3>
+<p>Let us define a matrix <strong><em>S</em></strong><em> </em>— called the <strong>summing matrix</strong> — that encodes the hierarchy. We want this matrix to <strong>take all five bottom forecasts and sum them together to also get the higher forecasts</strong> in the hierarchy, like this:</p>
+<figure><img src="img/1-ISOGQADUT-Qb18xptgHtWA.webp" alt="Image by the author." width="603" height="399" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>It is easy to derive this matrix, in our case, it is the following:</p>
+<figure><img src="img/1-ziH4ge_Las0ufkNj2MdQoA.webp" alt="Image by the author." width="412" height="399" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>If you do the matrix-vector multiplication (<strong>and you should!</strong>), you will see that you get what you want. But you can also read it as:</p>
+<blockquote>To get sales_total, you need all five bottom forecasts. To get sales_cat, you only need the first two bottom forecasts, which correspond to sales_cat_A and sales_cat_B, and so on.</blockquote>
+<p>This matrix is used for the bottom-up, top-down, and all other approaches.</p>
+<h3><em>Mapping Matrix</em></h3>
+<p>We need to define another matrix <strong><em>M</em></strong> — called the <strong>mapping matrix — </strong>that changes the reconciliation logic. This matrix should take <strong>all direct forecasts and turn them into a smaller number of forecasts — </strong>as many as there are bottom time series. In our example, it would take a vector of length 8 and turn it into a vector of length 5.</p>
+<p>Since this is very vague, let us check how the M looks for the bottom-up approach in our example:</p>
+<figure><img src="img/1-zgRIxcysUs0NxVxdNCXtKQ.webp" alt="The bottom-up mapping matrix. Image by the author." width="845" height="249" loading="lazy"><figcaption>The bottom-up mapping matrix. Image by the author.</figcaption></figure>
+<p>So, what can you do with this matrix now? Well, if you multiply this matrix with your eight incoherent base forecasts from the start, you end up with a shorter vector only containing the base vectors.</p>
+<figure><img src="img/1-w0qirjzKlUeJSemh4enReQ.webp" alt="Image by the author." width="621" height="399" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>And if we multiply the vector on the right-hand side with <strong><em>S</em></strong>, we get exactly what the bottom-up approach gives us. So, if define <strong><em>A</em></strong> := <strong><em>S</em></strong> · <strong><em>M</em></strong>, we get what we want. We go from eight unreconciled base forecasts to eight reconciled forecasts, using the bottom-up approach.</p>
+<p>Let us also do the top-down approach now. We only have to define another matrix <strong><em>M</em></strong> as</p>
+<figure><img src="img/1-yWJZIBb6e97zBDn8ZyEjVg.webp" alt="The top-down mapping matrix. Image by the author." width="783" height="249" loading="lazy"><figcaption>The top-down mapping matrix. Image by the author.</figcaption></figure>
+<p>Here, the <em>pᵢ</em>’s are the percentages that you multiply by the top forecast to get the bottom forecasts. Try it out by multiplying the matrix above with a concrete vector of length 8 of your choice!</p>
+<p>Technically, implementing it like this works a bit differently than I explained the top-down approach before, but the result is exactly the same. If you do it via matrix multiplication, you first compute the bottom-level forecasts by multiplying the top-level forecast with some percentages. And then you use the matrix <strong><em>S</em></strong> to build the higher levels again.</p>
+<h2>More Mapping Matrices</h2>
+<p>So, we have seen that you can express the bottom-up as well as the top-down reconciliation approaches via matrix multiplication. To be more precise, the reconciliation works as follows:</p>
+<ol><li>For each time series, train a model.</li><li>Compute the matrix <strong><em>S </em></strong>(defined by the hierarchy, unique), and choose a matrix <strong><em>M </em></strong>(defines the algorithm, your choice).</li><li>Make forecasts <strong><em>y</em></strong> with your models, and multiply the result with <strong><em>S</em></strong> · <strong><em>M</em></strong> (<strong><em>y_rec</em></strong> = <strong><em>S</em></strong> · <strong><em>M </em></strong>· <strong><em>y</em></strong>).</li><li>You have other, reconciled forecasts <strong><em>y_rec</em></strong> now.</li></ol>
+<p>Here is some code, so you can see how it works in detail:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+y_raw = np.array([
+    [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>], <span class="hljs-comment"># forecasts of the total sales for the next 2 days</span>
+    [<span class="hljs-number">4</span>, <span class="hljs-number">2</span>], <span class="hljs-comment"># forecasts of the cat food sales for the next 2 days</span>
+    [<span class="hljs-number">2</span>, <span class="hljs-number">3</span>], <span class="hljs-comment"># ... dog food ...</span>
+    [<span class="hljs-number">1</span>, <span class="hljs-number">0</span>], <span class="hljs-comment"># ... cat food A ...</span>
+    [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>], <span class="hljs-comment"># ... cat food B ...</span>
+    [<span class="hljs-number">2</span>, <span class="hljs-number">1</span>], <span class="hljs-comment"># ... dog food C...</span>
+    [<span class="hljs-number">0</span>, <span class="hljs-number">2</span>], <span class="hljs-comment"># ... dog food D...</span>
+    [<span class="hljs-number">4</span>, <span class="hljs-number">3</span>], <span class="hljs-comment"># ... dog food E...</span>
+]) <span class="hljs-comment"># you see that the cat food sales is not the sum of A and B</span>
+
+S = np.array(
+    [
+        [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>], <span class="hljs-comment"># the total sales are the sum of all bottom sales</span>
+        [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>], <span class="hljs-comment"># cat food sales is the sum of only A and B</span>
+        [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>], <span class="hljs-comment"># dog food sales is the sum of only C, D, and E</span>
+        [<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>],
+        [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>],
+        [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>],
+        [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>],
+        [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>],
+    ],
+)
+
+M = np.array(
+    [
+        [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>], <span class="hljs-comment"># bottom up matrix</span>
+        [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>],
+        [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>],
+        [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>],
+        [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>],
+    ],
+)
+
+y_reconciled = S @ M @ y_raw <span class="hljs-comment"># @ = matrix multiplication</span>
+
+<span class="hljs-built_in">print</span>(y_reconciled)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [[8 8]</span>
+<span class="hljs-comment"># [2 2]</span>
+<span class="hljs-comment"># [6 6]</span>
+<span class="hljs-comment"># [1 0]</span>
+<span class="hljs-comment"># [1 2]</span>
+<span class="hljs-comment"># [2 1]</span>
+<span class="hljs-comment"># [0 2]</span>
+<span class="hljs-comment"># [4 3]]</span>
+
+<span class="hljs-comment"># You can see that the bottom 5 rows stay the same, </span>
+<span class="hljs-comment"># as in the bottom up approach. The aggregates sales get replaced</span>
+<span class="hljs-comment"># by sums of the bottom forecasts, e.g., [8 8] is the sum of the </span>
+<span class="hljs-comment"># 5 bottom forecasts [1 0] + [1 2] + [2 1] + [0 2] + [4 3].</span></code></pre></div>
+<p>But what happens if we choose a completely different <strong><em>M</em></strong>? There is no reason why the special forms of the bottom-up or top-down mapping matrices <strong><em>M</em></strong> should be any good.</p>
+<p>For example, Wickramasuriya et al. [1] found a matrix <strong><em>M</em></strong> that minimizes the total forecast variance of the reconciled forecasts. This is called the <strong>MinT</strong> (Minimum Trace) optimal reconciliation approach. However, this method is a bit more complicated and has its problems since you have to estimate error variances that you do not observe. There are some heuristics to construct <strong><em>M</em></strong> that work well in practice, though.</p>
+<p>Luckily, many libraries such as sktime and the libraries created by Nixtla, implement all of the approaches I mentioned earlier.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have explored the challenges associated with training independent models when there’s an expectation for aggregate consistency in predictions. For instance, the total forecasts for sales of individual items within a category should ideally match the forecasted sales for the entire category. However, independent models do not inherently ensure this alignment. To achieve coherence, one must engage in a subsequent step known as reconciliation, where the outputs of these models are adjusted to ensure they sum up correctly.</p>
+<p>There are two simple ways to do the reconciliation that you can even implement on your own right away. For the more complicated, but potentially better methods, you can also resort to time series forecasting libraries.</p>
+<h2>References</h2>
+<p>[1] Wickramasuriya, S. L., Athanasopoulos, G., &amp; Hyndman, R. J. (2019). <a href="https://robjhyndman.com/papers/MinT.pdf" rel="noopener">Optimal forecast reconciliation for hierarchical and grouped time series through trace minimization</a>. <em>Journal of the American Statistical Association</em>, <em>114</em>(526), 804–819.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/how-to-forecast-hierarchical-time-series-75f223f79793">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Need for Causal Inference – Robert Kübler</title>
+  <meta name="description" content="Explore the simple reason why we should deal with causality" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/the-need-for-causal-inference-4c7c612dde91" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The Need for Causal Inference" />
+  <meta property="og:description" content="Explore the simple reason why we should deal with causality" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/the-need-for-causal-inference/" />
+  <meta property="article:published_time" content="2022-04-07" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">The Need for Causal Inference</h1>
+      <p class="lead">Explore the simple reason why we should deal with causality</p>
+      <p class="meta"><time datetime="2022-04-07">April 7, 2022</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Causality</span><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Regression</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-a7f_TaBzR4g5hAV_.webp" alt="Photo by Michal Mrozek on Unsplash" width="4605" height="3074" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@miqul?utm_source=medium&amp;utm_medium=referral" rel="noopener">Michal Mrozek</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>O</span>ne of the later trends in the field of machine learning is the concept of <em>causal inference</em> or <em>causality</em>. In short, it should answer questions like:</p>
+<blockquote>What is the impact of one feature (called treatment) on another feature (called response or outcome)?</blockquote>
+<p>Causal inference is by no means a new method — it is known for at least <strong>50 years</strong> and used in the social sciences, economics, and political sciences for a long time already. In medicine, a concrete question could be:</p>
+<blockquote>What is the impact of administering a pill on the patients’ probability of survival?</blockquote>
+<p>Here, the treatment is binary (give pill? yes/no) and the response is continuous between 0 and 1 (a probability), for example.</p>
+<h2>A Naive Take on the Problem</h2>
+<p>As an abstract, yet simple example, imagine that we have a dataset with a single feature <em>x</em> and a target <em>y</em>. We want to examine the effect of <em>x</em> on <em>y</em>.</p>
+<figure><img src="img/1-3UQJXLGBNCe1-R9V-EPJkw.webp" alt="Image by the author." width="642" height="200" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>To do this, let us assume that we fitted the linear model <em>ŷ</em> = 2<em>x</em> + 1 to the data, which has a decent performance. What is the effect of <em>x</em> on <em>y </em>now? Well, because of the simple form of a linear model, we can describe the effect like this: an <strong>increase of <em>x</em> by 1 increases <em>y</em> by 2</strong>. Next question!</p>
+<figure><img src="img/1-l7wxCvjGQI4FsJ240imOJg.webp" alt="Image by the author." width="642" height="182" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>But hold your horses, things get interesting when we introduce a few more variables.</p>
+<h3>Many Features, Many Answers</h3>
+<p>I created a small dataset to show you that the answer is not always that clear. Just follow along in Python:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+data = pd.read_csv(
+  <span class="hljs-string">&#x27;https://raw.githubusercontent.com/Garve/datasets/5734e7783ed5c39b03348fe7484af19d9936ed9f/causal.csv&#x27;</span>
+)</code></pre></div>
+<p>Here, we have loaded the made-up dataset. Each row corresponds to a hypothetical person. Each person has the following features:</p>
+<ul><li><strong>Sense of duty</strong></li><li><strong>Amount of overtime</strong> (<em>treatment</em>)</li><li><strong>Happiness</strong>, and</li><li><strong>Income</strong> (<em>response</em>).</li></ul>
+<figure><img src="img/1-CkoTJvilvA6JR2CF7SbKEA.webp" alt="Image by the author." width="406" height="242" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We now want to find out <strong>how Overtime influences Income</strong>, which should be a very simple question. Let us use linear regression as well because we can easily describe the effect of overtime on income in a single number — the slope of the coefficient of <strong>Overtime</strong>. So, let’s grab <a href="https://scikit-learn.org/stable/" rel="noopener">scikit-learn</a> and do what we can do best.</p>
+<p>We will run a simple linear regression now with <strong>Overtime</strong> as the input feature and <strong>Income</strong> as the target. This feels like the most direct thing to do when trying to answer the question.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LinearRegression
+
+X = data[[<span class="hljs-string">&#x27;Overtime&#x27;</span>]]
+y = data[<span class="hljs-string">&#x27;Income&#x27;</span>]
+
+<span class="hljs-built_in">print</span>(LinearRegression().fit(X, y).coef_)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [2.7987431]</span></code></pre></div>
+<p>Cool, so increasing overtime by 1 increases income by about 2.8, right? Well, maybe, let us first check if the model even captures the data.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> cross_val_score
+
+<span class="hljs-built_in">print</span>(cross_val_score(LinearRegression(), X, y).mean())
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># 0.9566128136325356</span></code></pre></div>
+<p>The <strong>mean <em>r</em>² of a</strong> <strong>5-fold cross-validation</strong> (scikit-learn’s standard method at the time I am writing this) is about <strong>0.95</strong>, which is very decent, so we should be able to trust whatever the model tells us.</p>
+<p>But we have more features in our pockets, right? More information is better, so let’s use them. We will use the treatment <strong>Overtime</strong> as well as the additional regressor <strong>Sense of duty</strong> now.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>X = data[[<span class="hljs-string">&#x27;Overtime&#x27;</span>, <span class="hljs-string">&#x27;Sense of duty&#x27;</span>]]
+y = data[<span class="hljs-string">&#x27;Income&#x27;</span>]
+
+<span class="hljs-built_in">print</span>(LinearRegression().fit(X, y).coef_)
+
+<span class="hljs-comment"># Output: </span>
+<span class="hljs-comment"># [1.99819195 0.98356566]</span></code></pre></div>
+<p>Using these two features, the story changes quite a bit. Now, increasing <strong>Overtime </strong>by 1 implies an <strong>Income</strong> increase by<strong> only about 2 instead of the 2.8 from before! </strong><em>The 5-fold mean r² is slightly better than before as well, about 0.976.</em></p>
+<p>And if we use the last feature — <strong>Happiness </strong>— as well?</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>X = data[[<span class="hljs-string">&#x27;Overtime&#x27;</span>, <span class="hljs-string">&#x27;Sense of duty&#x27;</span>, <span class="hljs-string">&#x27;Happiness&#x27;</span>]]
+y = data[<span class="hljs-string">&#x27;Income&#x27;</span>]
+
+<span class="hljs-built_in">print</span>(LinearRegression().fit(X, y).coef_)
+
+<span class="hljs-comment"># Output: </span>
+<span class="hljs-comment"># [2.92794148 0.52911897 0.46879848]</span></code></pre></div>
+<p>The slope of <strong>Overtime</strong> changes yet again, this time to about 2.9. <em>The 5-fold mean r² is about 0.987 here, which is the highest value.</em></p>
+<blockquote>So, what would your final answer to the simple question “How does overtime affect income?” be?</blockquote>
+<p>Is the <em>true</em> slope…</p>
+<ol><li>…about <strong>2.8</strong>, because using only <strong>Overtime</strong> as a predictor answers the question in the most direct way?</li><li>…about <strong>2.9</strong>, because we use all features available, and the 5-fold mean <em>r</em>² is highest there?</li><li>…about <strong>2</strong>, because… it is the only even prime number? 😅</li><li>…something completely different?</li></ol>
+<blockquote>If you understand the struggle here, then congratulations, you know what causal inference is for!</blockquote>
+<h2>Settling the Dispute</h2>
+<p>In this very basic introduction article, I cannot show you how to solve this problem systematically — this is content for another article. If you cannot wait for it, and I would not be surprised if you can’t 😉, check out <a href="https://www.bradyneal.com/causal-inference-course" rel="noopener">these great lectures on causal inference</a> created by Brady Neal.</p>
+<blockquote>10/10 for his video series and script, would watch again! 👍— Robert</blockquote>
+<p>Let me just give you some keywords: it has something to do with <em>causal graphs</em>, <em>confounders, colliders</em>, and <em>do-calculus. </em>What I still can do for you is give you some intuition of what these things are.</p>
+<blockquote><strong><em>Note:</em></strong><em> The following explanations are really just for a rough overview. It is impossible to understand </em><strong><em>why</em></strong><em> any of these things are true, so do not be discouraged.</em></blockquote>
+<h3>Causal Graph</h3>
+<p>The causal graph of a dataset is a <a href="https://en.wikipedia.org/wiki/Graph_%28discrete_mathematics%29" rel="noopener">graph</a> where you can read off which features influence each other. The typical — and unfortunately extremely difficult — problem in causal inference is getting this graph. Since I created the dataset myself via some rules, I can give you the causal graph of it:</p>
+<figure><img src="img/1-FPYsPZbVbAq2tBJy9bdjKA.webp" alt="Image by the author." width="688" height="642" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In words:</p>
+<ul><li><strong>Sense of Duty</strong> influences <strong>Overtime</strong> and <strong>Income</strong>.</li><li><strong>Overtime</strong> influences <strong>Income</strong> and <strong>Happiness</strong>.</li><li><strong>Income</strong> influences <strong>Happiness</strong>.</li></ul>
+<p>Again, getting these kinds of statements (i.e. the causal graph) is non-trivial. We are just lucky because the dataset is synthetic and I know the generation process. By the way, it is the following:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+np.random.seed(<span class="hljs-number">0</span>)
+
+duty = np.random.randn(<span class="hljs-number">1000</span>) + <span class="hljs-number">4</span>
+overtime = duty + <span class="hljs-number">3.5</span> + <span class="hljs-number">0.5</span>*np.random.randn(<span class="hljs-number">1000</span>)
+income = duty + <span class="hljs-number">2</span>*overtime + <span class="hljs-number">10</span> + <span class="hljs-number">0.5</span>*np.random.randn(<span class="hljs-number">1000</span>)
+happiness = income - <span class="hljs-number">4</span>*overtime + <span class="hljs-number">6</span> + <span class="hljs-number">0.5</span>*np.random.randn(<span class="hljs-number">1000</span>)
+
+data = pd.DataFrame({
+    <span class="hljs-string">&#x27;Sense of duty&#x27;</span>: duty,
+    <span class="hljs-string">&#x27;Overtime&#x27;</span>: overtime,
+    <span class="hljs-string">&#x27;Happiness&#x27;</span>: happiness,
+    <span class="hljs-string">&#x27;Income&#x27;</span>: income
+})</code></pre></div>
+<p>Here, we can see which features influence which other features, and additionally we can even directly see<strong> </strong>from the parts marked in bold above that<strong> 2 is the correct answer</strong>.</p>
+<p>As another example, from the line</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>overtime = duty + <span class="hljs-number">3.5</span> + <span class="hljs-number">0.5</span>*np.random.randn(<span class="hljs-number">1000</span>)</code></pre></div>
+<p>we can see how <strong>Sense of duty </strong>influences<strong> Overtime</strong>,<strong> </strong>hence the arrow from Duty to Overtime.</p>
+<h3>Confounders and Colliders</h3>
+<p>Features that influence both,<strong> the treatment and the response</strong> are called <em>confounders</em>. In our case, <strong>Sense of duty </strong>is our only confounder and <em>we have to control for it</em>, which basically means that we have to include it in the regression.</p>
+<p><strong>Happiness</strong>, on the other hand, is not a confounder, but a <em>collider</em>. Including colliders in the regression causes problems, as we have seen here.</p>
+<h3>do-Calculus</h3>
+<p>Using the so-called <em>do-calculus, </em>invented by <a href="https://en.wikipedia.org/wiki/Judea_Pearl" rel="noopener">Judea Pearl</a>, we can prove the statements I just have just thrown to you about confounders, colliders, and more. The standard resource for this topic is Judea Pearl’s book <a href="https://en.wikipedia.org/wiki/The_Book_of_Why" rel="noopener">The Book of Why</a>.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have seen via a small example that even simple questions like <strong>“What is the impact of one feature on another feature?”</strong> cannot be answered correctly in a naive way. We have to put more effort into solving causality-related problems, and that is exactly what we need causal inference for.</p>
+<p>Causal inference is an interesting field that is extremely important as well because it lets you reason about <em>true</em> causality — something that you need to come to correct conclusions. Otherwise, you will end up with several equally good models that tell you completely different stories about the impacts of one feature on another, just like we did.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/the-need-for-causal-inference-4c7c612dde91">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finding Closest Points Faster Than O(n²) – Robert Kübler</title>
+  <meta name="description" content="An interesting application of the divide-and-conquer paradigm" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/finding-closest-points-faster-than-o-n%C2%B2-ea5d005bc911" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Finding Closest Points Faster Than O(n²)" />
+  <meta property="og:description" content="An interesting application of the divide-and-conquer paradigm" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/finding-closest-points-faster-than-o-n/" />
+  <meta property="article:published_time" content="2024-01-05" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Finding Closest Points Faster Than O(n²)</h1>
+      <p class="lead">An interesting application of the divide-and-conquer paradigm</p>
+      <p class="meta"><time datetime="2024-01-05">January 5, 2024</time> · 6 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Algorithms</span><span class="tag tag--on-brand">Geometry</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-Jd9nmpN6dxQpQW61.webp" alt="Photo by softmarmotte on Unsplash" width="5184" height="3888" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@softmarmotte?utm_source=medium&amp;utm_medium=referral" rel="noopener">softmarmotte</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Imagine that you work in air traffic control. To make sure that no airplanes collide, you monitor their positions and give a warning signal to the airplanes that are <strong>closest together</strong>.</p>
+<figure><img src="img/1-r_qs4T0SzYMm5_i6GnrdfQ.webp" alt="From https://www.flightradar24.com/33.96,132.61/8 , 11:43am GMT+1, 5th of December 2023. Image by the author." width="783" height="573" loading="lazy"><figcaption>From <a href="https://www.flightradar24.com/33.96,132.61/8" rel="noopener">https://www.flightradar24.com/33.96,132.61/8</a>, 11:43am GMT+1, 5th of December 2023. Image by the author.</figcaption></figure>
+<p>Since you have to conduct this check every few seconds, you want to do it automated and as fast as possible. One way to achieve your goal is by computing the distances between all pairs of airplanes and picking the ones that are closest together. If there are <em>n</em> airplanes, this results in an <em>O</em>(<em>n</em>²) algorithm. While this is alright, we can do better than this, and in this article, I will show you how.</p>
+<h2>Closest Points in the Euclidean Norm</h2>
+<p>Ah idealized version of the use case from above is to find points that are <strong>closest</strong> to each other in<strong> Euclidean distance</strong>. It is a classic problem from algorithmic geometry that can also be used in other contexts, such as computer vision and robotics.</p>
+<figure><img src="img/1-PD5gZyID9-pzNpySFtOWXw.webp" alt="Image by the author." width="576" height="439" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>Exhaustive Search</h3>
+<p>I bet everybody can come up with this algorithm. You just compare each pair of points and output the closest ones.</p>
+<figure><img src="img/1-jfQ9SGN4jGzBVs1eOX-Ypw.webp" alt="The closest pair is in green. Image by the author." width="640" height="480" loading="lazy"><figcaption>The closest pair is in green. Image by the author.</figcaption></figure>
+<p>Since we need to compute distances, let us define a helper function first:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> math
+
+<span class="hljs-keyword">def</span> <span class="hljs-title">euclidean_distance</span>(<span class="hljs-params">p, q</span>):
+    <span class="hljs-keyword">return</span> math.sqrt((p[<span class="hljs-number">0</span>] - q[<span class="hljs-number">0</span>]) ** <span class="hljs-number">2</span> + (p[<span class="hljs-number">1</span>] - q[<span class="hljs-number">1</span>]) ** <span class="hljs-number">2</span>)</code></pre></div>
+<p>We can then write</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">naive_closest_pair_verbose</span>(<span class="hljs-params">points</span>):
+    n = <span class="hljs-built_in">len</span>(points)
+    shortest_distance = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+    nearest_neighbor_1 = -<span class="hljs-number">1</span>
+    nearest_neighbor_2 = -<span class="hljs-number">1</span>
+
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):  <span class="hljs-comment"># O(n)</span>
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):  <span class="hljs-comment"># O(n)</span>
+            <span class="hljs-keyword">if</span> i != j:
+                distance = euclidean_distance(points[i], points[j])
+                <span class="hljs-keyword">if</span> distance &lt; shortest_distance:
+                    shortest_distance = distance
+                    nearest_neighbor_1 = i
+                    nearest_neighbor_2 = j
+
+    <span class="hljs-keyword">return</span> nearest_neighbor_1, nearest_neighbor_2, shortest_distance</code></pre></div>
+<p>or a bit more concisely</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">naive_closest_pair</span>(<span class="hljs-params">points</span>):
+    n = <span class="hljs-built_in">len</span>(points)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">min</span>(
+        (
+            (i, j, euclidean_distance(points[i], points[j]))
+            <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)
+            <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)
+            <span class="hljs-keyword">if</span> j != i
+        ),
+        key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">2</span>],
+    )</code></pre></div>
+<p>It is easy to see that the run time of this algorithm is <em>O</em>(<em>n</em>²) since we basically have to compare each point with each other point, which can be done in <em>n</em>(<em>n</em>-1)/2 ways. The additional memory is low since we only store some loop variables and the current shortest pair: <em>O</em>(log <em>n</em>).</p>
+<h2>Divide and conquer</h2>
+<p>So far, so easy. Now, let us design a divide-and-conquer algorithm to achieve something faster.</p>
+<h3>Idea</h3>
+<p>Note that if you split the point set in two halves, the closest pair either consists of points</p>
+<ol><li>both from the left half,</li><li>both from the right half, or</li><li>one from the left and one from the right half.</li></ol>
+<p>In our small example, we are in case 1, both points of the closest pair as in the left half.</p>
+<figure><img src="img/1-ebP-o4CQjD0S6tFe7uwP-A.webp" alt="Both points are in the left half. Image by the author." width="576" height="439" loading="lazy"><figcaption>Both points are in the left half. Image by the author.</figcaption></figure>
+<p>With this observation, we can design an algorithm that works as follows:</p>
+<ol><li>Split the data into two halves.</li><li>Recursively apply our algorithm to both halves. This finds the closest pair<strong>s</strong> in both halves.</li><li>There might be a close pair where one point is in the left and the other in the right half that was not yet covered in step 2. So check this case as well.</li><li>Output the closest pair found in steps 2 and 3.</li></ol>
+<h3>Handling a pair in different halves</h3>
+<p>The recursion step is not the hard part of the algorithm. It is rather <strong>finding the closest pair across the two halves</strong> efficiently. Let us assume that we ran our algorithm up to step 2, i.e., we split the data and also know that the closest pairs from the left and right halves are. Let us denote their distances as <em>dᴸ</em> and <em>dᴿ</em>. Let us define <em>d</em> = min(<em>dᴸ, dᴿ</em>), i.e., <em>d</em> is the smallest distance of pairs that stay in their halves. We now have to check if there is a closer pair that spans across the halves.</p>
+<p>The first key observation to do this efficiently is the following:</p>
+<blockquote>If the closest pair spans across the halves, both points can only have a distance of d from the median line.</blockquote>
+<figure><img src="img/1-cqsKj2XR8Ty-QEbGrHPXSg.webp" alt="The tube has a width of 2d. Image by the author." width="1127" height="951" loading="lazy"><figcaption>The tube has a width of 2d. Image by the author.</figcaption></figure>
+<p>This is easy to see because if a point from the left side is further away than <em>d</em>, then the <strong>distance to any point on the other side is larger than <em>d</em> already</strong>, independently of the <em>y</em>-coordinate. The same goes for points on the right side.</p>
+<p>So basically we only have to check the pairs that are within this tube of width 2<em>d</em>. And now we come to the second observation: we can sort the points inside of the tube according to the <em>y</em>-coordinate. Then we start with the point with the largest <em>y</em>-coordinate (top point) and only compare it to</p>
+<ul><li>the other points inside of the tube</li><li>with a <em>y</em>-coordinate that is again at most <em>d</em> apart</li></ul>
+<figure><img src="img/1-LOgDJavWSWg_l7Igtdnwvw.webp" alt="Image by the author." width="1127" height="951" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Again, if the <em>y</em>-coordinates of the two points are more than <em>d</em> apart, so will their Euclidean distance. Let us turn these ideas into code now.</p>
+<h3>Implementation and analysis</h3>
+<p>First, let us start with the code.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">divide_and_conquer_closest_points</span>(<span class="hljs-params">points</span>):
+    sorted_by_x = <span class="hljs-built_in">sorted</span>(<span class="hljs-built_in">enumerate</span>(points), key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>])
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">recursion</span>(<span class="hljs-params">sorted_by_x</span>):
+        n = <span class="hljs-built_in">len</span>(sorted_by_x)
+
+        <span class="hljs-keyword">if</span> n &gt;= <span class="hljs-number">2</span>:
+            <span class="hljs-comment"># step 1</span>
+            median_x = sorted_by_x[n // <span class="hljs-number">2</span>][<span class="hljs-number">1</span>][<span class="hljs-number">0</span>]
+            
+            <span class="hljs-comment"># step 2</span>
+            nearest_neighbor_1_left, nearest_neighbor_2_left, shortest_distance_left = recursion(sorted_by_x[: n // <span class="hljs-number">2</span>])
+            nearest_neighbor_1_right, nearest_neighbor_2_right, shortest_distance_right = recursion(sorted_by_x[n // <span class="hljs-number">2</span> :])
+
+            <span class="hljs-keyword">if</span> shortest_distance_left &lt; shortest_distance_right:
+                shortest_distance = shortest_distance_left
+                nearest_neighbor_1 = nearest_neighbor_1_left
+                nearest_neighbor_2 = nearest_neighbor_2_left
+            <span class="hljs-keyword">else</span>:
+                shortest_distance = shortest_distance_right
+                nearest_neighbor_1 = nearest_neighbor_1_right
+                nearest_neighbor_2 = nearest_neighbor_2_right
+
+            <span class="hljs-comment"># step 3</span>
+            filtered = ((i, p) <span class="hljs-keyword">for</span> i, p <span class="hljs-keyword">in</span> sorted_by_x <span class="hljs-keyword">if</span> <span class="hljs-built_in">abs</span>(p[<span class="hljs-number">0</span>] - median_x) &lt;= shortest_distance)
+            filtered_sorted_by_y = <span class="hljs-built_in">sorted</span>(filtered, key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>], reverse=<span class="hljs-literal">True</span>)
+
+            <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(filtered_sorted_by_y)):
+                <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i + <span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(filtered_sorted_by_y)):
+                    original_i, (x_1, y_1) = filtered_sorted_by_y[i]
+                    original_j, (x_2, y_2) = filtered_sorted_by_y[j]
+                    <span class="hljs-keyword">if</span> y_1 - y_2 &gt;= shortest_distance:
+                        <span class="hljs-keyword">break</span> <span class="hljs-comment"># further than d apart</span>
+
+                    distance = euclidean_distance(points[original_i], points[original_j])
+                    <span class="hljs-keyword">if</span> distance &lt; shortest_distance:
+                        shortest_distance = distance
+                        nearest_neighbor_1 = original_i
+                        nearest_neighbor_2 = original_j
+                        
+            <span class="hljs-comment"># step 4</span>
+            <span class="hljs-keyword">return</span> nearest_neighbor_1, nearest_neighbor_2, shortest_distance
+        <span class="hljs-keyword">else</span>:
+            <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+
+    <span class="hljs-keyword">return</span> recursion(sorted_by_x)</code></pre></div>
+<p>It is interesting to reason about the run time now. Let us denote the run time for a set of <em>n</em> points by <em>T</em>(<em>n</em>). The run time then satisfies the recursive equation <em>T</em>(<em>n</em>) = 2·<em>T</em>(<em>n</em>/2) + <em>T</em>(step 3).</p>
+<p>So far, <em>T</em>(step 3) looks like it is quadratic because of the nested for loops</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(filtered_sorted_by_y)):
+    <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i + <span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(filtered_sorted_by_y)):
+        ...</code></pre></div>
+<p>However, for each <em>i</em>, we only have to check a <strong>constant number </strong>of <em>j</em>’s! Why? Let us recap. We created some tube with interesting points to check. Then, for one point, we created a smaller tube within the tube. Their intersection is a <em>d </em><strong>× </strong><em>d</em> square.</p>
+<figure><img src="img/1-Jr71zdM-x5ZUOIg0-u0fYA.webp" alt="Image by the author." width="1127" height="951" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The square is completely in one of the halves, e.g. the right one. Since we know that all points in this half are at least <em>d</em> apart, so are the points in the square.</p>
+<p>Now think about how many points with a distance of at least <em>d</em> you can fit into a <em>d </em><strong>× </strong><em>d</em> square. The best thing I can come up with is four points in the corners, which also turns out to be optimal for a single square.</p>
+<figure><img src="img/1-jJkhWlu3f6h8zhJAO2ZeLw.webp" alt="Maximum 4 points in the square. Image by the author." width="368" height="379" loading="lazy"><figcaption>Maximum 4 points in the square. Image by the author.</figcaption></figure>
+<p>The same goes for the other square. So, in total there are <strong>8 interesting points to check</strong>, one of them being the point we currently focus on, so only 7 other points.</p>
+<p>In total, our run time satisfies the equation <em>T</em>(<em>n</em>) = 2·<em>T</em>(<em>n</em>/2) + <em>O</em>(<em>n</em>·log <em>n</em>), where we get the <em>O</em>(<em>n</em>·log <em>n</em>) term from sorting in the line</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>filtered_sorted_by_y = <span class="hljs-built_in">sorted</span>(filtered, key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>], reverse=<span class="hljs-literal">True</span>)</code></pre></div>
+<p><strong>Note:</strong> This is not optimal. We can also sort once according to the <em>y</em>-coordinate in the beginning and then use it to sort the list <code>filtered</code> . The code then becomes</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">divide_and_conquer_closest_points</span>(<span class="hljs-params">points</span>):
+    sorted_by_x = <span class="hljs-built_in">sorted</span>(<span class="hljs-built_in">enumerate</span>(points), key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>])
+    sorted_by_y = <span class="hljs-built_in">sorted</span>(<span class="hljs-built_in">enumerate</span>(points), key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>], reverse=<span class="hljs-literal">True</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">recursion</span>(<span class="hljs-params">sorted_by_x</span>):
+        ...
+
+            <span class="hljs-comment"># step 3</span>
+            filtered = <span class="hljs-built_in">set</span>((i, p) <span class="hljs-keyword">for</span> i, p <span class="hljs-keyword">in</span> sorted_by_x <span class="hljs-keyword">if</span> <span class="hljs-built_in">abs</span>(p[<span class="hljs-number">0</span>] - median_x) &lt; shortest_distance)
+            filtered_sorted_by_y = [(i, p) <span class="hljs-keyword">for</span> i, p <span class="hljs-keyword">in</span> sorted_by_y <span class="hljs-keyword">if</span> (i, p) <span class="hljs-keyword">in</span> filtered]
+            
+            ...
+
+    <span class="hljs-keyword">return</span> recursion(sorted_by_x)</code></pre></div>
+<p>and then step 3 runs in time <em>O</em>(<em>n</em>) instead of <em>O</em>(<em>n</em>·log <em>n</em>). However, in my experiments, the other version ran faster, probably because the sorting algorithms in Python are highly optimized.</p>
+<h3>Expressing the run time without recursion</h3>
+<p>We still have to find out how fast both algorithms are, so let's express it explicitly using the <a href="https://en.wikipedia.org/wiki/Master_theorem_%28analysis_of_algorithms%29" rel="noopener">Master Theorem</a>.</p>
+<ol><li><em>T</em>(<em>n</em>) = 2·<em>T</em>(<em>n</em>/2) + <em>O</em>(<em>n</em>·log <em>n</em>) solves to <em>T</em>(<em>n</em>) = <em>O</em>(<em>n</em>·log²<em>n</em>).</li><li><em>T</em>(<em>n</em>) = 2·<em>T</em>(<em>n</em>/2) + <em>O</em>(<em>n</em>) solves to <em>T</em>(<em>n</em>) = <em>O</em>(<em>n</em>·log <em>n</em>), <a href="https://allaboutalgorithms.com/introduction-to-recursion-and-merge-sort-2e143b1b7615" rel="noopener">as shown here</a> as well.</li></ol>
+<p>This is clearly much faster than the <em>O</em>(<em>n</em>²) of our simple algorithm. Not only in theory but also in practice: I can solve an instance with 10000 points in <strong>90 seconds with an exhaustive search</strong> while the <strong>divide-and-conquer algorithm only needs 136 ms</strong>. Phew.</p>
+<h3>Extension to higher dimensions</h3>
+<p>A natural question is if we can generalize the divide-and-conquer algorithms to higher dimensions. The answer is yes, and to understand how it works, imagine the three-dimensional case.</p>
+<p>Again, you can split the dataset into two halves using <strong>a plane</strong> (or generally, a hyperplane) instead of a line. Then you solve the problem in both halves and then search alone the (hyper) plane again. One can show that this is the same problem, but in <em>d — </em>1 dimensions. We get the recursion formula <em>T</em>(<em>n</em>, <em>d</em>) = 2·<em>T</em>(<em>n</em>/2) + <em>T</em>(<em>n</em>, <em>d</em>-1) and <em>T</em>(<em>n</em>, 1) = <em>O</em>(<em>n</em>) which solves to <em>O</em>(<em>n</em>·log<em>ᵈ</em>⁻¹<em> n</em>) where <em>d</em> is the dimension.</p>
+<p>Asymptotically, it is always faster than the naive search, but practically, a high dimension will make using the divide-and-conquer approach a pain, and an exhaustive search might be the better choice for your data at hand.</p>
+<figure><img src="img/1-kKk__1A-a-8Iso3fzpwMZg.webp" alt="For d = 6, an exhaustive search is probably better until about 320000 points. Image by the author." width="624" height="451" loading="lazy"><figcaption>For d = 6, an exhaustive search is probably better until about 320000 points. Image by the author.</figcaption></figure>
+<h2>Conclusion</h2>
+<p>In this article, we have explored the very simple-to-understand geometric problem of finding the closest points in a whole bunch of points. It is very simple to come up with an <em>O</em>(<em>n</em>²) algorithm, but we have seen how to do better by implementing a recursive algorithm. It works well in two dimensions and is asymptotically faster in higher dimensions as well. However, in practice, the naive search might be faster in high dimensions.</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/finding-closest-points-faster-than-o-n%C2%B2-ea5d005bc911">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

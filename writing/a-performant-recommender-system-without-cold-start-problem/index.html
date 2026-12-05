@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Performant Recommender System Without Cold Start Problem – Robert Kübler</title>
+  <meta name="description" content="When collaboration and content-based recommenders merge" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/a-performant-recommender-system-without-cold-start-problem-69bf2f0f0b9b" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="A Performant Recommender System Without Cold Start Problem" />
+  <meta property="og:description" content="When collaboration and content-based recommenders merge" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/a-performant-recommender-system-without-cold-start-problem/" />
+  <meta property="article:published_time" content="2023-01-31" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">A Performant Recommender System Without Cold Start Problem</h1>
+      <p class="lead">When collaboration and content-based recommenders merge</p>
+      <p class="meta"><time datetime="2023-01-31">January 31, 2023</time> · 8 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Recommender Systems</span><span class="tag tag--on-brand">Recommendation System</span><span class="tag tag--on-brand">Machine Learning</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-BLg1If1MsV5cRu4x.webp" alt="Photo by Ivan Aleksic on Unsplash" width="5547" height="3698" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@ivalex?utm_source=medium&amp;utm_medium=referral" rel="noopener">Ivan Aleksic</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>P</span>erhaps the most famous recommender system is the so-called <strong>matrix factorization</strong>. In this <strong>collaborative</strong> recommender, users and items are represented with an <strong>embedding</strong>, which is nothing more but a vector of numbers. The intuition is that the dot product of the user and the item embedding should result in the rating that the user would give this item.</p>
+<p>If you are not yet familiar with these concepts, I recommend (😉) reading my other article before you proceed since I explain many concepts and code snippets there.</p>
+<p><a href="https://towardsdatascience.com/introduction-to-embedding-based-recommender-systems-956faceb1919" rel="noopener">Introduction to Embedding-Based Recommender Systems</a></p>
+<h2>The Cold Start Problem</h2>
+<p>Purely collaborative recommender systems such as matrix factorization have the advantage that you can usually immediately build them even without having too much data about your users and movies/articles/items you want to recommend. You only have to know who rated what and how; for example, user <em>B</em> gave movie <em>Y</em> a rating of 2 stars.</p>
+<figure><img src="img/1-YvAh64lz9z7R3Qf41nAwow.webp" alt="Image by the author." width="2148" height="1023" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>However, they fall short when you have <strong>new</strong> <strong>users or items</strong> that you want to make predictions for since the model had no possibility of learning anything for them, leaving you with basically random recommendations for them — the dreaded <strong>cold start problem</strong>. Let us assume that another user <em>E</em> registers, and we also add a new movie <em>W</em> to the database.</p>
+<figure><img src="img/1--JN_MVuR-RrkdCAbHjPIVQ.webp" alt="Image by the author." width="2217" height="804" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In this article, I will show you a simple way to mitigate the cold start problem by incorporating more features about the users and items — this is the <strong>content-based</strong> component we will bake into our model. Using actual content data, such as user age or a movie genre, produces models that can deal with new users or movies in a better way.</p>
+<h2>Back to MovieLens</h2>
+<p>As in my last article, I will use the <a href="https://movielens.org/" rel="noopener">MovieLens</a> dataset that provides us with user-movie ratings. Furthermore, it even contains some more user and movie features, and while we ignored these in the last article, we will use them today to build an even better model!</p>
+<blockquote><em>You can find the code on </em><a href="https://github.com/Garve/Towards-Data-Science---Notebooks/blob/main/TDS%20-%20A%20Performant%20Recommender%20System%20Without%20Cold%20Start%C2%A0Problem.ipynb" rel="noopener"><em>my Github</em></a><em>.</em></blockquote>
+<p>Following the last article let us</p>
+<ol><li>grab the data using tensorflow-datasets</li><li>make a dataframe out of it and change some column types, and</li><li>sort it according to the time to conduct a temporal train-test split</li></ol>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> tensorflow_datasets <span class="hljs-keyword">as</span> tfds
+
+
+data = tfds.load(<span class="hljs-string">&quot;movielens/1m-ratings&quot;</span>)
+df = tfds.as_dataframe(data[<span class="hljs-string">&quot;train&quot;</span>])
+
+filtered_data = (
+    df
+    .sort_values(<span class="hljs-string">&quot;timestamp&quot;</span>) <span class="hljs-comment"># for a temporal train-eval-test split</span>
+    .astype(
+        {
+            <span class="hljs-string">&quot;bucketized_user_age&quot;</span>: <span class="hljs-built_in">int</span>,
+            <span class="hljs-string">&quot;movie_id&quot;</span>: <span class="hljs-built_in">int</span>,
+            <span class="hljs-string">&quot;movie_title&quot;</span>: <span class="hljs-built_in">str</span>,
+            <span class="hljs-string">&quot;user_gender&quot;</span>: <span class="hljs-built_in">int</span>,
+            <span class="hljs-string">&quot;user_id&quot;</span>: <span class="hljs-built_in">int</span>,
+            <span class="hljs-string">&quot;user_occupation_label&quot;</span>: <span class="hljs-built_in">int</span>,
+            <span class="hljs-string">&quot;user_occupation_text&quot;</span>: <span class="hljs-built_in">str</span>,
+            <span class="hljs-string">&quot;user_rating&quot;</span>: <span class="hljs-built_in">int</span>,
+            <span class="hljs-string">&quot;user_zip_code&quot;</span>: <span class="hljs-built_in">str</span>,
+        }
+    )
+    .drop(columns=[<span class="hljs-string">&quot;timestamp&quot;</span>])
+)
+
+<span class="hljs-comment"># temporal train-eval-test split</span>
+train = filtered_data.iloc[:<span class="hljs-number">80000</span>]
+evaluation = filtered_data.iloc[<span class="hljs-number">80000</span>:<span class="hljs-number">90000</span>]
+test = filtered_data.iloc[<span class="hljs-number">90000</span>:]
+
+X_train = train.drop(columns=[<span class="hljs-string">&quot;user_rating&quot;</span>])
+y_train = train[<span class="hljs-string">&quot;user_rating&quot;</span>]
+X_eval = evaluation.drop(columns=[<span class="hljs-string">&quot;user_rating&quot;</span>])
+y_eval = evaluation[<span class="hljs-string">&quot;user_rating&quot;</span>]
+X_test = test.drop(columns=[<span class="hljs-string">&quot;user_rating&quot;</span>])
+y_test = test[<span class="hljs-string">&quot;user_rating&quot;</span>]</code></pre></div>
+<p>The <code>filtered_data</code> dataframe</p>
+<figure><img src="img/1-jcR2NebWAKK-vOjkGqtrpw.webp" alt="Image by the author." width="1457" height="210" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>tells us that besides <strong>user_id, movie_id</strong> and the target <strong>user_rating</strong> we have the <strong>user features</strong></p>
+<ul><li>bucketized_user_age</li><li>user_gender</li><li>user_occupation_label</li><li>user_occupation_text</li><li>user_zip_code</li></ul>
+<p>and the <strong>movie features</strong></p>
+<ul><li>movie_genres</li><li>movie_title</li></ul>
+<p>Using some stereotypes:</p>
+<blockquote>Intuitively, these features should help a lot since a model could learn things like “Women like dramas” or “Young people dislike old movies”.</blockquote>
+<p>We will now find out how to use all of these additional features via a simple network architecture called <strong>LightFM</strong>. The name was chosen by <a href="https://www.linkedin.com/in/maciej-kula-57283147/" rel="noopener">Maciej Kula</a> in his well-written paper <strong>Metadata Embeddings for User and Item Cold-start Recommendations</strong> [1]. Please give it a read!</p>
+<blockquote>LightFM is a hybrid of a collaborative as well as a content-based recommender since it uses ratings as well as user and item features.</blockquote>
+<h2>The Simple Idea of LightFM</h2>
+<p>Let us first recap what our simple matrix factorization looked like, omitting biases. In our old recommender, we used the <strong>user_id</strong> and <strong>movie_id</strong>, embedded both, and computed the dot product to calculate the rating.</p>
+<figure><img src="img/1-WIoz3hUhJmbaKu3U3QDosQ.webp" alt="Matrix factorization architecture, image by the author." width="1330" height="1406" loading="lazy"><figcaption>Matrix factorization architecture, image by the author.</figcaption></figure>
+<p>For <strong>LightFM</strong>, it works like this:</p>
+<ol><li>We <strong>embed all the features</strong> that we have, user and movie features.</li><li>The user (movie) embedding is the <strong>sum of all these user (movie) feature embeddings</strong>.</li></ol>
+<p>That’s it already! For some subset of features, the network architecture could look like this:</p>
+<figure><img src="img/1-5efBQLbl_LwFQtAWpr9KGQ.webp" alt="LightFM architecture, image by the author." width="2864" height="2184" loading="lazy"><figcaption>LightFM architecture, image by the author.</figcaption></figure>
+<h3>Advantages</h3>
+<p>The good thing about this approach is that even if you get a new user or movie into the database, you can create meaningful embeddings as long as you know their features (<em>contents</em>). You will not know the embeddings for the IDs — the main problem in the matrix factorization approach — but we hope that the other embeddings make up for it. In a cold start setting, <strong>user_id</strong> or <strong>movie_id</strong> are unknown, but we can still give them some default embedding.</p>
+<h2>Implementation in TensorFlow</h2>
+<p>With only the two IDs as input, it is sufficient to explicitly type out an input, encoding, embedding, and bias. However, for our number of features, it makes sense to define some config first and then use loops.</p>
+<blockquote><strong><em>Note:</em></strong><em> We will omit </em><strong><em>movie_title</em></strong><em> and </em><strong><em>movie_genres</em></strong><em> since we have to treat them differently than the rest. However, I will tell you things you can do to incorporate these features as well.</em></blockquote>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>features_config = {
+    <span class="hljs-string">&quot;user_id&quot;</span>: {<span class="hljs-string">&quot;entity&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;dtype&quot;</span>: tf.int64},
+    <span class="hljs-string">&quot;bucketized_user_age&quot;</span>: {<span class="hljs-string">&quot;entity&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;dtype&quot;</span>: tf.int64},
+    <span class="hljs-string">&quot;user_gender&quot;</span>: {<span class="hljs-string">&quot;entity&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;dtype&quot;</span>: tf.int64},
+    <span class="hljs-string">&quot;user_occupation_label&quot;</span>: {<span class="hljs-string">&quot;entity&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;dtype&quot;</span>: tf.int64},
+    <span class="hljs-string">&quot;movie_id&quot;</span>: {<span class="hljs-string">&quot;entity&quot;</span>: <span class="hljs-string">&quot;movie&quot;</span>, <span class="hljs-string">&quot;dtype&quot;</span>: tf.int64},
+    <span class="hljs-string">&quot;user_zip_code&quot;</span>: {<span class="hljs-string">&quot;entity&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;dtype&quot;</span>: tf.string},
+    <span class="hljs-string">&quot;user_occupation_text&quot;</span>: {<span class="hljs-string">&quot;entity&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;dtype&quot;</span>: tf.string},
+}
+
+<span class="hljs-keyword">for</span> name, config <span class="hljs-keyword">in</span> features_config.items():
+    <span class="hljs-keyword">if</span> config[<span class="hljs-string">&quot;dtype&quot;</span>] == tf.int64:
+        config[<span class="hljs-string">&quot;encoding_layer_class&quot;</span>] = tf.keras.layers.IntegerLookup
+    <span class="hljs-keyword">elif</span> config[<span class="hljs-string">&quot;dtype&quot;</span>] == tf.string:
+        config[<span class="hljs-string">&quot;encoding_layer_class&quot;</span>] = tf.keras.layers.StringLookup
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-keyword">raise</span> Exception
+
+    config[<span class="hljs-string">&quot;vocab&quot;</span>] = train[name].unique()</code></pre></div>
+<p>We now have an extensive configuration dictionary that tells us about each feature</p>
+<ul><li>which input <em>dtype</em> the input layer needs,</li><li>if the features belong to the movie or user features,</li><li>which lookup layer is needed, i.e. <code>IntegerLookup</code> for integer features and <code>StringLookup</code> for string features,</li><li>and the vocabulary, i.e., the unique classes per feature.</li></ul>
+<p>Then, we can define a TensorFlow model that does what we have seen in the LightFM architecture image:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-comment"># define input layers for each feature</span>
+inputs = {
+    name: tf.keras.layers.Input(shape=(<span class="hljs-number">1</span>,), name=name, dtype=config[<span class="hljs-string">&quot;dtype&quot;</span>])
+    <span class="hljs-keyword">for</span> name, config <span class="hljs-keyword">in</span> features_config.items()
+}
+
+<span class="hljs-comment"># encode all features as integers via the lookup layers</span>
+inputs_encoded = {
+    name: config[<span class="hljs-string">&quot;encoding_layer_class&quot;</span>](vocabulary=config[<span class="hljs-string">&quot;vocab&quot;</span>])(inputs[name])
+    <span class="hljs-keyword">for</span> name, config <span class="hljs-keyword">in</span> features_config.items()
+}
+
+<span class="hljs-comment"># create embeddings for all features</span>
+embeddings = {
+    name: tf.keras.layers.Embedding(
+        input_dim=<span class="hljs-built_in">len</span>(config[<span class="hljs-string">&quot;vocab&quot;</span>]) + <span class="hljs-number">1</span>,
+        output_dim=<span class="hljs-number">32</span>,
+    )(inputs_encoded[name])
+    <span class="hljs-keyword">for</span> name, config <span class="hljs-keyword">in</span> features_config.items()
+}
+
+<span class="hljs-comment"># create embeddings for all features</span>
+biases = {
+    name: tf.keras.layers.Embedding(input_dim=<span class="hljs-built_in">len</span>(config[<span class="hljs-string">&quot;vocab&quot;</span>]) + <span class="hljs-number">1</span>, output_dim=<span class="hljs-number">1</span>)(
+        inputs_encoded[name]
+    )
+    <span class="hljs-keyword">for</span> name, config <span class="hljs-keyword">in</span> features_config.items()
+}
+
+<span class="hljs-comment"># compute the user embedding as the sum of all user feature embeddings</span>
+user_embedding = tf.keras.layers.Add()(
+    [
+        embeddings[name]
+        <span class="hljs-keyword">for</span> name, config <span class="hljs-keyword">in</span> features_config.items()
+        <span class="hljs-keyword">if</span> config[<span class="hljs-string">&quot;entity&quot;</span>] == <span class="hljs-string">&quot;user&quot;</span>
+    ]
+)
+
+<span class="hljs-comment"># compute the movie embedding as the sum of all movie feature embeddings</span>
+movie_embedding = tf.keras.layers.Add()(
+    [
+        embeddings[name]
+        <span class="hljs-keyword">for</span> name, config <span class="hljs-keyword">in</span> features_config.items()
+        <span class="hljs-keyword">if</span> config[<span class="hljs-string">&quot;entity&quot;</span>] == <span class="hljs-string">&quot;movie&quot;</span>
+    ]
+)
+
+<span class="hljs-comment"># compute the user bias as the sum of all user feature biases</span>
+user_bias = tf.keras.layers.Add()(
+    [
+        biases[name]
+        <span class="hljs-keyword">for</span> name, config <span class="hljs-keyword">in</span> features_config.items()
+        <span class="hljs-keyword">if</span> config[<span class="hljs-string">&quot;entity&quot;</span>] == <span class="hljs-string">&quot;user&quot;</span>
+    ]
+)
+
+<span class="hljs-comment"># compute the movie bias as the sum of all movie feature biases</span>
+movie_bias = tf.keras.layers.Add()(
+    [
+        biases[name]
+        <span class="hljs-keyword">for</span> name, config <span class="hljs-keyword">in</span> features_config.items()
+        <span class="hljs-keyword">if</span> config[<span class="hljs-string">&quot;entity&quot;</span>] == <span class="hljs-string">&quot;movie&quot;</span>
+    ]
+)
+
+<span class="hljs-comment"># do the exact same thing as in matrix factorization, </span>
+<span class="hljs-comment"># i.e. compute the dot product of the user and movie embedding,</span>
+<span class="hljs-comment"># add the user and movie bias, and squash the result into the range [1, 5]</span>
+dot = tf.keras.layers.Dot(axes=<span class="hljs-number">2</span>)([user_embedding, movie_embedding])
+add = tf.keras.layers.Add()([dot, user_bias, movie_bias])
+flatten = tf.keras.layers.Flatten()(add)
+squash = tf.keras.layers.Lambda(<span class="hljs-keyword">lambda</span> x: <span class="hljs-number">4</span> * tf.nn.sigmoid(x) + <span class="hljs-number">1</span>)(flatten)
+
+model = tf.keras.Model(
+    inputs=[inputs[name] <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> features_config.keys()], outputs=squash
+)
+
+model.<span class="hljs-built_in">compile</span>(loss=<span class="hljs-string">&quot;mse&quot;</span>, metrics=[tf.keras.metrics.MeanAbsoluteError()])</code></pre></div>
+<p>I know this is quite hefty. But there should be no big surprises if you also read my other article about embedding-based recommenders. We are ready to train the model!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model.fit(
+    x={name: X_train[name].values <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> features_config.keys()},
+    y=y_train.values,
+    batch_size=<span class="hljs-number">256</span>,
+    epochs=<span class="hljs-number">100</span>,
+    validation_data=(
+        {name: X_eval[name].values <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> features_config.keys()},
+        y_eval.values,
+    ),
+    callbacks=[tf.keras.callbacks.EarlyStopping(patience=<span class="hljs-number">1</span>, restore_best_weights=<span class="hljs-literal">True</span>)],
+)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [...]</span>
+<span class="hljs-comment"># Epoch 6/100</span>
+<span class="hljs-comment"># 313/313 [==============================] - 1s 3ms/step - loss: 0.7626 - mean_absolute_error: 0.6836 - val_loss: 0.9836 - val_mean_absolute_error: 0.7985</span></code></pre></div>
+<p>The performance on the test set:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model.evaluate(
+    x={name: X_test[name].values <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> features_config.keys()},
+    y=y_test.values,
+    batch_size=<span class="hljs-number">1_000_000</span>,
+)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># 1/1 [==============================] - 1s 667ms/step - loss: 1.0153 - mean_absolute_error: 0.8135</span></code></pre></div>
+<p>You can also try out the matrix factorization in this setting; you only have to change the <code>features_config</code> dictionary to</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>features_config = {
+    <span class="hljs-string">&quot;user_id&quot;</span>: {<span class="hljs-string">&quot;entity&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;dtype&quot;</span>: tf.int64},
+    <span class="hljs-string">&quot;movie_id&quot;</span>: {<span class="hljs-string">&quot;entity&quot;</span>: <span class="hljs-string">&quot;movie&quot;</span>, <span class="hljs-string">&quot;dtype&quot;</span>: tf.int64},
+}</code></pre></div>
+<p>by deleting some rows and then executing the rest of the code. The results, in this case, are a test MSE of 1.322 and an MAE of 0.953, which is much worse than the LightFM results. This looks great!</p>
+<h3>Dealing With The Movie Genre</h3>
+<p>So far, we have ignored the perhaps extremely informative column <strong>movie_genres </strong>because it is a bit harder to handle than the categorical variables since here we have a list of integers instead of just one integer. So, we have to make up some logic to deal with this.</p>
+<figure><img src="img/1-uGPi5nYeX6xKXqbvz-spmg.webp" alt="Image by the author." width="107" height="206" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The easiest thing to do with this is to make an embedding for each genre and then take the mean of them. You can use the <code>GlobalAveragePooling1D</code> layer for this.</p>
+<p>In order to realize this idea in code, do the following:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Makefile</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-comment"># new movie embeddings</span>
+all_movie_genres = train[<span class="hljs-string">&quot;movie_genres&quot;</span>].explode().unique().astype(int) <span class="hljs-comment"># get all different genres</span>
+movie_genres_input = tf.keras.layers.Input(shape=(None,), name=<span class="hljs-string">&quot;movie_genres&quot;</span>)
+movie_genres_as_integer = tf.keras.layers.IntegerLookup(vocabulary=all_movie_genres)(movie_genres_input)
+movie_genres_embeddings = tf.keras.layers.Embedding(input_dim=len(all_movie_genres) + 1, output_dim=32)(movie_genres_as_integer)
+movie_genres_biases = tf.keras.layers.Embedding(input_dim=len(all_movie_genres) + 1, output_dim=1)(movie_genres_as_integer)
+movie_genres_embedding = tf.keras.layers.GlobalAveragePooling1D(keepdims=True)(movie_genres_embeddings)
+movie_genres_bias = tf.keras.layers.GlobalAveragePooling1D(keepdims=True)(movie_genres_biases)
+
+movie_embedding = tf.keras.layers.Add()(
+    [
+        embeddings[name]
+        for name, config in features_config.items()
+        if config[<span class="hljs-string">&quot;entity&quot;</span>] == <span class="hljs-string">&quot;movie&quot;</span>
+    ] + [movie_genres_embedding] <span class="hljs-comment"># add the movie genres embedding here as well</span>
+)
+
+<span class="hljs-comment"># new movie bias</span>
+movie_bias = tf.keras.layers.Add()(
+    [
+        biases[name]
+        for name, config in features_config.items()
+        if config[<span class="hljs-string">&quot;entity&quot;</span>] == <span class="hljs-string">&quot;movie&quot;</span>
+    ] + [movie_genres_bias] <span class="hljs-comment"># add the movie genres bias here as well</span>
+)
+
+<span class="hljs-comment"># add the movie inut to the inputs</span>
+model = tf.keras.Model(
+    inputs=[inputs[name] for name in features_config.keys()] + [movie_genres_input], outputs=squash
+)</code></pre></div>
+<p>The rest stays the same. You only have to add the feature <strong>movie_genres</strong> to the model during fit, evaluation, and testing as well. The shape of the genres is a bit difficult since the lists don’t have the same length, so TensorFlow has trouble turning this into a regular tensor. Luckily, TensorFlow still got us covered by providing <strong>ragged tensors</strong> via <code>tf.ragged.constant</code> that can handle these variable-size tensors.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model.fit(
+    x={
+        **{name: X_train[name].values <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> features_config.keys()},
+        <span class="hljs-string">&quot;movie_genres&quot;</span>: tf.ragged.constant(X_train[<span class="hljs-string">&quot;movie_genres&quot;</span>].values)
+    },
+
+<span class="hljs-comment"># [...]</span></code></pre></div>
+<p>Fitting and evaluating the model on the test set shows yet another improvement, although smaller than expected. The MSE is about 1.0, and MAE is about 0.807.</p>
+<figure><img src="img/1-Y4_pTRvrjHaSqStKro1XAg.webp" alt="All of my results combined. Image by the author." width="2554" height="309" loading="lazy"><figcaption>All of my results combined. Image by the author.</figcaption></figure>
+<h3>Dealing with the Movie Title</h3>
+<p>Another interesting feature we have ignored so far since it contains information about the movie franchise. With this information, we could make it easy for the model to learn that some users like all the Batman movies a lot, for example. <em>Coding this is homework for you, though.</em> One way to do this is to split the title strings into a list of words and then proceed as we did with the genres. You can even use sentence encoders, transformer-like architecture, LSTMs, or anything else to turn a text into an embedding.</p>
+<h3>Making Predictions</h3>
+<p>You can make a prediction by providing all the necessary features like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>query = {
+    <span class="hljs-string">&quot;user_id&quot;</span>: tf.constant([-<span class="hljs-number">1</span>]), <span class="hljs-comment"># unknown user!</span>
+    <span class="hljs-string">&quot;bucketized_user_age&quot;</span>: tf.constant([<span class="hljs-number">18</span>]),
+    <span class="hljs-string">&quot;user_gender&quot;</span>: tf.constant([<span class="hljs-number">0</span>]),
+    <span class="hljs-string">&quot;user_occupation_label&quot;</span>: tf.constant([<span class="hljs-number">12</span>]),
+    <span class="hljs-string">&quot;movie_id&quot;</span>: tf.constant([<span class="hljs-number">1</span>]),
+    <span class="hljs-string">&quot;user_zip_code&quot;</span>: tf.constant([<span class="hljs-string">&quot;b&#x27;65712&#x27;&quot;</span>]),
+    <span class="hljs-string">&quot;user_occupation_text&quot;</span>: tf.constant([<span class="hljs-string">&quot;b&#x27;writer&#x27;&quot;</span>]),
+    <span class="hljs-string">&quot;movie_genres&quot;</span>: tf.ragged.constant([[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]])
+}
+
+model.predict(query)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># array([[4.0875683]], dtype=float32)</span></code></pre></div>
+<p>Here, you can see that some unknown user who is young, has gender 0, occupation label 12, living in the 65712 zip code area, and is a writer would probably like the movie with id 1 that belongs to the genres 1, 2, and 3.</p>
+<h2>More Interesting Insights From The Paper</h2>
+<p>My small experiment showed that LightFM could increase the model performance, as also stated in [1]. This is great, although something you might have expected already since <strong>LightFM is a generalized version of matrix factorization</strong>.</p>
+<p>In this regard, the paper author writes the following:</p>
+<ol><li>“In both cold-start and low-density scenarios, LightFM performs at least as well as pure content-based models, substantially outperforming them when either (1) collaborative information is available in the training set or (2) user features are included in the model.”</li><li>“When collaborative data is abundant (warm-start, dense user-item matrix), LightFM performs at least as well as the MF model.”</li><li>“Embeddings produced by LightFM encode important semantic information about features and can be used for related recommendation tasks such as tag recommendations.”</li></ol>
+<p>There is no proof of these statements, but he reached this conclusion by testing it on two datasets. Both datasets have <strong>binary labels,</strong> though, meaning that either the item was useful for the user or not. With binary labels, he chose the AUC as his evaluation metric and summarized his findings in this table:</p>
+<figure><img src="img/1-Uiu7vrL7EvruSHWRbnJ-Mw.webp" alt="From the paper, MF = Matrix Factorization. Higher numbers are better." width="792" height="402" loading="lazy"><figcaption>From the paper, MF = Matrix Factorization. Higher numbers are better.</figcaption></figure>
+<p>Here, we can also see that LightFM outperforms the other methods in the cold start and even the warm start setting. It is good to see that LightFM is not worse than MF in the warm start setting, but the main selling point is that <strong>LightFM completely destroys MF in the cold setting</strong>.</p>
+<blockquote><strong><em>Remember:</em></strong><em> An AUC of 0.5 means random guessing in the sense that the probability that a randomly picked </em><strong><em>relevant item</em></strong><em> for some user </em><strong><em>scores higher</em></strong><em> </em><strong><em>than a</em></strong><em> randomly chosen </em><strong><em>non-relevant item</em></strong><em> for this user is </em><strong><em>50%</em></strong><em>.</em></blockquote>
+<h2>Conclusion</h2>
+<p>In this article, we have discussed how purely collaborative recommender systems, such as matrix factorization, have trouble when seeing new users or items, referred to as the cold start problem.</p>
+<p>We can mitigate this problem once we have more information about users and items since the model can learn some general patterns, such as that young people dislike old movies. So, if we have a new user and know they are young, a good model should score older movies lower than newer ones.</p>
+<p>Still, if this new user keeps rating movies, the model can adjust and learn to display old movies like <a href="https://en.wikipedia.org/wiki/Nosferatu" rel="noopener">Nosferatu</a> if the user’s behavior indicates that this might be a good fit.</p>
+<p>A model with these desirable properties feels a bit <em>Bayesian</em> to me:</p>
+<blockquote>The user and item feature embeddings serve as a kind of prior that has a great influence on the predictions as long as we don’t have interaction data. As interactions come in, this prior gets changed.</blockquote>
+<p>However, it is an interesting question whether the user and item features lose their relevance once we have a <strong>dense rating matrix</strong>, e.g., if each user rated 95% of all movies.</p>
+<p>Anyway, LightFM is a good candidate for such a model, as indicated by my and the paper author’s experiments. LightFM beats MF, especially in the cold start setting on our selected datasets. If the cold start is not an issue, the improvements are minor and might even be just statistical noise.</p>
+<p><strong>You can also try the paper </strong><a href="https://github.com/lyst/lightfm" rel="noopener"><strong>author’s implementation of LightFM</strong></a><strong>.</strong></p>
+<h2>References</h2>
+<p>[1] M. Kula, <a href="https://arxiv.org/abs/1507.08439" rel="noopener">Metadata Embeddings for User and Item Cold-start Recommendations</a> (2015), arXiv preprint arXiv:1507.08439</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/a-performant-recommender-system-without-cold-start-problem-69bf2f0f0b9b">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

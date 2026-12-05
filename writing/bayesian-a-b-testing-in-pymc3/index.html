@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayesian A/B Testing in PyMC3 – Robert Kübler</title>
+  <meta name="description" content="Ditch the p-values and embrace more intuitive probabilities" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/bayesian-a-b-testing-in-pymc3-54dceb87af74" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Bayesian A/B Testing in PyMC3" />
+  <meta property="og:description" content="Ditch the p-values and embrace more intuitive probabilities" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/bayesian-a-b-testing-in-pymc3/" />
+  <meta property="article:published_time" content="2021-05-30" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Bayesian A/B Testing in PyMC3</h1>
+      <p class="lead">Ditch the p-values and embrace more intuitive probabilities</p>
+      <p class="meta"><time datetime="2021-05-30">May 30, 2021</time> · 8 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Bayesian Statistics</span><span class="tag tag--on-brand">A B Testing</span><span class="tag tag--on-brand">Hands On Tutorials</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-Q0RF05VrMa3zPNUu.webp" alt="Photo by OpticalNomad on Unsplash" width="4608" height="3456" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@opticalnomad?utm_source=medium&amp;utm_medium=referral" rel="noopener">OpticalNomad</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>From time to time, you have to choose between two options. This might be in entirely <strong>uninformed</strong> situations where you can pick the better option with a mere probability of 50%. In some of these uninformed cases, you can even <a href="https://www.cantorsparadise.com/better-than-random-decisions-in-uninformed-settings-3081d81ed2b8" rel="noopener">boost this probability with a simple trick, as demonstrated in my other article</a>.</p>
+<p>However, you can usually <strong>gather some information</strong> that helps you pick the better option with high probability. One easy yet intelligent method to do this is <em>A/B testing,</em> which you have probably heard of or even used already.</p>
+<figure><img src="img/1-tl02VI9d8yvIA7o-grtcMw.webp" alt="The outcomes of two experiments. Does A or B yield higher values? And how sure are you about that? Image by the author." width="1412" height="668" loading="lazy"><figcaption>The outcomes of two experiments. Does A or B yield higher values? And how sure are you about that? Image by the author.</figcaption></figure>
+<p>I will briefly explain the motivation behind A/B testing and outline its logic in this article. The problem with this approach is that it uses p-values that are easily misinterpreted.</p>
+<p>Thus, we will take our time to refine this approach with a pinch of <em>Bayesian</em> magic, yielding <strong>Bayesian A/B testing</strong>. To top it off, we will implement a simple Bayesian A/B test using the wonderful PyMC library in Python.</p>
+<blockquote>If you are not entirely sure what Bayesian statistics are or you have never used PyMC before, check out my entry-level articles about this topic:</blockquote>
+<p><a href="https://towardsdatascience.com/a-gentle-introduction-to-bayesian-inference-6a7552e313cb" rel="noopener">A gentle Introduction to Bayesian Inference</a></p>
+<p><a href="https://towardsdatascience.com/conducting-bayesian-inference-in-python-using-pymc3-d407f8d934a5" rel="noopener">Conducting Bayesian Inference in Python using PyMC3</a></p>
+<h2>A/B Test Motivation</h2>
+<p>Imagine that you operate a moderately successful online store with around 10,000 visitors every day. Around 100 of these 10,000 people actually buy something from your shop — your so-called <em>conversion rate</em> is about 100/10,000 = 1%, which is relatively small.</p>
+<blockquote>Most online shops achieve conversion rates of around 1–3%, Amazon more than 10% even.</blockquote>
+<p>Since many people reach your shop anyway, yet only an underwhelming percentage of them become customers, you conclude to increase your shop’s conversion rate as this is the most significant lever for higher revenues. You think:</p>
+<blockquote>What keeps people from buying my awesome products?</blockquote>
+<p>You can’t come up with a reasonable explanation, so you ask some friends for inspiration. They tell you that they are no fans of the color blue of your buy button. Perhaps red would be more inviting? <strong>This is something you can test!</strong></p>
+<figure><img src="img/1-Re0wFFMI0Nd2mfDLlWTYSA.webp" alt="Let the battle commence! Image by the author." width="551" height="180" loading="lazy"><figcaption>Let the battle commence! Image by the author.</figcaption></figure>
+<p>The method is the following:</p>
+<blockquote>Randomly assign new visitors to your shop to either team blue or team red with a 50% probability. People in team blue will see the blue button, team red the red one. After running this process for some time, you check which team achieved a higher conversion rate.</blockquote>
+<blockquote><em>Terminology:</em> You call the blue team<strong> control group</strong> and the red team<strong> treatment group or test group</strong>. The control group gives you an indication of what happens if you leave everything as is, the treatment group tells you what happens if you do some kind of intervention, such as changing the button color.</blockquote>
+<p>Note that this kind of randomization is essential to evaluate the experiment easily. Things that you should <strong>not</strong> do include:</p>
+<ul><li><strong>Assigning all men to team red and all women to team blue</strong> because even if one team’s conversion rate is much higher, you cannot know if this is due to the button color or merely the gender.</li><li><strong>Assign everyone to team red this week and to team blue the next week</strong> because even if one team’s conversion rate is much higher, you cannot know if this is due to the button color or if people just bought more stuff in one week, regardless of the color. Maybe one of the weeks included holidays like Black Friday, Christmas, or more subtle seasonal patterns.</li><li>…</li></ul>
+<p>You get the idea. In order to distill the <strong>button color effect</strong><em>,</em> there should be no other <strong>confounding</strong> effects that could explain the different conversion rates in both teams.</p>
+<h2>Preparing the A/B Test</h2>
+<p>Suppose you conducted a proper data collection for your A/B test for one day and ended up with some data. You had exactly 10,000 visitors, which you randomly grouped into team blue (control group) and red (treatment group). You also noted whether this visitor bought something (encoded as <strong>1</strong>) or not (encoded as <strong>0</strong>).</p>
+<p>We simulate the outcome using this code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+np.random.seed(<span class="hljs-number">0</span>)
+
+blue_conversions = np.random.binomial(<span class="hljs-number">1</span>, <span class="hljs-number">0.01</span>, size=<span class="hljs-number">4800</span>)
+red_conversions = np.random.binomial(<span class="hljs-number">1</span>, <span class="hljs-number">0.012</span>, size=<span class="hljs-number">5200</span>)</code></pre></div>
+<p>You can see that I put 1% as the control group conversion rate and 1.2% as the treatment group conversion rate. <strong>So you already know that the red button should perform better </strong>if the sampling did nothing too weird! But let us pretend from now on that we do not know how the data was generated because that is what we constantly face in reality.</p>
+<blockquote>Also, note that the groups have different sizes, which usually happens with random assignments. They are around 10,000/2=5,000, but it’s unlikely to get such a perfect 50:50 split. This is fine, however.</blockquote>
+<p>Both NumPy arrays consist of ones and zeroes, with most entries zero.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(blue_conversions)
+<span class="hljs-comment"># output: [0 0 0 ... 0 0 0]</span>
+<span class="hljs-built_in">print</span>(red_conversions)
+<span class="hljs-comment"># output: [0 0 0 ... 0 0 0]</span></code></pre></div>
+<p>The next thing we can check is the share of ones (i.e., the visitors who bought something).</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;Blue: <span class="hljs-subst">{blue_conversions.mean():<span class="hljs-number">.3</span>%}</span>&#x27;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;Red: <span class="hljs-subst">{red_conversions.mean():<span class="hljs-number">.3</span>%}</span>&#x27;</span>)
+<span class="hljs-comment"># output: Blue: 0.854%, Red: 1.135%</span></code></pre></div>
+<p>This indicates that the red button might perform better, but we can’t really know at this point. Even if the conversion rates across the different groups were exactly the same, one group would have more conversions than the other with a high probability.</p>
+<p>We still have to rule out that this happened only due to chance, which is exactly what an A/B test is for.</p>
+<h2>Conducting the A/B Test</h2>
+<p>Let us now see how we can come up with a better explanation of what is going on. Is the blue or the red button better? At first, we will reproduce the traditional way, and afterward, we will do it in the Bayesian style.</p>
+<h3>The traditional way</h3>
+<p>I will not go into depth here because plenty of resources perfectly explain how to conduct a regular A/B test. You want to know which of the two following hypotheses is true:</p>
+<figure><img src="img/1-Ddki7kUSoKfuU4lFdcXfJA.webp" alt="Image by the author." width="875" height="43" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Basically, you compute some test statistics, such as in <a href="https://en.wikipedia.org/wiki/Fisher%27s_exact_test" rel="noopener">Fisher’s exact test</a> or <a href="https://en.wikipedia.org/wiki/Welch%27s_t-test" rel="noopener">Welch’s t-test</a>. Then you compute a p-value and check if this is under some arbitrary bound, such as 5%. Let’s go for <strong>Welch’s</strong> <strong>t-test</strong>.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> scipy.stats <span class="hljs-keyword">import</span> ttest_ind
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;p-value: <span class="hljs-subst">{ttest_ind(blue_conversions, red_conversions, equal_var=<span class="hljs-literal">False</span>, alternative=<span class="hljs-string">&quot;less&quot;</span>).pvalue:<span class="hljs-number">.1</span>%}</span>&#x27;</span>)
+<span class="hljs-comment"># output: p-value: 7.8%</span></code></pre></div>
+<p>Because some people struggle with p-values, here is how you can read them:</p>
+<blockquote>Given that <em>H</em>₀ is true, the chance that we get our observed or an even more extreme outcome is at most 7.8%.</blockquote>
+<p>Since 7.8% &gt; 5%, we keep the null hypothesis. It’s not evident that the red button is <em>significantly</em> better, so we just leave the blue button.</p>
+<p>I think the definition of a p-value is somewhat unintuitive — and everyone who ever misinterpreted p-values proves this. The most common <strong>misinterpretation</strong> is the following:</p>
+<blockquote>The probability that blue is better is 7.8%. (WRONG!!!)</blockquote>
+<p>While this is <strong>not</strong> what a p-value tells you, formulating such a clear and short statement is desirable, isn’t it? Well then, Bayes to the rescue.</p>
+<h3>The Bayesian Way</h3>
+<p>Bayesian A/B testing has the following advantages:</p>
+<ol><li>It enables you to make statements about one version being better than the other with a certain probability. Just what we want.</li><li>You don’t have to know all the statistical tests. You can just make up a proper generative model and press the Bayesian Inference Button™.</li></ol>
+<blockquote>I assume that you have some prior knowledge about using PyMC now, otherwise, check my linked article above.</blockquote>
+<p>To clarify these advantages, let’s analyze our problem in the Bayesian way with the help of PyMC. First, we need to think about which parameters we want to infer. This is easy; there are two unknown parameters:</p>
+<ul><li>the conversion rate of the blue button and</li><li>the conversion rate of the red button.</li></ul>
+<p>We now need to decide on a prior distribution for both parameters. As conversion rates can be between 0 and 1, a <a href="https://en.wikipedia.org/wiki/Beta_distribution" rel="noopener">Beta distribution</a> makes sense. Beta distributions have two parameters, <em>a</em> and <em>b, </em>and you can create diverse distributions by varying them.</p>
+<figure><img src="img/1-S1gncwDig04Hjzw9aLJpRQ.webp" alt="Image by the author." width="1042" height="519" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Because we know that the conversion rates are relatively low, suitable priors for both are Beta(1, 99), for example.</p>
+<figure><img src="img/1-qJRMxho3ndEWydHl5_XAvA.webp" alt="Image by the author." width="1046" height="521" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Now, we have to model how the outcomes we observed (arrays containing zeroes and ones) are connected to these parameters. The straightforward way is to use <a href="https://en.wikipedia.org/wiki/Bernoulli_distribution" rel="noopener">Bernoulli variables</a>, as they can take only the values 0 and 1 and use a single probability parameter.</p>
+<p>Long story short, we can write the following short program:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pymc <span class="hljs-keyword">as</span> pm
+
+<span class="hljs-keyword">with</span> pm.Model():
+    blue_rate = pm.Beta(<span class="hljs-string">&#x27;blue_rate&#x27;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">99</span>)
+    red_rate = pm.Beta(<span class="hljs-string">&#x27;red_rate&#x27;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">99</span>)
+    
+    blue_obs = pm.Bernoulli(<span class="hljs-string">&#x27;blue_obs&#x27;</span>, blue_rate, observed=blue_conversions)
+    red_obs = pm.Bernoulli(<span class="hljs-string">&#x27;red_obs&#x27;</span>, red_rate, observed=red_conversions)
+    
+    trace = pm.sample()</code></pre></div>
+<p>Together with the explanations, the program should make sense to you. In the top first two lines of the model, we define the priors. Afterward, we design the output of the model (Bernoulli variables) and additionally give it the observations from our A/B test preparation using the <code>observed</code> parameter. The last line is the PyMC version of the famous Bayesian Inference Button™.</p>
+<p>With the help of the<code>trace</code> object, you can reconstruct the posterior distributions of the conversion rates.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> arviz <span class="hljs-keyword">as</span> az
+
+az.plot_posterior(trace)</code></pre></div>
+<figure><img src="img/1-DsbfrQCasY4J2xbji6r5lg.webp" alt="Image by the author." width="1001" height="339" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We find something close to our maximum likelihood estimated conversion rates of around 0.854% for blue, around 1.135% for red, and even a credible interval for these estimates. For example, the blue rate is between 0.62% and 1.1%, with a 94% probability.</p>
+<p>Neat, right? But we still need to answer our question. What is the probability that the conversion rate of the red button is higher than that of the blue button? To answer this, we can sample both posterior distributions and see how often the red rate is higher than the blue rate. Luckily, the samples are stored within the <code>trace</code> object already. We just have to see how often the red rate samples are larger than the blue rate samples.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>blue_rate_samples = trace.posterior[<span class="hljs-string">&#x27;blue_rate&#x27;</span>].values
+red_rate_samples = trace.posterior[<span class="hljs-string">&#x27;red_rate&#x27;</span>].values
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;Probability that red is better: <span class="hljs-subst">{(red_rate_samples &gt; blue_rate_samples).mean():<span class="hljs-number">.1</span>%}</span>.&#x27;</span>)
+
+<span class="hljs-comment"># Output (for me):</span>
+<span class="hljs-comment"># Probability that red is better: 91.7%.</span></code></pre></div>
+<p>This is something we can work with! It’s easy for us, but also everyone else — I’m especially looking to the business department — to understand. The red button is better, with a probability of around 92%.</p>
+<p>“<em>Perfect!</em>” you think, and the red version in your shop, hoping it will increase your conversion rate.</p>
+<figure><img src="img/1--Gov0Zl5fhEG0IYCnTnJ0A.webp" alt="Uaaa, uaaa, uaaa. Image by the author." width="296" height="180" loading="lazy"><figcaption>Uaaa, uaaa, uaaa. Image by the author.</figcaption></figure>
+<p>And now imagine: This is only a tiny change that can potentially increase your sales. There are various other smaller and larger things you can tinker with that leave your shop better off. <em>The game has just begun.</em></p>
+<h2>Conclusion</h2>
+<p>There are many circumstances in which we have to choose between two options. This can simply be the color of a button but also the position of an object on the website, the text on a button or image, or anything that could potentially be changed.</p>
+<p>One way to choose between two versions is by running an A/B test. The idea is simple: <strong>You group your customers into two groups that only differ in this tiny thing you want to change</strong>, i.e., a button color. This way, you can be sure that only the thing you changed caused a change in the outcome and nothing else. Not the age or gender of people, not the weekday when you collected the data.</p>
+<p>Usually, people use a classical A/B test using p-values. While this is a familiar concept for statisticians, normal people often get confused about statements involving p-values. That’s why we turned to Bayesian A/B testing, which allows for results that everyone can easily grasp. In the end, we could even formulate such a result using PyMC without much code.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/bayesian-a-b-testing-in-pymc3-54dceb87af74">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computing Convex Hulls – Robert Kübler</title>
+  <meta name="description" content="Aka how to wrap a bunch of points" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/computing-convex-hulls-b08c9c48ab5a" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Computing Convex Hulls" />
+  <meta property="og:description" content="Aka how to wrap a bunch of points" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/computing-convex-hulls/" />
+  <meta property="article:published_time" content="2023-11-18" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Computing Convex Hulls</h1>
+      <p class="lead">Aka how to wrap a bunch of points</p>
+      <p class="meta"><time datetime="2023-11-18">November 18, 2023</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Convex Hull</span><span class="tag tag--on-brand">Algorithms</span><span class="tag tag--on-brand">Python</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-gk6qNQ36mXwiY4dd.webp" alt="Photo by Kieran White on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@kierancwhite?utm_source=medium&amp;utm_medium=referral" rel="noopener">Kieran White</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p>Imagine that you have a bunch of points in the 2-dimensional plane.</p>
+<figure><img src="img/1-OzZCwTJZHhzHE5Ss7qLZCQ.webp" alt="Image by the author." width="576" height="408" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>A <strong>convex hull</strong> is a simple geometric shape that represents or summarizes such point clouds. Speaking in mathematic language, it is the smallest convex subset that contains all the given points. In layman’s terms, you put a rubber band around some tacks in a wall and then release it:</p>
+<figure><img src="img/1-Pz4fD9jKoeLfRTjqTZ55qA.webp" alt="Image by the author." width="1429" height="672" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>So, for our initial set of points, we would like to get the following:</p>
+<figure><img src="img/1-d4zCwjWDZrQQmPnaYoxC0A.webp" alt="" width="576" height="439" loading="lazy"></figure>
+<h3>Why bother?</h3>
+<p>Convex hulls can be used</p>
+<ul><li><strong>in geography:</strong> If the points are locations on a map, convex hulls can assist in defining an outer boundary, providing a simplified representation of the region.</li><li><strong>in robotics:</strong> Convex hulls of obstacles serve as simplified representations. During motion, collision detection algorithms can quickly check whether the robot’s convex hull intersects with the convex hulls of obstacles, providing a computationally efficient method for real-time collision avoidance.</li><li><strong>for solving the traveling salesman problem (TSP) and other hard problems:</strong> Precomputing a convex hull can improve heuristic TSP algorithms.</li></ul>
+<p>So, let us learn how to compute these convex hulls! It is easier than you might think.</p>
+<h2>The Idea</h2>
+<p>There are several algorithms to solve the problem, and some of them use a fundamental component: being able to say if a point lies on the left or the right side of a given line.</p>
+<h3>Left or right?</h3>
+<p>So, let us assume that we have a line through two points <em>A</em> and <em>B. </em>Where do the points <em>C</em> and <em>D</em> lie? For a human, it is really simple:</p>
+<figure><img src="img/1-dJIGu4WqnBdpeJFAfiKghg.webp" alt="We walk from A to B, as indicated by the arrow. Image by the author." width="1481" height="758" loading="lazy"><figcaption>We walk from A to B, as indicated by the arrow. Image by the author.</figcaption></figure>
+<p><strong>Note:</strong> The orientation of the line is important. If we walk the road from <em>A</em> to <em>B</em>, then <em>C</em> is on the left side and <em>D</em> lies on the right side. If we walk it the other way around, i.e., from <em>B</em> to <em>A</em>, then it is the other way around.</p>
+<p>The big question is: Given <em>A</em> = (<em>xᴬ</em>, <em>yᴬ</em>), <em>B</em> = (<em>xᴮ</em>, <em>yᴮ</em>), and <em>C</em> = (<em>xᶜ</em>, <em>yᶜ</em>), how can we automatically determine where <em>C</em> lies compared to the line between <em>A</em> and <em>B</em>? We could now dive into some linear algebra with all of its matrices, cross products, and determinants, but I will just give you the solution: you calculate the quantity</p>
+<figure><img src="img/0-ib8eBEYH0q9XI97E.webp" alt="Image by the author." width="615" height="32" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>and if it is positive, point C is to the left. If it is negative, it is to the right. If it is zero, <em>C</em> lies directly on the line.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">check_is_left</span>(<span class="hljs-params">a, b, c</span>):
+    <span class="hljs-keyword">return</span> (b[<span class="hljs-number">0</span>] - a[<span class="hljs-number">0</span>])*(c[<span class="hljs-number">1</span>] - a[<span class="hljs-number">1</span>]) - (b[<span class="hljs-number">1</span>] - a[<span class="hljs-number">1</span>])*(c[<span class="hljs-number">0</span>] - a[<span class="hljs-number">0</span>]) &gt; <span class="hljs-number">0</span></code></pre></div>
+<p>Simple as that. Let us do a quick test via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>check_is_left((<span class="hljs-number">0</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">1</span>, <span class="hljs-number">1</span>), (<span class="hljs-number">0</span>, <span class="hljs-number">1</span>)) <span class="hljs-comment"># returns True</span></code></pre></div>
+<p>We can also throw in some more points and plot the result:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+
+
+plt.plot([<span class="hljs-number">0</span>, <span class="hljs-number">1</span>], [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>], c=<span class="hljs-string">&quot;r&quot;</span>, linewidth=<span class="hljs-number">1</span>) <span class="hljs-comment"># line between (0, 0) and (1, 1)</span>
+points = {<span class="hljs-string">&quot;x&quot;</span>: [], <span class="hljs-string">&quot;y&quot;</span>: [], <span class="hljs-string">&quot;color&quot;</span>: []}
+
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">100</span>):
+    x = random.random()
+    y = random.random()
+    points[<span class="hljs-string">&quot;x&quot;</span>].append(x)
+    points[<span class="hljs-string">&quot;y&quot;</span>].append(y)
+    points[<span class="hljs-string">&quot;color&quot;</span>].append(check_is_left((<span class="hljs-number">0</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">1</span>, <span class="hljs-number">1</span>), (x, y))), 
+    
+plt.scatter(points[<span class="hljs-string">&quot;x&quot;</span>], points[<span class="hljs-string">&quot;y&quot;</span>], c=points[<span class="hljs-string">&quot;color&quot;</span>])</code></pre></div>
+<figure><img src="img/1-kta5URr-Eq0btU_NHiYeHg.webp" alt="The line in red. Yellow points are left of it, purple ones right accordin to our small function. Looks correct. Image by the author." width="612" height="432" loading="lazy"><figcaption>The line in red. Yellow points are left of it, purple ones right accordin to our small function. Looks correct. Image by the author.</figcaption></figure>
+<h3>Characterization of the hull</h3>
+<p>Looks like it’s working well. We can use this as a building block for creating a convex hull algorithm because of the following observation:</p>
+<blockquote>A line between two points is part of the convex hull if all other points are left (or right) of it. Or the other way around: is it not part of the convex hull if there are points left as well as right of it.</blockquote>
+<p>Let us check this picture, for example:</p>
+<figure><img src="img/1-w9W9upD8aknNAiM6ZILfNA.webp" alt="Image by the author." width="576" height="408" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Why is this red line <strong>not</strong> on the convex hull? Because there are points on the left and right side of it. But if you look at the convex hull from before, you see that each line has points only on one side.</p>
+<figure><img src="img/1-d4zCwjWDZrQQmPnaYoxC0A.webp" alt="" width="576" height="439" loading="lazy"></figure>
+<h2>Algorithms</h2>
+<p>We can now create our first algorithms for finding the convex hull. Before we start, here is the code to create the dataset from above:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>random.seed(<span class="hljs-number">123</span>)
+
+points = [(random.normalvariate(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>), random.normalvariate(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>)) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">20</span>)]
+
+plt.scatter(
+    [p[<span class="hljs-number">0</span>] <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> points],
+    [p[<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> points],
+)
+plt.axis(<span class="hljs-string">&quot;off&quot;</span>)</code></pre></div>
+<h3>Naive hull</h3>
+<p>With the characterization of the convex hull from above, we can do the following:</p>
+<blockquote>For all lines between any two points, test if all other points lie left of it. These are the convex hull edges.</blockquote>
+<p>The Python implementation is very simple:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">hull_naive</span>(<span class="hljs-params">points</span>): <span class="hljs-comment"># n points</span>
+    hull_edges = []
+    <span class="hljs-keyword">for</span> i, a <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(points): <span class="hljs-comment"># all start points, O(n)</span>
+        <span class="hljs-keyword">for</span> j, b <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(points): <span class="hljs-comment"># all end points, O(n)</span>
+            <span class="hljs-keyword">if</span> i != j:
+                on_hull = <span class="hljs-literal">True</span>
+                <span class="hljs-keyword">for</span> k, c <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(points): <span class="hljs-comment"># all other points, O(n)</span>
+                    <span class="hljs-keyword">if</span> k <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> (i, j) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> check_is_left(a, b, c):
+                        on_hull = <span class="hljs-literal">False</span>
+                        <span class="hljs-keyword">break</span>
+                <span class="hljs-keyword">if</span> on_hull:
+                    hull_edges.append((i, j)) <span class="hljs-comment"># add indices of the points</span>
+    <span class="hljs-keyword">return</span> hull_edges</code></pre></div>
+<p><strong>Note:</strong> We do not output the coordinates of the points, but the indices of the points, i.e., numbers from 0 to 19 since there are 20 points. This keeps the outputs nicer.</p>
+<p>The run time of this algorithm is <em>O</em>(<em>n</em>³), which is quite bad, but for small enough datasets, it gets the job done. The space complexity is <em>O</em>(1).</p>
+<p>It is time to apply the algorithm!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>hull_naive(points)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [(4, 17), (7, 14), (10, 4), (14, 10), (17, 7)]</span></code></pre></div>
+<p>We can reconstruct the path to traverse the hull by hand: <strong>4–17–7–14–10–4</strong>. This means that we start at point 4, then go to point 17, then 7, 14, 10, and back to 4. A small code snippet to do this automatically is</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">make_path</span>(<span class="hljs-params">hull_edges</span>): <span class="hljs-comment"># h edges</span>
+    hull_dict = <span class="hljs-built_in">dict</span>(hull_edges)
+    hull = [hull_edges[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>], hull_edges[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>]]
+    
+    <span class="hljs-keyword">while</span> hull[-<span class="hljs-number">1</span>] != hull[<span class="hljs-number">0</span>]: <span class="hljs-comment"># O(h)</span>
+        hull.append(hull_dict[hull[-<span class="hljs-number">1</span>]])
+        
+    <span class="hljs-keyword">return</span> hull
+
+hull_egdes = hull_naive(points)
+make_path(hull_egdes)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># [4, 17, 7, 14, 10, 4]</span></code></pre></div>
+<p>Let us now take a look at another simple, yet much faster algorithm.</p>
+<h3>Gift wrapping aka Jarvis march</h3>
+<p>This algorithm was invented by R. A. Jarvis in 1973, and it goes like this:</p>
+<ol><li>You pick a point — called <strong>S(tart)</strong>— with the smallest <em>x</em>-coordinate. If there are ties, just use any of them, for example, the one with the lowest <em>y</em>-coordinate. <strong>This point will be part of the convex hull </strong>(think about it!)<strong>.</strong></li><li>Pick another point — called <strong>E(nd) — </strong>and put a line through <strong>S</strong> and <strong>E</strong>.</li><li>Iterate over all other points, and whenever you find a point that is on the left side of the line <strong>SE</strong>, replace <strong>E</strong> with this point. The last value of <strong>E</strong> is another point on the hull.</li><li>Replace <strong>S</strong> with <strong>E</strong> and go to step 2 again. If at some point <strong>E</strong> equals the first point of the convex hull, stop the algorithm.</li></ol>
+<p>The magic lies in step 3, so let me give you some intuition on why it is correct. It is the same reasoning that you can find the maximum number of an array like this:</p>
+<ol><li>Define the maximum <strong>M</strong> to be the first element of the array.</li><li>Run through the array, and whenever you find an element larger than <strong>M</strong>, overwrite <strong>M</strong> with it.</li></ol>
+<p>This is the same logic as with the lines. In the end, you get a line that has <strong>no points on its left side</strong> anymore, i.e., a line that is part of the hull, and <strong>E</strong> a point on the hull.</p>
+<figure><img src="img/1-Uq18tSXM36BGJokcABW47A.webp" alt="By Maonus — Own work, CC BY-SA 4.0 ( Source )" width="401" height="401" loading="lazy"><figcaption>By Maonus — Own work, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/w/index.php?curid=35025404" rel="noopener">Source</a>)</figcaption></figure>
+<p>Let’s see the code!</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">gift_wrapping</span>(<span class="hljs-params">points</span>):
+    start = <span class="hljs-built_in">min</span>(<span class="hljs-built_in">enumerate</span>(points), key=<span class="hljs-keyword">lambda</span> x: x[<span class="hljs-number">1</span>])[<span class="hljs-number">0</span>] <span class="hljs-comment"># step 1</span>
+    hull = []
+    n = <span class="hljs-built_in">len</span>(points)
+
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>: <span class="hljs-comment"># O(h) times</span>
+        hull.append(start)
+        
+        end = (start + <span class="hljs-number">1</span>) % n <span class="hljs-comment"># step 2</span>
+            
+        <span class="hljs-keyword">for</span> other <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n): <span class="hljs-comment"># step 3, O(n)</span>
+            <span class="hljs-keyword">if</span> check_is_left(points[start], points[end], points[other]):
+                end = other <span class="hljs-comment"># step 3</span>
+
+        <span class="hljs-keyword">if</span> end == hull[<span class="hljs-number">0</span>]:
+            <span class="hljs-keyword">return</span> hull + [end] <span class="hljs-comment"># step 4, terminate</span>
+        <span class="hljs-keyword">else</span>:
+            start = end <span class="hljs-comment"># step 4, continue</span></code></pre></div>
+<p>The run time of this algorithm is interesting since it is one of the rare examples of algorithms with an <strong>output-sensitive run time</strong>. If there are <em>h</em> points on the convex hull, the run time of the gift wrapping algorithm is <em>O</em>(<em>nh</em>).</p>
+<p>So, if our points are aligned on a circle, the run time will be <em>O</em>(<em>n</em>²) since each point is on the hull, but usually, there are way fewer points in the output. The additional memory complexity is <em>O</em>(<em>h</em>) since we only have to store the hull.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have defined what the convex hull problem is and how to solve it. With the observation that a line on the convex hull has no points on either the left or right side, we could define two simple algorithms — a brute-force solution with a run time of <em>O</em>(<em>n</em>³), and the gift wrapping algorithm that runs in time <em>O</em>(<em>nh</em>), which is pretty fast already.</p>
+<p>If you are interested, we can cover more algorithms in future posts, such as <strong>quick hull</strong> than runs in time <em>O</em>(<em>n</em>·log(<em>n</em>)) and resembles quick sort. There is also <a href="https://en.wikipedia.org/wiki/Chan%27s_algorithm" rel="noopener">Chan’s algorithm</a> that cleverly combines <em>n</em>·log(<em>n</em>) algorithms such as quick hull and gift wrapping to create an algorithm that runs in an optimal run time of <em>O</em>(<em>n</em>·log(<em>h</em>)).</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/computing-convex-hulls-b08c9c48ab5a">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

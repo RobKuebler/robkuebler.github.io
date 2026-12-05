@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stop Hardcoding Your Unit Tests – Robert Kübler</title>
+  <meta name="description" content="A guide to property-based testing in Python using Hypothesis" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/stop-hardcoding-your-unit-tests-e6643dfd254b" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Stop Hardcoding Your Unit Tests" />
+  <meta property="og:description" content="A guide to property-based testing in Python using Hypothesis" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/stop-hardcoding-your-unit-tests/" />
+  <meta property="article:published_time" content="2022-12-28" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Stop Hardcoding Your Unit Tests</h1>
+      <p class="lead">A guide to property-based testing in Python using Hypothesis</p>
+      <p class="meta"><time datetime="2022-12-28">December 28, 2022</time> · 9 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Testing</span><span class="tag tag--on-brand">Unit Testing</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-mJ9AWsCfUwzM5QWQ.webp" alt="Photo by Jonatan Pie on Unsplash" width="4800" height="3200" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@r3dmax?utm_source=medium&amp;utm_medium=referral" rel="noopener">Jonatan Pie</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>T</span>he work of a data scientist has many facets: they have to understand business problems, know their algorithms and statistics, and write well-documented and tested code, among other things. This is a demanding task, and very often you have to make a decision on what to prioritize, given your limited time capacity.</p>
+<p>From my experience, the coding part gets usually neglected a bit — code is prototyped in some notebook, and then at some point, it runs <em>good enough</em>, and that’s it. It also happens to me. And I can even understand it: documenting things is just no fun, but without it, nobody (including yourself) will be able to understand your code and it might get rewritten in the future, even if you write the best piece of code ever. So, even if code documentation is not the focus of this article, still <strong>document your code</strong>! What I am more interested in now is the <strong>code testing</strong> bit.</p>
+<h2>Code Testing</h2>
+<p>You should always test your code to gain confidence that it really does what you expect it to.</p>
+<blockquote>Without proper testing, your code might do the wrong thing and your analyses will give misleading results.</blockquote>
+<p>So, how can you test your code? Chances are that you have used <a href="https://docs.python.org/3/library/unittest.html" rel="noopener"><strong>unittest</strong></a> or <a href="https://docs.pytest.org/" rel="noopener"><strong>pytest</strong></a> to write some basic tests. Even if not, just read on as I will explain how it works using a small example. We can then compare this <em>conventional</em> method of testing (<strong>example-based testing</strong>) to something called <strong>property-based testing</strong>, which is the focus of the article.</p>
+<p>As a running example let us use the implementation of a <strong>temporal train-test split</strong>. It should do the following: Given…</p>
+<ul><li>a pandas data frame <code>data</code> containing a column called <em>date</em></li><li>a string variable <code>split_date</code></li></ul>
+<p>output two pandas data frames,</p>
+<ul><li>a <strong>train</strong> data frame containing the part of <code>data</code> where the values in the <em>date</em> column come <strong>before</strong> <code>split_date</code></li><li>a <strong>test</strong> data frame containing the part of <code>data</code> where the values in the <em>date</em> column come <strong>after</strong> <code>split_date</code> .</li></ul>
+<figure><img src="img/1-nyHvUXGcGMaQF-ZUi8Zm7g.webp" alt="Image by the author." width="3602" height="940" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Simple enough, right? Now, before we can test the function, we have to implement it first:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">temporal_train_test_split</span>(<span class="hljs-params">data, split_date</span>):
+    train = data.query(<span class="hljs-string">&quot;date &lt; @split_date&quot;</span>)
+    test = data.query(<span class="hljs-string">&quot;date &gt; @split_date&quot;</span>)
+
+    <span class="hljs-keyword">return</span> train, test</code></pre></div>
+<blockquote><strong><em>Note:</em></strong><em> There is an error in the code, but let’s pretend that we overlooked it.</em></blockquote>
+<h3>Example-Based Testing</h3>
+<p>In order to test the code you would usually hardcode some input data, apply the function to it and check it with a hardcoded expected output. You could test the example from the image above like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+
+<span class="hljs-comment">#function we want to test</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title">temporal_train_test_split</span>(<span class="hljs-params">data, split_date</span>):
+    train = data.query(<span class="hljs-string">&quot;date &lt; @split_date&quot;</span>)
+    test = data.query(<span class="hljs-string">&quot;date &gt; @split_date&quot;</span>)
+
+    <span class="hljs-keyword">return</span> train, test
+
+<span class="hljs-comment"># testing function</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title">test_temporal_train_test_split</span>():
+    data = pd.DataFrame(
+        {
+            <span class="hljs-string">&quot;date&quot;</span>: [
+                <span class="hljs-string">&quot;1988-07-31&quot;</span>,
+                <span class="hljs-string">&quot;2022-12-24&quot;</span>,
+                <span class="hljs-string">&quot;2018-03-18&quot;</span>,
+                <span class="hljs-string">&quot;2018-03-19&quot;</span>,
+                <span class="hljs-string">&quot;1994-02-25&quot;</span>,
+            ],
+            <span class="hljs-string">&quot;x1&quot;</span>: [<span class="hljs-number">12</span>, -<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">123</span>, -<span class="hljs-number">7</span>],
+            <span class="hljs-string">&quot;x2&quot;</span>: [<span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;d&quot;</span>, <span class="hljs-string">&quot;c&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>],
+        }
+    )
+
+    split_date = <span class="hljs-string">&quot;2000-01-01&quot;</span>
+
+    expected_output_train = pd.DataFrame(
+        {
+            <span class="hljs-string">&quot;date&quot;</span>: [<span class="hljs-string">&quot;1988-07-31&quot;</span>, <span class="hljs-string">&quot;1994-02-25&quot;</span>],
+            <span class="hljs-string">&quot;x1&quot;</span>: [<span class="hljs-number">12</span>, -<span class="hljs-number">7</span>],
+            <span class="hljs-string">&quot;x2&quot;</span>: [<span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>]
+        },
+        index=[<span class="hljs-number">0</span>, <span class="hljs-number">4</span>],
+    )
+
+    expected_output_test = pd.DataFrame(
+        {
+            <span class="hljs-string">&quot;date&quot;</span>: [<span class="hljs-string">&quot;2022-12-24&quot;</span>, <span class="hljs-string">&quot;2018-03-18&quot;</span>, <span class="hljs-string">&quot;2018-03-19&quot;</span>],
+            <span class="hljs-string">&quot;x1&quot;</span>: [-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">123</span>],
+            <span class="hljs-string">&quot;x2&quot;</span>: [<span class="hljs-string">&quot;d&quot;</span>, <span class="hljs-string">&quot;c&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>],
+        },
+        index=[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>],
+    )
+
+    train, test = temporal_train_test_split(data, split_date)
+
+    <span class="hljs-keyword">assert</span> train.equals(expected_output_train)
+    <span class="hljs-keyword">assert</span> test.equals(expected_output_test)</code></pre></div>
+<p>Save the above code in a file such as <code>test_temporal_train_test_split.py</code> and execute it via <code>pytest test_temporal_train_test_split.py</code> after you installed pytest via <code>pip install pytest</code>. pytest will then run the test and should report that it succeeded. Nice, so we can be a little bit more confident that our code works as intended!</p>
+<p>However, you probably noticed that this single test does not cover much of the variety of inputs this function can potentially receive. It is only a single case that happens to work. And probably you will also miss some <strong>edge cases</strong> where your code might break.</p>
+<p>The next best thing you can do is to define some more input/output pairs to increase the coverage a bit but this is really no fun because you have to hardcode a lot of data frames. And because example-based testing is so tedious to do, usually you see only a handful of hardcoded examples at most if you look into test files.</p>
+<p>Don’t get me wrong, even a small test like this is better than no test at all but still, we can do better using <strong>property-based testing</strong>.</p>
+<h3>Property-Based Testing</h3>
+<p>If you want to do property-based testing, first you have to take some minutes and think about what the <strong>properties</strong> are that you want to see from the output. Sometimes this might be difficult to do, but in our case, it is quite easy. The outputs <code>train</code> and <code>test</code> should have the following properties:</p>
+<ol><li>The <em>date</em> column in <code>train</code> should always be less or equal to <code>split_date</code> and the <em>date</em> column in <code>test</code> should always be greater than <code>split_date</code> .</li><li>If you concatenate <code>train</code> and <code>test</code> , you should receive the input data frame back, i.e. no rows or columns get added or lost, and no cell gets changed.</li></ol>
+<p>This is really the essence of the temporal train-test split, the defining property, and we can directly test it.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">test_temporal_train_test_split_property</span>():
+    data = pd.DataFrame(
+        {
+            <span class="hljs-string">&quot;date&quot;</span>: [
+                <span class="hljs-string">&quot;1988-07-31&quot;</span>,
+                <span class="hljs-string">&quot;2022-12-24&quot;</span>,
+                <span class="hljs-string">&quot;2018-03-18&quot;</span>,
+                <span class="hljs-string">&quot;2018-03-19&quot;</span>,
+                <span class="hljs-string">&quot;1994-02-25&quot;</span>,
+            ],
+            <span class="hljs-string">&quot;x1&quot;</span>: [<span class="hljs-number">12</span>, -<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">123</span>, -<span class="hljs-number">7</span>],
+            <span class="hljs-string">&quot;x2&quot;</span>: [<span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;d&quot;</span>, <span class="hljs-string">&quot;c&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>],
+        }
+    )
+
+    split_date = <span class="hljs-string">&quot;2000-01-01&quot;</span>
+
+    train, test = temporal_train_test_split(data, split_date)
+    concatenated = (
+        pd.concat([train, test])
+        .sort_values([<span class="hljs-string">&quot;date&quot;</span>, <span class="hljs-string">&quot;x1&quot;</span>, <span class="hljs-string">&quot;x2&quot;</span>]) <span class="hljs-comment"># see note below</span>
+        .reset_index(drop=<span class="hljs-literal">True</span>)
+    )
+    sorted_input = data.sort_values([<span class="hljs-string">&quot;date&quot;</span>, <span class="hljs-string">&quot;x1&quot;</span>, <span class="hljs-string">&quot;x2&quot;</span>]).reset_index(drop=<span class="hljs-literal">True</span>) <span class="hljs-comment"># see note below</span>
+
+    <span class="hljs-keyword">assert</span> (train[<span class="hljs-string">&quot;date&quot;</span>] &lt;= split_date).<span class="hljs-built_in">all</span>() <span class="hljs-comment"># 1st property</span>
+    <span class="hljs-keyword">assert</span> (test[<span class="hljs-string">&quot;date&quot;</span>] &gt; split_date).<span class="hljs-built_in">all</span>()   <span class="hljs-comment"># 1st property</span>
+    <span class="hljs-keyword">assert</span> concatenated.equals(sorted_input)   <span class="hljs-comment"># 2nd property</span></code></pre></div>
+<blockquote><strong><em>Note:</em></strong><em> You have to sort the data frames because splitting a data frame into train and test and putting them together again might change the order of the rows. But even in this case the check should pass, order doesn’t matter.</em></blockquote>
+<p>This is much better already since you <strong>don’t have to hardcode the outputs</strong> anymore! You only have to define some input data and let the properties take care of the rest. This even opens the door to another trick:</p>
+<blockquote>Wouldn’t it be great to generate a bunch of random inputs and then run the property checks?</blockquote>
+<p>This idea is quite simple and I bet that you could come out with some custom code to do just that. However, I’d rather want to show you a neat library that helps you implement this idea, even with a cherry on top as you will see! It is called <a href="https://hypothesis.readthedocs.io/" rel="noopener"><strong>Hypothesis</strong></a>, and I will show you how it works in the rest of the article.</p>
+<h2>Property-Based Testing on Steroids With Hypothesis</h2>
+<p>First, install the library with a simple <code>pip install hypothesis</code> . Before we write our test, let’s play around with it a bit. One thing hypothesis is great is generating random data. First, let us import the library:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> hypothesis.strategies <span class="hljs-keyword">as</span> st</code></pre></div>
+<h3>Getting Started</h3>
+<p>And now let’s do a very simple task: <strong>“Generate random integers!”</strong>.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>integer_strategy = st.integers()
+
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">5</span>):
+    <span class="hljs-built_in">print</span>(integer_strategy.example())
+
+<span class="hljs-comment"># Example output:</span>
+<span class="hljs-comment"># 26239</span>
+<span class="hljs-comment"># -32170</span>
+<span class="hljs-comment"># 8226</span>
+<span class="hljs-comment"># 12448</span>
+<span class="hljs-comment"># -25828</span></code></pre></div>
+<p>This should give you some random integers. Ok, but <a href="https://numpy.org/" rel="noopener"><strong>numpy</strong></a> can do the same, so why bother? Take a look at another example: <strong>“Generate lists of random integers!”</strong>.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>integer_list_strategy = st.lists(st.integers())
+
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">5</span>):
+    <span class="hljs-built_in">print</span>(integer_list_strategy.example())
+
+<span class="hljs-comment"># Example output: </span>
+<span class="hljs-comment"># [-14, -2189, 9898, 116]</span>
+<span class="hljs-comment"># [115252802955829576656830209704323089026, 12850, -22, -23389, -37044854417799513209994526228023296414, 9033, -25431, 111, 1650017586, 2100275240795033860, 14027, 9549, 119, 32276, 3287]</span>
+<span class="hljs-comment"># [867485840, -16288]</span>
+<span class="hljs-comment"># [867485840, -16288]</span>
+<span class="hljs-comment"># [23623, 18045420794467201802863702411254425247, 11413941429584508497211673000716218542, -35326783386759048949361175218368769135, 25, 18663, 85, 29311, -54]</span></code></pre></div>
+<p>This is a bit more interesting. Without much effort, we could produce some random lists that we could use to test sorting algorithms.</p>
+<p>We can combine more of these <em>strategies</em> to do even crazier stuff, such as: <strong>“Generate lists of tuples containing random integers and boolean!”</strong>.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>strategy = st.lists(st.tuples(st.integers(), st.booleans()))
+
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">5</span>):
+    <span class="hljs-built_in">print</span>(strategy.example())
+
+<span class="hljs-comment"># Example output:</span>
+<span class="hljs-comment"># [(-28942, True), (39, True), (2034980965, True), (-633849778, False), (-111, False), (-25, True), (15592, True), (-6976, False), (-29086, True), (20529, False), (-28691, True), (-6358763519719057102, False)]</span>
+<span class="hljs-comment"># [(-83, False), (0, True), (16, False), (-21, True), (32707, True), (-45239080, True), (115, False), (567947076, True), (-7363, False)]</span>
+<span class="hljs-comment"># [(-100, False), (-14515, True), (32539, False), (-22134, True), (-1419424594, False), (-21631, False)]</span>
+<span class="hljs-comment"># [(3401224866052712356, True), (-663846088058567152, True), (26848, False), (71, True), (-4004, True), (-84, True), (5403, True), (31368, False)]</span>
+<span class="hljs-comment"># [(21237, False), (-29568, True), (978088832, False), (-1095376597, True)]</span></code></pre></div>
+<p>Sky is the limit! And you can pass keywords to all of the strategies, for example, to limit the size of the integers or list lengths.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>strategy = st.lists(
+    st.tuples(
+        st.integers(min_value=<span class="hljs-number">0</span>, max_value=<span class="hljs-number">5</span>),
+        st.booleans()
+        ),
+    min_size=<span class="hljs-number">2</span>, max_size=<span class="hljs-number">4</span>
+    )
+
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">5</span>):
+    <span class="hljs-built_in">print</span>(strategy.example())
+
+<span class="hljs-comment"># Example output:</span>
+<span class="hljs-comment"># [(0, True), (0, True), (0, True), (0, True)]</span>
+<span class="hljs-comment"># [(5, False), (3, True), (2, True), (5, True)]</span>
+<span class="hljs-comment"># [(2, True), (4, True), (1, True), (2, False)]</span>
+<span class="hljs-comment"># [(2, False), (2, True), (2, True), (2, True)]</span>
+<span class="hljs-comment"># [(1, False), (5, False), (2, True)]</span></code></pre></div>
+<p>There are so many more strategies, and I encourage you you <a href="https://hypothesis.readthedocs.io/en/latest/data.html" rel="noopener">read the Hypothesis docs</a> to find out more about them, but let us focus on our use case now.</p>
+<h3>Testing Our Code With Hypothesis</h3>
+<p>As a reminder, our temporal train-test split has two inputs:</p>
+<ul><li>a pandas data frame <code>data</code> containing a column called <em>date</em></li><li>a string variable <code>split_date</code></li></ul>
+<p>Let us first deal with generating random dates since this is easier. You have probably guessed that you can do it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>date_strategy = st.dates()
+
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">5</span>):
+    <span class="hljs-built_in">print</span>(date_strategy.example())
+
+<span class="hljs-comment"># Example output:</span>
+<span class="hljs-comment"># 1479-03-03</span>
+<span class="hljs-comment"># 3285-02-06</span>
+<span class="hljs-comment"># 0715-06-28</span>
+<span class="hljs-comment"># 6354-02-18</span>
+<span class="hljs-comment"># 9276-08-08</span></code></pre></div>
+<p>This strategy produces Python date objects, but since we expect our function to take a date in form of a <strong>string</strong>, we can map it to one via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>st.dates().<span class="hljs-built_in">map</span>(<span class="hljs-keyword">lambda</span> d: d.strftime(<span class="hljs-string">&quot;%Y-%m-%d&quot;</span>))</code></pre></div>
+<p>The data frame is a more complex data type but Hypothesis got us covered here. It offers several ways to define data frames, but I’ll show you the most general one using the <code>composite</code> decorator.</p>
+<p>The following code snippet</p>
+<ol><li>creates a random number of rows, then</li><li>creates this amount of rows containing a date, integer, and one of the letters a, b, c, d, and then</li><li>makes a pandas data frame out of it and outputs it.</li></ol>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-meta">@st.composite</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title">random_dataframe_with_a_date_column_strategy</span>(<span class="hljs-params">draw</span>):
+    n_rows = draw(st.integers(min_value=<span class="hljs-number">0</span>, max_value=<span class="hljs-number">100</span>))
+
+    rows = [
+        (
+            draw(st.dates().<span class="hljs-built_in">map</span>(<span class="hljs-keyword">lambda</span> d: d.strftime(<span class="hljs-string">&quot;%Y-%m-%d&quot;</span>))),
+            draw(st.integers()),
+            draw(st.sampled_from(<span class="hljs-built_in">list</span>(<span class="hljs-string">&quot;abcd&quot;</span>))),
+        )
+        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_rows)
+    ]
+    data = pd.DataFrame(rows, columns=[<span class="hljs-string">&quot;date&quot;</span>, <span class="hljs-string">&quot;x1&quot;</span>, <span class="hljs-string">&quot;x2&quot;</span>])
+
+    <span class="hljs-keyword">return</span> data</code></pre></div>
+<p>Note the different occurrences of <code>draw</code> there. You need this because functions like <code>range</code> want proper integers, for example. As with any other strategy, you can do</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>random_dataframe_with_a_date_column_strategy().example()</code></pre></div>
+<p>now to receive a random example.</p>
+<figure><img src="img/1-a4_83osOaSc4J1ab4shxUg.webp" alt="Image by the author." width="590" height="457" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>And of course, you can make even more general data frames. We just vary the number of rows here, but you can also</p>
+<ul><li>vary the number of columns</li><li>vary the data types</li><li>vary the column names</li></ul>
+<p>among other things. But let’s first understand this more specific strategy.</p>
+<p>Great, we can generate random input data now! The only thing that remains is to feed it to our testing function now in a proper way. Luckily, Hypothesis makes this very easy. Just create another file called something like <code>test_temporal_train_test_split_hypothesis.py</code> and paste the following:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> hypothesis <span class="hljs-keyword">import</span> given, note
+<span class="hljs-keyword">import</span> hypothesis.strategies <span class="hljs-keyword">as</span> st
+
+<span class="hljs-comment"># Function to test</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title">temporal_train_test_split</span>(<span class="hljs-params">data, split_date</span>):
+    train = data.query(<span class="hljs-string">&quot;date &lt; @split_date&quot;</span>)
+    test = data.query(<span class="hljs-string">&quot;date &gt; @split_date&quot;</span>)
+
+    <span class="hljs-keyword">return</span> train, test
+
+
+<span class="hljs-comment"># Strategies</span>
+split_date_strategy = st.dates().<span class="hljs-built_in">map</span>(<span class="hljs-keyword">lambda</span> d: d.strftime(<span class="hljs-string">&quot;%Y-%m-%d&quot;</span>))
+
+
+<span class="hljs-meta">@st.composite</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title">random_dataframe_with_a_date_column_strategy</span>(<span class="hljs-params">draw</span>):
+    n_rows = draw(st.integers(min_value=<span class="hljs-number">0</span>, max_value=<span class="hljs-number">100</span>))
+
+    rows = [
+        (
+            draw(st.dates().<span class="hljs-built_in">map</span>(<span class="hljs-keyword">lambda</span> d: d.strftime(<span class="hljs-string">&quot;%Y-%m-%d&quot;</span>))),
+            draw(st.integers()),
+            draw(st.sampled_from(<span class="hljs-built_in">list</span>(<span class="hljs-string">&quot;abcd&quot;</span>))),
+        )
+        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_rows)
+    ]
+    data = pd.DataFrame(rows, columns=[<span class="hljs-string">&quot;date&quot;</span>, <span class="hljs-string">&quot;x1&quot;</span>, <span class="hljs-string">&quot;x2&quot;</span>])
+
+    <span class="hljs-keyword">return</span> data
+
+<span class="hljs-comment"># The actual test</span>
+<span class="hljs-meta">@given(<span class="hljs-params">
+    data=random_dataframe_with_a_date_column_strategy(<span class="hljs-params"></span>), split_date=split_date_strategy
+</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title">test_temporal_train_test_split</span>(<span class="hljs-params">data, split_date</span>):
+    note(data) <span class="hljs-comment"># basically a print function if a test fails</span>
+    note(split_date) <span class="hljs-comment"># basically a print function if a test fails</span>
+
+    train, test = temporal_train_test_split(data, split_date)
+    concatenated = (
+        pd.concat([train, test])
+        .sort_values([<span class="hljs-string">&quot;date&quot;</span>, <span class="hljs-string">&quot;x1&quot;</span>, <span class="hljs-string">&quot;x2&quot;</span>])
+        .reset_index(drop=<span class="hljs-literal">True</span>)
+    )
+    sorted_input = data.sort_values([<span class="hljs-string">&quot;date&quot;</span>, <span class="hljs-string">&quot;x1&quot;</span>, <span class="hljs-string">&quot;x2&quot;</span>]).reset_index(drop=<span class="hljs-literal">True</span>)
+
+    <span class="hljs-keyword">assert</span> (train[<span class="hljs-string">&quot;date&quot;</span>] &lt;= split_date).<span class="hljs-built_in">all</span>()
+    <span class="hljs-keyword">assert</span> (test[<span class="hljs-string">&quot;date&quot;</span>] &gt; split_date).<span class="hljs-built_in">all</span>()
+    <span class="hljs-keyword">assert</span> concatenated.equals(sorted_input)</code></pre></div>
+<p>You know most things about this code already. First, we define the function that we want to test as well as the strategies for the random inputs. Then we can conduct the test using the <code>given</code> decorator from Hypothesis. That’s it already! We can let it run again via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>pytest test_temporal_train_test_split_hypothesis.py</code></pre></div>
+<blockquote>This will by default create 100 random inputs and check the properties.</blockquote>
+<p>Probably you will see something like this:</p>
+<figure><img src="img/1-_AnCH2vjQEQSJxkKmNcZjQ.webp" alt="Image by the author." width="1012" height="538" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Oops, our function still contains an error! And Hypothesis is nice enough to tell us which inputs create the error because we used <code>note(data)</code> and <code>note(split_date)</code> in the code.</p>
+<h3>Shrinking Examples</h3>
+<p>Another remarkable thing is that this example is nice and short, so we can directly guess what the error might be. <strong>This is by no means a coincidence.</strong> Whenever Hypothesis finds an example that breaks your code — maybe in our case a data frame containing 98 rows — it tries to simplify this example such that it <strong>still breaks your code</strong>, but is <strong>smaller</strong> in a sense.</p>
+<p>This process is called <strong>shrinking</strong>, and it makes it easier for a human to get to the source of the error. Shrinking usually feels natural:</p>
+<ul><li>shrinking numbers means getting them closer to zero</li><li>shrinking lists mean making them shorter</li><li>shrinking strings means making them shorter</li><li>…</li></ul>
+<p>So, let’s use the error message to think about what went wrong!</p>
+<h3>Fixing the Error</h3>
+<p>We can easily see that the example that breaks our code has a <code>split_date</code> that is equal to the date value in <code>data</code> , which really looks suspicious. Probably our code doesn’t work in this case. Let’s take a look at it again:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">temporal_train_test_split</span>(<span class="hljs-params">data, split_date</span>):
+    train = data.query(<span class="hljs-string">&quot;date &lt; @split_date&quot;</span>)
+    test = data.query(<span class="hljs-string">&quot;date &gt; @split_date&quot;</span>)
+
+    <span class="hljs-keyword">return</span> train, test</code></pre></div>
+<p>Yes, it makes sense. We use <strong>&lt;</strong> and <strong>&gt;</strong>, but what happens with the dates that are equal to <code>split_date</code> ? They just get dropped in our version. 😖 We can fix this with a simple</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">temporal_train_test_split</span>(<span class="hljs-params">data, split_date</span>):
+    train = data.query(<span class="hljs-string">&quot;date &lt;= @split_date&quot;</span>) <span class="hljs-comment"># fixed</span>
+    test = data.query(<span class="hljs-string">&quot;date &gt; @split_date&quot;</span>)
+
+    <span class="hljs-keyword">return</span> train, test</code></pre></div>
+<p>If we let it run again, the test will pass now, awesome!</p>
+<figure><img src="img/1-un_k_e8096OksAilAf6uSw.webp" alt="Image by the author." width="966" height="181" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>And again, I want to stress that even if it looks like a single test is running, actually <strong>100 tests ran</strong>.</p>
+<h3>More Features</h3>
+<p>You can also change this number using the <code>setting</code> decorator, for example like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> hypothesis <span class="hljs-keyword">import</span> settings
+
+<span class="hljs-meta">@given(<span class="hljs-params">
+    data=random_dataframe_with_a_date_column_strategy(<span class="hljs-params"></span>), split_date=split_date_strategy
+</span>)</span>
+<span class="hljs-meta">@settings(<span class="hljs-params">max_examples=<span class="hljs-number">200</span></span>) </span><span class="hljs-comment"># number of random examples</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title">test_temporal_train_test_split</span>(<span class="hljs-params">data, split_date</span>):
+    [...]</code></pre></div>
+<p>Also, sometimes you want to make sure that some specific example that is very important to you gets covered, and you don’t want to leave it to chance. In this case, you can use the <code>example</code> decorator like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> hypothesis <span class="hljs-keyword">import</span> example
+
+<span class="hljs-meta">@given(<span class="hljs-params">
+    data=random_dataframe_with_a_date_column_strategy(<span class="hljs-params"></span>), split_date=split_date_strategy
+</span>)</span>
+<span class="hljs-meta">@example(<span class="hljs-params">data=pd.DataFrame(<span class="hljs-params"><span class="hljs-literal">None</span>, columns=[<span class="hljs-string">&quot;date&quot;</span>, <span class="hljs-string">&quot;x1&quot;</span>, <span class="hljs-string">&quot;x2&quot;</span>]</span>), split_date=<span class="hljs-string">&quot;9999-12-31&quot;</span></span>) </span><span class="hljs-comment"># this example is always covered</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title">test_temporal_train_test_split</span>(<span class="hljs-params">data, split_date</span>):
+    [...]</code></pre></div>
+<p>Now you know the basics about property-based testing with Hypothesis and you can try to apply it in your projects!</p>
+<h2>Conclusion</h2>
+<p>Testing your code is a tedious task, but still you have to do it to spot mistakes that might ruin your results. You can test your code by providing input/output pairs (examples), but people tend to hardcode only a handful of examples at most. This leads to a small coverage and your code might still not work for a large fraction of inputs, or for some edge cases that might be important.</p>
+<p>Property-based testing is a convenient way to increase coverage. It tests random inputs and the Hypothesis library can even provide you with simple examples that break your code, so bug fixing becomes much easier. The downside is that you have to come up with <strong>meaningful properties</strong>. Sometimes this is easy, as for our temporal train-test split example. Sorting numbers is another great use case for property-based testing. You only have to check that</p>
+<ol><li>the numbers in the output are in increasing order and</li><li>that no numbers get added or dropped.</li></ol>
+<p><strong>🚀 Try implementing a sorting algorithm of your choice and test it using property-based testing!</strong></p>
+<blockquote>Every problem in the complexity class NP is actually a good candidate for property-based testing since verifying solutions can be done efficiently.</blockquote>
+<p>But sometimes it might be hard to make up good properties. Sometimes you also only find a few, but not all defining properties. In this case, you can still check all the properties you can think of and provide some manual examples as in conventional example-based testing.</p>
+<blockquote>Nothing keeps you from using both approaches together! Very often, this is even a great thing to do.</blockquote>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/stop-hardcoding-your-unit-tests-e6643dfd254b">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Uncertainty Estimates in Regression Neural Networks for Free – Robert Kübler</title>
+  <meta name="description" content="Given the right loss function, a standard neural network can output uncertainty as well" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/get-uncertainty-estimates-in-neural-networks-for-free-48f2edb82c8f" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Get Uncertainty Estimates in Regression Neural Networks for Free" />
+  <meta property="og:description" content="Given the right loss function, a standard neural network can output uncertainty as well" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/get-uncertainty-estimates-in-regression-neural-networks-for-free/" />
+  <meta property="article:published_time" content="2022-04-22" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Get Uncertainty Estimates in Regression Neural Networks for Free</h1>
+      <p class="lead">Given the right loss function, a standard neural network can output uncertainty as well</p>
+      <p class="meta"><time datetime="2022-04-22">April 22, 2022</time> · 9 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Bayesian Statistics</span><span class="tag tag--on-brand">Neural Networks</span><span class="tag tag--on-brand">Artificial Intelligence</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-v-iLerKzzVVArXz7.webp" alt="Photo by Christina Deravedisian on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@92designed?utm_source=medium&amp;utm_medium=referral" rel="noopener">Christina Deravedisian</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><span>W</span>henever we build a machine learning model, we usually design it in such a way that it outputs <strong>a single number</strong> as the prediction. Most models from <a href="https://scikit-learn.org/stable/" rel="noopener">scikit-learn</a> work like this: tree-based models, linear models, nearest neighbor algorithms, and more. The same goes for <a href="https://xgboost.readthedocs.io/en/stable/" rel="noopener">XGBoost</a> and the other boosting algorithms, as well as for deep learning frameworks such as <a href="https://www.tensorflow.org/" rel="noopener">Tensorflow</a> or <a href="https://pytorch.org/" rel="noopener">PyTorch</a>.</p>
+<p>While this is often fine, it would be better to have a measure of uncertainty around this <em>point estimate</em> as well. This is because the difference between “We will sell 1000±50 cars” and “We will sell 1000±5000 cars” is tremendous: From the first statement, you can conclude that the company will sell around 1000 cars, give or take, while the second statement tells you that the model has <strong>no clue at all</strong>.</p>
+<blockquote><strong><em>Note:</em></strong><em> A lower uncertainty does not mean that the model is right. As people, it can also be very opinionated about something completely wrong. So, as usual, assessing the model’s quality is essential, also in this case.</em></blockquote>
+<h2>Bayesian Inference</h2>
+<p>If you have read my articles about Bayesian inference (<em>thanks!</em>) you already know how to create models that output not only a single point, but a complete target distribution instead.</p>
+<figure><img src="img/1-94lOvc2p1VWX97uigAWbYw.webp" alt="Image by the author." width="699" height="267" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p><a href="https://towardsdatascience.com/a-gentle-introduction-to-bayesian-inference-6a7552e313cb" rel="noopener">A gentle Introduction to Bayesian Inference</a></p>
+<p><a href="https://towardsdatascience.com/bayesian-linear-regression-in-python-via-pymc3-ab8c2c498211" rel="noopener">Bayesian Linear Regression in Python via PyMC3</a></p>
+<p>Because of this, we can see when the model is uncertain just by looking at the predicted distribution, or some derived number such as the standard deviation. The narrower the distribution (the smaller the standard deviation), the more certain the model is.</p>
+<p><strong>However, this time we will not go Bayesian here.</strong> While Bayesian inference is a great field that you should study at some point, it has several shortcomings:</p>
+<ul><li>it is computationally even more involved than neural networks</li><li>it is harder to understand mathematically, and</li><li>you have to learn about new libraries.</li></ul>
+<p>So, this article is for the people that know their deep learning frameworks and want to include some uncertainty estimates without much hassle. However, if you feel like going into the realm of <strong>fully Bayesian neural networks</strong> at some point, try out libraries like <a href="https://www.tensorflow.org/probability" rel="noopener">Tensorflow Probability</a> or <a href="https://pyro.ai/" rel="noopener">Pyro</a> for PyTorch.</p>
+<h2>Make Neural Networks Reveal Their Uncertainties</h2>
+<blockquote><strong>Disclaimer:</strong> Again, I do not know if the following method was presented in any paper or book. It just came to my mind and I wanted to write about it. If you know any source, please give me a hint in the comments and I will add it to the article. Thanks!<br/><strong><em>Update: </em></strong><a href="https://www.linkedin.com/in/tetris/matias-valdenegro-toro-29383717/" rel="noopener"><em>Matias Valdenegro Toro</em></a><em> pointed out that the loss that I will introduce soon is called </em>variance attenuation<em> </em><a href="https://arxiv.org/abs/2204.09308" rel="noopener"><em>in their paper</em></a>.</blockquote>
+<p>From now, let us stick with our favorite bread and butter neural networks. I will use Tensorflow code in this article but you can easily adapt everything to PyTorch or other frameworks as well. We will consider a regression problem here, but similar arguments can be made for classification tasks, too.</p>
+<h3>Deriving the Mean Squared Error</h3>
+<p>In order to understand how to get uncertainty estimates, we have to understand how to get point estimates first. We will then generalize this idea in a simple fashion. So, for a small recap, the following is the <strong>mean squared error</strong> (MSE) loss function:</p>
+<figure><img src="img/1-r8exMUhyOe8dAO-eYt_tWA.webp" alt="Image by the author." width="1012" height="229" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>It makes sense intuitively: the larger the gap between some true value <em>yᵢ</em> and the model’s prediction <em>ŷᵢ</em>, the higher the loss. But we can argue in the same way when replacing the 2 with a 4 in the exponent. Or dropping the 2 and using the absolute value |<em>yᵢ </em>–<em> ŷᵢ| </em>instead (<a href="https://en.wikipedia.org/wiki/Mean_absolute_error" rel="noopener">mean absolute error</a>, MAE).</p>
+<p>So, what is special about the MSE? Which assumptions go into it? Let us find out. ⚠️<strong>Danger: Math ahead. If this is too much, just skip to the implementation section. The results are easy to apply, even if you cannot follow the theory yet.</strong>⚠️</p>
+<p>The assumption is the following:</p>
+<blockquote><em>Given input features </em>x<em>, the true label </em>y<em> is distributed according to a </em><strong><em>normal distribution</em></strong><em> with </em><strong><em>mean </em>μ<em>(</em>x<em>)</em></strong><em> and </em><strong><em>standard deviation </em>σ</strong>, <em>i.e</em>. y~N(μ<em>(</em>x<em>), </em>σ²). <em>This means that the observed labels come from some true value</em> μ<em>(</em>x<em>), but got corrupted by some error with a standard deviation of </em>σ. <em>This error is also called </em>noise<em>. </em><strong><em>Note that very often we write</em></strong><em> </em><strong>ŷ<em> instead of </em>μ<em>(</em>x<em>).</em></strong></blockquote>
+<p>The task of a neural network (and most other models) is then to predict this <strong><em>μ</em>(x)</strong><em> </em>given<em> x. </em>This makes predictions right <strong>on average</strong>, and this is the best thing we can do because we are not able to predict the noise.<strong> </strong>Now, the expression <em>y</em>~<em>N</em>(<em>μ(</em>x<em>), σ²</em>) just means the following:</p>
+<figure><img src="img/1-enrEnna4nyBDAaZSy99DGQ.webp" alt="Image by the author." width="1148" height="189" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This is just the density function of the normal distribution with mean <em>ŷ=μ(</em>x<em>) </em>and standard deviation<em> σ </em>that describes the distribution of a single label<em> y. </em>Now, we don’t have a single observation <em>y</em> and its corresponding prediction <em>ŷ</em>, but several, let’s say <em>n</em>. Assuming that all observations are stochastically independent, we get</p>
+<figure><img src="img/1-dAQNyix1pa6hYSqXCYPoew.webp" alt="Image by the author." width="2102" height="795" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Training a neural network now basically means something that statisticians call <em>maximum-likelihood estimation. </em>This is a fancy way of saying that<em> </em>we want to <strong>maximize</strong> the above density function, also called the <em>likelihood function</em>.</p>
+<p>Now, we can connect the maximum-likelihood estimation to the MSE minimization like this:</p>
+<ol><li>Maximizing the likelihood function</li><li>means maximizing the rightmost term</li><li>means maximizing the exponent of <em>e</em></li><li>means minimizing the sum in the exponent,</li><li>means minimizing the MSE (dividing by <em>n</em> does not change the optimal parameters).</li></ol>
+<p>Or as a picture:</p>
+<figure><img src="img/1-pV5_YuML2m-2pb7qezwkoQ.webp" alt="Image by the author." width="1900" height="480" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>Generalizing the MSE Loss</h3>
+<p>Congratulations if you survived the last section, you made it far, and you nearly reached your goal! We just have to make a simple observation:</p>
+<blockquote>We treated <em>σ as a constant and basically ignored it when doing the maximum-likelihood approach.</em></blockquote>
+<p>But <em>σ</em> is exactly what we want to estimate as well! This is because it captures the uncertainty in the predictions by definition. So, how about we let our model <strong>output a value <em>σ</em>(<em>x</em>) additionally to <em>μ</em>(<em>x</em>)</strong>? This means that even for a simple regression, the model will have two outputs: one estimate for the true value <em>μ</em>(<em>x</em>), and the uncertainty estimate <em>σ</em>(<em>x</em>) given <em>x</em>.</p>
+<figure><img src="img/1-8BHLsk0KPKopgEgcG9Z63g.webp" alt="Image by the author." width="1362" height="642" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Now, we can just replace all the <em>σ </em>by <em>σ</em>(<em>xᵢ</em>) in the above equations and we end up with the following statement: Maximizing the likelihood function means maximizing the term</p>
+<figure><img src="img/1-MpJhd5ZEC4A-yQUdG8SHiw.webp" alt="Image by the author." width="1649" height="496" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This in turn means minimizing the huge sum in the exponent, which is our <strong>newly derived loss function (without a catchy name, post suggestions in the comments 😉):</strong></p>
+<figure><img src="img/1-lgiTAmIVy_gDOTxabAmejQ.webp" alt="Image by the author." width="1354" height="250" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Note that I smuggled a 1/<em>n</em> in, but this does not change the optimal solution, as in the case of the MSE.</p>
+<blockquote><strong><em>Note:</em></strong><em> This loss has some interesting properties. First, it still contains the MSE bit (</em>yᵢ<em> – </em>μ<em>(</em>xᵢ<em>))². Additionally, there are two terms involving </em>σ<em>: ln(</em>σ<em>(</em>x<em>)) as well as 1/</em>σ<em>(</em>x<em>).</em></blockquote>
+<blockquote><em>In order to keep the loss low, the </em><strong><em>model cannot output very large values for </em>σ<em>(</em>x<em>)</em></strong><em> because as </em>σ<em>(</em>x<em>) grows, ln(</em>σ<em>(</em>x<em>)) increases as well. The model cannot output very small values close to zero either because then the term 1/</em>σ<em>(</em>x<em>) becomes large. Thus, the model is forced to output a </em>reasonable<em> guess for </em>σ<em>(</em>x<em>)</em> <em>to </em><strong><em>balance the penalty</em></strong><em> of both terms.</em></blockquote>
+<blockquote><em>Only if (</em>yᵢ<em> — </em>μ<em>(</em>xᵢ<em>))² is small, i.e. the predicted value is quite close to the truth, the model can afford outputting a small standard deviation </em>σ<em>(</em>x<em>). In this case, the model is quite sure about its prediction.</em></blockquote>
+<p>Alright, enough of the theory. We deserved some coding now!</p>
+<h2>Implementation in Tensorflow</h2>
+<p>Alright, so we have learned that we need two things to make a standard neural network output uncertainty:</p>
+<ol><li>A second output node that contains the predicted standard deviation (=uncertainty) and</li><li>the custom loss function as stated above.</li></ol>
+<p>It should be easy to implement both things in any deep learning framework of your choice. We will do it in Tensorflow, just because last time I have already chosen PyTorch to explain interpretable neural networks. 😎</p>
+<p><a href="https://towardsdatascience.com/interpretable-neural-networks-with-pytorch-76f1c31260fe" rel="noopener">Interpretable Neural Networks With PyTorch</a></p>
+<p>Let’s start with a simple example.</p>
+<h3>Constant Noise</h3>
+<p>First, we will create a toy dataset consisting of 1000 points with constant noise via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
+
+tf.random.set_seed(<span class="hljs-number">0</span>)
+
+X = tf.random.uniform(minval=-<span class="hljs-number">1</span>, maxval=<span class="hljs-number">7</span>, shape=(<span class="hljs-number">1000</span>,))
+y = tf.sin(X) + tf.random.normal(mean=<span class="hljs-number">0</span>, stddev=<span class="hljs-number">0.3</span>, shape=(<span class="hljs-number">1000</span>,))</code></pre></div>
+<p>We can visualize this dataset:</p>
+<figure><img src="img/1-h6yIjU6TnL-m_BZyD3MZZA.webp" alt="Image by the author." width="1076" height="424" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Alrighty, so it is merely a sine wave with <em>N</em>(0, 0.3²) distributed noise added to it. In the best case, the actual prediction of the model follows the sine wave, while each uncertainty estimate is around 0.3. We build a simple feed-forward network via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model = tf.keras.Sequential([
+    tf.keras.layers.Dense(<span class="hljs-number">32</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+    tf.keras.layers.Dense(<span class="hljs-number">32</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+    tf.keras.layers.Dense(<span class="hljs-number">32</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>),
+    tf.keras.layers.Dense(<span class="hljs-number">2</span>) <span class="hljs-comment"># Output = (μ, ln(σ))</span>
+])</code></pre></div>
+<p>Ok, so we dealt with the first ingredient already by defining a neural network with two outputs.</p>
+<p><strong>To simplify the computations, let us assume that the second output is not <em>σ</em>(<em>xᵢ</em>) directly, but ln(<em>σ</em>(<em>xᵢ</em>)) instead.</strong> We do this because the two neurons from the last layer can output arbitrary real values, especially values that are <strong>less than zero</strong>, which does not make sense for the standard deviation. But the logarithm of the standard deviation can be any real number, so the domains match then. And we need ln(<em>σ</em>(<em>xᵢ</em>)) in the loss function anyway, so let’s go for it. Speaking of the loss function, we can define it via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">loss</span>(<span class="hljs-params">y_true, y_pred</span>):
+    mu = y_pred[:, :<span class="hljs-number">1</span>] <span class="hljs-comment"># first output neuron</span>
+    log_sig = y_pred[:, <span class="hljs-number">1</span>:] <span class="hljs-comment"># second output neuron</span>
+    sig = tf.exp(log_sig) <span class="hljs-comment"># undo the log</span>
+    
+    <span class="hljs-keyword">return</span> tf.reduce_mean(<span class="hljs-number">2</span>*log_sig + ((y_true-mu)/sig)**<span class="hljs-number">2</span>)</code></pre></div>
+<p>The rest is business as usual. You compile the model with this loss function and fit.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model.<span class="hljs-built_in">compile</span>(loss=loss)
+
+model.fit(
+    tf.reshape(X, shape=(<span class="hljs-number">1000</span>, <span class="hljs-number">1</span>)),
+    tf.reshape(y, shape=(<span class="hljs-number">1000</span>, <span class="hljs-number">1</span>)),
+    batch_size=<span class="hljs-number">32</span>,
+    epochs=<span class="hljs-number">100</span>
+)</code></pre></div>
+<p>Let us check the uncertainty estimates that the model has learned:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">print</span>(tf.exp(model(X)[:<span class="hljs-number">20</span>, <span class="hljs-number">1</span>]))
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># tf.Tensor(</span>
+<span class="hljs-comment"># [0.29860803 0.27371496 0.32216415 0.32288837 0.31084406 0.30166912</span>
+<span class="hljs-comment"># 0.32059005 0.3331769  0.31244662 0.31863096 0.30940703 0.32042852</span>
+<span class="hljs-comment"># 0.3231969  0.29584357 0.31141806 0.32493973 0.3169802  0.32060665</span>
+<span class="hljs-comment"># 0.30542135 0.31733593], shape=(20,), dtype=float32)</span></code></pre></div>
+<p>Looks good to me! The model learned that the noise has a standard deviation of around 0.3. And here is a visualization of what the model has learned:</p>
+<figure><img src="img/1-0DG4OdcWHLHMDl1XBGwU8w.webp" alt="Image by the author." width="1076" height="424" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>That’s how we like it. The actual prediction <em>μ</em><strong><em> </em></strong>follows the data while the uncertainty <em>σ </em>is just high enough to capture the noise in the labels <em>y</em>.</p>
+<h3>Varying Noise</h3>
+<p>We now spice things up a little bit by introducing non-constant noise, something that statisticians call <em>heteroscedasticity</em>. Take a look at this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>tf.random.set_seed(<span class="hljs-number">0</span>)
+
+X = tf.random.uniform(minval=-<span class="hljs-number">1</span>, maxval=<span class="hljs-number">7</span>, shape=(<span class="hljs-number">1000</span>,))
+sig = <span class="hljs-number">0.1</span>*(X+<span class="hljs-number">1</span>)
+y = tf.sin(X) + tf.random.normal(mean=<span class="hljs-number">0</span>, stddev=sig, shape=(<span class="hljs-number">1000</span>,))</code></pre></div>
+<p>This creates a dataset with noise increasing in feature <em>X</em>.</p>
+<figure><img src="img/1-UeHWPEcLA-oRQku3hl81Cw.webp" alt="Image by the author." width="1062" height="424" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>The ground truth is still the same: it’s a sine wave, and the model should be able to capture this. However, the model should also learn that higher values for <em>X</em> mean higher uncertainty.</p>
+<p><strong>Spoiler: If you re-train the same model as above on the new dataset, this is exactly what you will see.</strong></p>
+<figure><img src="img/1-1MQGjsRfzhcSfXnsdGr4yw.webp" alt="Image by the author." width="1062" height="424" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Pretty sweet in my opinion.</p>
+<h2>Conclusion</h2>
+<p>In this article, you have learned how to tweak a neural network so that it can output estimates for uncertainty together with its actual prediction. All it takes is an additional output neural and a loss function that is only slightly more complicated than the MSE.</p>
+<p>The good thing about uncertainty estimates is that they let you assess the model’s confidence in its predictions — you know whether you can trust the model’s predictions or not. They also allow you to report lower or upper bounds for estimates, something that is worth a lot when calculating best or worst-case scenarios.</p>
+<p>Another popular way of getting uncertainty estimates is using Bayesian inference. However, the math is more involved and it is much slower than the solution that I presented to you here. Also, I find the packages for (deep) Bayesian learning not as easy to use as Tensorflow or PyTorch at the moment, although this might change when Bayesian methods gain even more traction. Still, I love this topic, so check it out as well! 😉</p>
+<p>What I have given you here is a simple tool that lets you circumvent the Bayesian hassle and does not require you to change much in your everyday behavior while still giving you a great benefit from the Bayesian world.</p>
+<p><strong>Bonus (thanks to the great inputs of </strong><a href="https://www.linkedin.com/in/carlosayam/" rel="noopener"><strong>Carlos Aya-Moreno</strong></a><strong>):</strong> An additional way of getting uncertainty estimates is by using bootstrapping. Basically, this is what is happing if you use random forests: you create <em>b</em> smaller datasets from your original dataset by subsampling, train a model on each of them, and then you get <em>b </em>different predictions for an input. The mean of these <em>b</em> predictions is your final prediction, while the standard deviation of these <em>b</em> predictions is a measure of uncertainty. For example, if all of the <em>b</em> models’ outputs are kind of the same, the uncertainty will be small.</p>
+<p>The problem with this approach is, however, that you need to train <em>b</em> different models, which can be quite expensive. In random forests, it works well because a single decision tree is fast and easy to fit. For neural networks, things look darker. There was also <a href="https://www.gatsby.ucl.ac.uk/~balaji/why_arent_bootstrapped_neural_networks_better.pdf" rel="noopener">research</a> done by Jeremy Nixon et al. that even leaving the computational issue aside, bootstrapping neural networks might not be too beneficial.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/get-uncertainty-estimates-in-neural-networks-for-free-48f2edb82c8f">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

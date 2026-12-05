@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Probabilistic Method – Robert Kübler</title>
+  <meta name="description" content="Maybe the most interesting proof method" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/the-probabilistic-method-6e949f62ae09" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The Probabilistic Method" />
+  <meta property="og:description" content="Maybe the most interesting proof method" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/the-probabilistic-method/" />
+  <meta property="article:published_time" content="2021-01-14" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">The Probabilistic Method</h1>
+      <p class="lead">Maybe the most interesting proof method</p>
+      <p class="meta"><time datetime="2021-01-14">January 14, 2021</time> · 7 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Graph Theory</span><span class="tag tag--on-brand">Combinatorics</span><span class="tag tag--on-brand">Probability Theory</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-BXkHKgycV6-_Owjq.webp" alt="Photo by Kai Dahms on Unsplash" width="5256" height="3504" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@dilucidus?utm_source=medium&amp;utm_medium=referral" rel="noopener">Kai Dahms</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>Introduction</h2>
+<p>In mathematics, there are thousands of theorems to be proven. Often, we tailor unique proofs for one of these theorems — this can be beautiful, but extremely difficult at the same time. Think about proofs to theorems that involve <strong>constructing</strong> a desired object.</p>
+<p>As a small example, consider the following “theorem”:</p>
+<figure><img src="img/1-UYS5DCPUoe9YBpyL7BAVDw.webp" alt="" width="1364" height="94" loading="lazy"></figure>
+<p>You can prove this by constructing the desired <em>x</em> using one of several formulas or techniques:</p>
+<figure><img src="img/1-sgeWkKNcMtHPDIT4e9VAdg.webp" alt="" width="420" height="186" loading="lazy"></figure>
+<p>We omitted the work needed to get to this exact number, but you know that there definitely is a bit of work, especially if you don’t know the solution formulas and how to derive them.</p>
+<p>Another approach is proving the existence of a positive root in a non-constructive manner:</p>
+<p><em>f</em> is continuous. Note that <em>f</em>(0)=-1&lt;0 and <em>f</em>(1)=1&gt;0. According to the <a href="https://en.wikipedia.org/wiki/Intermediate_value_theorem" rel="noopener">intermediate value theorem</a>, there must be a <em>c</em>∈(0, 1), i.e. a positive <em>c</em> with <em>f</em>(<em>c</em>)=0.</p>
+<p>Done.</p>
+<p>The non-constructive proof is very short and easy to understand which makes it attractive. On the other hand, it is frustrating that we won’t know the object explicitly, although we want to. Also, <a href="https://en.wikipedia.org/wiki/Constructivism_%28philosophy_of_mathematics%29" rel="noopener">constructivists</a> would disregard this proof because they assert that it is necessary to <em>find</em> a mathematical object to prove that it exists.</p>
+<p>Still, non-constructive proofs are a great and quick way to get things done. And no one prevents the constructivists from constructing the object afterwards. 😉</p>
+<p>Now, let us get to an exciting framework for doing non-constructive proofs — the probabilistic method.</p>
+<h2>The Probabilistic Method</h2>
+<p>The idea of the probabilistic method, pioneered by <a href="https://en.wikipedia.org/wiki/Paul_Erd%C5%91s" rel="noopener">Paul Erdős</a>, is stunningly simple:</p>
+<blockquote>If an object exists with positive probability, it exists.</blockquote>
+<p>Well, duh! It sounds trivial, but this observation lets us prove the existence of many interesting things. But wait — why and which probability? It’s best illustrated with an example.</p>
+<h3>Edge Coloring of Graphs</h3>
+<p>Let us first define a few things. Let <em>Kₙ </em>be the complete Graph, i.e. an undirected graph with <em>n</em> nodes (circles) and all possible edges (lines) between all nodes.</p>
+<figure><img src="img/1-vrq-_Qhj-jOXDE_XXpq63w.webp" alt="" width="327" height="418" loading="lazy"></figure>
+<figure><img src="img/1-AizgQDbibQ9YfzivGCcXFg.webp" alt="The complete graphs with four and five nodes. Image by the Author." width="407" height="436" loading="lazy"><figcaption>The complete graphs with four and five nodes. Image by the Author.</figcaption></figure>
+<p>We can now take a brush and color the edges of graphs like these with exactly two colors. A theorem about the coloring of complete graphs goes as follows:</p>
+<blockquote>If we have</blockquote>
+<figure><img src="img/1-4XnycgbQ8WVaKGLbDYoNiA.webp" alt="Image by the Author." width="529" height="200" loading="lazy"><figcaption>Image by the Author.</figcaption></figure>
+<blockquote>then it is possible to color the edges of the <em>Kₙ with two colors so that it does not contain any monochromatic Kₖ</em> subgraph.</blockquote>
+<blockquote><strong>Subgraph:</strong> You can obtain a subgraph of a graph by just deleting nodes and the corresponding edges.</blockquote>
+<blockquote><strong>Not containing a monochromatic subgraph:</strong> A graph with colored edges does not contain a subgraph having all the same colors.</blockquote>
+<p>If we plug in the values <em>n</em>=5 and <em>k</em>=4, the conditions for the theorem to be applied are fulfilled, as the left side of the inequality is 5/32. Therefore, it should be possible to color the ten edges of the <em>K</em>₅ such that it does not contain a monochromatic <em>K</em>₄. We just don’t know how so far. But by just trying around, we can easily find this one:</p>
+<figure><img src="img/1--bl48TeFeeIYI3HcsV41iQ.webp" alt="Image by the Author." width="407" height="377" loading="lazy"><figcaption>Image by the Author.</figcaption></figure>
+<p>If you take any four nodes from the <em>K</em>₅ now, you can see that each subgraph that consists of these four nodes has edges of both colors.</p>
+<p><strong>Note:</strong> Using the same coloring as above, we can also see that the statement also holds for <em>n</em>=5 and <em>k</em>=3, although it is not covered by the theorem. Just try it out mentally, or draw it.</p>
+<p>So, how can you prove such a theorem? Finding an algorithm to construct an edge coloring with the desired property seems intimidating. But fear not! The proof with the probabilistic method is easy.</p>
+<p><strong>Proof: </strong>Consider the <em>Kₙ </em>and color each of its <strong>(<em>n</em> choose 2)</strong> edges randomly with the two colors. What is the probability that some arbitrary <em>Kₖ</em> subgraph is monochromatic? Well, all of its <strong>(<em>k</em> choose 2) </strong>need to have the same color, which happens with a probability of</p>
+<figure><img src="img/1-iGLenEWRFF2RVDvUmpU8zg.webp" alt="Image by the Author." width="982" height="267" loading="lazy"><figcaption>Image by the Author.</figcaption></figure>
+<p>Alright, how many <em>Kₖ</em> subgraphs are there inside of the <em>Kₙ</em>? The answer is simply <strong>(<em>n</em> choose <em>k</em>)</strong>. Let’s number them <em>Kₖ</em>¹, <em>Kₖ</em>²<em>, Kₖ</em>³<em>, …</em></p>
+<p>Then, according to the <a href="https://en.wikipedia.org/wiki/Boole%27s_inequality" rel="noopener">union bound</a>, we have</p>
+<figure><img src="img/1-XjqWux8ImqFW_dEqUfjRqQ.webp" alt="Image by the Author." width="2303" height="845" loading="lazy"><figcaption>Image by the Author.</figcaption></figure>
+<p>We know the last term from the theorem statement. It is strictly smaller than 1 by definition, which in turn implies for the counter probability</p>
+<figure><img src="img/1-29Sp23YP5__0ffGXFg1yMw.webp" alt="Image by the Author." width="1623" height="200" loading="lazy"><figcaption>Image by the Author.</figcaption></figure>
+<p>Thus, the probability that a random coloring induces only bichromatic complete subgraphs is larger than zero, so there must be at least one coloring with this property.</p>
+<p>Otherwise, if there is no such coloring, the probability would be zero. ∎</p>
+<p><em>Beautiful, isn’t it?</em> By introducing a simple distribution over the colors of the edges, we could prove something deterministic<em>.</em></p>
+<p>There are even more ways to utilize the probabilistic method, for example using the expectation. Let us work through one example where we will prove an inequality that — again — does not contain any probabilities.</p>
+<h3>The Crossing Number of Graphs</h3>
+<p>Let’s start with a small definition.</p>
+<blockquote>The <strong>crossing number</strong> cr(<em>G</em>) of a graph <em>G</em> is the lowest number of edge crossings of a plane drawing of <em>G.</em></blockquote>
+<p>Consider the <em>K</em>₄ as an example:</p>
+<figure><img src="img/1-vrq-_Qhj-jOXDE_XXpq63w.webp" alt="Image by the Author." width="327" height="418" loading="lazy"><figcaption>Image by the Author.</figcaption></figure>
+<p>In this drawing, there is one edge crossing right in the middle, which implies that cr(<em>K</em>₄)≤1. Why “≤”? Because there might be a better way to draw this graph. For example like this:</p>
+<figure><img src="img/1-vY8hEA2qvXcpNoK61VrbFA.webp" alt="Image by the Author." width="407" height="448" loading="lazy"><figcaption>Image by the Author.</figcaption></figure>
+<p>It’s the same graph, just with the nodes moved around in the plane. In this view, there are no edge crossings, hence cr(<em>K</em>₄)=0. We also call such a graph <a href="https://en.wikipedia.org/wiki/Planar_graph" rel="noopener">planar</a>.</p>
+<p>We have the following theorem:</p>
+<blockquote>Let <em>e</em> be the number of edges and <em>n</em> be the number of nodes of some graph <em>G </em>with e&gt;4n. Then</blockquote>
+<figure><img src="img/1-mwWpO7Zi7Sonu58G3f1lDA.webp" alt="Image by the Author." width="489" height="184" loading="lazy"><figcaption>Image by the Author.</figcaption></figure>
+<p>This is an impossibility statement: It does not matter how smart we rearrange the nodes in the plane, there is always a minimum number of crossings that we cannot undercut. We can prove this again using the probabilistic method.</p>
+<p><strong>Proof (paraphrasing the </strong><a href="https://en.wikipedia.org/wiki/Crossing_number_inequality#Proof" rel="noopener"><strong>proof on Wikipedia</strong></a><strong>):</strong> First, one can show that cr(<em>G</em>)&gt;<em>e</em>-3<em>n </em>using <a href="https://en.wikipedia.org/wiki/Planar_graph#Euler%27s_formula" rel="noopener">Euler’s formula</a>. <em>This is the non-probabilistic part of the proof.</em></p>
+<p>Now, select a random subgraph <em>H</em> of <em>G</em> the following way:</p>
+<ul><li>Choose some probability <em>p.</em></li><li>For each node in <em>G</em>, flip an independent 0–1 coin that shows 1 with probability <em>p</em>. In this case, choose the node for <em>H. </em>If the coin shows 0, the node does not belong to <em>H</em>.</li><li>For each edge in <em>G</em>, put it into <em>H</em> if both end nodes of the edge are in <em>H</em> as well.</li></ul>
+<figure><img src="img/1-KelhPnhz9bChgYK3-69xnQ.webp" alt="Image by the Author." width="2257" height="588" loading="lazy"><figcaption>Image by the Author.</figcaption></figure>
+<p>We will choose the value for <em>p</em> later. Let <em>nₕ</em> and <em>eₕ</em> and be the number of nodes and edges of <em>H</em>. Using Euler’s formula again, we receive cr(<em>H</em>)&gt;<em>eₕ</em>-3<em>nₕ. </em>Since<em> H </em>is a random object, cr(<em>H</em>), <em>eₕ </em>and<em> nₕ </em>are random variables as well. So, let’s compute their expectations!</p>
+<ol><li><em>E</em>(<em>nₕ</em>)=<em>pn </em>since each of the <em>n</em> nodes of <em>G</em> belongs to <em>H</em> with probability <em>p</em>.</li><li><em>E</em>(<em>eₕ</em>)=<em>p</em>²<em>e </em>since each of the <em>e</em> edges of <em>G</em> belongs to <em>H</em> whenever both end nodes of <em>e</em> belong to <em>H</em>. This happens with probability <em>p</em>².</li><li><em>E</em>(cr(<em>H</em>))=<em>p</em>⁴cr(<em>G</em>)<em> </em>since each of the cr(<em>G</em>) crossings of <em>G</em> belongs to <em>H</em> whenever all 4 endpoints of the crossing edges belong to <em>H</em>. This happens with probability <em>p</em>⁴.</li></ol>
+<p>Thus, applying the expectation to the inequality cr(<em>H</em>)&gt;<em>eₕ</em>-3<em>nₕ </em>we receive</p>
+<figure><img src="img/1-je9n5Gig8SfmbieHFtKn5w.webp" alt="Image by the Author." width="1484" height="184" loading="lazy"><figcaption>Image by the Author.</figcaption></figure>
+<p>which is what we wanted to show. Note that 0&lt;<em>p</em>&lt;1 since <em>e</em>&gt;4<em>n</em>, hence <em>p</em> is a proper probability. ∎</p>
+<h2>Conclusion</h2>
+<p>In this article, I introduced to you the probabilistic method for proving theorems. When using this method, you artificially introduce randomness to reach your goal, even if the theorem that you want to prove does not involve any probabilities. This makes it an extremely fancy and exciting way of proving things, in my opinion.</p>
+<p>We have seen the probabilistic method in action when proving two different theorems about graphs. Further examples of non-probabilistic theorems that can be proven with the probabilistic method can be found on the Wikipedia page <a href="https://en.wikipedia.org/wiki/List_of_probabilistic_proofs_of_non-probabilistic_theorems" rel="noopener">“List of probabilistic proofs of non-probabilistic theorems”</a>. Among them are theorems from analysis, algebra, topology, geometry, number theory, quantum theory, information theory, and as we have seen combinatorics.</p>
+<p>In some cases, this proof method can even be used to find the desired object of interest algorithmically. Take the first theorem from this article as an example: We can randomly color the edges and check if the <em>Kₙ</em> does not contain any monochromatic <em>Kₖ</em>. If the check is positive, we have our solution. Otherwise, randomly color the edges again, until this check is positive at some point. Since we find a suitable object with some probability <em>p</em>&gt;0 (that is what we showed), we need to run this experiment expected 1/<em>p</em> times until we have a solution.</p>
+<p>Whenever you sit in front of a problem now, the probabilistic method is a new tool that you could try out, besides induction, proof by contraposition, or contradiction. May it be helpful to you!</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/the-probabilistic-method-6e949f62ae09">Medium</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

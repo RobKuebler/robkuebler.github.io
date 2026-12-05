@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error-in-Variables Models: Deming Regression – Robert Kübler</title>
+  <meta name="description" content="Get to the correct conclusion when there are errors everywhere" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/error-in-variables-models-deming-regression-11ca93b6e138" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Error-in-Variables Models: Deming Regression" />
+  <meta property="og:description" content="Get to the correct conclusion when there are errors everywhere" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/error-in-variables-models-deming-regression/" />
+  <meta property="article:published_time" content="2021-06-22" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Error-in-Variables Models: Deming Regression</h1>
+      <p class="lead">Get to the correct conclusion when there are errors everywhere</p>
+      <p class="meta"><time datetime="2021-06-22">June 22, 2021</time> · 7 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Linear Regression</span><span class="tag tag--on-brand">Artificial Intelligence</span><span class="tag tag--on-brand">Errors In Variables</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-QTRfUsPnUP4_qrGz.webp" alt="Photo by Susan Q Yin on Unsplash" width="5184" height="3456" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@syinq?utm_source=medium&amp;utm_medium=referral" rel="noopener">Susan Q Yin</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>Introduction</h2>
+<p>Machine learning is often all about the following question:</p>
+<blockquote>Given a dataset (X, y), where X is a feature matrix and y is a target vector, find an f with f(X) ≈ y.</blockquote>
+<p>We usually do <strong>not</strong> enforce a strict equality à la <em>f</em>(<em>X</em>) = <em>y </em>because there are errors in the target values <em>y</em>. These errors arise from the fact that we usually cannot observe <em>everything</em> in the universe and put it into our feature matrix <em>X</em>. And even <em>if</em> we could, quantum mechanics tells us that there might still be randomness left in the system, making it possible for us to receive different outcomes given the same inputs.</p>
+<p>Long story short, labels are noisy, and we deal with this by introducing an error term <em>ɛ,</em> such as in <em>y </em>= <em>a*x + b + ɛ</em> in the case of linear regression. Nothing new so far. But answer me the following question:</p>
+<blockquote>Have you ever thought of errors in the feature variables X?</blockquote>
+<p>I certainly didn’t. So let me show you when this might be important.</p>
+<h2><strong>Motivation</strong></h2>
+<p>I’m a fan of classic, unremarkable examples. They don’t distract you and let you focus on new things, step by step. So, let’s use the following one: <strong>Predict the height of a person, given their weight!</strong> Never done this one before, right? 😉</p>
+<blockquote>Your goal is to find the relationship between weight and height. If a person is 1 kg heavier than another person, what can you say about their heights? You want to use a linear model, so basically the task is to compute the slope of the line.</blockquote>
+<p><strong>The story:</strong> You invited 500 people to your innovative study and took their weights and heights.</p>
+<p><strong>The twist:</strong> After the experiment is over, you noticed that your scale is quite inaccurate — after repeatedly weighing yourself, you got a lot of numbers that are all over the place, although their mean is at least around your real weight. And this is the same for the other 500 weights, too<em>. Oops</em>. How to deal with this situation? Re-running the whole experiment is definitely <strong>not</strong> an option.</p>
+<figure><img src="img/0-UnEafdJpnA5PpW-G.webp" alt="Photo by Theme Inn on Unsplash" width="5304" height="3613" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@themeinn?utm_source=medium&amp;utm_medium=referral" rel="noopener">Theme Inn</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h3>The data</h3>
+<p>We start by generating some data that you could have obtained running the experiment: First, we generate the real weights <em>x_true </em>and derive heights <em>y</em> from them. Then, we add some noise to the weights <em>x_true</em> and call the result <em>x</em>.</p>
+<blockquote>Note: I use x instead of X, because we only have a single feature here.</blockquote>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+np.random.seed(<span class="hljs-number">0</span>)
+
+n = <span class="hljs-number">500</span>
+x_true = <span class="hljs-number">10</span>*np.random.randn(n) + <span class="hljs-number">70</span> <span class="hljs-comment"># the true, unobserved weights</span>
+y = x_true + <span class="hljs-number">100</span> + <span class="hljs-number">5</span>*np.random.randn(n) <span class="hljs-comment"># the observed heights</span>
+x = x_true + <span class="hljs-number">10</span>*np.random.randn(n) <span class="hljs-comment"># the noisy, observed weights</span></code></pre></div>
+<p>In real life, we are only given <em>x</em> and <em>y</em> to work with, so this is what we see:</p>
+<figure><img src="img/1-Bd80AlUMnhxKqaiV47rwyw.webp" alt="Image by the author." width="1068" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>If we would not know about the broken scale — or simply don’t care — we could apply a linear regression model to the noisy <em>x</em> and <em>y</em>, for example like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LinearRegression
+
+lr = LinearRegression()
+lr.fit(x.reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>), y)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;height = <span class="hljs-subst">{lr.coef_[<span class="hljs-number">0</span>]:<span class="hljs-number">.2</span>f}</span>*weight + <span class="hljs-subst">{lr.intercept_:<span class="hljs-number">.2</span>f}</span>&#x27;</span>)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># height = 0.50*weight + 134.09</span></code></pre></div>
+<p>Well, it looks like a reasonable result: the higher the weight, the higher the height. Sanity check passed. However, look back at how we generated the height values:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>y = x_true + <span class="hljs-number">100</span> + <span class="hljs-number">5</span>*np.random.randn(n)</code></pre></div>
+<p>The real coefficient is actually 1, the intercept is 100, which is a far cry from the coefficient 0.5 and intercept 134 we got from running linear regression. If this is a problem depends on you, though.</p>
+<p>If you continue using your broken scale and you just want to predict, the current model <strong>height = 0.50*weight + 134.09</strong> is the way to go since it's perfectly adapted to this setting. You just trained it that way.</p>
+<p>On the other hand, if you want to learn the true relationship between height and <strong>true</strong> weight, you have to be smarter than that. The problem is that your slope is too small, which is also known as <a href="https://en.wikipedia.org/wiki/Regression_dilution" rel="noopener">regression dilution or regression attenuation</a>. We will now see how to solve this problem.</p>
+<h2>Repairing the Scale with Deming Regression</h2>
+<p>There are several ways to retrieve the correct coefficients even with dirty data. One of the simplest ones is the so-called <a href="https://en.wikipedia.org/wiki/Deming_regression" rel="noopener">Deming regression</a>, a variant of ordinary least squares to account for the error.</p>
+<p>Deming regression is named after <a href="https://en.wikipedia.org/wiki/W._Edwards_Deming" rel="noopener">Dr. William Edwards Deming</a> who, by the way, didn’t even invent this method, but made it popular. Credits also go to the inventors <strong>R. J. Adcock</strong> and <strong>C. H. Kummell</strong>.</p>
+<h3>Computing the line</h3>
+<p>Before we start, let us go quickly over some notations. You have probably seen these things already, but let’s get everybody on the same page here. We assume that <em>x=(x₁, x₂, x₃, …, xₙ) </em>and<em> y=(y₁, y₂, y₃, …, yₙ) </em>is our dataset. Then, we define the following:</p>
+<figure><img src="img/1-iSvTYn-XKlahd9c-Rya_uQ.webp" alt="Image by the author." width="1250" height="1335" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Before we come to the Deming regression formula, let me stress that with these notations we can also recover our ordinary least squares estimator coefficient again via</p>
+<figure><img src="img/1-OMfRM3A_oCGenFO_74c1OQ.webp" alt="Image by the author." width="847" height="163" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>which in Python translates to</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>s_xy = ((x - x.mean()) * (y - y.mean())).<span class="hljs-built_in">sum</span>() 
+s_xx = ((x - x.mean())**<span class="hljs-number">2</span>).<span class="hljs-built_in">sum</span>()
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;slope = <span class="hljs-subst">{s_xy / s_xx:<span class="hljs-number">.2</span>f}</span>&#x27;</span>)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># slope = 0.50</span></code></pre></div>
+<p>You can also calculate the intercept from this, which I omit here. We know already from sklearn that it is <strong>134.09.</strong></p>
+<p>Now, let’s do Deming, Adcock, and Kummell some justice and present the adjusted slope and intercept:</p>
+<figure><img src="img/1-IFhudDBilFto5wvmt3V9aw.webp" alt="Image by the author." width="2204" height="371" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Alright, looks slightly more complicated, but still manageable. But what is this <em>δ </em>in the formula? Sadly, this is the <strong>main disadvantage</strong> of this approach. It’s nothing that we can compute, we just have to <em>know</em> or guess it.</p>
+<p><em>δ </em>is the ratio between the variance of the errors in <em>y</em> divided by the variance of the errors in <em>x</em>. I mean the following: the regression formula<em> y </em>= <em>a*x + b + ɛ</em>, contains a normally distributed random variable <em>ɛ</em>, so we assume. It has some variance <em>σᵧ. </em>This is what I mean with<em> “</em>variance of the errors in <em>y”.</em></p>
+<p>We further assume that our observed weights <em>x</em> are also obtained by adding Gaussian noise to the real weights <em>x_true, </em>which also has some variance, the <em>“</em>variance of the errors in <em>x”.</em></p>
+<p>In our example, we are given everything. Let me paste the formulas that we used to create the dataset:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>x_true = <span class="hljs-number">10</span>*np.random.randn(n) + <span class="hljs-number">70</span>
+
+y = x_true + <span class="hljs-number">100</span> + <span class="hljs-number">5</span>*np.random.randn(n)
+x = x_true + <span class="hljs-number">10</span>*np.random.randn(n)</code></pre></div>
+<p>Here, we can see that the variance of the errors in <em>y </em>is exactly<em> </em>5² = 25. The variance of the errors in <em>x </em>is 10² = 100, thus <em>δ </em>= 25/100 = <strong>1/4</strong><em>. </em>Plugging everything in gives us</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>x_mean = x.mean()
+y_mean = y.mean()
+
+s_xy = ((x - x.mean()) * (y - y.mean())).<span class="hljs-built_in">sum</span>() 
+s_xx = ((x - x.mean())**<span class="hljs-number">2</span>).<span class="hljs-built_in">sum</span>()
+s_yy = ((y - y.mean())**<span class="hljs-number">2</span>).<span class="hljs-built_in">sum</span>()
+
+delta = <span class="hljs-number">1</span>/<span class="hljs-number">4</span>
+
+deming_slope = (s_yy - delta*s_xx + np.sqrt((s_yy - delta*s_xx)**<span class="hljs-number">2</span> + <span class="hljs-number">4</span>*delta*s_xy**<span class="hljs-number">2</span>)) / (<span class="hljs-number">2</span>*s_xy)
+deming_intercept = y_mean - x_mean*deming_slope
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;Deming slope = <span class="hljs-subst">{deming_slope:<span class="hljs-number">.2</span>f}</span>&#x27;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;Deming intercept = <span class="hljs-subst">{deming_intercept:<span class="hljs-number">.2</span>f}</span>&#x27;</span>)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># Deming slope = 1.03</span>
+<span class="hljs-comment"># Deming intercept = 97.01</span></code></pre></div>
+<p>This is close enough to the true values 1 and 100! Sure, it’s not 100% accurate, but that is the usual deal with maximum likelihood estimates. We can visualize the results:</p>
+<figure><img src="img/1-B07B5Wm-pVw52UmboyAgOw.webp" alt="Image by the author." width="1068" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We can again see that the regression line trained on the noisy data is too flat — the so-called regression dilution.</p>
+<h3>Observations</h3>
+<p>I said earlier that Deming regression is a <em>variant</em> of simple linear regression with one variable. To be more precise, it is even a <strong>generalization </strong>of linear regression. What I mean is the following:</p>
+<blockquote>If there are <strong>no errors</strong> in the features <em>x</em>, Deming regression and simple linear regression yield the same result.</blockquote>
+<p>For me, this is rather intuitive, but looking at the formulas, it’s difficult to see. I will not prove it here, but I try to make you believe.</p>
+<p>If <em>x</em> has no errors, the variance of the errors in <em>x</em> is <strong>zero</strong>, implying that there is actually no <em>δ</em> that we could compute, as we would divide by zero. But let us naively say that <em>δ </em>is <strong>infinity</strong> in this case because for <em>s</em>&gt;0 we have</p>
+<figure><img src="img/1-StBd11fw2kEFCL0A_jQRrQ.webp" alt="Image by the author." width="444" height="151" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>or for the non-mathematicians:</p>
+<blockquote>A positive number divided by an extremely tiny positive number is a giant number.</blockquote>
+<p>Since we can’t plug in infinity directly, we use a poor man’s trick and <em>simulate</em> it by setting <em>δ </em>to a huge number.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>x_mean = x.mean()
+y_mean = y.mean()
+
+s_xy = ((x - x.mean()) * (y - y.mean())).<span class="hljs-built_in">sum</span>() 
+s_xx = ((x - x.mean())**<span class="hljs-number">2</span>).<span class="hljs-built_in">sum</span>()
+s_yy = ((y - y.mean())**<span class="hljs-number">2</span>).<span class="hljs-built_in">sum</span>()
+
+delta = <span class="hljs-number">99999</span>
+
+deming_slope = (s_yy - delta*s_xx + np.sqrt((s_yy - delta*s_xx)**<span class="hljs-number">2</span> + <span class="hljs-number">4</span>*delta*s_xy**<span class="hljs-number">2</span>)) / (<span class="hljs-number">2</span>*s_xy)
+deming_intercept = y_mean - x_mean*deming_slope
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;Deming slope = <span class="hljs-subst">{deming_slope:<span class="hljs-number">.2</span>f}</span>&#x27;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&#x27;Deming intercept = <span class="hljs-subst">{deming_intercept:<span class="hljs-number">.2</span>f}</span>&#x27;</span>)
+
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># Deming slope = 0.50</span>
+<span class="hljs-comment"># Deming intercept = 134.09</span></code></pre></div>
+<p>This is exactly our simple linear regression result, nice! <em>Careful:</em> <strong>This is not a proof</strong>, yet it gives a nice feeling for it.</p>
+<p><strong>And think about the other extreme:</strong> What happens if the errors in the features are extremely large, let’s say <em>infinity</em>? Well, then <em>δ </em>becomes zero<em> </em>and the whole Deming slope term becomes just zero as well, which is easy to calculate (do it!). The intercept is then the mean of the labels <em>y</em>. Basically, the model is only a flat line then.</p>
+<p>This also makes sense intuitively since the features are essentially useless in this case, so it’s good to ignore them and act like there are no features at all. And the best model without features that minimizes the sum of squares error is just the constant mean prediction.</p>
+<h2>Conclusion</h2>
+<p>In this article, we introduced the problem of errors in the features <em>X</em> and how they can influence the true relationships between variables. Simple linear regression yields a slope that is usually substantially lower than the truth, called regression dilution.</p>
+<p>However, smart people invented another kind of regression to adjust for these errors: Deming regression. It makes it possible to still come to the correct conclusion without re-running the experiment another time, which can save time, money, and nerves.</p>
+<p>Deming regression is great, but it is tricky to guess the correct values for <em>δ</em>, which is a major drawback because the result of the regression relies heavily on <em>δ</em>. Still, it’s nice that you can even make a statement in the case of features with errors.</p>
+<p>A natural question to ask now is the following: <strong>What happens if we have more than one feature? </strong>Mathematicians got us covered, there is the <a href="https://en.wikipedia.org/wiki/Total_least_squares" rel="noopener">total least squares</a> method which is a direct generalization of Deming regression to more than one variable. And there are many more models, as you can see <a href="https://en.wikipedia.org/wiki/Errors-in-variables_models" rel="noopener">here</a>.</p>
+<p>Now you know that it makes sense to also pay attention to errors in <strong>all</strong> of your measurements and act accordingly to weaken their effects as well as possible.</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/error-in-variables-models-deming-regression-11ca93b6e138">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

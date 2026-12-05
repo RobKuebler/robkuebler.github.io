@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where Machine Learning meets Cryptography – Robert Kübler</title>
+  <meta name="description" content="Solving the cryptographically-relevant Learning Parity with Noise Problem via machine learning" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/where-machine-learning-meets-cryptography-b4a23ef54c9e" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Where Machine Learning meets Cryptography" />
+  <meta property="og:description" content="Solving the cryptographically-relevant Learning Parity with Noise Problem via machine learning" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/where-machine-learning-meets-cryptography/" />
+  <meta property="article:published_time" content="2020-01-09" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Where Machine Learning meets Cryptography</h1>
+      <p class="lead">Solving the cryptographically-relevant Learning Parity with Noise Problem via machine learning</p>
+      <p class="meta"><time datetime="2020-01-09">January 9, 2020</time> · 10 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Security</span><span class="tag tag--on-brand">Cryptography</span><span class="tag tag--on-brand">Machine Learning</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/1-1Q2b0mp1hAFRAfBgPXg-oA.webp" alt="" width="1566" height="843" loading="lazy"></figure>
+<p>When reading this, chances are that you know one or another thing about machine learning already. You know that machine learning algorithms typically take in a bunch of <em>samples, </em>each containing a fixed amount of <em>features, </em>and output a <em>prediction</em> in the end.</p>
+<p>What you maybe have heard about (but did not dig deeper into) is the field of <em>cryptography</em>. It is this mysterious subject where it’s all security, passwords, and hiding things. Maybe you have even heard about <em>AES</em> or <em>RSA</em>, which are algorithms to <em>encrypt </em>data<em>.</em></p>
+<p>But don’t worry, even if you have never dealt with cryptography before, you will be able to follow along since I will explain everything on an introductory level.</p>
+<p>In this article, I want to bring both fields together. I will present to you an easy-to-understand, yet hard-to-solve problem used to build cryptographic algorithms — the so-called <strong>Learning Parity with Noise</strong> problem, <strong>LPN</strong> for short. The “L” in LPN should ring your machine learning alarm bells already because this problem can be seen as a routine machine learning problem!</p>
+<p>But first, let us see where the LPN problem naturally arises in a cryptographic setting and how to define it. We will solve the LPN problem by using machine learning afterward.</p>
+<h2>Motivation</h2>
+<p>Imagine that you own a hotel and you want to manage access to the guests’ rooms, i.e. each guest should only be able to enter their own room. That makes sense, right?</p>
+<figure><img src="img/0-SoUEy9zk-c09CQ1W.webp" alt="Your hotel. Photo by Eiji K on Unsplash ." width="2880" height="2160" loading="lazy"><figcaption>Your hotel. Photo by <a href="https://unsplash.com/@abovedaworld?utm_source=medium&amp;utm_medium=referral" rel="noopener">Eiji K</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a>.</figcaption></figure>
+<p>Now, traditionally you could use normal, physical keys. The disadvantage is that people sometimes lose their keys, which means a lot of costs for your business since you have to replace the lock from the affected doors.</p>
+<p>So you decide on deploying smart cards, in particular cards with RFID (radio-frequency identification)<strong> </strong>chips, and also the corresponding locks. Since you have to provide for a lot of doors and you want to save money, you choose <strong>very weak RFID chips</strong>, i.e. chips with diminishing computational power, maybe even without their own source of electricity.</p>
+<figure><img src="img/1-nZUcQN8mrHJAMa6Y_IyC-Q.webp" alt="Photo by Susanne Plank on Pixabay ." width="1920" height="1280" loading="lazy"><figcaption>Photo by <a href="https://pixabay.com/de/users/u_h0yvbj97-12931169/?utm_source=link-attribution&amp;amp;utm_medium=referral&amp;amp;utm_campaign=image&amp;amp;utm_content=4312260" rel="noopener">Susanne Plank</a> on <a href="https://pixabay.com/de/?utm_source=link-attribution&amp;amp;utm_medium=referral&amp;amp;utm_campaign=image&amp;amp;utm_content=4312260" rel="noopener">Pixabay</a>.</figcaption></figure>
+<p>The way your system should work is the following: Every lock and every card has a <strong>secret key</strong> stored, a binary vector such as <em>s=</em>(1,0,1,0), <em>just much longer in practice</em>. If you hold your card next to a lock, the lock works as a <strong>reader</strong>, scanning the card’s secret key. The chip is called a <strong>tag</strong> in this context.</p>
+<blockquote>The clue: If the secret keys of the card and the door match, the door opens.</blockquote>
+<p>Perfect! But how to do it? Well, an easy way is to hold your card next to the lock and the lock tells the chip on the card to send its secret key to the lock. Then the lock checks if both secret keys are equal and open the door, if yes.</p>
+<figure><img src="img/1-CSjtPGmfHH-MQ-W3AoTszA.webp" alt="" width="593" height="314" loading="lazy"></figure>
+<p>This makes sense, because if you do not have the correct card, i.e. the secret key on your chip is different from the secret key in the door lock, the door will not open.</p>
+<h3>The Problem</h3>
+<p>The trouble with this solution begins when a guest wants to enter their room: A bad guy, usually called an <em>attacker</em> in cryptography, could sit in the hallway, apparently just typing innocently on their notebook. What the attacker actually does is <a href="https://en.wikipedia.org/wiki/Sniffing_attack" rel="noopener"><em>sniff</em></a><em> the RFID traffic, </em>i.e. reading the communication between the lock and the guest’s chip. If the chip sends the secret key directly, the attacker will see it, store it, forge a card containing this key, and then will be able to enter the room.</p>
+<figure><img src="img/0-GevR3azbt8CufTuA.webp" alt="A prototypical hacker at work, this time without a ski mask. Photo by Nahel Abdul Hadi on Unsplash ." width="4581" height="3665" loading="lazy"><figcaption>A prototypical hacker at work, this time without a ski mask. Photo by <a href="https://unsplash.com/@nahelabdlhadi?utm_source=medium&amp;utm_medium=referral" rel="noopener">Nahel Abdul Hadi</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a>.</figcaption></figure>
+<p>So, this is a bad idea. It only works if there are no bad people in the world (highly unlikely). Instead, we have to arm ourselves and improve security for our guests. The idea is the following:</p>
+<blockquote>The chip somehow has to prove to the lock that it possesses the correct secret key without revealing it.</blockquote>
+<p>I hear you scream: <strong><em>That’s what encryption is for!</em></strong> And you are right. The attacker would only see garbage in the sniffing tool and wouldn’t be able to reconstruct the key. But sadly, the RFID chip is much too weak for encrypting anything because you wanted to save money, remember? <em>Sadly, this is also true for bigger companies in the real world.</em> The chip has nearly no computational power and also only barely enough storage for its secret key. So we need another, more lightweight solution.</p>
+<p>One way to do that is to use a cryptographic protocol like the <strong>HB Protocol</strong> by <strong>Hopper</strong> and <strong>Blum</strong> [1]. This protocol makes it difficult for this attacker to extract the key.</p>
+<figure><img src="img/0-IgFqYPoKaKHOUbZM.jpg" alt="Photo by Goh Rhy Yan on Unsplash" width="5679" height="3786" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@gohrhyyan?utm_source=medium&amp;utm_medium=referral" rel="noopener">Goh Rhy Yan</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<p><strong><em>The vanilla HB Protocol that I am going to introduce has other vulnerabilities and should not be used in practice. I just use it because it is easy to explain. For real-world security, more secure extensions of this protocol or other secure protocols should be used.</em></strong></p>
+<h3>HB Protocol</h3>
+<p>So, you have a <strong>reader <em>R</em></strong> (the lock) and a <strong>tag <em>T</em></strong> (your chip). <em>T</em> now wants to prove to <em>R</em> that it possesses the same secret key <strong>without revealing it. </strong>This is done by <em>R</em> repeatedly challenging <em>T</em> with questions only a tag with the correct secret key can answer. So far, we have seen that the single question “What is your secret key?” is insecure since this reveals too much information already. Instead, in the HB Protocol <em>T</em> is asked to only reveal small portions of the secret one tiny bit at a time, until <em>R</em> can be sure that <em>T</em> has the correct secret key.</p>
+<p>Imagine that the secret keys of <em>R</em> and <em>T</em> are in fact both the same <em>s</em>=(1,0,1,0). Now <em>R</em> sends a random binary vector <em>a </em>(e.g. <em>a </em>= (1, 0, 1, 1)) to <em>T</em> and expects <em>T</em> to respond back to it with the scalar product <em>b</em>=<em>&lt;a, s&gt;,</em> which is</p>
+<figure><img src="img/1-P357qGHJJB3t2tBjxfgaww.webp" alt="" width="1105" height="43" loading="lazy"></figure>
+<p>in this example. We call this <em>a</em> a <em>challenge</em>. Remember, we deal with bit arithmetic here, so the “+” is, in fact, an XOR. The multiplication is the same as in the real numbers. Or for mathematicians: we calculate in the field GF(2) or 𝔽₂, the field with 2 elements.</p>
+<figure><img src="img/1-eSpUgGFX-hejqsJggJmhHg.webp" alt="XOR is like the normal addition for integers, just that 1+1=0." width="286" height="156" loading="lazy"><figcaption>XOR is like the normal addition for integers, just that 1+1=0.</figcaption></figure>
+<p><em>R</em> can compute the scalar product itself (it knows <em>a</em> and <em>s</em>) and checks <em>T</em>’s answer. If <em>T</em>’s answer is the same, <em>R</em> can be a bit more confident that <em>T</em> indeed has the same secret key. To increase confidence, this game is repeated several times.</p>
+<figure><img src="img/1-hE_lhqPmOBFVb2XGJOl5AQ.webp" alt="" width="656" height="152" loading="lazy"></figure>
+<p>For example, if <em>T </em>does not have the correct key, it would be very unlikely to succeed after a sufficient number of rounds, since a single response would be only correct with a probability of 0.5. Hence, after 10 rounds, for example, the chance of successful authentication is just 1/1024, <strong>less than 0,1%</strong>.</p>
+<p>This sounds much better, right? <em>T</em> is not revealing its secret in one go now, instead, it gives some information to <em>R</em> by answering the challenges. <strong>But sadly, this is also completely insecure. </strong>An attacker could still write down the complete communication between <em>R</em> and <em>T </em>and then easily solve a system of linear equations to recover <em>s</em>. This is done in the following way: Imagine the attacker has written down the following for challenge/response pairs:</p>
+<figure><img src="img/1-O-Ztd8Yatm186yQmjPoNlA.webp" alt="" width="408" height="230" loading="lazy"></figure>
+<p>The attacker also knows that</p>
+<figure><img src="img/1-HzCMrOn-pCIOOcINlzXu1g.webp" alt="" width="1357" height="256" loading="lazy"></figure>
+<p>where <em>A</em> is the matrix containing the <em>aᵢ</em>’s as rows and <em>b</em> the <em>bᵢ</em>’s. In our case:</p>
+<figure><img src="img/1-qeAgSRQ9yRg22G3ZiYRKmw.webp" alt="The system of linear equations the attacker has to solve." width="432" height="199" loading="lazy"><figcaption>The system of linear equations the attacker has to solve.</figcaption></figure>
+<p>So solving this system for <em>s</em> yields the secret. This can also easily be done via <a href="https://en.wikipedia.org/wiki/Gaussian_elimination" rel="noopener">Gaussian Elimination</a> if <em>s</em> is much larger, i.e. 1024 bits long. The solution is <em>s </em>= (1, 0, 1, 0) by the way. 😎</p>
+<h2>The Learning Parity with Noise Problem</h2>
+<p>There is one very small but <strong>extremely important tweak</strong> to make this secure against our attacker: <em>T</em> just adds some random <a href="https://en.wikipedia.org/wiki/Bernoulli_distribution" rel="noopener">Bernoulli</a> noise to its responses. Instead of sending <em>&lt;a,s&gt; </em>back to<em> R, </em>it flips a coin <em>e</em> which is 1 with probability <em>p</em> and 0 otherwise, and sends back <em>&lt;a,s&gt;+e </em>to the reader<em>. </em>In other words, with probability 1-<em>p </em>the tag sends <em>&lt;a,s&gt; </em>back to<em> R </em>and with probability<em> p</em> it flips the response bit from 0 to 1 or from 1 to 0<em>. </em>We assume that <em>p&lt;</em>0.5.</p>
+<p>This does <strong>not</strong> prevent the attacker from sniffing the communication between <em>R</em> and <em>T </em>and taking notes<em>, </em>of course, but they have to solve the following problem now:</p>
+<figure><img src="img/1-1Zsg0Zf0WBIIcLU4-134Gw.webp" alt="" width="123" height="29" loading="lazy"></figure>
+<p><strong>This notation indicates that each equation of the equation system is only correct with probability 1-<em>p</em>. More formally, you can write it as <em>As+e=b, </em>where <em>e </em>is the noise vector with each component (independently) being 1 with probability <em>p </em>and 0 with probability 1-<em>p.</em></strong></p>
+<blockquote>Thus, the attacker has to solve a noisy system of equations over GF(2). For a constant error rate p, this problem — the Learning Parity with Noise (LPN) Problem — is conjectured to be infeasible to solve for large enough length of the secret key. This is also true, if the attacker can get arbitrarily many equations.</blockquote>
+<p>Even with these errors added, <em>R</em> can do its job of determining whether <em>T</em> knows <em>s</em> or not. If <em>T</em> has the correct <em>s, </em>a fraction of about 1-<em>p </em>responses will be correct<em>. </em>That means if <em>p </em>= 0.25 the HB Protocol runs for 1000 iterations, <em>T</em> should give <strong>around 750 correct responses</strong>.</p>
+<p>If <em>T</em> does not have the correct <em>s</em>, it will give a fraction of around 0.5 correct answers, i.e. <strong>500 out of 1000</strong> rounds protocol run. This allows <em>R</em> to decide whether <em>T</em> has the correct secret or not and this protocol still makes sense for our use case.</p>
+<h3>Solving LPN via Machine Learning</h3>
+<p>Let’s get to the fun part now. We have established that solving the LPN problem means, given a random binary matrix <em>A</em> and a binary vector <em>b=As+e</em>, recovering <em>s.</em></p>
+<p><strong>The important observation:</strong> We can treat each row <em>aᵢ </em>of matrix <em>A</em> now as a sample and the corresponding value <em>bᵢ=&lt;aᵢ, s&gt;+eᵢ </em>in the vector <em>b</em> as the label.</p>
+<figure><img src="img/1-JUy-S7FWiRM8eZ0YblSWQA.webp" alt="Using an example with a secret length of 4 and six captured communications, we can see that each row of matrix A consists of four features and the entry in b is the corresponding label. Our dataset has a size of six." width="741" height="432" loading="lazy"><figcaption>Using an example with a secret length of 4 and six captured communications, we can see that each row of matrix A consists of four features and the entry in b is the corresponding label. Our dataset has a size of six.</figcaption></figure>
+<p>As found in normal datasets used in machine learning, a label <em>bᵢ </em>actually resembles the scalar product of the feature vector <em>aᵢ </em>and a fixed secret vector <em>s (some ground truth), </em>but with an error term added. But how can we get the secret <em>s </em>when we throw a machine learning algorithm for predicting the labels on it<em>?</em></p>
+<p>Well, if we could learn the problem <em>reasonably well, </em>we could generate good predictions for the labels (the scalar products; the ground truth) for each feature vector <em>aᵢ </em>we like. If we throw in the vector <em>a</em>=(1,0,0,0), we would then receive a good guess for</p>
+<figure><img src="img/1-96E3CBoKyfCkfffi_PCxlg.webp" alt="" width="964" height="43" loading="lazy"></figure>
+<p><strong>the first bit of<em> s</em></strong>! Do the same with the vectors (0, 1, 0, 0), (0, 0, 1, 0) and <br/>(0, 0, 0, 1) and we have all the bits of the secret key.</p>
+<p>Thus, we can solve the LPN problem using machine learning.</p>
+<h3>Remarks</h3>
+<p>The LPN Problem is a very versatile problem that you can also use to build <em>encryption, identity-based encryption, user authentication, oblivious transfer, message authentication codes</em>, and probably more constructions. Also, unlike the factorization problem, the LPN problem cannot easily be solved using quantum computers. Paired together with its light-weightiness it is a good candidate for building post-quantum secure algorithms. So, no worries, if RSA, which is kind of based on factoring large numbers, dies in the presence of quantum computers. ;)</p>
+<p>For more information and a better, mathematical definition of the LPN problem, please refer to my dissertation [2].</p>
+<h2>Experiments</h2>
+<p>Let us first define an <em>LPN oracle, </em>i.e.<em> </em>a class that we can feed with a secret key and an error level<em> p </em>upon instantiation, which gives us as many samples as we want.</p>
+<p>This can easily be done using the following code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">LPNOracle</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self, secret, error_rate</span>):
+        self.secret = secret
+        self.dimension = <span class="hljs-built_in">len</span>(secret)
+        self.error_rate = error_rate
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title">sample</span>(<span class="hljs-params">self, n_amount</span>):
+        <span class="hljs-comment"># Create random matrix.</span>
+        A = np.random.randint(<span class="hljs-number">0</span>, <span class="hljs-number">2</span>, size=(n_amount, self.dimension))
+        <span class="hljs-comment"># Add Bernoulli errors.</span>
+        e = np.random.binomial(<span class="hljs-number">1</span>, self.error_rate, n_amount)
+        <span class="hljs-comment"># Compute the labels.</span>
+        b = np.mod(A @ self.secret + e, <span class="hljs-number">2</span>)
+        <span class="hljs-keyword">return</span> A, b</code></pre></div>
+<p>We can now instantiate this an oracle with a random secret of length 16 and <em>p </em>= 0.125.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>p = <span class="hljs-number">0.125</span>
+dim = <span class="hljs-number">16</span>
+s = np.random.randint(<span class="hljs-number">0</span>, <span class="hljs-number">2</span>, dim)
+lpn = LPNOracle(s, p)</code></pre></div>
+<p>We can now sample from the <code>lpn</code> :</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>lpn.sample(<span class="hljs-number">3</span>)
+
+<span class="hljs-comment"># My output:</span>
+<span class="hljs-comment"># (array([[1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1],</span>
+<span class="hljs-comment">#        [1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0],</span>
+<span class="hljs-comment">#        [1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0]]),</span>
+<span class="hljs-comment"># array([1, 1, 1], dtype=int32))</span></code></pre></div>
+<p>Here we have sampled 3 data points. Now, let us try to find <em>s </em>using a decision tree. Of course, you can also try logistic regression, Bernoulli Naive Bayes, and any other classifier of your choice.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.tree <span class="hljs-keyword">import</span> DecisionTreeClassifier
+
+dt = DecisionTreeClassifier()
+
+<span class="hljs-comment"># Get 100000 samples.</span>
+A, b = lpn.sample(<span class="hljs-number">100000</span>)
+
+<span class="hljs-comment"># Fit the tree.</span>
+dt.fit(A, b)
+
+<span class="hljs-comment"># Predict all canonical unit vectors (1, 0, 0, ..., 0), (0, 1, 0 ,0, ..., 0), ..., (0, 0, ..., 0, 1).</span>
+s_candidate = dt.predict(np.eye(dim))
+
+<span class="hljs-comment"># Check if the candidate solution is correct.</span>
+<span class="hljs-keyword">if</span> np.mod(A @ s_candidate + b, <span class="hljs-number">2</span>).<span class="hljs-built_in">sum</span>() &lt; <span class="hljs-number">14000</span>:
+    <span class="hljs-built_in">print</span>(s_candidate, s)
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&#x27;Wrong candidate. Try again!&#x27;</span>)</code></pre></div>
+<p>The learning algorithm might fail to capture the ground truth and learn another function. In this case, the so-called <em>Hamming weight </em>of the vector is quite high (around 50000 for our vector of length 100000)<em>. </em>This corresponds to the case where the tag <em>T</em> has the wrong key and can answer about half of the challenges correctly. If <em>s</em>_candidate = <em>s,</em> the Hamming weight will be around 0.125 * 100000 = 12500.</p>
+<p>Having a threshold of 14000 in this example is a good tradeoff between recognizing the correct secret and not outputting a wrong candidate as the solution. You can find how to get this bound in [2, page 23].</p>
+<h2>Conclusion</h2>
+<p>We have defined the LPN problem and seen how it arises when trying to break the cryptographic HB Protocol. Then we solved a small instance using a simple decision tree.</p>
+<p><strong>But the journey just starts here:</strong> We can use other/better algorithms (deep learning, anyone?) or clever tricks to</p>
+<ul><li>get higher success rates,</li><li>using fewer samples and</li><li>being able to solve problems with higher dimensions.</li></ul>
+<p>For a list and explanations of non-machine learning algorithms to solve LPN, check out my dissertation [2]. Also, if you want fame, try to solve an instance with a secret length of 512 and p=0.125, for example. This LPN instance is currently unbroken and used for some real-world cryptosystems. Good luck! ;)</p>
+<h2>References</h2>
+<p>[1] N. Hopper and M. Blum, <a href="https://link.springer.com/chapter/10.1007/3-540-45682-1_4" rel="noopener">Secure human identification protocols</a> (2001), International conference on the theory and application of cryptology and information security, Springer</p>
+<p>[2] R. Kübler, <a href="https://hss-opus.ub.ruhr-uni-bochum.de/opus4/frontdoor/deliver/index/docId/5940/file/diss.pdf" rel="noopener">Time-Memory Trade-Offs for the Learning Parity with Noise Problem</a> (2018), Dissertation (Ruhr University Bochum)</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+<p><strong>As the last point, if you</strong></p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/where-machine-learning-meets-cryptography-b4a23ef54c9e">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

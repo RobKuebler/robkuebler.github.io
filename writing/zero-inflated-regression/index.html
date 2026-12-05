@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Inflated Regression – Robert Kübler</title>
+  <meta name="description" content="Teach your regressor how to output zero" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/zero-inflated-regression-c7dfc656d8af" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Zero-Inflated Regression" />
+  <meta property="og:description" content="Teach your regressor how to output zero" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/zero-inflated-regression/" />
+  <meta property="article:published_time" content="2021-04-14" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Zero-Inflated Regression</h1>
+      <p class="lead">Teach your regressor how to output zero</p>
+      <p class="meta"><time datetime="2021-04-14">April 14, 2021</time> · 5 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Regression</span><span class="tag tag--on-brand">Artificial Intelligence</span><span class="tag tag--on-brand">Machine Learning</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/0-pkBGe55hpTuv-app.webp" alt="Photo by Michael Dziedzic on Unsplash" width="4005" height="3147" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@lazycreekimages?utm_source=medium&amp;utm_medium=referral" rel="noopener">Michael Dziedzic</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
+<h2>Zero-Inflated Data</h2>
+<p>When working on regression problems, you often have target values that are continuously and evenly distributed in some range. Let me illustrate what I mean by this. Consider the following dataset 2-dimensional dataset:</p>
+<figure><img src="img/1-WUKaMzQXAiuzGa_a6cXV8Q.webp" alt="Image by the author." width="1080" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In this case, the target values are all scattered in the range from about -300 to 400. Applying linear regression, we end up with the following model:</p>
+<figure><img src="img/1-hvoIWdseDknrJaDp625XLg.webp" alt="Image by the author." width="1080" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Nothing new, nothing fancy.</p>
+<p>However, some datasets have an <strong>unusually high amount of zero</strong> targets in them. This is what we call a <strong>zero-inflated dataset</strong>.</p>
+<figure><img src="img/1-9x_NIh92rLzR7tb5M-33HA.webp" alt="Image by the author." width="1812" height="164" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Examples of such behavior are datasets with the target being the count of rare events. This includes the amount of</p>
+<ul><li>defects in manufacturing,</li><li>tornados or other natural disasters on a given date and place, or</li><li>crimes in some neighborhoods.</li></ul>
+<p>The typical pattern is that usually, nothing bad happens, i.e., the target is zero. But occasionally, for example, when a manufacturing machine malfunctions for some hours, the count skyrockets. In this case, the model has to predict something different from zero.</p>
+<h2>The Problem With Zero-Inflated Data</h2>
+<p>Many models can get distracted by such behavior, including linear regression, support vector machines, and neural networks. <strong>The chance that one of these models outputs a zero is relatively tiny.</strong></p>
+<p>For example, take a simple linear regression with one feature, as depicted above. The algorithm’s output is a line that takes a zero value<strong> exactly once</strong>. The problem persists in higher dimensions, too. Or recall that neural networks can be expressed as a complex, nested formula — if you plug in random numbers, the chance is high that you won’t receive a zero as output.</p>
+<p>But instead of talking about hypothetical scenarios, let us visualize the problem with a toy dataset.</p>
+<figure><img src="img/1-bP1vKWv4agd_tFojsGSZcA.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This dataset consists of two columns:</p>
+<ul><li>the feature <em>Age</em> of a person and</li><li>the target <em>Salary</em> of this person.</li></ul>
+<p>In this made-up dataset, we can see that children and teens do not earn a salary. Starting at some age, money-making begins. People gain more experience and hence the salary increases with age. Ultimately, people retire and don’t earn a salary anymore—<em>the story of life.</em></p>
+<p>It is immediately clear that a simple linear regression will not work well here. Let’s do it anyway. 😎</p>
+<figure><img src="img/1-y6HH1rrIs-MnfyluaeEQkw.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>Not a great fit. A line cannot capture all the variation in the data, but notice that if we fit a line to the data between the ages of approximately 20 and 70, the fit in this interval would be great.</p>
+<figure><img src="img/1-TDGLsDIEQQKIpwXhlvdMvw.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>But this solves only part of the problem. We want a general-purpose model that can also make predictions for young and old people. Besides tree-based methods, let us look at a simple yet effective approach to solving this problem.</p>
+<h2>The Zero-Inflated Regressor</h2>
+<p>We will now define an estimator that solves the problems related to zero-inflated datasets. Afterward, we use an already implemented version of it on our salary dataset.</p>
+<h3>Definition</h3>
+<p>The idea is quite simple. Consider the following two-step approach:</p>
+<ol><li>Train a <strong>classifier</strong> <strong>C</strong> that tells us whether the regression output is zero.</li><li>Train a <strong>regressor</strong> <strong>R</strong> on the part of the data with a non-zero target.</li></ol>
+<p>If a data point goes into the model, the classifier first checks if the output should be zero. If yes, output zero. Otherwise, output the result of the regressor for this data point.</p>
+<figure><img src="img/1-yOB-iIj9INHDoNIIBFpYVA.webp" alt="Image by the author." width="875" height="451" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This is what we call a <strong>meta-model</strong>, i.e., a model that consists of other models. The great thing is that you can plug in <em>any</em> classifier and regressor you like.</p>
+<h3>Using the Model</h3>
+<p>Let’s get back to our salary dataset.</p>
+<figure><img src="img/1-bP1vKWv4agd_tFojsGSZcA.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>We see that the classifier has to capture the zero targets on both ends of the age axis. A simple logistic regression cannot do this (<em>think about why!</em>), but an SVM classifier with an RBF kernel might be sufficient.</p>
+<p>The problem is that we have to implement this meta-regressor now. While I believe you could do this on your own, I want to point you to an <a href="https://github.com/koaning/scikit-lego/blob/main/sklego/meta/zero_inflated_regressor.py" rel="noopener"><strong><em>awesome</em></strong>, already available implementation</a> of this approach.</p>
+<blockquote>Note: I am the creator of this implementation and hence biased towards it.</blockquote>
+<p>It is part of the fabulous <a href="https://github.com/koaning/scikit-lego" rel="noopener">scikit-lego</a> project that you should be aware of. This library contains a lot of helpful scikit-learn compatible extensions, such as estimators, transformers, and more building blocks (hence the name). Let me quote from the project’s <a href="https://github.com/koaning/scikit-lego" rel="noopener">Github page</a>:</p>
+<blockquote>“It was initiated by <a href="https://www.mbrouns.com/" rel="noopener">Matthijs Brouns</a> and <a href="https://koaning.io" rel="noopener">Vincent D. Warmerdam</a> as a tool to teach people how to contribute to open source.”</blockquote>
+<p>Shout out to Vincent and Matthijs! So, take it to heart, check out this project, and consider if you can contribute something. I already did.</p>
+<p>Let’s finally code now.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">from</span> sklearn.svm <span class="hljs-keyword">import</span> SVC
+<span class="hljs-keyword">from</span> sklearn.linear_model <span class="hljs-keyword">import</span> LinearRegression
+<span class="hljs-keyword">from</span> sklego.meta <span class="hljs-keyword">import</span> ZeroInflatedRegressor
+
+<span class="hljs-comment"># Create the salary dataset.</span>
+np.random.seed(<span class="hljs-number">0</span>)
+dataset = pd.DataFrame({<span class="hljs-string">&#x27;Age&#x27;</span>: np.random.randint(<span class="hljs-number">1</span>, <span class="hljs-number">100</span>, size=<span class="hljs-number">200</span>)})
+dataset[<span class="hljs-string">&#x27;Salary&#x27;</span>] = np.where((dataset.Age &gt; <span class="hljs-number">17</span>) &amp; (dataset.Age &lt; <span class="hljs-number">70</span>), <span class="hljs-number">1500</span>*dataset.Age + <span class="hljs-number">5000</span> + <span class="hljs-number">10000</span>*np.random.randn(<span class="hljs-number">200</span>), <span class="hljs-number">0</span>).<span class="hljs-built_in">round</span>()
+
+<span class="hljs-comment"># Instantiate the zero-inflated regressor.</span>
+zir = ZeroInflatedRegressor(
+    classifier=SVC(),
+    regressor=LinearRegression()
+)
+
+<span class="hljs-comment"># Easy fit!</span>
+zir.fit(dataset[[<span class="hljs-string">&#x27;Age&#x27;</span>]], dataset.Salary)</code></pre></div>
+<p>We can now plot the result:</p>
+<figure><img src="img/1-LBNtJonkbpVTFTR_ms_pDQ.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This is precisely the behavior we want to see!</p>
+<p>The only thing is that we have to deduct some points because the SVM misses a zero output at age 70. This, in turn, creates an outlier for the linear regression, which then tilts the line down a bit too much. Luckily, we can also use the <code>ZeroInflatedReressor</code> inside some hyperparameter optimization.</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> GridSearchCV
+
+grid = GridSearchCV(
+    estimator=zir,
+    param_grid={
+        <span class="hljs-string">&#x27;classifier__C&#x27;</span>: <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>)
+    }
+)
+
+grid.fit(dataset[[<span class="hljs-string">&#x27;Age&#x27;</span>]], dataset.Salary)</code></pre></div>
+<p>You can get the best SVM parameter C via <code>grid.best_params_</code> , which is 4 in our case. The result:</p>
+<figure><img src="img/1-fcoZExjSXbM8YleAPf7BUg.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h2>Conclusion</h2>
+<p>We have looked at regression datasets that have many zeroes as targets — zero-inflated data. This can unsettle many regressors, such as support vector machines as well as neural networks.</p>
+<p>To circumvent this problem, we introduced the zero-inflated regressor, a meta-model consisting of a base classifier and a base regressor. The classifier checks whether the base regressor has to work or if the prediction should be zero anyway. Otherwise, the base regressor takes over and outputs a number. Of course, this number can also be zero, but usually, it is not.</p>
+<blockquote>In some sense, the classifier makes the life of the regressor easier by keeping the regressor’s head free from clutter.</blockquote>
+<p>Finally, you might ask: <em>“You mentioned tree-based models. What about them? They should be able to deal with zero-inflated datasets as well.”</em> And yes, they can! Let us train a decision tree with a depth of 4 on the same dataset.</p>
+<figure><img src="img/1-QuSyLugTa1JRoCdMcLp2kg.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>This also looks fine but has the usual step shape we always see with trees. This is not surprising, though, as decision trees are basically only piecewise constant functions. So are random forests and gradient boosting algorithms because they are sums of trees.</p>
+<p>The fit is good, but not as good as ours — a simple linear regression equipped with a support vector machine works better in our case. As usual, try out different models for your dataset at hand. Now you have another tool at your disposal that you can try out.</p>
+<p>Have fun!</p>
+<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/zero-inflated-regression-c7dfc656d8af">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>

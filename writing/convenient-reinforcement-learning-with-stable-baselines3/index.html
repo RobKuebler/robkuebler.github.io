@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convenient Reinforcement Learning With Stable-Baselines3 – Robert Kübler</title>
+  <meta name="description" content="Reinforcement learning without the boilerplate code" />
+  <script src="/writing/copy.js" defer></script>
+  <link rel="canonical" href="https://towardsdatascience.com/convenient-reinforcement-learning-with-stable-baselines3-dccf466b7585" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Convenient Reinforcement Learning With Stable-Baselines3" />
+  <meta property="og:description" content="Reinforcement learning without the boilerplate code" />
+  <meta property="og:url" content="https://robert-kuebler.de/writing/convenient-reinforcement-learning-with-stable-baselines3/" />
+  <meta property="article:published_time" content="2023-12-09" />
+  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shared.css" />
+  <link rel="stylesheet" href="/writing/writing.css" />
+  <script src="/shared.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav" data-theme="dark">
+  <div class="container">
+    <a class="wordmark" href="/">Dr. Robert Kübler</a>
+    <a class="nav-crumb" href="/writing/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>Writing</a>
+  </div>
+</header>
+<main id="main">
+  <section class="page-header" data-theme="dark">
+    <div class="container">
+      <h1 class="h1">Convenient Reinforcement Learning With Stable-Baselines3</h1>
+      <p class="lead">Reinforcement learning without the boilerplate code</p>
+      <p class="meta"><time datetime="2023-12-09">December 9, 2023</time> · 7 min read</p>
+      <div class="tags"><span class="tag tag--on-brand">Reinforcement Learning</span><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Artificial Intelligence</span></div>
+    </div>
+  </section>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+<figure><img src="img/1-MQJka1rqwAqzCP_j3cOa7w.webp" alt="Created by the author with Leonardo Ai ." width="1344" height="896" loading="lazy"><figcaption>Created by the author with Leonardo Ai<strong>.</strong></figcaption></figure>
+<p>In my previous articles about reinforcement learning, I have shown you how to implement (deep) Q-learning using nothing but a bit of numpy and TensorFlow. While this was an important step towards understanding how these algorithms work under the hood, the code tended to get lengthy — and I even merely implemented one of the most basic versions of deep Q-learning.</p>
+<p><a href="https://towardsdatascience.com/hands-on-deep-q-learning-9073040ce841" rel="noopener">Hands-On Deep Q-Learning</a></p>
+<p>Given the explanations in this article, understanding the code should be quite straightforward. However, if we <em>really</em> want to get things done, we should rely on well-documented, maintained, and optimized libraries. Just as we don’t want to implement linear regression over and over again, we don’t want to do the same for reinforcement learning.</p>
+<p>In this article, I will show you the reinforcement library <a href="https://stable-baselines3.readthedocs.io/" rel="noopener"><strong>Stable-Baselines3</strong></a> which is as easy to use as scikit-learn. Instead of training models to predict labels, though, we get trained agents that can navigate well in their environment.</p>
+<blockquote>Here is the code and my trained best models on <a href="https://github.com/Garve/towards_data_science/tree/09b9a701d660776d557e1662e5703a7c5c4d4ab5/Convenient%20Reinforcement%20Learning%20With%20Stable-Baselines3" rel="noopener">my Github</a>.</blockquote>
+<h2>A Short Recap</h2>
+<p>If you are not sure what (deep) Q-learning is about, I suggest reading my previous articles. On a high level, we want to train an agent that interacts with its environment with the goal of maximizing its total reward. The most important part of reinforcement learning is to find a good reward function for the agent.</p>
+<p>I usually imagine a character in a game searching its way to get the highest score, e.g., Mario running from start to finish without dying and — in the best case — as fast as possible.</p>
+<figure><img src="img/0-NRHHRgmOjT_hh_Sx.webp" alt="Image by the author." width="1050" height="455" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>In order to do so, in Q-learning, we learn<strong> quality values</strong> for each pair (<em>s</em>, <em>a</em>) where <em>s</em> is a state and <em>a</em> is an action the agent can take. Q(<em>s</em>, <em>a</em>) is the <strong>expected discounted future reward</strong> when doing action <em>a</em> in state <em>s</em>. As an example, being in the state <em>s</em> = “standing in front of a cliff” and doing the action <em>a</em> = “do one step forward” should have a very low value of Q(<em>s</em>, <em>a</em>).</p>
+<p>We can turn this Q-function into a <strong>policy</strong> then; imagine a magical compass that tells us what to do in any given state. The method is simple: if we are in state <em>s</em>, just compute Q(<em>s</em>, <em>a</em>) for all possible actions <em>a</em> and pick the action with the highest value. Done!</p>
+<p>In my other articles, we have seen how to get these Q-values using a table or neural networks. Now, we want to sit back and just enjoy the simplicity of Stable-Baselines3. We deserved it.</p>
+<h2>Enter Stable-Baselines3</h2>
+<p>We have already developed agents that play a variety of games, such as <em>Frozen Lake </em>(get the present without falling into the lakes), <em>Taxi </em>(pick up a customer and bring them to the hotel)<em>, </em>or <em>Cart Pole</em> (balance a stick).</p>
+<figure><img src="img/0-dE78YTPtVhX8oSe8.webp" alt="" width="256" height="256" loading="lazy"></figure>
+<figure><img src="img/0-KoJVEeQVKWdohEtp.webp" alt="" width="550" height="350" loading="lazy"></figure>
+<figure><img src="img/0-9_9yS2nEExSIWLCx.webp" alt="Frozen Lake, Taxi, and Cart Pole . Images by the author." width="600" height="400" loading="lazy"><figcaption>Frozen Lake, Taxi, and <em>Cart Pole</em>. Images by the author.</figcaption></figure>
+<p>We could recreate agents that master these games, but let us start with something different: <strong>Mountain Car</strong>!</p>
+<h3>The Mountain Car game</h3>
+<p>In this game, we steer a car that should go up a mountain. The actions we can take are going left, going right, or doing nothing. Our training goal is to go from here…</p>
+<figure><img src="img/1-k5ZxA1xgUMtbvk6xPiOkDw.webp" alt="A greedy agent that only wants to move directly to the top of the hill. Image by the author." width="600" height="400" loading="lazy"><figcaption>A greedy agent that only wants to move directly to the top of the hill. Image by the author.</figcaption></figure>
+<p>… to here:</p>
+<figure><img src="img/1-1QwfydAJ_AbO3v-l8Pn3QQ.webp" alt="A smart agent that gains momentum first to reach its goal. Image by the author." width="600" height="400" loading="lazy"><figcaption>A smart agent that gains momentum first to reach its goal. Image by the author.</figcaption></figure>
+<p>Training the model is extremely simple with Stable-Baselines3. Just look:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> gymnasium <span class="hljs-keyword">as</span> gym
+<span class="hljs-keyword">from</span> stable_baselines3 <span class="hljs-keyword">import</span> DQN
+
+env_name = <span class="hljs-string">&quot;MountainCar-v0&quot;</span>
+env = gym.make(env_name)
+
+config = {
+    <span class="hljs-string">&#x27;batch_size&#x27;</span>: <span class="hljs-number">128</span>,
+    <span class="hljs-string">&#x27;buffer_size&#x27;</span>: <span class="hljs-number">10000</span>,
+    <span class="hljs-string">&#x27;exploration_final_eps&#x27;</span>: <span class="hljs-number">0.07</span>,
+    <span class="hljs-string">&#x27;exploration_fraction&#x27;</span>: <span class="hljs-number">0.2</span>,
+    <span class="hljs-string">&#x27;gamma&#x27;</span>: <span class="hljs-number">0.98</span>,
+    <span class="hljs-string">&#x27;gradient_steps&#x27;</span>: <span class="hljs-number">8</span>, <span class="hljs-comment"># don&#x27;t do a single gradient update, but 8</span>
+    <span class="hljs-string">&#x27;learning_rate&#x27;</span>: <span class="hljs-number">0.004</span>,
+    <span class="hljs-string">&#x27;learning_starts&#x27;</span>: <span class="hljs-number">1000</span>,
+    <span class="hljs-string">&#x27;policy_kwargs&#x27;</span>: <span class="hljs-built_in">dict</span>(net_arch=[<span class="hljs-number">256</span>, <span class="hljs-number">256</span>]), <span class="hljs-comment"># we train a neural network with two hidden layers of size 256 each</span>
+    <span class="hljs-string">&#x27;target_update_interval&#x27;</span>: <span class="hljs-number">600</span>, <span class="hljs-comment"># see below, the target network gets overwritten with the main network every 600 steps</span>
+    <span class="hljs-string">&#x27;train_freq&#x27;</span>: <span class="hljs-number">16</span>, <span class="hljs-comment"># don&#x27;t train after every step in the environment, but after 16 steps</span>
+}
+
+model = DQN(<span class="hljs-string">&quot;MlpPolicy&quot;</span>, env, verbose=<span class="hljs-number">1</span>, **config) <span class="hljs-comment"># MlpPolicy = train a normal feed-forward neural network</span>
+model.learn(total_timesteps=<span class="hljs-number">2000</span>, progress_bar=<span class="hljs-literal">True</span>)</code></pre></div>
+<p>The magic is about finding good hyperparameters for the <code>config</code> , but this is something we as machine learning practitioners have to figure out. Or let dedicated hyperparameter optimization tools handle it.</p>
+<h3>Behind the curtains</h3>
+<p>We know most things that happen in the <code>.learn</code> method already. If you check out the source code, you will see many old friends from my other articles. For example, if you <a href="https://github.com/DLR-RM/stable-baselines3/blob/373166d6ac30561c378bdd46e8dba4ef0760f996/stable_baselines3/dqn/dqn.py#L184" rel="noopener">look here</a>, you can find code like</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(gradient_steps):
+  <span class="hljs-comment"># Sample replay buffer</span>
+  replay_data = self.replay_buffer.sample(batch_size, env=self._vec_normalize_env)  <span class="hljs-comment"># type: ignore[union-attr]</span>
+  
+  <span class="hljs-keyword">with</span> th.no_grad():
+      <span class="hljs-comment"># Compute the next Q-values using the target network</span>
+      next_q_values = self.q_net_target(replay_data.next_observations)
+      <span class="hljs-comment"># Follow greedy policy: use the one with the highest value</span>
+      next_q_values, _ = next_q_values.<span class="hljs-built_in">max</span>(dim=<span class="hljs-number">1</span>)
+      <span class="hljs-comment"># Avoid potential broadcast issue</span>
+      next_q_values = next_q_values.reshape(-<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
+      <span class="hljs-comment"># 1-step TD target</span>
+      target_q_values = replay_data.rewards + (<span class="hljs-number">1</span> - replay_data.dones) * self.gamma * next_q_values
+  
+  <span class="hljs-comment"># Get current Q-values estimates</span>
+  current_q_values = self.q_net(replay_data.observations)</code></pre></div>
+<p>We have a replay memory, there is the Q-value update step (1-step TD target). This shouldn’t look too scary anymore. A noteworthy difference is that the library uses <strong>double Q-learning</strong>, something that I did not implement. The idea is easy though: instead of having one Q-value neural network, we have two.</p>
+<p>In the source code above, <code>self.q_net</code> (called the main network) is the one that gets normally trained. On the other hand, <code>self.q_net_target</code> (called the target network) is used for producing the labels to train our main network. Every few epochs, the target network gets set to the main network, so you can see the target network as a lagged version of the main network.</p>
+<p>If both are the same, we use our network (there is only one) to produce labels, and then update the network’s weights. But this in turn changes the targets again, so essentially we try to learn moving targets — the <strong>training might be unstable</strong>. Double Q-learning with its two-network approach fixes this problem.</p>
+<h3>Callbacks</h3>
+<p>Training takes a long time, and it is always sad to lose progress because your program crashes. So Stable-Baselines3 offers some nice callbacks to save your progress over time. I recommend using <code>EvalCallback</code> and <code>CheckpointCallback</code> .</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> stable_baselines3.common.callbacks <span class="hljs-keyword">import</span> EvalCallback, CheckpointCallback
+
+env_name = <span class="hljs-string">&quot;MountainCar-v0&quot;</span>
+
+<span class="hljs-comment"># callback to check the agent&#x27;s performance every 1000 steps for 10 episodes</span>
+eval_callback = EvalCallback(
+    eval_env=env,
+    eval_freq=<span class="hljs-number">1000</span>,
+    n_eval_episodes=<span class="hljs-number">10</span>,
+    best_model_save_path=<span class="hljs-string">f&quot;./logs/<span class="hljs-subst">{env_name}</span>&quot;</span>, 
+    log_path=<span class="hljs-string">f&#x27;./logs/<span class="hljs-subst">{env_name}</span>&#x27;</span>,
+)
+
+<span class="hljs-comment"># callback to save the model every 10000 steps</span>
+save_callback = CheckpointCallback(save_freq=<span class="hljs-number">10000</span>, save_path=<span class="hljs-string">f&#x27;./logs/<span class="hljs-subst">{env_name}</span>&#x27;</span>)</code></pre></div>
+<p>You can just pass these callbacks here:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model.learn(total_timesteps=<span class="hljs-number">2000</span>, progress_bar=<span class="hljs-literal">True</span>, callback=[eval_callback, save_callback])</code></pre></div>
+<p>The <code>EvalCallback</code> also saves some nice performance numbers that you can plot.</p>
+<figure><img src="img/1-uQNh4ET1Ltj-QT-8Rase6A.webp" alt="The mean reward (over 10 runs) over time. Image by the author." width="1058" height="658" loading="lazy"><figcaption>The mean reward (over 10 runs) over time. Image by the author.</figcaption></figure>
+<p>You can see how for about 40,000 timesteps, the mode did not learn much. A reward of -200 indicates that the model did not reach the top — an episode ends after 200 timesteps. Then, suddenly the learning took off until the agent consistently reached the top of the mountain. You can plot it like this:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+data = np.load(<span class="hljs-string">f&quot;./logs/<span class="hljs-subst">{env_name}</span>/evaluations.npz&quot;</span>)
+pd.DataFrame({
+    <span class="hljs-string">&quot;mean_reward&quot;</span>: data[<span class="hljs-string">&quot;results&quot;</span>].mean(axis=<span class="hljs-number">1</span>),
+    <span class="hljs-string">&quot;timestep&quot;</span>: data[<span class="hljs-string">&quot;timesteps&quot;</span>]
+}).plot(
+    x=<span class="hljs-string">&quot;timestep&quot;</span>,
+    y=<span class="hljs-string">&quot;mean_reward&quot;</span>,
+)</code></pre></div>
+<h2>Playing Atari Games</h2>
+<p>Okay, cool, so we beat some kindergarten games. Time to tackle something more challenging: <strong>Atari games</strong>! For the young folks: Atari was a leader in the video game market back in the 80s. They also invented the game <a href="https://en.wikipedia.org/wiki/Pong" rel="noopener">Pong</a>, our beloved game consisting of two sticks playing tennis.</p>
+<figure><img src="img/1-oQFJbCCvIwihyKU5-ijDdQ.webp" alt="An Atari 2600 that I used to play with as a child. Public domain image by Evan Amos ." width="4520" height="2700" loading="lazy"><figcaption>An Atari 2600 that I used to play with as a child. Public domain image by <a href="https://commons.wikimedia.org/wiki/User:Evan-Amos" rel="noopener">Evan Amos</a>.</figcaption></figure>
+<p>Most of their games are still simple, but at least they feel like real games that challenge you already. To spice things up, we will only use the <strong>raw</strong> <strong>screen pixels </strong>to train our agent! No more internal game states such as coordinates, velocities, or angles of objects. The machine has to learn how to play the game in the same way as a human: by looking at the screen and figuring out what to do.</p>
+<h3>Breakout</h3>
+<p>As an example, let us use <a href="https://en.wikipedia.org/wiki/Breakout_%28video_game%29" rel="noopener">Breakout</a>, a game where we have to destroy blocks using a ball. The ball jumps around, bouncing off from the blocks, but also the ship we control. We can steer a “spaceship” left and right to keep the ball in play. But let us just look at a game scene with our agent in the main role:</p>
+<figure><img src="img/1-BNzLrkP604kukb5VxBySWw.webp" alt="Our deep Q-learning agent playing Breakout. Image by the author." width="160" height="210" loading="lazy"><figcaption>Our deep Q-learning agent playing Breakout. Image by the author.</figcaption></figure>
+<p>This agent was trained for about 3,000,000 frames using GPUs and training on 4 environments at the same time on GCP (8 vCPUs, 30 GB RAM, NVIDIA T4 x 4). It took about <strong>3 hours</strong> to train it. Besides using a big machine, I boosted the performance using the <code>AtariWrapper</code> that scales down the images to a size of 84 x 84 pixels and grayscales them since colors are not important in this game. We also use a <strong>convolutional neural network</strong> as opposed to a simple feed-forward neural network to achieve better results in less time. Here is the code:</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> gymnasium <span class="hljs-keyword">as</span> gym
+<span class="hljs-keyword">from</span> stable_baselines3 <span class="hljs-keyword">import</span> DQN
+<span class="hljs-keyword">from</span> stable_baselines3.common.atari_wrappers <span class="hljs-keyword">import</span> AtariWrapper
+<span class="hljs-keyword">from</span> stable_baselines3.common.callbacks <span class="hljs-keyword">import</span> CheckpointCallback, EvalCallback
+<span class="hljs-keyword">from</span> stable_baselines3.common.vec_env <span class="hljs-keyword">import</span> SubprocVecEnv, VecFrameStack, VecTransposeImage
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    env_name = <span class="hljs-string">&quot;BreakoutNoFrameskip-v4&quot;</span>
+    env = SubprocVecEnv([<span class="hljs-keyword">lambda</span>: AtariWrapper(gym.make(env_name)) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>)]) <span class="hljs-comment"># train 4 game environments in parallel, scale down images for faster training</span>
+    env = VecFrameStack(env, n_stack=<span class="hljs-number">4</span>) <span class="hljs-comment"># don&#x27;t only use a still image for training, but the last 4 frames</span>
+    env = VecTransposeImage(env) <span class="hljs-comment"># technical magic for putting the channels of the animation in the first coordinate, i.e., turning HxWxC into CxHxW since Stable-Baselines3 likes it that way</span>
+
+    config = {
+        <span class="hljs-string">&quot;batch_size&quot;</span>: <span class="hljs-number">32</span>,
+        <span class="hljs-string">&quot;buffer_size&quot;</span>: <span class="hljs-number">10000</span>,
+        <span class="hljs-string">&quot;exploration_final_eps&quot;</span>: <span class="hljs-number">0.02</span>,
+        <span class="hljs-string">&quot;exploration_fraction&quot;</span>: <span class="hljs-number">0.1</span>,
+        <span class="hljs-string">&quot;gamma&quot;</span>: <span class="hljs-number">0.99</span>,
+        <span class="hljs-string">&quot;gradient_steps&quot;</span>: <span class="hljs-number">4</span>,
+        <span class="hljs-string">&quot;learning_rate&quot;</span>: <span class="hljs-number">1e-4</span>,
+        <span class="hljs-string">&quot;learning_starts&quot;</span>: <span class="hljs-number">10000</span>,
+        <span class="hljs-string">&quot;target_update_interval&quot;</span>: <span class="hljs-number">1000</span>,
+        <span class="hljs-string">&quot;train_freq&quot;</span>: <span class="hljs-number">4</span>,
+    }
+
+    eval_callback = EvalCallback(
+        eval_env=env,
+        eval_freq=<span class="hljs-number">1000</span>,
+        n_eval_episodes=<span class="hljs-number">10</span>,
+        best_model_save_path=<span class="hljs-string">f&quot;./logs/<span class="hljs-subst">{env_name}</span>&quot;</span>,
+        log_path=<span class="hljs-string">f&quot;./logs/<span class="hljs-subst">{env_name}</span>&quot;</span>,
+    )
+    save_callback = CheckpointCallback(save_freq=<span class="hljs-number">10000</span>, save_path=<span class="hljs-string">f&quot;./logs/<span class="hljs-subst">{env_name}</span>&quot;</span>)
+
+    model = DQN(<span class="hljs-string">&quot;CnnPolicy&quot;</span>, env, verbose=<span class="hljs-number">0</span>, **config) <span class="hljs-comment"># CnnPolicy creates some default convolutional neural network for us for processing the screen pixels in a more efficient way</span>
+    model.learn(total_timesteps=<span class="hljs-number">10_000_000</span>, progress_bar=<span class="hljs-literal">True</span>, callback=[eval_callback, save_callback])</code></pre></div>
+<p><strong>Note:</strong> Jupyterlab usually has problems with multiprocessing, so you might have to paste this code into a .py file and run it from the command line. Also notice that I feed the network not only single images of the game, but <strong>four consecutive images</strong> with the line</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>env = VecFrameStack(env, n_stack=<span class="hljs-number">4</span>)</code></pre></div>
+<p>This way, the agent can learn the <strong>direction and speed</strong> of the ball in addition to its position. Otherwise, how could it tell what is going on?</p>
+<figure><img src="img/1-xzBMzG0e64zak4Cz1TDZ1Q.webp" alt="Where is the ball going? Image by the author." width="237" height="301" loading="lazy"><figcaption>Where is the ball going? Image by the author.</figcaption></figure>
+<p>The 4 is just a hyperparameter, feel free to try other values as well. This little trick makes it possible for the agent to learn how to play this game without any internal game information.</p>
+<p>As usual, the performance of the agent is quite jumpy over the episodes. Still, you can clearly see how the trend goes up over time:</p>
+<figure><img src="img/1-_puU41rxXR2ebVs_iMALdA.webp" alt="Image by the author." width="1441" height="912" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<h3>Space Invaders</h3>
+<p>Another classic — that was a response to Breakout — is the game Space Invaders. In case you don’t know: you shoot aliens and try not to get shot. By just replacing a single line in the code again, we can train an agent that can beat one wave of the game before 3,000,000 steps of training:</p>
+<figure><img src="img/1-3zfQfnHYnCL2GjZcKfvwnQ.webp" alt="Image by the author." width="160" height="210" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>However, I cherry-picked this run. Usually, my agent dies faster, but it is still quite good:</p>
+<figure><img src="img/1-7_z1nbR8d5VZBQj5emWu0A.webp" alt="" width="160" height="210" loading="lazy"></figure>
+<figure><img src="img/1-LNCOFwrGy08VkODelJUB6w.webp" alt="Image by the author." width="160" height="210" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<p>You can train it via</p>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>...
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    env_name = <span class="hljs-string">&quot;SpaceInvadersNoFrameskip-v4&quot;</span>
+    ...</code></pre></div>
+<p>Of course, you can now retrain agents to play all of the Atari games.</p>
+<h2>Conclusion</h2>
+<p>In this article, we have seen a way to train agents without much boilerplate code. At the moment, I would consider Stable-Baselines3 the scikit-learn of reinforcement learning: you define the model, configure it a bit, and <code>.learn</code> the game. It cannot get much simpler than this.</p>
+<p>Still, I advocate for <strong>understanding what is going on behind the curtains. </strong>Otherwise, you might be lost when things don’t work out of the box. The same goes for classical machine learning, or any other algorithm. First, at least understand the fundamentals, and then treat yourself to a nice library!</p>
+<p>As a last point, if you check out the <a href="https://stable-baselines3.readthedocs.io/" rel="noopener">library’s documentation</a>, you will see that it supports more learning algorithms, such as</p>
+<ul><li><a href="https://arxiv.org/abs/1602.01783" rel="noopener">Asynchronous Advantage Actor Critic</a> (A2C)</li><li><a href="https://arxiv.org/abs/1707.06347" rel="noopener">Proximal Policy Optimization</a> (PPO), or</li><li><a href="https://spinningup.openai.com/en/latest/algorithms/ddpg.html" rel="noopener">Deep Deterministic Policy Gradient</a> (DDPG).</li></ul>
+<p>If you want to have a nice alternative to deep Q-learning, from what I have seen PPO seems to be popular. Play around with all of them to see if you can find something more performant for your learning problem! But make sure to look up how these methods work as well — maybe in one of my future articles!</p>
+<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
+        <p class="origin">Originally published on <a href="https://towardsdatascience.com/convenient-reinforcement-learning-with-stable-baselines3-dccf466b7585">Towards Data Science</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/robert-kuebler/">LinkedIn</a></li>
+        <li><a href="https://dr-robert-kuebler.medium.com/">Medium</a></li>
+        <li><a href="https://github.com/RobKuebler">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=BHCd2EYAAAAJ">Scholar</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="mailto:robert.jo.kuebler@gmail.com">Email</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Robert Kübler</p>
+  </div>
+</footer>
+</body>
+</html>
