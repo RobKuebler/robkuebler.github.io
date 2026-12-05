@@ -307,7 +307,7 @@ A hand-drawn Marigold underline (`--scribble` SVG) under one phrase. Once per pa
 Sub-pages (legal pages, `/apps/`, app pages) open with a dark band: eyebrow, `.display` title, muted lead, optional meta line.
 
 ### Talks
-One talk at a time is featured (`.talk-feature`): the one open for booking. It is a white card (`--radius-lg`, `--shadow-sm`) with a status line, title, description, a ghost "Book this talk" mailto and a slides link; no slide or app preview images. Every other talk is a compact, newest-first entry row. Don't draw fake title slides. PDF links say "(PDF, size)". External text links end in the drawn up-right `.ext` icon instead of →, and external links inside prose get the same icon as a CSS mask. External links open in the same tab; only PDFs keep `target="_blank"` with an sr-only "(opens in new tab)".
+Every talk is a compact, newest-first entry row; talks without a date or venue yet use "To be announced" as the period. Slides get a "See the slides →" link. No slide or app preview images. Don't draw fake title slides. PDF links say "(PDF, size)". External text links end in the drawn up-right `.ext` icon instead of →, and external links inside prose get the same icon as a CSS mask. External links open in the same tab; only PDFs keep `target="_blank"` with an sr-only "(opens in new tab)".
 
 ### Writing
 Featured articles as cards with a stretched title link; the rest as `.article-row`s: view count in Bricolage `--accent-text` with tabular figures, title underlined in Marigold on hover.
