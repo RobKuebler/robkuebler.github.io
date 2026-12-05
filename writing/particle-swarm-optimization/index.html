@@ -45,7 +45,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-0wxjf3s6Cvk8rXZK.webp" alt="Photo by James Wainscoat on Unsplash" width="3840" height="2558" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@tumbao1949?utm_source=medium&amp;utm_medium=referral" rel="noopener">James Wainscoat</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p>Whether we deal with machine learning, operations research, or other numerical fields, a common task we all have to do is <strong>optimizing functions</strong>. Depending on the field, some go-to methods emerged:</p>
 <ul><li>In machine learning when training neural networks, we usually use gradient descent. This works because the functions we deal with are differentiable (at least almost everywhere — see ReLU).</li><li>In operations research, often we deal with linear (or convex) optimization problems that can be solved with linear (or convex) programming.</li></ul>
 <p>It is always great if we can apply these methods. However, for optimizing general functions — so-called <strong>blackbox optimization</strong> — we have to resort to other techniques. One that is particularly interesting is the so-called <strong>particle swarm optimization</strong>, and in this article, I will show you how it works and how to implement it.</p>
@@ -135,7 +134,6 @@
 <p>A word of caution: if your particles are not scattered enough in the beginning, the algorithm might fail miserably. In the following picture, the initial positions of all particles are far away from the true global minimum in the middle.</p>
 <figure><img src="img/1-yZET8W58I8ZZQlpuOBNI6w.webp" alt="Bad initialization leads to a bad solution. Image by the author." width="251" height="251" loading="lazy"><figcaption>Bad initialization leads to a bad solution. Image by the author.</figcaption></figure>
 <p>There might be ways to improve our algorithm to handle cases like this, but I suggest spreading out the particles as much as possible, so the minimum that you search for is likely to be within your initial swarm.</p>
-<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
       </div>
     </div>
   </article>

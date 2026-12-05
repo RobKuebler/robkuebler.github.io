@@ -45,7 +45,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-GBdNSYZS7hds4vJ0.webp" alt="Photo by Willian Justen de Vasconcellos on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@willianjusten?utm_source=medium&amp;utm_medium=referral" rel="noopener">Willian Justen de Vasconcellos</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p>Neural networks are known to be great approximators for any function — at least whenever we <strong>don’t move too far away from our dataset</strong>. Let us see what that means. Here is some data:</p>
 <figure><img src="img/1-UAX1RzvbTlrZxU5L91uEaQ.webp" alt="Image by the author." width="617" height="458" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
 <p>It does not only look like a sine wave, it actually is, with some noise added. We can now train a normal feed-forward neural network having 1 hidden layer with 1000 neurons and ReLU activation. We get the following fit:</p>
@@ -174,7 +173,6 @@ model.fit(
 <p>In this article, we have seen that the extrapolation capabilities of neural networks are determined by their activation functions — a fact that many people are not aware of.</p>
 <p>Furthermore, for time series modeling, we have seen how to create a simple neural network that consists of a trend and seasonality part that are then added together, giving us a nice decomposition. And because we are dealing with time series, extrapolation capabilities are crucial. Hence we have to be careful which activation functions we choose. In the case of the seasonality part of our network, we used sine activation functions since they make this part of the neural network periodic.</p>
 <p>You can also use the snake function that Ziyin et al. proposed, but then you will lose the ability to decompose the time series into trend and seasonality components. But give it a try, if this is not important to you, and rather the predictive performance matters.</p>
-<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
       </div>
     </div>
   </article>

@@ -46,7 +46,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-zdCUsn8cL-9QL7pO.webp" alt="Photo by Jan Schulz # Webdesigner Stuttgart on Unsplash" width="5184" height="3456" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@wombat?utm_source=medium&amp;utm_medium=referral" rel="noopener">Jan Schulz # Webdesigner Stuttgart</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p>There are several approaches to rate machine learning models, two of them being <strong>accuracy</strong> and <strong>interpretability</strong>. A model with high accuracy is what we usually call a <em>good</em> model, it learned the relationship between the inputs <em>X</em> and outputs <em>y</em> well.</p>
 <p>If a model has high interpretability or explainability, we understand how the model makes a prediction and how we can <strong>influence</strong> this prediction by changing input features. While it is hard to say how the output of a deep neural network behaves when we increase or decrease a certain feature of the input, for a linear model it is extremely easy: if you increase the feature by one, the output increases by the coefficient of that feature. Easy.</p>
 <p>Now, you have probably often heard something like this:</p>
@@ -261,8 +260,6 @@ x = torch.hstack(<span class="hljs-number">3</span>*[x])
 <p><strong>The actual trained model is not even necessary anymore, which makes it possible to deploy and use it on weak hardware. </strong>This is because we only have to store one lookup table per feature, which is light on memory. Using a grid size of <em>g</em> per lookup table results in <strong>storing only <em>O</em>(<em>n</em>_features * <em>g</em>) elements</strong> instead of potentially millions or even billions of model parameters. Making predictions is cheap as well: just add some numbers from the lookup tables. Since this has a <strong>time complexity of only</strong> <strong><em>O</em>(<em>n</em>_features)</strong> lookups and additions, it is much faster than a forward pass through the network.</p>
 <h2>References</h2>
 <p>[1] R. Agarwal, L. Melnick, N. Frosst, X. Zhang, B. Lengerich, R. Caruana, and G. Hinton, <a href="https://arxiv.org/abs/2004.13912" rel="noopener">Neural Additive Models: Interpretable Machine Learning with Neural Nets</a> (2020)</p>
-<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
-<p><strong>As the last point, if you</strong></p>
       </div>
     </div>
   </article>

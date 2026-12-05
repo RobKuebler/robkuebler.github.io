@@ -47,7 +47,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-pan7GXYKzBvCozA1.webp" alt="Photo by Mykyta Martynenko on Unsplash" width="5184" height="3456" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@cooper301?utm_source=medium&amp;utm_medium=referral" rel="noopener">Mykyta Martynenko</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p>Recursion is an important concept in mathematics and computer science that comes in many flavors. The essence of them is the following:</p>
 <blockquote>There is an object that consists of smaller versions of itself. Usually there is a smallest, atomic object — this is where the recursion ends.</blockquote>
 <p>We are especially interested in solving problems using recursions. For example, sorting numbers or other elements, i.e. turning an input array like <br/><code>[1, 4, 5, 2, 6, 3, 6]</code> into <code>[1, 2, 3, 4, 5, 6, 6]</code> .</p>
@@ -154,7 +153,6 @@ mergesort(a)
 <p>Before I let you go, here is one word of caution: this implementation of merge sort has the problem that it needs more memory than the initial array of length <span class="tf" data-t="&lt;em>n &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> since we store two smaller sorted lists in the variables <code>left_sorted</code> and <code>right_sorted</code> . However, there are ways to mitigate this¹ but they make this beautiful algorithm more complicated and introduce other problems, such as making it <a href="https://en.wikipedia.org/wiki/Sorting_algorithm#Stability" rel="noopener">unstable</a> or slower.</p>
 <p>Still, it’s a competitive, easy-to-understand algorithm that you are even able to explain now! <em>You just stepped up your data science game.</em></p>
 <p>[1] Katajainen, Jyrki; Pasanen, Tomi; Teuhola, Jukka (1996). <a href="http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=89AE191C0C1380ECB57AD67E9F8B3032?doi=10.1.1.22.8523&amp;rep=rep1&amp;type=pdf" rel="noopener">“Practical in-place mergesort”</a>. <em>Nordic Journal of Computing</em>. <strong>3</strong> (1): 27–40.</p>
-<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
       </div>
     </div>
   </article>

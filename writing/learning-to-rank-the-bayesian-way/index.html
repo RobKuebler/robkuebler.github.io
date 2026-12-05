@@ -45,7 +45,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-O0OmIR27JKr5dS-K.webp" alt="Photo by Pietro Mattia on Unsplash" width="4409" height="2939" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@pietromattia?utm_source=medium&amp;utm_medium=referral" rel="noopener">Pietro Mattia</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p>Imagine that a bunch of players compete in some game <strong>one versus one</strong>. Then, a natural question arises:</p>
 <blockquote>How to rank the players?</blockquote>
 <p>In theory, this problem should not be too hard — let them play a bunch of games and check the players’ <strong>win ratios</strong>. Unfortunately, this<em> natural approach</em> has some issues:</p>
@@ -142,7 +141,6 @@ games = pd.concat(
 <p>The model started off with some prior beliefs about the strength levels of the players, which then got updated via data. The more games a player plays, the smaller the uncertainty about this player’s strength. In one extreme case, if a player never played a single game, the posterior distribution of their strength equals the prior distribution, which makes sense.</p>
 <h2>References</h2>
 <p>[1] Burges, C., Shaked, T., Renshaw, E., Lazier, A., Deeds, M., Hamilton, N. and Hullender, G., <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2005/08/icml_ranking.pdf" rel="noopener">Learning to Rank using Gradient Descent</a><a href="https://arxiv.org/abs/1407.7502" rel="noopener"> </a>(2005), Proceedings of the 22nd international conference on Machine learning (pp. 89–96)</p>
-<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
       </div>
     </div>
   </article>

@@ -46,7 +46,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-PCMV73GrdG6YRHFk.webp" alt="Photo by chuttersnap on Unsplash" width="6016" height="4016" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@chuttersnap?utm_source=medium&amp;utm_medium=referral" rel="noopener">chuttersnap</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p>A common pattern I see is that people do not utilize the Python standard library enough. While this unnecessarily bloats the code and makes maintenance more difficult, it can also lead to <strong>inefficient and slow code</strong>. Therefore, in this article, I want to tackle the latter point and show you a few things that enable you to write faster code.</p>
 <blockquote>After the very simple optimizations I am going to show you, the programs can run thousands of times faster, for nearly zero effort from your side. This can be the difference between waiting for a minute or waiting for the whole day for a program to finish.</blockquote>
 <p>Since I am a mathematician, I like to deal with high-level problems. I don’t want to shift around bits and get the last percent of performance out of my code. I admire the engineers who can do that and I am happy that they give us so many great and efficient programs, but this is nothing I enjoy doing myself.</p>
@@ -134,7 +133,6 @@ probability = counter / n_numbers
 <p>When nothing else helps, you can always continue as before, but do things in parallel or concurrently. Many resources tell you what the difference between multi-processing (parallelity) and multi-threading (concurrency) is.</p>
 <h3>A small Cooking Example</h3>
 <p>Imagine that you have to fry meat, chop vegetables and bake a cake.</p>
-<figure><img src="img/0-hOhDEKYkI4RfYRXd.webp" alt="Photo by Caroline Attwood on Unsplash" width="5472" height="3078" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@carolineattwood?utm_source=medium&amp;utm_medium=referral" rel="noopener">Caroline Attwood</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p>If you are alone and you don’t know how to multi-task, maybe you first chop the vegetables, then bake the cake completely. Afterward, you start frying the meat. Of course, this is slow, but this is how your program usually operates.</p>
 <p>In comparison, parallelity is when you complete this task together with several cooks (processors). Someone from your team fries meat, another one chops vegetables, and a third one bakes the cake, all at the same time. This is much better already!</p>
 <blockquote>Using multi-processing (parallelity), several tasks are done in parallel. It works best when you have to deal with a lot of computationally heavy tasks, and the CPU is the bottleneck.</blockquote>
@@ -176,8 +174,6 @@ get_url = <span class="hljs-keyword">lambda</span> url: requests.get(url).conten
 <p>We have seen a few simple ways to improve the performance of your problems nearly for free. These ways are high-level and can be implemented by everyone who knows a bit of Python. We have learned the following:</p>
 <ol><li><strong>Use sets: </strong>Or even more general, use the right data structure. Some structures are great for just writing stuff away, some data structures are great for reading entries (sets!).</li><li><strong>Cache:</strong> Don’t compute things over and over again. If you have the storage (usually you do), make use of it.</li><li><strong>Multi-process and multi-thread</strong>: Often you have to compute a function on a lot of different inputs. Just do it in parallel or concurrently, don’t let your CPUs rest!</li><li><strong>Use better algorithms</strong>: This one can be difficult to pull off, but always consider it. Either think about a better algorithm yourself or try to search for a suitable algorithm for your problem online.</li></ol>
 <p>If you put these tips into practice, you get your stuff done much faster and you have more time for dealing with new and exciting problems!</p>
-<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
-<p><strong>As the last point, if you</strong></p>
       </div>
     </div>
   </article>

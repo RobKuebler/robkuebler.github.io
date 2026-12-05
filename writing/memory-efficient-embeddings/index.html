@@ -46,7 +46,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-lzGS70ck_IDbvqXR.webp" alt="Photo by Kostiantyn Vierkieiev on Unsplash" width="6000" height="4000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@kostiantynvierkieiev?utm_source=medium&amp;utm_medium=referral" rel="noopener">Kostiantyn Vierkieiev</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p>Whenever dealing with categorical data, beginners resort to <strong>one-hot encoding</strong>. This is often okay, but if you are dealing with thousands or even millions of categories, this approach becomes <strong>infeasible</strong>. This has the following reasons:</p>
 <ol><li><strong>Increased dimensionality:</strong> For each category, you get an additional feature. This can lead to the <em>curse of dimensionality</em>. The data becomes more sparse, and the model may suffer from increased computational complexity and decreased generalization performance.</li><li><strong>Loss of semantics:</strong> One-hot encoding treats each category as an independent feature, ignoring any potential semantic relationships between categories. We lose meaningful relationships present in the original categorical variable.</li></ol>
 <p>These problems occur in the area of natural language processing (we have a bunch of words) or recommendation systems (we have a bunch of customers and/or articles) and can be overcome with the help of <strong>embeddings</strong>. However, if you have many of these embeddings, the memory requirements for your model can skyrocket to several gigabytes.</p>
@@ -324,7 +323,6 @@ evaluation_ds = tf.data.Dataset.from_tensor_slices((X_evaluation, y_evaluation))
 <ul><li>having an embedding per category, and</li><li>randomly throwing together categories to give them the same embedding (hashing)</li></ul>
 <p>In their approach, a category gets several compositional embeddings that can then be multiplied, for example, to get a final embedding. Each of these compositional embeddings is used by several categories, which is similar to the hashing trick. Still, the methods that the authors created ensure that no two final embeddings for two different categories will be the same, which is similar to what we have in a full hashing table.</p>
 <blockquote>It is a great method to have at your disposal, but my experiments show that you should never forget the easy solutions as well.</blockquote>
-<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
       </div>
     </div>
   </article>

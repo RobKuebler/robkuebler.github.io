@@ -45,7 +45,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-UfuHo5-H1cFNEKrN.webp" alt="Photo by Greg Rakozy on Unsplash" width="5616" height="3744" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@grakozy?utm_source=medium&amp;utm_medium=referral" rel="noopener">Greg Rakozy</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p><span>In</span> this article, I want to combine two concepts discussed in earlier posts: <strong>Bayesian modeling</strong> and <strong>marketing mix modeling</strong>. Since the chances are high that you are unfamiliar with both topics, let me give you a quick introduction and further readings. I will</p>
 <ol><li>motivate what marketing mix modeling is,</li><li>what Bayesian modeling is, and</li><li>why it makes sense to combine both.</li></ol>
 <p>Then, I will show you how to do it in practice using <a href="https://docs.pymc.io/en/v3/" rel="noopener">PyMC</a>.</p>
@@ -261,7 +260,6 @@ ax.legend(
 <p>We could now take the Bayesian model we created and extend it even further. For example, we can incorporate changing parameters over time. This can be useful if the TV carryover strength started at 0.8 two years ago but slowly declined to 0.5 over time, which is an example of <em>concept drift</em>. We can easily model this using <strong>Gaussian random walks</strong>,<strong> </strong>as shown in my other article about rolling regression:</p>
 <p><a href="https://towardsdatascience.com/rockin-rolling-regression-in-python-via-pymc3-e4722b6118cd" rel="noopener">Rockin‘ Rolling Regression in Python via PyMC3</a></p>
 <p>In the same way, we can model changing baselines. So far, we have treated the baseline as a single number fixed over the whole training period. But it may have also increased over time because of our strategic advertising efforts. This is hard to figure out using our old maximum likelihood models with hyperparameter optimization.</p>
-<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
       </div>
     </div>
   </article>

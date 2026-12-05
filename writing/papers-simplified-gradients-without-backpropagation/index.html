@@ -47,7 +47,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-bI6UTvavv7MruFQO.webp" alt="Photo by 愚木混株 cdd20 on Unsplash" width="3000" height="2000" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@cdd20?utm_source=medium&amp;utm_medium=referral" rel="noopener">愚木混株 cdd20</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p>In this article, we will take a look at a <a href="https://arxiv.org/abs/2202.08587" rel="noopener">recent paper</a> published by Atılım Güneş Baydin, Barak A. Pearlmutter, Don Syme, Frank Wood, and Philip Torr, published on February 17, 2022 —<strong> Gradients without Backpropagation</strong>. <a href="https://arxiv.org/abs/2202.08587" rel="noopener">You can find it here</a>.</p>
 <p>This paper is still under review, so it might change a bit later on. Still, the core idea, which is very neat, should remain intact. Let’s read the abstract from the paper:</p>
 <blockquote>Using backpropagation to compute gradients of objective functions for optimization has remained a mainstay of machine learning. Backpropagation, or reverse-mode differentiation, is a special case within the general family of automatic differentiation algorithms that also includes the forward mode. We present a method to compute gradients based solely on the directional derivative that one can compute exactly and efficiently via the forward mode. We call this formulation the <strong>forward gradient</strong>, an unbiased estimate of the gradient that can be evaluated in a single forward run of the function, <strong>entirely eliminating the need for backpropagation in gradient descent</strong>. We demonstrate forward gradient descent in a range of problems, showing <strong>substantial savings in computation</strong> and enabling <strong>training up to twice as fast</strong> in some cases.</blockquote>
@@ -139,8 +138,6 @@ g = grad_v_f.reshape(-<span class="hljs-number">1</span>, <span class="hljs-numb
 <h2>Conclusion</h2>
 <p>In this article, I reviewed the recent paper <a href="https://arxiv.org/abs/2202.08587" rel="noopener"><strong>Gradients without Backpropagation</strong></a> with you. The authors show how to do gradient descent only using a single forward pass instead of backpropagating through the network. This saves time and does not increase memory consumption.</p>
 <p>The authors implemented their approach in PyTorch, however, I am still waiting for them to publish it. All in all, I think it is a nicely written paper with a beautiful and neat idea that is easy to understand and even implement.</p>
-<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
-<p><strong>As the last point, if you</strong></p>
       </div>
     </div>
   </article>

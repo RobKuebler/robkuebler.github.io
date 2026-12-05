@@ -47,7 +47,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-BJvBREjljN7FQ10G.webp" alt="Photo by Peter Nguyen on Unsplash" width="3872" height="2592" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@peterng1618?utm_source=medium&amp;utm_medium=referral" rel="noopener">Peter Nguyen</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <h2>Flashback</h2>
 <p>In my last article, I introduced you to the world of marketing mix modeling. If you have not read it so far, please do before you proceed.</p>
 <p><a href="https://towardsdatascience.com/introduction-to-marketing-mix-modeling-in-python-d0dd81f4e794" rel="noopener">Introduction to Marketing Mix Modeling in Python</a></p>
@@ -341,7 +340,6 @@ ax.legend(
 <ol><li>We have talked about optimizing spendings and how this was not possible with the old model. Well, with the new one it is, but I will not go into detail here. In short, treat our <code>tuned_model</code> as a black-box function and optimize it with a program of your choice, for example, <strong>Optuna</strong> or <strong>scipy.optimize.minimize</strong>. Add some budget constraints to the optimization, such as the sum of spendings should be less than 1,000,000.</li><li>Feeding <strong>non-spending</strong> data into the model might improve it even more. Take the <strong>day of the week</strong>, the <strong>month</strong>, or the <strong>price of the product </strong>we want to sell, for example. Especially the price is an essential driver for sales: A regular iPhone offered for 10000 € would not generate many sales, while one for 100 € would be out of stock in a blink of an eye. Time features like the month can be interesting for seasonal products like fans or hot chocolate. Or special days like Christmas. Gather your thoughts, and make sure to add everything that can influence the sales!</li></ol>
 <h2>References</h2>
 <p>[1] S. Broadbent, One way TV advertisements work (1979). <em>Journal of the Market Research Society</em>, <em>21</em>(3), pp.139–166.</p>
-<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
       </div>
     </div>
   </article>

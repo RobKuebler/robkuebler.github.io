@@ -46,7 +46,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-uHa6X3ieK7AoglYr.jpg" alt="Photo by Tim Stief on Unsplash" width="2500" height="1670" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@timstief?utm_source=medium&amp;utm_medium=referral" rel="noopener">Tim Stief</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p><span>I</span>magine that you have a dataset <span class="tf" data-t="(&lt;em>X&lt;/em>, &lt;em>y&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X, y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mclose">)</span></span></span></span></span><!--/tf--> containing a <strong>huge amount of features</strong> that you want to use to solve a task such as regression or classification. While having more <strong>observations</strong> is always better, including too many <strong>features</strong> in a model can be counterproductive, be it for interpretability or even the model's performance. Consider this easy example:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -264,7 +263,6 @@ plt.show()</code></pre></div>
 <p>However, these methods can be too simple to extract the relevant information from the data properly — they underfit. To tackle this problem, we can use autoencoders that can transform the data in a way that is as complicated as we need it. Most of the time, we build autoencoders using neural networks, but other approaches exist, such as<a href="https://towardsdatascience.com/building-a-simple-auto-encoder-via-decision-trees-28ba9342a349" rel="noopener"> decision trees</a>.</p>
 <p>We have then seen how to build a vanilla and a convolutional autoencoder with Tensorflow in a few lines of code. You have also seen that more autoencoder types exist, depending on how you define your encoder and decoder.</p>
 <p>You can now start to explore autoencoders on your own, play around with them, and see if you can benefit from them for your problems. Have fun!</p>
-<p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
       </div>
     </div>
   </article>

@@ -46,7 +46,6 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<figure><img src="img/0-AuAcVpCbIgvvkAnj.webp" alt="Photo by Geranimo on Unsplash" width="4807" height="3372" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@geraninmo?utm_source=medium&amp;utm_medium=referral" rel="noopener">Geranimo</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p>Building machine learning models is fairly easy nowadays, but often, making good predictions is not enough. On top, we want to make <strong>causal statements</strong> about <strong>interventions</strong>. Knowing with high accuracy that a customer will leave our company is good, but knowing what to do about it — for example sending a coupon — is much better. This is a bit more involved, and I explained the basics in my other article.</p>
 <p><a href="https://towardsdatascience.com/easy-methods-for-causal-inference-bb5d3da4f8ca" rel="noopener">Easy Methods for Causal Inference</a></p>
 <p>I recommend reading this article before you continue. I showed you how you can easily come to causal statements whenever your features form a <strong>sufficient adjustment set</strong>, which I will also assume for the rest of the article.</p>
@@ -138,7 +137,6 @@ tar.fit(x=(X, t), y=y, epochs=<span class="hljs-number">3</span>)</code></pre></
 <h2>Conclusion</h2>
 <p>We have seen that the S- and T-learners can be viewed as two extremes for computing causal impacts. Both have their drawbacks and sometimes it can be beneficial to have something in the middle.</p>
 <p>TARNet and Dragonnet fill in this gap — they function similarly to an S-Learner, but with a mechanism that forces them to use the treatment variable explicitly. This might lead to improved performance, but as so often: there is no free lunch, also in causal inference. There might be cases where the S- or T-learner performs best, but it is still important to know alternative approaches for uplift modeling.</p>
-<p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
       </div>
     </div>
   </article>
