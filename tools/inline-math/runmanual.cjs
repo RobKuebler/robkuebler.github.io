@@ -1,0 +1,1 @@
+const apply=require('./manual.cjs');const P=JSON.parse(require('fs').readFileSync(__dirname+'/patches.json','utf8')).map(p=>({...p,tex:p.tex&&p.tex.fn?eval(p.tex.fn):p.tex}));apply(P,s=>console.log(s));
