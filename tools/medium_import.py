@@ -6,6 +6,7 @@ Usage: python3 -I tools/medium_import.py <export>/posts <slug-substring> [...]
 
 Article metadata lives in writing/articles.json (written here, hand-editable:
 "recommended" and "views" are set by hand). Images are downloaded next to the page.
+LaTeX screenshots listed in tools/formulas.json are then swapped for pre-rendered KaTeX (tools/apply_formulas.mjs, needs node).
 """
 import html, json, mimetypes, re, sys, urllib.request
 from pathlib import Path
@@ -357,5 +358,8 @@ if __name__ == "__main__":
         for key in args[1:]:
             f = next(p for p in sorted(posts.iterdir()) if key in p.name)
             convert(f)
+    if args != ["--index"]:  # LaTeX screenshots -> real KaTeX markup (tools/formulas.json)
+        import subprocess
+        subprocess.run(["node", str(ROOT / "tools" / "apply_formulas.mjs")], check=False)
     (W / "index.html").write_text(build_index(), encoding="utf8")
     print("index rebuilt")

@@ -13,6 +13,8 @@
 .prose li + li { margin-top: var(--space-2); }
 .prose figure { margin-block: var(--space-8); }
 .prose figure img { margin-inline: auto; border-radius: var(--radius-md); height: auto; }
+.prose figure.formula { overflow-x: auto; overflow-y: hidden; padding-block: var(--space-2); font-size: calc(1.15rem * var(--fs, 1)); }
+.prose figure.formula .katex-display { margin: 0; width: max-content; min-width: 100%; }
 .prose figcaption { margin-top: var(--space-2); text-align: center; font-size: 0.8125rem; line-height: 1.45; font-weight: 500; color: var(--text-subtle); }
 /* Code window: dark Evergreen panel, bar with dots, language and copy button */
 .code { border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-inverse); color: var(--text-inverse); box-shadow: var(--shadow-md); }
