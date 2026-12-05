@@ -257,7 +257,7 @@ body {
 main { flex: 1; }
 img { max-width: 100%; display: block; }
 ::selection { background: var(--selection); color: var(--text); }
-:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-xs); }
 code, pre { font-family: var(--font-code); font-size: 0.875rem; line-height: 1.6; }
 /* Motion: one ease-out curve everywhere. Reduced motion drops movement (each mover lists its own
    override below) but keeps colour, shadow and opacity feedback. */

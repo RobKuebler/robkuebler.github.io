@@ -310,7 +310,7 @@ html, body, .reveal-viewport { background: var(--bg); }
 /* Dark slides: section dividers are centred, the cover is left-aligned with the circle motif */
 [data-theme="dark"] .frame { justify-content: center; align-items: center; text-align: center; }
 .reveal .slides .frame.cover { align-items: flex-start; text-align: left; position: relative; }
-.reveal .slides .cover h1 { font-size: 5.25rem; }
+.reveal .slides .cover h1 { font-size: var(--type-title-lg); }
 .reveal .slides .cover .sub { font-size: 1.75rem; margin-top: 20px; max-width: 720px; }
 .reveal .slides .cover .name { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; color: var(--text); margin-top: 56px; }
 
@@ -389,6 +389,9 @@ html, body, .reveal-viewport { background: var(--bg); }
 .reveal .fragment { transition: opacity .45s cubic-bezier(0.16, 1, 0.3, 1); }
 svg .fragment:not(.visible) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .reveal .fragment { transition: none !important; } }
+
+/* Keyboard focus: links and reveal's controls */
+.reveal a:focus-visible, .reveal button:focus-visible, .reveal .controls button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: var(--radius-xs); }
 
 /* PDF export (?print-pdf) */
 html.print-pdf .reveal .slides > .pdf-page > section { height: 720px !important; min-height: 720px; }
