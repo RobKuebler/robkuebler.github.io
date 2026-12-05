@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://towardsdatascience.com/get-uncertainty-estimates-in-neural-networks-for-free-48f2edb82c8f">Towards Data Science</a></p>
       <h1 class="h1">Get Uncertainty Estimates in Regression Neural Networks for Free</h1>
       <p class="lead">Given the right loss function, a standard neural network can output uncertainty as well</p>
       <p class="meta"><time datetime="2022-04-22">April 22, 2022</time> · 9 min read</p>
@@ -162,7 +163,6 @@ y = tf.sin(X) + tf.random.normal(mean=<span class="hljs-number">0</span>, stddev
 <p><strong>Bonus (thanks to the great inputs of </strong><a href="https://www.linkedin.com/in/carlosayam/" rel="noopener"><strong>Carlos Aya-Moreno</strong></a><strong>):</strong> An additional way of getting uncertainty estimates is by using bootstrapping. Basically, this is what is happing if you use random forests: you create <em>b</em> smaller datasets from your original dataset by subsampling, train a model on each of them, and then you get <em>b </em>different predictions for an input. The mean of these <em>b</em> predictions is your final prediction, while the standard deviation of these <em>b</em> predictions is a measure of uncertainty. For example, if all of the <em>b</em> models’ outputs are kind of the same, the uncertainty will be small.</p>
 <p>The problem with this approach is, however, that you need to train <em>b</em> different models, which can be quite expensive. In random forests, it works well because a single decision tree is fast and easy to fit. For neural networks, things look darker. There was also <a href="https://www.gatsby.ucl.ac.uk/~balaji/why_arent_bootstrapped_neural_networks_better.pdf" rel="noopener">research</a> done by Jeremy Nixon et al. that even leaving the computational issue aside, bootstrapping neural networks might not be too beneficial.</p>
 <p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
-        <p class="origin">Originally published on <a href="https://towardsdatascience.com/get-uncertainty-estimates-in-neural-networks-for-free-48f2edb82c8f">Towards Data Science</a>.</p>
       </div>
     </div>
   </article>

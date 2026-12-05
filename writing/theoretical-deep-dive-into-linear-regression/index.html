@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://towardsdatascience.com/theoretical-deep-dive-into-linear-regression-e53c579aef5b">Towards Data Science</a></p>
       <h1 class="h1">Theoretical Deep Dive into Linear Regression</h1>
       <p class="lead">Learn about why linear regression is how it is, and how to naturally extend it in various ways</p>
       <p class="meta"><time datetime="2023-06-23">June 23, 2023</time> · 9 min read</p>
@@ -147,7 +148,6 @@
 <p>Then we have seen that minimizing the mean squared error is equivalent to maximizing the likelihood of the observed values. If we impose a prior normal distribution on the learnable parameters, we end up with Tikhonov (and L2 as a special case) regularization. We can use different prior distributions such as the Laplace distribution as well, but then there are no closed solution formulas anymore. Still, convex programming approaches also let you find the best parameters.</p>
 <p>As a last step, we found a lot of direct solution formulas for each minimization problem considered. These formulas are usually not used in practice for large datasets, but we could see that the solutions are always unique. And we also learned to do some calculus on the way. 😉</p>
 <p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
-        <p class="origin">Originally published on <a href="https://towardsdatascience.com/theoretical-deep-dive-into-linear-regression-e53c579aef5b">Towards Data Science</a>.</p>
       </div>
     </div>
   </article>

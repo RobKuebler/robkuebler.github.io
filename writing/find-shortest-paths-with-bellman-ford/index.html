@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/find-shortest-paths-with-bellman-ford-b1718b47bcb8">Medium</a></p>
       <h1 class="h1">Find Shortest Paths With Bellman-Ford</h1>
       <p class="lead">With implementations in Python and Rust</p>
       <p class="meta"><time datetime="2024-01-23">January 23, 2024</time> · 8 min read</p>
@@ -163,7 +164,6 @@ prev[start] = start
 <p>While there is a faster algorithm — namely Dijkstra’s algorithm — we cannot use it for our example since <strong>Dijkstra assumes positive edge weights</strong>. That’s why forced ourselves to use another algorithm by sprinkling in some negative edge weights. 😉</p>
 <p>So, whenever you have to implement a shortest path algorithm or use a library that does it for you, you know how it works under the hood.</p>
 <p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
-        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/find-shortest-paths-with-bellman-ford-b1718b47bcb8">Medium</a>.</p>
       </div>
     </div>
   </article>

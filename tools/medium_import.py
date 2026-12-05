@@ -176,7 +176,8 @@ def convert(src, slug_hint=None):
                 parts.append(code_block(esc(text), lang or ("bash" if _SHELL.match(text) else None)))
         elif n in ("h3", "h4"):
             clean_inline(b)
-            parts.append(f"<h{2 if n=='h3' else 3}>{b.decode_contents()}</h{2 if n=='h3' else 3}>")
+            lvl = 2 if n == "h3" or not any(p.startswith("<h2") for p in parts) else 3  # never open with an h3
+            parts.append(f"<h{lvl}>{b.decode_contents()}</h{lvl}>")
         elif n in ("p", "blockquote", "ul", "ol"):
             clean_inline(b)
             if n in ("ul", "ol"):
@@ -289,6 +290,7 @@ def article_page(r, content):
                         crumb_href="/writing/", crumb="Writing")
         + f"""  <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="{esc(r["canonical"])}">{"Towards Data Science" if r["tds"] else "Medium"}</a></p>
       <h1 class="h1">{esc(r["title"])}</h1>
       {sub}
       <p class="meta"><time datetime="{r["date"]}">{fmt_date(r["date"])}</time> · {r["minutes"]} min read</p>
@@ -299,7 +301,6 @@ def article_page(r, content):
     <div class="container">
       <div class="prose">
 {content}
-        <p class="origin">Originally published on <a href="{esc(r["canonical"])}">{"Towards Data Science" if r["tds"] else "Medium"}</a>.</p>
       </div>
     </div>
   </article>

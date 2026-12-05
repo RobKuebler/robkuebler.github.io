@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/solving-the-subset-sum-problem-2f0eab761103">Medium</a></p>
       <h1 class="h1">Solving Subset Sum</h1>
       <p class="lead">Let us fire different algorithm paradigms on this problem!</p>
       <p class="meta"><time datetime="2023-11-14">November 14, 2023</time> · 7 min read</p>
@@ -184,7 +185,6 @@ t = <span class="hljs-built_in">sum</span>([bit*number <span class="hljs-keyword
 <p>However, note that there are of course way better algorithms to solve this problem.</p>
 <ul><li>There is the <a href="https://en.wikipedia.org/wiki/Subset_sum_problem#cite_note-8" rel="noopener">Schroeppel-Shamir algorithm</a> that is <strong>strictly better than Meet-in-the-middle</strong>. It has the same run time, but a smaller memory footprint of about <em>O</em>(2⁰˙²⁵<em>ⁿ</em>) (ignoring polynomial factors). This is maybe something for another article.</li><li>There is an <a href="https://arxiv.org/abs/1612.02788" rel="noopener">algorithm by Bansal et al.</a> that uses a polynomial amount of memory, but is <strong>faster than O(2<em>ⁿ</em>)</strong>. Their exponent is 0.86<em>n</em> instead of <em>n, </em>but they also ignore polynomial factors in the input size. Still, asymptotically, it is strictly better than brute-force.</li></ul>
 <p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
-        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/solving-the-subset-sum-problem-2f0eab761103">Medium</a>.</p>
       </div>
     </div>
   </article>
