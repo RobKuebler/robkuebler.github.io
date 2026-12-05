@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://towardsdatascience.com/outlier-detection-with-autoencoders-6c7ac3e2aa90">Towards Data Science</a></p>
       <h1 class="h1">Outlier Detection With Autoencoders</h1>
       <p class="lead">If you cannot compress it, there is probably something wrong with it</p>
       <p class="meta"><time datetime="2022-11-02">November 2, 2022</time> · 6 min read</p>
@@ -209,7 +210,6 @@ pd.DataFrame({
 <p>Outliers have the potential to break analyses and models. Hence, we should be able to spot and deal with them. One way to do this is by using autoencoders: a machine learning model — often a neural network — that encodes and then decodes data again. If the encoding/decoding step does not work well for a data point, this point might be an outlier.</p>
 <p>This fundamental idea is neat, but you still have to <strong>put a lot of thought</strong> into how to design the autoencoder. While this can be extremely difficult, it is something that you cannot do with other outlier detection models. Isolation forests and co. have a fixed architecture that only lets you adjust some hyperparameters. With autoencoders, you are free — with all the advantages and disadvantages.</p>
 <p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
-        <p class="origin">Originally published on <a href="https://towardsdatascience.com/outlier-detection-with-autoencoders-6c7ac3e2aa90">Towards Data Science</a>.</p>
       </div>
     </div>
   </article>

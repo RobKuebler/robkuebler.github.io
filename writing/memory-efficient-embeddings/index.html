@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://towardsdatascience.com/memory-efficient-embeddings-d637cba7f006">Towards Data Science</a></p>
       <h1 class="h1">Memory-Efficient Embeddings</h1>
       <p class="lead">Creating smaller models with a new kind of embedding layer</p>
       <p class="meta"><time datetime="2024-01-01">January 1, 2024</time> · 11 min read</p>
@@ -256,7 +257,6 @@ evaluation_ds = tf.data.Dataset.from_tensor_slices((X_evaluation, y_evaluation))
 <p>In their approach, a category gets several compositional embeddings that can then be multiplied, for example, to get a final embedding. Each of these compositional embeddings is used by several categories, which is similar to the hashing trick. Still, the methods that the authors created ensure that no two final embeddings for two different categories will be the same, which is similar to what we have in a full hashing table.</p>
 <blockquote>It is a great method to have at your disposal, but my experiments show that you should never forget the easy solutions as well.</blockquote>
 <p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
-        <p class="origin">Originally published on <a href="https://towardsdatascience.com/memory-efficient-embeddings-d637cba7f006">Towards Data Science</a>.</p>
       </div>
     </div>
   </article>

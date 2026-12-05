@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://towardsdatascience.com/conducting-bayesian-inference-in-python-using-pymc3-d407f8d934a5">Towards Data Science</a></p>
       <h1 class="h1">Conducting Bayesian Inference in Python using PyMC3</h1>
       <p class="lead">Revisiting the coin example and using PyMC to solve it computationally</p>
       <p class="meta"><time datetime="2020-12-23">December 23, 2020</time> · 7 min read</p>
@@ -140,7 +141,6 @@ tosses = [
 <p>But the real fun starts now: You can start building more complicated models, such as <a href="https://en.wikipedia.org/wiki/Bayesian_linear_regression" rel="noopener">Bayesian linear regression</a>, where each weight is a parameter, for example with a normally distributed prior for each parameter. By doing this, we have credible intervals around each parameter and even around predictions, which is a great thing to have. You could also implement <a href="https://en.wikipedia.org/wiki/Latent_Dirichlet_allocation" rel="noopener">Latent Dirichlet allocation</a> for unsupervised topic modeling for NLP problems in PyMC or <a href="https://facebook.github.io/prophet/" rel="noopener">Facebook’s Prophet</a> for time series forecasting.</p>
 <p>But you can start smaller. How about you have data that is <a href="https://en.wikipedia.org/wiki/Binomial_distribution" rel="noopener">binomially distributed</a> with parameters <em>n</em> and <em>p</em>, which you want to estimate. You can simulate it via <code>np.random.binomial(n=23, p=0.1, size=100)</code> using numpy, for example. <em>p</em> is a probability again, you know which prior works well for that. <em>n</em> is an integer. Distributions over integers are another binomial distribution, or the <a href="https://en.wikipedia.org/wiki/Poisson_distribution" rel="noopener">Poisson distribution</a>, among others. Just play around a bit!</p>
 <p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
-        <p class="origin">Originally published on <a href="https://towardsdatascience.com/conducting-bayesian-inference-in-python-using-pymc3-d407f8d934a5">Towards Data Science</a>.</p>
       </div>
     </div>
   </article>

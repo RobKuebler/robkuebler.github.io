@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://towardsdatascience.com/easy-methods-for-causal-inference-bb5d3da4f8ca">Towards Data Science</a></p>
       <h1 class="h1">Easy Methods for Causal Inference</h1>
       <p class="lead">Use your favorite models in combination with meta-learners to make valid causal statements</p>
       <p class="meta"><time datetime="2024-02-20">February 20, 2024</time> · 8 min read</p>
@@ -166,7 +167,6 @@ treatment_effects = model_1.predict(data_without_treatment) - model_0.predict(da
 <p>Both methods have their strength and weaknesses. When doing S-learning, the model could choose to ignore the treatment feature, for example. In this case, the predicted treatment effects would all be zero, even if the truth is different. The T-learner has the problem that one of the two datasets could be really small. If there are only 10 observations with a treatment value of 1, you probably cannot trust this model too much.</p>
 <p>There are other methods, such as the <a href="https://arxiv.org/abs/1706.03461" rel="noopener">X-learner by Künzet et al.</a> to address these problems, and we might cover them in a future post.</p>
 <p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
-        <p class="origin">Originally published on <a href="https://towardsdatascience.com/easy-methods-for-causal-inference-bb5d3da4f8ca">Towards Data Science</a>.</p>
       </div>
     </div>
   </article>

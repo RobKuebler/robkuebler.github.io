@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://towardsdatascience.com/understanding-by-implementing-k-nearest-neighbors-469d6f84b8a9">Towards Data Science</a></p>
       <h1 class="h1">Understanding by Implementing: k-Nearest Neighbors</h1>
       <p class="lead">Learn how the k-Nearest Neighbors Classifier works and implement it in Python</p>
       <p class="meta"><time datetime="2021-01-06">January 6, 2021</time> · 9 min read</p>
@@ -201,7 +202,6 @@ my_knn.predict_proba([[<span class="hljs-number">0</span>, <span class="hljs-num
 <p>We then implemented it in a straightforward way, mimicking the scikit-learn API. This means that you can also use this estimator in scikit-learn’s pipelines and grid searches. This is a great benefit since we even have the hyperparameter <em>k</em> that you can optimize using grid search, random search, or Bayesian optimization.</p>
 <p>However, this algorithm has some serious issues. It is not suitable for large datasets and it can’t be deployed on weaker machines for making predictions. Together with the susceptibility to the curse of dimensionality, it is an algorithm that is theoretically nice but can only be used for smaller data sets.</p>
 <p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
-        <p class="origin">Originally published on <a href="https://towardsdatascience.com/understanding-by-implementing-k-nearest-neighbors-469d6f84b8a9">Towards Data Science</a>.</p>
       </div>
     </div>
   </article>

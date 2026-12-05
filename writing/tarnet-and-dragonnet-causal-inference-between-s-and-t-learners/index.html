@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://towardsdatascience.com/tarnet-and-dragonnet-causal-inference-between-s-and-t-learners-0444b8cc65bd">Towards Data Science</a></p>
       <h1 class="h1">TARNet and Dragonnet: Causal Inference Between S- And T-Learners</h1>
       <p class="lead">Learn how to build neural networks for direct causal inference</p>
       <p class="meta"><time datetime="2024-03-05">March 5, 2024</time> · 5 min read</p>
@@ -136,7 +137,6 @@ tar.fit(x=(X, t), y=y, epochs=<span class="hljs-number">3</span>)</code></pre></
 <p>We have seen that the S- and T-learners can be viewed as two extremes for computing causal impacts. Both have their drawbacks and sometimes it can be beneficial to have something in the middle.</p>
 <p>TARNet and Dragonnet fill in this gap — they function similarly to an S-Learner, but with a mechanism that forces them to use the treatment variable explicitly. This might lead to improved performance, but as so often: there is no free lunch, also in causal inference. There might be cases where the S- or T-learner performs best, but it is still important to know alternative approaches for uplift modeling.</p>
 <p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
-        <p class="origin">Originally published on <a href="https://towardsdatascience.com/tarnet-and-dragonnet-causal-inference-between-s-and-t-learners-0444b8cc65bd">Towards Data Science</a>.</p>
       </div>
     </div>
   </article>

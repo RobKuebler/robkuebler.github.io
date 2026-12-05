@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://towardsdatascience.com/rockin-rolling-regression-in-python-via-pymc3-e4722b6118cd">Towards Data Science</a></p>
       <h1 class="h1">Rockin‘ Rolling Regression in Python via PyMC</h1>
       <p class="lead">Learn how to deal with varying parameters</p>
       <p class="meta"><time datetime="2021-12-03">December 3, 2021</time> · 9 min read</p>
@@ -247,7 +248,6 @@ plt.legend()</code></pre></div>
 <p>Note, however, that this model is only for <strong>inference</strong>, i.e. determining the parameters. Predicting the future is difficult due to the random nature of random walks that would give you large uncertainty bounds the further you go into the future. To create predictions, you could try to find a formula for the slope, intercept, and all other parameters over time and use this in your model. In the example, we had <em>a</em>(<em>t</em>) = sin(<em>t</em>/20)/3 and <em>b</em>(<em>t</em>) = √<em>t, </em>so the final model equation is <em>y</em> = sin(<em>t</em>/20)/3 * <em>x</em> + √<em>t. </em>And the result looks quite mesmerizing:</p>
 <figure><img src="img/1-Hi4u7BEkqTtwo586Ac6Yfw.webp" alt="Image by the author." width="999" height="658" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
 <p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
-        <p class="origin">Originally published on <a href="https://towardsdatascience.com/rockin-rolling-regression-in-python-via-pymc3-e4722b6118cd">Towards Data Science</a>.</p>
       </div>
     </div>
   </article>

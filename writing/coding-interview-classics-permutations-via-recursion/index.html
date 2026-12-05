@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/coding-interview-classics-permutations-via-recursion-6f1a05a300af">Medium</a></p>
       <h1 class="h1">Coding Interview Classics: Permutations via Recursion</h1>
       <p class="lead">Learn to create permutations recursively</p>
       <p class="meta"><time datetime="2023-03-27">March 27, 2023</time> · 6 min read</p>
@@ -45,7 +46,7 @@
       <div class="prose">
 <figure><img src="img/0-Xq-HFmPYMMTPJBhx.webp" alt="Photo by Marek Piwnicki on Unsplash" width="5472" height="3420" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@marekpiwnicki?utm_source=medium&amp;utm_medium=referral" rel="noopener">Marek Piwnicki</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure>
 <p><span>We</span> all have probably needed it at some point in our programming career: permutations, i.e. rearrangements of some given array. As an example, let us assume that we want to visit the four cities A, B, C, and D. These cities have some distance from each other, and of course, we want to find the shortest path to achieve our goal.</p>
-<h3>Motivation: Visiting Cities</h3>
+<h2>Motivation: Visiting Cities</h2>
 <p>For the people who know: this is an instance of the <a href="https://en.wikipedia.org/wiki/Hamiltonian_path_problem" rel="noopener">Hamiltonian path problem</a>, which in turn is a special case of the <a href="https://en.wikipedia.org/wiki/Travelling_salesman_problem" rel="noopener">travelling salesman problem</a>. These problems are <em>NP-complete</em>, meaning that there are probably extremely hard to solve generally. Still, we could come up with a simple algorithm: brute-force search — just try all the different routes! For example, <strong>A →B →C →D</strong> or <strong>B →D →A →C</strong> or <strong>A →C →D →B</strong> or… you get the gist of it. Each different tour is a permutation of the cities A, B, C, and D.</p>
 <figure><img src="img/1-sZdmPk6OXNj7SQu7RfhcgA.webp" alt="Image by the author." width="2240" height="764" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
 <blockquote><strong><em>Note:</em></strong><em> If we have n cities (or in general: distinct elements), there are exactly </em>n<em>! = </em>n<em> * (</em>n<em>-1) * (</em>n<em>-2) * … * 2 * 1 many permutations since there are </em><strong>n<em> possibilities for the first city</em></strong><em> to visit, </em><strong>n<em>-1 for the second</em></strong><em>, … This is a number that goes out of hand very fast. Up to 10 cities everything should still be fine, but at some point it is just no fun anymore. Still, let us focus on solving the problem!</em></blockquote>
@@ -150,7 +151,6 @@ Output: [[<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,
 <p>In a later article, I will show you how to find the (lexicographically) next permutation, given an array, e.g. the output of some yet-to-be-defined <code>next_permutation</code> function given <code>[2, 4, 3, 1]</code> should be <code>[3, 1, 2, 4]</code> . If we have a method like this, we can just cycle through all permutations step by step.</p>
 <p>I hope that you learned something new, interesting, and useful today. Thanks for reading!</p>
 <p><strong>As the last point, if you</strong></p>
-        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/coding-interview-classics-permutations-via-recursion-6f1a05a300af">Medium</a>.</p>
       </div>
     </div>
   </article>

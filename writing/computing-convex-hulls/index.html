@@ -34,6 +34,7 @@
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
+      <p class="eyebrow origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/computing-convex-hulls-b08c9c48ab5a">Medium</a></p>
       <h1 class="h1">Computing Convex Hulls</h1>
       <p class="lead">Aka how to wrap a bunch of points</p>
       <p class="meta"><time datetime="2023-11-18">November 18, 2023</time> · 5 min read</p>
@@ -174,7 +175,6 @@ make_path(hull_egdes)
 <p>In this article, we have defined what the convex hull problem is and how to solve it. With the observation that a line on the convex hull has no points on either the left or right side, we could define two simple algorithms — a brute-force solution with a run time of <em>O</em>(<em>n</em>³), and the gift wrapping algorithm that runs in time <em>O</em>(<em>nh</em>), which is pretty fast already.</p>
 <p>If you are interested, we can cover more algorithms in future posts, such as <strong>quick hull</strong> than runs in time <em>O</em>(<em>n</em>·log(<em>n</em>)) and resembles quick sort. There is also <a href="https://en.wikipedia.org/wiki/Chan%27s_algorithm" rel="noopener">Chan’s algorithm</a> that cleverly combines <em>n</em>·log(<em>n</em>) algorithms such as quick hull and gift wrapping to create an algorithm that runs in an optimal run time of <em>O</em>(<em>n</em>·log(<em>h</em>)).</p>
 <p>I hope that you learned something new, interesting, and valuable today. Thanks for reading!</p>
-        <p class="origin">Originally published on <a href="https://medium.com/@dr-robert-kuebler/computing-convex-hulls-b08c9c48ab5a">Medium</a>.</p>
       </div>
     </div>
   </article>
