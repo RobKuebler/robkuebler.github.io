@@ -19,7 +19,7 @@ createServer(async (req, res) => {
       await appendFile(join(dir, 'feedback.jsonl'), JSON.stringify({ key: String(key), note: String(note), at: new Date().toISOString() }) + '\n');
       res.writeHead(204).end(); return;
     }
-    if (url.pathname === '/' || url.pathname === '/review') { execFileSync('node', [join(dir, 'build-review.mjs')], { cwd: root }); res.writeHead(302, { location: '/tools/diagrams/review.html' }).end(); return; }
+    if (url.pathname === '/' || url.pathname === '/review') { execFileSync('node', [join(dir, 'build-review.mjs'), ...(url.searchParams.has('all') ? ['--all'] : [])], { cwd: root }); res.writeHead(302, { location: '/tools/diagrams/review.html' }).end(); return; }
     if (url.pathname === '/tools/diagrams/review.html') execFileSync('node', [join(dir, 'build-review.mjs')], { cwd: root });
     let p = normalize(join(root, decodeURIComponent(url.pathname)));
     if (!p.startsWith(root)) { res.writeHead(403).end(); return; }
