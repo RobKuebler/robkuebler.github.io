@@ -28,7 +28,7 @@ for (const [slug, entries] of Object.entries(bySlug)) {
   const file = join(ROOT, "writing", slug, "index.html");
   let html = readFileSync(file, "utf8");
   for (const [src, latex] of entries) {
-    const rendered = katex.renderToString(latex, { displayMode: true, throwOnError: true, strict: "ignore", trust: false });
+    const rendered = katex.renderToString(latex, { displayMode: true, throwOnError: true, strict: "ignore", trust: (c) => c.command === "\\htmlClass" });  // htmlClass: row highlights etc. (class styled in writing.css)
     // every copy of this image on the page: the original figure, or one we converted earlier
     const both = new RegExp('<figure><img src="' + esc(src) + '"[^>]*>(?:<figcaption>.*?</figcaption>)?</figure>|<figure class="formula" data-src="' + esc(src) + '"[^>]*>.*?</figure>', "gs");
     let n = 0;

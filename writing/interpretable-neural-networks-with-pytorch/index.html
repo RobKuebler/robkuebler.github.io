@@ -241,9 +241,845 @@ x = torch.hstack(<span class="hljs-number">3</span>*[x])
     plt.title(<span class="hljs-string">f&#x27;Feature <span class="hljs-subst">{i+<span class="hljs-number">1</span>}</span>&#x27;</span>)
     plt.show()</code></pre></div>
 <p>and get</p>
-<figure><img src="img/1-hs8cW_plBWB52DWe5V8bBg.webp" alt="Line chart of Feature 1's score against feature value: a nearly straight rising line from about -17 to 12." width="445" height="308" loading="lazy"></figure>
-<figure><img src="img/1-GcWuUiG4bzVrJio3YRwsuw.webp" alt="Line chart of Feature 2's score: a U-shaped curve with its minimum near 0 and scores around 33 at both ends." width="433" height="308" loading="lazy"></figure>
-<figure><img src="img/1-BKFtqgAHXXppxwA3xBo-_g.webp" alt="Line chart of Feature 3's score: a rising S-shaped curve, flat near 0 and steep beyond about plus or minus 2." width="445" height="308" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-hs8cW_plBWB52DWe5V8bBg.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 557.438516 335.477578" width="557" role="img" aria-label="Score of feature 1 against its value: a nearly straight rising line from about -17 at -5 to 12 at 5, i.e. a linear effect.">
+ <g>
+  <g>
+   <path d="M 0 335.47 
+L 557.43 335.47 
+L 557.43 0 
+L 0 0 
+L 0 335.47 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 52.79 287.83 
+L 548.79 287.83 
+L 548.79 26.03 
+L 52.79 26.03 
+L 52.79 287.83 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <path d="M 157.72 287.83 
+L 443.87 287.83 
+L 443.87 26.03 
+L 157.72 26.03 
+z
+" clip-path="url(#mf09f64-p65f254c3b3)" style="fill: var(--primary-soft); opacity: 0.7"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="mf09f64-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#mf09f64-m6a9aebe293" x="110.02" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="110.02" y="305.59" transform="rotate(-0 110.02 305.59)">-4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mf09f64-m6a9aebe293" x="205.41" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="205.41" y="305.59" transform="rotate(-0 205.41 305.59)">-2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mf09f64-m6a9aebe293" x="300.79" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="300.79" y="305.59" transform="rotate(-0 300.79 305.59)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mf09f64-m6a9aebe293" x="396.18" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="396.18" y="305.59" transform="rotate(-0 396.18 305.59)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mf09f64-m6a9aebe293" x="491.56" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="491.56" y="305.59" transform="rotate(-0 491.56 305.59)">4</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="300.79" y="323.47" transform="rotate(-0 300.79 323.47)">Feature value</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 52.79 252.45 
+L 548.79 252.45 
+" clip-path="url(#mf09f64-p65f254c3b3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="49.29" y="257.58" transform="rotate(-0 49.29 257.58)">-15</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.79 217.07 
+L 548.79 217.07 
+" clip-path="url(#mf09f64-p65f254c3b3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="49.29" y="222.20" transform="rotate(-0 49.29 222.20)">-10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.79 181.70 
+L 548.79 181.70 
+" clip-path="url(#mf09f64-p65f254c3b3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="49.29" y="186.82" transform="rotate(-0 49.29 186.82)">-5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.79 146.32 
+L 548.79 146.32 
+" clip-path="url(#mf09f64-p65f254c3b3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="49.29" y="151.45" transform="rotate(-0 49.29 151.45)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.79 110.94 
+L 548.79 110.94 
+" clip-path="url(#mf09f64-p65f254c3b3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="49.29" y="116.07" transform="rotate(-0 49.29 116.07)">5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.79 75.56 
+L 548.79 75.56 
+" clip-path="url(#mf09f64-p65f254c3b3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="49.29" y="80.69" transform="rotate(-0 49.29 80.69)">10</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.88" y="156.93" transform="rotate(-90 19.88 156.93)">Score (impact on ŷ)</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 62.33 261.33 
+L 67.15 259.60 
+L 71.97 257.53 
+L 76.78 255.46 
+L 81.60 253.39 
+L 86.42 251.32 
+L 91.24 249.24 
+L 96.05 247.17 
+L 100.87 245.10 
+L 105.69 243.02 
+L 110.51 240.95 
+L 115.32 238.88 
+L 120.14 236.81 
+L 124.96 234.73 
+L 129.78 232.66 
+L 134.59 230.59 
+L 139.41 228.52 
+L 144.23 226.44 
+L 149.05 224.37 
+L 153.86 222.30 
+L 158.68 220.22 
+L 163.50 218.13 
+L 168.31 216.03 
+L 173.13 213.92 
+L 177.95 211.79 
+L 182.77 209.66 
+L 187.58 207.53 
+L 192.40 205.39 
+L 197.22 203.25 
+L 202.04 201.13 
+L 206.85 199.03 
+L 211.67 196.95 
+L 216.49 194.91 
+L 221.31 192.91 
+L 226.12 190.96 
+L 230.94 189.05 
+L 235.76 187.18 
+L 240.58 185.34 
+L 245.39 183.51 
+L 250.21 181.69 
+L 255.03 179.85 
+L 259.85 177.98 
+L 264.66 176.04 
+L 269.48 174.03 
+L 274.30 171.94 
+L 279.12 169.76 
+L 283.93 167.49 
+L 288.75 165.14 
+L 293.57 162.73 
+L 298.38 160.28 
+L 303.20 157.82 
+L 308.02 155.38 
+L 312.84 152.97 
+L 317.65 150.62 
+L 322.47 148.35 
+L 327.29 146.17 
+L 332.11 144.08 
+L 336.92 142.07 
+L 341.74 140.13 
+L 346.56 138.25 
+L 351.38 136.42 
+L 356.19 134.59 
+L 361.01 132.77 
+L 365.83 130.93 
+L 370.65 129.06 
+L 375.46 127.15 
+L 380.28 125.20 
+L 385.10 123.20 
+L 389.92 121.16 
+L 394.73 119.08 
+L 399.55 116.98 
+L 404.37 114.86 
+L 409.19 112.72 
+L 414.00 110.58 
+L 418.82 108.45 
+L 423.64 106.31 
+L 428.45 104.19 
+L 433.27 102.08 
+L 438.09 99.98 
+L 442.91 97.89 
+L 447.72 95.81 
+L 452.54 93.74 
+L 457.36 91.66 
+L 462.18 89.59 
+L 466.99 87.52 
+L 471.81 85.45 
+L 476.63 83.37 
+L 481.45 81.30 
+L 486.26 79.23 
+L 491.08 77.16 
+L 495.90 75.08 
+L 500.72 73.01 
+L 505.53 70.94 
+L 510.35 68.87 
+L 515.17 66.79 
+L 519.99 64.72 
+L 524.80 62.65 
+L 529.62 60.57 
+L 534.44 58.51 
+L 539.26 56.78 
+" clip-path="url(#mf09f64-p65f254c3b3)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 52.79 287.83 
+L 52.79 26.03 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 52.79 287.83 
+L 548.79 287.83 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 12.5px;  text-anchor: middle; fill: var(--text-subtle)" x="300.79" y="43.38" transform="rotate(-0 300.79 43.38)">range of the training data</text>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 15px;  text-anchor: start; fill: var(--text)" x="52.79" y="20.03" transform="rotate(-0 52.79 20.03)">Feature 1</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="mf09f64-p65f254c3b3">
+   <rect x="52.79" y="26.03" width="496" height="261.8"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
+<figure class="diagram" data-src="img/1-GcWuUiG4bzVrJio3YRwsuw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 552.567969 335.477578" width="553" role="img" aria-label="Score of feature 2 against its value: a U-shaped curve with its minimum of about -2 near 0 and scores of about 33 at both -5 and 5, i.e. a quadratic effect.">
+ <g>
+  <g>
+   <path d="M 0 335.47 
+L 552.56 335.47 
+L 552.56 0 
+L 0 0 
+L 0 335.47 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 47.92 287.83 
+L 543.92 287.83 
+L 543.92 26.03 
+L 47.92 26.03 
+L 47.92 287.83 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <path d="M 152.85 287.83 
+L 439.00 287.83 
+L 439.00 26.03 
+L 152.85 26.03 
+z
+" clip-path="url(#ma42d82-p428123fbeb)" style="fill: var(--primary-soft); opacity: 0.7"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="ma42d82-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#ma42d82-m6a9aebe293" x="105.15" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="105.15" y="305.59" transform="rotate(-0 105.15 305.59)">-4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ma42d82-m6a9aebe293" x="200.54" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="200.54" y="305.59" transform="rotate(-0 200.54 305.59)">-2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ma42d82-m6a9aebe293" x="295.92" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="295.92" y="305.59" transform="rotate(-0 295.92 305.59)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ma42d82-m6a9aebe293" x="391.31" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="391.31" y="305.59" transform="rotate(-0 391.31 305.59)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ma42d82-m6a9aebe293" x="486.69" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="486.69" y="305.59" transform="rotate(-0 486.69 305.59)">4</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="295.92" y="323.47" transform="rotate(-0 295.92 323.47)">Feature value</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 47.92 258.74 
+L 543.92 258.74 
+" clip-path="url(#ma42d82-p428123fbeb)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="44.42" y="263.87" transform="rotate(-0 44.42 263.87)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.92 200.56 
+L 543.92 200.56 
+" clip-path="url(#ma42d82-p428123fbeb)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="44.42" y="205.69" transform="rotate(-0 44.42 205.69)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.92 142.39 
+L 543.92 142.39 
+" clip-path="url(#ma42d82-p428123fbeb)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="44.42" y="147.52" transform="rotate(-0 44.42 147.52)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.92 84.21 
+L 543.92 84.21 
+" clip-path="url(#ma42d82-p428123fbeb)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="44.42" y="89.34" transform="rotate(-0 44.42 89.34)">30</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.88" y="156.93" transform="rotate(-90 19.88 156.93)">Score (impact on ŷ)</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 57.46 68.22 
+L 62.28 72.52 
+L 67.10 77.68 
+L 71.91 82.85 
+L 76.73 88.02 
+L 81.55 93.19 
+L 86.37 98.37 
+L 91.18 103.54 
+L 96.00 108.71 
+L 100.82 113.88 
+L 105.64 119.05 
+L 110.45 124.22 
+L 115.27 129.39 
+L 120.09 134.57 
+L 124.91 139.74 
+L 129.72 144.91 
+L 134.54 150.08 
+L 139.36 155.25 
+L 144.17 160.42 
+L 148.99 165.65 
+L 153.81 171.25 
+L 158.63 177.57 
+L 163.44 183.88 
+L 168.26 189.97 
+L 173.08 195.84 
+L 177.90 201.48 
+L 182.71 206.89 
+L 187.53 212.08 
+L 192.35 217.04 
+L 197.17 221.78 
+L 201.98 226.29 
+L 206.80 230.58 
+L 211.62 234.64 
+L 216.44 238.47 
+L 221.25 242.08 
+L 226.07 245.46 
+L 230.89 248.62 
+L 235.71 251.55 
+L 240.52 254.26 
+L 245.34 256.74 
+L 250.16 259.00 
+L 254.98 261.03 
+L 259.79 262.83 
+L 264.61 264.41 
+L 269.43 265.76 
+L 274.24 266.89 
+L 279.06 267.79 
+L 283.88 268.47 
+L 288.70 268.92 
+L 293.51 269.15 
+L 298.33 269.15 
+L 303.15 268.92 
+L 307.97 268.47 
+L 312.78 267.79 
+L 317.60 266.89 
+L 322.42 265.76 
+L 327.24 264.41 
+L 332.05 262.83 
+L 336.87 261.03 
+L 341.69 259.00 
+L 346.51 256.74 
+L 351.32 254.26 
+L 356.14 251.55 
+L 360.96 248.62 
+L 365.78 245.46 
+L 370.59 242.08 
+L 375.41 238.47 
+L 380.23 234.64 
+L 385.04 230.58 
+L 389.86 226.29 
+L 394.68 221.78 
+L 399.50 217.04 
+L 404.31 212.08 
+L 409.13 206.89 
+L 413.95 201.48 
+L 418.77 195.84 
+L 423.58 189.97 
+L 428.40 183.88 
+L 433.22 177.57 
+L 438.04 171.25 
+L 442.85 165.65 
+L 447.67 160.42 
+L 452.49 155.25 
+L 457.31 150.08 
+L 462.12 144.91 
+L 466.94 139.74 
+L 471.76 134.57 
+L 476.58 129.39 
+L 481.39 124.22 
+L 486.21 119.05 
+L 491.03 113.88 
+L 495.85 108.71 
+L 500.66 103.54 
+L 505.48 98.37 
+L 510.30 93.19 
+L 515.11 88.02 
+L 519.93 82.85 
+L 524.75 77.68 
+L 529.57 72.52 
+L 534.38 68.22 
+" clip-path="url(#ma42d82-p428123fbeb)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 47.92 287.83 
+L 47.92 26.03 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 47.92 287.83 
+L 543.92 287.83 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 12.5px;  text-anchor: middle; fill: var(--text-subtle)" x="295.92" y="43.38" transform="rotate(-0 295.92 43.38)">range of the training data</text>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 15px;  text-anchor: start; fill: var(--text)" x="47.92" y="20.03" transform="rotate(-0 47.92 20.03)">Feature 2</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ma42d82-p428123fbeb">
+   <rect x="47.92" y="26.03" width="496" height="261.8"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
+<figure class="diagram" data-src="img/1-BKFtqgAHXXppxwA3xBo-_g.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 557.438516 335.477578" width="557" role="img" aria-label="Score of feature 3 against its value: an S-shaped curve, flat around 0 and rising steeply beyond about plus or minus 2, from about -52 at -5 to 61 at 5, i.e. a cubic effect.">
+ <g>
+  <g>
+   <path d="M 0 335.47 
+L 557.43 335.47 
+L 557.43 0 
+L 0 0 
+L 0 335.47 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 52.79 287.83 
+L 548.79 287.83 
+L 548.79 26.03 
+L 52.79 26.03 
+L 52.79 287.83 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <path d="M 157.72 287.83 
+L 443.87 287.83 
+L 443.87 26.03 
+L 157.72 26.03 
+z
+" clip-path="url(#m3a42f9-p65f254c3b3)" style="fill: var(--primary-soft); opacity: 0.7"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m3a42f9-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m3a42f9-m6a9aebe293" x="110.02" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="110.02" y="305.59" transform="rotate(-0 110.02 305.59)">-4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m3a42f9-m6a9aebe293" x="205.41" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="205.41" y="305.59" transform="rotate(-0 205.41 305.59)">-2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m3a42f9-m6a9aebe293" x="300.79" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="300.79" y="305.59" transform="rotate(-0 300.79 305.59)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m3a42f9-m6a9aebe293" x="396.18" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="396.18" y="305.59" transform="rotate(-0 396.18 305.59)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m3a42f9-m6a9aebe293" x="491.56" y="287.83" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="491.56" y="305.59" transform="rotate(-0 491.56 305.59)">4</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="300.79" y="323.47" transform="rotate(-0 300.79 323.47)">Feature value</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 52.79 244.85 
+L 548.79 244.85 
+" clip-path="url(#m3a42f9-p65f254c3b3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="49.29" y="249.98" transform="rotate(-0 49.29 249.98)">-40</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.79 205.77 
+L 548.79 205.77 
+" clip-path="url(#m3a42f9-p65f254c3b3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="49.29" y="210.90" transform="rotate(-0 49.29 210.90)">-20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.79 166.70 
+L 548.79 166.70 
+" clip-path="url(#m3a42f9-p65f254c3b3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="49.29" y="171.83" transform="rotate(-0 49.29 171.83)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.79 127.63 
+L 548.79 127.63 
+" clip-path="url(#m3a42f9-p65f254c3b3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="49.29" y="132.75" transform="rotate(-0 49.29 132.75)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.79 88.55 
+L 548.79 88.55 
+" clip-path="url(#m3a42f9-p65f254c3b3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="49.29" y="93.68" transform="rotate(-0 49.29 93.68)">40</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.79 49.48 
+L 548.79 49.48 
+" clip-path="url(#m3a42f9-p65f254c3b3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="49.29" y="54.60" transform="rotate(-0 49.29 54.60)">60</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.88" y="156.93" transform="rotate(-90 19.88 156.93)">Score (impact on ŷ)</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 62.33 263.25 
+L 67.15 261.03 
+L 71.97 258.37 
+L 76.78 255.71 
+L 81.60 253.05 
+L 86.42 250.38 
+L 91.24 247.72 
+L 96.05 245.05 
+L 100.87 242.39 
+L 105.69 239.73 
+L 110.51 237.06 
+L 115.32 234.40 
+L 120.14 231.73 
+L 124.96 229.07 
+L 129.78 226.40 
+L 134.59 223.74 
+L 139.41 221.08 
+L 144.23 218.41 
+L 149.05 215.75 
+L 153.86 213.00 
+L 158.68 209.66 
+L 163.50 205.17 
+L 168.31 200.68 
+L 173.13 196.49 
+L 177.95 192.61 
+L 182.77 189.02 
+L 187.58 185.71 
+L 192.40 182.67 
+L 197.22 179.89 
+L 202.04 177.36 
+L 206.85 175.06 
+L 211.67 172.99 
+L 216.49 171.13 
+L 221.31 169.47 
+L 226.12 167.99 
+L 230.94 166.70 
+L 235.76 165.57 
+L 240.58 164.60 
+L 245.39 163.77 
+L 250.21 163.07 
+L 255.03 162.50 
+L 259.85 162.03 
+L 264.66 161.66 
+L 269.48 161.38 
+L 274.30 161.17 
+L 279.12 161.02 
+L 283.93 160.93 
+L 288.75 160.87 
+L 293.57 160.85 
+L 298.38 160.84 
+L 303.20 160.84 
+L 308.02 160.83 
+L 312.84 160.80 
+L 317.65 160.75 
+L 322.47 160.66 
+L 327.29 160.51 
+L 332.11 160.30 
+L 336.92 160.02 
+L 341.74 159.65 
+L 346.56 159.18 
+L 351.38 158.60 
+L 356.19 157.91 
+L 361.01 157.08 
+L 365.83 156.11 
+L 370.65 154.98 
+L 375.46 153.68 
+L 380.28 152.21 
+L 385.10 150.55 
+L 389.92 148.69 
+L 394.73 146.62 
+L 399.55 144.32 
+L 404.37 141.78 
+L 409.19 139.00 
+L 414.00 135.97 
+L 418.82 132.66 
+L 423.64 129.07 
+L 428.45 125.19 
+L 433.27 121.00 
+L 438.09 116.50 
+L 442.91 111.91 
+L 447.72 108.02 
+L 452.54 104.51 
+L 457.36 101.06 
+L 462.18 97.60 
+L 466.99 94.15 
+L 471.81 90.70 
+L 476.63 87.24 
+L 481.45 83.79 
+L 486.26 80.33 
+L 491.08 76.88 
+L 495.90 73.43 
+L 500.72 69.97 
+L 505.53 66.52 
+L 510.35 63.07 
+L 515.17 59.61 
+L 519.99 56.16 
+L 524.80 52.71 
+L 529.62 49.25 
+L 534.44 45.81 
+L 539.26 42.93 
+" clip-path="url(#m3a42f9-p65f254c3b3)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 52.79 287.83 
+L 52.79 26.03 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 52.79 287.83 
+L 548.79 287.83 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 12.5px;  text-anchor: middle; fill: var(--text-subtle)" x="300.79" y="43.38" transform="rotate(-0 300.79 43.38)">range of the training data</text>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 15px;  text-anchor: start; fill: var(--text)" x="52.79" y="20.03" transform="rotate(-0 52.79 20.03)">Feature 3</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m3a42f9-p65f254c3b3">
+   <rect x="52.79" y="26.03" width="496" height="261.8"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>This looks pretty neat! The model figures out that the impact of feature 1 is linear, the impact of feature 2 is quadratic and the impact of feature 3 is cubic. And not only that, <strong>the model is able to show it to us</strong>, which is the great thing about the whole construction!</p>
 <blockquote><strong>You can even throw the network away and make predictions solely based on these charts!</strong></blockquote>
 <p>As an example, let us estimate the output of the network for <span class="tf" data-t="&lt;em>x&lt;/em> = (2, -2, 0)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mo>−</mo><mn>2</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x = (2, -2, 0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span></span><!--/tf-->.</p>

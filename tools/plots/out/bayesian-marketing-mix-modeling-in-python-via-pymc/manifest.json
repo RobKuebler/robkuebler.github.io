@@ -1,0 +1,50 @@
+[
+ {
+  "slug": "bayesian-marketing-mix-modeling-in-python-via-pymc",
+  "src": "img/1-fS5FcPCTNew2u41aTn9EKA.webp",
+  "svg": "tools/plots/out/bayesian-marketing-mix-modeling-in-python-via-pymc/1fS5FcPCTNew2u41aTn9EKA.svg",
+  "origin": "approx",
+  "note": "illustration: normal curves with the same centres and peak heights (5, 8, 10) as the original",
+  "alt": "Prior (centred at 0.5), likelihood (peak at 0.8) and posterior (peak near 0.65, narrower than both) for the coin's probability p of heads: the posterior sits between prior and likelihood."
+ },
+ {
+  "slug": "bayesian-marketing-mix-modeling-in-python-via-pymc",
+  "src": "img/1-z3dp_HTUYH8Gxi8T8ndaig.webp",
+  "svg": "tools/plots/out/bayesian-marketing-mix-modeling-in-python-via-pymc/1z3dp_HTUYH8Gxi8T8ndaig.svg",
+  "origin": "code",
+  "note": "posterior sampled with an ensemble MCMC sampler instead of NUTS (PyMC not installed); values are close to the original",
+  "alt": "Posterior density plots of all 11 model parameters (coefficient, saturation and carryover for TV, radio and banners, plus base and noise). Every posterior has a single peak; the 94% intervals are marked."
+ },
+ {
+  "slug": "bayesian-marketing-mix-modeling-in-python-via-pymc",
+  "src": "img/1-eGYJbGF5oIRcPwIS0as8Kg.webp",
+  "svg": "tools/plots/out/bayesian-marketing-mix-modeling-in-python-via-pymc/1eGYJbGF5oIRcPwIS0as8Kg.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "Joint posterior sample of coef_TV against sat_TV with marginal densities: a clear curved, strongly negative relationship; a higher coefficient goes with a lower saturation parameter."
+ },
+ {
+  "slug": "bayesian-marketing-mix-modeling-in-python-via-pymc",
+  "src": "img/1-zN_CfeCSQVzTBmKHf0Aa1w.webp",
+  "svg": "tools/plots/out/bayesian-marketing-mix-modeling-in-python-via-pymc/1zN_CfeCSQVzTBmKHf0Aa1w.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "Joint posterior sample of car_TV against sat_TV with marginal densities: a weaker negative relationship; the carryover strength varies between about 0.42 and 0.52."
+ },
+ {
+  "slug": "bayesian-marketing-mix-modeling-in-python-via-pymc",
+  "src": "img/1-IhIhkpvfSytKmQV4mZUT7Q.webp",
+  "svg": "tools/plots/out/bayesian-marketing-mix-modeling-in-python-via-pymc/1IhIhkpvfSytKmQV4mZUT7Q.svg",
+  "origin": "code",
+  "note": "band is the mean prediction plus/minus two standard deviations of the posterior predictive, as in the article",
+  "alt": "Weekly sales over 200 weeks: the observed series (terracotta) and the model's mean prediction (green) with a narrow uncertainty band; the prediction follows the observations closely."
+ },
+ {
+  "slug": "bayesian-marketing-mix-modeling-in-python-via-pymc",
+  "src": "img/1-9yglwM-fDwSX_P6I0pwgGg.webp",
+  "svg": "tools/plots/out/bayesian-marketing-mix-modeling-in-python-via-pymc/19yglwMfDwSX_P6I0pwgGg.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "Stacked area chart of predicted weekly sales from 2018 to 2021, split into base (about 4,800, constant), banners, radio and TV contributions."
+ }
+]

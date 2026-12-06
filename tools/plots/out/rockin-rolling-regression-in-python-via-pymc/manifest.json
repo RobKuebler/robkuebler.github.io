@@ -1,0 +1,106 @@
+[
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-JbSNi9qq97mDs5_iINhLmA.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/1JbSNi9qq97mDs5_iINhLmA.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "Two noisy time series over 1000 time steps, x and y. Both wander upward overall, y stays above x, and they rise and fall together around 300 and 670 but move in opposite directions around 720 to 950."
+ },
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-oDhDZaCn0gjipBZ8r7Ps2g.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/1oDhDZaCn0gjipBZ8r7Ps2g.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "Scatter plot of x against y, one point per time step, shaded by time from light at the lower left (early) to dark at the upper right (late). The cloud drifts diagonally and is made of time-ordered clusters."
+ },
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-QVO0B5M4UACvvGVkpAkwgw.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/1QVO0B5M4UACvvGVkpAkwgw.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "The same time-shaded scatter plot with one straight regression line (slope 0.593, intercept 18.46). It follows the overall trend but misses the individual time clusters."
+ },
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-XwnCNS1YVUVbg8C3UxBDPw.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/1XwnCNS1YVUVbg8C3UxBDPw.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "Rolling-regression slope over time with window length 30. It swings irregularly between about -1 and 1, changing sign many times."
+ },
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-9XNTxEFIXjSZoxOJWSAQ3w.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/19XNTxEFIXjSZoxOJWSAQ3w.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "Rolling-regression intercept over time with window length 30. It trends upward from about 3 to over 40 with jagged jumps."
+ },
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-9fTYqmLNQiX-WVsDGVy1xw.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/19fTYqmLNQiXWVsDGVy1xw.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "Rolling-regression slope over time with window length 200. Smoother than window 30, it wanders between about -0.6 and 0.4 around zero."
+ },
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-F1w8MagSpwdZrHxk0k2jJQ.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/1F1w8MagSpwdZrHxk0k2jJQ.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "Rolling-regression intercept over time with window length 200. It rises smoothly from about 3 to about 30 with a late bump."
+ },
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-p11SAYLTk5cAI3lGfStvEQ.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/1p11SAYLTk5cAI3lGfStvEQ.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "A Gaussian random walk a over t from 0 to 20, wandering upward from 0 to about 12."
+ },
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-ErvXa3uxFzyQ4tVerwWz8A.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/1ErvXa3uxFzyQ4tVerwWz8A.svg",
+  "origin": "code",
+  "note": "Real PyMC run of the article's model (pymc 5.10.4, 2 chains x 500 draws; chains mixed only moderately, as is typical for this model).",
+  "alt": "Posterior predictive check: many posterior-sample density curves in green hug the observed density of y (black) closely, from about -2 to 38, with peaks near 5, 11, 22 and 28."
+ },
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-cC_u31301BzBYRYEkRHPew.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/1cC_u31301BzBYRYEkRHPew.svg",
+  "origin": "code",
+  "note": "Real PyMC run of the article's model (pymc 5.10.4, 2 chains x 500 draws; chains mixed only moderately, as is typical for this model).",
+  "alt": "Estimated slope over time from the Bayesian rolling model: a smooth wavy line oscillating between about -0.3 and 0.3 with a shaded plus-minus 2 sigma band."
+ },
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-EALaiRm3dapnvZAFWeVy0A.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/1EALaiRm3dapnvZAFWeVy0A.svg",
+  "origin": "code",
+  "note": "Real PyMC run of the article's model (pymc 5.10.4, 2 chains x 500 draws; chains mixed only moderately, as is typical for this model).",
+  "alt": "Estimated slope with uncertainty band and the dashed true slope sin(t/20)/3; the estimate follows the true oscillation."
+ },
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-7qSWkTW5NvPMBhzsFefZvg.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/17qSWkTW5NvPMBhzsFefZvg.svg",
+  "origin": "code",
+  "note": "Real PyMC run of the article's model (pymc 5.10.4, 2 chains x 500 draws; chains mixed only moderately, as is typical for this model).",
+  "alt": "Estimated intercept over time with uncertainty band and dashed true curve sqrt(t), rising from 0 to about 32."
+ },
+ {
+  "slug": "rockin-rolling-regression-in-python-via-pymc",
+  "src": "img/1-Hi4u7BEkqTtwo586Ac6Yfw.webp",
+  "svg": "tools/plots/out/rockin-rolling-regression-in-python-via-pymc/1Hi4u7BEkqTtwo586Ac6Yfw.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "Time-shaded scatter of y against x with a line that traces the true model y = sin(t/20)/3 * x + sqrt(t) through the cloud as time goes on, wiggling with the data."
+ }
+]

@@ -226,3 +226,8 @@
 
 /* n1: struck-through list items (to-do list figures) */
 .dg-strike { text-decoration: line-through; }
+
+/* matplotlib frame sequences (svg.dg-slides, see diagrams.js): one frame at a time; without JS the final frame shows */
+.dg-slides .dg-frame { display: none; }
+.dg-slides .dg-frame { opacity: 1; animation: none; }
+.dg-slides:not(.dg-js) .dg-frame:last-child, .dg-slides .dg-frame.dg-on { display: inline; }

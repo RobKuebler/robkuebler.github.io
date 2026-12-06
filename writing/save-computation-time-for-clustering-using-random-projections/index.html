@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/shared.css" />
   <link rel="stylesheet" href="/writing/writing.css" />
+  <link rel="stylesheet" href="/writing/diagrams.css" />
   <link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css" />
   <script src="/shared.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
@@ -47,19 +48,842 @@
       <div class="prose">
 <p><span>F</span>rom time to time, you have to deal with datasets with a large number of features. Often, this is a good thing since the more features we can utilize, the more accurate the predictions of our classification and regression models are, at least if the features are useful in some way.</p>
 <p>But having too many features at times when we do not necessarily need them can cause a lot of problems: one of them being the famous <a href="https://en.wikipedia.org/wiki/Curse_of_dimensionality" rel="noopener">Curse of Dimensionality</a> and another one simply being the <strong>increased computational cost</strong> of any algorithm dealing with this high-dimensional data. We can come across extremely high-dimensional data when dealing with text document data, for example, where the number of features can be of the size of the complete vocabulary used or when dealing with a dataset with a lot of one-hot encoded categorical variables.</p>
-<p>In this article, I want to show you how to speed up algorithms using random projections, using the <a href="https://en.wikipedia.org/wiki/K-means_clustering" rel="noopener"><span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf-->-means clustering</a> algorithm as an example.</p>
+<p>In this article, I want to show you how to speed up algorithms using random projections, using the <a href="https://en.wikipedia.org/wiki/K-means_clustering" rel="noopener"><em>k</em>-means clustering</a> algorithm as an example.</p>
 <h2>Clustering</h2>
 <p>Let us first see what clustering means before we go any further.</p>
 <h3>Objective</h3>
 <p>Informally, clustering algorithms are supposed to do the following:</p>
 <blockquote>Given a bunch of unlabeled data, group them together in a meaningful way.</blockquote>
 <p>In the case of two features, it can look like this:</p>
-<figure><img src="img/1-sTAP9ZhdSaxFxky4Kx_knQ.webp" alt="The given data. We can see three clusters of points here." width="705" height="482" loading="lazy"><figcaption>The given data. We can see three clusters of points here.</figcaption></figure>
+<figure class="diagram" data-src="img/1-sTAP9ZhdSaxFxky4Kx_knQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 548.241016 379.681094" width="548" role="img" aria-label="Scatter plot of 100 two-dimensional points that form three clearly separated clusters.">
+ <g>
+  <g>
+   <path d="M 0 379.68 
+L 548.24 379.68 
+L 548.24 0 
+L 0 0 
+L 0 379.68 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 43.60 332.04 
+L 539.60 332.04 
+L 539.60 8.64 
+L 43.60 8.64 
+L 43.60 332.04 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 75.44 332.04 
+L 75.44 8.64 
+" clip-path="url(#ma0ccac-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <defs>
+       <path id="ma0ccac-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#ma0ccac-m6a9aebe293" x="75.44" y="332.04" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="75.44" y="349.79" transform="rotate(-0 75.44 349.79)">-10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 178.96 332.04 
+L 178.96 8.64 
+" clip-path="url(#ma0ccac-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#ma0ccac-m6a9aebe293" x="178.96" y="332.04" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="178.96" y="349.79" transform="rotate(-0 178.96 349.79)">-5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 282.47 332.04 
+L 282.47 8.64 
+" clip-path="url(#ma0ccac-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#ma0ccac-m6a9aebe293" x="282.47" y="332.04" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="282.47" y="349.79" transform="rotate(-0 282.47 349.79)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 385.98 332.04 
+L 385.98 8.64 
+" clip-path="url(#ma0ccac-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#ma0ccac-m6a9aebe293" x="385.98" y="332.04" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="385.98" y="349.79" transform="rotate(-0 385.98 349.79)">5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 489.50 332.04 
+L 489.50 8.64 
+" clip-path="url(#ma0ccac-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#ma0ccac-m6a9aebe293" x="489.50" y="332.04" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="489.50" y="349.79" transform="rotate(-0 489.50 349.79)">10</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="291.60" y="367.67" transform="rotate(-0 291.60 367.67)">feature 1</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 43.60 329.55 
+L 539.60 329.55 
+" clip-path="url(#ma0ccac-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="40.10" y="334.68" transform="rotate(-0 40.10 334.68)">-2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 43.60 270.38 
+L 539.60 270.38 
+" clip-path="url(#ma0ccac-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="40.10" y="275.50" transform="rotate(-0 40.10 275.50)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 43.60 211.20 
+L 539.60 211.20 
+" clip-path="url(#ma0ccac-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="40.10" y="216.33" transform="rotate(-0 40.10 216.33)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 43.60 152.02 
+L 539.60 152.02 
+" clip-path="url(#ma0ccac-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="40.10" y="157.15" transform="rotate(-0 40.10 157.15)">4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 43.60 92.84 
+L 539.60 92.84 
+" clip-path="url(#ma0ccac-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="40.10" y="97.97" transform="rotate(-0 40.10 97.97)">6</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 43.60 33.67 
+L 539.60 33.67 
+" clip-path="url(#ma0ccac-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="40.10" y="38.79" transform="rotate(-0 40.10 38.79)">8</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="170.34" transform="rotate(-90 19.27 170.34)">feature 2</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 43.60 332.04 
+L 43.60 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 43.60 332.04 
+L 539.60 332.04 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <defs>
+     <path id="ma0ccac-m375d3cb798" d="M 0 2.91 
+C 0.77 2.91 1.51 2.60 2.06 2.06 
+C 2.60 1.51 2.91 0.77 2.91 0 
+C 2.91 -0.77 2.60 -1.51 2.06 -2.06 
+C 1.51 -2.60 0.77 -2.91 0 -2.91 
+C -0.77 -2.91 -1.51 -2.60 -2.06 -2.06 
+C -2.60 -1.51 -2.91 -0.77 -2.91 0 
+C -2.91 0.77 -2.60 1.51 -2.06 2.06 
+C -1.51 2.60 -0.77 2.91 0 2.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#ma0ccac-p0eb469fe2e)">
+     <use xlink:href="#ma0ccac-m375d3cb798" x="100.82" y="139.64" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="460.92" y="251.48" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="91.67" y="72.99" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="107.02" y="156.65" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="452.02" y="225.96" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="452.96" y="227.91" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="105.08" y="69.43" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="461.15" y="235.41" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="437.89" y="186.53" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="124.44" y="110.05" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="448.17" y="225.15" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="486.61" y="211.52" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="104.30" y="113.88" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="102.01" y="147.73" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="243.02" y="139.79" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="490.25" y="214.68" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="138.04" y="113.09" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="82.11" y="61.47" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="256.71" y="140.37" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="118.52" y="101.06" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="141.21" y="100.16" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="268.33" y="118.11" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="99.02" y="44.69" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="454.64" y="262.83" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="450.54" y="287.35" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="234.65" y="192.35" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="440.83" y="228.76" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="502.79" y="271.48" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="286.51" y="133.49" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="458.21" y="271.63" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="482.80" y="302.45" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="478.50" y="219.36" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="270.52" y="111.67" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="267.08" y="127.42" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="476.37" y="226.96" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="109.14" y="97.25" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="114.97" y="38.22" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="474.57" y="293.05" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="99.40" y="161.13" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="288.09" y="144.43" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="278.83" y="121.39" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="251.01" y="129.26" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="231.43" y="132.72" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="106.10" y="147.65" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="143.60" y="114.47" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="249.89" y="152.10" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="64.30" y="124.32" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="255.40" y="115.02" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="502.99" y="196.87" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="246.18" y="131.93" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="463.47" y="241.90" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="99.10" y="131.06" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="112.62" y="120.25" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="288.63" y="118.33" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="258.79" y="177.68" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="276.93" y="129.74" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="239.07" y="127.06" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="82.33" y="135.80" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="465.96" y="230.35" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="104.98" y="54.44" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="71.67" y="158.08" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="146.62" y="97.71" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="265.07" y="180.83" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="292.53" y="151.69" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="90.71" y="104.67" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="474.73" y="271.96" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="257.43" y="150.83" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="265.57" y="165.46" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="128.11" y="86.96" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="248.89" y="163.16" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="112.72" y="149.89" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="117.50" y="112.46" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="439.97" y="236.55" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="465.66" y="232.91" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="244.20" y="148.85" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="505.36" y="218.58" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="445.53" y="217.56" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="259.22" y="95.58" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="77.33" y="89.88" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="98.65" y="172.44" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="475.04" y="213.92" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="243.55" y="86.43" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="470.48" y="236.19" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="267.04" y="154.98" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="118.80" y="127.00" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="72.86" y="88.88" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="303.76" y="112.42" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="486.05" y="269.76" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="252.98" y="190.74" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="94.09" y="109.80" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="518.89" y="291.90" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="270.16" y="134.27" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="469.39" y="280.79" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="500.28" y="231.00" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="499.82" y="243.24" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="128.76" y="117.05" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="252.91" y="155.61" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="263.84" y="116.39" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="250.76" y="99.76" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+     <use xlink:href="#ma0ccac-m375d3cb798" x="480.68" y="300.67" style="fill: var(--text-subtle); fill-opacity: 0.9"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ma0ccac-p0eb469fe2e">
+   <rect x="43.60" y="8.64" width="496" height="323.4"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--><figcaption>The given data. We can see three clusters of points here.</figcaption></figure>
 <p>After applying any reasonable clustering algorithm, the output should look like this:</p>
-<figure><img src="img/1-81Ij-n7f194phMOIQtjy8w.webp" alt="The result of the clustering. The three clusters each got a different color (label)." width="705" height="482" loading="lazy"><figcaption>The result of the clustering. The three clusters each got a different color (label).</figcaption></figure>
-<p>One special algorithm to achieve this outcome is <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf-->-means clustering.</p>
+<figure class="diagram" data-src="img/1-81Ij-n7f194phMOIQtjy8w.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 548.241016 379.681094" width="548" role="img" aria-label="The same points colored by k-means label: each of the three clusters has its own color. The silhouette score is shown in the figure.">
+ <g>
+  <g>
+   <path d="M 0 379.68 
+L 548.24 379.68 
+L 548.24 0 
+L 0 0 
+L 0 379.68 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 43.60 332.04 
+L 539.60 332.04 
+L 539.60 8.64 
+L 43.60 8.64 
+L 43.60 332.04 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 75.44 332.04 
+L 75.44 8.64 
+" clip-path="url(#md7feb9-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <defs>
+       <path id="md7feb9-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#md7feb9-m6a9aebe293" x="75.44" y="332.04" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="75.44" y="349.79" transform="rotate(-0 75.44 349.79)">-10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 178.96 332.04 
+L 178.96 8.64 
+" clip-path="url(#md7feb9-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#md7feb9-m6a9aebe293" x="178.96" y="332.04" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="178.96" y="349.79" transform="rotate(-0 178.96 349.79)">-5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 282.47 332.04 
+L 282.47 8.64 
+" clip-path="url(#md7feb9-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#md7feb9-m6a9aebe293" x="282.47" y="332.04" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="282.47" y="349.79" transform="rotate(-0 282.47 349.79)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 385.98 332.04 
+L 385.98 8.64 
+" clip-path="url(#md7feb9-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#md7feb9-m6a9aebe293" x="385.98" y="332.04" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="385.98" y="349.79" transform="rotate(-0 385.98 349.79)">5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 489.50 332.04 
+L 489.50 8.64 
+" clip-path="url(#md7feb9-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#md7feb9-m6a9aebe293" x="489.50" y="332.04" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="489.50" y="349.79" transform="rotate(-0 489.50 349.79)">10</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="291.60" y="367.67" transform="rotate(-0 291.60 367.67)">feature 1</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 43.60 329.55 
+L 539.60 329.55 
+" clip-path="url(#md7feb9-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="40.10" y="334.68" transform="rotate(-0 40.10 334.68)">-2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 43.60 270.38 
+L 539.60 270.38 
+" clip-path="url(#md7feb9-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="40.10" y="275.50" transform="rotate(-0 40.10 275.50)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 43.60 211.20 
+L 539.60 211.20 
+" clip-path="url(#md7feb9-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="40.10" y="216.33" transform="rotate(-0 40.10 216.33)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 43.60 152.02 
+L 539.60 152.02 
+" clip-path="url(#md7feb9-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="40.10" y="157.15" transform="rotate(-0 40.10 157.15)">4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 43.60 92.84 
+L 539.60 92.84 
+" clip-path="url(#md7feb9-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="40.10" y="97.97" transform="rotate(-0 40.10 97.97)">6</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 43.60 33.67 
+L 539.60 33.67 
+" clip-path="url(#md7feb9-p0eb469fe2e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="40.10" y="38.79" transform="rotate(-0 40.10 38.79)">8</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="170.34" transform="rotate(-90 19.27 170.34)">feature 2</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 43.60 332.04 
+L 43.60 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 43.60 332.04 
+L 539.60 332.04 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <defs>
+     <path id="md7feb9-C0_0_8dcf03a611" d="M 0 2.91 
+C 0.77 2.91 1.51 2.60 2.06 2.06 
+C 2.60 1.51 2.91 0.77 2.91 -0 
+C 2.91 -0.77 2.60 -1.51 2.06 -2.06 
+C 1.51 -2.60 0.77 -2.91 0 -2.91 
+C -0.77 -2.91 -1.51 -2.60 -2.06 -2.06 
+C -2.60 -1.51 -2.91 -0.77 -2.91 0 
+C -2.91 0.77 -2.60 1.51 -2.06 2.06 
+C -1.51 2.60 -0.77 2.91 0 2.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="100.82" y="139.64" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="460.92" y="251.48" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="91.67" y="72.99" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="107.02" y="156.65" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="452.02" y="225.96" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="452.96" y="227.91" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="105.08" y="69.43" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="461.15" y="235.41" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="437.89" y="186.53" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="124.44" y="110.05" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="448.17" y="225.15" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="486.61" y="211.52" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="104.30" y="113.88" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="102.01" y="147.73" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="243.02" y="139.79" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="490.25" y="214.68" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="138.04" y="113.09" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="82.11" y="61.47" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="256.71" y="140.37" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="118.52" y="101.06" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="141.21" y="100.16" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="268.33" y="118.11" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="99.02" y="44.69" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="454.64" y="262.83" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="450.54" y="287.35" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="234.65" y="192.35" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="440.83" y="228.76" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="502.79" y="271.48" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="286.51" y="133.49" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="458.21" y="271.63" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="482.80" y="302.45" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="478.50" y="219.36" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="270.52" y="111.67" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="267.08" y="127.42" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="476.37" y="226.96" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="109.14" y="97.25" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="114.97" y="38.22" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="474.57" y="293.05" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="99.40" y="161.13" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="288.09" y="144.43" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="278.83" y="121.39" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="251.01" y="129.26" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="231.43" y="132.72" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="106.10" y="147.65" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="143.60" y="114.47" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="249.89" y="152.10" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="64.30" y="124.32" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="255.40" y="115.02" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="502.99" y="196.87" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="246.18" y="131.93" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="463.47" y="241.90" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="99.10" y="131.06" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="112.62" y="120.25" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="288.63" y="118.33" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="258.79" y="177.68" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="276.93" y="129.74" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="239.07" y="127.06" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="82.33" y="135.80" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="465.96" y="230.35" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="104.98" y="54.44" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="71.67" y="158.08" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="146.62" y="97.71" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="265.07" y="180.83" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="292.53" y="151.69" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="90.71" y="104.67" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="474.73" y="271.96" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="257.43" y="150.83" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="265.57" y="165.46" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="128.11" y="86.96" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="248.89" y="163.16" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="112.72" y="149.89" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="117.50" y="112.46" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="439.97" y="236.55" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="465.66" y="232.91" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="244.20" y="148.85" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="505.36" y="218.58" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="445.53" y="217.56" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="259.22" y="95.58" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="77.33" y="89.88" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="98.65" y="172.44" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="475.04" y="213.92" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="243.55" y="86.43" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="470.48" y="236.19" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="267.04" y="154.98" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="118.80" y="127.00" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="72.86" y="88.88" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="303.76" y="112.42" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="486.05" y="269.76" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="252.98" y="190.74" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="94.09" y="109.80" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="518.89" y="291.90" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="270.16" y="134.27" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="469.39" y="280.79" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="500.28" y="231.00" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="499.82" y="243.24" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="128.76" y="117.05" style="fill: var(--lake-700); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="252.91" y="155.61" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="263.84" y="116.39" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="250.76" y="99.76" style="fill: var(--primary); fill-opacity: 0.9"/>
+    </g>
+    <g clip-path="url(#md7feb9-p0eb469fe2e)">
+     <use xlink:href="#md7feb9-C0_0_8dcf03a611" x="480.68" y="300.67" style="fill: var(--terracotta-700); fill-opacity: 0.9"/>
+    </g>
+   </g>
+   <g>
+    <text style="font-size: 13.5px;  text-anchor: start; fill: var(--text-muted)" x="53.52" y="28.59" transform="rotate(-0 53.52 28.59)">silhouette score 0.79</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="md7feb9-p0eb469fe2e">
+   <rect x="43.60" y="8.64" width="496" height="323.4"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--><figcaption>The result of the clustering. The three clusters each got a different color (label).</figcaption></figure>
+<p>One special algorithm to achieve this outcome is <em>k</em>-means clustering.</p>
 <h3>k-Means Clustering</h3>
-<p>There are enough great resources explaining the <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf-->-means clustering in great detail, therefore I omit to describe what the algorithm is doing here. If you do not know the algorithm yet, watch this short video:</p>
+<p>There are enough great resources explaining the <em>k</em>-means clustering in great detail, therefore I omit to describe what the algorithm is doing here. If you do not know the algorithm yet, watch this short video:</p>
 <p><a href="https://www.youtube.com/watch?v=4b5d3muPQmA" rel="noopener">Watch the video on YouTube</a></p>
 <p>One of the main drawbacks of this algorithm is that you have to know the number of clusters <strong>beforehand</strong>, as it is a hyperparameter of the algorithm. Usually, you can find the best number of clusters by testing a few numbers and picking the <em>best</em> among them.</p>
 <p>But wait, how can we even say if <strong>one clustering is better than another</strong> <strong>clustering</strong>? Let me introduce to you a number quantifying this.</p>
@@ -91,7 +915,7 @@ km.fit(X)
 s = silhouette_score(X, km.labels_)</code></pre></div>
 <p>On my machine, this takes about <strong>30 seconds</strong>. For only 100 samples, this is quite slow. Also, consider that we usually have to guess the number of clusters first, so we have to start the algorithm several times to find the best value for <code>n_clusters</code> . For 20 values it will take more than 10 minutes already, again, for merely 100 samples. So, how to speed this up?</p>
 <h3>The Run Time of k-Means</h3>
-<p>To get an idea of where to improve things, first, we have to analyze the run time of the <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf-->-means clustering. In [1] one can find the run time of</p>
+<p>To get an idea of where to improve things, first, we have to analyze the run time of the <em>k</em>-means clustering. In [1] one can find the run time of</p>
 <figure class="formula" data-src="img/1-Wjy234TXE8rGQFafEnj2fg.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">O</mi><mrow><mo fence="true">(</mo><msub><mi>n</mi><mtext>samples</mtext></msub><mo>⋅</mo><msub><mi>n</mi><mtext>features</mtext></msub><mo>⋅</mo><msub><mi>n</mi><mtext>clusters</mtext></msub><mo>⋅</mo><msub><mi>n</mi><mtext>iterations</mtext></msub><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{O}\left(n_{\text{samples}} \cdot n_{\text{features}} \cdot n_{\text{clusters}} \cdot n_{\text{iterations}}\right)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">samples</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">features</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">clusters</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">iterations</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span></span></span></span></span></figure>
 <p>In our case, the number of samples is 100, the number of features is 1,000,000, the number of clusters is 3 and the (maximum) number of iterations is set to a default value of 300.</p>
 <p>Let us assume that we do not want to change the number of iterations since we want our algorithm to converge far enough. Let us also assume that the number of clusters is set. To find out the optimal number of clusters, we have to iterate over this number, but for a single run, it is fixed. The number of samples is also fixed, as we do not want to throw data away.</p>
@@ -99,9 +923,9 @@ s = silhouette_score(X, km.labels_)</code></pre></div>
 <blockquote>k-means clustering only needs the distances between points, not the actual features (=coordinates of the points). If we could map the points to a lower-dimensional space while (approximately) preserving the distances between them, we can improve the running time while not sacrificing the cluster quality.</blockquote>
 <p>Luckily, <a href="https://en.wikipedia.org/wiki/William_B._Johnson_%28mathematician%29" rel="noopener">William B. Johnson</a> and <a href="https://en.wikipedia.org/wiki/Joram_Lindenstrauss" rel="noopener">Joram Lindenstrauss</a> have found a way to do exactly this, found in [2].</p>
 <h2>Dimension Reduction</h2>
-<p>We have seen that we can improve the <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf-->-means clustering if we can lower the number of features. The same is true for other algorithms, of course: the lower the number of features, the faster the algorithm runs. One extremely efficient way to do it is by using random projections.</p>
+<p>We have seen that we can improve the <em>k</em>-means clustering if we can lower the number of features. The same is true for other algorithms, of course: the lower the number of features, the faster the algorithm runs. One extremely efficient way to do it is by using random projections.</p>
 <h3>Random Projections</h3>
-<p>Assume you have <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->-dimensional data and you want to map it into a <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf-->-dimensional feature space with <span class="tf" data-t="&lt;em>k&amp;lt;n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k&lt;n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->. An easy way to do this, if the following:</p>
+<p>Assume you have <em>n</em>-dimensional data and you want to map it into a <em>k</em>-dimensional feature space with <span class="tf" data-t="&lt;em>k&amp;lt;n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k&lt;n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->. An easy way to do this, if the following:</p>
 <figure class="formula" data-src="img/1-3xcSejQ-ieS9wGBiQYpL7A.webp" style="--fs:0.96"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>x</mi><mn>1</mn></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>x</mi><mn>2</mn></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">⋮</mi><mpadded height="0em" voffset="0em"><mspace mathbackground="black" width="0em" height="1.5em"></mspace></mpadded></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>x</mi><mi>n</mi></msub></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow><mo>↦</mo><mi>R</mi><mi>x</mi><mo separator="true">,</mo><mtext> where </mtext><mi>R</mi><mo>=</mo><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>r</mi><mrow><mn>1</mn><mo separator="true">,</mo><mn>1</mn></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mo lspace="0em" rspace="0em">⋯</mo></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>r</mi><mrow><mn>1</mn><mo separator="true">,</mo><mi>n</mi></mrow></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">⋮</mi><mpadded height="0em" voffset="0em"><mspace mathbackground="black" width="0em" height="1.5em"></mspace></mpadded></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mo lspace="0em" rspace="0em">⋱</mo></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">⋮</mi><mpadded height="0em" voffset="0em"><mspace mathbackground="black" width="0em" height="1.5em"></mspace></mpadded></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>r</mi><mrow><mi>k</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mo lspace="0em" rspace="0em">⋯</mo></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>r</mi><mrow><mi>k</mi><mo separator="true">,</mo><mi>n</mi></mrow></msub></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow><mtext> and </mtext><msub><mi>r</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo><mover><mo><mo>∼</mo></mo><mtext>i.i.d</mtext></mover></mo><mi mathvariant="script">N</mi><mrow><mo fence="true">(</mo><mn>0</mn><mo separator="true">,</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">x = \begin{pmatrix}x_1\\ x_2\\ \vdots\\ x_n\end{pmatrix} \mapsto Rx,\ \text{where } R = \begin{pmatrix}r_{1,1} &amp; \cdots &amp; r_{1,n}\\ \vdots &amp; \ddots &amp; \vdots\\ r_{k,1} &amp; \cdots &amp; r_{k,n}\end{pmatrix} \text{ and } r_{i,j} \overset{\text{i.i.d}}{\sim} \mathcal{N}\left(0, \frac{1}{k}\right)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:5.46em;vertical-align:-2.48em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.95em;"><span style="top:-4.95em;"><span class="pstrut" style="height:7.4em;"></span><span style="width:0.875em;height:5.4em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.875em" height="5.4em" viewBox="0 0 875 5400"><path d="M863,9c0,-2,-2,-5,-6,-9c0,0,-17,0,-17,0c-12.7,0,-19.3,0.3,-20,1
 c-5.3,5.3,-10.3,11,-15,17c-242.7,294.7,-395.3,682,-458,1162c-21.3,163.3,-33.3,349,
 -36,557 l0,1884c0.2,6,0,26,0,60c2,159.3,10,310.7,24,454c53.3,528,210,
@@ -133,7 +957,7 @@ c0,7.3,5.7,11,17,11c0,0,11,0,11,0c9.3,0,14.3,-0.3,15,-1c5.3,-5.3,10.3,-11,15,-17
 c242.7,-294.7,395.3,-681.7,458,-1161c21.3,-164.7,33.3,-350.7,36,-558
 l0,-744c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
 -470,-1265c-4.7,-6,-9.7,-11.7,-15,-17c-0.7,-0.7,-6.7,-1,-18,-1z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord"> and </span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mop op-limits"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.153em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">∼</span></span></span><span style="top:-3.5669em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">i.i.d</span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mord mathcal" style="margin-right:0.1474em;">N</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span></span></span></span></figure>
-<p>This means that we linearly project our <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->-dimensional point <span class="tf" data-t="&lt;em>x &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf--> into <span class="tf" data-t="&lt;em> k &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf--> dimensions, where the projection matrix consists of (independently and identically distributed) normal random variables with mean 0 and variance <span class="tf" data-t="1/&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">1/k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf-->. That’s it!</p>
+<p>This means that we linearly project our <em>n</em>-dimensional point <em>x </em> into <em> k </em> dimensions, where the projection matrix consists of (independently and identically distributed) normal random variables with mean 0 and variance 1/<em>k</em>. That’s it!</p>
 <h3>A more efficient random Projection</h3>
 <p>Dimitris Achlioptas found a way in [3] to make random projections more efficient since it still takes a lot of time to do the matrix-vector multiplication if the matrix is dense.</p>
 <p>Instead of using normally distributed random variables, the author introduced using</p>
@@ -153,7 +977,7 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.random_projection <span class="hljs-keyword">import</span> SparseRandomProjection</code></pre></div>
 <h3>Quality of random Projection</h3>
 <p>We have seen that random projections can be computed efficiently by multiplying our data points with a sparse matrix. But is this projection even good? Are the distances among the different points in our given data set preserved, or are all points flying all over the place?</p>
-<p>The <a href="https://en.wikipedia.org/wiki/Johnson%E2%80%93Lindenstrauss_lemma" rel="noopener">Johnson-Lindenstrauss lemma</a> answers this: in short, <strong>yes</strong>.<strong> </strong>The differences between points are quite well preserved, at least if the new dimension <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf--> is not too small. You can find the precise statement in [3].</p>
+<p>The <a href="https://en.wikipedia.org/wiki/Johnson%E2%80%93Lindenstrauss_lemma" rel="noopener">Johnson-Lindenstrauss lemma</a> answers this: in short, <strong>yes</strong>.<strong> </strong>The differences between points are quite well preserved, at least if the new dimension <em>k</em> is not too small. You can find the precise statement in [3].</p>
 <p>So, let us see if we can speed up our clustering now!</p>
 <h2>Combining random Projections and Clustering</h2>
 <p>Let us check how much time we can save using random projections. I use the following code:</p>
@@ -172,12 +996,12 @@ s_srp = silhouette_score(X, km_srp.labels_)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&#x27;Silhouette Score:&#x27;</span>, s_srp)</code></pre></div>
 <p>Timing my code reveals that the clustering part only needs <strong>0.035 seconds instead of 30 seconds, </strong>which is nearly a 1000-fold improvement as expected!</p>
 <p>However, I don’t want to fool you: Projecting the data also takes time. In this case and for a dimension of 1000, it is about 7 seconds for me. <strong>But this is only a one-time effort.</strong></p>
-<p>After projecting one time, we can let <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf-->-means run many times for finding out the correct number of components, always taking less than a second for each trial compared to the 30 seconds per trial before. This is important because usually, we do not know if our data consists of 3 clusters, or 5 or maybe 10. There is no way to know except for trying out parameters, especially in high dimensions where we can not visualize our data anymore.</p>
+<p>After projecting one time, we can let <em>k</em>-means run many times for finding out the correct number of components, always taking less than a second for each trial compared to the 30 seconds per trial before. This is important because usually, we do not know if our data consists of 3 clusters, or 5 or maybe 10. There is no way to know except for trying out parameters, especially in high dimensions where we can not visualize our data anymore.</p>
 <p>And what about the quality of the clustering? Well, you will also see that the silhouette score from the original clustering and the projected clustering is the same, indicating that working in a small dimension did not change the outcome of the algorithm. For me, it is around 0.83 for both versions.</p>
 <p>This is how you can deal with extremely high-dimensional datasets easily and efficiently. You only have to take care that the dimension you project your data into is not too small. In this artificial dataset, you can even project the data to lower dimensions, speeding up the projection as well as the clustering part. But this might be different for real-world datasets. If you want to be safe, use random projections without providing the parameter <code>n_components</code> . Then the Johnson-Lindenstrauss lemma will be used to get a suitable dimension that does not distort the distances between the data points too much. In our case, it would have been around 4000.</p>
 <h2>Wrapping it up</h2>
 <p>We have seen that clustering in very high dimensions can be extremely slow. The solution to this problem was to project the data to a smaller feature space and just cluster it there. This speeds up the process by a large factor, which is especially important if you have to let this procedure run several times because you don’t know the number of clusters in advance.</p>
-<p>You can also use random projections for speeding up the <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf-->-Nearest Neighbor algorithm, which also suffers from a bad performance in very high dimensions.</p>
+<p>You can also use random projections for speeding up the <em>k</em>-Nearest Neighbor algorithm, which also suffers from a bad performance in very high dimensions.</p>
 <p>Maybe you can come up with more examples of where dimensionality reduction is a great thing to have!</p>
 <h2>References</h2>
 <p>[1] J. Hartigan and M. Wong, Algorithm AS 136: A K-Means Clustering Algorithm (1979), Journal of the Royal Statistical Society. Series C (Applied Statistics), vol. 28, no. 1, 1979, pp. 100–108. JSTOR, <a href="http://www.jstor.org/stable/2346830." rel="noopener">www.jstor.org/stable/2346830.</a></p>

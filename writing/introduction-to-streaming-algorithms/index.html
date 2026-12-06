@@ -48,8 +48,8 @@
       <div class="prose">
 <p>In the past, more than today programming meant to always keep in mind memory restrictions. While having <strong>32 MB</strong> of RAM in the year 1990 was a fortune, nowadays sometimes even <strong>32 GB</strong> on a home computer is not enough. While hard disks, RAM, and GPU memories grew in size, so did the amount of data available. Therefore, it is still relevant to have a repertoire of memory-efficient algorithms.</p>
 <h2>Two Small Examples</h2>
-<p>A classic example is an Internet switch that monitors different IPs sending packages to each other. A common task for a switch is to find out the <em>heavy hitters</em>, i.e. a pair of two IP addresses where <span class="tf" data-t="IP₁"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>IP</mtext><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\text{IP}_{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">IP</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--> communicates extremely often to <span class="tf" data-t="IP₂"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>IP</mtext><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\text{IP}_{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">IP</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf-->, compared to the other pairs. This is interesting since this might be an indicator of a <a href="https://en.wikipedia.org/wiki/Denial-of-service_attack" rel="noopener">Denial-of-Service attack</a>.</p>
-<p>This sounds like an easy problem, right? Just implement some mapping from IP pairs <span class="tf" data-t="(IP₁, IP₂)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mtext>IP</mtext><mn>1</mn></msub><mo separator="true">,</mo><msub><mtext>IP</mtext><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\text{IP}_{1}, \text{IP}_{2})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord text"><span class="mord">IP</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">IP</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf--> to the number of communications originating from <span class="tf" data-t="IP₁"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>IP</mtext><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\text{IP}_{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">IP</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--> to <span class="tf" data-t="IP₂"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>IP</mtext><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\text{IP}_{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">IP</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf-->. In Python, this could be a dictionary, an instance of the Counter class or an adjacency matrix. Then you can search for the highest <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf--> counts in the data structure and output the corresponding IP addresses.</p>
+<p>A classic example is an Internet switch that monitors different IPs sending packages to each other. A common task for a switch is to find out the <em>heavy hitters</em>, i.e. a pair of two IP addresses where IP₁ communicates extremely often to IP₂, compared to the other pairs. This is interesting since this might be an indicator of a <a href="https://en.wikipedia.org/wiki/Denial-of-service_attack" rel="noopener">Denial-of-Service attack</a>.</p>
+<p>This sounds like an easy problem, right? Just implement some mapping from IP pairs (IP₁, IP₂) to the number of communications originating from IP₁ to IP₂. In Python, this could be a dictionary, an instance of the Counter class or an adjacency matrix. Then you can search for the highest <em>k</em> counts in the data structure and output the corresponding IP addresses.</p>
 <figure class="table table--wide" data-src="img/1-ZThW8IcUdBjIF8ZAmmvDFA.webp"><div class="tbl-box"><p class="tbl-note tbl-pre">Destination</p><div class="tbl-wrap" role="region" tabindex="0" aria-label="Table"><table class="tbl tbl--plain"><thead><tr><th scope="col" class="idx">Origination</th><th scope="col" class="r">182.162.77.12</th><th scope="col" class="r">161.98.11.265</th><th scope="col" class="r">89.1.234.54</th><th scope="col">…</th><th scope="col" class="r">43.111.23.122</th></tr></thead><tbody><tr><th scope="row" class="idx">123.45.67.89</th><td class="r">0</td><td class="r">2</td><td class="r">8</td><td></td><td class="r">5</td></tr><tr><th scope="row" class="idx">42.42.42.42</th><td class="r"><strong>125</strong></td><td class="r">0</td><td class="r">23</td><td></td><td class="r">0</td></tr><tr><th scope="row" class="idx">154.78.122.56</th><td class="r">11</td><td class="r">1</td><td class="r">0</td><td></td><td class="r"><strong>90</strong></td></tr><tr><th scope="row" class="idx">⋮</th><td class="r"></td><td class="r"></td><td class="r"></td><td></td><td class="r"></td></tr><tr><th scope="row" class="idx">255.127.63.31</th><td class="r">0</td><td class="r">17</td><td class="r">4</td><td></td><td class="r">0</td></tr></tbody></table></div></div><figcaption>42.42.42.42 talked suspiciously often to 182.162.77.12, and 154.78.122.56 to 43.111.23.122. It might be worth investigating this.</figcaption></figure>
 <p>But now think about the size of these data structures. A bigger switch can receive requests from <strong>millions of IPs</strong> and routes them to as many other IPs.</p>
 <blockquote>This means that we might end up with counts for millions times millions of IP pairs.</blockquote>
@@ -61,7 +61,7 @@
 <p>In this article, I want to show you a few examples of Streaming Algorithms, including Python implementations that you can use! Apart from making you aware of the problem, which I have already done. ;)</p>
 <h2><strong>Intuition</strong></h2>
 <p>With Streaming Algorithms, I refer to algorithms that are able to process an extremely large, maybe even <em>unbounded</em>, data set and compute some desired output using only a constant amount of RAM.</p>
-<p>If the data set is unbounded, we call it a <em>data stream. </em>In this case, if we stop processing the data stream at some position <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->, we expect our algorithm to have a <strong>solution corresponding to the data seen up to this point</strong>.</p>
+<p>If the data set is unbounded, we call it a <em>data stream. </em>In this case, if we stop processing the data stream at some position <em>n</em>, we expect our algorithm to have a <strong>solution corresponding to the data seen up to this point</strong>.</p>
 <p>In the following, just imagine that we either have an enormous data set on our hard disk that we want to process without loading it into our RAM at once (because we can’t) or that there is a source that outputs a data stream, for example, incoming tweets on Twitter. Both cases are handled the same way.</p>
 <p>I will phrase the upcoming examples in the language of large data sets since then we know that they are finite, and I don’t have to mention all the time that we stop reading a data stream.</p>
 <p>We further assume that we can pass over the data exactly <strong>once</strong>.</p>
@@ -111,10 +111,10 @@ s = StreamingMinimum()
 <p>The same setting: big data set, but now we want to find the mean instead of the minimum.</p>
 <figure class="formula" data-src="img/1-dWT5RecVbGG_96R_4gJANg.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>mean</mtext><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\text{mean} = \frac{a_1 + a_2 + \cdots + a_n}{n}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord text"><span class="mord">mean</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.9463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><figcaption>Of course, you knew the formula!</figcaption></figure>
 <p>So, our problem now is the following:</p>
-<blockquote>How to compute the mean of <span class="tf" data-t="&lt;em>n+1 &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--> elements when we already have the mean of the first <span class="tf" data-t="&lt;em> n &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> elements?</blockquote>
+<blockquote>How to compute the mean of <em>n+1 </em> elements when we already have the mean of the first <em> n </em> elements?</blockquote>
 <p>An easy solution is using the following identity that you would have probably come up with after thinking a little bit:</p>
 <figure class="formula" data-src="img/1-1MvVbNYifOoVbkbhKimUtA.webp" style="--fs:0.96"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>updated</mtext><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><mi>n</mi></mfrac><mo>⋅</mo><mi>n</mi><mo>+</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mtext>old</mtext><mo>⋅</mo><mi>n</mi><mo>+</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{updated} = \frac{a_1 + \cdots + a_n + a_{n+1}}{n+1} = \frac{\frac{a_1 + \cdots + a_n}{n} \cdot n + a_{n+1}}{n+1} = \frac{\text{old} \cdot n + a_{n+1}}{n+1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">updated</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3228em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5534em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.735em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8184em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.4101em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mbin mtight">+</span><span class="minner mtight">⋯</span><span class="mbin mtight">+</span><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1645em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1408em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">old</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></figure>
-<p>We can see that we don’t only have to store the old mean, but we also have to keep track of the number of elements <span class="tf" data-t="&lt;em>n,&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->, since this is needed in the formula<em>.</em> In the case of computing the minimum, this was not necessary.</p>
+<p>We can see that we don’t only have to store the old mean, but we also have to keep track of the number of elements <em>n,</em>, since this is needed in the formula<em>.</em> In the case of computing the minimum, this was not necessary.</p>
 <p>Here is the class:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title">StreamingMean</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span>(<span class="hljs-params">self</span>):
@@ -128,13 +128,13 @@ s = StreamingMinimum()
 <p>Sanity check: the result is around 0, what we can also expect with standard normally distributed random variables. And again: checking the correctness of this algorithm is an easy induction exercise.</p>
 <p>Since you know how it works now, let’s get to a more interesting algorithm.</p>
 <h2>Reservoir Sampling</h2>
-<p>Imagine that you have a large dataset and you want to uniformly sample an object. How could you do this? Well, if you know the size <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> of the data set, you can uniformly draw a random number <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf--> between 1 and <span class="tf" data-t="&lt;em>n, &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->,scan the data set and take the <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf-->-th element<em>.</em></p>
+<p>Imagine that you have a large dataset and you want to uniformly sample an object. How could you do this? Well, if you know the size <em>n</em> of the data set, you can uniformly draw a random number <em>k</em> between 1 and <em>n, </em>,scan the data set and take the <em>k</em>-th element<em>.</em></p>
 <p>But now imagine that you have a data stream and you have no clue in advance how many elements come in or when you want to stop reading the stream. Now it is getting difficult since you don’t know which range to draw your random index from. But this problem also has an easy solution, called <a href="https://en.wikipedia.org/wiki/Reservoir_sampling" rel="noopener">Reservoir Sampling</a>.</p>
 <blockquote>The idea is the following: You have a single box (the reservoir) for elements. When scanning the data stream, replace the content of the box with the current element with a certain probability.</blockquote>
 <figure><img src="img/1-iGwuIsjKFZN3vGu8Fmc23A.webp" alt="A prototypical reservoir. Source: Super Mario World" width="244" height="152" loading="lazy"><figcaption>A prototypical reservoir. Source: Super Mario World</figcaption></figure>
-<p>If I leave you alone with this idea, probably you could figure out the probability after some time. The goal after passing over <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> elements is to be able to have each element in the box with a probability of <span class="tf" data-t="1/&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->.</p>
-<p>In the easiest case, start with some constant probability <span class="tf" data-t="&lt;em>p&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span><!--/tf-->. But, for example, the probability of the first element being in the box after <span class="tf" data-t="&lt;em>n-1&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--> more elements is only <span class="tf" data-t="(1-&lt;em>p&lt;/em>)&lt;em>ⁿ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(1-p)^{n}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--><em><!--x-->, </em>which is exponentially small for any <span class="tf" data-t="&lt;em>p &lt;/em>&amp;lt; 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p &lt; 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--> and not what we search for.</p>
-<p>One idea to fix this: We have to decrease the probability of a swap the longer we scan the sequence. What is a simple decay rate? How about <span class="tf" data-t="1/&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->? Let’s try.</p>
+<p>If I leave you alone with this idea, probably you could figure out the probability after some time. The goal after passing over <em>n</em> elements is to be able to have each element in the box with a probability of 1/<em>n</em>.</p>
+<p>In the easiest case, start with some constant probability <em>p</em>. But, for example, the probability of the first element being in the box after <em>n-1</em> more elements is only <span class="tf" data-t="(1-&lt;em>p&lt;/em>)&lt;em>ⁿ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(1-p)^{n}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--><em><!--x-->, </em>which is exponentially small for any <span class="tf" data-t="&lt;em>p &lt;/em>&amp;lt; 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p &lt; 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--> and not what we search for.</p>
+<p>One idea to fix this: We have to decrease the probability of a swap the longer we scan the sequence. What is a simple decay rate? How about 1/<em>n</em>? Let’s try.</p>
 <p>At first, the box is empty. We scan the first element and fill the box with the first element (with probability <span class="tf" data-t="1/1=1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1/1=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf-->). So far so good.</p>
 <p>Now we get to the second element. We replace the content of the box with a probability of 1/2. After this step, the first element is in the box with a probability of <span class="tf" data-t="1/1 * 1/2 = 1/2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>1</mn><mo>⋅</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/1 \cdot 1/2 = 1/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/2</span></span></span></span></span><!--/tf-->, and the second element is inside the box with a probability of 1/2. Perfect! Let’s do another one.</p>
 <p>The third element is reached and it replaces the element within the box with probability 1/3. What is the probability that the first element is still in the box? It is the probability that it survived the <strong>first (ok, this is easy),</strong> <strong>second and third swap opportunity</strong>: <span class="tf" data-t="1/1 * 1/2 * 2/3 = 1/3"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>1</mn><mo>⋅</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>⋅</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/1 \cdot 1/2 \cdot 2/3 = 1/3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2/3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/3</span></span></span></span></span><!--/tf-->. Looks good! And the second element? It had to survive the <strong>second and third swap opportunity, </strong>which happens with a probability of <span class="tf" data-t="1/2 * 2/3 = 1/3"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>⋅</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/2 \cdot 2/3 = 1/3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2/3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/3</span></span></span></span></span><!--/tf-->. It seems to work! And indeed, it does, as one can see with… <em>induction</em>!</p>
@@ -161,7 +161,505 @@ s = StreamingMinimum()
 
     results.append(r.result)</code></pre></div>
 <p>Visualizing <code>results</code> gives the following:</p>
-<figure><img src="img/1-DL4sIpfsuXlbIMrdX_l0CA.webp" alt="Bar chart of sampled element frequency for 20 elements, each close to 0.05, i.e. a uniform sample." width="955" height="488" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-DL4sIpfsuXlbIMrdX_l0CA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 564.839687 323.209512" width="565" role="img" aria-label="Bar chart of sampled element frequency for 20 elements, each close to 0.05, i.e. a uniform sample.">
+ <g>
+  <g>
+   <path d="M 0 323.20 
+L 564.83 323.20 
+L 564.83 0 
+L 0 0 
+L 0 323.20 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 60.19 275.56 
+L 556.19 275.56 
+L 556.19 13.76 
+L 60.19 13.76 
+L 60.19 275.56 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m03a33c-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="77.21" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="77.21" y="293.32" transform="rotate(-0 77.21 293.32)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="101.53" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="101.53" y="293.32" transform="rotate(-0 101.53 293.32)">1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="125.84" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="125.84" y="293.32" transform="rotate(-0 125.84 293.32)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="150.16" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="150.16" y="293.32" transform="rotate(-0 150.16 293.32)">3</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="174.47" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="174.47" y="293.32" transform="rotate(-0 174.47 293.32)">4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="198.78" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="198.78" y="293.32" transform="rotate(-0 198.78 293.32)">5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="223.10" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="223.10" y="293.32" transform="rotate(-0 223.10 293.32)">6</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="247.41" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="247.41" y="293.32" transform="rotate(-0 247.41 293.32)">7</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="271.72" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="271.72" y="293.32" transform="rotate(-0 271.72 293.32)">8</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="296.04" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="296.04" y="293.32" transform="rotate(-0 296.04 293.32)">9</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="320.35" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="320.35" y="293.32" transform="rotate(-0 320.35 293.32)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="344.67" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="344.67" y="293.32" transform="rotate(-0 344.67 293.32)">11</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="368.98" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="368.98" y="293.32" transform="rotate(-0 368.98 293.32)">12</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="393.29" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="393.29" y="293.32" transform="rotate(-0 393.29 293.32)">13</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="417.61" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="417.61" y="293.32" transform="rotate(-0 417.61 293.32)">14</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="441.92" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="441.92" y="293.32" transform="rotate(-0 441.92 293.32)">15</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="466.23" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="466.23" y="293.32" transform="rotate(-0 466.23 293.32)">16</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="490.55" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="490.55" y="293.32" transform="rotate(-0 490.55 293.32)">17</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="514.86" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="514.86" y="293.32" transform="rotate(-0 514.86 293.32)">18</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m03a33c-m6a9aebe293" x="539.18" y="275.56" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="539.18" y="293.32" transform="rotate(-0 539.18 293.32)">19</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="308.19" y="311.20" transform="rotate(-0 308.19 311.20)">element</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 60.19 275.56 
+L 556.19 275.56 
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="56.69" y="280.69" transform="rotate(-0 56.69 280.69)">0.00</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 60.19 231.93 
+L 556.19 231.93 
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="56.69" y="237.06" transform="rotate(-0 56.69 237.06)">0.01</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 60.19 188.30 
+L 556.19 188.30 
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="56.69" y="193.43" transform="rotate(-0 56.69 193.43)">0.02</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 60.19 144.66 
+L 556.19 144.66 
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="56.69" y="149.79" transform="rotate(-0 56.69 149.79)">0.03</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 60.19 101.03 
+L 556.19 101.03 
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="56.69" y="106.16" transform="rotate(-0 56.69 106.16)">0.04</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 60.19 57.40 
+L 556.19 57.40 
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="56.69" y="62.53" transform="rotate(-0 56.69 62.53)">0.05</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 60.19 13.76 
+L 556.19 13.76 
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="56.69" y="18.89" transform="rotate(-0 56.69 18.89)">0.06</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="144.66" transform="rotate(-90 19.27 144.66)">sampling frequency</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 69.31 275.56 
+L 85.12 275.56 
+L 85.12 58.75 
+L 69.31 58.75 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 93.63 275.56 
+L 109.43 275.56 
+L 109.43 57.68 
+L 93.63 57.68 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 117.94 275.56 
+L 133.74 275.56 
+L 133.74 56.68 
+L 117.94 56.68 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 142.25 275.56 
+L 158.06 275.56 
+L 158.06 57.59 
+L 142.25 57.59 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 166.57 275.56 
+L 182.37 275.56 
+L 182.37 56.24 
+L 166.57 56.24 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 190.88 275.56 
+L 206.68 275.56 
+L 206.68 57.88 
+L 190.88 57.88 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 215.19 275.56 
+L 231.00 275.56 
+L 231.00 57.47 
+L 215.19 57.47 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 239.51 275.56 
+L 255.31 275.56 
+L 255.31 58.25 
+L 239.51 58.25 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 263.82 275.56 
+L 279.63 275.56 
+L 279.63 56.95 
+L 263.82 56.95 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 288.14 275.56 
+L 303.94 275.56 
+L 303.94 56.93 
+L 288.14 56.93 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 312.45 275.56 
+L 328.25 275.56 
+L 328.25 57.31 
+L 312.45 57.31 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 336.76 275.56 
+L 352.57 275.56 
+L 352.57 55.76 
+L 336.76 55.76 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 361.08 275.56 
+L 376.88 275.56 
+L 376.88 56.70 
+L 361.08 56.70 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 385.39 275.56 
+L 401.19 275.56 
+L 401.19 58.57 
+L 385.39 58.57 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 409.70 275.56 
+L 425.51 275.56 
+L 425.51 57.86 
+L 409.70 57.86 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 434.02 275.56 
+L 449.82 275.56 
+L 449.82 58.51 
+L 434.02 58.51 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 458.33 275.56 
+L 474.14 275.56 
+L 474.14 57.24 
+L 458.33 57.24 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 482.65 275.56 
+L 498.45 275.56 
+L 498.45 56.95 
+L 482.65 56.95 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 506.96 275.56 
+L 522.76 275.56 
+L 522.76 56.94 
+L 506.96 56.94 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 531.27 275.56 
+L 547.08 275.56 
+L 547.08 57.67 
+L 531.27 57.67 
+z
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: var(--primary)"/>
+   </g>
+   <g>
+    <path d="M 60.19 57.40 
+L 556.19 57.40 
+" clip-path="url(#m03a33c-p172ea6d891)" style="fill: none; stroke-dasharray: 5,5; stroke-dashoffset: 0; stroke: var(--border-strong); stroke-width: 1.25"/>
+   </g>
+   <g>
+    <path d="M 60.19 275.56 
+L 60.19 13.76 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 60.19 275.56 
+L 556.19 275.56 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 13px;  text-anchor: end; fill: var(--text-muted)" x="553.76" y="47.73" transform="rotate(-0 553.76 47.73)">expected 0.05</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m03a33c-p172ea6d891">
+   <rect x="60.19" y="13.76" width="496" height="261.8"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>We can see that each element got sampled in around 5% of all trials. Perfect!</p>
 <h2>Conclusion</h2>
 <p>We have seen that even nowadays memory-efficient algorithms are necessary. Clever tricks to process extremely large data sets are still relevant, and luckily, smart people have put a lot of effort into this field.</p>

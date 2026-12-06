@@ -32,3 +32,26 @@ document.querySelectorAll('svg.dg-auto').forEach((svg) => {
   const halt = () => { clearInterval(timer); timer = null; };
   new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? run() : halt()))).observe(svg);
 });
+
+// Long frame sequences from matplotlib (svg.dg-slides): one frame shown at a time, prev / play / next. Without JS the last frame shows.
+document.querySelectorAll('svg.dg-slides').forEach((svg) => {
+  const frames = [...svg.querySelectorAll(':scope > .dg-frame')], n = frames.length, fig = svg.parentElement;
+  if (n < 2) return;
+  const icon = (d) => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const bar = document.createElement('div');
+  bar.className = 'dg-controls';
+  bar.innerHTML = '<button type="button" class="btn btn--outline" data-a="prev" aria-label="Previous frame">' + icon('<path d="m15 18-6-6 6-6"/>') + '</button>' +
+    '<button type="button" class="btn btn--outline" data-a="play" aria-label="Play">' + icon('<path d="M6 4l14 8-14 8z"/>') + '</button>' +
+    '<button type="button" class="btn btn--outline" data-a="next" aria-label="Next frame">' + icon('<path d="m9 18 6-6-6-6"/>') + '</button>' +
+    '<span class="dg-count" aria-live="polite"></span>';
+  fig.insertBefore(bar, svg.nextSibling);
+  const play = bar.querySelector('[data-a=play]'), count = bar.querySelector('.dg-count');
+  const ms = Math.max(60, Math.min(400, 6000 / n));
+  let i = 0, timer = null;
+  svg.classList.add('dg-js');
+  const show = (k) => { frames[i].classList.remove('dg-on'); i = (k + n) % n; frames[i].classList.add('dg-on'); count.textContent = frames[i].dataset.label || 'Step ' + (i + 1) + ' of ' + n; };
+  const stop = () => { clearInterval(timer); timer = null; play.setAttribute('aria-label', 'Play'); play.innerHTML = icon('<path d="M6 4l14 8-14 8z"/>'); };
+  const go = () => { play.setAttribute('aria-label', 'Pause'); play.innerHTML = icon('<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'); timer = setInterval(() => { if (i === n - 1) { stop(); return; } show(i + 1); }, ms); };
+  bar.onclick = (e) => { const a = e.target.closest('button')?.dataset.a; if (!a) return; if (a === 'play') { if (timer) stop(); else { if (i === n - 1) show(0); go(); } return; } stop(); show(i + (a === 'next' ? 1 : -1)); };
+  show(0);
+});

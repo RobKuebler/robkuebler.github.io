@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/shared.css" />
   <link rel="stylesheet" href="/writing/writing.css" />
+  <link rel="stylesheet" href="/writing/diagrams.css" />
   <link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css" />
   <script src="/shared.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
@@ -51,9 +52,9 @@
 <p>In addition to having a different amount of vitamin C and calories, apples and strawberries also come with a different price tag. So it’s natural to ask for the <strong>cheapest</strong> diet that fulfills both of your <em>constraints</em>.</p>
 <h2>Numerical example</h2>
 <p>Let’s say that you want to consume at least <strong>300 mg of vitamin C</strong> (which is way too much, but it makes the problem nicer) each day, as well as at least <strong>2000 calories</strong>. The fruit data looks like this:</p>
-<figure><img src="img/1-nAphSye8N5qpMDunP8_oaQ.webp" alt="Table of nutrients per 100 g: apple has 4.6 mg vitamin C, 52 kcal, 0.30 euro; strawberry has 58.8 mg, 33 kcal, 0.40 euro." width="523" height="491" loading="lazy"></figure>
-<p>How can you find the optimal combination of apples and strawberries now? It is always good to start with variables: We denote the mass of apples you consume each day as <span class="tf" data-t="&lt;em>A&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span><!--/tf-->, and the mass of strawberries as <span class="tf" data-t="&lt;em>S &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf--> (both in 100 g units)<em>. </em>Since <span class="tf" data-t="&lt;em>A&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf--> are quantities, <strong>they should both be greater or equal to zero</strong>.</p>
-<p>With these definitions, we can write the costs in terms of <span class="tf" data-t="&lt;em>A&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf-->, and the prices: <strong><span class="tf" data-t="&lt;em>c&lt;/em> = 0.3*&lt;em>A&lt;/em> + 0.4*&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0.3</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">c = 0.3\cdot A + 0.4\cdot S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf--></strong>. <span class="tf" data-t="&lt;em>c&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span><!--/tf--> should be minimized, but this is easy so far: <em>Don’t eat anything, spend 0€. </em>However, we did not incorporate our nutrition constraints at the moment. They are <strong><span class="tf" data-t="4.6*&lt;em>A&lt;/em> + 58.8*&lt;em>S&lt;/em> ≥ 300"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.6</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>58.8</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">4.6\cdot A + 58.8\cdot S \geq 300</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4.6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">58.8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">300</span></span></span></span></span><!--/tf--></strong> and <strong><span class="tf" data-t="52*&lt;em>A&lt;/em> + 33*&lt;em>S&lt;/em> ≥ 2000"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>52</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>33</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>2000</mn></mrow><annotation encoding="application/x-tex">52\cdot A + 33\cdot S \geq 2000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">52</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">33</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2000</span></span></span></span></span><!--/tf--></strong>. The diet <span class="tf" data-t="&lt;em>A &lt;/em>= 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>S &lt;/em>= 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf--> violates these constraints and is hence not a solution.</p>
+<figure class="table" data-src="img/1-nAphSye8N5qpMDunP8_oaQ.webp"><div class="tbl-box"><p class="tbl-note tbl-pre">per 100 g</p><div class="tbl-wrap" role="region" tabindex="0" aria-label="Nutrients per 100 g: apple has 4.6 mg vitamin C, 52 kcal and costs 0.30 euro; strawberry has 58.8 mg vitamin C, 33 kcal and costs 0.40 euro"><table class="tbl tbl--plain"><thead><tr><th scope="col" class="idx"></th><th scope="col" class="r">Apple</th><th scope="col" class="r">Strawberry</th></tr></thead><tbody><tr><th scope="row" class="idx">Vitamin C (mg)</th><td class="r">4.6</td><td class="r">58.8</td></tr><tr><th scope="row" class="idx">Calories (kcal)</th><td class="r">52</td><td class="r">33</td></tr><tr><th scope="row" class="idx">Price (€)</th><td class="r">0.30</td><td class="r">0.40</td></tr></tbody></table></div></div></figure>
+<p>How can you find the optimal combination of apples and strawberries now? It is always good to start with variables: We denote the mass of apples you consume each day as <em>A</em>, and the mass of strawberries as <em>S </em> (both in 100 g units)<em>. </em>Since <em>A</em> and <em>S</em> are quantities, <strong>they should both be greater or equal to zero</strong>.</p>
+<p>With these definitions, we can write the costs in terms of <em>A</em>, <em>S</em>, and the prices: <strong><span class="tf" data-t="&lt;em>c&lt;/em> = 0.3*&lt;em>A&lt;/em> + 0.4*&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0.3</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">c = 0.3\cdot A + 0.4\cdot S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf--></strong>. <em>c</em> should be minimized, but this is easy so far: <em>Don’t eat anything, spend 0€. </em>However, we did not incorporate our nutrition constraints at the moment. They are <strong><span class="tf" data-t="4.6*&lt;em>A&lt;/em> + 58.8*&lt;em>S&lt;/em> ≥ 300"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.6</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>58.8</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">4.6\cdot A + 58.8\cdot S \geq 300</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4.6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">58.8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">300</span></span></span></span></span><!--/tf--></strong> and <strong><span class="tf" data-t="52*&lt;em>A&lt;/em> + 33*&lt;em>S&lt;/em> ≥ 2000"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>52</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>33</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>2000</mn></mrow><annotation encoding="application/x-tex">52\cdot A + 33\cdot S \geq 2000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">52</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">33</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2000</span></span></span></span></span><!--/tf--></strong>. The diet <span class="tf" data-t="&lt;em>A &lt;/em>= 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>S &lt;/em>= 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf--> violates these constraints and is hence not a solution.</p>
 <blockquote>The problem above is a simple case of a <em>linear program</em> with two variables and four constraints which can be solved via <em>linear programming</em>.</blockquote>
 <p>In a leaner notation, we have to solve the following problem:</p>
 <figure class="formula" data-src="img/1-k2h3fDemqjntoIUuhIoAIw.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.16em" columnalign="right left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>minimize</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>c</mi><mo>=</mo><mn>0.3</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mi>S</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>subject to</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>4.6</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>58.8</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>300</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>52</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>33</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>2000</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>A</mi><mo>≥</mo><mn>0</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>S</mi><mo>≥</mo><mn>0</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{array}{rl}\text{minimize} &amp; c = 0.3 \cdot A + 0.4 \cdot S\\ \text{subject to} &amp; 4.6 \cdot A + 58.8 \cdot S \geq 300\\ &amp; 52 \cdot A + 33 \cdot S \geq 2000\\ &amp; A \geq 0\\ &amp; S \geq 0\end{array}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:6em;vertical-align:-2.75em;"></span><span class="mord"><span class="mtable"><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.25em;"><span style="top:-5.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">minimize</span></span></span></span><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">subject to</span></span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"></span></span><span style="top:-0.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.75em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.25em;"><span style="top:-5.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4.6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">58.8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">300</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">52</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">33</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">2000</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span><span style="top:-0.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.75em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span></span></span></span></span></span></span></figure>
@@ -62,17 +63,5276 @@
 <p>There are several ways to tackle this problem. To get some intuition, we will first go through a graphical solution method. This is only possible because we only have two variables that we can draw on a plane. In higher dimensions, we need to employ different algorithms to get to a solution.</p>
 <h2>Graphical Solution</h2>
 <p>We are able to draw the constraints that we have. For example, the constraint <span class="tf" data-t="4.6*&lt;em>A&lt;/em> + 58.8*&lt;em>S&lt;/em> ≥ 300"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.6</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>58.8</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">4.6\cdot A + 58.8\cdot S \geq 300</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4.6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">58.8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">300</span></span></span></span></span><!--/tf--><strong> </strong>can be visualized as follows:</p>
-<figure><img src="img/1-gAyAInA1A8G52FJdcj4s1w.webp" alt="Plot of strawberries S against apples A with the vitamin C constraint line; the shaded area above it has enough vitamin C." width="814" height="526" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-gAyAInA1A8G52FJdcj4s1w.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 556.254531 369.409512" width="556" role="img" aria-label="Strawberries S on the x axis, apples A on the y axis. A falling line marks 4.6 A + 58.8 S = 300; everything above it has enough vitamin C, below it does not.">
+ <g>
+  <g>
+   <path d="M 0 369.40 
+L 556.25 369.40 
+L 556.25 0 
+L 0 0 
+L 0 369.40 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 47.31 321.76 
+L 543.31 321.76 
+L 543.31 13.76 
+L 47.31 13.76 
+L 47.31 321.76 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 47.31 321.76 
+L 47.31 13.76 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <defs>
+       <path id="mc76d1d-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc76d1d-m6a9aebe293" x="47.31" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="47.31" y="339.52" transform="rotate(-0 47.31 339.52)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 146.51 321.76 
+L 146.51 13.76 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#mc76d1d-m6a9aebe293" x="146.51" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="146.51" y="339.52" transform="rotate(-0 146.51 339.52)">1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 245.71 321.76 
+L 245.71 13.76 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#mc76d1d-m6a9aebe293" x="245.71" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="245.71" y="339.52" transform="rotate(-0 245.71 339.52)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 344.91 321.76 
+L 344.91 13.76 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#mc76d1d-m6a9aebe293" x="344.91" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="344.91" y="339.52" transform="rotate(-0 344.91 339.52)">3</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 444.11 321.76 
+L 444.11 13.76 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#mc76d1d-m6a9aebe293" x="444.11" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="444.11" y="339.52" transform="rotate(-0 444.11 339.52)">4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 543.31 321.76 
+L 543.31 13.76 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#mc76d1d-m6a9aebe293" x="543.31" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="543.31" y="339.52" transform="rotate(-0 543.31 339.52)">5</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="295.31" y="357.40" transform="rotate(-0 295.31 357.40)">S (strawberries, 100 g)</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 47.31 321.76 
+L 543.31 321.76 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="326.89" transform="rotate(-0 43.81 326.89)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 283.26 
+L 543.31 283.26 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="288.39" transform="rotate(-0 43.81 288.39)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 244.76 
+L 543.31 244.76 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="249.89" transform="rotate(-0 43.81 249.89)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 206.26 
+L 543.31 206.26 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="211.39" transform="rotate(-0 43.81 211.39)">30</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 167.76 
+L 543.31 167.76 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="172.89" transform="rotate(-0 43.81 172.89)">40</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 129.26 
+L 543.31 129.26 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="134.39" transform="rotate(-0 43.81 134.39)">50</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 90.76 
+L 543.31 90.76 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="95.89" transform="rotate(-0 43.81 95.89)">60</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 52.26 
+L 543.31 52.26 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="57.39" transform="rotate(-0 43.81 57.39)">70</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 13.76 
+L 543.31 13.76 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="18.89" transform="rotate(-0 43.81 18.89)">80</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="167.76" transform="rotate(-90 19.27 167.76)">A (apples, 100 g)</text>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="mc76d1d-madefedc0d7" d="M 47.31 -355.64 
+L 47.31 -298.72 
+L 49.81 -297.49 
+L 52.30 -296.25 
+L 54.79 -295.01 
+L 57.28 -293.78 
+L 59.78 -292.54 
+L 62.27 -291.30 
+L 64.76 -290.07 
+L 67.25 -288.83 
+L 69.75 -287.59 
+L 72.24 -286.36 
+L 74.73 -285.12 
+L 77.22 -283.88 
+L 79.72 -282.65 
+L 82.21 -281.41 
+L 84.70 -280.18 
+L 87.19 -278.94 
+L 89.69 -277.70 
+L 92.18 -276.47 
+L 94.67 -275.23 
+L 97.16 -273.99 
+L 99.66 -272.76 
+L 102.15 -271.52 
+L 104.64 -270.28 
+L 107.13 -269.05 
+L 109.63 -267.81 
+L 112.12 -266.57 
+L 114.61 -265.34 
+L 117.10 -264.10 
+L 119.60 -262.86 
+L 122.09 -261.63 
+L 124.58 -260.39 
+L 127.07 -259.15 
+L 129.57 -257.92 
+L 132.06 -256.68 
+L 134.55 -255.45 
+L 137.04 -254.21 
+L 139.54 -252.97 
+L 142.03 -251.74 
+L 144.52 -250.50 
+L 147.01 -249.26 
+L 149.51 -248.03 
+L 152.00 -246.79 
+L 154.49 -245.55 
+L 156.98 -244.32 
+L 159.48 -243.08 
+L 161.97 -241.84 
+L 164.46 -240.61 
+L 166.95 -239.37 
+L 169.45 -238.13 
+L 171.94 -236.90 
+L 174.43 -235.66 
+L 176.92 -234.42 
+L 179.42 -233.19 
+L 181.91 -231.95 
+L 184.40 -230.72 
+L 186.89 -229.48 
+L 189.39 -228.24 
+L 191.88 -227.01 
+L 194.37 -225.77 
+L 196.86 -224.53 
+L 199.36 -223.30 
+L 201.85 -222.06 
+L 204.34 -220.82 
+L 206.83 -219.59 
+L 209.32 -218.35 
+L 211.82 -217.11 
+L 214.31 -215.88 
+L 216.80 -214.64 
+L 219.29 -213.40 
+L 221.79 -212.17 
+L 224.28 -210.93 
+L 226.77 -209.69 
+L 229.26 -208.46 
+L 231.76 -207.22 
+L 234.25 -205.98 
+L 236.74 -204.75 
+L 239.23 -203.51 
+L 241.73 -202.28 
+L 244.22 -201.04 
+L 246.71 -199.80 
+L 249.20 -198.57 
+L 251.70 -197.33 
+L 254.19 -196.09 
+L 256.68 -194.86 
+L 259.17 -193.62 
+L 261.67 -192.38 
+L 264.16 -191.15 
+L 266.65 -189.91 
+L 269.14 -188.67 
+L 271.64 -187.44 
+L 274.13 -186.20 
+L 276.62 -184.96 
+L 279.11 -183.73 
+L 281.61 -182.49 
+L 284.10 -181.25 
+L 286.59 -180.02 
+L 289.08 -178.78 
+L 291.58 -177.55 
+L 294.07 -176.31 
+L 296.56 -175.07 
+L 299.05 -173.84 
+L 301.55 -172.60 
+L 304.04 -171.36 
+L 306.53 -170.13 
+L 309.02 -168.89 
+L 311.52 -167.65 
+L 314.01 -166.42 
+L 316.50 -165.18 
+L 318.99 -163.94 
+L 321.49 -162.71 
+L 323.98 -161.47 
+L 326.47 -160.23 
+L 328.96 -159.00 
+L 331.46 -157.76 
+L 333.95 -156.52 
+L 336.44 -155.29 
+L 338.93 -154.05 
+L 341.43 -152.82 
+L 343.92 -151.58 
+L 346.41 -150.34 
+L 348.90 -149.11 
+L 351.40 -147.87 
+L 353.89 -146.63 
+L 356.38 -145.40 
+L 358.87 -144.16 
+L 361.37 -142.92 
+L 363.86 -141.69 
+L 366.35 -140.45 
+L 368.84 -139.21 
+L 371.33 -137.98 
+L 373.83 -136.74 
+L 376.32 -135.50 
+L 378.81 -134.27 
+L 381.30 -133.03 
+L 383.80 -131.79 
+L 386.29 -130.56 
+L 388.78 -129.32 
+L 391.27 -128.08 
+L 393.77 -126.85 
+L 396.26 -125.61 
+L 398.75 -124.38 
+L 401.24 -123.14 
+L 403.74 -121.90 
+L 406.23 -120.67 
+L 408.72 -119.43 
+L 411.21 -118.19 
+L 413.71 -116.96 
+L 416.20 -115.72 
+L 418.69 -114.48 
+L 421.18 -113.25 
+L 423.68 -112.01 
+L 426.17 -110.77 
+L 428.66 -109.54 
+L 431.15 -108.30 
+L 433.65 -107.06 
+L 436.14 -105.83 
+L 438.63 -104.59 
+L 441.12 -103.35 
+L 443.62 -102.12 
+L 446.11 -100.88 
+L 448.60 -99.65 
+L 451.09 -98.41 
+L 453.59 -97.17 
+L 456.08 -95.94 
+L 458.57 -94.70 
+L 461.06 -93.46 
+L 463.56 -92.23 
+L 466.05 -90.99 
+L 468.54 -89.75 
+L 471.03 -88.52 
+L 473.53 -87.28 
+L 476.02 -86.04 
+L 478.51 -84.81 
+L 481.00 -83.57 
+L 483.50 -82.33 
+L 485.99 -81.10 
+L 488.48 -79.86 
+L 490.97 -78.62 
+L 493.47 -77.39 
+L 495.96 -76.15 
+L 498.45 -74.91 
+L 500.94 -73.68 
+L 503.44 -72.44 
+L 505.93 -71.21 
+L 508.42 -69.97 
+L 510.91 -68.73 
+L 513.41 -67.50 
+L 515.90 -66.26 
+L 518.39 -65.02 
+L 520.88 -63.79 
+L 523.38 -62.55 
+L 525.87 -61.31 
+L 528.36 -60.08 
+L 530.85 -58.84 
+L 533.34 -57.60 
+L 535.84 -56.37 
+L 538.33 -55.13 
+L 540.82 -53.89 
+L 543.31 -52.66 
+L 543.31 -355.64 
+L 543.31 -355.64 
+L 540.82 -355.64 
+L 538.33 -355.64 
+L 535.84 -355.64 
+L 533.34 -355.64 
+L 530.85 -355.64 
+L 528.36 -355.64 
+L 525.87 -355.64 
+L 523.38 -355.64 
+L 520.88 -355.64 
+L 518.39 -355.64 
+L 515.90 -355.64 
+L 513.41 -355.64 
+L 510.91 -355.64 
+L 508.42 -355.64 
+L 505.93 -355.64 
+L 503.44 -355.64 
+L 500.94 -355.64 
+L 498.45 -355.64 
+L 495.96 -355.64 
+L 493.47 -355.64 
+L 490.97 -355.64 
+L 488.48 -355.64 
+L 485.99 -355.64 
+L 483.50 -355.64 
+L 481.00 -355.64 
+L 478.51 -355.64 
+L 476.02 -355.64 
+L 473.53 -355.64 
+L 471.03 -355.64 
+L 468.54 -355.64 
+L 466.05 -355.64 
+L 463.56 -355.64 
+L 461.06 -355.64 
+L 458.57 -355.64 
+L 456.08 -355.64 
+L 453.59 -355.64 
+L 451.09 -355.64 
+L 448.60 -355.64 
+L 446.11 -355.64 
+L 443.62 -355.64 
+L 441.12 -355.64 
+L 438.63 -355.64 
+L 436.14 -355.64 
+L 433.65 -355.64 
+L 431.15 -355.64 
+L 428.66 -355.64 
+L 426.17 -355.64 
+L 423.68 -355.64 
+L 421.18 -355.64 
+L 418.69 -355.64 
+L 416.20 -355.64 
+L 413.71 -355.64 
+L 411.21 -355.64 
+L 408.72 -355.64 
+L 406.23 -355.64 
+L 403.74 -355.64 
+L 401.24 -355.64 
+L 398.75 -355.64 
+L 396.26 -355.64 
+L 393.77 -355.64 
+L 391.27 -355.64 
+L 388.78 -355.64 
+L 386.29 -355.64 
+L 383.80 -355.64 
+L 381.30 -355.64 
+L 378.81 -355.64 
+L 376.32 -355.64 
+L 373.83 -355.64 
+L 371.33 -355.64 
+L 368.84 -355.64 
+L 366.35 -355.64 
+L 363.86 -355.64 
+L 361.37 -355.64 
+L 358.87 -355.64 
+L 356.38 -355.64 
+L 353.89 -355.64 
+L 351.40 -355.64 
+L 348.90 -355.64 
+L 346.41 -355.64 
+L 343.92 -355.64 
+L 341.43 -355.64 
+L 338.93 -355.64 
+L 336.44 -355.64 
+L 333.95 -355.64 
+L 331.46 -355.64 
+L 328.96 -355.64 
+L 326.47 -355.64 
+L 323.98 -355.64 
+L 321.49 -355.64 
+L 318.99 -355.64 
+L 316.50 -355.64 
+L 314.01 -355.64 
+L 311.52 -355.64 
+L 309.02 -355.64 
+L 306.53 -355.64 
+L 304.04 -355.64 
+L 301.55 -355.64 
+L 299.05 -355.64 
+L 296.56 -355.64 
+L 294.07 -355.64 
+L 291.58 -355.64 
+L 289.08 -355.64 
+L 286.59 -355.64 
+L 284.10 -355.64 
+L 281.61 -355.64 
+L 279.11 -355.64 
+L 276.62 -355.64 
+L 274.13 -355.64 
+L 271.64 -355.64 
+L 269.14 -355.64 
+L 266.65 -355.64 
+L 264.16 -355.64 
+L 261.67 -355.64 
+L 259.17 -355.64 
+L 256.68 -355.64 
+L 254.19 -355.64 
+L 251.70 -355.64 
+L 249.20 -355.64 
+L 246.71 -355.64 
+L 244.22 -355.64 
+L 241.73 -355.64 
+L 239.23 -355.64 
+L 236.74 -355.64 
+L 234.25 -355.64 
+L 231.76 -355.64 
+L 229.26 -355.64 
+L 226.77 -355.64 
+L 224.28 -355.64 
+L 221.79 -355.64 
+L 219.29 -355.64 
+L 216.80 -355.64 
+L 214.31 -355.64 
+L 211.82 -355.64 
+L 209.32 -355.64 
+L 206.83 -355.64 
+L 204.34 -355.64 
+L 201.85 -355.64 
+L 199.36 -355.64 
+L 196.86 -355.64 
+L 194.37 -355.64 
+L 191.88 -355.64 
+L 189.39 -355.64 
+L 186.89 -355.64 
+L 184.40 -355.64 
+L 181.91 -355.64 
+L 179.42 -355.64 
+L 176.92 -355.64 
+L 174.43 -355.64 
+L 171.94 -355.64 
+L 169.45 -355.64 
+L 166.95 -355.64 
+L 164.46 -355.64 
+L 161.97 -355.64 
+L 159.48 -355.64 
+L 156.98 -355.64 
+L 154.49 -355.64 
+L 152.00 -355.64 
+L 149.51 -355.64 
+L 147.01 -355.64 
+L 144.52 -355.64 
+L 142.03 -355.64 
+L 139.54 -355.64 
+L 137.04 -355.64 
+L 134.55 -355.64 
+L 132.06 -355.64 
+L 129.57 -355.64 
+L 127.07 -355.64 
+L 124.58 -355.64 
+L 122.09 -355.64 
+L 119.60 -355.64 
+L 117.10 -355.64 
+L 114.61 -355.64 
+L 112.12 -355.64 
+L 109.63 -355.64 
+L 107.13 -355.64 
+L 104.64 -355.64 
+L 102.15 -355.64 
+L 99.66 -355.64 
+L 97.16 -355.64 
+L 94.67 -355.64 
+L 92.18 -355.64 
+L 89.69 -355.64 
+L 87.19 -355.64 
+L 84.70 -355.64 
+L 82.21 -355.64 
+L 79.72 -355.64 
+L 77.22 -355.64 
+L 74.73 -355.64 
+L 72.24 -355.64 
+L 69.75 -355.64 
+L 67.25 -355.64 
+L 64.76 -355.64 
+L 62.27 -355.64 
+L 59.78 -355.64 
+L 57.28 -355.64 
+L 54.79 -355.64 
+L 52.30 -355.64 
+L 49.81 -355.64 
+L 47.31 -355.64 
+z
+"/>
+    </defs>
+    <g clip-path="url(#mc76d1d-p4a08fab4c3)">
+     <use xlink:href="#mc76d1d-madefedc0d7" x="0" y="369.40" style="fill: var(--primary); fill-opacity: 0.18"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 47.31 70.68 
+L 543.31 316.74 
+L 543.31 316.74 
+" clip-path="url(#mc76d1d-p4a08fab4c3)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 47.31 321.76 
+L 47.31 13.76 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 47.31 321.76 
+L 543.31 321.76 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="274.59" y="51.79" transform="rotate(-0 274.59 51.79)">enough vitamin C</text>
+   </g>
+   <g>
+    <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="175.39" y="230.82" transform="rotate(-0 175.39 230.82)">not enough vitamin C</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--terracotta-700)" x="55.25" y="298.66" transform="rotate(-0 55.25 298.66)">Vitamin C</text>
+   </g>
+   <g>
+    <defs>
+     <path id="mc76d1d-mf22123e657" d="M -3.75 7.5 
+L 0 3.75 
+L 3.75 7.5 
+L 7.5 3.75 
+L 3.75 0 
+L 7.5 -3.75 
+L 3.75 -7.5 
+L 0 -3.75 
+L -3.75 -7.5 
+L -7.5 -3.75 
+L -3.75 0 
+L -7.5 3.75 
+z
+" style="stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#mc76d1d-p4a08fab4c3)">
+     <use xlink:href="#mc76d1d-mf22123e657" x="260.59" y="48.41" style="fill: var(--text); stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g>
+    <g clip-path="url(#mc76d1d-p4a08fab4c3)">
+     <use xlink:href="#mc76d1d-mf22123e657" x="161.39" y="227.44" style="fill: var(--text); stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: miter"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="mc76d1d-p4a08fab4c3">
+   <rect x="47.31" y="13.76" width="496" height="308"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>The bold orange line is just the equation <span class="tf" data-t="4.6*&lt;em>A&lt;/em> + 58.8*&lt;em>S&lt;/em> = 300"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.6</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>58.8</mn><mo>⋅</mo><mi>S</mi><mo>=</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">4.6\cdot A + 58.8\cdot S = 300</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4.6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">58.8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">300</span></span></span></span></span><!--/tf-->. Since we have the greater equal sign, not only the points on the line but also each point above the line respects this constraint as well.</p>
 <p>Let us add the calories constraint as well:</p>
-<figure><img src="img/1-Z_GfMsm7Mr03k8J2Obumdw.webp" alt="Plot of the vitamin C and calories constraint lines in S and A; the overlapping shaded region above both is feasible." width="813" height="525" loading="lazy"></figure>
-<p>Also, we have the constraints that <span class="tf" data-t="&lt;em>A&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf--> should be positive, but that’s how I restricted the plot anyway. This means that the solution that we search for <strong>has to be somewhere in the top right region</strong> with the crosshatch pattern because only these points respect all the constraints. We call this region the <em>feasible region</em>.</p>
-<p>Ok, we know <strong>where</strong> to look now, but what was the goal again? <strong>Minimizing <span class="tf" data-t="0.3*&lt;em>A&lt;/em> + 0.4*&lt;em>S&lt;/em>!"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mi>S</mi><mo stretchy="false">!</mo></mrow><annotation encoding="application/x-tex">0.3\cdot A + 0.4\cdot S!</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">!</span></span></span></span></span><!--/tf--></strong></p>
+<figure class="diagram" data-src="img/1-Z_GfMsm7Mr03k8J2Obumdw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 556.254531 369.409512" width="556" role="img" aria-label="The vitamin C line and the calories line (52 A + 33 S = 2000) in the S-A plane. The region above both lines is shaded: it satisfies both constraints.">
+ <g>
+  <g>
+   <path d="M 0 369.40 
+L 556.25 369.40 
+L 556.25 0 
+L 0 0 
+L 0 369.40 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 47.31 321.76 
+L 543.31 321.76 
+L 543.31 13.76 
+L 47.31 13.76 
+L 47.31 321.76 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 47.31 321.76 
+L 47.31 13.76 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <defs>
+       <path id="m37a5af-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m37a5af-m6a9aebe293" x="47.31" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="47.31" y="339.52" transform="rotate(-0 47.31 339.52)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 146.51 321.76 
+L 146.51 13.76 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#m37a5af-m6a9aebe293" x="146.51" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="146.51" y="339.52" transform="rotate(-0 146.51 339.52)">1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 245.71 321.76 
+L 245.71 13.76 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#m37a5af-m6a9aebe293" x="245.71" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="245.71" y="339.52" transform="rotate(-0 245.71 339.52)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 344.91 321.76 
+L 344.91 13.76 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#m37a5af-m6a9aebe293" x="344.91" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="344.91" y="339.52" transform="rotate(-0 344.91 339.52)">3</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 444.11 321.76 
+L 444.11 13.76 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#m37a5af-m6a9aebe293" x="444.11" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="444.11" y="339.52" transform="rotate(-0 444.11 339.52)">4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 543.31 321.76 
+L 543.31 13.76 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#m37a5af-m6a9aebe293" x="543.31" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="543.31" y="339.52" transform="rotate(-0 543.31 339.52)">5</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="295.31" y="357.40" transform="rotate(-0 295.31 357.40)">S (strawberries, 100 g)</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 47.31 321.76 
+L 543.31 321.76 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="326.89" transform="rotate(-0 43.81 326.89)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 283.26 
+L 543.31 283.26 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="288.39" transform="rotate(-0 43.81 288.39)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 244.76 
+L 543.31 244.76 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="249.89" transform="rotate(-0 43.81 249.89)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 206.26 
+L 543.31 206.26 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="211.39" transform="rotate(-0 43.81 211.39)">30</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 167.76 
+L 543.31 167.76 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="172.89" transform="rotate(-0 43.81 172.89)">40</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 129.26 
+L 543.31 129.26 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="134.39" transform="rotate(-0 43.81 134.39)">50</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 90.76 
+L 543.31 90.76 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="95.89" transform="rotate(-0 43.81 95.89)">60</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 52.26 
+L 543.31 52.26 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="57.39" transform="rotate(-0 43.81 57.39)">70</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 13.76 
+L 543.31 13.76 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="18.89" transform="rotate(-0 43.81 18.89)">80</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="167.76" transform="rotate(-90 19.27 167.76)">A (apples, 100 g)</text>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="m37a5af-m011e5b6636" d="M 47.31 -355.64 
+L 47.31 -298.72 
+L 49.81 -297.49 
+L 52.30 -296.25 
+L 54.79 -295.01 
+L 57.28 -293.78 
+L 59.78 -292.54 
+L 62.27 -291.30 
+L 64.76 -290.07 
+L 67.25 -288.83 
+L 69.75 -287.59 
+L 72.24 -286.36 
+L 74.73 -285.12 
+L 77.22 -283.88 
+L 79.72 -282.65 
+L 82.21 -281.41 
+L 84.70 -280.18 
+L 87.19 -278.94 
+L 89.69 -277.70 
+L 92.18 -276.47 
+L 94.67 -275.23 
+L 97.16 -273.99 
+L 99.66 -272.76 
+L 102.15 -271.52 
+L 104.64 -270.28 
+L 107.13 -269.05 
+L 109.63 -267.81 
+L 112.12 -266.57 
+L 114.61 -265.34 
+L 117.10 -264.10 
+L 119.60 -262.86 
+L 122.09 -261.63 
+L 124.58 -260.39 
+L 127.07 -259.15 
+L 129.57 -257.92 
+L 132.06 -256.68 
+L 134.55 -255.45 
+L 137.04 -254.21 
+L 139.54 -252.97 
+L 142.03 -251.74 
+L 144.52 -250.50 
+L 147.01 -249.26 
+L 149.51 -248.03 
+L 152.00 -246.79 
+L 154.49 -245.55 
+L 156.98 -244.32 
+L 159.48 -243.08 
+L 161.97 -241.84 
+L 164.46 -240.61 
+L 166.95 -239.37 
+L 169.45 -238.13 
+L 171.94 -236.90 
+L 174.43 -235.66 
+L 176.92 -234.42 
+L 179.42 -233.19 
+L 181.91 -231.95 
+L 184.40 -230.72 
+L 186.89 -229.48 
+L 189.39 -228.24 
+L 191.88 -227.01 
+L 194.37 -225.77 
+L 196.86 -224.53 
+L 199.36 -223.30 
+L 201.85 -222.06 
+L 204.34 -220.82 
+L 206.83 -219.59 
+L 209.32 -218.35 
+L 211.82 -217.11 
+L 214.31 -215.88 
+L 216.80 -214.64 
+L 219.29 -213.40 
+L 221.79 -212.17 
+L 224.28 -210.93 
+L 226.77 -209.69 
+L 229.26 -208.46 
+L 231.76 -207.22 
+L 234.25 -205.98 
+L 236.74 -204.75 
+L 239.23 -203.51 
+L 241.73 -202.28 
+L 244.22 -201.04 
+L 246.71 -199.80 
+L 249.20 -198.57 
+L 251.70 -197.33 
+L 254.19 -196.09 
+L 256.68 -194.86 
+L 259.17 -193.62 
+L 261.67 -192.38 
+L 264.16 -191.15 
+L 266.65 -189.91 
+L 269.14 -188.67 
+L 271.64 -187.44 
+L 274.13 -186.20 
+L 276.62 -184.96 
+L 279.11 -183.73 
+L 281.61 -182.49 
+L 284.10 -181.25 
+L 286.59 -180.02 
+L 289.08 -178.78 
+L 291.58 -177.55 
+L 294.07 -176.31 
+L 296.56 -175.07 
+L 299.05 -173.84 
+L 301.55 -172.60 
+L 304.04 -171.36 
+L 306.53 -170.13 
+L 309.02 -168.89 
+L 311.52 -167.65 
+L 314.01 -166.42 
+L 316.50 -165.18 
+L 318.99 -163.94 
+L 321.49 -162.71 
+L 323.98 -161.47 
+L 326.47 -160.23 
+L 328.96 -159.00 
+L 331.46 -157.76 
+L 333.95 -156.52 
+L 336.44 -155.29 
+L 338.93 -154.05 
+L 341.43 -152.82 
+L 343.92 -151.58 
+L 346.41 -150.34 
+L 348.90 -149.11 
+L 351.40 -147.87 
+L 353.89 -146.63 
+L 356.38 -145.40 
+L 358.87 -144.16 
+L 361.37 -142.92 
+L 363.86 -141.69 
+L 366.35 -140.45 
+L 368.84 -139.21 
+L 371.33 -137.98 
+L 373.83 -136.74 
+L 376.32 -135.50 
+L 378.81 -134.27 
+L 381.30 -133.03 
+L 383.80 -131.79 
+L 386.29 -130.56 
+L 388.78 -129.32 
+L 391.27 -128.08 
+L 393.77 -126.85 
+L 396.26 -125.61 
+L 398.75 -124.38 
+L 401.24 -123.14 
+L 403.74 -121.90 
+L 406.23 -120.67 
+L 408.72 -119.43 
+L 411.21 -118.19 
+L 413.71 -116.96 
+L 416.20 -115.72 
+L 418.69 -114.48 
+L 421.18 -113.25 
+L 423.68 -112.01 
+L 426.17 -110.77 
+L 428.66 -109.54 
+L 431.15 -108.30 
+L 433.65 -107.06 
+L 436.14 -105.83 
+L 438.63 -104.59 
+L 441.12 -103.35 
+L 443.62 -102.12 
+L 446.11 -100.88 
+L 448.60 -99.65 
+L 451.09 -98.41 
+L 453.59 -97.17 
+L 456.08 -95.94 
+L 458.57 -94.70 
+L 461.06 -93.46 
+L 463.56 -92.23 
+L 466.05 -90.99 
+L 468.54 -89.75 
+L 471.03 -88.52 
+L 473.53 -87.28 
+L 476.02 -86.04 
+L 478.51 -84.81 
+L 481.00 -83.57 
+L 483.50 -82.33 
+L 485.99 -81.10 
+L 488.48 -79.86 
+L 490.97 -78.62 
+L 493.47 -77.39 
+L 495.96 -76.15 
+L 498.45 -74.91 
+L 500.94 -73.68 
+L 503.44 -72.44 
+L 505.93 -71.21 
+L 508.42 -69.97 
+L 510.91 -68.73 
+L 513.41 -67.50 
+L 515.90 -66.26 
+L 518.39 -65.02 
+L 520.88 -63.79 
+L 523.38 -62.55 
+L 525.87 -61.31 
+L 528.36 -60.08 
+L 530.85 -58.84 
+L 533.34 -57.60 
+L 535.84 -56.37 
+L 538.33 -55.13 
+L 540.82 -53.89 
+L 543.31 -52.66 
+L 543.31 -355.64 
+L 543.31 -355.64 
+L 540.82 -355.64 
+L 538.33 -355.64 
+L 535.84 -355.64 
+L 533.34 -355.64 
+L 530.85 -355.64 
+L 528.36 -355.64 
+L 525.87 -355.64 
+L 523.38 -355.64 
+L 520.88 -355.64 
+L 518.39 -355.64 
+L 515.90 -355.64 
+L 513.41 -355.64 
+L 510.91 -355.64 
+L 508.42 -355.64 
+L 505.93 -355.64 
+L 503.44 -355.64 
+L 500.94 -355.64 
+L 498.45 -355.64 
+L 495.96 -355.64 
+L 493.47 -355.64 
+L 490.97 -355.64 
+L 488.48 -355.64 
+L 485.99 -355.64 
+L 483.50 -355.64 
+L 481.00 -355.64 
+L 478.51 -355.64 
+L 476.02 -355.64 
+L 473.53 -355.64 
+L 471.03 -355.64 
+L 468.54 -355.64 
+L 466.05 -355.64 
+L 463.56 -355.64 
+L 461.06 -355.64 
+L 458.57 -355.64 
+L 456.08 -355.64 
+L 453.59 -355.64 
+L 451.09 -355.64 
+L 448.60 -355.64 
+L 446.11 -355.64 
+L 443.62 -355.64 
+L 441.12 -355.64 
+L 438.63 -355.64 
+L 436.14 -355.64 
+L 433.65 -355.64 
+L 431.15 -355.64 
+L 428.66 -355.64 
+L 426.17 -355.64 
+L 423.68 -355.64 
+L 421.18 -355.64 
+L 418.69 -355.64 
+L 416.20 -355.64 
+L 413.71 -355.64 
+L 411.21 -355.64 
+L 408.72 -355.64 
+L 406.23 -355.64 
+L 403.74 -355.64 
+L 401.24 -355.64 
+L 398.75 -355.64 
+L 396.26 -355.64 
+L 393.77 -355.64 
+L 391.27 -355.64 
+L 388.78 -355.64 
+L 386.29 -355.64 
+L 383.80 -355.64 
+L 381.30 -355.64 
+L 378.81 -355.64 
+L 376.32 -355.64 
+L 373.83 -355.64 
+L 371.33 -355.64 
+L 368.84 -355.64 
+L 366.35 -355.64 
+L 363.86 -355.64 
+L 361.37 -355.64 
+L 358.87 -355.64 
+L 356.38 -355.64 
+L 353.89 -355.64 
+L 351.40 -355.64 
+L 348.90 -355.64 
+L 346.41 -355.64 
+L 343.92 -355.64 
+L 341.43 -355.64 
+L 338.93 -355.64 
+L 336.44 -355.64 
+L 333.95 -355.64 
+L 331.46 -355.64 
+L 328.96 -355.64 
+L 326.47 -355.64 
+L 323.98 -355.64 
+L 321.49 -355.64 
+L 318.99 -355.64 
+L 316.50 -355.64 
+L 314.01 -355.64 
+L 311.52 -355.64 
+L 309.02 -355.64 
+L 306.53 -355.64 
+L 304.04 -355.64 
+L 301.55 -355.64 
+L 299.05 -355.64 
+L 296.56 -355.64 
+L 294.07 -355.64 
+L 291.58 -355.64 
+L 289.08 -355.64 
+L 286.59 -355.64 
+L 284.10 -355.64 
+L 281.61 -355.64 
+L 279.11 -355.64 
+L 276.62 -355.64 
+L 274.13 -355.64 
+L 271.64 -355.64 
+L 269.14 -355.64 
+L 266.65 -355.64 
+L 264.16 -355.64 
+L 261.67 -355.64 
+L 259.17 -355.64 
+L 256.68 -355.64 
+L 254.19 -355.64 
+L 251.70 -355.64 
+L 249.20 -355.64 
+L 246.71 -355.64 
+L 244.22 -355.64 
+L 241.73 -355.64 
+L 239.23 -355.64 
+L 236.74 -355.64 
+L 234.25 -355.64 
+L 231.76 -355.64 
+L 229.26 -355.64 
+L 226.77 -355.64 
+L 224.28 -355.64 
+L 221.79 -355.64 
+L 219.29 -355.64 
+L 216.80 -355.64 
+L 214.31 -355.64 
+L 211.82 -355.64 
+L 209.32 -355.64 
+L 206.83 -355.64 
+L 204.34 -355.64 
+L 201.85 -355.64 
+L 199.36 -355.64 
+L 196.86 -355.64 
+L 194.37 -355.64 
+L 191.88 -355.64 
+L 189.39 -355.64 
+L 186.89 -355.64 
+L 184.40 -355.64 
+L 181.91 -355.64 
+L 179.42 -355.64 
+L 176.92 -355.64 
+L 174.43 -355.64 
+L 171.94 -355.64 
+L 169.45 -355.64 
+L 166.95 -355.64 
+L 164.46 -355.64 
+L 161.97 -355.64 
+L 159.48 -355.64 
+L 156.98 -355.64 
+L 154.49 -355.64 
+L 152.00 -355.64 
+L 149.51 -355.64 
+L 147.01 -355.64 
+L 144.52 -355.64 
+L 142.03 -355.64 
+L 139.54 -355.64 
+L 137.04 -355.64 
+L 134.55 -355.64 
+L 132.06 -355.64 
+L 129.57 -355.64 
+L 127.07 -355.64 
+L 124.58 -355.64 
+L 122.09 -355.64 
+L 119.60 -355.64 
+L 117.10 -355.64 
+L 114.61 -355.64 
+L 112.12 -355.64 
+L 109.63 -355.64 
+L 107.13 -355.64 
+L 104.64 -355.64 
+L 102.15 -355.64 
+L 99.66 -355.64 
+L 97.16 -355.64 
+L 94.67 -355.64 
+L 92.18 -355.64 
+L 89.69 -355.64 
+L 87.19 -355.64 
+L 84.70 -355.64 
+L 82.21 -355.64 
+L 79.72 -355.64 
+L 77.22 -355.64 
+L 74.73 -355.64 
+L 72.24 -355.64 
+L 69.75 -355.64 
+L 67.25 -355.64 
+L 64.76 -355.64 
+L 62.27 -355.64 
+L 59.78 -355.64 
+L 57.28 -355.64 
+L 54.79 -355.64 
+L 52.30 -355.64 
+L 49.81 -355.64 
+L 47.31 -355.64 
+z
+"/>
+    </defs>
+    <g clip-path="url(#m37a5af-p4a08fab4c3)">
+     <use xlink:href="#m37a5af-m011e5b6636" x="0" y="369.40" style="fill: var(--terracotta-700); fill-opacity: 0.1"/>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="m37a5af-md4038ae488" d="M 47.31 -355.64 
+L 47.31 -195.71 
+L 49.81 -195.65 
+L 52.30 -195.59 
+L 54.79 -195.53 
+L 57.28 -195.47 
+L 59.78 -195.41 
+L 62.27 -195.34 
+L 64.76 -195.28 
+L 67.25 -195.22 
+L 69.75 -195.16 
+L 72.24 -195.10 
+L 74.73 -195.04 
+L 77.22 -194.98 
+L 79.72 -194.91 
+L 82.21 -194.85 
+L 84.70 -194.79 
+L 87.19 -194.73 
+L 89.69 -194.67 
+L 92.18 -194.61 
+L 94.67 -194.55 
+L 97.16 -194.49 
+L 99.66 -194.42 
+L 102.15 -194.36 
+L 104.64 -194.30 
+L 107.13 -194.24 
+L 109.63 -194.18 
+L 112.12 -194.12 
+L 114.61 -194.06 
+L 117.10 -193.99 
+L 119.60 -193.93 
+L 122.09 -193.87 
+L 124.58 -193.81 
+L 127.07 -193.75 
+L 129.57 -193.69 
+L 132.06 -193.63 
+L 134.55 -193.56 
+L 137.04 -193.50 
+L 139.54 -193.44 
+L 142.03 -193.38 
+L 144.52 -193.32 
+L 147.01 -193.26 
+L 149.51 -193.20 
+L 152.00 -193.13 
+L 154.49 -193.07 
+L 156.98 -193.01 
+L 159.48 -192.95 
+L 161.97 -192.89 
+L 164.46 -192.83 
+L 166.95 -192.77 
+L 169.45 -192.70 
+L 171.94 -192.64 
+L 174.43 -192.58 
+L 176.92 -192.52 
+L 179.42 -192.46 
+L 181.91 -192.40 
+L 184.40 -192.34 
+L 186.89 -192.28 
+L 189.39 -192.21 
+L 191.88 -192.15 
+L 194.37 -192.09 
+L 196.86 -192.03 
+L 199.36 -191.97 
+L 201.85 -191.91 
+L 204.34 -191.85 
+L 206.83 -191.78 
+L 209.32 -191.72 
+L 211.82 -191.66 
+L 214.31 -191.60 
+L 216.80 -191.54 
+L 219.29 -191.48 
+L 221.79 -191.42 
+L 224.28 -191.35 
+L 226.77 -191.29 
+L 229.26 -191.23 
+L 231.76 -191.17 
+L 234.25 -191.11 
+L 236.74 -191.05 
+L 239.23 -190.99 
+L 241.73 -190.92 
+L 244.22 -190.86 
+L 246.71 -190.80 
+L 249.20 -190.74 
+L 251.70 -190.68 
+L 254.19 -190.62 
+L 256.68 -190.56 
+L 259.17 -190.49 
+L 261.67 -190.43 
+L 264.16 -190.37 
+L 266.65 -190.31 
+L 269.14 -190.25 
+L 271.64 -190.19 
+L 274.13 -190.13 
+L 276.62 -190.07 
+L 279.11 -190.00 
+L 281.61 -189.94 
+L 284.10 -189.88 
+L 286.59 -189.82 
+L 289.08 -189.76 
+L 291.58 -189.70 
+L 294.07 -189.64 
+L 296.56 -189.57 
+L 299.05 -189.51 
+L 301.55 -189.45 
+L 304.04 -189.39 
+L 306.53 -189.33 
+L 309.02 -189.27 
+L 311.52 -189.21 
+L 314.01 -189.14 
+L 316.50 -189.08 
+L 318.99 -189.02 
+L 321.49 -188.96 
+L 323.98 -188.90 
+L 326.47 -188.84 
+L 328.96 -188.78 
+L 331.46 -188.71 
+L 333.95 -188.65 
+L 336.44 -188.59 
+L 338.93 -188.53 
+L 341.43 -188.47 
+L 343.92 -188.41 
+L 346.41 -188.35 
+L 348.90 -188.28 
+L 351.40 -188.22 
+L 353.89 -188.16 
+L 356.38 -188.10 
+L 358.87 -188.04 
+L 361.37 -187.98 
+L 363.86 -187.92 
+L 366.35 -187.86 
+L 368.84 -187.79 
+L 371.33 -187.73 
+L 373.83 -187.67 
+L 376.32 -187.61 
+L 378.81 -187.55 
+L 381.30 -187.49 
+L 383.80 -187.43 
+L 386.29 -187.36 
+L 388.78 -187.30 
+L 391.27 -187.24 
+L 393.77 -187.18 
+L 396.26 -187.12 
+L 398.75 -187.06 
+L 401.24 -187.00 
+L 403.74 -186.93 
+L 406.23 -186.87 
+L 408.72 -186.81 
+L 411.21 -186.75 
+L 413.71 -186.69 
+L 416.20 -186.63 
+L 418.69 -186.57 
+L 421.18 -186.50 
+L 423.68 -186.44 
+L 426.17 -186.38 
+L 428.66 -186.32 
+L 431.15 -186.26 
+L 433.65 -186.20 
+L 436.14 -186.14 
+L 438.63 -186.07 
+L 441.12 -186.01 
+L 443.62 -185.95 
+L 446.11 -185.89 
+L 448.60 -185.83 
+L 451.09 -185.77 
+L 453.59 -185.71 
+L 456.08 -185.65 
+L 458.57 -185.58 
+L 461.06 -185.52 
+L 463.56 -185.46 
+L 466.05 -185.40 
+L 468.54 -185.34 
+L 471.03 -185.28 
+L 473.53 -185.22 
+L 476.02 -185.15 
+L 478.51 -185.09 
+L 481.00 -185.03 
+L 483.50 -184.97 
+L 485.99 -184.91 
+L 488.48 -184.85 
+L 490.97 -184.79 
+L 493.47 -184.72 
+L 495.96 -184.66 
+L 498.45 -184.60 
+L 500.94 -184.54 
+L 503.44 -184.48 
+L 505.93 -184.42 
+L 508.42 -184.36 
+L 510.91 -184.29 
+L 513.41 -184.23 
+L 515.90 -184.17 
+L 518.39 -184.11 
+L 520.88 -184.05 
+L 523.38 -183.99 
+L 525.87 -183.93 
+L 528.36 -183.87 
+L 530.85 -183.80 
+L 533.34 -183.74 
+L 535.84 -183.68 
+L 538.33 -183.62 
+L 540.82 -183.56 
+L 543.31 -183.50 
+L 543.31 -355.64 
+L 543.31 -355.64 
+L 540.82 -355.64 
+L 538.33 -355.64 
+L 535.84 -355.64 
+L 533.34 -355.64 
+L 530.85 -355.64 
+L 528.36 -355.64 
+L 525.87 -355.64 
+L 523.38 -355.64 
+L 520.88 -355.64 
+L 518.39 -355.64 
+L 515.90 -355.64 
+L 513.41 -355.64 
+L 510.91 -355.64 
+L 508.42 -355.64 
+L 505.93 -355.64 
+L 503.44 -355.64 
+L 500.94 -355.64 
+L 498.45 -355.64 
+L 495.96 -355.64 
+L 493.47 -355.64 
+L 490.97 -355.64 
+L 488.48 -355.64 
+L 485.99 -355.64 
+L 483.50 -355.64 
+L 481.00 -355.64 
+L 478.51 -355.64 
+L 476.02 -355.64 
+L 473.53 -355.64 
+L 471.03 -355.64 
+L 468.54 -355.64 
+L 466.05 -355.64 
+L 463.56 -355.64 
+L 461.06 -355.64 
+L 458.57 -355.64 
+L 456.08 -355.64 
+L 453.59 -355.64 
+L 451.09 -355.64 
+L 448.60 -355.64 
+L 446.11 -355.64 
+L 443.62 -355.64 
+L 441.12 -355.64 
+L 438.63 -355.64 
+L 436.14 -355.64 
+L 433.65 -355.64 
+L 431.15 -355.64 
+L 428.66 -355.64 
+L 426.17 -355.64 
+L 423.68 -355.64 
+L 421.18 -355.64 
+L 418.69 -355.64 
+L 416.20 -355.64 
+L 413.71 -355.64 
+L 411.21 -355.64 
+L 408.72 -355.64 
+L 406.23 -355.64 
+L 403.74 -355.64 
+L 401.24 -355.64 
+L 398.75 -355.64 
+L 396.26 -355.64 
+L 393.77 -355.64 
+L 391.27 -355.64 
+L 388.78 -355.64 
+L 386.29 -355.64 
+L 383.80 -355.64 
+L 381.30 -355.64 
+L 378.81 -355.64 
+L 376.32 -355.64 
+L 373.83 -355.64 
+L 371.33 -355.64 
+L 368.84 -355.64 
+L 366.35 -355.64 
+L 363.86 -355.64 
+L 361.37 -355.64 
+L 358.87 -355.64 
+L 356.38 -355.64 
+L 353.89 -355.64 
+L 351.40 -355.64 
+L 348.90 -355.64 
+L 346.41 -355.64 
+L 343.92 -355.64 
+L 341.43 -355.64 
+L 338.93 -355.64 
+L 336.44 -355.64 
+L 333.95 -355.64 
+L 331.46 -355.64 
+L 328.96 -355.64 
+L 326.47 -355.64 
+L 323.98 -355.64 
+L 321.49 -355.64 
+L 318.99 -355.64 
+L 316.50 -355.64 
+L 314.01 -355.64 
+L 311.52 -355.64 
+L 309.02 -355.64 
+L 306.53 -355.64 
+L 304.04 -355.64 
+L 301.55 -355.64 
+L 299.05 -355.64 
+L 296.56 -355.64 
+L 294.07 -355.64 
+L 291.58 -355.64 
+L 289.08 -355.64 
+L 286.59 -355.64 
+L 284.10 -355.64 
+L 281.61 -355.64 
+L 279.11 -355.64 
+L 276.62 -355.64 
+L 274.13 -355.64 
+L 271.64 -355.64 
+L 269.14 -355.64 
+L 266.65 -355.64 
+L 264.16 -355.64 
+L 261.67 -355.64 
+L 259.17 -355.64 
+L 256.68 -355.64 
+L 254.19 -355.64 
+L 251.70 -355.64 
+L 249.20 -355.64 
+L 246.71 -355.64 
+L 244.22 -355.64 
+L 241.73 -355.64 
+L 239.23 -355.64 
+L 236.74 -355.64 
+L 234.25 -355.64 
+L 231.76 -355.64 
+L 229.26 -355.64 
+L 226.77 -355.64 
+L 224.28 -355.64 
+L 221.79 -355.64 
+L 219.29 -355.64 
+L 216.80 -355.64 
+L 214.31 -355.64 
+L 211.82 -355.64 
+L 209.32 -355.64 
+L 206.83 -355.64 
+L 204.34 -355.64 
+L 201.85 -355.64 
+L 199.36 -355.64 
+L 196.86 -355.64 
+L 194.37 -355.64 
+L 191.88 -355.64 
+L 189.39 -355.64 
+L 186.89 -355.64 
+L 184.40 -355.64 
+L 181.91 -355.64 
+L 179.42 -355.64 
+L 176.92 -355.64 
+L 174.43 -355.64 
+L 171.94 -355.64 
+L 169.45 -355.64 
+L 166.95 -355.64 
+L 164.46 -355.64 
+L 161.97 -355.64 
+L 159.48 -355.64 
+L 156.98 -355.64 
+L 154.49 -355.64 
+L 152.00 -355.64 
+L 149.51 -355.64 
+L 147.01 -355.64 
+L 144.52 -355.64 
+L 142.03 -355.64 
+L 139.54 -355.64 
+L 137.04 -355.64 
+L 134.55 -355.64 
+L 132.06 -355.64 
+L 129.57 -355.64 
+L 127.07 -355.64 
+L 124.58 -355.64 
+L 122.09 -355.64 
+L 119.60 -355.64 
+L 117.10 -355.64 
+L 114.61 -355.64 
+L 112.12 -355.64 
+L 109.63 -355.64 
+L 107.13 -355.64 
+L 104.64 -355.64 
+L 102.15 -355.64 
+L 99.66 -355.64 
+L 97.16 -355.64 
+L 94.67 -355.64 
+L 92.18 -355.64 
+L 89.69 -355.64 
+L 87.19 -355.64 
+L 84.70 -355.64 
+L 82.21 -355.64 
+L 79.72 -355.64 
+L 77.22 -355.64 
+L 74.73 -355.64 
+L 72.24 -355.64 
+L 69.75 -355.64 
+L 67.25 -355.64 
+L 64.76 -355.64 
+L 62.27 -355.64 
+L 59.78 -355.64 
+L 57.28 -355.64 
+L 54.79 -355.64 
+L 52.30 -355.64 
+L 49.81 -355.64 
+L 47.31 -355.64 
+z
+"/>
+    </defs>
+    <g clip-path="url(#m37a5af-p4a08fab4c3)">
+     <use xlink:href="#m37a5af-md4038ae488" x="0" y="369.40" style="fill: var(--lake-700); fill-opacity: 0.1"/>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="m37a5af-m823f48191a" d="M 47.31 -355.64 
+L 47.31 -298.72 
+L 49.81 -297.49 
+L 52.30 -296.25 
+L 54.79 -295.01 
+L 57.28 -293.78 
+L 59.78 -292.54 
+L 62.27 -291.30 
+L 64.76 -290.07 
+L 67.25 -288.83 
+L 69.75 -287.59 
+L 72.24 -286.36 
+L 74.73 -285.12 
+L 77.22 -283.88 
+L 79.72 -282.65 
+L 82.21 -281.41 
+L 84.70 -280.18 
+L 87.19 -278.94 
+L 89.69 -277.70 
+L 92.18 -276.47 
+L 94.67 -275.23 
+L 97.16 -273.99 
+L 99.66 -272.76 
+L 102.15 -271.52 
+L 104.64 -270.28 
+L 107.13 -269.05 
+L 109.63 -267.81 
+L 112.12 -266.57 
+L 114.61 -265.34 
+L 117.10 -264.10 
+L 119.60 -262.86 
+L 122.09 -261.63 
+L 124.58 -260.39 
+L 127.07 -259.15 
+L 129.57 -257.92 
+L 132.06 -256.68 
+L 134.55 -255.45 
+L 137.04 -254.21 
+L 139.54 -252.97 
+L 142.03 -251.74 
+L 144.52 -250.50 
+L 147.01 -249.26 
+L 149.51 -248.03 
+L 152.00 -246.79 
+L 154.49 -245.55 
+L 156.98 -244.32 
+L 159.48 -243.08 
+L 161.97 -241.84 
+L 164.46 -240.61 
+L 166.95 -239.37 
+L 169.45 -238.13 
+L 171.94 -236.90 
+L 174.43 -235.66 
+L 176.92 -234.42 
+L 179.42 -233.19 
+L 181.91 -231.95 
+L 184.40 -230.72 
+L 186.89 -229.48 
+L 189.39 -228.24 
+L 191.88 -227.01 
+L 194.37 -225.77 
+L 196.86 -224.53 
+L 199.36 -223.30 
+L 201.85 -222.06 
+L 204.34 -220.82 
+L 206.83 -219.59 
+L 209.32 -218.35 
+L 211.82 -217.11 
+L 214.31 -215.88 
+L 216.80 -214.64 
+L 219.29 -213.40 
+L 221.79 -212.17 
+L 224.28 -210.93 
+L 226.77 -209.69 
+L 229.26 -208.46 
+L 231.76 -207.22 
+L 234.25 -205.98 
+L 236.74 -204.75 
+L 239.23 -203.51 
+L 241.73 -202.28 
+L 244.22 -201.04 
+L 246.71 -199.80 
+L 249.20 -198.57 
+L 251.70 -197.33 
+L 254.19 -196.09 
+L 256.68 -194.86 
+L 259.17 -193.62 
+L 261.67 -192.38 
+L 264.16 -191.15 
+L 266.65 -190.31 
+L 269.14 -190.25 
+L 271.64 -190.19 
+L 274.13 -190.13 
+L 276.62 -190.07 
+L 279.11 -190.00 
+L 281.61 -189.94 
+L 284.10 -189.88 
+L 286.59 -189.82 
+L 289.08 -189.76 
+L 291.58 -189.70 
+L 294.07 -189.64 
+L 296.56 -189.57 
+L 299.05 -189.51 
+L 301.55 -189.45 
+L 304.04 -189.39 
+L 306.53 -189.33 
+L 309.02 -189.27 
+L 311.52 -189.21 
+L 314.01 -189.14 
+L 316.50 -189.08 
+L 318.99 -189.02 
+L 321.49 -188.96 
+L 323.98 -188.90 
+L 326.47 -188.84 
+L 328.96 -188.78 
+L 331.46 -188.71 
+L 333.95 -188.65 
+L 336.44 -188.59 
+L 338.93 -188.53 
+L 341.43 -188.47 
+L 343.92 -188.41 
+L 346.41 -188.35 
+L 348.90 -188.28 
+L 351.40 -188.22 
+L 353.89 -188.16 
+L 356.38 -188.10 
+L 358.87 -188.04 
+L 361.37 -187.98 
+L 363.86 -187.92 
+L 366.35 -187.86 
+L 368.84 -187.79 
+L 371.33 -187.73 
+L 373.83 -187.67 
+L 376.32 -187.61 
+L 378.81 -187.55 
+L 381.30 -187.49 
+L 383.80 -187.43 
+L 386.29 -187.36 
+L 388.78 -187.30 
+L 391.27 -187.24 
+L 393.77 -187.18 
+L 396.26 -187.12 
+L 398.75 -187.06 
+L 401.24 -187.00 
+L 403.74 -186.93 
+L 406.23 -186.87 
+L 408.72 -186.81 
+L 411.21 -186.75 
+L 413.71 -186.69 
+L 416.20 -186.63 
+L 418.69 -186.57 
+L 421.18 -186.50 
+L 423.68 -186.44 
+L 426.17 -186.38 
+L 428.66 -186.32 
+L 431.15 -186.26 
+L 433.65 -186.20 
+L 436.14 -186.14 
+L 438.63 -186.07 
+L 441.12 -186.01 
+L 443.62 -185.95 
+L 446.11 -185.89 
+L 448.60 -185.83 
+L 451.09 -185.77 
+L 453.59 -185.71 
+L 456.08 -185.65 
+L 458.57 -185.58 
+L 461.06 -185.52 
+L 463.56 -185.46 
+L 466.05 -185.40 
+L 468.54 -185.34 
+L 471.03 -185.28 
+L 473.53 -185.22 
+L 476.02 -185.15 
+L 478.51 -185.09 
+L 481.00 -185.03 
+L 483.50 -184.97 
+L 485.99 -184.91 
+L 488.48 -184.85 
+L 490.97 -184.79 
+L 493.47 -184.72 
+L 495.96 -184.66 
+L 498.45 -184.60 
+L 500.94 -184.54 
+L 503.44 -184.48 
+L 505.93 -184.42 
+L 508.42 -184.36 
+L 510.91 -184.29 
+L 513.41 -184.23 
+L 515.90 -184.17 
+L 518.39 -184.11 
+L 520.88 -184.05 
+L 523.38 -183.99 
+L 525.87 -183.93 
+L 528.36 -183.87 
+L 530.85 -183.80 
+L 533.34 -183.74 
+L 535.84 -183.68 
+L 538.33 -183.62 
+L 540.82 -183.56 
+L 543.31 -183.50 
+L 543.31 -355.64 
+L 543.31 -355.64 
+L 540.82 -355.64 
+L 538.33 -355.64 
+L 535.84 -355.64 
+L 533.34 -355.64 
+L 530.85 -355.64 
+L 528.36 -355.64 
+L 525.87 -355.64 
+L 523.38 -355.64 
+L 520.88 -355.64 
+L 518.39 -355.64 
+L 515.90 -355.64 
+L 513.41 -355.64 
+L 510.91 -355.64 
+L 508.42 -355.64 
+L 505.93 -355.64 
+L 503.44 -355.64 
+L 500.94 -355.64 
+L 498.45 -355.64 
+L 495.96 -355.64 
+L 493.47 -355.64 
+L 490.97 -355.64 
+L 488.48 -355.64 
+L 485.99 -355.64 
+L 483.50 -355.64 
+L 481.00 -355.64 
+L 478.51 -355.64 
+L 476.02 -355.64 
+L 473.53 -355.64 
+L 471.03 -355.64 
+L 468.54 -355.64 
+L 466.05 -355.64 
+L 463.56 -355.64 
+L 461.06 -355.64 
+L 458.57 -355.64 
+L 456.08 -355.64 
+L 453.59 -355.64 
+L 451.09 -355.64 
+L 448.60 -355.64 
+L 446.11 -355.64 
+L 443.62 -355.64 
+L 441.12 -355.64 
+L 438.63 -355.64 
+L 436.14 -355.64 
+L 433.65 -355.64 
+L 431.15 -355.64 
+L 428.66 -355.64 
+L 426.17 -355.64 
+L 423.68 -355.64 
+L 421.18 -355.64 
+L 418.69 -355.64 
+L 416.20 -355.64 
+L 413.71 -355.64 
+L 411.21 -355.64 
+L 408.72 -355.64 
+L 406.23 -355.64 
+L 403.74 -355.64 
+L 401.24 -355.64 
+L 398.75 -355.64 
+L 396.26 -355.64 
+L 393.77 -355.64 
+L 391.27 -355.64 
+L 388.78 -355.64 
+L 386.29 -355.64 
+L 383.80 -355.64 
+L 381.30 -355.64 
+L 378.81 -355.64 
+L 376.32 -355.64 
+L 373.83 -355.64 
+L 371.33 -355.64 
+L 368.84 -355.64 
+L 366.35 -355.64 
+L 363.86 -355.64 
+L 361.37 -355.64 
+L 358.87 -355.64 
+L 356.38 -355.64 
+L 353.89 -355.64 
+L 351.40 -355.64 
+L 348.90 -355.64 
+L 346.41 -355.64 
+L 343.92 -355.64 
+L 341.43 -355.64 
+L 338.93 -355.64 
+L 336.44 -355.64 
+L 333.95 -355.64 
+L 331.46 -355.64 
+L 328.96 -355.64 
+L 326.47 -355.64 
+L 323.98 -355.64 
+L 321.49 -355.64 
+L 318.99 -355.64 
+L 316.50 -355.64 
+L 314.01 -355.64 
+L 311.52 -355.64 
+L 309.02 -355.64 
+L 306.53 -355.64 
+L 304.04 -355.64 
+L 301.55 -355.64 
+L 299.05 -355.64 
+L 296.56 -355.64 
+L 294.07 -355.64 
+L 291.58 -355.64 
+L 289.08 -355.64 
+L 286.59 -355.64 
+L 284.10 -355.64 
+L 281.61 -355.64 
+L 279.11 -355.64 
+L 276.62 -355.64 
+L 274.13 -355.64 
+L 271.64 -355.64 
+L 269.14 -355.64 
+L 266.65 -355.64 
+L 264.16 -355.64 
+L 261.67 -355.64 
+L 259.17 -355.64 
+L 256.68 -355.64 
+L 254.19 -355.64 
+L 251.70 -355.64 
+L 249.20 -355.64 
+L 246.71 -355.64 
+L 244.22 -355.64 
+L 241.73 -355.64 
+L 239.23 -355.64 
+L 236.74 -355.64 
+L 234.25 -355.64 
+L 231.76 -355.64 
+L 229.26 -355.64 
+L 226.77 -355.64 
+L 224.28 -355.64 
+L 221.79 -355.64 
+L 219.29 -355.64 
+L 216.80 -355.64 
+L 214.31 -355.64 
+L 211.82 -355.64 
+L 209.32 -355.64 
+L 206.83 -355.64 
+L 204.34 -355.64 
+L 201.85 -355.64 
+L 199.36 -355.64 
+L 196.86 -355.64 
+L 194.37 -355.64 
+L 191.88 -355.64 
+L 189.39 -355.64 
+L 186.89 -355.64 
+L 184.40 -355.64 
+L 181.91 -355.64 
+L 179.42 -355.64 
+L 176.92 -355.64 
+L 174.43 -355.64 
+L 171.94 -355.64 
+L 169.45 -355.64 
+L 166.95 -355.64 
+L 164.46 -355.64 
+L 161.97 -355.64 
+L 159.48 -355.64 
+L 156.98 -355.64 
+L 154.49 -355.64 
+L 152.00 -355.64 
+L 149.51 -355.64 
+L 147.01 -355.64 
+L 144.52 -355.64 
+L 142.03 -355.64 
+L 139.54 -355.64 
+L 137.04 -355.64 
+L 134.55 -355.64 
+L 132.06 -355.64 
+L 129.57 -355.64 
+L 127.07 -355.64 
+L 124.58 -355.64 
+L 122.09 -355.64 
+L 119.60 -355.64 
+L 117.10 -355.64 
+L 114.61 -355.64 
+L 112.12 -355.64 
+L 109.63 -355.64 
+L 107.13 -355.64 
+L 104.64 -355.64 
+L 102.15 -355.64 
+L 99.66 -355.64 
+L 97.16 -355.64 
+L 94.67 -355.64 
+L 92.18 -355.64 
+L 89.69 -355.64 
+L 87.19 -355.64 
+L 84.70 -355.64 
+L 82.21 -355.64 
+L 79.72 -355.64 
+L 77.22 -355.64 
+L 74.73 -355.64 
+L 72.24 -355.64 
+L 69.75 -355.64 
+L 67.25 -355.64 
+L 64.76 -355.64 
+L 62.27 -355.64 
+L 59.78 -355.64 
+L 57.28 -355.64 
+L 54.79 -355.64 
+L 52.30 -355.64 
+L 49.81 -355.64 
+L 47.31 -355.64 
+z
+"/>
+    </defs>
+    <g clip-path="url(#m37a5af-p4a08fab4c3)">
+     <use xlink:href="#m37a5af-m823f48191a" x="0" y="369.40" style="fill: var(--primary); fill-opacity: 0.3"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 47.31 70.68 
+L 543.31 316.74 
+L 543.31 316.74 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 47.31 173.69 
+L 543.31 185.90 
+L 543.31 185.90 
+" clip-path="url(#m37a5af-p4a08fab4c3)" style="fill: none; stroke: var(--lake-700); stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 47.31 321.76 
+L 47.31 13.76 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 47.31 321.76 
+L 543.31 321.76 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: middle; fill: var(--primary)" x="364.75" y="44.56" transform="rotate(-0 364.75 44.56)">feasible region</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--terracotta-700)" x="55.25" y="298.66" transform="rotate(-0 55.25 298.66)">Vitamin C</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--lake-700)" x="55.25" y="267.86" transform="rotate(-0 55.25 267.86)">Calories</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m37a5af-p4a08fab4c3">
+   <rect x="47.31" y="13.76" width="496" height="308"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
+<p>Also, we have the constraints that <em>A</em> and <em>S</em> should be positive, but that’s how I restricted the plot anyway. This means that the solution that we search for <strong>has to be somewhere in the top right region</strong> with the crosshatch pattern because only these points respect all the constraints. We call this region the <em>feasible region</em>.</p>
+<p>Ok, we know <strong>where</strong> to look now, but what was the goal again? <strong>Minimizing 0.3*<em>A</em> + 0.4*<em>S</em>!</strong></p>
 <p>We can now blindly plug in some values from the feasible region but as there is an infinite amount of points we can’t expect to get the correct solution. For example, <span class="tf" data-t="&lt;em>A &lt;/em>= 60"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">A = 60</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">60</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>S &lt;/em>= 3"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">S = 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span><!--/tf--> is a candidate. The costs for this diet are <span class="tf" data-t="0.3*60 + 0.4*3 = 19.2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mo>⋅</mo><mn>60</mn><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mn>3</mn><mo>=</mo><mn>19.2</mn></mrow><annotation encoding="application/x-tex">0.3\cdot 60 + 0.4\cdot 3 = 19.2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">60</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">19.2</span></span></span></span></span><!--/tf--> € and it consists of <strong>6 kg of apples and 300 g strawberries</strong>.</p>
 <blockquote>6 kg of apples a day keeps every doctor forever away.</blockquote>
-<figure><img src="img/1-Qb3UDyXa35Zxt8U68G-WFQ.webp" alt="Plot of the feasible region above both constraint lines with a black cross marking one solution candidate at about S=3, A=60." width="814" height="526" loading="lazy"></figure>
-<p>Can you think of a better candidate? To minimize the costs, small values of <span class="tf" data-t="&lt;em>A&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf--> are favorable, so how we move from the ✖ to the bottom and left?</p>
-<figure><img src="img/1-hDbGbo6mwXFWcVFfamlqgA.webp" alt="Plot of the feasible region with a second cross at the intersection of the two constraint lines, marked as a better solution?" width="814" height="526" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-Qb3UDyXa35Zxt8U68G-WFQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 556.254531 369.409512" width="556" role="img" aria-label="Feasible region above both lines with a cross at S=3, A=60 labelled as some solution candidate.">
+ <g>
+  <g>
+   <path d="M 0 369.40 
+L 556.25 369.40 
+L 556.25 0 
+L 0 0 
+L 0 369.40 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 47.31 321.76 
+L 543.31 321.76 
+L 543.31 13.76 
+L 47.31 13.76 
+L 47.31 321.76 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 47.31 321.76 
+L 47.31 13.76 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <defs>
+       <path id="m55b35d-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m55b35d-m6a9aebe293" x="47.31" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="47.31" y="339.52" transform="rotate(-0 47.31 339.52)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 146.51 321.76 
+L 146.51 13.76 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#m55b35d-m6a9aebe293" x="146.51" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="146.51" y="339.52" transform="rotate(-0 146.51 339.52)">1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 245.71 321.76 
+L 245.71 13.76 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#m55b35d-m6a9aebe293" x="245.71" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="245.71" y="339.52" transform="rotate(-0 245.71 339.52)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 344.91 321.76 
+L 344.91 13.76 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#m55b35d-m6a9aebe293" x="344.91" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="344.91" y="339.52" transform="rotate(-0 344.91 339.52)">3</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 444.11 321.76 
+L 444.11 13.76 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#m55b35d-m6a9aebe293" x="444.11" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="444.11" y="339.52" transform="rotate(-0 444.11 339.52)">4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 543.31 321.76 
+L 543.31 13.76 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#m55b35d-m6a9aebe293" x="543.31" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="543.31" y="339.52" transform="rotate(-0 543.31 339.52)">5</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="295.31" y="357.40" transform="rotate(-0 295.31 357.40)">S (strawberries, 100 g)</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 47.31 321.76 
+L 543.31 321.76 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="326.89" transform="rotate(-0 43.81 326.89)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 283.26 
+L 543.31 283.26 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="288.39" transform="rotate(-0 43.81 288.39)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 244.76 
+L 543.31 244.76 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="249.89" transform="rotate(-0 43.81 249.89)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 206.26 
+L 543.31 206.26 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="211.39" transform="rotate(-0 43.81 211.39)">30</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 167.76 
+L 543.31 167.76 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="172.89" transform="rotate(-0 43.81 172.89)">40</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 129.26 
+L 543.31 129.26 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="134.39" transform="rotate(-0 43.81 134.39)">50</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 90.76 
+L 543.31 90.76 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="95.89" transform="rotate(-0 43.81 95.89)">60</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 52.26 
+L 543.31 52.26 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="57.39" transform="rotate(-0 43.81 57.39)">70</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 13.76 
+L 543.31 13.76 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="18.89" transform="rotate(-0 43.81 18.89)">80</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="167.76" transform="rotate(-90 19.27 167.76)">A (apples, 100 g)</text>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="m55b35d-m011e5b6636" d="M 47.31 -355.64 
+L 47.31 -298.72 
+L 49.81 -297.49 
+L 52.30 -296.25 
+L 54.79 -295.01 
+L 57.28 -293.78 
+L 59.78 -292.54 
+L 62.27 -291.30 
+L 64.76 -290.07 
+L 67.25 -288.83 
+L 69.75 -287.59 
+L 72.24 -286.36 
+L 74.73 -285.12 
+L 77.22 -283.88 
+L 79.72 -282.65 
+L 82.21 -281.41 
+L 84.70 -280.18 
+L 87.19 -278.94 
+L 89.69 -277.70 
+L 92.18 -276.47 
+L 94.67 -275.23 
+L 97.16 -273.99 
+L 99.66 -272.76 
+L 102.15 -271.52 
+L 104.64 -270.28 
+L 107.13 -269.05 
+L 109.63 -267.81 
+L 112.12 -266.57 
+L 114.61 -265.34 
+L 117.10 -264.10 
+L 119.60 -262.86 
+L 122.09 -261.63 
+L 124.58 -260.39 
+L 127.07 -259.15 
+L 129.57 -257.92 
+L 132.06 -256.68 
+L 134.55 -255.45 
+L 137.04 -254.21 
+L 139.54 -252.97 
+L 142.03 -251.74 
+L 144.52 -250.50 
+L 147.01 -249.26 
+L 149.51 -248.03 
+L 152.00 -246.79 
+L 154.49 -245.55 
+L 156.98 -244.32 
+L 159.48 -243.08 
+L 161.97 -241.84 
+L 164.46 -240.61 
+L 166.95 -239.37 
+L 169.45 -238.13 
+L 171.94 -236.90 
+L 174.43 -235.66 
+L 176.92 -234.42 
+L 179.42 -233.19 
+L 181.91 -231.95 
+L 184.40 -230.72 
+L 186.89 -229.48 
+L 189.39 -228.24 
+L 191.88 -227.01 
+L 194.37 -225.77 
+L 196.86 -224.53 
+L 199.36 -223.30 
+L 201.85 -222.06 
+L 204.34 -220.82 
+L 206.83 -219.59 
+L 209.32 -218.35 
+L 211.82 -217.11 
+L 214.31 -215.88 
+L 216.80 -214.64 
+L 219.29 -213.40 
+L 221.79 -212.17 
+L 224.28 -210.93 
+L 226.77 -209.69 
+L 229.26 -208.46 
+L 231.76 -207.22 
+L 234.25 -205.98 
+L 236.74 -204.75 
+L 239.23 -203.51 
+L 241.73 -202.28 
+L 244.22 -201.04 
+L 246.71 -199.80 
+L 249.20 -198.57 
+L 251.70 -197.33 
+L 254.19 -196.09 
+L 256.68 -194.86 
+L 259.17 -193.62 
+L 261.67 -192.38 
+L 264.16 -191.15 
+L 266.65 -189.91 
+L 269.14 -188.67 
+L 271.64 -187.44 
+L 274.13 -186.20 
+L 276.62 -184.96 
+L 279.11 -183.73 
+L 281.61 -182.49 
+L 284.10 -181.25 
+L 286.59 -180.02 
+L 289.08 -178.78 
+L 291.58 -177.55 
+L 294.07 -176.31 
+L 296.56 -175.07 
+L 299.05 -173.84 
+L 301.55 -172.60 
+L 304.04 -171.36 
+L 306.53 -170.13 
+L 309.02 -168.89 
+L 311.52 -167.65 
+L 314.01 -166.42 
+L 316.50 -165.18 
+L 318.99 -163.94 
+L 321.49 -162.71 
+L 323.98 -161.47 
+L 326.47 -160.23 
+L 328.96 -159.00 
+L 331.46 -157.76 
+L 333.95 -156.52 
+L 336.44 -155.29 
+L 338.93 -154.05 
+L 341.43 -152.82 
+L 343.92 -151.58 
+L 346.41 -150.34 
+L 348.90 -149.11 
+L 351.40 -147.87 
+L 353.89 -146.63 
+L 356.38 -145.40 
+L 358.87 -144.16 
+L 361.37 -142.92 
+L 363.86 -141.69 
+L 366.35 -140.45 
+L 368.84 -139.21 
+L 371.33 -137.98 
+L 373.83 -136.74 
+L 376.32 -135.50 
+L 378.81 -134.27 
+L 381.30 -133.03 
+L 383.80 -131.79 
+L 386.29 -130.56 
+L 388.78 -129.32 
+L 391.27 -128.08 
+L 393.77 -126.85 
+L 396.26 -125.61 
+L 398.75 -124.38 
+L 401.24 -123.14 
+L 403.74 -121.90 
+L 406.23 -120.67 
+L 408.72 -119.43 
+L 411.21 -118.19 
+L 413.71 -116.96 
+L 416.20 -115.72 
+L 418.69 -114.48 
+L 421.18 -113.25 
+L 423.68 -112.01 
+L 426.17 -110.77 
+L 428.66 -109.54 
+L 431.15 -108.30 
+L 433.65 -107.06 
+L 436.14 -105.83 
+L 438.63 -104.59 
+L 441.12 -103.35 
+L 443.62 -102.12 
+L 446.11 -100.88 
+L 448.60 -99.65 
+L 451.09 -98.41 
+L 453.59 -97.17 
+L 456.08 -95.94 
+L 458.57 -94.70 
+L 461.06 -93.46 
+L 463.56 -92.23 
+L 466.05 -90.99 
+L 468.54 -89.75 
+L 471.03 -88.52 
+L 473.53 -87.28 
+L 476.02 -86.04 
+L 478.51 -84.81 
+L 481.00 -83.57 
+L 483.50 -82.33 
+L 485.99 -81.10 
+L 488.48 -79.86 
+L 490.97 -78.62 
+L 493.47 -77.39 
+L 495.96 -76.15 
+L 498.45 -74.91 
+L 500.94 -73.68 
+L 503.44 -72.44 
+L 505.93 -71.21 
+L 508.42 -69.97 
+L 510.91 -68.73 
+L 513.41 -67.50 
+L 515.90 -66.26 
+L 518.39 -65.02 
+L 520.88 -63.79 
+L 523.38 -62.55 
+L 525.87 -61.31 
+L 528.36 -60.08 
+L 530.85 -58.84 
+L 533.34 -57.60 
+L 535.84 -56.37 
+L 538.33 -55.13 
+L 540.82 -53.89 
+L 543.31 -52.66 
+L 543.31 -355.64 
+L 543.31 -355.64 
+L 540.82 -355.64 
+L 538.33 -355.64 
+L 535.84 -355.64 
+L 533.34 -355.64 
+L 530.85 -355.64 
+L 528.36 -355.64 
+L 525.87 -355.64 
+L 523.38 -355.64 
+L 520.88 -355.64 
+L 518.39 -355.64 
+L 515.90 -355.64 
+L 513.41 -355.64 
+L 510.91 -355.64 
+L 508.42 -355.64 
+L 505.93 -355.64 
+L 503.44 -355.64 
+L 500.94 -355.64 
+L 498.45 -355.64 
+L 495.96 -355.64 
+L 493.47 -355.64 
+L 490.97 -355.64 
+L 488.48 -355.64 
+L 485.99 -355.64 
+L 483.50 -355.64 
+L 481.00 -355.64 
+L 478.51 -355.64 
+L 476.02 -355.64 
+L 473.53 -355.64 
+L 471.03 -355.64 
+L 468.54 -355.64 
+L 466.05 -355.64 
+L 463.56 -355.64 
+L 461.06 -355.64 
+L 458.57 -355.64 
+L 456.08 -355.64 
+L 453.59 -355.64 
+L 451.09 -355.64 
+L 448.60 -355.64 
+L 446.11 -355.64 
+L 443.62 -355.64 
+L 441.12 -355.64 
+L 438.63 -355.64 
+L 436.14 -355.64 
+L 433.65 -355.64 
+L 431.15 -355.64 
+L 428.66 -355.64 
+L 426.17 -355.64 
+L 423.68 -355.64 
+L 421.18 -355.64 
+L 418.69 -355.64 
+L 416.20 -355.64 
+L 413.71 -355.64 
+L 411.21 -355.64 
+L 408.72 -355.64 
+L 406.23 -355.64 
+L 403.74 -355.64 
+L 401.24 -355.64 
+L 398.75 -355.64 
+L 396.26 -355.64 
+L 393.77 -355.64 
+L 391.27 -355.64 
+L 388.78 -355.64 
+L 386.29 -355.64 
+L 383.80 -355.64 
+L 381.30 -355.64 
+L 378.81 -355.64 
+L 376.32 -355.64 
+L 373.83 -355.64 
+L 371.33 -355.64 
+L 368.84 -355.64 
+L 366.35 -355.64 
+L 363.86 -355.64 
+L 361.37 -355.64 
+L 358.87 -355.64 
+L 356.38 -355.64 
+L 353.89 -355.64 
+L 351.40 -355.64 
+L 348.90 -355.64 
+L 346.41 -355.64 
+L 343.92 -355.64 
+L 341.43 -355.64 
+L 338.93 -355.64 
+L 336.44 -355.64 
+L 333.95 -355.64 
+L 331.46 -355.64 
+L 328.96 -355.64 
+L 326.47 -355.64 
+L 323.98 -355.64 
+L 321.49 -355.64 
+L 318.99 -355.64 
+L 316.50 -355.64 
+L 314.01 -355.64 
+L 311.52 -355.64 
+L 309.02 -355.64 
+L 306.53 -355.64 
+L 304.04 -355.64 
+L 301.55 -355.64 
+L 299.05 -355.64 
+L 296.56 -355.64 
+L 294.07 -355.64 
+L 291.58 -355.64 
+L 289.08 -355.64 
+L 286.59 -355.64 
+L 284.10 -355.64 
+L 281.61 -355.64 
+L 279.11 -355.64 
+L 276.62 -355.64 
+L 274.13 -355.64 
+L 271.64 -355.64 
+L 269.14 -355.64 
+L 266.65 -355.64 
+L 264.16 -355.64 
+L 261.67 -355.64 
+L 259.17 -355.64 
+L 256.68 -355.64 
+L 254.19 -355.64 
+L 251.70 -355.64 
+L 249.20 -355.64 
+L 246.71 -355.64 
+L 244.22 -355.64 
+L 241.73 -355.64 
+L 239.23 -355.64 
+L 236.74 -355.64 
+L 234.25 -355.64 
+L 231.76 -355.64 
+L 229.26 -355.64 
+L 226.77 -355.64 
+L 224.28 -355.64 
+L 221.79 -355.64 
+L 219.29 -355.64 
+L 216.80 -355.64 
+L 214.31 -355.64 
+L 211.82 -355.64 
+L 209.32 -355.64 
+L 206.83 -355.64 
+L 204.34 -355.64 
+L 201.85 -355.64 
+L 199.36 -355.64 
+L 196.86 -355.64 
+L 194.37 -355.64 
+L 191.88 -355.64 
+L 189.39 -355.64 
+L 186.89 -355.64 
+L 184.40 -355.64 
+L 181.91 -355.64 
+L 179.42 -355.64 
+L 176.92 -355.64 
+L 174.43 -355.64 
+L 171.94 -355.64 
+L 169.45 -355.64 
+L 166.95 -355.64 
+L 164.46 -355.64 
+L 161.97 -355.64 
+L 159.48 -355.64 
+L 156.98 -355.64 
+L 154.49 -355.64 
+L 152.00 -355.64 
+L 149.51 -355.64 
+L 147.01 -355.64 
+L 144.52 -355.64 
+L 142.03 -355.64 
+L 139.54 -355.64 
+L 137.04 -355.64 
+L 134.55 -355.64 
+L 132.06 -355.64 
+L 129.57 -355.64 
+L 127.07 -355.64 
+L 124.58 -355.64 
+L 122.09 -355.64 
+L 119.60 -355.64 
+L 117.10 -355.64 
+L 114.61 -355.64 
+L 112.12 -355.64 
+L 109.63 -355.64 
+L 107.13 -355.64 
+L 104.64 -355.64 
+L 102.15 -355.64 
+L 99.66 -355.64 
+L 97.16 -355.64 
+L 94.67 -355.64 
+L 92.18 -355.64 
+L 89.69 -355.64 
+L 87.19 -355.64 
+L 84.70 -355.64 
+L 82.21 -355.64 
+L 79.72 -355.64 
+L 77.22 -355.64 
+L 74.73 -355.64 
+L 72.24 -355.64 
+L 69.75 -355.64 
+L 67.25 -355.64 
+L 64.76 -355.64 
+L 62.27 -355.64 
+L 59.78 -355.64 
+L 57.28 -355.64 
+L 54.79 -355.64 
+L 52.30 -355.64 
+L 49.81 -355.64 
+L 47.31 -355.64 
+z
+"/>
+    </defs>
+    <g clip-path="url(#m55b35d-p4a08fab4c3)">
+     <use xlink:href="#m55b35d-m011e5b6636" x="0" y="369.40" style="fill: var(--terracotta-700); fill-opacity: 0.1"/>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="m55b35d-md4038ae488" d="M 47.31 -355.64 
+L 47.31 -195.71 
+L 49.81 -195.65 
+L 52.30 -195.59 
+L 54.79 -195.53 
+L 57.28 -195.47 
+L 59.78 -195.41 
+L 62.27 -195.34 
+L 64.76 -195.28 
+L 67.25 -195.22 
+L 69.75 -195.16 
+L 72.24 -195.10 
+L 74.73 -195.04 
+L 77.22 -194.98 
+L 79.72 -194.91 
+L 82.21 -194.85 
+L 84.70 -194.79 
+L 87.19 -194.73 
+L 89.69 -194.67 
+L 92.18 -194.61 
+L 94.67 -194.55 
+L 97.16 -194.49 
+L 99.66 -194.42 
+L 102.15 -194.36 
+L 104.64 -194.30 
+L 107.13 -194.24 
+L 109.63 -194.18 
+L 112.12 -194.12 
+L 114.61 -194.06 
+L 117.10 -193.99 
+L 119.60 -193.93 
+L 122.09 -193.87 
+L 124.58 -193.81 
+L 127.07 -193.75 
+L 129.57 -193.69 
+L 132.06 -193.63 
+L 134.55 -193.56 
+L 137.04 -193.50 
+L 139.54 -193.44 
+L 142.03 -193.38 
+L 144.52 -193.32 
+L 147.01 -193.26 
+L 149.51 -193.20 
+L 152.00 -193.13 
+L 154.49 -193.07 
+L 156.98 -193.01 
+L 159.48 -192.95 
+L 161.97 -192.89 
+L 164.46 -192.83 
+L 166.95 -192.77 
+L 169.45 -192.70 
+L 171.94 -192.64 
+L 174.43 -192.58 
+L 176.92 -192.52 
+L 179.42 -192.46 
+L 181.91 -192.40 
+L 184.40 -192.34 
+L 186.89 -192.28 
+L 189.39 -192.21 
+L 191.88 -192.15 
+L 194.37 -192.09 
+L 196.86 -192.03 
+L 199.36 -191.97 
+L 201.85 -191.91 
+L 204.34 -191.85 
+L 206.83 -191.78 
+L 209.32 -191.72 
+L 211.82 -191.66 
+L 214.31 -191.60 
+L 216.80 -191.54 
+L 219.29 -191.48 
+L 221.79 -191.42 
+L 224.28 -191.35 
+L 226.77 -191.29 
+L 229.26 -191.23 
+L 231.76 -191.17 
+L 234.25 -191.11 
+L 236.74 -191.05 
+L 239.23 -190.99 
+L 241.73 -190.92 
+L 244.22 -190.86 
+L 246.71 -190.80 
+L 249.20 -190.74 
+L 251.70 -190.68 
+L 254.19 -190.62 
+L 256.68 -190.56 
+L 259.17 -190.49 
+L 261.67 -190.43 
+L 264.16 -190.37 
+L 266.65 -190.31 
+L 269.14 -190.25 
+L 271.64 -190.19 
+L 274.13 -190.13 
+L 276.62 -190.07 
+L 279.11 -190.00 
+L 281.61 -189.94 
+L 284.10 -189.88 
+L 286.59 -189.82 
+L 289.08 -189.76 
+L 291.58 -189.70 
+L 294.07 -189.64 
+L 296.56 -189.57 
+L 299.05 -189.51 
+L 301.55 -189.45 
+L 304.04 -189.39 
+L 306.53 -189.33 
+L 309.02 -189.27 
+L 311.52 -189.21 
+L 314.01 -189.14 
+L 316.50 -189.08 
+L 318.99 -189.02 
+L 321.49 -188.96 
+L 323.98 -188.90 
+L 326.47 -188.84 
+L 328.96 -188.78 
+L 331.46 -188.71 
+L 333.95 -188.65 
+L 336.44 -188.59 
+L 338.93 -188.53 
+L 341.43 -188.47 
+L 343.92 -188.41 
+L 346.41 -188.35 
+L 348.90 -188.28 
+L 351.40 -188.22 
+L 353.89 -188.16 
+L 356.38 -188.10 
+L 358.87 -188.04 
+L 361.37 -187.98 
+L 363.86 -187.92 
+L 366.35 -187.86 
+L 368.84 -187.79 
+L 371.33 -187.73 
+L 373.83 -187.67 
+L 376.32 -187.61 
+L 378.81 -187.55 
+L 381.30 -187.49 
+L 383.80 -187.43 
+L 386.29 -187.36 
+L 388.78 -187.30 
+L 391.27 -187.24 
+L 393.77 -187.18 
+L 396.26 -187.12 
+L 398.75 -187.06 
+L 401.24 -187.00 
+L 403.74 -186.93 
+L 406.23 -186.87 
+L 408.72 -186.81 
+L 411.21 -186.75 
+L 413.71 -186.69 
+L 416.20 -186.63 
+L 418.69 -186.57 
+L 421.18 -186.50 
+L 423.68 -186.44 
+L 426.17 -186.38 
+L 428.66 -186.32 
+L 431.15 -186.26 
+L 433.65 -186.20 
+L 436.14 -186.14 
+L 438.63 -186.07 
+L 441.12 -186.01 
+L 443.62 -185.95 
+L 446.11 -185.89 
+L 448.60 -185.83 
+L 451.09 -185.77 
+L 453.59 -185.71 
+L 456.08 -185.65 
+L 458.57 -185.58 
+L 461.06 -185.52 
+L 463.56 -185.46 
+L 466.05 -185.40 
+L 468.54 -185.34 
+L 471.03 -185.28 
+L 473.53 -185.22 
+L 476.02 -185.15 
+L 478.51 -185.09 
+L 481.00 -185.03 
+L 483.50 -184.97 
+L 485.99 -184.91 
+L 488.48 -184.85 
+L 490.97 -184.79 
+L 493.47 -184.72 
+L 495.96 -184.66 
+L 498.45 -184.60 
+L 500.94 -184.54 
+L 503.44 -184.48 
+L 505.93 -184.42 
+L 508.42 -184.36 
+L 510.91 -184.29 
+L 513.41 -184.23 
+L 515.90 -184.17 
+L 518.39 -184.11 
+L 520.88 -184.05 
+L 523.38 -183.99 
+L 525.87 -183.93 
+L 528.36 -183.87 
+L 530.85 -183.80 
+L 533.34 -183.74 
+L 535.84 -183.68 
+L 538.33 -183.62 
+L 540.82 -183.56 
+L 543.31 -183.50 
+L 543.31 -355.64 
+L 543.31 -355.64 
+L 540.82 -355.64 
+L 538.33 -355.64 
+L 535.84 -355.64 
+L 533.34 -355.64 
+L 530.85 -355.64 
+L 528.36 -355.64 
+L 525.87 -355.64 
+L 523.38 -355.64 
+L 520.88 -355.64 
+L 518.39 -355.64 
+L 515.90 -355.64 
+L 513.41 -355.64 
+L 510.91 -355.64 
+L 508.42 -355.64 
+L 505.93 -355.64 
+L 503.44 -355.64 
+L 500.94 -355.64 
+L 498.45 -355.64 
+L 495.96 -355.64 
+L 493.47 -355.64 
+L 490.97 -355.64 
+L 488.48 -355.64 
+L 485.99 -355.64 
+L 483.50 -355.64 
+L 481.00 -355.64 
+L 478.51 -355.64 
+L 476.02 -355.64 
+L 473.53 -355.64 
+L 471.03 -355.64 
+L 468.54 -355.64 
+L 466.05 -355.64 
+L 463.56 -355.64 
+L 461.06 -355.64 
+L 458.57 -355.64 
+L 456.08 -355.64 
+L 453.59 -355.64 
+L 451.09 -355.64 
+L 448.60 -355.64 
+L 446.11 -355.64 
+L 443.62 -355.64 
+L 441.12 -355.64 
+L 438.63 -355.64 
+L 436.14 -355.64 
+L 433.65 -355.64 
+L 431.15 -355.64 
+L 428.66 -355.64 
+L 426.17 -355.64 
+L 423.68 -355.64 
+L 421.18 -355.64 
+L 418.69 -355.64 
+L 416.20 -355.64 
+L 413.71 -355.64 
+L 411.21 -355.64 
+L 408.72 -355.64 
+L 406.23 -355.64 
+L 403.74 -355.64 
+L 401.24 -355.64 
+L 398.75 -355.64 
+L 396.26 -355.64 
+L 393.77 -355.64 
+L 391.27 -355.64 
+L 388.78 -355.64 
+L 386.29 -355.64 
+L 383.80 -355.64 
+L 381.30 -355.64 
+L 378.81 -355.64 
+L 376.32 -355.64 
+L 373.83 -355.64 
+L 371.33 -355.64 
+L 368.84 -355.64 
+L 366.35 -355.64 
+L 363.86 -355.64 
+L 361.37 -355.64 
+L 358.87 -355.64 
+L 356.38 -355.64 
+L 353.89 -355.64 
+L 351.40 -355.64 
+L 348.90 -355.64 
+L 346.41 -355.64 
+L 343.92 -355.64 
+L 341.43 -355.64 
+L 338.93 -355.64 
+L 336.44 -355.64 
+L 333.95 -355.64 
+L 331.46 -355.64 
+L 328.96 -355.64 
+L 326.47 -355.64 
+L 323.98 -355.64 
+L 321.49 -355.64 
+L 318.99 -355.64 
+L 316.50 -355.64 
+L 314.01 -355.64 
+L 311.52 -355.64 
+L 309.02 -355.64 
+L 306.53 -355.64 
+L 304.04 -355.64 
+L 301.55 -355.64 
+L 299.05 -355.64 
+L 296.56 -355.64 
+L 294.07 -355.64 
+L 291.58 -355.64 
+L 289.08 -355.64 
+L 286.59 -355.64 
+L 284.10 -355.64 
+L 281.61 -355.64 
+L 279.11 -355.64 
+L 276.62 -355.64 
+L 274.13 -355.64 
+L 271.64 -355.64 
+L 269.14 -355.64 
+L 266.65 -355.64 
+L 264.16 -355.64 
+L 261.67 -355.64 
+L 259.17 -355.64 
+L 256.68 -355.64 
+L 254.19 -355.64 
+L 251.70 -355.64 
+L 249.20 -355.64 
+L 246.71 -355.64 
+L 244.22 -355.64 
+L 241.73 -355.64 
+L 239.23 -355.64 
+L 236.74 -355.64 
+L 234.25 -355.64 
+L 231.76 -355.64 
+L 229.26 -355.64 
+L 226.77 -355.64 
+L 224.28 -355.64 
+L 221.79 -355.64 
+L 219.29 -355.64 
+L 216.80 -355.64 
+L 214.31 -355.64 
+L 211.82 -355.64 
+L 209.32 -355.64 
+L 206.83 -355.64 
+L 204.34 -355.64 
+L 201.85 -355.64 
+L 199.36 -355.64 
+L 196.86 -355.64 
+L 194.37 -355.64 
+L 191.88 -355.64 
+L 189.39 -355.64 
+L 186.89 -355.64 
+L 184.40 -355.64 
+L 181.91 -355.64 
+L 179.42 -355.64 
+L 176.92 -355.64 
+L 174.43 -355.64 
+L 171.94 -355.64 
+L 169.45 -355.64 
+L 166.95 -355.64 
+L 164.46 -355.64 
+L 161.97 -355.64 
+L 159.48 -355.64 
+L 156.98 -355.64 
+L 154.49 -355.64 
+L 152.00 -355.64 
+L 149.51 -355.64 
+L 147.01 -355.64 
+L 144.52 -355.64 
+L 142.03 -355.64 
+L 139.54 -355.64 
+L 137.04 -355.64 
+L 134.55 -355.64 
+L 132.06 -355.64 
+L 129.57 -355.64 
+L 127.07 -355.64 
+L 124.58 -355.64 
+L 122.09 -355.64 
+L 119.60 -355.64 
+L 117.10 -355.64 
+L 114.61 -355.64 
+L 112.12 -355.64 
+L 109.63 -355.64 
+L 107.13 -355.64 
+L 104.64 -355.64 
+L 102.15 -355.64 
+L 99.66 -355.64 
+L 97.16 -355.64 
+L 94.67 -355.64 
+L 92.18 -355.64 
+L 89.69 -355.64 
+L 87.19 -355.64 
+L 84.70 -355.64 
+L 82.21 -355.64 
+L 79.72 -355.64 
+L 77.22 -355.64 
+L 74.73 -355.64 
+L 72.24 -355.64 
+L 69.75 -355.64 
+L 67.25 -355.64 
+L 64.76 -355.64 
+L 62.27 -355.64 
+L 59.78 -355.64 
+L 57.28 -355.64 
+L 54.79 -355.64 
+L 52.30 -355.64 
+L 49.81 -355.64 
+L 47.31 -355.64 
+z
+"/>
+    </defs>
+    <g clip-path="url(#m55b35d-p4a08fab4c3)">
+     <use xlink:href="#m55b35d-md4038ae488" x="0" y="369.40" style="fill: var(--lake-700); fill-opacity: 0.1"/>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="m55b35d-m823f48191a" d="M 47.31 -355.64 
+L 47.31 -298.72 
+L 49.81 -297.49 
+L 52.30 -296.25 
+L 54.79 -295.01 
+L 57.28 -293.78 
+L 59.78 -292.54 
+L 62.27 -291.30 
+L 64.76 -290.07 
+L 67.25 -288.83 
+L 69.75 -287.59 
+L 72.24 -286.36 
+L 74.73 -285.12 
+L 77.22 -283.88 
+L 79.72 -282.65 
+L 82.21 -281.41 
+L 84.70 -280.18 
+L 87.19 -278.94 
+L 89.69 -277.70 
+L 92.18 -276.47 
+L 94.67 -275.23 
+L 97.16 -273.99 
+L 99.66 -272.76 
+L 102.15 -271.52 
+L 104.64 -270.28 
+L 107.13 -269.05 
+L 109.63 -267.81 
+L 112.12 -266.57 
+L 114.61 -265.34 
+L 117.10 -264.10 
+L 119.60 -262.86 
+L 122.09 -261.63 
+L 124.58 -260.39 
+L 127.07 -259.15 
+L 129.57 -257.92 
+L 132.06 -256.68 
+L 134.55 -255.45 
+L 137.04 -254.21 
+L 139.54 -252.97 
+L 142.03 -251.74 
+L 144.52 -250.50 
+L 147.01 -249.26 
+L 149.51 -248.03 
+L 152.00 -246.79 
+L 154.49 -245.55 
+L 156.98 -244.32 
+L 159.48 -243.08 
+L 161.97 -241.84 
+L 164.46 -240.61 
+L 166.95 -239.37 
+L 169.45 -238.13 
+L 171.94 -236.90 
+L 174.43 -235.66 
+L 176.92 -234.42 
+L 179.42 -233.19 
+L 181.91 -231.95 
+L 184.40 -230.72 
+L 186.89 -229.48 
+L 189.39 -228.24 
+L 191.88 -227.01 
+L 194.37 -225.77 
+L 196.86 -224.53 
+L 199.36 -223.30 
+L 201.85 -222.06 
+L 204.34 -220.82 
+L 206.83 -219.59 
+L 209.32 -218.35 
+L 211.82 -217.11 
+L 214.31 -215.88 
+L 216.80 -214.64 
+L 219.29 -213.40 
+L 221.79 -212.17 
+L 224.28 -210.93 
+L 226.77 -209.69 
+L 229.26 -208.46 
+L 231.76 -207.22 
+L 234.25 -205.98 
+L 236.74 -204.75 
+L 239.23 -203.51 
+L 241.73 -202.28 
+L 244.22 -201.04 
+L 246.71 -199.80 
+L 249.20 -198.57 
+L 251.70 -197.33 
+L 254.19 -196.09 
+L 256.68 -194.86 
+L 259.17 -193.62 
+L 261.67 -192.38 
+L 264.16 -191.15 
+L 266.65 -190.31 
+L 269.14 -190.25 
+L 271.64 -190.19 
+L 274.13 -190.13 
+L 276.62 -190.07 
+L 279.11 -190.00 
+L 281.61 -189.94 
+L 284.10 -189.88 
+L 286.59 -189.82 
+L 289.08 -189.76 
+L 291.58 -189.70 
+L 294.07 -189.64 
+L 296.56 -189.57 
+L 299.05 -189.51 
+L 301.55 -189.45 
+L 304.04 -189.39 
+L 306.53 -189.33 
+L 309.02 -189.27 
+L 311.52 -189.21 
+L 314.01 -189.14 
+L 316.50 -189.08 
+L 318.99 -189.02 
+L 321.49 -188.96 
+L 323.98 -188.90 
+L 326.47 -188.84 
+L 328.96 -188.78 
+L 331.46 -188.71 
+L 333.95 -188.65 
+L 336.44 -188.59 
+L 338.93 -188.53 
+L 341.43 -188.47 
+L 343.92 -188.41 
+L 346.41 -188.35 
+L 348.90 -188.28 
+L 351.40 -188.22 
+L 353.89 -188.16 
+L 356.38 -188.10 
+L 358.87 -188.04 
+L 361.37 -187.98 
+L 363.86 -187.92 
+L 366.35 -187.86 
+L 368.84 -187.79 
+L 371.33 -187.73 
+L 373.83 -187.67 
+L 376.32 -187.61 
+L 378.81 -187.55 
+L 381.30 -187.49 
+L 383.80 -187.43 
+L 386.29 -187.36 
+L 388.78 -187.30 
+L 391.27 -187.24 
+L 393.77 -187.18 
+L 396.26 -187.12 
+L 398.75 -187.06 
+L 401.24 -187.00 
+L 403.74 -186.93 
+L 406.23 -186.87 
+L 408.72 -186.81 
+L 411.21 -186.75 
+L 413.71 -186.69 
+L 416.20 -186.63 
+L 418.69 -186.57 
+L 421.18 -186.50 
+L 423.68 -186.44 
+L 426.17 -186.38 
+L 428.66 -186.32 
+L 431.15 -186.26 
+L 433.65 -186.20 
+L 436.14 -186.14 
+L 438.63 -186.07 
+L 441.12 -186.01 
+L 443.62 -185.95 
+L 446.11 -185.89 
+L 448.60 -185.83 
+L 451.09 -185.77 
+L 453.59 -185.71 
+L 456.08 -185.65 
+L 458.57 -185.58 
+L 461.06 -185.52 
+L 463.56 -185.46 
+L 466.05 -185.40 
+L 468.54 -185.34 
+L 471.03 -185.28 
+L 473.53 -185.22 
+L 476.02 -185.15 
+L 478.51 -185.09 
+L 481.00 -185.03 
+L 483.50 -184.97 
+L 485.99 -184.91 
+L 488.48 -184.85 
+L 490.97 -184.79 
+L 493.47 -184.72 
+L 495.96 -184.66 
+L 498.45 -184.60 
+L 500.94 -184.54 
+L 503.44 -184.48 
+L 505.93 -184.42 
+L 508.42 -184.36 
+L 510.91 -184.29 
+L 513.41 -184.23 
+L 515.90 -184.17 
+L 518.39 -184.11 
+L 520.88 -184.05 
+L 523.38 -183.99 
+L 525.87 -183.93 
+L 528.36 -183.87 
+L 530.85 -183.80 
+L 533.34 -183.74 
+L 535.84 -183.68 
+L 538.33 -183.62 
+L 540.82 -183.56 
+L 543.31 -183.50 
+L 543.31 -355.64 
+L 543.31 -355.64 
+L 540.82 -355.64 
+L 538.33 -355.64 
+L 535.84 -355.64 
+L 533.34 -355.64 
+L 530.85 -355.64 
+L 528.36 -355.64 
+L 525.87 -355.64 
+L 523.38 -355.64 
+L 520.88 -355.64 
+L 518.39 -355.64 
+L 515.90 -355.64 
+L 513.41 -355.64 
+L 510.91 -355.64 
+L 508.42 -355.64 
+L 505.93 -355.64 
+L 503.44 -355.64 
+L 500.94 -355.64 
+L 498.45 -355.64 
+L 495.96 -355.64 
+L 493.47 -355.64 
+L 490.97 -355.64 
+L 488.48 -355.64 
+L 485.99 -355.64 
+L 483.50 -355.64 
+L 481.00 -355.64 
+L 478.51 -355.64 
+L 476.02 -355.64 
+L 473.53 -355.64 
+L 471.03 -355.64 
+L 468.54 -355.64 
+L 466.05 -355.64 
+L 463.56 -355.64 
+L 461.06 -355.64 
+L 458.57 -355.64 
+L 456.08 -355.64 
+L 453.59 -355.64 
+L 451.09 -355.64 
+L 448.60 -355.64 
+L 446.11 -355.64 
+L 443.62 -355.64 
+L 441.12 -355.64 
+L 438.63 -355.64 
+L 436.14 -355.64 
+L 433.65 -355.64 
+L 431.15 -355.64 
+L 428.66 -355.64 
+L 426.17 -355.64 
+L 423.68 -355.64 
+L 421.18 -355.64 
+L 418.69 -355.64 
+L 416.20 -355.64 
+L 413.71 -355.64 
+L 411.21 -355.64 
+L 408.72 -355.64 
+L 406.23 -355.64 
+L 403.74 -355.64 
+L 401.24 -355.64 
+L 398.75 -355.64 
+L 396.26 -355.64 
+L 393.77 -355.64 
+L 391.27 -355.64 
+L 388.78 -355.64 
+L 386.29 -355.64 
+L 383.80 -355.64 
+L 381.30 -355.64 
+L 378.81 -355.64 
+L 376.32 -355.64 
+L 373.83 -355.64 
+L 371.33 -355.64 
+L 368.84 -355.64 
+L 366.35 -355.64 
+L 363.86 -355.64 
+L 361.37 -355.64 
+L 358.87 -355.64 
+L 356.38 -355.64 
+L 353.89 -355.64 
+L 351.40 -355.64 
+L 348.90 -355.64 
+L 346.41 -355.64 
+L 343.92 -355.64 
+L 341.43 -355.64 
+L 338.93 -355.64 
+L 336.44 -355.64 
+L 333.95 -355.64 
+L 331.46 -355.64 
+L 328.96 -355.64 
+L 326.47 -355.64 
+L 323.98 -355.64 
+L 321.49 -355.64 
+L 318.99 -355.64 
+L 316.50 -355.64 
+L 314.01 -355.64 
+L 311.52 -355.64 
+L 309.02 -355.64 
+L 306.53 -355.64 
+L 304.04 -355.64 
+L 301.55 -355.64 
+L 299.05 -355.64 
+L 296.56 -355.64 
+L 294.07 -355.64 
+L 291.58 -355.64 
+L 289.08 -355.64 
+L 286.59 -355.64 
+L 284.10 -355.64 
+L 281.61 -355.64 
+L 279.11 -355.64 
+L 276.62 -355.64 
+L 274.13 -355.64 
+L 271.64 -355.64 
+L 269.14 -355.64 
+L 266.65 -355.64 
+L 264.16 -355.64 
+L 261.67 -355.64 
+L 259.17 -355.64 
+L 256.68 -355.64 
+L 254.19 -355.64 
+L 251.70 -355.64 
+L 249.20 -355.64 
+L 246.71 -355.64 
+L 244.22 -355.64 
+L 241.73 -355.64 
+L 239.23 -355.64 
+L 236.74 -355.64 
+L 234.25 -355.64 
+L 231.76 -355.64 
+L 229.26 -355.64 
+L 226.77 -355.64 
+L 224.28 -355.64 
+L 221.79 -355.64 
+L 219.29 -355.64 
+L 216.80 -355.64 
+L 214.31 -355.64 
+L 211.82 -355.64 
+L 209.32 -355.64 
+L 206.83 -355.64 
+L 204.34 -355.64 
+L 201.85 -355.64 
+L 199.36 -355.64 
+L 196.86 -355.64 
+L 194.37 -355.64 
+L 191.88 -355.64 
+L 189.39 -355.64 
+L 186.89 -355.64 
+L 184.40 -355.64 
+L 181.91 -355.64 
+L 179.42 -355.64 
+L 176.92 -355.64 
+L 174.43 -355.64 
+L 171.94 -355.64 
+L 169.45 -355.64 
+L 166.95 -355.64 
+L 164.46 -355.64 
+L 161.97 -355.64 
+L 159.48 -355.64 
+L 156.98 -355.64 
+L 154.49 -355.64 
+L 152.00 -355.64 
+L 149.51 -355.64 
+L 147.01 -355.64 
+L 144.52 -355.64 
+L 142.03 -355.64 
+L 139.54 -355.64 
+L 137.04 -355.64 
+L 134.55 -355.64 
+L 132.06 -355.64 
+L 129.57 -355.64 
+L 127.07 -355.64 
+L 124.58 -355.64 
+L 122.09 -355.64 
+L 119.60 -355.64 
+L 117.10 -355.64 
+L 114.61 -355.64 
+L 112.12 -355.64 
+L 109.63 -355.64 
+L 107.13 -355.64 
+L 104.64 -355.64 
+L 102.15 -355.64 
+L 99.66 -355.64 
+L 97.16 -355.64 
+L 94.67 -355.64 
+L 92.18 -355.64 
+L 89.69 -355.64 
+L 87.19 -355.64 
+L 84.70 -355.64 
+L 82.21 -355.64 
+L 79.72 -355.64 
+L 77.22 -355.64 
+L 74.73 -355.64 
+L 72.24 -355.64 
+L 69.75 -355.64 
+L 67.25 -355.64 
+L 64.76 -355.64 
+L 62.27 -355.64 
+L 59.78 -355.64 
+L 57.28 -355.64 
+L 54.79 -355.64 
+L 52.30 -355.64 
+L 49.81 -355.64 
+L 47.31 -355.64 
+z
+"/>
+    </defs>
+    <g clip-path="url(#m55b35d-p4a08fab4c3)">
+     <use xlink:href="#m55b35d-m823f48191a" x="0" y="369.40" style="fill: var(--primary); fill-opacity: 0.3"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 47.31 70.68 
+L 543.31 316.74 
+L 543.31 316.74 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 47.31 173.69 
+L 543.31 185.90 
+L 543.31 185.90 
+" clip-path="url(#m55b35d-p4a08fab4c3)" style="fill: none; stroke: var(--lake-700); stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 47.31 321.76 
+L 47.31 13.76 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 47.31 321.76 
+L 543.31 321.76 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: middle; fill: var(--primary)" x="364.75" y="44.56" transform="rotate(-0 364.75 44.56)">feasible region</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--terracotta-700)" x="55.25" y="298.66" transform="rotate(-0 55.25 298.66)">Vitamin C</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--lake-700)" x="55.25" y="267.86" transform="rotate(-0 55.25 267.86)">Calories</text>
+   </g>
+   <g>
+    <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="358.91" y="94.14" transform="rotate(-0 358.91 94.14)">some solution candidate</text>
+   </g>
+   <g>
+    <defs>
+     <path id="m55b35d-mf22123e657" d="M -3.75 7.5 
+L 0 3.75 
+L 3.75 7.5 
+L 7.5 3.75 
+L 3.75 0 
+L 7.5 -3.75 
+L 3.75 -7.5 
+L 0 -3.75 
+L -3.75 -7.5 
+L -7.5 -3.75 
+L -3.75 0 
+L -7.5 3.75 
+z
+" style="stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#m55b35d-p4a08fab4c3)">
+     <use xlink:href="#m55b35d-mf22123e657" x="344.91" y="90.76" style="fill: var(--text); stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: miter"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m55b35d-p4a08fab4c3">
+   <rect x="47.31" y="13.76" width="496" height="308"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
+<p>Can you think of a better candidate? To minimize the costs, small values of <em>A</em> and <em>S</em> are favorable, so how we move from the ✖ to the bottom and left?</p>
+<figure class="diagram" data-src="img/1-hDbGbo6mwXFWcVFfamlqgA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 556.254531 369.409512" width="556" role="img" aria-label="Same feasible region with a second cross at the corner where both lines meet, around S=2.2 and A=37, labelled as a better solution.">
+ <g>
+  <g>
+   <path d="M 0 369.40 
+L 556.25 369.40 
+L 556.25 0 
+L 0 0 
+L 0 369.40 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 47.31 321.76 
+L 543.31 321.76 
+L 543.31 13.76 
+L 47.31 13.76 
+L 47.31 321.76 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 47.31 321.76 
+L 47.31 13.76 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <defs>
+       <path id="mde79af-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#mde79af-m6a9aebe293" x="47.31" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="47.31" y="339.52" transform="rotate(-0 47.31 339.52)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 146.51 321.76 
+L 146.51 13.76 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#mde79af-m6a9aebe293" x="146.51" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="146.51" y="339.52" transform="rotate(-0 146.51 339.52)">1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 245.71 321.76 
+L 245.71 13.76 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#mde79af-m6a9aebe293" x="245.71" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="245.71" y="339.52" transform="rotate(-0 245.71 339.52)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 344.91 321.76 
+L 344.91 13.76 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#mde79af-m6a9aebe293" x="344.91" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="344.91" y="339.52" transform="rotate(-0 344.91 339.52)">3</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 444.11 321.76 
+L 444.11 13.76 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#mde79af-m6a9aebe293" x="444.11" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="444.11" y="339.52" transform="rotate(-0 444.11 339.52)">4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 543.31 321.76 
+L 543.31 13.76 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#mde79af-m6a9aebe293" x="543.31" y="321.76" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="543.31" y="339.52" transform="rotate(-0 543.31 339.52)">5</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="295.31" y="357.40" transform="rotate(-0 295.31 357.40)">S (strawberries, 100 g)</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 47.31 321.76 
+L 543.31 321.76 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="326.89" transform="rotate(-0 43.81 326.89)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 283.26 
+L 543.31 283.26 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="288.39" transform="rotate(-0 43.81 288.39)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 244.76 
+L 543.31 244.76 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="249.89" transform="rotate(-0 43.81 249.89)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 206.26 
+L 543.31 206.26 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="211.39" transform="rotate(-0 43.81 211.39)">30</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 167.76 
+L 543.31 167.76 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="172.89" transform="rotate(-0 43.81 172.89)">40</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 129.26 
+L 543.31 129.26 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="134.39" transform="rotate(-0 43.81 134.39)">50</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 90.76 
+L 543.31 90.76 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="95.89" transform="rotate(-0 43.81 95.89)">60</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 52.26 
+L 543.31 52.26 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="57.39" transform="rotate(-0 43.81 57.39)">70</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 47.31 13.76 
+L 543.31 13.76 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="43.81" y="18.89" transform="rotate(-0 43.81 18.89)">80</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="167.76" transform="rotate(-90 19.27 167.76)">A (apples, 100 g)</text>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="mde79af-m011e5b6636" d="M 47.31 -355.64 
+L 47.31 -298.72 
+L 49.81 -297.49 
+L 52.30 -296.25 
+L 54.79 -295.01 
+L 57.28 -293.78 
+L 59.78 -292.54 
+L 62.27 -291.30 
+L 64.76 -290.07 
+L 67.25 -288.83 
+L 69.75 -287.59 
+L 72.24 -286.36 
+L 74.73 -285.12 
+L 77.22 -283.88 
+L 79.72 -282.65 
+L 82.21 -281.41 
+L 84.70 -280.18 
+L 87.19 -278.94 
+L 89.69 -277.70 
+L 92.18 -276.47 
+L 94.67 -275.23 
+L 97.16 -273.99 
+L 99.66 -272.76 
+L 102.15 -271.52 
+L 104.64 -270.28 
+L 107.13 -269.05 
+L 109.63 -267.81 
+L 112.12 -266.57 
+L 114.61 -265.34 
+L 117.10 -264.10 
+L 119.60 -262.86 
+L 122.09 -261.63 
+L 124.58 -260.39 
+L 127.07 -259.15 
+L 129.57 -257.92 
+L 132.06 -256.68 
+L 134.55 -255.45 
+L 137.04 -254.21 
+L 139.54 -252.97 
+L 142.03 -251.74 
+L 144.52 -250.50 
+L 147.01 -249.26 
+L 149.51 -248.03 
+L 152.00 -246.79 
+L 154.49 -245.55 
+L 156.98 -244.32 
+L 159.48 -243.08 
+L 161.97 -241.84 
+L 164.46 -240.61 
+L 166.95 -239.37 
+L 169.45 -238.13 
+L 171.94 -236.90 
+L 174.43 -235.66 
+L 176.92 -234.42 
+L 179.42 -233.19 
+L 181.91 -231.95 
+L 184.40 -230.72 
+L 186.89 -229.48 
+L 189.39 -228.24 
+L 191.88 -227.01 
+L 194.37 -225.77 
+L 196.86 -224.53 
+L 199.36 -223.30 
+L 201.85 -222.06 
+L 204.34 -220.82 
+L 206.83 -219.59 
+L 209.32 -218.35 
+L 211.82 -217.11 
+L 214.31 -215.88 
+L 216.80 -214.64 
+L 219.29 -213.40 
+L 221.79 -212.17 
+L 224.28 -210.93 
+L 226.77 -209.69 
+L 229.26 -208.46 
+L 231.76 -207.22 
+L 234.25 -205.98 
+L 236.74 -204.75 
+L 239.23 -203.51 
+L 241.73 -202.28 
+L 244.22 -201.04 
+L 246.71 -199.80 
+L 249.20 -198.57 
+L 251.70 -197.33 
+L 254.19 -196.09 
+L 256.68 -194.86 
+L 259.17 -193.62 
+L 261.67 -192.38 
+L 264.16 -191.15 
+L 266.65 -189.91 
+L 269.14 -188.67 
+L 271.64 -187.44 
+L 274.13 -186.20 
+L 276.62 -184.96 
+L 279.11 -183.73 
+L 281.61 -182.49 
+L 284.10 -181.25 
+L 286.59 -180.02 
+L 289.08 -178.78 
+L 291.58 -177.55 
+L 294.07 -176.31 
+L 296.56 -175.07 
+L 299.05 -173.84 
+L 301.55 -172.60 
+L 304.04 -171.36 
+L 306.53 -170.13 
+L 309.02 -168.89 
+L 311.52 -167.65 
+L 314.01 -166.42 
+L 316.50 -165.18 
+L 318.99 -163.94 
+L 321.49 -162.71 
+L 323.98 -161.47 
+L 326.47 -160.23 
+L 328.96 -159.00 
+L 331.46 -157.76 
+L 333.95 -156.52 
+L 336.44 -155.29 
+L 338.93 -154.05 
+L 341.43 -152.82 
+L 343.92 -151.58 
+L 346.41 -150.34 
+L 348.90 -149.11 
+L 351.40 -147.87 
+L 353.89 -146.63 
+L 356.38 -145.40 
+L 358.87 -144.16 
+L 361.37 -142.92 
+L 363.86 -141.69 
+L 366.35 -140.45 
+L 368.84 -139.21 
+L 371.33 -137.98 
+L 373.83 -136.74 
+L 376.32 -135.50 
+L 378.81 -134.27 
+L 381.30 -133.03 
+L 383.80 -131.79 
+L 386.29 -130.56 
+L 388.78 -129.32 
+L 391.27 -128.08 
+L 393.77 -126.85 
+L 396.26 -125.61 
+L 398.75 -124.38 
+L 401.24 -123.14 
+L 403.74 -121.90 
+L 406.23 -120.67 
+L 408.72 -119.43 
+L 411.21 -118.19 
+L 413.71 -116.96 
+L 416.20 -115.72 
+L 418.69 -114.48 
+L 421.18 -113.25 
+L 423.68 -112.01 
+L 426.17 -110.77 
+L 428.66 -109.54 
+L 431.15 -108.30 
+L 433.65 -107.06 
+L 436.14 -105.83 
+L 438.63 -104.59 
+L 441.12 -103.35 
+L 443.62 -102.12 
+L 446.11 -100.88 
+L 448.60 -99.65 
+L 451.09 -98.41 
+L 453.59 -97.17 
+L 456.08 -95.94 
+L 458.57 -94.70 
+L 461.06 -93.46 
+L 463.56 -92.23 
+L 466.05 -90.99 
+L 468.54 -89.75 
+L 471.03 -88.52 
+L 473.53 -87.28 
+L 476.02 -86.04 
+L 478.51 -84.81 
+L 481.00 -83.57 
+L 483.50 -82.33 
+L 485.99 -81.10 
+L 488.48 -79.86 
+L 490.97 -78.62 
+L 493.47 -77.39 
+L 495.96 -76.15 
+L 498.45 -74.91 
+L 500.94 -73.68 
+L 503.44 -72.44 
+L 505.93 -71.21 
+L 508.42 -69.97 
+L 510.91 -68.73 
+L 513.41 -67.50 
+L 515.90 -66.26 
+L 518.39 -65.02 
+L 520.88 -63.79 
+L 523.38 -62.55 
+L 525.87 -61.31 
+L 528.36 -60.08 
+L 530.85 -58.84 
+L 533.34 -57.60 
+L 535.84 -56.37 
+L 538.33 -55.13 
+L 540.82 -53.89 
+L 543.31 -52.66 
+L 543.31 -355.64 
+L 543.31 -355.64 
+L 540.82 -355.64 
+L 538.33 -355.64 
+L 535.84 -355.64 
+L 533.34 -355.64 
+L 530.85 -355.64 
+L 528.36 -355.64 
+L 525.87 -355.64 
+L 523.38 -355.64 
+L 520.88 -355.64 
+L 518.39 -355.64 
+L 515.90 -355.64 
+L 513.41 -355.64 
+L 510.91 -355.64 
+L 508.42 -355.64 
+L 505.93 -355.64 
+L 503.44 -355.64 
+L 500.94 -355.64 
+L 498.45 -355.64 
+L 495.96 -355.64 
+L 493.47 -355.64 
+L 490.97 -355.64 
+L 488.48 -355.64 
+L 485.99 -355.64 
+L 483.50 -355.64 
+L 481.00 -355.64 
+L 478.51 -355.64 
+L 476.02 -355.64 
+L 473.53 -355.64 
+L 471.03 -355.64 
+L 468.54 -355.64 
+L 466.05 -355.64 
+L 463.56 -355.64 
+L 461.06 -355.64 
+L 458.57 -355.64 
+L 456.08 -355.64 
+L 453.59 -355.64 
+L 451.09 -355.64 
+L 448.60 -355.64 
+L 446.11 -355.64 
+L 443.62 -355.64 
+L 441.12 -355.64 
+L 438.63 -355.64 
+L 436.14 -355.64 
+L 433.65 -355.64 
+L 431.15 -355.64 
+L 428.66 -355.64 
+L 426.17 -355.64 
+L 423.68 -355.64 
+L 421.18 -355.64 
+L 418.69 -355.64 
+L 416.20 -355.64 
+L 413.71 -355.64 
+L 411.21 -355.64 
+L 408.72 -355.64 
+L 406.23 -355.64 
+L 403.74 -355.64 
+L 401.24 -355.64 
+L 398.75 -355.64 
+L 396.26 -355.64 
+L 393.77 -355.64 
+L 391.27 -355.64 
+L 388.78 -355.64 
+L 386.29 -355.64 
+L 383.80 -355.64 
+L 381.30 -355.64 
+L 378.81 -355.64 
+L 376.32 -355.64 
+L 373.83 -355.64 
+L 371.33 -355.64 
+L 368.84 -355.64 
+L 366.35 -355.64 
+L 363.86 -355.64 
+L 361.37 -355.64 
+L 358.87 -355.64 
+L 356.38 -355.64 
+L 353.89 -355.64 
+L 351.40 -355.64 
+L 348.90 -355.64 
+L 346.41 -355.64 
+L 343.92 -355.64 
+L 341.43 -355.64 
+L 338.93 -355.64 
+L 336.44 -355.64 
+L 333.95 -355.64 
+L 331.46 -355.64 
+L 328.96 -355.64 
+L 326.47 -355.64 
+L 323.98 -355.64 
+L 321.49 -355.64 
+L 318.99 -355.64 
+L 316.50 -355.64 
+L 314.01 -355.64 
+L 311.52 -355.64 
+L 309.02 -355.64 
+L 306.53 -355.64 
+L 304.04 -355.64 
+L 301.55 -355.64 
+L 299.05 -355.64 
+L 296.56 -355.64 
+L 294.07 -355.64 
+L 291.58 -355.64 
+L 289.08 -355.64 
+L 286.59 -355.64 
+L 284.10 -355.64 
+L 281.61 -355.64 
+L 279.11 -355.64 
+L 276.62 -355.64 
+L 274.13 -355.64 
+L 271.64 -355.64 
+L 269.14 -355.64 
+L 266.65 -355.64 
+L 264.16 -355.64 
+L 261.67 -355.64 
+L 259.17 -355.64 
+L 256.68 -355.64 
+L 254.19 -355.64 
+L 251.70 -355.64 
+L 249.20 -355.64 
+L 246.71 -355.64 
+L 244.22 -355.64 
+L 241.73 -355.64 
+L 239.23 -355.64 
+L 236.74 -355.64 
+L 234.25 -355.64 
+L 231.76 -355.64 
+L 229.26 -355.64 
+L 226.77 -355.64 
+L 224.28 -355.64 
+L 221.79 -355.64 
+L 219.29 -355.64 
+L 216.80 -355.64 
+L 214.31 -355.64 
+L 211.82 -355.64 
+L 209.32 -355.64 
+L 206.83 -355.64 
+L 204.34 -355.64 
+L 201.85 -355.64 
+L 199.36 -355.64 
+L 196.86 -355.64 
+L 194.37 -355.64 
+L 191.88 -355.64 
+L 189.39 -355.64 
+L 186.89 -355.64 
+L 184.40 -355.64 
+L 181.91 -355.64 
+L 179.42 -355.64 
+L 176.92 -355.64 
+L 174.43 -355.64 
+L 171.94 -355.64 
+L 169.45 -355.64 
+L 166.95 -355.64 
+L 164.46 -355.64 
+L 161.97 -355.64 
+L 159.48 -355.64 
+L 156.98 -355.64 
+L 154.49 -355.64 
+L 152.00 -355.64 
+L 149.51 -355.64 
+L 147.01 -355.64 
+L 144.52 -355.64 
+L 142.03 -355.64 
+L 139.54 -355.64 
+L 137.04 -355.64 
+L 134.55 -355.64 
+L 132.06 -355.64 
+L 129.57 -355.64 
+L 127.07 -355.64 
+L 124.58 -355.64 
+L 122.09 -355.64 
+L 119.60 -355.64 
+L 117.10 -355.64 
+L 114.61 -355.64 
+L 112.12 -355.64 
+L 109.63 -355.64 
+L 107.13 -355.64 
+L 104.64 -355.64 
+L 102.15 -355.64 
+L 99.66 -355.64 
+L 97.16 -355.64 
+L 94.67 -355.64 
+L 92.18 -355.64 
+L 89.69 -355.64 
+L 87.19 -355.64 
+L 84.70 -355.64 
+L 82.21 -355.64 
+L 79.72 -355.64 
+L 77.22 -355.64 
+L 74.73 -355.64 
+L 72.24 -355.64 
+L 69.75 -355.64 
+L 67.25 -355.64 
+L 64.76 -355.64 
+L 62.27 -355.64 
+L 59.78 -355.64 
+L 57.28 -355.64 
+L 54.79 -355.64 
+L 52.30 -355.64 
+L 49.81 -355.64 
+L 47.31 -355.64 
+z
+"/>
+    </defs>
+    <g clip-path="url(#mde79af-p4a08fab4c3)">
+     <use xlink:href="#mde79af-m011e5b6636" x="0" y="369.40" style="fill: var(--terracotta-700); fill-opacity: 0.1"/>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="mde79af-md4038ae488" d="M 47.31 -355.64 
+L 47.31 -195.71 
+L 49.81 -195.65 
+L 52.30 -195.59 
+L 54.79 -195.53 
+L 57.28 -195.47 
+L 59.78 -195.41 
+L 62.27 -195.34 
+L 64.76 -195.28 
+L 67.25 -195.22 
+L 69.75 -195.16 
+L 72.24 -195.10 
+L 74.73 -195.04 
+L 77.22 -194.98 
+L 79.72 -194.91 
+L 82.21 -194.85 
+L 84.70 -194.79 
+L 87.19 -194.73 
+L 89.69 -194.67 
+L 92.18 -194.61 
+L 94.67 -194.55 
+L 97.16 -194.49 
+L 99.66 -194.42 
+L 102.15 -194.36 
+L 104.64 -194.30 
+L 107.13 -194.24 
+L 109.63 -194.18 
+L 112.12 -194.12 
+L 114.61 -194.06 
+L 117.10 -193.99 
+L 119.60 -193.93 
+L 122.09 -193.87 
+L 124.58 -193.81 
+L 127.07 -193.75 
+L 129.57 -193.69 
+L 132.06 -193.63 
+L 134.55 -193.56 
+L 137.04 -193.50 
+L 139.54 -193.44 
+L 142.03 -193.38 
+L 144.52 -193.32 
+L 147.01 -193.26 
+L 149.51 -193.20 
+L 152.00 -193.13 
+L 154.49 -193.07 
+L 156.98 -193.01 
+L 159.48 -192.95 
+L 161.97 -192.89 
+L 164.46 -192.83 
+L 166.95 -192.77 
+L 169.45 -192.70 
+L 171.94 -192.64 
+L 174.43 -192.58 
+L 176.92 -192.52 
+L 179.42 -192.46 
+L 181.91 -192.40 
+L 184.40 -192.34 
+L 186.89 -192.28 
+L 189.39 -192.21 
+L 191.88 -192.15 
+L 194.37 -192.09 
+L 196.86 -192.03 
+L 199.36 -191.97 
+L 201.85 -191.91 
+L 204.34 -191.85 
+L 206.83 -191.78 
+L 209.32 -191.72 
+L 211.82 -191.66 
+L 214.31 -191.60 
+L 216.80 -191.54 
+L 219.29 -191.48 
+L 221.79 -191.42 
+L 224.28 -191.35 
+L 226.77 -191.29 
+L 229.26 -191.23 
+L 231.76 -191.17 
+L 234.25 -191.11 
+L 236.74 -191.05 
+L 239.23 -190.99 
+L 241.73 -190.92 
+L 244.22 -190.86 
+L 246.71 -190.80 
+L 249.20 -190.74 
+L 251.70 -190.68 
+L 254.19 -190.62 
+L 256.68 -190.56 
+L 259.17 -190.49 
+L 261.67 -190.43 
+L 264.16 -190.37 
+L 266.65 -190.31 
+L 269.14 -190.25 
+L 271.64 -190.19 
+L 274.13 -190.13 
+L 276.62 -190.07 
+L 279.11 -190.00 
+L 281.61 -189.94 
+L 284.10 -189.88 
+L 286.59 -189.82 
+L 289.08 -189.76 
+L 291.58 -189.70 
+L 294.07 -189.64 
+L 296.56 -189.57 
+L 299.05 -189.51 
+L 301.55 -189.45 
+L 304.04 -189.39 
+L 306.53 -189.33 
+L 309.02 -189.27 
+L 311.52 -189.21 
+L 314.01 -189.14 
+L 316.50 -189.08 
+L 318.99 -189.02 
+L 321.49 -188.96 
+L 323.98 -188.90 
+L 326.47 -188.84 
+L 328.96 -188.78 
+L 331.46 -188.71 
+L 333.95 -188.65 
+L 336.44 -188.59 
+L 338.93 -188.53 
+L 341.43 -188.47 
+L 343.92 -188.41 
+L 346.41 -188.35 
+L 348.90 -188.28 
+L 351.40 -188.22 
+L 353.89 -188.16 
+L 356.38 -188.10 
+L 358.87 -188.04 
+L 361.37 -187.98 
+L 363.86 -187.92 
+L 366.35 -187.86 
+L 368.84 -187.79 
+L 371.33 -187.73 
+L 373.83 -187.67 
+L 376.32 -187.61 
+L 378.81 -187.55 
+L 381.30 -187.49 
+L 383.80 -187.43 
+L 386.29 -187.36 
+L 388.78 -187.30 
+L 391.27 -187.24 
+L 393.77 -187.18 
+L 396.26 -187.12 
+L 398.75 -187.06 
+L 401.24 -187.00 
+L 403.74 -186.93 
+L 406.23 -186.87 
+L 408.72 -186.81 
+L 411.21 -186.75 
+L 413.71 -186.69 
+L 416.20 -186.63 
+L 418.69 -186.57 
+L 421.18 -186.50 
+L 423.68 -186.44 
+L 426.17 -186.38 
+L 428.66 -186.32 
+L 431.15 -186.26 
+L 433.65 -186.20 
+L 436.14 -186.14 
+L 438.63 -186.07 
+L 441.12 -186.01 
+L 443.62 -185.95 
+L 446.11 -185.89 
+L 448.60 -185.83 
+L 451.09 -185.77 
+L 453.59 -185.71 
+L 456.08 -185.65 
+L 458.57 -185.58 
+L 461.06 -185.52 
+L 463.56 -185.46 
+L 466.05 -185.40 
+L 468.54 -185.34 
+L 471.03 -185.28 
+L 473.53 -185.22 
+L 476.02 -185.15 
+L 478.51 -185.09 
+L 481.00 -185.03 
+L 483.50 -184.97 
+L 485.99 -184.91 
+L 488.48 -184.85 
+L 490.97 -184.79 
+L 493.47 -184.72 
+L 495.96 -184.66 
+L 498.45 -184.60 
+L 500.94 -184.54 
+L 503.44 -184.48 
+L 505.93 -184.42 
+L 508.42 -184.36 
+L 510.91 -184.29 
+L 513.41 -184.23 
+L 515.90 -184.17 
+L 518.39 -184.11 
+L 520.88 -184.05 
+L 523.38 -183.99 
+L 525.87 -183.93 
+L 528.36 -183.87 
+L 530.85 -183.80 
+L 533.34 -183.74 
+L 535.84 -183.68 
+L 538.33 -183.62 
+L 540.82 -183.56 
+L 543.31 -183.50 
+L 543.31 -355.64 
+L 543.31 -355.64 
+L 540.82 -355.64 
+L 538.33 -355.64 
+L 535.84 -355.64 
+L 533.34 -355.64 
+L 530.85 -355.64 
+L 528.36 -355.64 
+L 525.87 -355.64 
+L 523.38 -355.64 
+L 520.88 -355.64 
+L 518.39 -355.64 
+L 515.90 -355.64 
+L 513.41 -355.64 
+L 510.91 -355.64 
+L 508.42 -355.64 
+L 505.93 -355.64 
+L 503.44 -355.64 
+L 500.94 -355.64 
+L 498.45 -355.64 
+L 495.96 -355.64 
+L 493.47 -355.64 
+L 490.97 -355.64 
+L 488.48 -355.64 
+L 485.99 -355.64 
+L 483.50 -355.64 
+L 481.00 -355.64 
+L 478.51 -355.64 
+L 476.02 -355.64 
+L 473.53 -355.64 
+L 471.03 -355.64 
+L 468.54 -355.64 
+L 466.05 -355.64 
+L 463.56 -355.64 
+L 461.06 -355.64 
+L 458.57 -355.64 
+L 456.08 -355.64 
+L 453.59 -355.64 
+L 451.09 -355.64 
+L 448.60 -355.64 
+L 446.11 -355.64 
+L 443.62 -355.64 
+L 441.12 -355.64 
+L 438.63 -355.64 
+L 436.14 -355.64 
+L 433.65 -355.64 
+L 431.15 -355.64 
+L 428.66 -355.64 
+L 426.17 -355.64 
+L 423.68 -355.64 
+L 421.18 -355.64 
+L 418.69 -355.64 
+L 416.20 -355.64 
+L 413.71 -355.64 
+L 411.21 -355.64 
+L 408.72 -355.64 
+L 406.23 -355.64 
+L 403.74 -355.64 
+L 401.24 -355.64 
+L 398.75 -355.64 
+L 396.26 -355.64 
+L 393.77 -355.64 
+L 391.27 -355.64 
+L 388.78 -355.64 
+L 386.29 -355.64 
+L 383.80 -355.64 
+L 381.30 -355.64 
+L 378.81 -355.64 
+L 376.32 -355.64 
+L 373.83 -355.64 
+L 371.33 -355.64 
+L 368.84 -355.64 
+L 366.35 -355.64 
+L 363.86 -355.64 
+L 361.37 -355.64 
+L 358.87 -355.64 
+L 356.38 -355.64 
+L 353.89 -355.64 
+L 351.40 -355.64 
+L 348.90 -355.64 
+L 346.41 -355.64 
+L 343.92 -355.64 
+L 341.43 -355.64 
+L 338.93 -355.64 
+L 336.44 -355.64 
+L 333.95 -355.64 
+L 331.46 -355.64 
+L 328.96 -355.64 
+L 326.47 -355.64 
+L 323.98 -355.64 
+L 321.49 -355.64 
+L 318.99 -355.64 
+L 316.50 -355.64 
+L 314.01 -355.64 
+L 311.52 -355.64 
+L 309.02 -355.64 
+L 306.53 -355.64 
+L 304.04 -355.64 
+L 301.55 -355.64 
+L 299.05 -355.64 
+L 296.56 -355.64 
+L 294.07 -355.64 
+L 291.58 -355.64 
+L 289.08 -355.64 
+L 286.59 -355.64 
+L 284.10 -355.64 
+L 281.61 -355.64 
+L 279.11 -355.64 
+L 276.62 -355.64 
+L 274.13 -355.64 
+L 271.64 -355.64 
+L 269.14 -355.64 
+L 266.65 -355.64 
+L 264.16 -355.64 
+L 261.67 -355.64 
+L 259.17 -355.64 
+L 256.68 -355.64 
+L 254.19 -355.64 
+L 251.70 -355.64 
+L 249.20 -355.64 
+L 246.71 -355.64 
+L 244.22 -355.64 
+L 241.73 -355.64 
+L 239.23 -355.64 
+L 236.74 -355.64 
+L 234.25 -355.64 
+L 231.76 -355.64 
+L 229.26 -355.64 
+L 226.77 -355.64 
+L 224.28 -355.64 
+L 221.79 -355.64 
+L 219.29 -355.64 
+L 216.80 -355.64 
+L 214.31 -355.64 
+L 211.82 -355.64 
+L 209.32 -355.64 
+L 206.83 -355.64 
+L 204.34 -355.64 
+L 201.85 -355.64 
+L 199.36 -355.64 
+L 196.86 -355.64 
+L 194.37 -355.64 
+L 191.88 -355.64 
+L 189.39 -355.64 
+L 186.89 -355.64 
+L 184.40 -355.64 
+L 181.91 -355.64 
+L 179.42 -355.64 
+L 176.92 -355.64 
+L 174.43 -355.64 
+L 171.94 -355.64 
+L 169.45 -355.64 
+L 166.95 -355.64 
+L 164.46 -355.64 
+L 161.97 -355.64 
+L 159.48 -355.64 
+L 156.98 -355.64 
+L 154.49 -355.64 
+L 152.00 -355.64 
+L 149.51 -355.64 
+L 147.01 -355.64 
+L 144.52 -355.64 
+L 142.03 -355.64 
+L 139.54 -355.64 
+L 137.04 -355.64 
+L 134.55 -355.64 
+L 132.06 -355.64 
+L 129.57 -355.64 
+L 127.07 -355.64 
+L 124.58 -355.64 
+L 122.09 -355.64 
+L 119.60 -355.64 
+L 117.10 -355.64 
+L 114.61 -355.64 
+L 112.12 -355.64 
+L 109.63 -355.64 
+L 107.13 -355.64 
+L 104.64 -355.64 
+L 102.15 -355.64 
+L 99.66 -355.64 
+L 97.16 -355.64 
+L 94.67 -355.64 
+L 92.18 -355.64 
+L 89.69 -355.64 
+L 87.19 -355.64 
+L 84.70 -355.64 
+L 82.21 -355.64 
+L 79.72 -355.64 
+L 77.22 -355.64 
+L 74.73 -355.64 
+L 72.24 -355.64 
+L 69.75 -355.64 
+L 67.25 -355.64 
+L 64.76 -355.64 
+L 62.27 -355.64 
+L 59.78 -355.64 
+L 57.28 -355.64 
+L 54.79 -355.64 
+L 52.30 -355.64 
+L 49.81 -355.64 
+L 47.31 -355.64 
+z
+"/>
+    </defs>
+    <g clip-path="url(#mde79af-p4a08fab4c3)">
+     <use xlink:href="#mde79af-md4038ae488" x="0" y="369.40" style="fill: var(--lake-700); fill-opacity: 0.1"/>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="mde79af-m823f48191a" d="M 47.31 -355.64 
+L 47.31 -298.72 
+L 49.81 -297.49 
+L 52.30 -296.25 
+L 54.79 -295.01 
+L 57.28 -293.78 
+L 59.78 -292.54 
+L 62.27 -291.30 
+L 64.76 -290.07 
+L 67.25 -288.83 
+L 69.75 -287.59 
+L 72.24 -286.36 
+L 74.73 -285.12 
+L 77.22 -283.88 
+L 79.72 -282.65 
+L 82.21 -281.41 
+L 84.70 -280.18 
+L 87.19 -278.94 
+L 89.69 -277.70 
+L 92.18 -276.47 
+L 94.67 -275.23 
+L 97.16 -273.99 
+L 99.66 -272.76 
+L 102.15 -271.52 
+L 104.64 -270.28 
+L 107.13 -269.05 
+L 109.63 -267.81 
+L 112.12 -266.57 
+L 114.61 -265.34 
+L 117.10 -264.10 
+L 119.60 -262.86 
+L 122.09 -261.63 
+L 124.58 -260.39 
+L 127.07 -259.15 
+L 129.57 -257.92 
+L 132.06 -256.68 
+L 134.55 -255.45 
+L 137.04 -254.21 
+L 139.54 -252.97 
+L 142.03 -251.74 
+L 144.52 -250.50 
+L 147.01 -249.26 
+L 149.51 -248.03 
+L 152.00 -246.79 
+L 154.49 -245.55 
+L 156.98 -244.32 
+L 159.48 -243.08 
+L 161.97 -241.84 
+L 164.46 -240.61 
+L 166.95 -239.37 
+L 169.45 -238.13 
+L 171.94 -236.90 
+L 174.43 -235.66 
+L 176.92 -234.42 
+L 179.42 -233.19 
+L 181.91 -231.95 
+L 184.40 -230.72 
+L 186.89 -229.48 
+L 189.39 -228.24 
+L 191.88 -227.01 
+L 194.37 -225.77 
+L 196.86 -224.53 
+L 199.36 -223.30 
+L 201.85 -222.06 
+L 204.34 -220.82 
+L 206.83 -219.59 
+L 209.32 -218.35 
+L 211.82 -217.11 
+L 214.31 -215.88 
+L 216.80 -214.64 
+L 219.29 -213.40 
+L 221.79 -212.17 
+L 224.28 -210.93 
+L 226.77 -209.69 
+L 229.26 -208.46 
+L 231.76 -207.22 
+L 234.25 -205.98 
+L 236.74 -204.75 
+L 239.23 -203.51 
+L 241.73 -202.28 
+L 244.22 -201.04 
+L 246.71 -199.80 
+L 249.20 -198.57 
+L 251.70 -197.33 
+L 254.19 -196.09 
+L 256.68 -194.86 
+L 259.17 -193.62 
+L 261.67 -192.38 
+L 264.16 -191.15 
+L 266.65 -190.31 
+L 269.14 -190.25 
+L 271.64 -190.19 
+L 274.13 -190.13 
+L 276.62 -190.07 
+L 279.11 -190.00 
+L 281.61 -189.94 
+L 284.10 -189.88 
+L 286.59 -189.82 
+L 289.08 -189.76 
+L 291.58 -189.70 
+L 294.07 -189.64 
+L 296.56 -189.57 
+L 299.05 -189.51 
+L 301.55 -189.45 
+L 304.04 -189.39 
+L 306.53 -189.33 
+L 309.02 -189.27 
+L 311.52 -189.21 
+L 314.01 -189.14 
+L 316.50 -189.08 
+L 318.99 -189.02 
+L 321.49 -188.96 
+L 323.98 -188.90 
+L 326.47 -188.84 
+L 328.96 -188.78 
+L 331.46 -188.71 
+L 333.95 -188.65 
+L 336.44 -188.59 
+L 338.93 -188.53 
+L 341.43 -188.47 
+L 343.92 -188.41 
+L 346.41 -188.35 
+L 348.90 -188.28 
+L 351.40 -188.22 
+L 353.89 -188.16 
+L 356.38 -188.10 
+L 358.87 -188.04 
+L 361.37 -187.98 
+L 363.86 -187.92 
+L 366.35 -187.86 
+L 368.84 -187.79 
+L 371.33 -187.73 
+L 373.83 -187.67 
+L 376.32 -187.61 
+L 378.81 -187.55 
+L 381.30 -187.49 
+L 383.80 -187.43 
+L 386.29 -187.36 
+L 388.78 -187.30 
+L 391.27 -187.24 
+L 393.77 -187.18 
+L 396.26 -187.12 
+L 398.75 -187.06 
+L 401.24 -187.00 
+L 403.74 -186.93 
+L 406.23 -186.87 
+L 408.72 -186.81 
+L 411.21 -186.75 
+L 413.71 -186.69 
+L 416.20 -186.63 
+L 418.69 -186.57 
+L 421.18 -186.50 
+L 423.68 -186.44 
+L 426.17 -186.38 
+L 428.66 -186.32 
+L 431.15 -186.26 
+L 433.65 -186.20 
+L 436.14 -186.14 
+L 438.63 -186.07 
+L 441.12 -186.01 
+L 443.62 -185.95 
+L 446.11 -185.89 
+L 448.60 -185.83 
+L 451.09 -185.77 
+L 453.59 -185.71 
+L 456.08 -185.65 
+L 458.57 -185.58 
+L 461.06 -185.52 
+L 463.56 -185.46 
+L 466.05 -185.40 
+L 468.54 -185.34 
+L 471.03 -185.28 
+L 473.53 -185.22 
+L 476.02 -185.15 
+L 478.51 -185.09 
+L 481.00 -185.03 
+L 483.50 -184.97 
+L 485.99 -184.91 
+L 488.48 -184.85 
+L 490.97 -184.79 
+L 493.47 -184.72 
+L 495.96 -184.66 
+L 498.45 -184.60 
+L 500.94 -184.54 
+L 503.44 -184.48 
+L 505.93 -184.42 
+L 508.42 -184.36 
+L 510.91 -184.29 
+L 513.41 -184.23 
+L 515.90 -184.17 
+L 518.39 -184.11 
+L 520.88 -184.05 
+L 523.38 -183.99 
+L 525.87 -183.93 
+L 528.36 -183.87 
+L 530.85 -183.80 
+L 533.34 -183.74 
+L 535.84 -183.68 
+L 538.33 -183.62 
+L 540.82 -183.56 
+L 543.31 -183.50 
+L 543.31 -355.64 
+L 543.31 -355.64 
+L 540.82 -355.64 
+L 538.33 -355.64 
+L 535.84 -355.64 
+L 533.34 -355.64 
+L 530.85 -355.64 
+L 528.36 -355.64 
+L 525.87 -355.64 
+L 523.38 -355.64 
+L 520.88 -355.64 
+L 518.39 -355.64 
+L 515.90 -355.64 
+L 513.41 -355.64 
+L 510.91 -355.64 
+L 508.42 -355.64 
+L 505.93 -355.64 
+L 503.44 -355.64 
+L 500.94 -355.64 
+L 498.45 -355.64 
+L 495.96 -355.64 
+L 493.47 -355.64 
+L 490.97 -355.64 
+L 488.48 -355.64 
+L 485.99 -355.64 
+L 483.50 -355.64 
+L 481.00 -355.64 
+L 478.51 -355.64 
+L 476.02 -355.64 
+L 473.53 -355.64 
+L 471.03 -355.64 
+L 468.54 -355.64 
+L 466.05 -355.64 
+L 463.56 -355.64 
+L 461.06 -355.64 
+L 458.57 -355.64 
+L 456.08 -355.64 
+L 453.59 -355.64 
+L 451.09 -355.64 
+L 448.60 -355.64 
+L 446.11 -355.64 
+L 443.62 -355.64 
+L 441.12 -355.64 
+L 438.63 -355.64 
+L 436.14 -355.64 
+L 433.65 -355.64 
+L 431.15 -355.64 
+L 428.66 -355.64 
+L 426.17 -355.64 
+L 423.68 -355.64 
+L 421.18 -355.64 
+L 418.69 -355.64 
+L 416.20 -355.64 
+L 413.71 -355.64 
+L 411.21 -355.64 
+L 408.72 -355.64 
+L 406.23 -355.64 
+L 403.74 -355.64 
+L 401.24 -355.64 
+L 398.75 -355.64 
+L 396.26 -355.64 
+L 393.77 -355.64 
+L 391.27 -355.64 
+L 388.78 -355.64 
+L 386.29 -355.64 
+L 383.80 -355.64 
+L 381.30 -355.64 
+L 378.81 -355.64 
+L 376.32 -355.64 
+L 373.83 -355.64 
+L 371.33 -355.64 
+L 368.84 -355.64 
+L 366.35 -355.64 
+L 363.86 -355.64 
+L 361.37 -355.64 
+L 358.87 -355.64 
+L 356.38 -355.64 
+L 353.89 -355.64 
+L 351.40 -355.64 
+L 348.90 -355.64 
+L 346.41 -355.64 
+L 343.92 -355.64 
+L 341.43 -355.64 
+L 338.93 -355.64 
+L 336.44 -355.64 
+L 333.95 -355.64 
+L 331.46 -355.64 
+L 328.96 -355.64 
+L 326.47 -355.64 
+L 323.98 -355.64 
+L 321.49 -355.64 
+L 318.99 -355.64 
+L 316.50 -355.64 
+L 314.01 -355.64 
+L 311.52 -355.64 
+L 309.02 -355.64 
+L 306.53 -355.64 
+L 304.04 -355.64 
+L 301.55 -355.64 
+L 299.05 -355.64 
+L 296.56 -355.64 
+L 294.07 -355.64 
+L 291.58 -355.64 
+L 289.08 -355.64 
+L 286.59 -355.64 
+L 284.10 -355.64 
+L 281.61 -355.64 
+L 279.11 -355.64 
+L 276.62 -355.64 
+L 274.13 -355.64 
+L 271.64 -355.64 
+L 269.14 -355.64 
+L 266.65 -355.64 
+L 264.16 -355.64 
+L 261.67 -355.64 
+L 259.17 -355.64 
+L 256.68 -355.64 
+L 254.19 -355.64 
+L 251.70 -355.64 
+L 249.20 -355.64 
+L 246.71 -355.64 
+L 244.22 -355.64 
+L 241.73 -355.64 
+L 239.23 -355.64 
+L 236.74 -355.64 
+L 234.25 -355.64 
+L 231.76 -355.64 
+L 229.26 -355.64 
+L 226.77 -355.64 
+L 224.28 -355.64 
+L 221.79 -355.64 
+L 219.29 -355.64 
+L 216.80 -355.64 
+L 214.31 -355.64 
+L 211.82 -355.64 
+L 209.32 -355.64 
+L 206.83 -355.64 
+L 204.34 -355.64 
+L 201.85 -355.64 
+L 199.36 -355.64 
+L 196.86 -355.64 
+L 194.37 -355.64 
+L 191.88 -355.64 
+L 189.39 -355.64 
+L 186.89 -355.64 
+L 184.40 -355.64 
+L 181.91 -355.64 
+L 179.42 -355.64 
+L 176.92 -355.64 
+L 174.43 -355.64 
+L 171.94 -355.64 
+L 169.45 -355.64 
+L 166.95 -355.64 
+L 164.46 -355.64 
+L 161.97 -355.64 
+L 159.48 -355.64 
+L 156.98 -355.64 
+L 154.49 -355.64 
+L 152.00 -355.64 
+L 149.51 -355.64 
+L 147.01 -355.64 
+L 144.52 -355.64 
+L 142.03 -355.64 
+L 139.54 -355.64 
+L 137.04 -355.64 
+L 134.55 -355.64 
+L 132.06 -355.64 
+L 129.57 -355.64 
+L 127.07 -355.64 
+L 124.58 -355.64 
+L 122.09 -355.64 
+L 119.60 -355.64 
+L 117.10 -355.64 
+L 114.61 -355.64 
+L 112.12 -355.64 
+L 109.63 -355.64 
+L 107.13 -355.64 
+L 104.64 -355.64 
+L 102.15 -355.64 
+L 99.66 -355.64 
+L 97.16 -355.64 
+L 94.67 -355.64 
+L 92.18 -355.64 
+L 89.69 -355.64 
+L 87.19 -355.64 
+L 84.70 -355.64 
+L 82.21 -355.64 
+L 79.72 -355.64 
+L 77.22 -355.64 
+L 74.73 -355.64 
+L 72.24 -355.64 
+L 69.75 -355.64 
+L 67.25 -355.64 
+L 64.76 -355.64 
+L 62.27 -355.64 
+L 59.78 -355.64 
+L 57.28 -355.64 
+L 54.79 -355.64 
+L 52.30 -355.64 
+L 49.81 -355.64 
+L 47.31 -355.64 
+z
+"/>
+    </defs>
+    <g clip-path="url(#mde79af-p4a08fab4c3)">
+     <use xlink:href="#mde79af-m823f48191a" x="0" y="369.40" style="fill: var(--primary); fill-opacity: 0.3"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 47.31 70.68 
+L 543.31 316.74 
+L 543.31 316.74 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 47.31 173.69 
+L 543.31 185.90 
+L 543.31 185.90 
+" clip-path="url(#mde79af-p4a08fab4c3)" style="fill: none; stroke: var(--lake-700); stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 47.31 321.76 
+L 47.31 13.76 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 47.31 321.76 
+L 543.31 321.76 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: middle; fill: var(--primary)" x="364.75" y="44.56" transform="rotate(-0 364.75 44.56)">feasible region</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--terracotta-700)" x="55.25" y="298.66" transform="rotate(-0 55.25 298.66)">Vitamin C</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--lake-700)" x="55.25" y="267.86" transform="rotate(-0 55.25 267.86)">Calories</text>
+   </g>
+   <g>
+    <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="358.91" y="94.14" transform="rotate(-0 358.91 94.14)">some solution candidate</text>
+   </g>
+   <g>
+    <path d="M 265.80 209.07 
+Q 265.80 195.07 265.80 181.07 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <text style="font-size: 13px;  text-anchor: middle; fill: var(--text)" x="265.80" y="222.95" transform="rotate(-0 265.80 222.95)">a better solution?</text>
+   </g>
+   <g>
+    <defs>
+     <path id="mde79af-mf22123e657" d="M -3.75 7.5 
+L 0 3.75 
+L 3.75 7.5 
+L 7.5 3.75 
+L 3.75 0 
+L 7.5 -3.75 
+L 3.75 -7.5 
+L 0 -3.75 
+L -3.75 -7.5 
+L -7.5 -3.75 
+L -3.75 0 
+L -7.5 3.75 
+z
+" style="stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#mde79af-p4a08fab4c3)">
+     <use xlink:href="#mde79af-mf22123e657" x="344.91" y="90.76" style="fill: var(--text); stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="mde79af-mda8cc738a0" d="M -4.25 8.5 
+L 0 4.25 
+L 4.25 8.5 
+L 8.5 4.25 
+L 4.25 0 
+L 8.5 -4.25 
+L 4.25 -8.5 
+L 0 -4.25 
+L -4.25 -8.5 
+L -8.5 -4.25 
+L -4.25 0 
+L -8.5 4.25 
+z
+" style="stroke: var(--text); stroke-width: 1.5; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#mde79af-p4a08fab4c3)">
+     <use xlink:href="#mde79af-mda8cc738a0" x="265.80" y="179.07" style="fill: var(--accent); stroke: var(--text); stroke-width: 1.5; stroke-linejoin: miter"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="mde79af-p4a08fab4c3">
+   <rect x="47.31" y="13.76" width="496" height="308"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>Let’s plug it in, the point is around <span class="tf" data-t="&lt;em>A &lt;/em>= 37"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>37</mn></mrow><annotation encoding="application/x-tex">A = 37</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">37</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>S &lt;/em>= 2.2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>2.2</mn></mrow><annotation encoding="application/x-tex">S = 2.2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.2</span></span></span></span></span><!--/tf-->. The costs of this diet are <span class="tf" data-t="0.3*37 + 0.4*2.2 ≈ 12"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mo>⋅</mo><mn>37</mn><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mn>2.2</mn><mo>≈</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">0.3\cdot 37 + 0.4\cdot 2.2 \approx 12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">37</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12</span></span></span></span></span><!--/tf--> €, which is about 7 € cheaper than the first diet! And as a nice side effect, we only have to eat 3.7 kg of apples a day. May this be the best solution?</p>
 <p>Well, yes! There is some nice theory now that says the following:</p>
 <blockquote>The optimal solution is always in a corner of the feasible region.</blockquote>

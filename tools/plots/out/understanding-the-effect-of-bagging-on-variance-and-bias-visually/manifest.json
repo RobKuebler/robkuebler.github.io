@@ -1,0 +1,74 @@
+[
+ {
+  "slug": "understanding-the-effect-of-bagging-on-variance-and-bias-visually",
+  "src": "img/1-QW7EZqcTEPGdYsYj7333Ew.webp",
+  "svg": "tools/plots/out/understanding-the-effect-of-bagging-on-variance-and-bias-visually/1QW7EZqcTEPGdYsYj7333Ew.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "The hidden function 3 sin(x) + x on the interval 0 to 10: it rises to a first hump near x=2, dips near x=4.3, rises to a peak of 11 near x=8.2 and falls slightly towards x=10."
+ },
+ {
+  "slug": "understanding-the-effect-of-bagging-on-variance-and-bias-visually",
+  "src": "img/1-zuq7kfN9suGc_AOwVj2FNg.webp",
+  "svg": "tools/plots/out/understanding-the-effect-of-bagging-on-variance-and-bias-visually/1zuq7kfN9suGc_AOwVj2FNg.svg",
+  "origin": "approx",
+  "note": "random draws, seed fixed; the article's seed is unknown",
+  "alt": "Three panels, each with 10 training points scattered around the dashed true curve; the vertical dotted lines show the noise. The three samples differ visibly."
+ },
+ {
+  "slug": "understanding-the-effect-of-bagging-on-variance-and-bias-visually",
+  "src": "img/1-aPwClyMIAfKlA_f0hsbvMg.webp",
+  "svg": "tools/plots/out/understanding-the-effect-of-bagging-on-variance-and-bias-visually/1aPwClyMIAfKlA_f0hsbvMg.svg",
+  "origin": "approx",
+  "note": "random draw, seed fixed; the article's seed is unknown",
+  "alt": "One training set of 10 points. The decision tree is a staircase that passes exactly through every point; the linear regression is a straight rising line that ignores the wave of the true curve."
+ },
+ {
+  "slug": "understanding-the-effect-of-bagging-on-variance-and-bias-visually",
+  "src": "img/1-Papn_gn1RaqqiBlCQYt3AQ.webp",
+  "svg": "tools/plots/out/understanding-the-effect-of-bagging-on-variance-and-bias-visually/1Papn_gn1RaqqiBlCQYt3AQ.svg",
+  "origin": "code",
+  "note": "3000 refits as in the article; drawn as the 5-95 % band and the median instead of 3000 transparent lines to keep the SVG small",
+  "alt": "Two panels showing 3000 refits each on fresh training sets. Left: decision trees form a band that follows the dashed true curve (low bias) but is wide (high variance). Right: linear regression forms a narrower band that is a rising line and misses the wave (high bias, lower variance)."
+ },
+ {
+  "slug": "understanding-the-effect-of-bagging-on-variance-and-bias-visually",
+  "src": "img/1-oqTLuGoHdu6EysXEikue-g.webp",
+  "svg": "tools/plots/out/understanding-the-effect-of-bagging-on-variance-and-bias-visually/1oqTLuGoHdu6EysXEikueg.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "Two normal densities centred at 0: the standard normal with variance 1 is wide, the distribution of the average of 100 independent draws with variance 0.01 is ten times narrower and much taller."
+ },
+ {
+  "slug": "understanding-the-effect-of-bagging-on-variance-and-bias-visually",
+  "src": "img/1-iCVw4SwwmHk8E1UChtJBRw.webp",
+  "svg": "tools/plots/out/understanding-the-effect-of-bagging-on-variance-and-bias-visually/1iCVw4SwwmHk8E1UChtJBRw.svg",
+  "origin": "code",
+  "note": "400 refits (the article used 1000, 100 trees per forest) shown as 5-95 % bands and medians",
+  "alt": "Decision tree fits (wide lake-coloured band) and random forest fits (narrower green band) from 1000-style refits on 10 points each. Both bands are centred on the dashed true curve, but the random forest band is clearly thinner."
+ },
+ {
+  "slug": "understanding-the-effect-of-bagging-on-variance-and-bias-visually",
+  "src": "img/1-pjyD6jmAWRZInlI58xja_g.webp",
+  "svg": "tools/plots/out/understanding-the-effect-of-bagging-on-variance-and-bias-visually/1pjyD6jmAWRZInlI58xja_g.svg",
+  "origin": "approx",
+  "note": "random draw, seed fixed; the article's seed is unknown",
+  "alt": "50 random points in the square from 0 to 10 in both features, coloured by their value: high values (dark green) in the bottom right, low values (pale) in the top left."
+ },
+ {
+  "slug": "understanding-the-effect-of-bagging-on-variance-and-bias-visually",
+  "src": "img/1-sO5wuQn9pHZWE_EGJsDYmQ.webp",
+  "svg": "tools/plots/out/understanding-the-effect-of-bagging-on-variance-and-bias-visually/1sO5wuQn9pHZWE_EGJsDYmQ.svg",
+  "origin": "code",
+  "note": "real DecisionTreeRegressor fits; first panel = the dataset of the scatter plot; exact tree leaves drawn as rectangles (no bitmap); random draws, seed fixed",
+  "alt": "Nine decision tree predictions on the unit square, each trained on a different random sample of 50 points. All show high values (dark) bottom right and low values (pale) top left, but the blocky rectangle layouts differ strongly from tree to tree."
+ },
+ {
+  "slug": "understanding-the-effect-of-bagging-on-variance-and-bias-visually",
+  "src": "img/1-kXD-qM07FkYPCF6AkasZSg.webp",
+  "svg": "tools/plots/out/understanding-the-effect-of-bagging-on-variance-and-bias-visually/1kXDqM07FkYPCF6AkasZSg.svg",
+  "origin": "code",
+  "note": "real RandomForestRegressor fits (100 trees); first panel = the dataset of the scatter plot; contour fill of the forest prediction on a 100x100 grid; random draws, seed fixed",
+  "alt": "Nine random forest predictions on the unit square, each trained on a different random sample of 50 points. All show high values (dark) bottom right and low values (pale) top left, and the nine pictures look much more alike and smoother than the decision trees."
+ }
+]

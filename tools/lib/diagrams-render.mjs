@@ -278,6 +278,7 @@ function stageLayer(L, id) {
     t.rows.forEach((row, r) => row.forEach((c, i) => { g += text(cx(i), y0 + (r + 1.5) * rh, String(c), { cls: 'dg-tbl-t' }); }));
     return g + '</g>';
   }).join('');
+  s += (L.diamonds || []).map((d) => '<g class="dg-n k-' + (d.kind || 'soft') + '"><polygon points="' + [[d.x, d.y - d.h / 2], [d.x + d.w / 2, d.y], [d.x, d.y + d.h / 2], [d.x - d.w / 2, d.y]].map((q) => q.join(',')).join(' ') + '"/>' + (d.label != null ? text(d.x, d.y, d.label, { cls: d.tcls || 'dg-nl' }) : '') + '</g>').join(''); // decision diamonds (f1)
   s += (L.dots || []).map((p) => '<circle class="dg-pt k-' + (p.kind || 'solid') + '" cx="' + p.x + '" cy="' + p.y + '" r="' + (p.r || 7) + '"/>').join('');
   s += (L.notes || []).map((n) => text(n.x, n.y, n.text, { cls: n.cls || 'dg-free', anchor: n.anchor || 'middle' })).join('');
   return s;

@@ -67,20 +67,480 @@ y = [
     <span class="hljs-number">7.27228263</span>,  <span class="hljs-number">1.6267433</span> ,  <span class="hljs-number">6.43580518</span>, -<span class="hljs-number">0.50291509</span>,  <span class="hljs-number">0.65674682</span>
 ] <span class="hljs-comment"># outputs</span></code></pre></div>
 <p>We can’t see much by looking at the raw numbers, so let’s visualize it.</p>
-<figure><img src="img/1-U_fbAOQR7u0nz5Q8BM12cw.webp" alt="A small dataset consisting of 20 data points." width="1075" height="520" loading="lazy"><figcaption>A small dataset consisting of 20 data points.</figcaption></figure>
+<figure class="diagram" data-src="img/1-U_fbAOQR7u0nz5Q8BM12cw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 561.123984 348.88" width="561" role="img" aria-label="Scatter plot of the 20 data points: y rises roughly linearly with x, between x = -1.7 and 1.6.">
+ <g>
+  <g>
+   <path d="M 0 348.88 
+L 561.12 348.88 
+L 561.12 0 
+L 0 0 
+L 0 348.88 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 52.18 301.24 
+L 548.18 301.24 
+L 548.18 8.64 
+L 52.18 8.64 
+L 52.18 301.24 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="mf0b69f-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#mf0b69f-m6a9aebe293" x="52.18" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="52.18" y="318.99" transform="rotate(-0 52.18 318.99)">-3</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mf0b69f-m6a9aebe293" x="134.85" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="134.85" y="318.99" transform="rotate(-0 134.85 318.99)">-2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mf0b69f-m6a9aebe293" x="217.52" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="217.52" y="318.99" transform="rotate(-0 217.52 318.99)">-1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mf0b69f-m6a9aebe293" x="300.18" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="300.18" y="318.99" transform="rotate(-0 300.18 318.99)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mf0b69f-m6a9aebe293" x="382.85" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="382.85" y="318.99" transform="rotate(-0 382.85 318.99)">1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mf0b69f-m6a9aebe293" x="465.52" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="465.52" y="318.99" transform="rotate(-0 465.52 318.99)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mf0b69f-m6a9aebe293" x="548.18" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="548.18" y="318.99" transform="rotate(-0 548.18 318.99)">3</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="300.18" y="336.87" transform="rotate(-0 300.18 336.87)">x</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 52.18 262.22 
+L 548.18 262.22 
+" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="267.35" transform="rotate(-0 48.68 267.35)">-10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 213.46 
+L 548.18 213.46 
+" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="218.58" transform="rotate(-0 48.68 218.58)">-5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 164.69 
+L 548.18 164.69 
+" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="169.82" transform="rotate(-0 48.68 169.82)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 115.92 
+L 548.18 115.92 
+" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="121.05" transform="rotate(-0 48.68 121.05)">5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 67.16 
+L 548.18 67.16 
+" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="72.28" transform="rotate(-0 48.68 72.28)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 18.39 
+L 548.18 18.39 
+" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="23.52" transform="rotate(-0 48.68 23.52)">15</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="154.94" transform="rotate(-90 19.27 154.94)">y</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 52.18 301.24 
+L 52.18 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 52.18 301.24 
+L 548.18 301.24 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <defs>
+     <path id="mf0b69f-mce0cd8ff9c" d="M 0 2.91 
+C 0.77 2.91 1.51 2.60 2.06 2.06 
+C 2.60 1.51 2.91 0.77 2.91 0 
+C 2.91 -0.77 2.60 -1.51 2.06 -2.06 
+C 1.51 -2.60 0.77 -2.91 0 -2.91 
+C -0.77 -2.91 -1.51 -2.60 -2.06 -2.06 
+C -2.60 -1.51 -2.91 -0.77 -2.91 0 
+C -2.91 0.77 -2.60 1.51 -2.06 2.06 
+C -1.51 2.60 -0.77 2.91 0 2.91 
+z
+" style="stroke: var(--text)"/>
+    </defs>
+    <g clip-path="url(#mf0b69f-p08d6fd98ad)">
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="163.84" y="200.52" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="343.94" y="131.77" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="391.20" y="103.69" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="332.07" y="150.88" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="170.59" y="185.02" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="404.51" y="99.19" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="376.75" y="103.01" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="280.39" y="141.22" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="328.24" y="120.39" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="394.75" y="103.65" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="354.30" y="116.03" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="187.57" y="190.99" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="273.41" y="150.48" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="280.96" y="169.54" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="314.81" y="150.01" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="433.09" y="93.76" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="281.34" y="148.82" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="426.67" y="101.92" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="191.53" y="169.59" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#mf0b69f-mce0cd8ff9c" x="277.29" y="158.28" style="fill: var(--text); stroke: var(--text)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="mf0b69f-p08d6fd98ad">
+   <rect x="52.18" y="8.64" width="496" height="292.6"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--><figcaption>A small dataset consisting of 20 data points.</figcaption></figure>
 <p>Look about linear. Now, whatever linear regression tool we use (<a href="https://www.statsmodels.org/stable/index.html" rel="noopener">statsmodels</a>, <a href="https://scikit-learn.org/stable/" rel="noopener">scikit-learn</a>, R’s lm method, …), we will end up with:</p>
-<figure><img src="img/1-PF1BvVOAmMWGR9TDPcyQ2A.webp" alt="The result of applying a standard linear regression." width="1071" height="520" loading="lazy"><figcaption>The result of applying a standard linear regression.</figcaption></figure>
-<p>We see that the algorithm computes a slope of around 3.2, an intercept of around 2.19, and hence outputs the model <span class="tf" data-t="&lt;em>y&lt;/em> = 3.2&lt;em>x&lt;/em> + 2.19"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3.2</mn><mi>x</mi><mo>+</mo><mn>2.19</mn></mrow><annotation encoding="application/x-tex">y = 3.2x + 2.19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.2</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.19</span></span></span></span></span><!--/tf-->. So far, so good. If desired, we can even check the p-value for the slope and determine if this apparent positive connection between <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf--> is significant.</p>
-<p>If you are into this: The t-statistic is around 13.8, the p-value is around 0.0 and a 95% confidence interval is [2.7, 3.7]. In short, this means that <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf--> has a significant positive influence on <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->. Alright, enough of this. Let us get to one of the main drawbacks of linear regression.</p>
+<figure class="diagram" data-src="img/1-PF1BvVOAmMWGR9TDPcyQ2A.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 561.123984 348.88" width="561" role="img" aria-label="The 20 data points with the least-squares line y = 3.20 x + 2.19 running through them.">
+ <g>
+  <g>
+   <path d="M 0 348.88 
+L 561.12 348.88 
+L 561.12 0 
+L 0 0 
+L 0 348.88 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 52.18 301.24 
+L 548.18 301.24 
+L 548.18 8.64 
+L 52.18 8.64 
+L 52.18 301.24 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="maaaef7-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#maaaef7-m6a9aebe293" x="52.18" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="52.18" y="318.99" transform="rotate(-0 52.18 318.99)">-3</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#maaaef7-m6a9aebe293" x="134.85" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="134.85" y="318.99" transform="rotate(-0 134.85 318.99)">-2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#maaaef7-m6a9aebe293" x="217.52" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="217.52" y="318.99" transform="rotate(-0 217.52 318.99)">-1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#maaaef7-m6a9aebe293" x="300.18" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="300.18" y="318.99" transform="rotate(-0 300.18 318.99)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#maaaef7-m6a9aebe293" x="382.85" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="382.85" y="318.99" transform="rotate(-0 382.85 318.99)">1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#maaaef7-m6a9aebe293" x="465.52" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="465.52" y="318.99" transform="rotate(-0 465.52 318.99)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#maaaef7-m6a9aebe293" x="548.18" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="548.18" y="318.99" transform="rotate(-0 548.18 318.99)">3</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="300.18" y="336.87" transform="rotate(-0 300.18 336.87)">x</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 52.18 262.22 
+L 548.18 262.22 
+" clip-path="url(#maaaef7-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="267.35" transform="rotate(-0 48.68 267.35)">-10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 213.46 
+L 548.18 213.46 
+" clip-path="url(#maaaef7-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="218.58" transform="rotate(-0 48.68 218.58)">-5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 164.69 
+L 548.18 164.69 
+" clip-path="url(#maaaef7-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="169.82" transform="rotate(-0 48.68 169.82)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 115.92 
+L 548.18 115.92 
+" clip-path="url(#maaaef7-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="121.05" transform="rotate(-0 48.68 121.05)">5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 67.16 
+L 548.18 67.16 
+" clip-path="url(#maaaef7-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="72.28" transform="rotate(-0 48.68 72.28)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 18.39 
+L 548.18 18.39 
+" clip-path="url(#maaaef7-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="23.52" transform="rotate(-0 48.68 23.52)">15</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="154.94" transform="rotate(-90 19.27 154.94)">y</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 52.18 237.02 
+L 548.18 49.55 
+" clip-path="url(#maaaef7-p08d6fd98ad)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 52.18 301.24 
+L 52.18 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 52.18 301.24 
+L 548.18 301.24 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--primary)" x="60.45" y="42.77" transform="rotate(-0 60.45 42.77)">y = 3.20 x + 2.19</text>
+   </g>
+   <g>
+    <defs>
+     <path id="maaaef7-mce0cd8ff9c" d="M 0 2.91 
+C 0.77 2.91 1.51 2.60 2.06 2.06 
+C 2.60 1.51 2.91 0.77 2.91 0 
+C 2.91 -0.77 2.60 -1.51 2.06 -2.06 
+C 1.51 -2.60 0.77 -2.91 0 -2.91 
+C -0.77 -2.91 -1.51 -2.60 -2.06 -2.06 
+C -2.60 -1.51 -2.91 -0.77 -2.91 0 
+C -2.91 0.77 -2.60 1.51 -2.06 2.06 
+C -1.51 2.60 -0.77 2.91 0 2.91 
+z
+" style="stroke: var(--text)"/>
+    </defs>
+    <g clip-path="url(#maaaef7-p08d6fd98ad)">
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="163.84" y="200.52" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="343.94" y="131.77" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="391.20" y="103.69" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="332.07" y="150.88" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="170.59" y="185.02" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="404.51" y="99.19" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="376.75" y="103.01" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="280.39" y="141.22" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="328.24" y="120.39" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="394.75" y="103.65" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="354.30" y="116.03" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="187.57" y="190.99" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="273.41" y="150.48" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="280.96" y="169.54" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="314.81" y="150.01" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="433.09" y="93.76" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="281.34" y="148.82" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="426.67" y="101.92" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="191.53" y="169.59" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#maaaef7-mce0cd8ff9c" x="277.29" y="158.28" style="fill: var(--text); stroke: var(--text)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="maaaef7-p08d6fd98ad">
+   <rect x="52.18" y="8.64" width="496" height="292.6"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--><figcaption>The result of applying a standard linear regression.</figcaption></figure>
+<p>We see that the algorithm computes a slope of around 3.2, an intercept of around 2.19, and hence outputs the model <span class="tf" data-t="&lt;em>y&lt;/em> = 3.2&lt;em>x&lt;/em> + 2.19"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3.2</mn><mi>x</mi><mo>+</mo><mn>2.19</mn></mrow><annotation encoding="application/x-tex">y = 3.2x + 2.19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.2</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.19</span></span></span></span></span><!--/tf-->. So far, so good. If desired, we can even check the p-value for the slope and determine if this apparent positive connection between <em>x</em> and <em>y</em> is significant.</p>
+<p>If you are into this: The t-statistic is around 13.8, the p-value is around 0.0 and a 95% confidence interval is [2.7, 3.7]. In short, this means that <em>x</em> has a significant positive influence on <em>y</em>. Alright, enough of this. Let us get to one of the main drawbacks of linear regression.</p>
 <h3>Problem: Single Prediction Output</h3>
-<p>The standard linear regression model outputs a single <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf--> value for each input <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->. Do you want to know the prediction for <span class="tf" data-t="&lt;em>x &lt;/em>= 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf-->? Well, it is <span class="tf" data-t="&lt;em>y&lt;/em> = 2.19"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2.19</mn></mrow><annotation encoding="application/x-tex">y = 2.19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.19</span></span></span></span></span><!--/tf-->, take it or leave it.</p>
+<p>The standard linear regression model outputs a single <em>y</em> value for each input <em>x</em>. Do you want to know the prediction for <span class="tf" data-t="&lt;em>x &lt;/em>= 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf-->? Well, it is <span class="tf" data-t="&lt;em>y&lt;/em> = 2.19"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2.19</mn></mrow><annotation encoding="application/x-tex">y = 2.19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.19</span></span></span></span></span><!--/tf-->, take it or leave it.</p>
 <p>To understand why this is dangerous, ask yourself the following question:</p>
 <blockquote>You have to use a standard linear regression model that was trained on <strong>only 5</strong> data points, and has a decent <span class="tf" data-t="&lt;em>r&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> score. Are you really feeling safe about the predictions made by the model for a new data point?</blockquote>
 <p>Sure, the model outputs a number like 2.19, but could it be possible that the prediction is 1.1? Or even -17.3? Or is the model certain that it is really closely around 2.19?</p>
 <p>I will not lie to you: there are ways to address this issue not only for linear regression but for <strong>any regression</strong> algorithm via <a href="https://en.wikipedia.org/wiki/Bootstrapping_%28statistics%29" rel="noopener">bootstrapping</a>. In short:</p>
 <blockquote>Subsample your data, fit a model on this subsample and use it to make a prediction. Repeat this 1000 times and you obtain 1000 different predictions.</blockquote>
 <p><em>Of course, 1000 should just represent a large number.</em></p>
-<p>You can compute the mean <span class="tf" data-t="&lt;em>μ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span></span></span></span></span><!--/tf-->, the standard deviation <span class="tf" data-t="&lt;em>σ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf-->, quantiles, or anything you want of these 1000 samples. If you still want to output a single number, just take the mean. However, now you also have the choice of outputting intervals, such as <span class="tf" data-t="[&lt;em>μ-3σ, μ+3σ&lt;/em>]"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>μ</mi><mo>−</mo><mn>3</mn><mi>σ</mi><mo separator="true">,</mo><mi>μ</mi><mo>+</mo><mn>3</mn><mi>σ</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\mu -3\sigma, \mu +3\sigma ]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mclose">]</span></span></span></span></span><!--/tf-->.</p>
+<p>You can compute the mean <em>μ</em>, the standard deviation <em>σ</em>, quantiles, or anything you want of these 1000 samples. If you still want to output a single number, just take the mean. However, now you also have the choice of outputting intervals, such as [<em>μ-3σ, μ+3σ</em>].</p>
 <p>This approach works well, but it’s extremely computationally expensive since we have to fit a model 1000 times. Let us, therefore, take another road and upgrade the standard linear regression approach instead.</p>
 <h2>Bayesian Linear Regression</h2>
 <p>First, we have to explore the theory of Bayesian linear regression to then be able to understand the code in PyMC.</p>
@@ -89,14 +549,357 @@ y = [
 <figure class="formula" data-src="img/1-bjtvdqr8jhpCQafjjxuutA.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>ε</mi><mtext> with </mtext><mi>ε</mi><mo>∼</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = ax + b + \varepsilon \text{ with } \varepsilon \sim \mathcal{N}(0, \sigma^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">ε</span><span class="mord text"><span class="mord"> with </span></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.1474em;">N</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></figure>
 <p>or equivalently</p>
 <figure class="formula" data-src="img/1-M1w4AVbTQXheHbXCuNXSew.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>∼</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo separator="true">,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y \sim \mathcal{N}(ax + b, \sigma^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.1474em;">N</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></figure>
-<p>This means that <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf--> is normally distributed with mean <em>ax+b </em>(the quantity we always predict) and some standard deviation <span class="tf" data-t="&lt;em>σ.&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf-->.</p>
-<p>In Bayesian statistics, we don’t treat <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>b&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf--> as fixed variables, but also as coming from distributions. This is usually the hardest part: How could they be distributed? Let’s just say</p>
+<p>This means that <em>y</em> is normally distributed with mean <em>ax+b </em>(the quantity we always predict) and some standard deviation <em>σ.</em>.</p>
+<p>In Bayesian statistics, we don’t treat <em>a</em> and <em>b</em> as fixed variables, but also as coming from distributions. This is usually the hardest part: How could they be distributed? Let’s just say</p>
 <figure class="formula" data-src="img/1-_8iTT6veG6l4P-EYJOlKYg.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo>∼</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>16</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a, b \sim \mathcal{N}(0, 16)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.1474em;">N</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">16</span><span class="mclose">)</span></span></span></span></span></figure>
-<p>This tells the model that without any data, we expect the slope and intercept of the line to be around zero with a standard deviation of four, i.e. we expect <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>b&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf--> to be around -12 and 12. The prior is something we have to play around with if <em>things don’t work out</em>. This means that PyMC does not give a proper result, or the prediction performance of the model is bad.</p>
-<p>But we missed a parameter: what about <span class="tf" data-t="&lt;em>σ? &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf-->?We <em>could</em> give it the same normal distributions as <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>b. &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf-->.What we do instead is model<em> <span class="tf" data-t="σ²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma ^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> </em>directly because we never need <span class="tf" data-t="&lt;em>σ &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf--> directly, but only <span class="tf" data-t="&lt;em>σ&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma ^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> for the variance of <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->. Since <span class="tf" data-t="&lt;em>σ&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma ^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> is a positive number, we choose a prior distribution that yields exclusively positive values as well, such as the <a href="https://en.wikipedia.org/wiki/Exponential_distribution" rel="noopener">Exponential distribution,</a> the <a href="https://en.wikipedia.org/wiki/Gamma_distribution" rel="noopener">Gamma distribution,</a> or the <a href="https://en.wikipedia.org/wiki/Half-normal_distribution" rel="noopener">Half-normal distribution</a>. Let us go for the exponential distribution.</p>
+<p>This tells the model that without any data, we expect the slope and intercept of the line to be around zero with a standard deviation of four, i.e. we expect <em>a</em> and <em>b</em> to be around -12 and 12. The prior is something we have to play around with if <em>things don’t work out</em>. This means that PyMC does not give a proper result, or the prediction performance of the model is bad.</p>
+<p>But we missed a parameter: what about <em>σ? </em>?We <em>could</em> give it the same normal distributions as <em>a</em> and <em>b. </em>.What we do instead is model<em> σ² </em>directly because we never need <em>σ </em> directly, but only <em>σ</em>² for the variance of <em>y</em>. Since <em>σ</em>² is a positive number, we choose a prior distribution that yields exclusively positive values as well, such as the <a href="https://en.wikipedia.org/wiki/Exponential_distribution" rel="noopener">Exponential distribution,</a> the <a href="https://en.wikipedia.org/wiki/Gamma_distribution" rel="noopener">Gamma distribution,</a> or the <a href="https://en.wikipedia.org/wiki/Half-normal_distribution" rel="noopener">Half-normal distribution</a>. Let us go for the exponential distribution.</p>
 <figure class="formula" data-src="img/1-ty5BBWVU-dQQZU5Q3eYcCA.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>∼</mo><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi></mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2 \sim \mathrm{Exp}(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Exp</span></span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span></figure>
 <p>Examples of exponential distributions are the following:</p>
-<figure><img src="img/1-8oi6NzAtUIm9NYyTSZdRYw.webp" alt="Exponential densities f(x) = lambda e^(-lambda x) for lambda 1, 2, and 8; larger lambda starts higher and decays faster." width="1051" height="541" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-8oi6NzAtUIm9NYyTSZdRYw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 554.105078 348.88" width="554" role="img" aria-label="Exponential densities f(x) = lambda e^(-lambda x) for lambda 1, 2, and 8; larger lambda starts higher and decays faster.">
+ <g>
+  <g>
+   <path d="M 0 348.88 
+L 554.10 348.88 
+L 554.10 0 
+L 0 0 
+L 0 348.88 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 38.73 301.24 
+L 534.73 301.24 
+L 534.73 8.64 
+L 38.73 8.64 
+L 38.73 301.24 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m6276e2-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m6276e2-m6a9aebe293" x="38.73" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="38.73" y="318.99" transform="rotate(-0 38.73 318.99)">0.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m6276e2-m6a9aebe293" x="137.93" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="137.93" y="318.99" transform="rotate(-0 137.93 318.99)">0.2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m6276e2-m6a9aebe293" x="237.13" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="237.13" y="318.99" transform="rotate(-0 237.13 318.99)">0.4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m6276e2-m6a9aebe293" x="336.33" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="336.33" y="318.99" transform="rotate(-0 336.33 318.99)">0.6</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m6276e2-m6a9aebe293" x="435.53" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="435.53" y="318.99" transform="rotate(-0 435.53 318.99)">0.8</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m6276e2-m6a9aebe293" x="534.73" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="534.73" y="318.99" transform="rotate(-0 534.73 318.99)">1.0</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="286.73" y="336.87" transform="rotate(-0 286.73 336.87)">x</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 38.73 288.02 
+L 534.73 288.02 
+" clip-path="url(#m6276e2-pbb874619f4)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="35.23" y="293.15" transform="rotate(-0 35.23 293.15)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 38.73 254.76 
+L 534.73 254.76 
+" clip-path="url(#m6276e2-pbb874619f4)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="35.23" y="259.89" transform="rotate(-0 35.23 259.89)">1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 38.73 221.50 
+L 534.73 221.50 
+" clip-path="url(#m6276e2-pbb874619f4)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="35.23" y="226.63" transform="rotate(-0 35.23 226.63)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 38.73 188.24 
+L 534.73 188.24 
+" clip-path="url(#m6276e2-pbb874619f4)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="35.23" y="193.37" transform="rotate(-0 35.23 193.37)">3</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 38.73 154.98 
+L 534.73 154.98 
+" clip-path="url(#m6276e2-pbb874619f4)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="35.23" y="160.11" transform="rotate(-0 35.23 160.11)">4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 38.73 121.72 
+L 534.73 121.72 
+" clip-path="url(#m6276e2-pbb874619f4)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="35.23" y="126.85" transform="rotate(-0 35.23 126.85)">5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 38.73 88.46 
+L 534.73 88.46 
+" clip-path="url(#m6276e2-pbb874619f4)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="35.23" y="93.59" transform="rotate(-0 35.23 93.59)">6</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 38.73 55.20 
+L 534.73 55.20 
+" clip-path="url(#m6276e2-pbb874619f4)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="35.23" y="60.32" transform="rotate(-0 35.23 60.32)">7</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 38.73 21.94 
+L 534.73 21.94 
+" clip-path="url(#m6276e2-pbb874619f4)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="35.23" y="27.06" transform="rotate(-0 35.23 27.06)">8</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="154.94" transform="rotate(-90 19.27 154.94)">density</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 38.73 254.76 
+L 81.10 257.49 
+L 123.47 259.99 
+L 168.33 262.41 
+L 215.69 264.74 
+L 265.54 266.97 
+L 317.88 269.08 
+L 372.72 271.06 
+L 430.04 272.91 
+L 492.35 274.70 
+L 534.73 275.79 
+L 534.73 275.79 
+" clip-path="url(#m6276e2-pbb874619f4)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g/>
+   <g>
+    <path d="M 38.73 221.50 
+L 53.68 225.39 
+L 68.64 229.06 
+L 83.59 232.51 
+L 98.54 235.76 
+L 115.99 239.31 
+L 133.44 242.62 
+L 150.89 245.70 
+L 168.33 248.58 
+L 188.27 251.63 
+L 208.21 254.44 
+L 228.15 257.03 
+L 250.58 259.71 
+L 273.02 262.16 
+L 295.45 264.40 
+L 320.37 266.66 
+L 345.30 268.70 
+L 372.72 270.72 
+L 402.62 272.69 
+L 432.53 274.43 
+L 464.94 276.10 
+L 499.83 277.66 
+L 534.73 279.02 
+L 534.73 279.02 
+" clip-path="url(#m6276e2-pbb874619f4)" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g/>
+   <g>
+    <path d="M 38.73 21.94 
+L 43.71 42.49 
+L 48.70 61.46 
+L 53.68 78.96 
+L 58.67 95.11 
+L 63.65 110.02 
+L 68.64 123.77 
+L 73.62 136.46 
+L 78.60 148.17 
+L 83.59 158.97 
+L 88.57 168.94 
+L 93.56 178.14 
+L 98.54 186.63 
+L 103.53 194.46 
+L 108.51 201.69 
+L 113.50 208.36 
+L 118.48 214.52 
+L 123.47 220.19 
+L 128.45 225.43 
+L 133.44 230.27 
+L 138.42 234.73 
+L 143.41 238.85 
+L 148.39 242.65 
+L 153.38 246.15 
+L 158.36 249.39 
+L 163.35 252.37 
+L 168.33 255.13 
+L 173.32 257.67 
+L 178.30 260.01 
+L 183.29 262.18 
+L 190.77 265.11 
+L 198.24 267.72 
+L 205.72 270.02 
+L 213.20 272.07 
+L 220.68 273.88 
+L 228.15 275.49 
+L 235.63 276.91 
+L 245.60 278.56 
+L 255.57 279.97 
+L 265.54 281.17 
+L 278.00 282.41 
+L 290.46 283.44 
+L 305.42 284.42 
+L 322.87 285.30 
+L 342.81 286.05 
+L 365.24 286.65 
+L 392.66 287.14 
+L 427.55 287.52 
+L 474.91 287.79 
+L 534.73 287.94 
+L 534.73 287.94 
+" clip-path="url(#m6276e2-pbb874619f4)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g/>
+   <g>
+    <path d="M 38.73 301.24 
+L 38.73 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 38.73 301.24 
+L 534.73 301.24 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 17px;  text-anchor: start; fill: var(--text)" x="261.93" y="135.02" transform="rotate(-0 261.93 135.02)">f(x) = λ e<tspan baseline-shift="super" style="font-size:70%">−λx</tspan></text>
+   </g>
+   <g>
+    <g>
+     <path d="M 451.50 25.66 
+L 464.50 25.66 
+L 477.50 25.66 
+" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="487.90" y="30.21" transform="rotate(-0 487.90 30.21)">λ = 1</text>
+    </g>
+    <g>
+     <path d="M 451.50 45.16 
+L 464.50 45.16 
+L 477.50 45.16 
+" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="487.90" y="49.71" transform="rotate(-0 487.90 49.71)">λ = 2</text>
+    </g>
+    <g>
+     <path d="M 451.50 64.67 
+L 464.50 64.67 
+L 477.50 64.67 
+" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="487.90" y="69.22" transform="rotate(-0 487.90 69.22)">λ = 8</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m6276e2-pbb874619f4">
+   <rect x="38.73" y="8.64" width="496" height="292.6"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>Note that the density of the exponential distribution is always decreasing. Using this distribution as a prior tells the model that we expect a small, but also positive value for <span class="tf" data-t="&lt;em>σ&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma ^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf-->. That’s all we need! let’s switch from math to PyMC.</p>
 <h3>Implementation in PyMC</h3>
 <p>We can program the model described before the following way and plot the posterior distributions.</p>
@@ -116,11 +919,2276 @@ y = [
     trace = pm.sample()
     
 az.plot_posterior(trace)</code></pre></div>
-<figure><img src="img/1-YXWSIPxUvoFJJi-mmYgSGQ.webp" alt="Posterior densities of slope (mean 3.2), intercept (mean 2.2), and error (mean 1.1) with 94% HDIs for the Bayesian linear regression." width="1498" height="339" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-YXWSIPxUvoFJJi-mmYgSGQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 232.397734" width="513" role="img" aria-label="Posterior densities of slope (mean 3.2), intercept (mean 2.2), and error (mean 1.1) with 94% HDIs for the Bayesian linear regression.">
+ <g>
+  <g>
+   <path d="M 0 232.39 
+L 513.28 232.39 
+L 513.28 0 
+L 0 0 
+L 0 232.39 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 8.64 202.75 
+L 154.52 202.75 
+L 154.52 25.65 
+L 8.64 25.65 
+L 8.64 202.75 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m12af32-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m12af32-m6a9aebe293" x="44.84" y="202.75" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="44.84" y="220.51" transform="rotate(-0 44.84 220.51)">2.8</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m12af32-m6a9aebe293" x="82.26" y="202.75" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="82.26" y="220.51" transform="rotate(-0 82.26 220.51)">3.2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m12af32-m6a9aebe293" x="119.68" y="202.75" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="119.68" y="220.51" transform="rotate(-0 119.68 220.51)">3.6</text>
+     </g>
+    </g>
+   </g>
+   <g/>
+   <g>
+    <defs>
+     <path id="m12af32-m5d897ec5f0" d="M 15.27 -29.64 
+L 15.27 -32.54 
+L 15.71 -32.61 
+L 16.15 -32.68 
+L 16.60 -32.75 
+L 17.04 -32.82 
+L 17.48 -32.91 
+L 17.93 -33.00 
+L 18.37 -33.10 
+L 18.81 -33.21 
+L 19.26 -33.33 
+L 19.70 -33.47 
+L 20.15 -33.62 
+L 20.59 -33.79 
+L 21.03 -33.98 
+L 21.48 -34.17 
+L 21.92 -34.38 
+L 22.36 -34.60 
+L 22.81 -34.84 
+L 23.25 -35.08 
+L 23.69 -35.33 
+L 24.14 -35.58 
+L 24.58 -35.84 
+L 25.02 -36.11 
+L 25.47 -36.38 
+L 25.91 -36.66 
+L 26.35 -36.94 
+L 26.80 -37.23 
+L 27.24 -37.53 
+L 27.69 -37.84 
+L 28.13 -38.16 
+L 28.57 -38.50 
+L 29.02 -38.84 
+L 29.46 -39.21 
+L 29.90 -39.59 
+L 30.35 -39.99 
+L 30.79 -40.40 
+L 31.23 -40.83 
+L 31.68 -41.27 
+L 32.12 -41.73 
+L 32.56 -42.21 
+L 33.01 -42.70 
+L 33.45 -43.21 
+L 33.89 -43.75 
+L 34.34 -44.30 
+L 34.78 -44.87 
+L 35.23 -45.47 
+L 35.67 -46.09 
+L 36.11 -46.75 
+L 36.56 -47.43 
+L 37.00 -48.14 
+L 37.44 -48.89 
+L 37.89 -49.67 
+L 38.33 -50.49 
+L 38.77 -51.34 
+L 39.22 -52.23 
+L 39.66 -53.16 
+L 40.10 -54.13 
+L 40.55 -55.12 
+L 40.99 -56.15 
+L 41.44 -57.20 
+L 41.88 -58.28 
+L 42.32 -59.37 
+L 42.77 -60.48 
+L 43.21 -61.59 
+L 43.65 -62.72 
+L 44.10 -63.84 
+L 44.54 -64.97 
+L 44.98 -66.09 
+L 45.43 -67.21 
+L 45.87 -68.33 
+L 46.31 -69.44 
+L 46.76 -70.56 
+L 47.20 -71.69 
+L 47.64 -72.82 
+L 48.09 -73.97 
+L 48.53 -75.12 
+L 48.98 -76.30 
+L 49.42 -77.50 
+L 49.86 -78.72 
+L 50.31 -79.97 
+L 50.75 -81.25 
+L 51.19 -82.56 
+L 51.64 -83.90 
+L 52.08 -85.27 
+L 52.52 -86.68 
+L 52.97 -88.12 
+L 53.41 -89.59 
+L 53.85 -91.10 
+L 54.30 -92.62 
+L 54.74 -94.17 
+L 55.19 -95.74 
+L 55.63 -97.33 
+L 56.07 -98.92 
+L 56.52 -100.52 
+L 56.96 -102.13 
+L 57.40 -103.74 
+L 57.85 -105.36 
+L 58.29 -106.98 
+L 58.73 -108.62 
+L 59.18 -110.26 
+L 59.62 -111.93 
+L 60.06 -113.61 
+L 60.51 -115.31 
+L 60.95 -117.03 
+L 61.39 -118.78 
+L 61.84 -120.54 
+L 62.28 -122.32 
+L 62.73 -124.11 
+L 63.17 -125.91 
+L 63.61 -127.71 
+L 64.06 -129.50 
+L 64.50 -131.28 
+L 64.94 -133.04 
+L 65.39 -134.78 
+L 65.83 -136.49 
+L 66.27 -138.17 
+L 66.72 -139.81 
+L 67.16 -141.41 
+L 67.60 -142.96 
+L 68.05 -144.47 
+L 68.49 -145.92 
+L 68.94 -147.32 
+L 69.38 -148.67 
+L 69.82 -149.97 
+L 70.27 -151.23 
+L 70.71 -152.43 
+L 71.15 -153.61 
+L 71.60 -154.75 
+L 72.04 -155.87 
+L 72.48 -156.97 
+L 72.93 -158.07 
+L 73.37 -159.18 
+L 73.81 -160.29 
+L 74.26 -161.43 
+L 74.70 -162.57 
+L 75.14 -163.74 
+L 75.59 -164.92 
+L 76.03 -166.11 
+L 76.48 -167.30 
+L 76.92 -168.47 
+L 77.36 -169.62 
+L 77.81 -170.73 
+L 78.25 -171.78 
+L 78.69 -172.77 
+L 79.14 -173.67 
+L 79.58 -174.49 
+L 80.02 -175.20 
+L 80.47 -175.81 
+L 80.91 -176.31 
+L 81.35 -176.70 
+L 81.80 -176.98 
+L 82.24 -177.15 
+L 82.69 -177.22 
+L 83.13 -177.19 
+L 83.57 -177.06 
+L 84.02 -176.84 
+L 84.46 -176.54 
+L 84.90 -176.15 
+L 85.35 -175.69 
+L 85.79 -175.14 
+L 86.23 -174.53 
+L 86.68 -173.84 
+L 87.12 -173.08 
+L 87.56 -172.25 
+L 88.01 -171.36 
+L 88.45 -170.40 
+L 88.89 -169.39 
+L 89.34 -168.33 
+L 89.78 -167.22 
+L 90.23 -166.08 
+L 90.67 -164.90 
+L 91.11 -163.70 
+L 91.56 -162.47 
+L 92.00 -161.23 
+L 92.44 -159.98 
+L 92.89 -158.72 
+L 93.33 -157.45 
+L 93.77 -156.17 
+L 94.22 -154.88 
+L 94.66 -153.57 
+L 95.10 -152.24 
+L 95.55 -150.88 
+L 95.99 -149.49 
+L 96.43 -148.07 
+L 96.88 -146.60 
+L 97.32 -145.09 
+L 97.77 -143.53 
+L 98.21 -141.92 
+L 98.65 -140.25 
+L 99.10 -138.54 
+L 99.54 -136.78 
+L 99.98 -134.97 
+L 100.43 -133.11 
+L 100.87 -131.22 
+L 101.31 -129.29 
+L 101.76 -127.32 
+L 102.20 -125.34 
+L 102.64 -123.34 
+L 103.09 -121.34 
+L 103.53 -119.34 
+L 103.98 -117.35 
+L 104.42 -115.38 
+L 104.86 -113.44 
+L 105.31 -111.54 
+L 105.75 -109.68 
+L 106.19 -107.87 
+L 106.64 -106.11 
+L 107.08 -104.41 
+L 107.52 -102.76 
+L 107.97 -101.16 
+L 108.41 -99.61 
+L 108.85 -98.11 
+L 109.30 -96.65 
+L 109.74 -95.22 
+L 110.18 -93.81 
+L 110.63 -92.44 
+L 111.07 -91.07 
+L 111.52 -89.73 
+L 111.96 -88.40 
+L 112.40 -87.09 
+L 112.85 -85.79 
+L 113.29 -84.51 
+L 113.73 -83.25 
+L 114.18 -82.02 
+L 114.62 -80.81 
+L 115.06 -79.64 
+L 115.51 -78.49 
+L 115.95 -77.38 
+L 116.39 -76.29 
+L 116.84 -75.22 
+L 117.28 -74.17 
+L 117.73 -73.12 
+L 118.17 -72.08 
+L 118.61 -71.04 
+L 119.06 -69.97 
+L 119.50 -68.90 
+L 119.94 -67.79 
+L 120.39 -66.67 
+L 120.83 -65.52 
+L 121.27 -64.36 
+L 121.72 -63.18 
+L 122.16 -62.00 
+L 122.60 -60.83 
+L 123.05 -59.67 
+L 123.49 -58.53 
+L 123.93 -57.42 
+L 124.38 -56.36 
+L 124.82 -55.33 
+L 125.27 -54.36 
+L 125.71 -53.44 
+L 126.15 -52.56 
+L 126.60 -51.73 
+L 127.04 -50.95 
+L 127.48 -50.20 
+L 127.93 -49.48 
+L 128.37 -48.79 
+L 128.81 -48.13 
+L 129.26 -47.48 
+L 129.70 -46.84 
+L 130.14 -46.21 
+L 130.59 -45.59 
+L 131.03 -44.97 
+L 131.48 -44.37 
+L 131.92 -43.77 
+L 132.36 -43.18 
+L 132.81 -42.60 
+L 133.25 -42.04 
+L 133.69 -41.49 
+L 134.14 -40.96 
+L 134.58 -40.46 
+L 135.02 -39.98 
+L 135.47 -39.53 
+L 135.91 -39.10 
+L 136.35 -38.70 
+L 136.80 -38.32 
+L 137.24 -37.97 
+L 137.68 -37.64 
+L 138.13 -37.34 
+L 138.57 -37.06 
+L 139.02 -36.80 
+L 139.46 -36.55 
+L 139.90 -36.32 
+L 140.35 -36.10 
+L 140.79 -35.89 
+L 141.23 -35.70 
+L 141.68 -35.50 
+L 142.12 -35.32 
+L 142.56 -35.14 
+L 143.01 -34.96 
+L 143.45 -34.78 
+L 143.89 -34.60 
+L 144.34 -34.43 
+L 144.78 -34.25 
+L 145.23 -34.07 
+L 145.67 -33.89 
+L 146.11 -33.70 
+L 146.56 -33.51 
+L 147.00 -33.32 
+L 147.44 -33.13 
+L 147.89 -32.94 
+L 147.89 -29.64 
+L 147.89 -29.64 
+L 147.44 -29.64 
+L 147.00 -29.64 
+L 146.56 -29.64 
+L 146.11 -29.64 
+L 145.67 -29.64 
+L 145.23 -29.64 
+L 144.78 -29.64 
+L 144.34 -29.64 
+L 143.89 -29.64 
+L 143.45 -29.64 
+L 143.01 -29.64 
+L 142.56 -29.64 
+L 142.12 -29.64 
+L 141.68 -29.64 
+L 141.23 -29.64 
+L 140.79 -29.64 
+L 140.35 -29.64 
+L 139.90 -29.64 
+L 139.46 -29.64 
+L 139.02 -29.64 
+L 138.57 -29.64 
+L 138.13 -29.64 
+L 137.68 -29.64 
+L 137.24 -29.64 
+L 136.80 -29.64 
+L 136.35 -29.64 
+L 135.91 -29.64 
+L 135.47 -29.64 
+L 135.02 -29.64 
+L 134.58 -29.64 
+L 134.14 -29.64 
+L 133.69 -29.64 
+L 133.25 -29.64 
+L 132.81 -29.64 
+L 132.36 -29.64 
+L 131.92 -29.64 
+L 131.48 -29.64 
+L 131.03 -29.64 
+L 130.59 -29.64 
+L 130.14 -29.64 
+L 129.70 -29.64 
+L 129.26 -29.64 
+L 128.81 -29.64 
+L 128.37 -29.64 
+L 127.93 -29.64 
+L 127.48 -29.64 
+L 127.04 -29.64 
+L 126.60 -29.64 
+L 126.15 -29.64 
+L 125.71 -29.64 
+L 125.27 -29.64 
+L 124.82 -29.64 
+L 124.38 -29.64 
+L 123.93 -29.64 
+L 123.49 -29.64 
+L 123.05 -29.64 
+L 122.60 -29.64 
+L 122.16 -29.64 
+L 121.72 -29.64 
+L 121.27 -29.64 
+L 120.83 -29.64 
+L 120.39 -29.64 
+L 119.94 -29.64 
+L 119.50 -29.64 
+L 119.06 -29.64 
+L 118.61 -29.64 
+L 118.17 -29.64 
+L 117.73 -29.64 
+L 117.28 -29.64 
+L 116.84 -29.64 
+L 116.39 -29.64 
+L 115.95 -29.64 
+L 115.51 -29.64 
+L 115.06 -29.64 
+L 114.62 -29.64 
+L 114.18 -29.64 
+L 113.73 -29.64 
+L 113.29 -29.64 
+L 112.85 -29.64 
+L 112.40 -29.64 
+L 111.96 -29.64 
+L 111.52 -29.64 
+L 111.07 -29.64 
+L 110.63 -29.64 
+L 110.18 -29.64 
+L 109.74 -29.64 
+L 109.30 -29.64 
+L 108.85 -29.64 
+L 108.41 -29.64 
+L 107.97 -29.64 
+L 107.52 -29.64 
+L 107.08 -29.64 
+L 106.64 -29.64 
+L 106.19 -29.64 
+L 105.75 -29.64 
+L 105.31 -29.64 
+L 104.86 -29.64 
+L 104.42 -29.64 
+L 103.98 -29.64 
+L 103.53 -29.64 
+L 103.09 -29.64 
+L 102.64 -29.64 
+L 102.20 -29.64 
+L 101.76 -29.64 
+L 101.31 -29.64 
+L 100.87 -29.64 
+L 100.43 -29.64 
+L 99.98 -29.64 
+L 99.54 -29.64 
+L 99.10 -29.64 
+L 98.65 -29.64 
+L 98.21 -29.64 
+L 97.77 -29.64 
+L 97.32 -29.64 
+L 96.88 -29.64 
+L 96.43 -29.64 
+L 95.99 -29.64 
+L 95.55 -29.64 
+L 95.10 -29.64 
+L 94.66 -29.64 
+L 94.22 -29.64 
+L 93.77 -29.64 
+L 93.33 -29.64 
+L 92.89 -29.64 
+L 92.44 -29.64 
+L 92.00 -29.64 
+L 91.56 -29.64 
+L 91.11 -29.64 
+L 90.67 -29.64 
+L 90.23 -29.64 
+L 89.78 -29.64 
+L 89.34 -29.64 
+L 88.89 -29.64 
+L 88.45 -29.64 
+L 88.01 -29.64 
+L 87.56 -29.64 
+L 87.12 -29.64 
+L 86.68 -29.64 
+L 86.23 -29.64 
+L 85.79 -29.64 
+L 85.35 -29.64 
+L 84.90 -29.64 
+L 84.46 -29.64 
+L 84.02 -29.64 
+L 83.57 -29.64 
+L 83.13 -29.64 
+L 82.69 -29.64 
+L 82.24 -29.64 
+L 81.80 -29.64 
+L 81.35 -29.64 
+L 80.91 -29.64 
+L 80.47 -29.64 
+L 80.02 -29.64 
+L 79.58 -29.64 
+L 79.14 -29.64 
+L 78.69 -29.64 
+L 78.25 -29.64 
+L 77.81 -29.64 
+L 77.36 -29.64 
+L 76.92 -29.64 
+L 76.48 -29.64 
+L 76.03 -29.64 
+L 75.59 -29.64 
+L 75.14 -29.64 
+L 74.70 -29.64 
+L 74.26 -29.64 
+L 73.81 -29.64 
+L 73.37 -29.64 
+L 72.93 -29.64 
+L 72.48 -29.64 
+L 72.04 -29.64 
+L 71.60 -29.64 
+L 71.15 -29.64 
+L 70.71 -29.64 
+L 70.27 -29.64 
+L 69.82 -29.64 
+L 69.38 -29.64 
+L 68.94 -29.64 
+L 68.49 -29.64 
+L 68.05 -29.64 
+L 67.60 -29.64 
+L 67.16 -29.64 
+L 66.72 -29.64 
+L 66.27 -29.64 
+L 65.83 -29.64 
+L 65.39 -29.64 
+L 64.94 -29.64 
+L 64.50 -29.64 
+L 64.06 -29.64 
+L 63.61 -29.64 
+L 63.17 -29.64 
+L 62.73 -29.64 
+L 62.28 -29.64 
+L 61.84 -29.64 
+L 61.39 -29.64 
+L 60.95 -29.64 
+L 60.51 -29.64 
+L 60.06 -29.64 
+L 59.62 -29.64 
+L 59.18 -29.64 
+L 58.73 -29.64 
+L 58.29 -29.64 
+L 57.85 -29.64 
+L 57.40 -29.64 
+L 56.96 -29.64 
+L 56.52 -29.64 
+L 56.07 -29.64 
+L 55.63 -29.64 
+L 55.19 -29.64 
+L 54.74 -29.64 
+L 54.30 -29.64 
+L 53.85 -29.64 
+L 53.41 -29.64 
+L 52.97 -29.64 
+L 52.52 -29.64 
+L 52.08 -29.64 
+L 51.64 -29.64 
+L 51.19 -29.64 
+L 50.75 -29.64 
+L 50.31 -29.64 
+L 49.86 -29.64 
+L 49.42 -29.64 
+L 48.98 -29.64 
+L 48.53 -29.64 
+L 48.09 -29.64 
+L 47.64 -29.64 
+L 47.20 -29.64 
+L 46.76 -29.64 
+L 46.31 -29.64 
+L 45.87 -29.64 
+L 45.43 -29.64 
+L 44.98 -29.64 
+L 44.54 -29.64 
+L 44.10 -29.64 
+L 43.65 -29.64 
+L 43.21 -29.64 
+L 42.77 -29.64 
+L 42.32 -29.64 
+L 41.88 -29.64 
+L 41.44 -29.64 
+L 40.99 -29.64 
+L 40.55 -29.64 
+L 40.10 -29.64 
+L 39.66 -29.64 
+L 39.22 -29.64 
+L 38.77 -29.64 
+L 38.33 -29.64 
+L 37.89 -29.64 
+L 37.44 -29.64 
+L 37.00 -29.64 
+L 36.56 -29.64 
+L 36.11 -29.64 
+L 35.67 -29.64 
+L 35.23 -29.64 
+L 34.78 -29.64 
+L 34.34 -29.64 
+L 33.89 -29.64 
+L 33.45 -29.64 
+L 33.01 -29.64 
+L 32.56 -29.64 
+L 32.12 -29.64 
+L 31.68 -29.64 
+L 31.23 -29.64 
+L 30.79 -29.64 
+L 30.35 -29.64 
+L 29.90 -29.64 
+L 29.46 -29.64 
+L 29.02 -29.64 
+L 28.57 -29.64 
+L 28.13 -29.64 
+L 27.69 -29.64 
+L 27.24 -29.64 
+L 26.80 -29.64 
+L 26.35 -29.64 
+L 25.91 -29.64 
+L 25.47 -29.64 
+L 25.02 -29.64 
+L 24.58 -29.64 
+L 24.14 -29.64 
+L 23.69 -29.64 
+L 23.25 -29.64 
+L 22.81 -29.64 
+L 22.36 -29.64 
+L 21.92 -29.64 
+L 21.48 -29.64 
+L 21.03 -29.64 
+L 20.59 -29.64 
+L 20.15 -29.64 
+L 19.70 -29.64 
+L 19.26 -29.64 
+L 18.81 -29.64 
+L 18.37 -29.64 
+L 17.93 -29.64 
+L 17.48 -29.64 
+L 17.04 -29.64 
+L 16.60 -29.64 
+L 16.15 -29.64 
+L 15.71 -29.64 
+L 15.27 -29.64 
+z
+" style="stroke: var(--primary-soft); stroke-opacity: 0.8"/>
+    </defs>
+    <g clip-path="url(#m12af32-p607a3b5413)">
+     <use xlink:href="#m12af32-m5d897ec5f0" x="0" y="232.39" style="fill: var(--primary-soft); fill-opacity: 0.8; stroke: var(--primary-soft); stroke-opacity: 0.8"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 15.27 199.85 
+L 18.81 199.18 
+L 20.59 198.60 
+L 22.36 197.78 
+L 25.02 196.28 
+L 27.69 194.55 
+L 29.46 193.18 
+L 31.23 191.56 
+L 33.01 189.69 
+L 34.78 187.52 
+L 36.56 184.96 
+L 38.33 181.90 
+L 40.10 178.26 
+L 42.32 173.02 
+L 48.53 157.26 
+L 50.75 151.14 
+L 52.97 144.27 
+L 55.63 135.06 
+L 60.06 118.78 
+L 63.17 106.48 
+L 66.27 94.22 
+L 68.05 87.92 
+L 69.82 82.41 
+L 71.60 77.64 
+L 76.92 63.91 
+L 78.69 59.62 
+L 79.58 57.90 
+L 80.47 56.58 
+L 81.35 55.69 
+L 82.24 55.24 
+L 83.13 55.20 
+L 84.02 55.55 
+L 84.90 56.24 
+L 85.79 57.24 
+L 86.68 58.55 
+L 88.01 61.03 
+L 89.34 64.06 
+L 91.11 68.69 
+L 94.22 77.51 
+L 96.43 84.32 
+L 98.21 90.47 
+L 99.98 97.42 
+L 102.20 107.05 
+L 106.19 124.52 
+L 107.97 131.23 
+L 110.18 138.57 
+L 113.29 147.88 
+L 115.51 153.89 
+L 118.17 160.30 
+L 120.83 166.86 
+L 124.82 177.05 
+L 126.15 179.83 
+L 127.48 182.19 
+L 129.26 184.91 
+L 132.36 189.21 
+L 134.58 191.93 
+L 136.35 193.69 
+L 137.68 194.74 
+L 139.46 195.84 
+L 141.68 196.88 
+L 147.89 199.45 
+L 147.89 199.45 
+" clip-path="url(#m12af32-p607a3b5413)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 39.51 185.04 
+L 125.94 185.04 
+" clip-path="url(#m12af32-p607a3b5413)" style="fill: none; stroke: var(--text); stroke-width: 5"/>
+   </g>
+   <g>
+    <path d="M 8.64 202.75 
+L 154.52 202.75 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 13px;  text-anchor: middle; fill: var(--text)" x="82.67" y="49.27" transform="rotate(-0 82.67 49.27)">mean = 3.2</text>
+   </g>
+   <g>
+    <text style="font-size: 12.5px;  text-anchor: end; fill: var(--text-muted)" x="39.51" y="171.71" transform="rotate(-0 39.51 171.71)">2.7</text>
+   </g>
+   <g>
+    <text style="font-size: 12.5px;  text-anchor: start; fill: var(--text-muted)" x="125.94" y="171.71" transform="rotate(-0 125.94 171.71)">3.7</text>
+   </g>
+   <g>
+    <text style="font-size: 13px;  text-anchor: middle; fill: var(--text)" x="82.72" y="146.67" transform="rotate(-0 82.72 146.67)">94% HDI</text>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 14.5px;  text-anchor: start; fill: var(--text)" x="8.64" y="19.65" transform="rotate(-0 8.64 19.65)">slope</text>
+   </g>
+  </g>
+  <g>
+   <g>
+    <path d="M 183.69 202.75 
+L 329.58 202.75 
+L 329.58 25.65 
+L 183.69 25.65 
+L 183.69 202.75 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m12af32-m6a9aebe293" x="221.88" y="202.75" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="221.88" y="220.51" transform="rotate(-0 221.88 220.51)">1.8</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m12af32-m6a9aebe293" x="258.26" y="202.75" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="258.26" y="220.51" transform="rotate(-0 258.26 220.51)">2.2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m12af32-m6a9aebe293" x="294.64" y="202.75" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="294.64" y="220.51" transform="rotate(-0 294.64 220.51)">2.6</text>
+     </g>
+    </g>
+   </g>
+   <g/>
+   <g>
+    <defs>
+     <path id="m12af32-m1107d36cd8" d="M 190.32 -29.64 
+L 190.32 -32.14 
+L 190.77 -32.25 
+L 191.21 -32.37 
+L 191.66 -32.50 
+L 192.10 -32.63 
+L 192.54 -32.77 
+L 192.99 -32.92 
+L 193.43 -33.08 
+L 193.87 -33.24 
+L 194.32 -33.40 
+L 194.76 -33.58 
+L 195.20 -33.75 
+L 195.65 -33.93 
+L 196.09 -34.12 
+L 196.53 -34.31 
+L 196.98 -34.51 
+L 197.42 -34.72 
+L 197.87 -34.93 
+L 198.31 -35.16 
+L 198.75 -35.40 
+L 199.20 -35.65 
+L 199.64 -35.92 
+L 200.08 -36.20 
+L 200.53 -36.50 
+L 200.97 -36.81 
+L 201.41 -37.14 
+L 201.86 -37.48 
+L 202.30 -37.84 
+L 202.74 -38.22 
+L 203.19 -38.61 
+L 203.63 -39.01 
+L 204.07 -39.43 
+L 204.52 -39.87 
+L 204.96 -40.32 
+L 205.41 -40.78 
+L 205.85 -41.26 
+L 206.29 -41.74 
+L 206.74 -42.24 
+L 207.18 -42.73 
+L 207.62 -43.22 
+L 208.07 -43.70 
+L 208.51 -44.17 
+L 208.95 -44.63 
+L 209.40 -45.07 
+L 209.84 -45.49 
+L 210.28 -45.89 
+L 210.73 -46.28 
+L 211.17 -46.65 
+L 211.62 -47.01 
+L 212.06 -47.37 
+L 212.50 -47.74 
+L 212.95 -48.13 
+L 213.39 -48.54 
+L 213.83 -48.98 
+L 214.28 -49.47 
+L 214.72 -50.01 
+L 215.16 -50.60 
+L 215.61 -51.26 
+L 216.05 -51.98 
+L 216.49 -52.76 
+L 216.94 -53.62 
+L 217.38 -54.53 
+L 217.82 -55.51 
+L 218.27 -56.55 
+L 218.71 -57.64 
+L 219.16 -58.77 
+L 219.60 -59.95 
+L 220.04 -61.16 
+L 220.49 -62.39 
+L 220.93 -63.64 
+L 221.37 -64.91 
+L 221.82 -66.18 
+L 222.26 -67.46 
+L 222.70 -68.73 
+L 223.15 -70.01 
+L 223.59 -71.28 
+L 224.03 -72.54 
+L 224.48 -73.79 
+L 224.92 -75.05 
+L 225.36 -76.30 
+L 225.81 -77.55 
+L 226.25 -78.80 
+L 226.70 -80.07 
+L 227.14 -81.34 
+L 227.58 -82.63 
+L 228.03 -83.95 
+L 228.47 -85.29 
+L 228.91 -86.67 
+L 229.36 -88.10 
+L 229.80 -89.58 
+L 230.24 -91.11 
+L 230.69 -92.70 
+L 231.13 -94.37 
+L 231.57 -96.11 
+L 232.02 -97.92 
+L 232.46 -99.80 
+L 232.91 -101.77 
+L 233.35 -103.80 
+L 233.79 -105.90 
+L 234.24 -108.05 
+L 234.68 -110.26 
+L 235.12 -112.49 
+L 235.57 -114.75 
+L 236.01 -117.01 
+L 236.45 -119.26 
+L 236.90 -121.48 
+L 237.34 -123.65 
+L 237.78 -125.77 
+L 238.23 -127.82 
+L 238.67 -129.80 
+L 239.11 -131.70 
+L 239.56 -133.52 
+L 240.00 -135.25 
+L 240.45 -136.92 
+L 240.89 -138.51 
+L 241.33 -140.05 
+L 241.78 -141.54 
+L 242.22 -142.99 
+L 242.66 -144.42 
+L 243.11 -145.83 
+L 243.55 -147.23 
+L 243.99 -148.63 
+L 244.44 -150.04 
+L 244.88 -151.46 
+L 245.32 -152.89 
+L 245.77 -154.33 
+L 246.21 -155.77 
+L 246.66 -157.22 
+L 247.10 -158.67 
+L 247.54 -160.10 
+L 247.99 -161.51 
+L 248.43 -162.89 
+L 248.87 -164.23 
+L 249.32 -165.52 
+L 249.76 -166.75 
+L 250.20 -167.91 
+L 250.65 -169.00 
+L 251.09 -170.02 
+L 251.53 -170.95 
+L 251.98 -171.82 
+L 252.42 -172.60 
+L 252.86 -173.32 
+L 253.31 -173.97 
+L 253.75 -174.55 
+L 254.20 -175.07 
+L 254.64 -175.54 
+L 255.08 -175.95 
+L 255.53 -176.30 
+L 255.97 -176.60 
+L 256.41 -176.84 
+L 256.86 -177.03 
+L 257.30 -177.15 
+L 257.74 -177.22 
+L 258.19 -177.22 
+L 258.63 -177.15 
+L 259.07 -177.02 
+L 259.52 -176.82 
+L 259.96 -176.56 
+L 260.41 -176.24 
+L 260.85 -175.85 
+L 261.29 -175.41 
+L 261.74 -174.93 
+L 262.18 -174.39 
+L 262.62 -173.81 
+L 263.07 -173.18 
+L 263.51 -172.52 
+L 263.95 -171.82 
+L 264.40 -171.07 
+L 264.84 -170.28 
+L 265.28 -169.45 
+L 265.73 -168.58 
+L 266.17 -167.66 
+L 266.61 -166.70 
+L 267.06 -165.69 
+L 267.50 -164.64 
+L 267.95 -163.55 
+L 268.39 -162.41 
+L 268.83 -161.24 
+L 269.28 -160.02 
+L 269.72 -158.76 
+L 270.16 -157.46 
+L 270.61 -156.10 
+L 271.05 -154.70 
+L 271.49 -153.23 
+L 271.94 -151.71 
+L 272.38 -150.12 
+L 272.82 -148.47 
+L 273.27 -146.74 
+L 273.71 -144.96 
+L 274.16 -143.11 
+L 274.60 -141.20 
+L 275.04 -139.25 
+L 275.49 -137.24 
+L 275.93 -135.20 
+L 276.37 -133.12 
+L 276.82 -131.02 
+L 277.26 -128.89 
+L 277.70 -126.76 
+L 278.15 -124.61 
+L 278.59 -122.46 
+L 279.03 -120.31 
+L 279.48 -118.17 
+L 279.92 -116.03 
+L 280.36 -113.91 
+L 280.81 -111.81 
+L 281.25 -109.74 
+L 281.70 -107.69 
+L 282.14 -105.68 
+L 282.58 -103.72 
+L 283.03 -101.79 
+L 283.47 -99.92 
+L 283.91 -98.10 
+L 284.36 -96.33 
+L 284.80 -94.62 
+L 285.24 -92.96 
+L 285.69 -91.35 
+L 286.13 -89.79 
+L 286.57 -88.27 
+L 287.02 -86.80 
+L 287.46 -85.36 
+L 287.91 -83.95 
+L 288.35 -82.57 
+L 288.79 -81.21 
+L 289.24 -79.87 
+L 289.68 -78.55 
+L 290.12 -77.25 
+L 290.57 -75.97 
+L 291.01 -74.71 
+L 291.45 -73.46 
+L 291.90 -72.23 
+L 292.34 -71.02 
+L 292.78 -69.83 
+L 293.23 -68.66 
+L 293.67 -67.50 
+L 294.11 -66.37 
+L 294.56 -65.25 
+L 295.00 -64.15 
+L 295.45 -63.06 
+L 295.89 -61.99 
+L 296.33 -60.94 
+L 296.78 -59.90 
+L 297.22 -58.89 
+L 297.66 -57.89 
+L 298.11 -56.91 
+L 298.55 -55.95 
+L 298.99 -55.03 
+L 299.44 -54.12 
+L 299.88 -53.25 
+L 300.32 -52.41 
+L 300.77 -51.59 
+L 301.21 -50.80 
+L 301.65 -50.03 
+L 302.10 -49.29 
+L 302.54 -48.56 
+L 302.99 -47.86 
+L 303.43 -47.16 
+L 303.87 -46.48 
+L 304.32 -45.80 
+L 304.76 -45.14 
+L 305.20 -44.48 
+L 305.65 -43.84 
+L 306.09 -43.21 
+L 306.53 -42.59 
+L 306.98 -41.98 
+L 307.42 -41.40 
+L 307.86 -40.84 
+L 308.31 -40.30 
+L 308.75 -39.79 
+L 309.20 -39.31 
+L 309.64 -38.86 
+L 310.08 -38.43 
+L 310.53 -38.03 
+L 310.97 -37.66 
+L 311.41 -37.31 
+L 311.86 -36.97 
+L 312.30 -36.66 
+L 312.74 -36.37 
+L 313.19 -36.08 
+L 313.63 -35.81 
+L 314.07 -35.55 
+L 314.52 -35.30 
+L 314.96 -35.07 
+L 315.40 -34.84 
+L 315.85 -34.62 
+L 316.29 -34.41 
+L 316.74 -34.21 
+L 317.18 -34.02 
+L 317.62 -33.84 
+L 318.07 -33.67 
+L 318.51 -33.50 
+L 318.95 -33.35 
+L 319.40 -33.20 
+L 319.84 -33.05 
+L 320.28 -32.91 
+L 320.73 -32.78 
+L 321.17 -32.64 
+L 321.61 -32.52 
+L 322.06 -32.40 
+L 322.50 -32.28 
+L 322.95 -32.17 
+L 322.95 -29.64 
+L 322.95 -29.64 
+L 322.50 -29.64 
+L 322.06 -29.64 
+L 321.61 -29.64 
+L 321.17 -29.64 
+L 320.73 -29.64 
+L 320.28 -29.64 
+L 319.84 -29.64 
+L 319.40 -29.64 
+L 318.95 -29.64 
+L 318.51 -29.64 
+L 318.07 -29.64 
+L 317.62 -29.64 
+L 317.18 -29.64 
+L 316.74 -29.64 
+L 316.29 -29.64 
+L 315.85 -29.64 
+L 315.40 -29.64 
+L 314.96 -29.64 
+L 314.52 -29.64 
+L 314.07 -29.64 
+L 313.63 -29.64 
+L 313.19 -29.64 
+L 312.74 -29.64 
+L 312.30 -29.64 
+L 311.86 -29.64 
+L 311.41 -29.64 
+L 310.97 -29.64 
+L 310.53 -29.64 
+L 310.08 -29.64 
+L 309.64 -29.64 
+L 309.20 -29.64 
+L 308.75 -29.64 
+L 308.31 -29.64 
+L 307.86 -29.64 
+L 307.42 -29.64 
+L 306.98 -29.64 
+L 306.53 -29.64 
+L 306.09 -29.64 
+L 305.65 -29.64 
+L 305.20 -29.64 
+L 304.76 -29.64 
+L 304.32 -29.64 
+L 303.87 -29.64 
+L 303.43 -29.64 
+L 302.99 -29.64 
+L 302.54 -29.64 
+L 302.10 -29.64 
+L 301.65 -29.64 
+L 301.21 -29.64 
+L 300.77 -29.64 
+L 300.32 -29.64 
+L 299.88 -29.64 
+L 299.44 -29.64 
+L 298.99 -29.64 
+L 298.55 -29.64 
+L 298.11 -29.64 
+L 297.66 -29.64 
+L 297.22 -29.64 
+L 296.78 -29.64 
+L 296.33 -29.64 
+L 295.89 -29.64 
+L 295.45 -29.64 
+L 295.00 -29.64 
+L 294.56 -29.64 
+L 294.11 -29.64 
+L 293.67 -29.64 
+L 293.23 -29.64 
+L 292.78 -29.64 
+L 292.34 -29.64 
+L 291.90 -29.64 
+L 291.45 -29.64 
+L 291.01 -29.64 
+L 290.57 -29.64 
+L 290.12 -29.64 
+L 289.68 -29.64 
+L 289.24 -29.64 
+L 288.79 -29.64 
+L 288.35 -29.64 
+L 287.91 -29.64 
+L 287.46 -29.64 
+L 287.02 -29.64 
+L 286.57 -29.64 
+L 286.13 -29.64 
+L 285.69 -29.64 
+L 285.24 -29.64 
+L 284.80 -29.64 
+L 284.36 -29.64 
+L 283.91 -29.64 
+L 283.47 -29.64 
+L 283.03 -29.64 
+L 282.58 -29.64 
+L 282.14 -29.64 
+L 281.70 -29.64 
+L 281.25 -29.64 
+L 280.81 -29.64 
+L 280.36 -29.64 
+L 279.92 -29.64 
+L 279.48 -29.64 
+L 279.03 -29.64 
+L 278.59 -29.64 
+L 278.15 -29.64 
+L 277.70 -29.64 
+L 277.26 -29.64 
+L 276.82 -29.64 
+L 276.37 -29.64 
+L 275.93 -29.64 
+L 275.49 -29.64 
+L 275.04 -29.64 
+L 274.60 -29.64 
+L 274.16 -29.64 
+L 273.71 -29.64 
+L 273.27 -29.64 
+L 272.82 -29.64 
+L 272.38 -29.64 
+L 271.94 -29.64 
+L 271.49 -29.64 
+L 271.05 -29.64 
+L 270.61 -29.64 
+L 270.16 -29.64 
+L 269.72 -29.64 
+L 269.28 -29.64 
+L 268.83 -29.64 
+L 268.39 -29.64 
+L 267.95 -29.64 
+L 267.50 -29.64 
+L 267.06 -29.64 
+L 266.61 -29.64 
+L 266.17 -29.64 
+L 265.73 -29.64 
+L 265.28 -29.64 
+L 264.84 -29.64 
+L 264.40 -29.64 
+L 263.95 -29.64 
+L 263.51 -29.64 
+L 263.07 -29.64 
+L 262.62 -29.64 
+L 262.18 -29.64 
+L 261.74 -29.64 
+L 261.29 -29.64 
+L 260.85 -29.64 
+L 260.41 -29.64 
+L 259.96 -29.64 
+L 259.52 -29.64 
+L 259.07 -29.64 
+L 258.63 -29.64 
+L 258.19 -29.64 
+L 257.74 -29.64 
+L 257.30 -29.64 
+L 256.86 -29.64 
+L 256.41 -29.64 
+L 255.97 -29.64 
+L 255.53 -29.64 
+L 255.08 -29.64 
+L 254.64 -29.64 
+L 254.20 -29.64 
+L 253.75 -29.64 
+L 253.31 -29.64 
+L 252.86 -29.64 
+L 252.42 -29.64 
+L 251.98 -29.64 
+L 251.53 -29.64 
+L 251.09 -29.64 
+L 250.65 -29.64 
+L 250.20 -29.64 
+L 249.76 -29.64 
+L 249.32 -29.64 
+L 248.87 -29.64 
+L 248.43 -29.64 
+L 247.99 -29.64 
+L 247.54 -29.64 
+L 247.10 -29.64 
+L 246.66 -29.64 
+L 246.21 -29.64 
+L 245.77 -29.64 
+L 245.32 -29.64 
+L 244.88 -29.64 
+L 244.44 -29.64 
+L 243.99 -29.64 
+L 243.55 -29.64 
+L 243.11 -29.64 
+L 242.66 -29.64 
+L 242.22 -29.64 
+L 241.78 -29.64 
+L 241.33 -29.64 
+L 240.89 -29.64 
+L 240.45 -29.64 
+L 240.00 -29.64 
+L 239.56 -29.64 
+L 239.11 -29.64 
+L 238.67 -29.64 
+L 238.23 -29.64 
+L 237.78 -29.64 
+L 237.34 -29.64 
+L 236.90 -29.64 
+L 236.45 -29.64 
+L 236.01 -29.64 
+L 235.57 -29.64 
+L 235.12 -29.64 
+L 234.68 -29.64 
+L 234.24 -29.64 
+L 233.79 -29.64 
+L 233.35 -29.64 
+L 232.91 -29.64 
+L 232.46 -29.64 
+L 232.02 -29.64 
+L 231.57 -29.64 
+L 231.13 -29.64 
+L 230.69 -29.64 
+L 230.24 -29.64 
+L 229.80 -29.64 
+L 229.36 -29.64 
+L 228.91 -29.64 
+L 228.47 -29.64 
+L 228.03 -29.64 
+L 227.58 -29.64 
+L 227.14 -29.64 
+L 226.70 -29.64 
+L 226.25 -29.64 
+L 225.81 -29.64 
+L 225.36 -29.64 
+L 224.92 -29.64 
+L 224.48 -29.64 
+L 224.03 -29.64 
+L 223.59 -29.64 
+L 223.15 -29.64 
+L 222.70 -29.64 
+L 222.26 -29.64 
+L 221.82 -29.64 
+L 221.37 -29.64 
+L 220.93 -29.64 
+L 220.49 -29.64 
+L 220.04 -29.64 
+L 219.60 -29.64 
+L 219.16 -29.64 
+L 218.71 -29.64 
+L 218.27 -29.64 
+L 217.82 -29.64 
+L 217.38 -29.64 
+L 216.94 -29.64 
+L 216.49 -29.64 
+L 216.05 -29.64 
+L 215.61 -29.64 
+L 215.16 -29.64 
+L 214.72 -29.64 
+L 214.28 -29.64 
+L 213.83 -29.64 
+L 213.39 -29.64 
+L 212.95 -29.64 
+L 212.50 -29.64 
+L 212.06 -29.64 
+L 211.62 -29.64 
+L 211.17 -29.64 
+L 210.73 -29.64 
+L 210.28 -29.64 
+L 209.84 -29.64 
+L 209.40 -29.64 
+L 208.95 -29.64 
+L 208.51 -29.64 
+L 208.07 -29.64 
+L 207.62 -29.64 
+L 207.18 -29.64 
+L 206.74 -29.64 
+L 206.29 -29.64 
+L 205.85 -29.64 
+L 205.41 -29.64 
+L 204.96 -29.64 
+L 204.52 -29.64 
+L 204.07 -29.64 
+L 203.63 -29.64 
+L 203.19 -29.64 
+L 202.74 -29.64 
+L 202.30 -29.64 
+L 201.86 -29.64 
+L 201.41 -29.64 
+L 200.97 -29.64 
+L 200.53 -29.64 
+L 200.08 -29.64 
+L 199.64 -29.64 
+L 199.20 -29.64 
+L 198.75 -29.64 
+L 198.31 -29.64 
+L 197.87 -29.64 
+L 197.42 -29.64 
+L 196.98 -29.64 
+L 196.53 -29.64 
+L 196.09 -29.64 
+L 195.65 -29.64 
+L 195.20 -29.64 
+L 194.76 -29.64 
+L 194.32 -29.64 
+L 193.87 -29.64 
+L 193.43 -29.64 
+L 192.99 -29.64 
+L 192.54 -29.64 
+L 192.10 -29.64 
+L 191.66 -29.64 
+L 191.21 -29.64 
+L 190.77 -29.64 
+L 190.32 -29.64 
+z
+" style="stroke: var(--primary-soft); stroke-opacity: 0.8"/>
+    </defs>
+    <g clip-path="url(#m12af32-ped942f59f2)">
+     <use xlink:href="#m12af32-m1107d36cd8" x="0" y="232.39" style="fill: var(--primary-soft); fill-opacity: 0.8; stroke: var(--primary-soft); stroke-opacity: 0.8"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 190.32 200.25 
+L 192.99 199.47 
+L 196.09 198.27 
+L 198.31 197.23 
+L 200.08 196.19 
+L 201.86 194.91 
+L 203.63 193.37 
+L 205.85 191.13 
+L 209.84 186.90 
+L 212.06 185.01 
+L 213.83 183.40 
+L 215.16 181.79 
+L 216.49 179.62 
+L 217.82 176.87 
+L 219.16 173.61 
+L 221.37 167.48 
+L 229.36 144.29 
+L 231.13 138.02 
+L 232.46 132.58 
+L 234.24 124.33 
+L 238.67 102.59 
+L 240.45 95.47 
+L 242.22 89.40 
+L 249.32 66.87 
+L 250.65 63.39 
+L 251.98 60.57 
+L 253.31 58.42 
+L 254.64 56.85 
+L 255.53 56.09 
+L 256.41 55.55 
+L 257.30 55.23 
+L 258.19 55.17 
+L 259.07 55.37 
+L 259.96 55.83 
+L 260.85 56.53 
+L 262.18 58.00 
+L 263.51 59.87 
+L 264.84 62.10 
+L 266.17 64.73 
+L 267.95 68.84 
+L 269.72 73.62 
+L 271.49 79.15 
+L 273.27 85.64 
+L 275.04 93.14 
+L 277.70 105.63 
+L 282.14 126.70 
+L 284.36 136.05 
+L 286.13 142.60 
+L 288.35 149.82 
+L 291.01 157.68 
+L 293.67 164.89 
+L 296.33 171.45 
+L 298.55 176.43 
+L 300.32 179.98 
+L 302.10 183.10 
+L 304.76 187.25 
+L 307.42 190.99 
+L 309.20 193.08 
+L 310.53 194.36 
+L 312.30 195.73 
+L 314.52 197.08 
+L 316.74 198.18 
+L 318.95 199.04 
+L 322.06 199.99 
+L 322.95 200.22 
+L 322.95 200.22 
+" clip-path="url(#m12af32-ped942f59f2)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 216.95 185.04 
+L 302.08 185.04 
+" clip-path="url(#m12af32-ped942f59f2)" style="fill: none; stroke: var(--text); stroke-width: 5"/>
+   </g>
+   <g>
+    <path d="M 183.69 202.75 
+L 329.58 202.75 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 13px;  text-anchor: middle; fill: var(--text)" x="257.72" y="49.27" transform="rotate(-0 257.72 49.27)">mean = 2.2</text>
+   </g>
+   <g>
+    <text style="font-size: 12.5px;  text-anchor: end; fill: var(--text-muted)" x="216.95" y="171.71" transform="rotate(-0 216.95 171.71)">1.7</text>
+   </g>
+   <g>
+    <text style="font-size: 12.5px;  text-anchor: start; fill: var(--text-muted)" x="302.08" y="171.71" transform="rotate(-0 302.08 171.71)">2.7</text>
+   </g>
+   <g>
+    <text style="font-size: 13px;  text-anchor: middle; fill: var(--text)" x="259.52" y="146.67" transform="rotate(-0 259.52 146.67)">94% HDI</text>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 14.5px;  text-anchor: start; fill: var(--text)" x="183.69" y="19.65" transform="rotate(-0 183.69 19.65)">intercept</text>
+   </g>
+  </g>
+  <g>
+   <g>
+    <path d="M 358.75 202.75 
+L 504.64 202.75 
+L 504.64 25.65 
+L 358.75 25.65 
+L 358.75 202.75 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m12af32-m6a9aebe293" x="377.60" y="202.75" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="377.60" y="220.51" transform="rotate(-0 377.60 220.51)">0.8</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m12af32-m6a9aebe293" x="415.41" y="202.75" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="415.41" y="220.51" transform="rotate(-0 415.41 220.51)">1.1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m12af32-m6a9aebe293" x="453.21" y="202.75" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="453.21" y="220.51" transform="rotate(-0 453.21 220.51)">1.4</text>
+     </g>
+    </g>
+   </g>
+   <g/>
+   <g>
+    <defs>
+     <path id="m12af32-m1e40e33b34" d="M 365.38 -29.64 
+L 365.38 -37.09 
+L 365.83 -37.72 
+L 366.27 -38.38 
+L 366.71 -39.09 
+L 367.16 -39.84 
+L 367.60 -40.65 
+L 368.04 -41.52 
+L 368.49 -42.46 
+L 368.93 -43.46 
+L 369.38 -44.53 
+L 369.82 -45.67 
+L 370.26 -46.89 
+L 370.71 -48.18 
+L 371.15 -49.55 
+L 371.59 -50.98 
+L 372.04 -52.48 
+L 372.48 -54.05 
+L 372.92 -55.67 
+L 373.37 -57.35 
+L 373.81 -59.08 
+L 374.25 -60.86 
+L 374.70 -62.68 
+L 375.14 -64.55 
+L 375.59 -66.46 
+L 376.03 -68.41 
+L 376.47 -70.40 
+L 376.92 -72.44 
+L 377.36 -74.53 
+L 377.80 -76.66 
+L 378.25 -78.86 
+L 378.69 -81.10 
+L 379.13 -83.41 
+L 379.58 -85.79 
+L 380.02 -88.22 
+L 380.46 -90.71 
+L 380.91 -93.27 
+L 381.35 -95.87 
+L 381.79 -98.52 
+L 382.24 -101.20 
+L 382.68 -103.90 
+L 383.13 -106.62 
+L 383.57 -109.32 
+L 384.01 -112.01 
+L 384.46 -114.67 
+L 384.90 -117.28 
+L 385.34 -119.83 
+L 385.79 -122.32 
+L 386.23 -124.74 
+L 386.67 -127.09 
+L 387.12 -129.37 
+L 387.56 -131.58 
+L 388.00 -133.73 
+L 388.45 -135.83 
+L 388.89 -137.89 
+L 389.34 -139.92 
+L 389.78 -141.92 
+L 390.22 -143.90 
+L 390.67 -145.87 
+L 391.11 -147.84 
+L 391.55 -149.79 
+L 392.00 -151.74 
+L 392.44 -153.67 
+L 392.88 -155.57 
+L 393.33 -157.43 
+L 393.77 -159.23 
+L 394.21 -160.97 
+L 394.66 -162.63 
+L 395.10 -164.19 
+L 395.54 -165.64 
+L 395.99 -166.97 
+L 396.43 -168.19 
+L 396.88 -169.28 
+L 397.32 -170.25 
+L 397.76 -171.10 
+L 398.21 -171.85 
+L 398.65 -172.50 
+L 399.09 -173.07 
+L 399.54 -173.56 
+L 399.98 -174.00 
+L 400.42 -174.39 
+L 400.87 -174.75 
+L 401.31 -175.08 
+L 401.75 -175.39 
+L 402.20 -175.69 
+L 402.64 -175.97 
+L 403.09 -176.23 
+L 403.53 -176.48 
+L 403.97 -176.70 
+L 404.42 -176.89 
+L 404.86 -177.05 
+L 405.30 -177.16 
+L 405.75 -177.22 
+L 406.19 -177.21 
+L 406.63 -177.14 
+L 407.08 -176.99 
+L 407.52 -176.75 
+L 407.96 -176.43 
+L 408.41 -176.01 
+L 408.85 -175.50 
+L 409.29 -174.88 
+L 409.74 -174.17 
+L 410.18 -173.35 
+L 410.63 -172.44 
+L 411.07 -171.43 
+L 411.51 -170.34 
+L 411.96 -169.18 
+L 412.40 -167.96 
+L 412.84 -166.69 
+L 413.29 -165.38 
+L 413.73 -164.07 
+L 414.17 -162.75 
+L 414.62 -161.44 
+L 415.06 -160.16 
+L 415.50 -158.90 
+L 415.95 -157.68 
+L 416.39 -156.50 
+L 416.84 -155.34 
+L 417.28 -154.21 
+L 417.72 -153.08 
+L 418.17 -151.96 
+L 418.61 -150.82 
+L 419.05 -149.66 
+L 419.50 -148.45 
+L 419.94 -147.20 
+L 420.38 -145.89 
+L 420.83 -144.52 
+L 421.27 -143.08 
+L 421.71 -141.58 
+L 422.16 -140.03 
+L 422.60 -138.41 
+L 423.04 -136.75 
+L 423.49 -135.05 
+L 423.93 -133.32 
+L 424.38 -131.56 
+L 424.82 -129.79 
+L 425.26 -128.01 
+L 425.71 -126.22 
+L 426.15 -124.44 
+L 426.59 -122.67 
+L 427.04 -120.91 
+L 427.48 -119.17 
+L 427.92 -117.44 
+L 428.37 -115.74 
+L 428.81 -114.06 
+L 429.25 -112.42 
+L 429.70 -110.80 
+L 430.14 -109.21 
+L 430.58 -107.65 
+L 431.03 -106.13 
+L 431.47 -104.64 
+L 431.92 -103.19 
+L 432.36 -101.78 
+L 432.80 -100.41 
+L 433.25 -99.07 
+L 433.69 -97.78 
+L 434.13 -96.53 
+L 434.58 -95.33 
+L 435.02 -94.16 
+L 435.46 -93.04 
+L 435.91 -91.95 
+L 436.35 -90.90 
+L 436.79 -89.88 
+L 437.24 -88.88 
+L 437.68 -87.91 
+L 438.13 -86.95 
+L 438.57 -86.00 
+L 439.01 -85.06 
+L 439.46 -84.12 
+L 439.90 -83.18 
+L 440.34 -82.23 
+L 440.79 -81.29 
+L 441.23 -80.34 
+L 441.67 -79.39 
+L 442.12 -78.43 
+L 442.56 -77.48 
+L 443.00 -76.53 
+L 443.45 -75.59 
+L 443.89 -74.65 
+L 444.33 -73.71 
+L 444.78 -72.79 
+L 445.22 -71.88 
+L 445.67 -70.98 
+L 446.11 -70.09 
+L 446.55 -69.22 
+L 447.00 -68.36 
+L 447.44 -67.51 
+L 447.88 -66.68 
+L 448.33 -65.86 
+L 448.77 -65.06 
+L 449.21 -64.28 
+L 449.66 -63.51 
+L 450.10 -62.75 
+L 450.54 -62.00 
+L 450.99 -61.27 
+L 451.43 -60.55 
+L 451.88 -59.83 
+L 452.32 -59.12 
+L 452.76 -58.42 
+L 453.21 -57.72 
+L 453.65 -57.03 
+L 454.09 -56.34 
+L 454.54 -55.66 
+L 454.98 -54.98 
+L 455.42 -54.30 
+L 455.87 -53.63 
+L 456.31 -52.97 
+L 456.75 -52.31 
+L 457.20 -51.66 
+L 457.64 -51.02 
+L 458.08 -50.38 
+L 458.53 -49.75 
+L 458.97 -49.14 
+L 459.42 -48.54 
+L 459.86 -47.95 
+L 460.30 -47.38 
+L 460.75 -46.83 
+L 461.19 -46.29 
+L 461.63 -45.78 
+L 462.08 -45.30 
+L 462.52 -44.83 
+L 462.96 -44.40 
+L 463.41 -43.99 
+L 463.85 -43.60 
+L 464.29 -43.24 
+L 464.74 -42.89 
+L 465.18 -42.57 
+L 465.63 -42.27 
+L 466.07 -41.98 
+L 466.51 -41.71 
+L 466.96 -41.44 
+L 467.40 -41.19 
+L 467.84 -40.93 
+L 468.29 -40.69 
+L 468.73 -40.44 
+L 469.17 -40.20 
+L 469.62 -39.96 
+L 470.06 -39.72 
+L 470.50 -39.47 
+L 470.95 -39.23 
+L 471.39 -38.99 
+L 471.83 -38.75 
+L 472.28 -38.51 
+L 472.72 -38.27 
+L 473.17 -38.03 
+L 473.61 -37.81 
+L 474.05 -37.58 
+L 474.50 -37.37 
+L 474.94 -37.17 
+L 475.38 -36.97 
+L 475.83 -36.79 
+L 476.27 -36.62 
+L 476.71 -36.46 
+L 477.16 -36.31 
+L 477.60 -36.17 
+L 478.04 -36.03 
+L 478.49 -35.90 
+L 478.93 -35.78 
+L 479.38 -35.65 
+L 479.82 -35.53 
+L 480.26 -35.41 
+L 480.71 -35.30 
+L 481.15 -35.18 
+L 481.59 -35.06 
+L 482.04 -34.94 
+L 482.48 -34.82 
+L 482.92 -34.70 
+L 483.37 -34.59 
+L 483.81 -34.47 
+L 484.25 -34.36 
+L 484.70 -34.24 
+L 485.14 -34.14 
+L 485.58 -34.03 
+L 486.03 -33.92 
+L 486.47 -33.82 
+L 486.92 -33.71 
+L 487.36 -33.61 
+L 487.80 -33.51 
+L 488.25 -33.41 
+L 488.69 -33.31 
+L 489.13 -33.22 
+L 489.58 -33.12 
+L 490.02 -33.03 
+L 490.46 -32.95 
+L 490.91 -32.87 
+L 491.35 -32.79 
+L 491.79 -32.72 
+L 492.24 -32.65 
+L 492.68 -32.59 
+L 493.12 -32.54 
+L 493.57 -32.49 
+L 494.01 -32.44 
+L 494.46 -32.39 
+L 494.90 -32.34 
+L 495.34 -32.29 
+L 495.79 -32.24 
+L 496.23 -32.19 
+L 496.67 -32.13 
+L 497.12 -32.06 
+L 497.56 -31.99 
+L 498.00 -31.92 
+L 498.00 -29.64 
+L 498.00 -29.64 
+L 497.56 -29.64 
+L 497.12 -29.64 
+L 496.67 -29.64 
+L 496.23 -29.64 
+L 495.79 -29.64 
+L 495.34 -29.64 
+L 494.90 -29.64 
+L 494.46 -29.64 
+L 494.01 -29.64 
+L 493.57 -29.64 
+L 493.12 -29.64 
+L 492.68 -29.64 
+L 492.24 -29.64 
+L 491.79 -29.64 
+L 491.35 -29.64 
+L 490.91 -29.64 
+L 490.46 -29.64 
+L 490.02 -29.64 
+L 489.58 -29.64 
+L 489.13 -29.64 
+L 488.69 -29.64 
+L 488.25 -29.64 
+L 487.80 -29.64 
+L 487.36 -29.64 
+L 486.92 -29.64 
+L 486.47 -29.64 
+L 486.03 -29.64 
+L 485.58 -29.64 
+L 485.14 -29.64 
+L 484.70 -29.64 
+L 484.25 -29.64 
+L 483.81 -29.64 
+L 483.37 -29.64 
+L 482.92 -29.64 
+L 482.48 -29.64 
+L 482.04 -29.64 
+L 481.59 -29.64 
+L 481.15 -29.64 
+L 480.71 -29.64 
+L 480.26 -29.64 
+L 479.82 -29.64 
+L 479.38 -29.64 
+L 478.93 -29.64 
+L 478.49 -29.64 
+L 478.04 -29.64 
+L 477.60 -29.64 
+L 477.16 -29.64 
+L 476.71 -29.64 
+L 476.27 -29.64 
+L 475.83 -29.64 
+L 475.38 -29.64 
+L 474.94 -29.64 
+L 474.50 -29.64 
+L 474.05 -29.64 
+L 473.61 -29.64 
+L 473.17 -29.64 
+L 472.72 -29.64 
+L 472.28 -29.64 
+L 471.83 -29.64 
+L 471.39 -29.64 
+L 470.95 -29.64 
+L 470.50 -29.64 
+L 470.06 -29.64 
+L 469.62 -29.64 
+L 469.17 -29.64 
+L 468.73 -29.64 
+L 468.29 -29.64 
+L 467.84 -29.64 
+L 467.40 -29.64 
+L 466.96 -29.64 
+L 466.51 -29.64 
+L 466.07 -29.64 
+L 465.63 -29.64 
+L 465.18 -29.64 
+L 464.74 -29.64 
+L 464.29 -29.64 
+L 463.85 -29.64 
+L 463.41 -29.64 
+L 462.96 -29.64 
+L 462.52 -29.64 
+L 462.08 -29.64 
+L 461.63 -29.64 
+L 461.19 -29.64 
+L 460.75 -29.64 
+L 460.30 -29.64 
+L 459.86 -29.64 
+L 459.42 -29.64 
+L 458.97 -29.64 
+L 458.53 -29.64 
+L 458.08 -29.64 
+L 457.64 -29.64 
+L 457.20 -29.64 
+L 456.75 -29.64 
+L 456.31 -29.64 
+L 455.87 -29.64 
+L 455.42 -29.64 
+L 454.98 -29.64 
+L 454.54 -29.64 
+L 454.09 -29.64 
+L 453.65 -29.64 
+L 453.21 -29.64 
+L 452.76 -29.64 
+L 452.32 -29.64 
+L 451.88 -29.64 
+L 451.43 -29.64 
+L 450.99 -29.64 
+L 450.54 -29.64 
+L 450.10 -29.64 
+L 449.66 -29.64 
+L 449.21 -29.64 
+L 448.77 -29.64 
+L 448.33 -29.64 
+L 447.88 -29.64 
+L 447.44 -29.64 
+L 447.00 -29.64 
+L 446.55 -29.64 
+L 446.11 -29.64 
+L 445.67 -29.64 
+L 445.22 -29.64 
+L 444.78 -29.64 
+L 444.33 -29.64 
+L 443.89 -29.64 
+L 443.45 -29.64 
+L 443.00 -29.64 
+L 442.56 -29.64 
+L 442.12 -29.64 
+L 441.67 -29.64 
+L 441.23 -29.64 
+L 440.79 -29.64 
+L 440.34 -29.64 
+L 439.90 -29.64 
+L 439.46 -29.64 
+L 439.01 -29.64 
+L 438.57 -29.64 
+L 438.13 -29.64 
+L 437.68 -29.64 
+L 437.24 -29.64 
+L 436.79 -29.64 
+L 436.35 -29.64 
+L 435.91 -29.64 
+L 435.46 -29.64 
+L 435.02 -29.64 
+L 434.58 -29.64 
+L 434.13 -29.64 
+L 433.69 -29.64 
+L 433.25 -29.64 
+L 432.80 -29.64 
+L 432.36 -29.64 
+L 431.92 -29.64 
+L 431.47 -29.64 
+L 431.03 -29.64 
+L 430.58 -29.64 
+L 430.14 -29.64 
+L 429.70 -29.64 
+L 429.25 -29.64 
+L 428.81 -29.64 
+L 428.37 -29.64 
+L 427.92 -29.64 
+L 427.48 -29.64 
+L 427.04 -29.64 
+L 426.59 -29.64 
+L 426.15 -29.64 
+L 425.71 -29.64 
+L 425.26 -29.64 
+L 424.82 -29.64 
+L 424.38 -29.64 
+L 423.93 -29.64 
+L 423.49 -29.64 
+L 423.04 -29.64 
+L 422.60 -29.64 
+L 422.16 -29.64 
+L 421.71 -29.64 
+L 421.27 -29.64 
+L 420.83 -29.64 
+L 420.38 -29.64 
+L 419.94 -29.64 
+L 419.50 -29.64 
+L 419.05 -29.64 
+L 418.61 -29.64 
+L 418.17 -29.64 
+L 417.72 -29.64 
+L 417.28 -29.64 
+L 416.84 -29.64 
+L 416.39 -29.64 
+L 415.95 -29.64 
+L 415.50 -29.64 
+L 415.06 -29.64 
+L 414.62 -29.64 
+L 414.17 -29.64 
+L 413.73 -29.64 
+L 413.29 -29.64 
+L 412.84 -29.64 
+L 412.40 -29.64 
+L 411.96 -29.64 
+L 411.51 -29.64 
+L 411.07 -29.64 
+L 410.63 -29.64 
+L 410.18 -29.64 
+L 409.74 -29.64 
+L 409.29 -29.64 
+L 408.85 -29.64 
+L 408.41 -29.64 
+L 407.96 -29.64 
+L 407.52 -29.64 
+L 407.08 -29.64 
+L 406.63 -29.64 
+L 406.19 -29.64 
+L 405.75 -29.64 
+L 405.30 -29.64 
+L 404.86 -29.64 
+L 404.42 -29.64 
+L 403.97 -29.64 
+L 403.53 -29.64 
+L 403.09 -29.64 
+L 402.64 -29.64 
+L 402.20 -29.64 
+L 401.75 -29.64 
+L 401.31 -29.64 
+L 400.87 -29.64 
+L 400.42 -29.64 
+L 399.98 -29.64 
+L 399.54 -29.64 
+L 399.09 -29.64 
+L 398.65 -29.64 
+L 398.21 -29.64 
+L 397.76 -29.64 
+L 397.32 -29.64 
+L 396.88 -29.64 
+L 396.43 -29.64 
+L 395.99 -29.64 
+L 395.54 -29.64 
+L 395.10 -29.64 
+L 394.66 -29.64 
+L 394.21 -29.64 
+L 393.77 -29.64 
+L 393.33 -29.64 
+L 392.88 -29.64 
+L 392.44 -29.64 
+L 392.00 -29.64 
+L 391.55 -29.64 
+L 391.11 -29.64 
+L 390.67 -29.64 
+L 390.22 -29.64 
+L 389.78 -29.64 
+L 389.34 -29.64 
+L 388.89 -29.64 
+L 388.45 -29.64 
+L 388.00 -29.64 
+L 387.56 -29.64 
+L 387.12 -29.64 
+L 386.67 -29.64 
+L 386.23 -29.64 
+L 385.79 -29.64 
+L 385.34 -29.64 
+L 384.90 -29.64 
+L 384.46 -29.64 
+L 384.01 -29.64 
+L 383.57 -29.64 
+L 383.13 -29.64 
+L 382.68 -29.64 
+L 382.24 -29.64 
+L 381.79 -29.64 
+L 381.35 -29.64 
+L 380.91 -29.64 
+L 380.46 -29.64 
+L 380.02 -29.64 
+L 379.58 -29.64 
+L 379.13 -29.64 
+L 378.69 -29.64 
+L 378.25 -29.64 
+L 377.80 -29.64 
+L 377.36 -29.64 
+L 376.92 -29.64 
+L 376.47 -29.64 
+L 376.03 -29.64 
+L 375.59 -29.64 
+L 375.14 -29.64 
+L 374.70 -29.64 
+L 374.25 -29.64 
+L 373.81 -29.64 
+L 373.37 -29.64 
+L 372.92 -29.64 
+L 372.48 -29.64 
+L 372.04 -29.64 
+L 371.59 -29.64 
+L 371.15 -29.64 
+L 370.71 -29.64 
+L 370.26 -29.64 
+L 369.82 -29.64 
+L 369.38 -29.64 
+L 368.93 -29.64 
+L 368.49 -29.64 
+L 368.04 -29.64 
+L 367.60 -29.64 
+L 367.16 -29.64 
+L 366.71 -29.64 
+L 366.27 -29.64 
+L 365.83 -29.64 
+L 365.38 -29.64 
+z
+" style="stroke: var(--primary-soft); stroke-opacity: 0.8"/>
+    </defs>
+    <g clip-path="url(#m12af32-p02c75eb8b0)">
+     <use xlink:href="#m12af32-m1e40e33b34" x="0" y="232.39" style="fill: var(--primary-soft); fill-opacity: 0.8; stroke: var(--primary-soft); stroke-opacity: 0.8"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 365.38 195.30 
+L 366.71 193.30 
+L 368.04 190.86 
+L 369.38 187.86 
+L 370.71 184.20 
+L 372.04 179.90 
+L 373.81 173.31 
+L 376.03 163.98 
+L 378.25 153.53 
+L 380.02 144.17 
+L 382.24 131.19 
+L 385.79 110.07 
+L 387.56 100.81 
+L 389.78 90.47 
+L 393.33 74.96 
+L 394.66 69.76 
+L 395.99 65.41 
+L 396.88 63.11 
+L 397.76 61.28 
+L 398.65 59.89 
+L 399.54 58.82 
+L 400.87 57.64 
+L 402.64 56.42 
+L 403.97 55.69 
+L 405.30 55.23 
+L 406.19 55.17 
+L 407.08 55.40 
+L 407.96 55.96 
+L 408.85 56.89 
+L 409.74 58.22 
+L 410.63 59.95 
+L 411.96 63.21 
+L 414.17 69.64 
+L 416.39 75.89 
+L 420.38 86.50 
+L 421.71 90.80 
+L 423.49 97.34 
+L 430.58 124.74 
+L 432.80 131.98 
+L 434.58 137.06 
+L 436.35 141.49 
+L 438.57 146.39 
+L 447.00 164.03 
+L 449.66 168.88 
+L 452.76 173.97 
+L 457.20 180.73 
+L 459.86 184.44 
+L 461.63 186.60 
+L 463.41 188.40 
+L 465.18 189.81 
+L 467.40 191.20 
+L 473.17 194.35 
+L 475.38 195.41 
+L 477.60 196.22 
+L 481.59 197.33 
+L 487.36 198.78 
+L 491.79 199.67 
+L 495.34 200.09 
+L 498.00 200.47 
+L 498.00 200.47 
+" clip-path="url(#m12af32-p02c75eb8b0)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 372.98 185.04 
+L 456.60 185.04 
+" clip-path="url(#m12af32-p02c75eb8b0)" style="fill: none; stroke: var(--text); stroke-width: 5"/>
+   </g>
+   <g>
+    <path d="M 358.75 202.75 
+L 504.64 202.75 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 13px;  text-anchor: middle; fill: var(--text)" x="412.43" y="49.27" transform="rotate(-0 412.43 49.27)">mean = 1.1</text>
+   </g>
+   <g>
+    <text style="font-size: 12.5px;  text-anchor: end; fill: var(--text-muted)" x="372.98" y="171.71" transform="rotate(-0 372.98 171.71)">0.76</text>
+   </g>
+   <g>
+    <text style="font-size: 12.5px;  text-anchor: start; fill: var(--text-muted)" x="456.60" y="171.71" transform="rotate(-0 456.60 171.71)">1.4</text>
+   </g>
+   <g>
+    <text style="font-size: 13px;  text-anchor: middle; fill: var(--text)" x="414.79" y="146.67" transform="rotate(-0 414.79 146.67)">94% HDI</text>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 14.5px;  text-anchor: start; fill: var(--text)" x="358.75" y="19.65" transform="rotate(-0 358.75 19.65)">error</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m12af32-p607a3b5413">
+   <rect x="8.64" y="25.65" width="145.88" height="177.1"/>
+  </clipPath>
+  <clipPath id="m12af32-ped942f59f2">
+   <rect x="183.69" y="25.65" width="145.88" height="177.1"/>
+  </clipPath>
+  <clipPath id="m12af32-p02c75eb8b0">
+   <rect x="358.75" y="25.65" width="145.88" height="177.1"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>We can see that the model comes to the same conclusion as the standard linear regression: A slope of around 3.2 and an intercept of around 2.2. We even see that the standard error is about 1.1. But here, we also get credible intervals for free!</p>
-<p>Looking at these figures, it seems like the model is still unsure about the parameters. Look at the slope, for example. With a probability of 94%, the slope <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf--> is between 2.7 and 3.7, which is still a rather wide interval. The same goes for the other parameters we estimated.</p>
+<p>Looking at these figures, it seems like the model is still unsure about the parameters. Look at the slope, for example. With a probability of 94%, the slope <em>a</em> is between 2.7 and 3.7, which is still a rather wide interval. The same goes for the other parameters we estimated.</p>
 <blockquote>The great thing about Bayesian reasoning: All of these distributions narrow down further, i.e. the model gets more certain the more data we provide.</blockquote>
-<p>This is all good, but the goal was not to estimate the model’s parameters. Don’t get me wrong, it’s nice to have them, but actually, we are interested in getting <strong>predictions</strong> for new values of <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->.</p>
+<p>This is all good, but the goal was not to estimate the model’s parameters. Don’t get me wrong, it’s nice to have them, but actually, we are interested in getting <strong>predictions</strong> for new values of <em>x</em>.</p>
 <h3>Getting Predictions</h3>
 <p>Unfortunately, this is not as straightforward as in scikit-learn’s fit-predict paradigm. It’s still easy, and you can create a model with changeable inputs as follows:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">with</span> pm.Model() <span class="hljs-keyword">as</span> predictive_model:
@@ -134,7 +3202,7 @@ az.plot_posterior(trace)</code></pre></div>
     obs = pm.Normal(<span class="hljs-string">&#x27;observation&#x27;</span>, a*x_ + b, s, observed=y_)
     
     trace = pm.sample()</code></pre></div>
-<p>I have marked the changes for you in bold. It’s basically telling the model to use a placeholder <span class="tf" data-t="&lt;em>x_ &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf--> which was initially filled with our training data <span class="tf" data-t="&lt;em>x. &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->.We then <em>train </em>the model, i.e. get posterior distributions for all of the parameters. We can pass the model new data via</p>
+<p>I have marked the changes for you in bold. It’s basically telling the model to use a placeholder <em>x_ </em> which was initially filled with our training data <em>x. </em>.We then <em>train </em>the model, i.e. get posterior distributions for all of the parameters. We can pass the model new data via</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -158,19 +3226,854 @@ plt.xlabel(<span class="hljs-string">&#x27;$x$&#x27;</span>)
 plt.ylabel(<span class="hljs-string">&#x27;$y$&#x27;</span>)
 plt.ylim(-<span class="hljs-number">14</span>, <span class="hljs-number">16</span>)
 plt.legend(loc=<span class="hljs-string">&#x27;upper left&#x27;</span>)</code></pre></div>
-<figure><img src="img/1-k8oZvtgBetvR0OoP_E3ONw.webp" alt="Linear regression fit through scatter points with a prediction mean line and a wide shaded uncertainty band of plus or minus three sigma." width="1071" height="520" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-k8oZvtgBetvR0OoP_E3ONw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 561.123984 348.88" width="561" role="img" aria-label="Linear regression fit through scatter points with a prediction mean line and a wide shaded uncertainty band of plus or minus three sigma.">
+ <g>
+  <g>
+   <path d="M 0 348.88 
+L 561.12 348.88 
+L 561.12 0 
+L 0 0 
+L 0 348.88 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 52.18 301.24 
+L 548.18 301.24 
+L 548.18 8.64 
+L 52.18 8.64 
+L 52.18 301.24 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m8673cf-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m8673cf-m6a9aebe293" x="52.18" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="52.18" y="318.99" transform="rotate(-0 52.18 318.99)">-3</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m8673cf-m6a9aebe293" x="134.85" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="134.85" y="318.99" transform="rotate(-0 134.85 318.99)">-2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m8673cf-m6a9aebe293" x="217.52" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="217.52" y="318.99" transform="rotate(-0 217.52 318.99)">-1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m8673cf-m6a9aebe293" x="300.18" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="300.18" y="318.99" transform="rotate(-0 300.18 318.99)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m8673cf-m6a9aebe293" x="382.85" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="382.85" y="318.99" transform="rotate(-0 382.85 318.99)">1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m8673cf-m6a9aebe293" x="465.52" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="465.52" y="318.99" transform="rotate(-0 465.52 318.99)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m8673cf-m6a9aebe293" x="548.18" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="548.18" y="318.99" transform="rotate(-0 548.18 318.99)">3</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="300.18" y="336.87" transform="rotate(-0 300.18 336.87)">x</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 52.18 262.22 
+L 548.18 262.22 
+" clip-path="url(#m8673cf-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="267.35" transform="rotate(-0 48.68 267.35)">-10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 213.46 
+L 548.18 213.46 
+" clip-path="url(#m8673cf-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="218.58" transform="rotate(-0 48.68 218.58)">-5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 164.69 
+L 548.18 164.69 
+" clip-path="url(#m8673cf-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="169.82" transform="rotate(-0 48.68 169.82)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 115.92 
+L 548.18 115.92 
+" clip-path="url(#m8673cf-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="121.05" transform="rotate(-0 48.68 121.05)">5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 67.16 
+L 548.18 67.16 
+" clip-path="url(#m8673cf-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="72.28" transform="rotate(-0 48.68 72.28)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 52.18 18.39 
+L 548.18 18.39 
+" clip-path="url(#m8673cf-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.68" y="23.52" transform="rotate(-0 48.68 23.52)">15</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="154.94" transform="rotate(-90 19.27 154.94)">y</text>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="m8673cf-m230e586160" d="M 52.18 -151.74 
+L 52.18 -72.25 
+L 62.31 -76.27 
+L 72.43 -80.98 
+L 82.55 -85.40 
+L 92.67 -88.64 
+L 102.80 -93.75 
+L 112.92 -98.21 
+L 123.04 -102.03 
+L 133.16 -106.30 
+L 143.29 -110.26 
+L 153.41 -114.68 
+L 163.53 -119.11 
+L 173.65 -122.97 
+L 183.78 -127.12 
+L 193.90 -131.23 
+L 204.02 -134.81 
+L 214.14 -139.29 
+L 224.27 -143.15 
+L 234.39 -146.93 
+L 244.51 -151.57 
+L 254.63 -155.45 
+L 264.76 -159.33 
+L 274.88 -163.21 
+L 285.00 -166.99 
+L 295.12 -171.47 
+L 305.25 -174.41 
+L 315.37 -178.69 
+L 325.49 -182.28 
+L 335.61 -186.42 
+L 345.74 -190.01 
+L 355.86 -193.78 
+L 365.98 -197.50 
+L 376.10 -201.49 
+L 386.23 -204.22 
+L 396.35 -208.28 
+L 406.47 -211.95 
+L 416.59 -215.55 
+L 426.71 -219.74 
+L 436.84 -223.02 
+L 446.96 -226.21 
+L 457.08 -230.05 
+L 467.20 -233.34 
+L 477.33 -236.28 
+L 487.45 -240.34 
+L 497.57 -243.92 
+L 507.69 -246.80 
+L 517.82 -250.66 
+L 527.94 -253.78 
+L 538.06 -257.26 
+L 548.18 -260.47 
+L 548.18 -337.79 
+L 548.18 -337.79 
+L 538.06 -333.73 
+L 527.94 -329.20 
+L 517.82 -324.77 
+L 507.69 -321.37 
+L 497.57 -316.71 
+L 487.45 -312.27 
+L 477.33 -308.27 
+L 467.20 -303.91 
+L 457.08 -299.98 
+L 446.96 -295.83 
+L 436.84 -291.68 
+L 426.71 -286.98 
+L 416.59 -283.69 
+L 406.47 -279.50 
+L 396.35 -275.70 
+L 386.23 -271.63 
+L 376.10 -266.81 
+L 365.98 -263.32 
+L 355.86 -259.15 
+L 345.74 -255.61 
+L 335.61 -251.86 
+L 325.49 -248.03 
+L 315.37 -244.09 
+L 305.25 -240.44 
+L 295.12 -235.85 
+L 285.00 -232.56 
+L 274.88 -228.90 
+L 264.76 -225.44 
+L 254.63 -221.45 
+L 244.51 -217.48 
+L 234.39 -214.54 
+L 224.27 -210.57 
+L 214.14 -206.56 
+L 204.02 -203.47 
+L 193.90 -199.58 
+L 183.78 -196.19 
+L 173.65 -192.57 
+L 163.53 -188.78 
+L 153.41 -185.63 
+L 143.29 -182.60 
+L 133.16 -178.57 
+L 123.04 -175.44 
+L 112.92 -171.46 
+L 102.80 -168.35 
+L 92.67 -165.56 
+L 82.55 -161.60 
+L 72.43 -157.81 
+L 62.31 -154.99 
+L 52.18 -151.74 
+z
+"/>
+    </defs>
+    <g clip-path="url(#m8673cf-p08d6fd98ad)">
+     <use xlink:href="#m8673cf-m230e586160" x="0" y="348.88" style="fill: var(--evergreen-300); fill-opacity: 0.55"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 52.18 236.87 
+L 62.31 233.24 
+L 72.43 229.47 
+L 82.55 225.37 
+L 92.67 221.77 
+L 102.80 217.82 
+L 112.92 214.04 
+L 123.04 210.13 
+L 133.16 206.43 
+L 143.29 202.44 
+L 153.41 198.72 
+L 163.53 194.93 
+L 173.65 191.10 
+L 183.78 187.22 
+L 193.90 183.46 
+L 204.02 179.73 
+L 214.14 175.94 
+L 224.27 172.01 
+L 234.39 168.13 
+L 244.51 164.35 
+L 254.63 160.42 
+L 264.76 156.49 
+L 274.88 152.82 
+L 285.00 149.09 
+L 295.12 145.21 
+L 305.25 141.44 
+L 315.37 137.48 
+L 325.49 133.71 
+L 335.61 129.73 
+L 345.74 126.06 
+L 355.86 122.41 
+L 365.98 118.46 
+L 376.10 114.72 
+L 386.23 110.95 
+L 396.35 106.88 
+L 406.47 103.14 
+L 416.59 99.25 
+L 426.71 95.51 
+L 436.84 91.52 
+L 446.96 87.85 
+L 457.08 83.85 
+L 467.20 80.25 
+L 477.33 76.59 
+L 487.45 72.57 
+L 497.57 68.55 
+L 507.69 64.79 
+L 517.82 61.16 
+L 527.94 57.38 
+L 538.06 53.37 
+L 548.18 49.74 
+" clip-path="url(#m8673cf-p08d6fd98ad)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 52.18 301.24 
+L 52.18 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 52.18 301.24 
+L 548.18 301.24 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--primary)" x="60.45" y="33.99" transform="rotate(-0 60.45 33.99)">prediction mean ± 3σ</text>
+   </g>
+   <g>
+    <defs>
+     <path id="m8673cf-mce0cd8ff9c" d="M 0 2.91 
+C 0.77 2.91 1.51 2.60 2.06 2.06 
+C 2.60 1.51 2.91 0.77 2.91 0 
+C 2.91 -0.77 2.60 -1.51 2.06 -2.06 
+C 1.51 -2.60 0.77 -2.91 0 -2.91 
+C -0.77 -2.91 -1.51 -2.60 -2.06 -2.06 
+C -2.60 -1.51 -2.91 -0.77 -2.91 0 
+C -2.91 0.77 -2.60 1.51 -2.06 2.06 
+C -1.51 2.60 -0.77 2.91 0 2.91 
+z
+" style="stroke: var(--text)"/>
+    </defs>
+    <g clip-path="url(#m8673cf-p08d6fd98ad)">
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="163.84" y="200.52" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="343.94" y="131.77" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="391.20" y="103.69" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="332.07" y="150.88" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="170.59" y="185.02" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="404.51" y="99.19" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="376.75" y="103.01" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="280.39" y="141.22" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="328.24" y="120.39" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="394.75" y="103.65" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="354.30" y="116.03" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="187.57" y="190.99" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="273.41" y="150.48" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="280.96" y="169.54" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="314.81" y="150.01" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="433.09" y="93.76" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="281.34" y="148.82" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="426.67" y="101.92" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="191.53" y="169.59" style="fill: var(--text); stroke: var(--text)"/>
+     <use xlink:href="#m8673cf-mce0cd8ff9c" x="277.29" y="158.28" style="fill: var(--text); stroke: var(--text)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m8673cf-p08d6fd98ad">
+   <rect x="52.18" y="8.64" width="496" height="292.6"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <h2>Conclusion and Outlook</h2>
 <p>In this article, you have learned the difference between regular linear regression and its Bayesian counterpart. Linear regression models output single values as predictions, while Bayesian linear regression models can output distributions as predictions.</p>
-<p>This has the advantage that we can quantify the uncertainty for our predictions, and be careful when the prediction interval is too large. In our example, we could see that the slope is clearly positive. Maybe it is not 3.2, but with a high probability, it is between 1.7 and 3.7. <em>In fact, I used 3 as a slope and 2 as an intercept. </em>So, if it is better to underestimate the true <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->, let us use 1.7 as the slope. If overestimating is better, we could use 2.7.</p>
+<p>This has the advantage that we can quantify the uncertainty for our predictions, and be careful when the prediction interval is too large. In our example, we could see that the slope is clearly positive. Maybe it is not 3.2, but with a high probability, it is between 1.7 and 3.7. <em>In fact, I used 3 as a slope and 2 as an intercept. </em>So, if it is better to underestimate the true <em>y</em>, let us use 1.7 as the slope. If overestimating is better, we could use 2.7.</p>
 <p>We have used PyMC to implement Bayesian linear regression for one variable. Of course, you can add as many variables as you wish as long as your machine can handle them. Either explicitly like</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>a = pm.Normal(<span class="hljs-string">&#x27;slope&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">16</span>)
 a2 = pm.Normal(<span class="hljs-string">&#x27;slope2&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">16</span>)
 a3 = pm.Normal(<span class="hljs-string">&#x27;slope3&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">16</span>)</code></pre></div>
 <p>or more compact and scalable as</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>a = pm.Normal(<span class="hljs-string">&#x27;slopes&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">16</span>, shape=<span class="hljs-number">3</span>)</code></pre></div>
-<p>Now, you should try it out on your own! It’s fun to play around with, especially if you leave the path of very simple models. You can use different distributions than the normal distribution for <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->, for example, the <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution" rel="noopener">Student’s <span class="tf" data-t="&lt;em>t&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span><!--/tf-->-distribution</a> or the <a href="https://en.wikipedia.org/wiki/Cauchy_distribution" rel="noopener">Cauchy distribution</a>.</p>
+<p>Now, you should try it out on your own! It’s fun to play around with, especially if you leave the path of very simple models. You can use different distributions than the normal distribution for <em>y</em>, for example, the <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution" rel="noopener">Student’s <em>t</em>-distribution</a> or the <a href="https://en.wikipedia.org/wiki/Cauchy_distribution" rel="noopener">Cauchy distribution</a>.</p>
 <p>The tails of these two distributions are wider than the ones of the normal distribution. This has the effect that outliers don’t surprise, and hence influence the model as much as in the case of the normal distribution.</p>
-<figure><img src="img/1-UgXrD6gcNpR1bBVPyM1ZaQ.webp" alt="3 different distributions. Note that the normal distribution has the highest peak, but flattens rapidly towards the edges." width="1016" height="480" loading="lazy"><figcaption>3 different distributions. Note that the normal distribution has the highest peak, but flattens rapidly towards the edges.</figcaption></figure>
+<figure class="diagram" data-src="img/1-UgXrD6gcNpR1bBVPyM1ZaQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 300.08" width="513" role="img" aria-label="3 different distributions. Note that the normal distribution has the highest peak, but flattens rapidly towards the edges.">
+ <g>
+  <g>
+   <path d="M 0 300.08 
+L 513.28 300.08 
+L 513.28 0 
+L 0 0 
+L 0 300.08 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 8.64 270.44 
+L 504.64 270.44 
+L 504.64 8.64 
+L 8.64 8.64 
+L 8.64 270.44 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m3f806f-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m3f806f-m6a9aebe293" x="58.24" y="270.44" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="58.24" y="288.19" transform="rotate(-0 58.24 288.19)">-4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m3f806f-m6a9aebe293" x="157.44" y="270.44" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="157.44" y="288.19" transform="rotate(-0 157.44 288.19)">-2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m3f806f-m6a9aebe293" x="256.64" y="270.44" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="256.64" y="288.19" transform="rotate(-0 256.64 288.19)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m3f806f-m6a9aebe293" x="355.84" y="270.44" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="355.84" y="288.19" transform="rotate(-0 355.84 288.19)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m3f806f-m6a9aebe293" x="455.04" y="270.44" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="455.04" y="288.19" transform="rotate(-0 455.04 288.19)">4</text>
+     </g>
+    </g>
+   </g>
+   <g/>
+   <g>
+    <path d="M 8.64 270.43 
+L 62.09 270.32 
+L 77.01 270.09 
+L 86.95 269.74 
+L 94.41 269.28 
+L 100.62 268.71 
+L 106.84 267.89 
+L 111.81 267.01 
+L 116.79 265.87 
+L 120.51 264.81 
+L 124.24 263.54 
+L 127.97 262.03 
+L 131.70 260.25 
+L 135.43 258.17 
+L 139.16 255.73 
+L 142.89 252.92 
+L 145.38 250.81 
+L 147.86 248.50 
+L 150.35 245.98 
+L 152.84 243.25 
+L 155.32 240.28 
+L 157.81 237.07 
+L 160.29 233.61 
+L 164.02 227.94 
+L 167.75 221.67 
+L 171.48 214.79 
+L 175.21 207.31 
+L 178.94 199.21 
+L 182.67 190.54 
+L 186.40 181.31 
+L 190.13 171.58 
+L 195.10 157.92 
+L 201.32 140.03 
+L 218.72 89.08 
+L 222.45 78.89 
+L 226.18 69.28 
+L 229.91 60.37 
+L 232.39 54.89 
+L 234.88 49.82 
+L 237.37 45.20 
+L 239.85 41.06 
+L 242.34 37.43 
+L 244.83 34.33 
+L 247.31 31.80 
+L 248.55 30.75 
+L 249.80 29.84 
+L 251.04 29.08 
+L 252.28 28.48 
+L 253.53 28.02 
+L 254.77 27.72 
+L 256.01 27.56 
+L 257.26 27.56 
+L 258.50 27.72 
+L 259.74 28.02 
+L 260.99 28.48 
+L 262.23 29.08 
+L 263.47 29.84 
+L 264.72 30.75 
+L 267.20 32.99 
+L 269.69 35.81 
+L 272.17 39.18 
+L 274.66 43.06 
+L 277.15 47.45 
+L 279.63 52.30 
+L 282.12 57.58 
+L 284.60 63.25 
+L 288.33 72.41 
+L 292.06 82.23 
+L 297.04 96.12 
+L 303.25 114.26 
+L 315.68 150.85 
+L 320.66 164.84 
+L 325.63 178.12 
+L 329.36 187.52 
+L 333.09 196.39 
+L 336.82 204.68 
+L 340.54 212.37 
+L 344.27 219.45 
+L 348.00 225.92 
+L 351.73 231.78 
+L 355.46 237.07 
+L 359.19 241.79 
+L 361.68 244.64 
+L 364.16 247.27 
+L 367.89 250.81 
+L 371.62 253.90 
+L 375.35 256.59 
+L 379.08 258.90 
+L 382.81 260.88 
+L 386.54 262.57 
+L 390.27 263.99 
+L 394.00 265.19 
+L 397.73 266.19 
+L 402.70 267.26 
+L 407.67 268.08 
+L 413.89 268.84 
+L 420.10 269.37 
+L 427.56 269.79 
+L 437.51 270.12 
+L 451.18 270.32 
+L 476.04 270.42 
+L 504.64 270.43 
+L 504.64 270.43 
+" clip-path="url(#m3f806f-pbede264b23)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 8.64 267.87 
+L 26.04 267.11 
+L 40.96 266.24 
+L 53.39 265.29 
+L 64.57 264.21 
+L 74.52 263.02 
+L 83.22 261.74 
+L 90.68 260.44 
+L 98.14 258.90 
+L 104.35 257.39 
+L 110.57 255.65 
+L 115.54 254.06 
+L 120.51 252.28 
+L 125.49 250.26 
+L 130.46 247.98 
+L 135.43 245.41 
+L 139.16 243.26 
+L 142.89 240.91 
+L 146.62 238.32 
+L 150.35 235.49 
+L 154.08 232.38 
+L 157.81 228.98 
+L 161.54 225.25 
+L 165.27 221.16 
+L 169.00 216.70 
+L 172.73 211.82 
+L 176.45 206.51 
+L 180.18 200.74 
+L 183.91 194.49 
+L 187.64 187.73 
+L 191.37 180.46 
+L 195.10 172.68 
+L 198.83 164.40 
+L 202.56 155.64 
+L 207.53 143.29 
+L 212.50 130.34 
+L 228.67 87.49 
+L 232.39 78.44 
+L 234.88 72.81 
+L 237.37 67.58 
+L 239.85 62.80 
+L 242.34 58.55 
+L 244.83 54.88 
+L 247.31 51.83 
+L 248.55 50.56 
+L 249.80 49.46 
+L 251.04 48.54 
+L 252.28 47.80 
+L 253.53 47.24 
+L 254.77 46.87 
+L 256.01 46.68 
+L 257.26 46.68 
+L 258.50 46.87 
+L 259.74 47.24 
+L 260.99 47.80 
+L 262.23 48.54 
+L 263.47 49.46 
+L 264.72 50.56 
+L 265.96 51.83 
+L 268.44 54.88 
+L 270.93 58.55 
+L 273.42 62.80 
+L 275.90 67.58 
+L 278.39 72.81 
+L 282.12 81.39 
+L 285.85 90.64 
+L 290.82 103.65 
+L 305.74 143.29 
+L 310.71 155.64 
+L 314.44 164.40 
+L 318.17 172.68 
+L 321.90 180.46 
+L 325.63 187.73 
+L 329.36 194.49 
+L 333.09 200.74 
+L 336.82 206.51 
+L 340.54 211.82 
+L 344.27 216.70 
+L 348.00 221.16 
+L 351.73 225.25 
+L 355.46 228.98 
+L 359.19 232.38 
+L 362.92 235.49 
+L 366.65 238.32 
+L 370.38 240.91 
+L 374.11 243.26 
+L 377.84 245.41 
+L 382.81 247.98 
+L 387.78 250.26 
+L 392.76 252.28 
+L 397.73 254.06 
+L 402.70 255.65 
+L 408.92 257.39 
+L 415.13 258.90 
+L 422.59 260.44 
+L 430.05 261.74 
+L 438.75 263.02 
+L 447.45 264.08 
+L 457.40 265.07 
+L 468.58 265.98 
+L 482.26 266.85 
+L 497.18 267.57 
+L 504.64 267.87 
+L 504.64 267.87 
+" clip-path="url(#m3f806f-pbede264b23)" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 8.64 262.98 
+L 26.04 261.87 
+L 40.96 260.70 
+L 54.63 259.42 
+L 67.06 258.02 
+L 78.25 256.53 
+L 88.19 254.97 
+L 96.90 253.39 
+L 105.60 251.57 
+L 113.06 249.77 
+L 120.51 247.72 
+L 126.73 245.78 
+L 132.95 243.59 
+L 137.92 241.63 
+L 142.89 239.47 
+L 147.86 237.07 
+L 152.84 234.41 
+L 157.81 231.44 
+L 161.54 228.99 
+L 165.27 226.32 
+L 169.00 223.42 
+L 172.73 220.25 
+L 176.45 216.80 
+L 180.18 213.03 
+L 183.91 208.90 
+L 187.64 204.40 
+L 191.37 199.48 
+L 195.10 194.11 
+L 198.83 188.25 
+L 202.56 181.89 
+L 206.29 174.98 
+L 210.02 167.53 
+L 213.75 159.54 
+L 217.48 151.05 
+L 222.45 139.05 
+L 231.15 117.11 
+L 236.12 104.94 
+L 239.85 96.54 
+L 242.34 91.50 
+L 244.83 87.03 
+L 247.31 83.25 
+L 248.55 81.65 
+L 249.80 80.25 
+L 251.04 79.07 
+L 252.28 78.12 
+L 253.53 77.39 
+L 254.77 76.91 
+L 256.01 76.67 
+L 257.26 76.67 
+L 258.50 76.91 
+L 259.74 77.39 
+L 260.99 78.12 
+L 262.23 79.07 
+L 263.47 80.25 
+L 264.72 81.65 
+L 265.96 83.25 
+L 268.44 87.03 
+L 270.93 91.50 
+L 273.42 96.54 
+L 275.90 102.05 
+L 279.63 110.93 
+L 285.85 126.55 
+L 292.06 142.11 
+L 297.04 153.93 
+L 300.77 162.26 
+L 304.49 170.08 
+L 308.22 177.34 
+L 311.95 184.07 
+L 315.68 190.26 
+L 319.41 195.95 
+L 323.14 201.17 
+L 326.87 205.95 
+L 330.60 210.32 
+L 334.33 214.32 
+L 338.06 217.98 
+L 341.79 221.34 
+L 345.52 224.42 
+L 349.25 227.24 
+L 352.98 229.83 
+L 357.95 232.97 
+L 362.92 235.78 
+L 367.89 238.30 
+L 372.87 240.58 
+L 377.84 242.64 
+L 384.05 244.93 
+L 390.27 246.97 
+L 396.48 248.78 
+L 403.94 250.70 
+L 411.40 252.38 
+L 420.10 254.10 
+L 428.81 255.58 
+L 438.75 257.05 
+L 449.94 258.46 
+L 462.37 259.79 
+L 476.04 261.01 
+L 490.96 262.12 
+L 504.64 262.98 
+L 504.64 262.98 
+" clip-path="url(#m3f806f-pbede264b23)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g/>
+   <g/>
+   <g/>
+   <g>
+    <path d="M 8.64 270.44 
+L 8.64 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 8.64 270.44 
+L 504.64 270.44 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <g>
+     <path d="M 385.79 25.66 
+L 398.79 25.66 
+L 411.79 25.66 
+" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="422.19" y="30.21" transform="rotate(-0 422.19 30.21)">Normal</text>
+    </g>
+    <g>
+     <path d="M 385.79 45.16 
+L 398.79 45.16 
+L 411.79 45.16 
+" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="422.19" y="49.71" transform="rotate(-0 422.19 49.71)">Student's t</text>
+    </g>
+    <g>
+     <path d="M 385.79 64.67 
+L 398.79 64.67 
+L 411.79 64.67 
+" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="422.19" y="69.22" transform="rotate(-0 422.19 69.22)">Cauchy</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m3f806f-pbede264b23">
+   <rect x="8.64" y="8.64" width="496" height="261.8"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--><figcaption>3 different distributions. Note that the normal distribution has the highest peak, but flattens rapidly towards the edges.</figcaption></figure>
 <p>Maybe we don’t want to predict continuous values at all but counts instead. In this case, we could use the <a href="https://en.wikipedia.org/wiki/Poisson_distribution" rel="noopener">Poisson distribution</a> via</p>
 <figure class="formula" data-src="img/1-A-4pfBecNNrTObcEDg_7hA.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>∼</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">i</mi></mrow><mo stretchy="false">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y \sim \mathrm{Poi}(ax + b)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Poi</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span></span></figure>
 <p>The possibilities are endless. Check your data, think about which distribution makes sense, or just test a lot of different distributions in the worst case! You can even create more complex models, such as Bayesian neural networks if you want. Just start with your own projects, and you will get more experience with this whole topic and become a <em>Bayesian Master</em>.</p>
