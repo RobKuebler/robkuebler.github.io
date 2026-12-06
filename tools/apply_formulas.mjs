@@ -9,11 +9,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const katex = createRequire(import.meta.url)(join(ROOT, "assets/vendor/katex-0.16.11/katex.min.js"));
+const katex = createRequire(import.meta.url)(join(ROOT, "assets/vendor/katex-0.19.1/katex.min.js"));
 const formulas = JSON.parse(readFileSync(join(ROOT, "tools/formulas.json"), "utf8"));
 // Formulas wider than the 672px column get shrunk (--fs = font-size factor) so they fit like the old images did; measured, see formula_sizes.json
 const sizes = JSON.parse(readFileSync(join(ROOT, "tools/formula_sizes.json"), "utf8"));
-const CSS = '  <link rel="stylesheet" href="/assets/vendor/katex-0.16.11/katex.min.css" />\n';
+const CSS = '  <link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css" />\n';
 const GENERIC = /^(images? (by|created by) (me|the author|author)\.?)$/i;  // captions that only say "made by the author"
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

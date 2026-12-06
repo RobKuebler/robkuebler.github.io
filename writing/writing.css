@@ -4,15 +4,26 @@
 .page-header .lead a { color: var(--link); }
 
 /* Article body */
-.prose { max-width: 42rem; margin-inline: auto; }
+/* Reading column: 40rem at 1.125rem Figtree is about 70 characters per line, leading opens up with the longer text size */
+article.section { padding-block: var(--space-12) var(--space-24); }
+.prose { max-width: 40rem; margin-inline: auto; font-size: 1.125rem; line-height: 1.7; }
 .prose > * + * { margin-top: var(--space-6); }
+/* Phones: a 335px column at 18px is only ~33 characters per line; 17px gives ~38 and keeps the line from breaking too often */
+@media (max-width: 480px) { .prose { font-size: 1.0625rem; line-height: 1.65; } }
+/* Inline code: 14px inside 18px text reads small, so scale with the text and lift it onto a sunken chip */
+.prose :not(pre) > code { font-size: 0.9em; padding: 0.1em 0.35em; border-radius: var(--radius-xs); background: var(--surface-sunken); }
+.prose blockquote :not(pre) > code { background: var(--surface); }
+.prose :is(h2, h3) { text-wrap: balance; }
 .prose h2 { font-family: var(--font-display); font-size: clamp(1.5625rem, 3vw, 1.875rem); font-weight: 600; line-height: 1.18; letter-spacing: -0.015em; margin-top: var(--space-12); }
 .prose h3 { font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; line-height: 1.3; margin-top: var(--space-8); }
 .prose h2 + *, .prose h3 + * { margin-top: var(--space-3); }
 .prose ul, .prose ol { padding-left: var(--space-6); }
 .prose li + li { margin-top: var(--space-2); }
+/* Vertical rhythm: text blocks 24px apart, every block element (code, callout, figure, table, formula, diagram) 32px above and below; directly under a heading it tightens to 12px */
+.prose > :is(.code, blockquote, figure) { margin-block: var(--space-8); }
+.prose > :is(h2, h3) + :is(.code, blockquote, figure) { margin-top: var(--space-3); }
 .prose figure { margin-block: var(--space-8); }
-.prose figure img { margin-inline: auto; border-radius: var(--radius-md); height: auto; }
+.prose figure img { margin-inline: auto; border-radius: var(--radius-lg); height: auto; }
 .prose figure.formula { overflow-x: auto; overflow-y: hidden; padding-block: var(--space-2); font-size: calc(1.15rem * var(--fs, 1)); }
 .prose .tf .katex { font-size: 1.05em; }
 .prose figure.formula .katex-display { margin: 0; width: max-content; min-width: 100%; }
@@ -53,10 +64,10 @@
 .prose figcaption { margin-top: var(--space-2); text-align: center; font-size: 0.8125rem; line-height: 1.45; font-weight: 500; color: var(--text-subtle); }
 /* Code window: sunken Linen well like the slide decks, bar with dots, language and copy button */
 .code { border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-sunken); color: var(--text); border: 1px solid var(--border); }
-.code-bar { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4); border-bottom: 1px solid var(--border); }
+.code-bar { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4); border-bottom: 1px solid var(--border); }
 .code-dots { flex: none; width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--terracotta-400); box-shadow: 18px 0 0 var(--marigold-400), 36px 0 0 var(--sage-400); margin-right: 36px; }
 .code-lang { flex: 1; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted); }
-.code-copy { display: none; align-items: center; min-height: var(--control-sm); padding-inline: var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: transparent; color: var(--text); font: 600 0.8125rem/1 var(--font-text); cursor: pointer; transition: background-color .2s var(--ease-out), color .2s var(--ease-out); }
+.code-copy { display: none; align-items: center; min-height: var(--control-md); padding-inline: var(--space-4); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: transparent; color: var(--text); font: 600 0.8125rem/1 var(--font-text); cursor: pointer; transition: background-color .2s var(--ease-out), color .2s var(--ease-out); }
 .js .code-copy { display: inline-flex; }
 .code-copy:hover { background: var(--surface); }
 .code-copy[data-done] { color: var(--primary-text); border-color: var(--primary-text); }
@@ -68,7 +79,11 @@
 .code .hljs-comment { color: var(--neutral-700); font-style: italic; }
 .code .hljs-built_in, .code .hljs-type, .code .hljs-meta { color: var(--lake-700); }
 .code .hljs-title { color: var(--lake-700); font-weight: 600; }
-.prose blockquote { padding-left: var(--space-5); border-left: 3px solid var(--accent); font-family: var(--font-display); font-size: 1.25rem; line-height: 1.45; color: var(--text); }
+/* shared.css has a global .accent { color: marigold } that also hits KaTeX hats (X̄, p̂): keep formula hats in the text colour (Marigold is ~2:1 on Linen) */
+.prose .katex .accent { color: inherit; }
+.prose blockquote { padding: var(--space-5) var(--space-6); border-radius: var(--radius-lg); background: var(--primary-soft); font-family: var(--font-display); font-size: 1.25rem; line-height: 1.45; color: var(--primary-text); }
+/* Callouts are already set apart by size, face and tint; Medium-import italics on top are a third emphasis, so use bold inside them */
+.prose blockquote em { font-style: normal; }
 .page-header .origin a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* Index: same link treatment as the homepage Writing section (no underline until hover) */
@@ -76,8 +91,8 @@
 .feature-article:hover, .feature-article:has(.stretched:focus-visible) { box-shadow: var(--shadow-md); }
 .feature-article .stat-line { display: flex; align-items: baseline; gap: var(--space-2); }
 .feature-article .views { font-weight: 600; }
-.feature-article h3 a { color: var(--text); text-decoration: none; }
-.feature-article:hover h3 a, .feature-article h3 a:focus-visible { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.feature-article h2 a { color: var(--text); text-decoration: none; }
+.feature-article:hover h2 a, .feature-article h2 a:focus-visible { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .year { font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; margin-top: var(--space-12); color: var(--text-subtle); }
 .year:first-of-type { margin-top: var(--space-6); }
 .article-list { list-style: none; margin-top: var(--space-3); border-top: 1px solid var(--border); }
@@ -86,3 +101,25 @@
 .article-list a:hover { color: var(--text); }
 .article-list a:hover .h3, .article-list a:focus-visible .h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .article-list .h3 { font-size: 1.0625rem; font-weight: 600; }
+
+/* Section links: the heading text is the anchor (set by copy.js) */
+.prose .h-link { color: inherit; text-decoration: none; }
+.prose .h-link:hover, .prose .h-link:focus-visible { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* End of article: back to the list, then the neighbouring articles */
+.article-end { max-width: 40rem; margin: var(--space-16) auto 0; padding-top: var(--space-8); border-top: 1px solid var(--border); display: grid; gap: var(--space-6); justify-items: start; }
+.article-end-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); width: 100%; }
+.article-end-link { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); color: var(--text); text-decoration: none; transition: box-shadow .25s var(--ease-out); }
+.article-end-link:hover { box-shadow: var(--shadow-md); color: var(--text); }
+.article-end-link:hover .h3, .article-end-link:focus-visible .h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.article-end-link .h3 { font-size: 1.0625rem; line-height: 1.35; }
+
+/* Print: black on white, no chrome, show where links go */
+@media print {
+  .site-nav, .site-footer, .skip-link, .article-end, .code-copy, .dg-controls { display: none; }
+  .page-header, .section { background: none; color: #000; padding-block: 0; }
+  .page-header * { color: #000; }
+  .prose { max-width: none; font-size: 11pt; }
+  .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+  .prose figure, .code, .tbl-wrap { break-inside: avoid; }
+}

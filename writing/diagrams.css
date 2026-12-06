@@ -141,6 +141,9 @@
 .dg-sm { font-size: calc(0.8125rem * var(--dg-boost, 1)); }
 .dg-num { font-size: calc(1.5rem * var(--dg-boost, 1)); font-weight: 600; }
 
+/* phones: a wide figure keeps at least 60% of its drawn size (copy.js sets min-width) and scrolls sideways rather than shrinking its labels below ~10px */
+.diagram { overflow-x: auto; overscroll-behavior-x: contain; }
+.diagram:focus-visible { outline-offset: -2px; }
 /* phones: the figure shrinks to fit, so lift the text to keep it readable */
 @container (max-width: 520px) { .dg-svg.dg-boost { --dg-boost: 1.35; } }
 

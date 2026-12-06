@@ -14,7 +14,7 @@ const script = 'document.fonts.ready.then(()=>{const res={};document.querySelect
   'for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],c=B[j],ox=Math.min(a.x+a.w,c.x+c.w)-Math.max(a.x,c.x),oy=Math.min(a.y+a.h,c.y+c.h)-Math.max(a.y,c.y);if(ox>2&&oy>2)iss.push("overlap:"+a.t+"|"+c.t)}res[fg.dataset.k]=iss});document.getElementById("o").textContent=JSON.stringify(res)})';
 const run = (b) => {
   const f = 'tools/diagrams/_bc.html';
-  writeFileSync(f, '<!doctype html><meta charset=utf-8><link rel=stylesheet href=/assets/fonts/fonts.css><link rel=stylesheet href=/shared.css><link rel=stylesheet href=/writing/diagrams.css><link rel=stylesheet href=/assets/vendor/katex-0.16.11/katex.min.css><body>' + figs(b) + '<pre id=o></pre><script>' + script + '</script>');
+  writeFileSync(f, '<!doctype html><meta charset=utf-8><link rel=stylesheet href=/assets/fonts/fonts.css><link rel=stylesheet href=/shared.css><link rel=stylesheet href=/writing/diagrams.css><link rel=stylesheet href=/assets/vendor/katex-0.19.1/katex.min.css><body>' + figs(b) + '<pre id=o></pre><script>' + script + '</script>');
   try { const dom = execFileSync('google-chrome', ['--headless=new', '--no-sandbox', '--virtual-time-budget=8000', '--dump-dom', 'http://localhost:8001/' + f], { maxBuffer: 1 << 28 }).toString(); const m = dom.match(/<pre id="o">([\s\S]*?)<\/pre>/); return JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')); } finally { rmSync(f); }
 };
 const base = run(1), big = run(BOOST), ok = [];

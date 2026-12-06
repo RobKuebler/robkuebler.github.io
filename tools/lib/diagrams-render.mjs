@@ -1,7 +1,7 @@
 // Shared renderer for the conceptual figures in /writing. Pure functions: spec in, static inline SVG out.
 // Colours and type come from /writing/diagrams.css (which only aliases shared.css tokens); nothing here knows a colour.
 import { createRequire } from 'node:module';
-const katex = createRequire(import.meta.url)('../../assets/vendor/katex-0.16.11/katex.min.js');
+const katex = createRequire(import.meta.url)('../../assets/vendor/katex-0.19.1/katex.min.js');
 let uid = 0;
 export const resetIds = () => { uid = 0; }; // ids are per page, so apply_diagrams resets per article and re-runs stay stable
 const f = (n) => Math.round(n * 100) / 100;

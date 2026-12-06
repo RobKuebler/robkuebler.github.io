@@ -1,7 +1,7 @@
 
 const fs=require('fs');
 const R=require('path').join(__dirname,'..','..');
-const katex=require(R+'/assets/vendor/katex-0.16.11/katex.min.js');
+const katex=require(R+'/assets/vendor/katex-0.19.1/katex.min.js');
 const dec=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#x27;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const SUP={'²':'2','³':'3','¹':'1','⁰':'0','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','ᵈ':'d','ᵀ':'T','ᴬ':'A','ᴮ':'B','ᶜ':'C','ᴸ':'L','ᴿ':'R','⁺':'+','⁻':'-'};

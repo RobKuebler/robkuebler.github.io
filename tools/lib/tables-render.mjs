@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const katex = createRequire(import.meta.url)(join(ROOT, "assets/vendor/katex-0.16.11/katex.min.js"));
+const katex = createRequire(import.meta.url)(join(ROOT, "assets/vendor/katex-0.19.1/katex.min.js"));
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // "$…$" -> inline KaTeX, everything else escaped text

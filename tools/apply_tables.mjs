@@ -10,7 +10,7 @@ import { renderInner, figureClass, inline } from "./lib/tables-render.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const tables = JSON.parse(readFileSync(join(ROOT, "tools/tables.json"), "utf8"));
-const KATEX = '  <link rel="stylesheet" href="/assets/vendor/katex-0.16.11/katex.min.css" />\n';
+const KATEX = '  <link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css" />\n';
 const GENERIC = /^(images? (by|created by) (me|the author|author)\.?)$/i;  // captions that only say "made by the author"
 const esc = (s) => s.replace(/[.*+?^$(){}|[\]\\]/g, "\\$&");
 

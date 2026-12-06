@@ -36,7 +36,7 @@ for (const [article, list] of Object.entries(byArticle)) {
     done++;
   }
   if (!html.includes('/writing/diagrams.css')) html = html.replace(/(<link rel="stylesheet" href="\/writing\/writing.css" \/>)/, '$1\n  <link rel="stylesheet" href="/writing/diagrams.css" />');
-  if (html.includes('class="katex"') && !html.includes('katex.min.css')) html = html.replace(/(<link rel="stylesheet" href="\/writing\/diagrams.css" \/>)/, '$1\n  <link rel="stylesheet" href="/assets/vendor/katex-0.16.11/katex.min.css" />');
+  if (html.includes('class="katex"') && !html.includes('katex.min.css')) html = html.replace(/(<link rel="stylesheet" href="\/writing\/diagrams.css" \/>)/, '$1\n  <link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css" />');
   if (anim && !html.includes('/writing/diagrams.js')) html = html.replace(/(<script src="\/writing\/copy.js" defer><\/script>)/, '$1\n  <script src="/writing/diagrams.js" defer></script>');
   if (!dry) writeFileSync(path, html);
 }
