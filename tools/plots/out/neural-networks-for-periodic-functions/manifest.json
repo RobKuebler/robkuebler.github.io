@@ -1,0 +1,90 @@
+[
+ {
+  "slug": "neural-networks-for-periodic-functions",
+  "src": "img/1-UAX1RzvbTlrZxU5L91uEaQ.webp",
+  "svg": "tools/plots/out/neural-networks-for-periodic-functions/1UAX1RzvbTlrZxU5L91uEaQ.svg",
+  "origin": "approx",
+  "note": "",
+  "alt": "Noisy sine wave data from x = -6 to 6, about two periods."
+ },
+ {
+  "slug": "neural-networks-for-periodic-functions",
+  "src": "img/1-aBWX2YxGh2H49hSdY69U1g.webp",
+  "svg": "tools/plots/out/neural-networks-for-periodic-functions/1aBWX2YxGh2H49hSdY69U1g.svg",
+  "origin": "approx",
+  "note": "numpy re-implementation of the Keras model (1 hidden layer, 1000 ReLU units)",
+  "alt": "The same noisy sine data with a ReLU network fit: a piecewise-linear curve that follows the wave but is a bit off at the edges."
+ },
+ {
+  "slug": "neural-networks-for-periodic-functions",
+  "src": "img/1-QhPkVxumanLFEpIOkQ8Jeg.webp",
+  "svg": "tools/plots/out/neural-networks-for-periodic-functions/1QhPkVxumanLFEpIOkQ8Jeg.svg",
+  "origin": "approx",
+  "note": "",
+  "alt": "ReLU network extrapolated far beyond the data: the red curve turns into straight lines going up on the right and down on the left."
+ },
+ {
+  "slug": "neural-networks-for-periodic-functions",
+  "src": "img/1-Nkmw6wrs1pFm68Yi9y2A2Q.webp",
+  "svg": "tools/plots/out/neural-networks-for-periodic-functions/1Nkmw6wrs1pFm68Yi9y2A2Q.svg",
+  "origin": "approx",
+  "note": "",
+  "alt": "Sigmoid network extrapolated: the curve saturates into flat plateaus on both sides of the small data region."
+ },
+ {
+  "slug": "neural-networks-for-periodic-functions",
+  "src": "img/1-tRZA_Yd_UtANKmz88xZIBA.webp",
+  "svg": "tools/plots/out/neural-networks-for-periodic-functions/1tRZA_Yd_UtANKmz88xZIBA.svg",
+  "origin": "approx",
+  "note": "",
+  "alt": "Tanh network extrapolated: it also flattens into constant plateaus on both sides of the data."
+ },
+ {
+  "slug": "neural-networks-for-periodic-functions",
+  "src": "img/1-FhMIjwipXGIfvUlGBftoKQ.webp",
+  "svg": "tools/plots/out/neural-networks-for-periodic-functions/1FhMIjwipXGIfvUlGBftoKQ.svg",
+  "origin": "approx",
+  "note": "numpy re-implementation of the Keras model",
+  "alt": "Sine model with one hidden node: the red curve continues the blue noisy training data as a clean periodic wave in both directions."
+ },
+ {
+  "slug": "neural-networks-for-periodic-functions",
+  "src": "img/1-UsTastTbf1nt54mFuWfpsA.webp",
+  "svg": "tools/plots/out/neural-networks-for-periodic-functions/1UsTastTbf1nt54mFuWfpsA.svg",
+  "origin": "approx",
+  "note": "illustrative: the long wave outside the data depends on the random initialisation",
+  "alt": "Sine model with 100 hidden nodes overfits: outside the blue training region the red curve picks up an additional slow oscillation and drifts downwards."
+ },
+ {
+  "slug": "neural-networks-for-periodic-functions",
+  "src": "img/1-zGSX_ZVjz3okLC7X3nNaHg.webp",
+  "svg": "tools/plots/out/neural-networks-for-periodic-functions/1zGSX_ZVjz3okLC7X3nNaHg.svg",
+  "origin": "approx",
+  "note": "",
+  "alt": "Snake model with 5 hidden nodes: the red curve shows fast oscillations riding on an upward trend that appears out of nowhere."
+ },
+ {
+  "slug": "neural-networks-for-periodic-functions",
+  "src": "img/1-R0NiqxFNjKAohcafapEmIw.webp",
+  "svg": "tools/plots/out/neural-networks-for-periodic-functions/1R0NiqxFNjKAohcafapEmIw.svg",
+  "origin": "code",
+  "note": "",
+  "alt": "Toy time series over 50 steps: a noisy upward linear trend from 0 to about 45 with a small repeating wiggle."
+ },
+ {
+  "slug": "neural-networks-for-periodic-functions",
+  "src": "img/1-u4uc1Xxtghpo2B-r7PDC2g.webp",
+  "svg": "tools/plots/out/neural-networks-for-periodic-functions/1u4uc1Xxtghpo2Br7PDC2g.svg",
+  "origin": "approx",
+  "note": "trend + seasonality model re-implemented in numpy",
+  "alt": "After training, the model line follows the noisy data and extrapolates to step 100 with a linear upward trend and a small repeating wave."
+ },
+ {
+  "slug": "neural-networks-for-periodic-functions",
+  "src": "img/1-PPlDBkMMTQcTQ4njsbaisA.webp",
+  "svg": "tools/plots/out/neural-networks-for-periodic-functions/1PPlDBkMMTQcTQ4njsbaisA.svg",
+  "origin": "approx",
+  "note": "seasonality drawn as the dominant sinusoid of the fitted wave",
+  "alt": "Decomposition of the fitted model: a straight rising trend line follows the data, and a separate small repeating wave near zero is the seasonality."
+ }
+]

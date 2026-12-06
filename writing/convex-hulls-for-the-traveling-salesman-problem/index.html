@@ -6,6 +6,7 @@
   <title>Convex Hulls for the Traveling Salesman Problem – Robert Kübler</title>
   <meta name="description" content="Improve your tours with the convex hulls as waypoints" />
   <script src="/writing/copy.js" defer></script>
+  <script src="/writing/diagrams.js" defer></script>
   <link rel="canonical" href="https://medium.com/@dr-robert-kuebler/convex-hulls-for-the-traveling-salesman-problem-71622e1867bf" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Convex Hulls for the Traveling Salesman Problem" />
@@ -59,7 +60,2272 @@
 <p>The convex hull serves as a reasonable subtour to start with, and then it gets completed in the second step. In the following animation, I used the gift wrapping algorithm to find the convex hull as step 1 and then extended this subtour via the greedy insertion heuristic as step 2. For step 3, I tried the swap and two-opt heuristics, but they could not improve the tour in this case, also check out this article:</p>
 <p><a href="https://allaboutalgorithms.com/improvement-heuristics-for-the-traveling-salesman-problem-in-python-d89c07f218b2" rel="noopener">Improvement Heuristics for the Traveling Salesman Problem in Python</a></p>
 <p>Here is what I got:</p>
-<figure><img src="img/1-cZzKPzCMZduJ9E7jdKpT7Q.webp" alt="Meta algorithm animation: hull cities are linked first, then the remaining cities are inserted until the tour closes at length 4.72" width="640" height="480" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-cZzKPzCMZduJ9E7jdKpT7Q.webp"><svg class="dg-svg dg-mpl dg-slides" viewBox="0 0 348.38 369.297344" width="348" role="img" aria-label="Animation of the convex hull insertion meta algorithm: the 30 cities, then their convex hull as the first tour, then the remaining cities inserted one by one at the cheapest position until the tour has length 4.72."><g class="dg-frame" data-label="Step 1: the cities">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <defs>
+     <path id="m14ef87f0-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f0-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f0-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f0-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 0.00</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f0-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 2: convex hull">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 272.35 68.29 
+L 277.76 112.70 
+L 298.47 319.95 
+L 297.18 336.69 
+L 96.06 347.88 
+L 36.95 321.66 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f1-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f1-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f1-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f1-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f1-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.37</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f1-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 1 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 298.47 319.95 
+L 297.18 336.69 
+L 96.06 347.88 
+L 36.95 321.66 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f2-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f2-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f2-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f2-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f2-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.37</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f2-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 2 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 298.47 319.95 
+L 297.18 336.69 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f3-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f3-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f3-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f3-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f3-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.38</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f3-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 3 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 298.47 319.95 
+L 297.18 336.69 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f4-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f4-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f4-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f4-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f4-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.38</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f4-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 4 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 298.47 319.95 
+L 297.18 336.69 
+L 204.11 326.97 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f5-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f5-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f5-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f5-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f5-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.38</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f5-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 5 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 204.11 326.97 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f6-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f6-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f6-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f6-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f6-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.40</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f6-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 6 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 256.74 191.19 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 204.11 326.97 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f7-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f7-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f7-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f7-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f7-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.42</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f7-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 7 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 256.74 191.19 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 204.11 326.97 
+L 154.65 321.53 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f8-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f8-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f8-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f8-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f8-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.44</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f8-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 8 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 126.19 102.67 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 256.74 191.19 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 204.11 326.97 
+L 154.65 321.53 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f9-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f9-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f9-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f9-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f9-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.47</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f9-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 9 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 126.19 102.67 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 256.74 191.19 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 204.11 326.97 
+L 154.65 321.53 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f10-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f10-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f10-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f10-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f10-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.48</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f10-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 10 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 256.74 191.19 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 204.11 326.97 
+L 154.65 321.53 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f11-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f11-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f11-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f11-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f11-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.51</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f11-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 11 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 256.74 191.19 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f12-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f12-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f12-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f12-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f12-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.54</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f12-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 12 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 256.74 191.19 
+L 252.11 292.76 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f13-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f13-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f13-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f13-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f13-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.61</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f13-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 13 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 230.85 152.69 
+L 256.74 191.19 
+L 252.11 292.76 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f14-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f14-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f14-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f14-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f14-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.70</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f14-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 14 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 230.85 152.69 
+L 256.74 191.19 
+L 252.11 292.76 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 222.65 296.23 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f15-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f15-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f15-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f15-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f15-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.79</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f15-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 15 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 230.85 152.69 
+L 256.74 191.19 
+L 252.11 292.76 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 222.65 296.23 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 84.32 161.72 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f16-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f16-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f16-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f16-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f16-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 3.89</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f16-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 16 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 169.93 143.45 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 230.85 152.69 
+L 256.74 191.19 
+L 252.11 292.76 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 222.65 296.23 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 84.32 161.72 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f17-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f17-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f17-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f17-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f17-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 4.05</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f17-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 17 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 169.93 143.45 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 230.85 152.69 
+L 256.74 191.19 
+L 196.62 245.35 
+L 252.11 292.76 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 222.65 296.23 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 84.32 161.72 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f18-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f18-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f18-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f18-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f18-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 4.22</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f18-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 18 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 169.93 143.45 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 230.85 152.69 
+L 256.74 191.19 
+L 196.62 245.35 
+L 196.69 267.05 
+L 252.11 292.76 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 222.65 296.23 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 84.32 161.72 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f19-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f19-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f19-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f19-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f19-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 4.25</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f19-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 19 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 169.93 143.45 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 230.85 152.69 
+L 256.74 191.19 
+L 196.62 245.35 
+L 185.28 246.55 
+L 196.69 267.05 
+L 252.11 292.76 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 222.65 296.23 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 84.32 161.72 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f20-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f20-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f20-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f20-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f20-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 4.29</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f20-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 20 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 169.93 143.45 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 230.85 152.69 
+L 256.74 191.19 
+L 196.62 245.35 
+L 185.28 246.55 
+L 196.69 267.05 
+L 252.11 292.76 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 222.65 296.23 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 117.61 210.95 
+L 84.32 161.72 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f21-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f21-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f21-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f21-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f21-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 4.53</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f21-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 21 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 169.93 143.45 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 230.85 152.69 
+L 256.74 191.19 
+L 196.62 245.35 
+L 185.28 246.55 
+L 196.69 267.05 
+L 252.11 292.76 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 222.65 296.23 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 117.55 226.30 
+L 117.61 210.95 
+L 84.32 161.72 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f22-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f22-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f22-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f22-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f22-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 4.58</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f22-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 22 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 169.93 143.45 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 230.85 152.69 
+L 256.74 191.19 
+L 196.62 245.35 
+L 185.28 246.55 
+L 196.69 267.05 
+L 252.11 292.76 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 222.65 296.23 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 117.55 226.30 
+L 124.19 228.46 
+L 117.61 210.95 
+L 84.32 161.72 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f23-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f23-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f23-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f23-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f23-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 4.62</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f23-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g><g class="dg-frame" data-label="Step 3: insert city 23 of 23">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 348.38 369.29 
+L 348.38 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 27.41 69.05 
+L 64.49 106.17 
+L 126.19 102.67 
+L 169.93 143.45 
+L 182.49 100.27 
+L 225.28 75.51 
+L 272.35 68.29 
+L 277.76 112.70 
+L 230.85 152.69 
+L 256.74 191.19 
+L 196.62 245.35 
+L 185.28 246.55 
+L 196.69 267.05 
+L 252.11 292.76 
+L 282.13 299.44 
+L 298.47 319.95 
+L 297.18 336.69 
+L 222.65 296.23 
+L 204.11 326.97 
+L 154.65 321.53 
+L 145.75 315.37 
+L 135.72 338.63 
+L 96.06 347.88 
+L 36.95 321.66 
+L 43.37 208.36 
+L 117.55 226.30 
+L 124.28 246.06 
+L 124.19 228.46 
+L 117.61 210.95 
+L 84.32 161.72 
+L 27.41 69.05 
+" clip-path="url(#m14ef87f24-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m14ef87f24-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m14ef87f24-p04d9fd3a8a)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m14ef87f24-mcf46e96e91" x="36.95" y="321.66"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="145.75" y="315.37"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="297.18" y="336.69"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="185.28" y="246.55"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="282.13" y="299.44"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="124.28" y="246.06"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="96.06" y="347.88"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="154.65" y="321.53"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="204.11" y="326.97"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="117.61" y="210.95"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="298.47" y="319.95"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="64.49" y="106.17"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="27.41" y="69.05"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="196.69" y="267.05"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="277.76" y="112.70"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="126.19" y="102.67"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="84.32" y="161.72"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="182.49" y="100.27"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="117.55" y="226.30"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="256.74" y="191.19"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="230.85" y="152.69"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="225.28" y="75.51"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="169.93" y="143.45"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="135.72" y="338.63"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="252.11" y="292.76"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="272.35" y="68.29"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="222.65" y="296.23"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="124.19" y="228.46"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="43.37" y="208.36"/>
+     <use xlink:href="#m14ef87f24-mcf46e96e91" x="196.62" y="245.35"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="174.19" y="21.55" transform="rotate(-0 174.19 21.55)">Length = 4.72</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m14ef87f24-p04d9fd3a8a">
+   <rect x="8.64" y="29.55" width="331.1" height="331.1"/>
+  </clipPath>
+ </defs>
+</g></svg><!--/dg--></figure>
 <h3>Preparations</h3>
 <p>We can reuse a lot of code from the other three articles that I linked. For convenience, I will paste it here. For the convex hull in step 1, you can use the following code:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">check_is_left</span>(<span class="hljs-params">a, b, c</span>):
@@ -183,14 +2449,271 @@ improved_result = hill_climb(distance_matrix, result, swap_step, max_iter=<span 
     plt.axis(<span class="hljs-string">&quot;off&quot;</span>)
     
 plot(improved_result, cities)</code></pre></div>
-<figure><img src="img/1-Vfmj4XHNsB4cUE5RbdH8Cg.webp" alt="Tour after an improvement step, with length shown in the title and the crossing edges untangled" width="576" height="439" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-Vfmj4XHNsB4cUE5RbdH8Cg.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 338.282382 369.297344" width="338" role="img" aria-label="A tour through 30 random cities that starts from the convex hull and inserts the remaining cities greedily; its total length is 4.72.">
+ <g>
+  <g>
+   <path d="M 0 369.29 
+L 338.28 369.29 
+L 338.28 0 
+L 0 0 
+L 0 369.29 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 23.23 45.43 
+L 63.14 85.39 
+L 129.58 81.62 
+L 176.67 125.52 
+L 190.18 79.03 
+L 236.25 52.37 
+L 286.92 44.60 
+L 292.75 92.41 
+L 242.25 135.46 
+L 270.12 176.92 
+L 205.39 235.22 
+L 193.19 236.51 
+L 205.47 258.58 
+L 265.13 286.26 
+L 297.45 293.46 
+L 315.05 315.54 
+L 313.66 333.56 
+L 233.42 290.00 
+L 213.46 323.09 
+L 160.21 317.24 
+L 150.63 310.61 
+L 139.83 335.64 
+L 97.13 345.60 
+L 33.50 317.38 
+L 40.41 195.40 
+L 120.27 214.71 
+L 127.52 235.98 
+L 127.42 217.04 
+L 120.34 198.18 
+L 84.49 145.18 
+L 23.23 45.43 
+" clip-path="url(#m3163a0-p24116b8311)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m3163a0-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#m3163a0-p24116b8311)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#m3163a0-mcf46e96e91" x="33.50" y="317.38"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="150.63" y="310.61"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="313.66" y="333.56"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="193.19" y="236.51"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="297.45" y="293.46"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="127.52" y="235.98"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="97.13" y="345.60"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="160.21" y="317.24"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="213.46" y="323.09"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="120.34" y="198.18"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="315.05" y="315.54"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="63.14" y="85.39"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="23.23" y="45.43"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="205.47" y="258.58"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="292.75" y="92.41"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="129.58" y="81.62"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="84.49" y="145.18"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="190.18" y="79.03"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="120.27" y="214.71"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="270.12" y="176.92"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="242.25" y="135.46"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="236.25" y="52.37"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="176.67" y="125.52"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="139.83" y="335.64"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="265.13" y="286.26"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="286.92" y="44.60"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="233.42" y="290.00"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="127.42" y="217.04"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="40.41" y="195.40"/>
+     <use xlink:href="#m3163a0-mcf46e96e91" x="205.39" y="235.22"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 600; font-size: 17px;  text-anchor: middle; fill: var(--text)" x="169.14" y="21.55" transform="rotate(-0 169.14 21.55)">Length = 4.72</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m3163a0-p24116b8311">
+   <rect x="8.64" y="29.55" width="321.00" height="331.1"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>The result is better than using the greedy insertion heuristic in step 2 alone.</p>
 <h2>Discussion</h2>
 <p>Okay, so we started with a special kind of sub tour — the convex hull — and used this as a basis for our full tour. But why does this even make sense?</p>
 <h3>Correctness</h3>
 <p>Eilon, Watson-Gandy, and Christofides have the answer:</p>
 <blockquote>The order in which the cities appear in the optimal tour is the same as in <strong><em>the convex hull.</em></strong></blockquote>
-<figure><img src="img/1-_k5ztHcrWqQ4JvdmHOUF3w.webp" alt="Optimal tour for the cities with the convex hull dashed; the seven hull cities are visited in the same order" width="576" height="493" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-_k5ztHcrWqQ4JvdmHOUF3w.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 375.608241 412.373724" width="376" role="img" aria-label="Optimal tour through the 30 cities with the convex hull dashed. The seven hull cities, numbered 1 to 7, are visited in the same order along the tour as along the hull.">
+ <g>
+  <g>
+   <path d="M 0 412.37 
+L 375.60 412.37 
+L 375.60 0 
+L 0 0 
+L 0 412.37 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 24.92 29.34 
+L 319.28 28.42 
+L 325.78 81.79 
+L 350.68 330.86 
+L 349.13 350.98 
+L 107.42 364.42 
+L 36.39 332.91 
+L 24.92 29.34 
+" clip-path="url(#md40211-pbf3f133cb2)" style="fill: none; stroke-dasharray: 6,4.5; stroke-dashoffset: 0; stroke: var(--text-muted); stroke-width: 1.5"/>
+   </g>
+   <g>
+    <path d="M 24.92 29.34 
+L 143.64 69.74 
+L 196.21 118.75 
+L 211.29 66.85 
+L 262.72 37.10 
+L 319.28 28.42 
+L 325.78 81.79 
+L 269.41 129.85 
+L 300.52 176.12 
+L 228.27 241.20 
+L 214.65 242.64 
+L 228.36 267.28 
+L 259.55 302.36 
+L 294.96 298.18 
+L 331.03 306.21 
+L 350.68 330.86 
+L 349.13 350.98 
+L 237.27 339.29 
+L 177.84 332.76 
+L 167.14 325.36 
+L 155.08 353.30 
+L 107.42 364.42 
+L 36.39 332.91 
+L 141.34 242.05 
+L 141.23 220.91 
+L 133.25 218.31 
+L 133.32 199.86 
+L 44.10 196.75 
+L 93.31 140.70 
+L 69.48 73.95 
+L 24.92 29.34 
+" clip-path="url(#md40211-pbf3f133cb2)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g/>
+   <g/>
+   <g>
+    <defs>
+     <path id="md40211-mcf46e96e91" d="M 0 3.39 
+C 0.89 3.39 1.76 3.03 2.39 2.39 
+C 3.03 1.76 3.39 0.89 3.39 0 
+C 3.39 -0.89 3.03 -1.76 2.39 -2.39 
+C 1.76 -3.03 0.89 -3.39 0 -3.39 
+C -0.89 -3.39 -1.76 -3.03 -2.39 -2.39 
+C -3.03 -1.76 -3.39 -0.89 -3.39 0 
+C -3.39 0.89 -3.03 1.76 -2.39 2.39 
+C -1.76 3.03 -0.89 3.39 0 3.39 
+z
+" style="stroke: var(--bg); stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#md40211-pbf3f133cb2)">
+     <g style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.5"><use xlink:href="#md40211-mcf46e96e91" x="36.39" y="332.91"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="167.14" y="325.36"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="349.13" y="350.98"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="214.65" y="242.64"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="331.03" y="306.21"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="141.34" y="242.05"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="107.42" y="364.42"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="177.84" y="332.76"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="237.27" y="339.29"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="133.32" y="199.86"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="350.68" y="330.86"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="69.48" y="73.95"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="24.92" y="29.34"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="228.36" y="267.28"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="325.78" y="81.79"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="143.64" y="69.74"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="93.31" y="140.70"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="211.29" y="66.85"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="133.25" y="218.31"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="300.52" y="176.12"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="269.41" y="129.85"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="262.72" y="37.10"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="196.21" y="118.75"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="155.08" y="353.30"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="294.96" y="298.18"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="319.28" y="28.42"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="259.55" y="302.36"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="141.23" y="220.91"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="44.10" y="196.75"/>
+     <use xlink:href="#md40211-mcf46e96e91" x="228.27" y="241.20"/>
+    </g></g>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 15px;  text-anchor: middle; fill: var(--text)" x="14.93" y="23.43" transform="rotate(-0 14.93 23.43)">1</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 15px;  text-anchor: middle; fill: var(--text)" x="326.00" y="20.03" transform="rotate(-0 326.00 20.03)">2</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 15px;  text-anchor: middle; fill: var(--text)" x="334.60" y="74.81" transform="rotate(-0 334.60 74.81)">3</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 15px;  text-anchor: middle; fill: var(--text)" x="361.36" y="343.80" transform="rotate(-0 361.36 343.80)">4</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 15px;  text-anchor: middle; fill: var(--text)" x="358.99" y="364.82" transform="rotate(-0 358.99 364.82)">5</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 15px;  text-anchor: middle; fill: var(--text)" x="99.11" y="379.58" transform="rotate(-0 99.11 379.58)">6</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 15px;  text-anchor: middle; fill: var(--text)" x="24.62" y="344.40" transform="rotate(-0 24.62 344.40)">7</text>
+   </g>
+   <g>
+    <g>
+     <path d="M 59.17 390.86 
+L 72.17 390.86 
+L 85.17 390.86 
+" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="95.57" y="395.41" transform="rotate(-0 95.57 395.41)">Optimal tour</text>
+    </g>
+    <g>
+     <path d="M 203.77 390.86 
+L 216.77 390.86 
+L 229.77 390.86 
+" style="fill: none; stroke-dasharray: 6,4.5; stroke-dashoffset: 0; stroke: var(--text-muted); stroke-width: 1.5"/>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="240.17" y="395.41" transform="rotate(-0 240.17 395.41)">Convex hull</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="md40211-pbf3f133cb2">
+   <rect x="8.64" y="11.62" width="358.32" height="369.6"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>You can that the cities in the optimal tour and the convex hull appear in the same order, 1 to 7. This is true for any Euclidean TSP, and the reason is quite intuitive: if you have a tour that visits the hull cities in a different order, let us say we start in hull city 1 and the next hull city is 5. Then we have a tour from the top left corner to the bottom right corner. At some point, we have to visit the hull cities 2 and 6. The path between them will intersect the path between the hull cities 1 and 5.</p>
 <figure class="diagram" data-src="img/1-qBjYb1xuuX6frkcP1R55Hg.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 214" width="640" role="img" aria-label="Four points with edges that stick out of them. On the left, two edges cross. After untangling, on the right, the same four points are connected by two edges that no longer cross."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><path class="dg-e" d="M4 8 L64 20"/><path class="dg-e" d="M242 42 L270 4"/><path class="dg-e" d="M24 136 L94 127"/><path class="dg-e" d="M227 171 L239 206"/><path class="dg-e" d="M374 8 L430 22"/><path class="dg-e" d="M607 44 L628 4"/><path class="dg-e" d="M390 138 L459 128"/><path class="dg-e" d="M592 172 L604 208"/><path class="dg-e dg-e-bold dg-k-c1 dg-e-bold" d="M64 20 L227 171"/><path class="dg-e dg-e-bold dg-k-c1 dg-e-bold" d="M242 42 L94 127"/><path class="dg-e dg-e-bold dg-k-c3 dg-e-bold" d="M430 22 L607 44"/><path class="dg-e dg-e-bold dg-k-c3 dg-e-bold" d="M459 128 L592 172"/><path class="dg-e dg-e-bold dg-e-bold" d="M286 92 L358 92" marker-end="url(#dg1a)"/><circle class="dg-pt k-c4" cx="64" cy="20" r="8"/><circle class="dg-pt k-c4" cx="242" cy="42" r="8"/><circle class="dg-pt k-c4" cx="94" cy="127" r="8"/><circle class="dg-pt k-c4" cx="227" cy="171" r="8"/><circle class="dg-pt k-c4" cx="430" cy="22" r="8"/><circle class="dg-pt k-c4" cx="607" cy="44" r="8"/><circle class="dg-pt k-c4" cx="459" cy="128" r="8"/><circle class="dg-pt k-c4" cx="592" cy="172" r="8"/><text class="dg-t dg-free" x="316" y="68" text-anchor="middle" dominant-baseline="central">untangle</text></svg><!--/dg--></figure>
 <p>If we have such an intersection, we can immediately create a better tour by untangling it, such as the two-opt heuristic is doing. Hence, an optimal tour visits the city in the same order as the convex hull.</p>
@@ -225,7 +2748,7 @@ plot(improved_result, cities)</code></pre></div>
 
 <span class="hljs-built_in">print</span>(counter)</code></pre></div>
 <h3>Run-time and memory</h3>
-<p>Computing a convex hull is faster than the heuristics, so performance-wise it makes sense to use convex hulls as a preprocessing step. The gift wrapping algorithm that I implemented runs in time <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>·&lt;em>h&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo>⋅</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\cdot h)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mclose">)</span></span></span></span></span><!--/tf--> while the greedy insertion how I implemented it runs in time <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>³)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{3})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->, where <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> is the number of cities and <span class="tf" data-t="&lt;em>h&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span></span><!--/tf--> is the number of cities on the convex hull. A better implementation of the greedy insertion heuristic runs in time <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>²·log(&lt;em>n&lt;/em>))"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>⋅</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{2}\cdot \log(n))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span></span><!--/tf-->, but still this step dominates the run time. This means that asymptotically we get the convex hull preprocessing for free since <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>·&lt;em>h&lt;/em>) + &lt;em>O&lt;/em>(&lt;em>n&lt;/em>²·log(&lt;em>n&lt;/em>)) = &lt;em>O&lt;/em>(&lt;em>n&lt;/em>²·log(&lt;em>n&lt;/em>))"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo>⋅</mo><mi>h</mi><mo stretchy="false">)</mo><mo>+</mo><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>⋅</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>⋅</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\cdot h) + O(n^{2}\cdot \log(n)) = O(n^{2}\cdot \log(n))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span></span><!--/tf-->. Usually, further local improvements such as two-opt run in time at least <span class="tf" data-t="&lt;em>n&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> as well. The memory is just <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span><!--/tf--> for string the cities in order.</p>
+<p>Computing a convex hull is faster than the heuristics, so performance-wise it makes sense to use convex hulls as a preprocessing step. The gift wrapping algorithm that I implemented runs in time <em>O</em>(<em>n</em>·<em>h</em>) while the greedy insertion how I implemented it runs in time <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>³)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{3})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->, where <em>n</em> is the number of cities and <em>h</em> is the number of cities on the convex hull. A better implementation of the greedy insertion heuristic runs in time <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>²·log(&lt;em>n&lt;/em>))"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>⋅</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{2}\cdot \log(n))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span></span><!--/tf-->, but still this step dominates the run time. This means that asymptotically we get the convex hull preprocessing for free since <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>·&lt;em>h&lt;/em>) + &lt;em>O&lt;/em>(&lt;em>n&lt;/em>²·log(&lt;em>n&lt;/em>)) = &lt;em>O&lt;/em>(&lt;em>n&lt;/em>²·log(&lt;em>n&lt;/em>))"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo>⋅</mo><mi>h</mi><mo stretchy="false">)</mo><mo>+</mo><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>⋅</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>⋅</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\cdot h) + O(n^{2}\cdot \log(n)) = O(n^{2}\cdot \log(n))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span></span><!--/tf-->. Usually, further local improvements such as two-opt run in time at least <span class="tf" data-t="&lt;em>n&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> as well. The memory is just <em>O</em>(<em>n</em>) for string the cities in order.</p>
 <h2>Conclusion</h2>
 <p>In this article, we have shed light on a simple preprocessing step for heuristic TSP algorithms. We have seen that starting with a convex hull and then extending it to a full tour might run faster and give a better quality solution, which makes convex hull preprocessing a step you should always consider. Still sometimes omitting the hull step results in a better solution. But in my experiments, most of the time pre-computing a convex hull resulted in a shorter tour.</p>
       </div>

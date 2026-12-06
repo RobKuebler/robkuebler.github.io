@@ -47,11 +47,154 @@
     <div class="container">
       <div class="prose">
 <p>Imagine that you have a bunch of points in the 2-dimensional plane.</p>
-<figure><img src="img/1-OzZCwTJZHhzHE5Ss7qLZCQ.webp" alt="Scatter plot of about twenty blue points in the plane, the input set for the convex hull problem." width="576" height="408" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-OzZCwTJZHhzHE5Ss7qLZCQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 451.28 317.58" width="451" role="img" aria-label="Twenty points scattered in the plane, with five of them far out on the edges and the rest clustered in the middle: the input of the convex hull problem.">
+ <g>
+  <g>
+   <path d="M 0 317.58 
+L 451.28 317.58 
+L 451.28 0 
+L 0 0 
+L 0 317.58 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <defs>
+     <path id="m70e22e-m9a542d9962" d="M 0 3.80 
+C 1.00 3.80 1.97 3.40 2.69 2.69 
+C 3.40 1.97 3.80 1.00 3.80 0 
+C 3.80 -1.00 3.40 -1.97 2.69 -2.69 
+C 1.97 -3.40 1.00 -3.80 0 -3.80 
+C -1.00 -3.80 -1.97 -3.40 -2.69 -2.69 
+C -3.40 -1.97 -3.80 -1.00 -3.80 0 
+C -3.80 1.00 -3.40 1.97 -2.69 2.69 
+C -1.97 3.40 -1.00 3.80 0 3.80 
+z
+" style="stroke: var(--bg); stroke-width: 1.25"/>
+    </defs>
+    <g clip-path="url(#m70e22e-p66f59abe1f)">
+     <use xlink:href="#m70e22e-m9a542d9962" x="146.98" y="161.05" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="234.89" y="210.01" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="152.71" y="152.74" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="108.22" y="153.56" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="31.89" y="292.85" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="188.33" y="220.28" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="257.36" y="86.13" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="419.39" y="176.80" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="142.67" y="119.02" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="196.48" y="213.87" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="32.40" y="151.87" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="107.13" y="148.63" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="132.16" y="150.96" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="354.89" y="142.14" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="161.15" y="24.72" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="88.35" y="231.60" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="96.68" y="184.59" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="50.44" y="288.91" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="88.78" y="108.11" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m70e22e-m9a542d9962" x="93.82" y="216.97" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m70e22e-p66f59abe1f">
+   <rect x="8.64" y="8.64" width="434" height="300.3"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>A <strong>convex hull</strong> is a simple geometric shape that represents or summarizes such point clouds. Speaking in mathematic language, it is the smallest convex subset that contains all the given points. In layman’s terms, you put a rubber band around some tacks in a wall and then release it:</p>
 <figure class="diagram" data-src="img/1-Pz4fD9jKoeLfRTjqTZ55qA.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 292" width="640" role="img" aria-label="Pins on a board with a rubber band stretched loosely around them. Released, the band snaps tight into the convex hull: a polygon through the outermost pins, with two pins left inside."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><ellipse class="dg-e dg-e-bold dg-k-c1" cx="163" cy="118" rx="147" ry="102"/><path class="dg-e dg-e-bold dg-k-c1" d="M469 78 L552 44 L610 96 L568 178 L458 146 Z"/><path class="dg-e dg-k-c1" d="M112 250 L112 218" marker-end="url(#dg1a)"/><path class="dg-e dg-e-bold" d="M338 124 L422 124" marker-end="url(#dg1a)"/><g class="dg-pin k-c1"><path d="M86 80 L77 66"/><circle cx="74" cy="61" r="7"/></g><g class="dg-pin k-c1"><path d="M166 48 L157 34"/><circle cx="154" cy="29" r="7"/></g><g class="dg-pin k-c1"><path d="M124 110 L115 96"/><circle cx="112" cy="91" r="7"/></g><g class="dg-pin k-c1"><path d="M166 122 L157 108"/><circle cx="154" cy="103" r="7"/></g><g class="dg-pin k-c1"><path d="M226 100 L217 86"/><circle cx="214" cy="81" r="7"/></g><g class="dg-pin k-c1"><path d="M74 144 L65 130"/><circle cx="62" cy="125" r="7"/></g><g class="dg-pin k-c1"><path d="M181 182 L172 168"/><circle cx="169" cy="163" r="7"/></g><g class="dg-pin k-c1"><path d="M469 78 L460 64"/><circle cx="457" cy="59" r="7"/></g><g class="dg-pin k-c1"><path d="M552 44 L543 30"/><circle cx="540" cy="25" r="7"/></g><g class="dg-pin k-c1"><path d="M610 96 L601 82"/><circle cx="598" cy="77" r="7"/></g><g class="dg-pin k-c1"><path d="M568 178 L559 164"/><circle cx="556" cy="159" r="7"/></g><g class="dg-pin k-c1"><path d="M458 146 L449 132"/><circle cx="446" cy="127" r="7"/></g><g class="dg-pin k-c1"><path d="M510 106 L501 92"/><circle cx="498" cy="87" r="7"/></g><g class="dg-pin k-c1"><path d="M551 118 L542 104"/><circle cx="539" cy="99" r="7"/></g><text class="dg-t dg-free" x="380" y="100" text-anchor="middle" dominant-baseline="central">release</text><text class="dg-t dg-cap" x="112" y="270" text-anchor="middle" dominant-baseline="central">rubber band</text><text class="dg-t dg-cap" x="495" y="20" text-anchor="middle" dominant-baseline="central"><tspan class="dg-v">snap</tspan></text></svg><!--/dg--></figure>
 <p>So, for our initial set of points, we would like to get the following:</p>
-<figure><img src="img/1-d4zCwjWDZrQQmPnaYoxC0A.webp" alt="The same points with the convex hull drawn as a black polygon around the outermost points." width="576" height="439" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-d4zCwjWDZrQQmPnaYoxC0A.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 451.28 317.58" width="451" role="img" aria-label="The same twenty points with the convex hull drawn as a polygon through the five outermost points; all other points lie inside it.">
+ <g>
+  <g>
+   <path d="M 0 317.58 
+L 451.28 317.58 
+L 451.28 0 
+L 0 0 
+L 0 317.58 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 31.89 292.85 
+L 50.44 288.91 
+L 419.39 176.80 
+L 161.15 24.72 
+L 32.40 151.87 
+L 31.89 292.85 
+" clip-path="url(#ma4818a-p66f59abe1f)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="ma4818a-m9a542d9962" d="M 0 3.80 
+C 1.00 3.80 1.97 3.40 2.69 2.69 
+C 3.40 1.97 3.80 1.00 3.80 0 
+C 3.80 -1.00 3.40 -1.97 2.69 -2.69 
+C 1.97 -3.40 1.00 -3.80 0 -3.80 
+C -1.00 -3.80 -1.97 -3.40 -2.69 -2.69 
+C -3.40 -1.97 -3.80 -1.00 -3.80 0 
+C -3.80 1.00 -3.40 1.97 -2.69 2.69 
+C -1.97 3.40 -1.00 3.80 0 3.80 
+z
+" style="stroke: var(--bg); stroke-width: 1.25"/>
+    </defs>
+    <g clip-path="url(#ma4818a-p66f59abe1f)">
+     <use xlink:href="#ma4818a-m9a542d9962" x="146.98" y="161.05" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="234.89" y="210.01" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="152.71" y="152.74" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="108.22" y="153.56" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="31.89" y="292.85" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="188.33" y="220.28" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="257.36" y="86.13" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="419.39" y="176.80" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="142.67" y="119.02" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="196.48" y="213.87" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="32.40" y="151.87" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="107.13" y="148.63" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="132.16" y="150.96" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="354.89" y="142.14" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="161.15" y="24.72" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="88.35" y="231.60" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="96.68" y="184.59" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="50.44" y="288.91" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="88.78" y="108.11" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="93.82" y="216.97" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="ma4818a-meb38676e1b" d="M 0 3.80 
+C 1.00 3.80 1.97 3.40 2.69 2.69 
+C 3.40 1.97 3.80 1.00 3.80 0 
+C 3.80 -1.00 3.40 -1.97 2.69 -2.69 
+C 1.97 -3.40 1.00 -3.80 0 -3.80 
+C -1.00 -3.80 -1.97 -3.40 -2.69 -2.69 
+C -3.40 -1.97 -3.80 -1.00 -3.80 0 
+C -3.80 1.00 -3.40 1.97 -2.69 2.69 
+C -1.97 3.40 -1.00 3.80 0 3.80 
+z
+" style="stroke: var(--bg); stroke-width: 1.25"/>
+    </defs>
+    <g clip-path="url(#ma4818a-p66f59abe1f)">
+     <use xlink:href="#ma4818a-meb38676e1b" x="31.89" y="292.85" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-meb38676e1b" x="50.44" y="288.91" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-meb38676e1b" x="419.39" y="176.80" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-meb38676e1b" x="161.15" y="24.72" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-meb38676e1b" x="32.40" y="151.87" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.25"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ma4818a-p66f59abe1f">
+   <rect x="8.64" y="8.64" width="434" height="300.3"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <h2>Why bother?</h2>
 <p>Convex hulls can be used</p>
 <ul><li><strong>in geography:</strong> If the points are locations on a map, convex hulls can assist in defining an outer boundary, providing a simplified representation of the region.</li><li><strong>in robotics:</strong> Convex hulls of obstacles serve as simplified representations. During motion, collision detection algorithms can quickly check whether the robot’s convex hull intersects with the convex hulls of obstacles, providing a computationally efficient method for real-time collision avoidance.</li><li><strong>for solving the traveling salesman problem (TSP) and other hard problems:</strong> Precomputing a convex hull can improve heuristic TSP algorithms.</li></ul>
@@ -59,12 +202,12 @@
 <h2>The Idea</h2>
 <p>There are several algorithms to solve the problem, and some of them use a fundamental component: being able to say if a point lies on the left or the right side of a given line.</p>
 <h3>Left or right?</h3>
-<p>So, let us assume that we have a line through two points <span class="tf" data-t="&lt;em>A&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>B. &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span><!--/tf-->.Where do the points <span class="tf" data-t="&lt;em>C&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>D&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></span><!--/tf--> lie? For a human, it is really simple:</p>
+<p>So, let us assume that we have a line through two points <em>A</em> and <em>B. </em>.Where do the points <em>C</em> and <em>D</em> lie? For a human, it is really simple:</p>
 <figure class="diagram" data-src="img/1-dJIGu4WqnBdpeJFAfiKghg.webp"><svg class="dg-svg dg-boost " viewBox="0 0 700 340" width="700" role="img" aria-label="The directed line from A to B. Point C lies to its left, point D to its right."><defs><marker id="dg2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><path class="dg-e dg-e-bold dg-e-bold" d="M20 318 L650 30" marker-end="url(#dg2a)"/><circle class="dg-pt k-solid" cx="143" cy="262" r="7"/><text class="dg-t dg-pl" x="159" y="284" text-anchor="middle" dominant-baseline="central">A</text><circle class="dg-pt k-solid" cx="499" cy="99" r="7"/><text class="dg-t dg-pl" x="515" y="123" text-anchor="middle" dominant-baseline="central">B</text><circle class="dg-pt k-c4" cx="335" cy="57" r="7"/><text class="dg-t dg-pl" x="353" y="45" text-anchor="middle" dominant-baseline="central">C</text><circle class="dg-pt k-c1" cx="301" cy="287" r="7"/><text class="dg-t dg-pl" x="319" y="273" text-anchor="middle" dominant-baseline="central">D</text><text class="dg-t dg-free" x="180" y="28" text-anchor="middle" dominant-baseline="central">on the left</text><path class="dg-e dg-e-thin" d="M250 36 L316 52" marker-end="url(#dg2a)"/><text class="dg-t dg-free" x="450" y="312" text-anchor="middle" dominant-baseline="central">on the right</text><path class="dg-e dg-e-thin" d="M390 312 L322 292" marker-end="url(#dg2a)"/></svg><!--/dg--><figcaption>We walk from A to B, as indicated by the arrow.</figcaption></figure>
-<p><strong>Note:</strong> The orientation of the line is important. If we walk the road from <span class="tf" data-t="&lt;em>A&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span><!--/tf--> to <span class="tf" data-t="&lt;em>B&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span><!--/tf-->, then <span class="tf" data-t="&lt;em>C&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span><!--/tf--> is on the left side and <span class="tf" data-t="&lt;em>D&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></span><!--/tf--> lies on the right side. If we walk it the other way around, i.e., from <span class="tf" data-t="&lt;em>B&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span><!--/tf--> to <span class="tf" data-t="&lt;em>A&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span><!--/tf-->, then it is the other way around.</p>
-<p>The big question is: Given <span class="tf" data-t="&lt;em>A&lt;/em> = (&lt;em>xᴬ&lt;/em>, &lt;em>yᴬ&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mi>A</mi></msup><mo separator="true">,</mo><msup><mi>y</mi><mi>A</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A = (x^{A}, y^{A})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>B&lt;/em> = (&lt;em>xᴮ&lt;/em>, &lt;em>yᴮ&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mi>B</mi></msup><mo separator="true">,</mo><msup><mi>y</mi><mi>B</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">B = (x^{B}, y^{B})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->, and <span class="tf" data-t="&lt;em>C&lt;/em> = (&lt;em>xᶜ&lt;/em>, &lt;em>yᶜ&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mi>C</mi></msup><mo separator="true">,</mo><msup><mi>y</mi><mi>C</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C = (x^{C}, y^{C})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->, how can we automatically determine where <span class="tf" data-t="&lt;em>C&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span><!--/tf--> lies compared to the line between <span class="tf" data-t="&lt;em>A&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>B&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span><!--/tf-->? We could now dive into some linear algebra with all of its matrices, cross products, and determinants, but I will just give you the solution: you calculate the quantity</p>
+<p><strong>Note:</strong> The orientation of the line is important. If we walk the road from <em>A</em> to <em>B</em>, then <em>C</em> is on the left side and <em>D</em> lies on the right side. If we walk it the other way around, i.e., from <em>B</em> to <em>A</em>, then it is the other way around.</p>
+<p>The big question is: Given <em>A</em> = (<em>xᴬ</em>, <em>yᴬ</em>), <em>B</em> = (<em>xᴮ</em>, <em>yᴮ</em>), and <em>C</em> = (<em>xᶜ</em>, <em>yᶜ</em>), how can we automatically determine where <em>C</em> lies compared to the line between <em>A</em> and <em>B</em>? We could now dive into some linear algebra with all of its matrices, cross products, and determinants, but I will just give you the solution: you calculate the quantity</p>
 <figure class="formula" data-src="img/0-ib8eBEYH0q9XI97E.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>B</mi></msub><mo>−</mo><msub><mi>x</mi><mi>A</mi></msub><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>C</mi></msub><mo>−</mo><msub><mi>y</mi><mi>A</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>B</mi></msub><mo>−</mo><msub><mi>y</mi><mi>A</mi></msub><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>C</mi></msub><mo>−</mo><msub><mi>x</mi><mi>A</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_B - x_A) \cdot (y_C - y_A) - (y_B - y_A) \cdot (x_C - x_A)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></figure>
-<p>and if it is positive, point C is to the left. If it is negative, it is to the right. If it is zero, <span class="tf" data-t="&lt;em>C&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span><!--/tf--> lies directly on the line.</p>
+<p>and if it is positive, point C is to the left. If it is negative, it is to the right. If it is zero, <em>C</em> lies directly on the line.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">check_is_left</span>(<span class="hljs-params">a, b, c</span>):
     <span class="hljs-keyword">return</span> (b[<span class="hljs-number">0</span>] - a[<span class="hljs-number">0</span>])*(c[<span class="hljs-number">1</span>] - a[<span class="hljs-number">1</span>]) - (b[<span class="hljs-number">1</span>] - a[<span class="hljs-number">1</span>])*(c[<span class="hljs-number">0</span>] - a[<span class="hljs-number">0</span>]) &gt; <span class="hljs-number">0</span></code></pre></div>
 <p>Simple as that. Let us do a quick test via</p>
@@ -85,14 +228,510 @@ points = {<span class="hljs-string">&quot;x&quot;</span>: [], <span class="hljs-
     points[<span class="hljs-string">&quot;color&quot;</span>].append(check_is_left((<span class="hljs-number">0</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">1</span>, <span class="hljs-number">1</span>), (x, y))), 
     
 plt.scatter(points[<span class="hljs-string">&quot;x&quot;</span>], points[<span class="hljs-string">&quot;y&quot;</span>], c=points[<span class="hljs-string">&quot;color&quot;</span>])</code></pre></div>
-<figure><img src="img/1-kta5URr-Eq0btU_NHiYeHg.webp" alt="The line in red. Yellow points are left of it, purple ones right accordin to our small function. Looks correct." width="612" height="432" loading="lazy"><figcaption>The line in red. Yellow points are left of it, purple ones right accordin to our small function. Looks correct.</figcaption></figure>
+<figure class="diagram" data-src="img/1-kta5URr-Eq0btU_NHiYeHg.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 476.249219 369.237812" width="476" role="img" aria-label="100 random points in the unit square and the diagonal from (0,0) to (1,1). Points above-left of the line are coloured green, points below-right are coloured terracotta: the left-or-right test separates them correctly.">
+ <g>
+  <g>
+   <path d="M 0 369.23 
+L 476.24 369.23 
+L 476.24 0 
+L 0 0 
+L 0 369.23 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 33.60 339.59 
+L 467.60 339.59 
+L 467.60 31.59 
+L 33.60 31.59 
+L 33.60 339.59 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 45.89 339.59 
+L 45.89 31.59 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <defs>
+       <path id="ma6bfd3-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#ma6bfd3-m6a9aebe293" x="45.89" y="339.59" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="45.89" y="357.35" transform="rotate(-0 45.89 357.35)">0.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 127.77 339.59 
+L 127.77 31.59 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#ma6bfd3-m6a9aebe293" x="127.77" y="339.59" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="127.77" y="357.35" transform="rotate(-0 127.77 357.35)">0.2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 209.66 339.59 
+L 209.66 31.59 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#ma6bfd3-m6a9aebe293" x="209.66" y="339.59" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="209.66" y="357.35" transform="rotate(-0 209.66 357.35)">0.4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 291.55 339.59 
+L 291.55 31.59 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#ma6bfd3-m6a9aebe293" x="291.55" y="339.59" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="291.55" y="357.35" transform="rotate(-0 291.55 357.35)">0.6</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 373.43 339.59 
+L 373.43 31.59 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#ma6bfd3-m6a9aebe293" x="373.43" y="339.59" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="373.43" y="357.35" transform="rotate(-0 373.43 357.35)">0.8</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 455.32 339.59 
+L 455.32 31.59 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g>
+      <g>
+       <use xlink:href="#ma6bfd3-m6a9aebe293" x="455.32" y="339.59" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="455.32" y="357.35" transform="rotate(-0 455.32 357.35)">1.0</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 33.60 330.88 
+L 467.60 330.88 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="30.10" y="336.00" transform="rotate(-0 30.10 336.00)">0.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 33.60 272.76 
+L 467.60 272.76 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="30.10" y="277.89" transform="rotate(-0 30.10 277.89)">0.2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 33.60 214.65 
+L 467.60 214.65 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="30.10" y="219.78" transform="rotate(-0 30.10 219.78)">0.4</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 33.60 156.54 
+L 467.60 156.54 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="30.10" y="161.66" transform="rotate(-0 30.10 161.66)">0.6</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 33.60 98.42 
+L 467.60 98.42 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="30.10" y="103.55" transform="rotate(-0 30.10 103.55)">0.8</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 33.60 40.31 
+L 467.60 40.31 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="30.10" y="45.44" transform="rotate(-0 30.10 45.44)">1.0</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <path d="M 45.89 330.88 
+L 455.32 40.31 
+" clip-path="url(#ma6bfd3-p0eb97f214c)" style="fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 33.60 339.59 
+L 33.60 31.59 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 33.60 339.59 
+L 467.60 339.59 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <defs>
+     <path id="ma6bfd3-m59b78a7a75" d="M 0 3.16 
+C 0.83 3.16 1.64 2.82 2.23 2.23 
+C 2.82 1.64 3.16 0.83 3.16 0 
+C 3.16 -0.83 2.82 -1.64 2.23 -2.23 
+C 1.64 -2.82 0.83 -3.16 0 -3.16 
+C -0.83 -3.16 -1.64 -2.82 -2.23 -2.23 
+C -2.82 -1.64 -3.16 -0.83 -3.16 0 
+C -3.16 0.83 -2.82 1.64 -2.23 2.23 
+C -1.64 2.82 -0.83 3.16 0 3.16 
+z
+" style="stroke: var(--bg)"/>
+    </defs>
+    <g clip-path="url(#ma6bfd3-p0eb97f214c)">
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="300.92" y="115.34" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="371.47" y="57.03" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="348.83" y="62.88" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="57.76" y="195.58" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="268.52" y="164.11" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="51.26" y="267.90" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="160.32" y="64.62" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="46.61" y="77.68" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="131.65" y="268.26" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="164.34" y="51.50" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="266.66" y="133.92" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="129.73" y="57.46" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="328.66" y="50.03" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="169.27" y="155.63" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="47.27" y="133.89" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="175.18" y="191.05" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="352.88" y="85.38" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="53.28" y="101.99" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="195.82" y="162.78" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="49.60" y="317.30" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="119.96" y="53.33" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="126.35" y="111.28" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="426.52" y="57.15" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="186.89" y="227.78" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="260.72" y="105.51" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="90.13" y="113.42" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="372.30" y="81.08" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="60.89" y="56.06" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="83.22" y="231.87" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="295.98" y="64.11" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="185.08" y="62.34" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="77.90" y="287.62" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="328.06" y="41.26" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="289.07" y="90.78" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="68.70" y="64.70" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="59.28" y="187.46" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="345.46" y="54.90" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="303.99" y="101.91" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="89.55" y="204.61" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="106.99" y="85.42" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="166.59" y="199.20" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="245.76" y="118.91" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="200.24" y="43.68" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="82.38" y="251.75" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="366.07" y="78.84" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="193.83" y="102.48" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="317.76" y="110.15" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="194.69" y="126.18" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="160.88" y="189.75" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="166.20" y="56.13" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="50.63" y="171.94" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="148.53" y="135.72" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="235.43" y="93.58" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="310.97" y="99.11" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="188.32" y="143.73" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="347.98" y="90.23" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="189.21" y="85.96" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="258.03" y="177.07" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="113.92" y="87.78" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="328.98" y="121.76" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="301.27" y="105.77" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="306.64" y="121.55" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="57.20" y="284.38" style="fill: var(--primary); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-m59b78a7a75" x="226.48" y="141.97" style="fill: var(--primary); stroke: var(--bg)"/>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="ma6bfd3-ma823a88ccb" d="M 0 3.16 
+C 0.83 3.16 1.64 2.82 2.23 2.23 
+C 2.82 1.64 3.16 0.83 3.16 0 
+C 3.16 -0.83 2.82 -1.64 2.23 -2.23 
+C 1.64 -2.82 0.83 -3.16 0 -3.16 
+C -0.83 -3.16 -1.64 -2.82 -2.23 -2.23 
+C -2.82 -1.64 -3.16 -0.83 -3.16 0 
+C -3.16 0.83 -2.82 1.64 -2.23 2.23 
+C -1.64 2.82 -0.83 3.16 0 3.16 
+z
+" style="stroke: var(--bg)"/>
+    </defs>
+    <g clip-path="url(#ma6bfd3-p0eb97f214c)">
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="432.13" y="142.31" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="414.75" y="297.98" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="237.94" y="259.23" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="359.40" y="284.50" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="372.27" y="290.55" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="298.69" y="294.06" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="448.12" y="77.38" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="411.82" y="244.06" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="193.77" y="282.65" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="105.54" y="311.95" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="184.23" y="240.81" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="381.02" y="191.19" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="334.40" y="314.31" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="445.13" y="324.23" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="269.09" y="240.09" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="175.60" y="279.31" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="112.02" y="316.77" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="449.88" y="175.85" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="212.07" y="261.91" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="232.45" y="208.33" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="389.17" y="292.94" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="455.03" y="83.24" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="445.50" y="199.09" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="242.02" y="246.31" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="211.21" y="288.31" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="438.87" y="148.70" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="250.33" y="232.53" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="363.16" y="129.05" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="361.05" y="130.13" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="311.89" y="162.16" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="402.06" y="130.87" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="445.54" y="52.94" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="429.68" y="192.21" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="344.92" y="280.95" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="365.40" y="162.10" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     <use xlink:href="#ma6bfd3-ma823a88ccb" x="318.39" y="208.61" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+    </g>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--primary)" x="33.60" y="19.27" transform="rotate(-0 33.60 19.27)">left of the line</text>
+   </g>
+   <g>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: end; fill: var(--terracotta-700)" x="467.60" y="19.27" transform="rotate(-0 467.60 19.27)">right of the line</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ma6bfd3-p0eb97f214c">
+   <rect x="33.60" y="31.59" width="434" height="308"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--><figcaption>The line in red. Yellow points are left of it, purple ones right accordin to our small function. Looks correct.</figcaption></figure>
 <h3>Characterization of the hull</h3>
 <p>Looks like it’s working well. We can use this as a building block for creating a convex hull algorithm because of the following observation:</p>
 <blockquote>A line between two points is part of the convex hull if all other points are left (or right) of it. Or the other way around: is it not part of the convex hull if there are points left as well as right of it.</blockquote>
 <p>Let us check this picture, for example:</p>
-<figure><img src="img/1-w9W9upD8aknNAiM6ZILfNA.webp" alt="The point set with a red line segment drawn between two interior points, used to test whether a point lies on the hull." width="576" height="408" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-w9W9upD8aknNAiM6ZILfNA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 451.28 317.58" width="451" role="img" aria-label="The point set with a line segment between two inner points. Points lie on both sides of the segment, so it is not an edge of the convex hull.">
+ <g>
+  <g>
+   <path d="M 0 317.58 
+L 451.28 317.58 
+L 451.28 0 
+L 0 0 
+L 0 317.58 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 132.16 150.96 
+L 354.89 142.14 
+" clip-path="url(#m13c9d2-p66f59abe1f)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="m13c9d2-m9a542d9962" d="M 0 3.80 
+C 1.00 3.80 1.97 3.40 2.69 2.69 
+C 3.40 1.97 3.80 1.00 3.80 0 
+C 3.80 -1.00 3.40 -1.97 2.69 -2.69 
+C 1.97 -3.40 1.00 -3.80 0 -3.80 
+C -1.00 -3.80 -1.97 -3.40 -2.69 -2.69 
+C -3.40 -1.97 -3.80 -1.00 -3.80 0 
+C -3.80 1.00 -3.40 1.97 -2.69 2.69 
+C -1.97 3.40 -1.00 3.80 0 3.80 
+z
+" style="stroke: var(--bg); stroke-width: 1.25"/>
+    </defs>
+    <g clip-path="url(#m13c9d2-p66f59abe1f)">
+     <use xlink:href="#m13c9d2-m9a542d9962" x="146.98" y="161.05" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="234.89" y="210.01" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="152.71" y="152.74" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="108.22" y="153.56" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="31.89" y="292.85" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="188.33" y="220.28" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="257.36" y="86.13" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="419.39" y="176.80" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="142.67" y="119.02" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="196.48" y="213.87" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="32.40" y="151.87" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="107.13" y="148.63" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="132.16" y="150.96" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="354.89" y="142.14" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="161.15" y="24.72" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="88.35" y="231.60" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="96.68" y="184.59" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="50.44" y="288.91" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="88.78" y="108.11" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#m13c9d2-m9a542d9962" x="93.82" y="216.97" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m13c9d2-p66f59abe1f">
+   <rect x="8.64" y="8.64" width="434" height="300.3"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>Why is this red line <strong>not</strong> on the convex hull? Because there are points on the left and right side of it. But if you look at the convex hull from before, you see that each line has points only on one side.</p>
-<figure><img src="img/1-d4zCwjWDZrQQmPnaYoxC0A.webp" alt="The same points with the convex hull drawn as a black polygon around the outermost points." width="576" height="439" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-d4zCwjWDZrQQmPnaYoxC0A.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 451.28 317.58" width="451" role="img" aria-label="The same twenty points with the convex hull drawn as a polygon through the five outermost points; all other points lie inside it.">
+ <g>
+  <g>
+   <path d="M 0 317.58 
+L 451.28 317.58 
+L 451.28 0 
+L 0 0 
+L 0 317.58 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 31.89 292.85 
+L 50.44 288.91 
+L 419.39 176.80 
+L 161.15 24.72 
+L 32.40 151.87 
+L 31.89 292.85 
+" clip-path="url(#ma4818a-p66f59abe1f)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <defs>
+     <path id="ma4818a-m9a542d9962" d="M 0 3.80 
+C 1.00 3.80 1.97 3.40 2.69 2.69 
+C 3.40 1.97 3.80 1.00 3.80 0 
+C 3.80 -1.00 3.40 -1.97 2.69 -2.69 
+C 1.97 -3.40 1.00 -3.80 0 -3.80 
+C -1.00 -3.80 -1.97 -3.40 -2.69 -2.69 
+C -3.40 -1.97 -3.80 -1.00 -3.80 0 
+C -3.80 1.00 -3.40 1.97 -2.69 2.69 
+C -1.97 3.40 -1.00 3.80 0 3.80 
+z
+" style="stroke: var(--bg); stroke-width: 1.25"/>
+    </defs>
+    <g clip-path="url(#ma4818a-p66f59abe1f)">
+     <use xlink:href="#ma4818a-m9a542d9962" x="146.98" y="161.05" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="234.89" y="210.01" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="152.71" y="152.74" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="108.22" y="153.56" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="31.89" y="292.85" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="188.33" y="220.28" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="257.36" y="86.13" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="419.39" y="176.80" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="142.67" y="119.02" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="196.48" y="213.87" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="32.40" y="151.87" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="107.13" y="148.63" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="132.16" y="150.96" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="354.89" y="142.14" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="161.15" y="24.72" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="88.35" y="231.60" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="96.68" y="184.59" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="50.44" y="288.91" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="88.78" y="108.11" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-m9a542d9962" x="93.82" y="216.97" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25"/>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="ma4818a-meb38676e1b" d="M 0 3.80 
+C 1.00 3.80 1.97 3.40 2.69 2.69 
+C 3.40 1.97 3.80 1.00 3.80 0 
+C 3.80 -1.00 3.40 -1.97 2.69 -2.69 
+C 1.97 -3.40 1.00 -3.80 0 -3.80 
+C -1.00 -3.80 -1.97 -3.40 -2.69 -2.69 
+C -3.40 -1.97 -3.80 -1.00 -3.80 0 
+C -3.80 1.00 -3.40 1.97 -2.69 2.69 
+C -1.97 3.40 -1.00 3.80 0 3.80 
+z
+" style="stroke: var(--bg); stroke-width: 1.25"/>
+    </defs>
+    <g clip-path="url(#ma4818a-p66f59abe1f)">
+     <use xlink:href="#ma4818a-meb38676e1b" x="31.89" y="292.85" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-meb38676e1b" x="50.44" y="288.91" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-meb38676e1b" x="419.39" y="176.80" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-meb38676e1b" x="161.15" y="24.72" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.25"/>
+     <use xlink:href="#ma4818a-meb38676e1b" x="32.40" y="151.87" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.25"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ma4818a-p66f59abe1f">
+   <rect x="8.64" y="8.64" width="434" height="300.3"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <h2>Algorithms</h2>
 <p>We can now create our first algorithms for finding the convex hull. Before we start, here is the code to create the dataset from above:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>random.seed(<span class="hljs-number">123</span>)
@@ -122,7 +761,7 @@ plt.axis(<span class="hljs-string">&quot;off&quot;</span>)</code></pre></div>
                     hull_edges.append((i, j)) <span class="hljs-comment"># add indices of the points</span>
     <span class="hljs-keyword">return</span> hull_edges</code></pre></div>
 <p><strong>Note:</strong> We do not output the coordinates of the points, but the indices of the points, i.e., numbers from 0 to 19 since there are 20 points. This keeps the outputs nicer.</p>
-<p>The run time of this algorithm is <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>³)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{3})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->, which is quite bad, but for small enough datasets, it gets the job done. The space complexity is <span class="tf" data-t="&lt;em>O&lt;/em>(1)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span><!--/tf-->.</p>
+<p>The run time of this algorithm is <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>³)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{3})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->, which is quite bad, but for small enough datasets, it gets the job done. The space complexity is <em>O</em>(1).</p>
 <p>It is time to apply the algorithm!</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>hull_naive(points)
 
@@ -146,7 +785,7 @@ make_path(hull_egdes)
 <p>Let us now take a look at another simple, yet much faster algorithm.</p>
 <h3>Gift wrapping aka Jarvis march</h3>
 <p>This algorithm was invented by R. A. Jarvis in 1973, and it goes like this:</p>
-<ol><li>You pick a point — called <strong>S(tart)</strong>— with the smallest <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->-coordinate. If there are ties, just use any of them, for example, the one with the lowest <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->-coordinate. <strong>This point will be part of the convex hull </strong>(think about it!)<strong>.</strong></li><li>Pick another point — called <strong>E(nd) — </strong>and put a line through <strong>S</strong> and <strong>E</strong>.</li><li>Iterate over all other points, and whenever you find a point that is on the left side of the line <strong>SE</strong>, replace <strong>E</strong> with this point. The last value of <strong>E</strong> is another point on the hull.</li><li>Replace <strong>S</strong> with <strong>E</strong> and go to step 2 again. If at some point <strong>E</strong> equals the first point of the convex hull, stop the algorithm.</li></ol>
+<ol><li>You pick a point — called <strong>S(tart)</strong>— with the smallest <em>x</em>-coordinate. If there are ties, just use any of them, for example, the one with the lowest <em>y</em>-coordinate. <strong>This point will be part of the convex hull </strong>(think about it!)<strong>.</strong></li><li>Pick another point — called <strong>E(nd) — </strong>and put a line through <strong>S</strong> and <strong>E</strong>.</li><li>Iterate over all other points, and whenever you find a point that is on the left side of the line <strong>SE</strong>, replace <strong>E</strong> with this point. The last value of <strong>E</strong> is another point on the hull.</li><li>Replace <strong>S</strong> with <strong>E</strong> and go to step 2 again. If at some point <strong>E</strong> equals the first point of the convex hull, stop the algorithm.</li></ol>
 <p>The magic lies in step 3, so let me give you some intuition on why it is correct. It is the same reasoning that you can find the maximum number of an array like this:</p>
 <ol><li>Define the maximum <strong>M</strong> to be the first element of the array.</li><li>Run through the array, and whenever you find an element larger than <strong>M</strong>, overwrite <strong>M</strong> with it.</li></ol>
 <p>This is the same logic as with the lines. In the end, you get a line that has <strong>no points on its left side</strong> anymore, i.e., a line that is part of the hull, and <strong>E</strong> a point on the hull.</p>
@@ -170,10 +809,10 @@ make_path(hull_egdes)
             <span class="hljs-keyword">return</span> hull + [end] <span class="hljs-comment"># step 4, terminate</span>
         <span class="hljs-keyword">else</span>:
             start = end <span class="hljs-comment"># step 4, continue</span></code></pre></div>
-<p>The run time of this algorithm is interesting since it is one of the rare examples of algorithms with an <strong>output-sensitive run time</strong>. If there are <span class="tf" data-t="&lt;em>h&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span></span><!--/tf--> points on the convex hull, the run time of the gift wrapping algorithm is <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>nh&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mtext>nh</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\text{nh})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord text"><span class="mord">nh</span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->.</p>
-<p>So, if our points are aligned on a circle, the run time will be <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>²)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{2})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf--> since each point is on the hull, but usually, there are way fewer points in the output. The additional memory complexity is <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>h&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mclose">)</span></span></span></span></span><!--/tf--> since we only have to store the hull.</p>
+<p>The run time of this algorithm is interesting since it is one of the rare examples of algorithms with an <strong>output-sensitive run time</strong>. If there are <em>h</em> points on the convex hull, the run time of the gift wrapping algorithm is <em>O</em>(<em>nh</em>).</p>
+<p>So, if our points are aligned on a circle, the run time will be <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>²)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{2})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf--> since each point is on the hull, but usually, there are way fewer points in the output. The additional memory complexity is <em>O</em>(<em>h</em>) since we only have to store the hull.</p>
 <h2>Conclusion</h2>
-<p>In this article, we have defined what the convex hull problem is and how to solve it. With the observation that a line on the convex hull has no points on either the left or right side, we could define two simple algorithms — a brute-force solution with a run time of <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>³)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{3})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->, and the gift wrapping algorithm that runs in time <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>nh&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mtext>nh</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\text{nh})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord text"><span class="mord">nh</span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->, which is pretty fast already.</p>
+<p>In this article, we have defined what the convex hull problem is and how to solve it. With the observation that a line on the convex hull has no points on either the left or right side, we could define two simple algorithms — a brute-force solution with a run time of <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>³)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{3})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->, and the gift wrapping algorithm that runs in time <em>O</em>(<em>nh</em>), which is pretty fast already.</p>
 <p>If you are interested, we can cover more algorithms in future posts, such as <strong>quick hull</strong> than runs in time <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>·log(&lt;em>n&lt;/em>))"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo>⋅</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\cdot \log(n))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span></span><!--/tf--> and resembles quick sort. There is also <a href="https://en.wikipedia.org/wiki/Chan%27s_algorithm" rel="noopener">Chan’s algorithm</a> that cleverly combines <span class="tf" data-t="&lt;em>n&lt;/em>·log(&lt;em>n&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>⋅</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">n\cdot \log(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span><!--/tf--> algorithms such as quick hull and gift wrapping to create an algorithm that runs in an optimal run time of <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>·log(&lt;em>h&lt;/em>))"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo>⋅</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\cdot \log(h))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mclose">))</span></span></span></span></span><!--/tf-->.</p>
       </div>
       <nav class="article-end" aria-label="More writing">

@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/shared.css" />
   <link rel="stylesheet" href="/writing/writing.css" />
+  <link rel="stylesheet" href="/writing/diagrams.css" />
   <link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css" />
   <script src="/shared.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
@@ -64,8 +65,324 @@ y, X = load_longley()
 y_train, y_test, X_train, X_test = temporal_train_test_split(y, X, test_size=<span class="hljs-number">5</span>)
 
 plot_series(y_train, y_test, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Test&quot;</span>])</code></pre></div>
-<figure><img src="img/1-rD__3rEjYYbr3Qc7KMNLoA.webp" alt="Line chart of TOTEMP, 1947 to 1962: training data (to 1957) rises from about 60,000 to 68,000, with the test years continuing upward." width="1333" height="351" loading="lazy"></figure>
-<p>In the previous article, we didn’t use any exogenous variable <span class="tf" data-t="&lt;em>X&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span></span><!--/tf-->, so let’s begin by ignoring it here as well. We’ll start by building an ARIMA model that uses only <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf--> up to the year 1957, where the data split occurs.</p>
+<figure class="diagram" data-src="img/1-rD__3rEjYYbr3Qc7KMNLoA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 582.017344 292.38" width="582" role="img" aria-label="Line chart of TOTEMP from 1947 to 1962. The training data up to 1957 rises from about 60,000 to 68,000; the five test years rise further to about 70,500.">
+ <g>
+  <g>
+   <path d="M 0 292.38 
+L 582.01 292.38 
+L 582.01 0 
+L 0 0 
+L 0 292.38 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+L 573.37 8.64 
+L 77.37 8.64 
+L 77.37 262.74 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="macdac1-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#macdac1-m6a9aebe293" x="129.98" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="129.98" y="280.49" transform="rotate(-0 129.98 280.49)">1948</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#macdac1-m6a9aebe293" x="190.10" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="190.10" y="280.49" transform="rotate(-0 190.10 280.49)">1950</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#macdac1-m6a9aebe293" x="250.22" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="250.22" y="280.49" transform="rotate(-0 250.22 280.49)">1952</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#macdac1-m6a9aebe293" x="310.34" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="310.34" y="280.49" transform="rotate(-0 310.34 280.49)">1954</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#macdac1-m6a9aebe293" x="370.46" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="370.46" y="280.49" transform="rotate(-0 370.46 280.49)">1956</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#macdac1-m6a9aebe293" x="430.58" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="430.58" y="280.49" transform="rotate(-0 430.58 280.49)">1958</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#macdac1-m6a9aebe293" x="490.71" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="490.71" y="280.49" transform="rotate(-0 490.71 280.49)">1960</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#macdac1-m6a9aebe293" x="550.83" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="550.83" y="280.49" transform="rotate(-0 550.83 280.49)">1962</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 77.37 254.99 
+L 573.37 254.99 
+" clip-path="url(#macdac1-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="260.12" transform="rotate(-0 73.87 260.12)">60 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 210.48 
+L 573.37 210.48 
+" clip-path="url(#macdac1-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="215.61" transform="rotate(-0 73.87 215.61)">62 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 165.97 
+L 573.37 165.97 
+" clip-path="url(#macdac1-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="171.10" transform="rotate(-0 73.87 171.10)">64 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 121.46 
+L 573.37 121.46 
+" clip-path="url(#macdac1-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="126.59" transform="rotate(-0 73.87 126.59)">66 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 76.96 
+L 573.37 76.96 
+" clip-path="url(#macdac1-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="82.08" transform="rotate(-0 73.87 82.08)">68 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 32.45 
+L 573.37 32.45 
+" clip-path="url(#macdac1-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="37.58" transform="rotate(-0 73.87 37.58)">70 000</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="135.69" transform="rotate(-90 19.27 135.69)">TOTEMP</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 99.92 247.80 
+L 129.98 230.02 
+L 160.04 251.19 
+L 190.10 228.57 
+L 220.16 183.31 
+L 250.22 174.01 
+L 280.28 143.96 
+L 310.34 171.29 
+L 340.40 121.04 
+L 370.46 80.14 
+L 400.52 73.19 
+" clip-path="url(#macdac1-p19611b62cc)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="macdac1-m8ebacfd4a7" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#macdac1-p19611b62cc)">
+     <use xlink:href="#macdac1-m8ebacfd4a7" x="99.92" y="247.80" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-m8ebacfd4a7" x="129.98" y="230.02" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-m8ebacfd4a7" x="160.04" y="251.19" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-m8ebacfd4a7" x="190.10" y="228.57" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-m8ebacfd4a7" x="220.16" y="183.31" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-m8ebacfd4a7" x="250.22" y="174.01" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-m8ebacfd4a7" x="280.28" y="143.96" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-m8ebacfd4a7" x="310.34" y="171.29" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-m8ebacfd4a7" x="340.40" y="121.04" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-m8ebacfd4a7" x="370.46" y="80.14" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-m8ebacfd4a7" x="400.52" y="73.19" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 430.58 110.05 
+L 460.65 62.38 
+L 490.71 42.15 
+L 520.77 47.34 
+L 550.83 20.19 
+" clip-path="url(#macdac1-p19611b62cc)" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="macdac1-maed7b5c049" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#macdac1-p19611b62cc)">
+     <use xlink:href="#macdac1-maed7b5c049" x="430.58" y="110.05" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-maed7b5c049" x="460.65" y="62.38" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-maed7b5c049" x="490.71" y="42.15" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-maed7b5c049" x="520.77" y="47.34" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#macdac1-maed7b5c049" x="550.83" y="20.19" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 77.37 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <g>
+     <path d="M 89.07 25.66 
+L 102.07 25.66 
+L 115.07 25.66 
+" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="macdac1-mf5c9cb3040" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#macdac1-mf5c9cb3040" x="102.07" y="25.66" style="fill: var(--primary); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="30.21" transform="rotate(-0 125.47 30.21)">Train</text>
+    </g>
+    <g>
+     <path d="M 89.07 45.16 
+L 102.07 45.16 
+L 115.07 45.16 
+" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="macdac1-m35f44d3dd3" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#macdac1-m35f44d3dd3" x="102.07" y="45.16" style="fill: var(--lake-700); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="49.71" transform="rotate(-0 125.47 49.71)">Test</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="macdac1-p19611b62cc">
+   <rect x="77.37" y="8.64" width="496" height="254.1"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
+<p>In the previous article, we didn’t use any exogenous variable <em>X</em>, so let’s begin by ignoring it here as well. We’ll start by building an ARIMA model that uses only <em>y</em> up to the year 1957, where the data split occurs.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.forecasting.arima <span class="hljs-keyword">import</span> ARIMA
 
 
@@ -74,15 +391,775 @@ arima.fit(y_train)
 y_pred = arima.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>))
 
 plot_series(y_train, y_test, y_pred, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Test&quot;</span>, <span class="hljs-string">&quot;Prediction&quot;</span>])</code></pre></div>
-<figure><img src="img/1-2vY1_QZhNxCppgKz_XuVEQ.webp" alt="ARIMA forecast on the test years is nearly flat and declining around 68,000, missing the actual upward trend." width="1333" height="351" loading="lazy"></figure>
-<p>Not a great fit, also partly because by default <code>ARIMA</code> is just an AR(1) model. However, let us use exogenous variables <span class="tf" data-t="&lt;em>X&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span></span><!--/tf--> to create a better forecast instead of tweaking hyperparameters. It is as easy as that:</p>
+<figure class="diagram" data-src="img/1-2vY1_QZhNxCppgKz_XuVEQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 582.017344 292.38" width="582" role="img" aria-label="An ARIMA forecast without exogenous variables is almost flat and slightly declining around 68,000 and misses the upward-moving test data.">
+ <g>
+  <g>
+   <path d="M 0 292.38 
+L 582.01 292.38 
+L 582.01 0 
+L 0 0 
+L 0 292.38 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+L 573.37 8.64 
+L 77.37 8.64 
+L 77.37 262.74 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m04cf14-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m04cf14-m6a9aebe293" x="129.98" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="129.98" y="280.49" transform="rotate(-0 129.98 280.49)">1948</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m04cf14-m6a9aebe293" x="190.10" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="190.10" y="280.49" transform="rotate(-0 190.10 280.49)">1950</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m04cf14-m6a9aebe293" x="250.22" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="250.22" y="280.49" transform="rotate(-0 250.22 280.49)">1952</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m04cf14-m6a9aebe293" x="310.34" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="310.34" y="280.49" transform="rotate(-0 310.34 280.49)">1954</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m04cf14-m6a9aebe293" x="370.46" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="370.46" y="280.49" transform="rotate(-0 370.46 280.49)">1956</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m04cf14-m6a9aebe293" x="430.58" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="430.58" y="280.49" transform="rotate(-0 430.58 280.49)">1958</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m04cf14-m6a9aebe293" x="490.71" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="490.71" y="280.49" transform="rotate(-0 490.71 280.49)">1960</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m04cf14-m6a9aebe293" x="550.83" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="550.83" y="280.49" transform="rotate(-0 550.83 280.49)">1962</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 77.37 254.99 
+L 573.37 254.99 
+" clip-path="url(#m04cf14-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="260.12" transform="rotate(-0 73.87 260.12)">60 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 210.48 
+L 573.37 210.48 
+" clip-path="url(#m04cf14-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="215.61" transform="rotate(-0 73.87 215.61)">62 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 165.97 
+L 573.37 165.97 
+" clip-path="url(#m04cf14-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="171.10" transform="rotate(-0 73.87 171.10)">64 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 121.46 
+L 573.37 121.46 
+" clip-path="url(#m04cf14-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="126.59" transform="rotate(-0 73.87 126.59)">66 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 76.96 
+L 573.37 76.96 
+" clip-path="url(#m04cf14-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="82.08" transform="rotate(-0 73.87 82.08)">68 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 32.45 
+L 573.37 32.45 
+" clip-path="url(#m04cf14-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="37.58" transform="rotate(-0 73.87 37.58)">70 000</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="135.69" transform="rotate(-90 19.27 135.69)">TOTEMP</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 99.92 247.80 
+L 129.98 230.02 
+L 160.04 251.19 
+L 190.10 228.57 
+L 220.16 183.31 
+L 250.22 174.01 
+L 280.28 143.96 
+L 310.34 171.29 
+L 340.40 121.04 
+L 370.46 80.14 
+L 400.52 73.19 
+" clip-path="url(#m04cf14-p19611b62cc)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m04cf14-m8ebacfd4a7" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m04cf14-p19611b62cc)">
+     <use xlink:href="#m04cf14-m8ebacfd4a7" x="99.92" y="247.80" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m8ebacfd4a7" x="129.98" y="230.02" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m8ebacfd4a7" x="160.04" y="251.19" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m8ebacfd4a7" x="190.10" y="228.57" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m8ebacfd4a7" x="220.16" y="183.31" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m8ebacfd4a7" x="250.22" y="174.01" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m8ebacfd4a7" x="280.28" y="143.96" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m8ebacfd4a7" x="310.34" y="171.29" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m8ebacfd4a7" x="340.40" y="121.04" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m8ebacfd4a7" x="370.46" y="80.14" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m8ebacfd4a7" x="400.52" y="73.19" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 430.58 110.05 
+L 460.65 62.38 
+L 490.71 42.15 
+L 520.77 47.34 
+L 550.83 20.19 
+" clip-path="url(#m04cf14-p19611b62cc)" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m04cf14-maed7b5c049" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m04cf14-p19611b62cc)">
+     <use xlink:href="#m04cf14-maed7b5c049" x="430.58" y="110.05" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-maed7b5c049" x="460.65" y="62.38" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-maed7b5c049" x="490.71" y="42.15" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-maed7b5c049" x="520.77" y="47.34" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-maed7b5c049" x="550.83" y="20.19" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 430.58 76.50 
+L 460.65 79.68 
+L 490.71 82.75 
+L 520.77 85.72 
+L 550.83 88.57 
+" clip-path="url(#m04cf14-p19611b62cc)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m04cf14-m36eaa3c0dc" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m04cf14-p19611b62cc)">
+     <use xlink:href="#m04cf14-m36eaa3c0dc" x="430.58" y="76.50" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m36eaa3c0dc" x="460.65" y="79.68" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m36eaa3c0dc" x="490.71" y="82.75" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m36eaa3c0dc" x="520.77" y="85.72" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m04cf14-m36eaa3c0dc" x="550.83" y="88.57" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 77.37 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <g>
+     <path d="M 89.07 25.66 
+L 102.07 25.66 
+L 115.07 25.66 
+" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m04cf14-mf5c9cb3040" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m04cf14-mf5c9cb3040" x="102.07" y="25.66" style="fill: var(--primary); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="30.21" transform="rotate(-0 125.47 30.21)">Train</text>
+    </g>
+    <g>
+     <path d="M 89.07 45.16 
+L 102.07 45.16 
+L 115.07 45.16 
+" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m04cf14-m35f44d3dd3" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m04cf14-m35f44d3dd3" x="102.07" y="45.16" style="fill: var(--lake-700); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="49.71" transform="rotate(-0 125.47 49.71)">Test</text>
+    </g>
+    <g>
+     <path d="M 89.07 64.67 
+L 102.07 64.67 
+L 115.07 64.67 
+" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m04cf14-m9b1e9ac443" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m04cf14-m9b1e9ac443" x="102.07" y="64.67" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="69.22" transform="rotate(-0 125.47 69.22)">Prediction</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m04cf14-p19611b62cc">
+   <rect x="77.37" y="8.64" width="496" height="254.1"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
+<p>Not a great fit, also partly because by default <code>ARIMA</code> is just an AR(1) model. However, let us use exogenous variables <em>X</em> to create a better forecast instead of tweaking hyperparameters. It is as easy as that:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>arimax = ARIMA()
 arimax.fit(y_train, X_train)
 y_pred_x = arimax.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>), X=X_test)
 
 plot_series(y_train, y_test, y_pred_x, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Test&quot;</span>, <span class="hljs-string">&quot;Prediction with exogenous variables&quot;</span>])</code></pre></div>
-<figure><img src="img/1-z-yx3HF_gIzKG2LCmeY1PQ.webp" alt="Forecast using exogenous variables follows the rising test data far better, though it overshoots by about 1,000 to 4,000." width="1333" height="351" loading="lazy"></figure>
-<p>Adding exogenous data results in a much better fit on the test set! However, note that we also need the values of <span class="tf" data-t="&lt;em>X&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span></span><!--/tf--> when calling the <code>predict</code> method. If these values aren’t available, we’ll need to forecast them separately—a task that can be challenging in itself.</p>
+<figure class="diagram" data-src="img/1-z-yx3HF_gIzKG2LCmeY1PQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 582.017344 292.38" width="582" role="img" aria-label="An ARIMA forecast that uses exogenous variables follows the rising test data far better, though it overshoots by about 2,000 to 4,000 at the end.">
+ <g>
+  <g>
+   <path d="M 0 292.38 
+L 582.01 292.38 
+L 582.01 0 
+L 0 0 
+L 0 292.38 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+L 573.37 8.64 
+L 77.37 8.64 
+L 77.37 262.74 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m69b990-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m69b990-m6a9aebe293" x="129.98" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="129.98" y="280.49" transform="rotate(-0 129.98 280.49)">1948</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m69b990-m6a9aebe293" x="190.10" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="190.10" y="280.49" transform="rotate(-0 190.10 280.49)">1950</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m69b990-m6a9aebe293" x="250.22" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="250.22" y="280.49" transform="rotate(-0 250.22 280.49)">1952</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m69b990-m6a9aebe293" x="310.34" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="310.34" y="280.49" transform="rotate(-0 310.34 280.49)">1954</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m69b990-m6a9aebe293" x="370.46" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="370.46" y="280.49" transform="rotate(-0 370.46 280.49)">1956</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m69b990-m6a9aebe293" x="430.58" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="430.58" y="280.49" transform="rotate(-0 430.58 280.49)">1958</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m69b990-m6a9aebe293" x="490.71" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="490.71" y="280.49" transform="rotate(-0 490.71 280.49)">1960</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m69b990-m6a9aebe293" x="550.83" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="550.83" y="280.49" transform="rotate(-0 550.83 280.49)">1962</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 77.37 253.94 
+L 573.37 253.94 
+" clip-path="url(#m69b990-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="259.07" transform="rotate(-0 73.87 259.07)">60 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 221.74 
+L 573.37 221.74 
+" clip-path="url(#m69b990-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="226.87" transform="rotate(-0 73.87 226.87)">62 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 189.55 
+L 573.37 189.55 
+" clip-path="url(#m69b990-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="194.68" transform="rotate(-0 73.87 194.68)">64 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 157.35 
+L 573.37 157.35 
+" clip-path="url(#m69b990-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="162.48" transform="rotate(-0 73.87 162.48)">66 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 125.16 
+L 573.37 125.16 
+" clip-path="url(#m69b990-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="130.29" transform="rotate(-0 73.87 130.29)">68 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 92.96 
+L 573.37 92.96 
+" clip-path="url(#m69b990-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="98.09" transform="rotate(-0 73.87 98.09)">70 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 60.77 
+L 573.37 60.77 
+" clip-path="url(#m69b990-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="65.90" transform="rotate(-0 73.87 65.90)">72 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 28.57 
+L 573.37 28.57 
+" clip-path="url(#m69b990-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="33.70" transform="rotate(-0 73.87 33.70)">74 000</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="135.69" transform="rotate(-90 19.27 135.69)">TOTEMP</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 99.92 248.74 
+L 129.98 235.88 
+L 160.04 251.19 
+L 190.10 234.83 
+L 220.16 202.09 
+L 250.22 195.36 
+L 280.28 173.63 
+L 310.34 193.39 
+L 340.40 157.05 
+L 370.46 127.46 
+L 400.52 122.44 
+" clip-path="url(#m69b990-p19611b62cc)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m69b990-m8ebacfd4a7" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m69b990-p19611b62cc)">
+     <use xlink:href="#m69b990-m8ebacfd4a7" x="99.92" y="248.74" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m8ebacfd4a7" x="129.98" y="235.88" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m8ebacfd4a7" x="160.04" y="251.19" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m8ebacfd4a7" x="190.10" y="234.83" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m8ebacfd4a7" x="220.16" y="202.09" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m8ebacfd4a7" x="250.22" y="195.36" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m8ebacfd4a7" x="280.28" y="173.63" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m8ebacfd4a7" x="310.34" y="193.39" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m8ebacfd4a7" x="340.40" y="157.05" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m8ebacfd4a7" x="370.46" y="127.46" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m8ebacfd4a7" x="400.52" y="122.44" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 430.58 149.09 
+L 460.65 114.61 
+L 490.71 99.98 
+L 520.77 103.73 
+L 550.83 84.09 
+" clip-path="url(#m69b990-p19611b62cc)" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m69b990-maed7b5c049" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m69b990-p19611b62cc)">
+     <use xlink:href="#m69b990-maed7b5c049" x="430.58" y="149.09" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-maed7b5c049" x="460.65" y="114.61" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-maed7b5c049" x="490.71" y="99.98" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-maed7b5c049" x="520.77" y="103.73" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-maed7b5c049" x="550.83" y="84.09" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 430.58 131.01 
+L 460.65 96.44 
+L 490.71 70.73 
+L 520.77 64.51 
+L 550.83 20.19 
+" clip-path="url(#m69b990-p19611b62cc)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m69b990-m36eaa3c0dc" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m69b990-p19611b62cc)">
+     <use xlink:href="#m69b990-m36eaa3c0dc" x="430.58" y="131.01" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m36eaa3c0dc" x="460.65" y="96.44" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m36eaa3c0dc" x="490.71" y="70.73" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m36eaa3c0dc" x="520.77" y="64.51" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m69b990-m36eaa3c0dc" x="550.83" y="20.19" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 77.37 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <g>
+     <path d="M 89.07 25.66 
+L 102.07 25.66 
+L 115.07 25.66 
+" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m69b990-mf5c9cb3040" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m69b990-mf5c9cb3040" x="102.07" y="25.66" style="fill: var(--primary); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="30.21" transform="rotate(-0 125.47 30.21)">Train</text>
+    </g>
+    <g>
+     <path d="M 89.07 45.16 
+L 102.07 45.16 
+L 115.07 45.16 
+" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m69b990-m35f44d3dd3" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m69b990-m35f44d3dd3" x="102.07" y="45.16" style="fill: var(--lake-700); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="49.71" transform="rotate(-0 125.47 49.71)">Test</text>
+    </g>
+    <g>
+     <path d="M 89.07 64.67 
+L 102.07 64.67 
+L 115.07 64.67 
+" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m69b990-m9b1e9ac443" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m69b990-m9b1e9ac443" x="102.07" y="64.67" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="69.22" transform="rotate(-0 125.47 69.22)">Prediction with exogenous variables</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m69b990-p19611b62cc">
+   <rect x="77.37" y="8.64" width="496" height="254.1"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
+<p>Adding exogenous data results in a much better fit on the test set! However, note that we also need the values of <em>X</em> when calling the <code>predict</code> method. If these values aren’t available, we’ll need to forecast them separately—a task that can be challenging in itself.</p>
 <h2>Pipelines</h2>
 <p>Now, let’s explore how to build more sophisticated pipelines rather than simply fitting a single model in a one-step process. This approach is similar to scikit-learn, where we can construct a pipeline that imputes missing values, standardizes numerical features, one-hot encodes categorical variables, and trains a <code>KNeighborsRegressor</code> at the end.</p>
 <p>To demonstrate the power of pipelines, we’ll replace <code>ARIMA</code> with scikit-learn’s <code>GradientBoostingRegressor</code> in a recursive approach. In this setup, we train a model for one-step-ahead forecasts and then recursively call the model to generate forecasts further into the future:</p>
@@ -94,24 +1171,891 @@ gb_forecaster.fit(y_train, X_train)
 y_pred = gb_forecaster.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>), X=X_test)
 
 plot_series(y_train, y_test, y_pred, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Test&quot;</span>, <span class="hljs-string">&quot;GradientBoostingRegressor (recursive)&quot;</span>])</code></pre></div>
-<figure><img src="img/1-GcCD0et8Cojz8qHYFikT0g.webp" alt="Recursive GradientBoostingRegressor forecast stays flat near 67,300 on the test years, missing the upward trend in the actual data." width="1333" height="351" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-GcCD0et8Cojz8qHYFikT0g.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 582.017344 292.38" width="582" role="img" aria-label="A recursive GradientBoostingRegressor forecast stays flat near 67,300 on the test years and misses the upward trend, because trees cannot extrapolate.">
+ <g>
+  <g>
+   <path d="M 0 292.38 
+L 582.01 292.38 
+L 582.01 0 
+L 0 0 
+L 0 292.38 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+L 573.37 8.64 
+L 77.37 8.64 
+L 77.37 262.74 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m56c6b2-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m56c6b2-m6a9aebe293" x="129.98" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="129.98" y="280.49" transform="rotate(-0 129.98 280.49)">1948</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m56c6b2-m6a9aebe293" x="190.10" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="190.10" y="280.49" transform="rotate(-0 190.10 280.49)">1950</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m56c6b2-m6a9aebe293" x="250.22" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="250.22" y="280.49" transform="rotate(-0 250.22 280.49)">1952</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m56c6b2-m6a9aebe293" x="310.34" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="310.34" y="280.49" transform="rotate(-0 310.34 280.49)">1954</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m56c6b2-m6a9aebe293" x="370.46" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="370.46" y="280.49" transform="rotate(-0 370.46 280.49)">1956</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m56c6b2-m6a9aebe293" x="430.58" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="430.58" y="280.49" transform="rotate(-0 430.58 280.49)">1958</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m56c6b2-m6a9aebe293" x="490.71" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="490.71" y="280.49" transform="rotate(-0 490.71 280.49)">1960</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m56c6b2-m6a9aebe293" x="550.83" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="550.83" y="280.49" transform="rotate(-0 550.83 280.49)">1962</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 77.37 254.99 
+L 573.37 254.99 
+" clip-path="url(#m56c6b2-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="260.12" transform="rotate(-0 73.87 260.12)">60 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 210.48 
+L 573.37 210.48 
+" clip-path="url(#m56c6b2-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="215.61" transform="rotate(-0 73.87 215.61)">62 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 165.97 
+L 573.37 165.97 
+" clip-path="url(#m56c6b2-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="171.10" transform="rotate(-0 73.87 171.10)">64 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 121.46 
+L 573.37 121.46 
+" clip-path="url(#m56c6b2-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="126.59" transform="rotate(-0 73.87 126.59)">66 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 76.96 
+L 573.37 76.96 
+" clip-path="url(#m56c6b2-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="82.08" transform="rotate(-0 73.87 82.08)">68 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 32.45 
+L 573.37 32.45 
+" clip-path="url(#m56c6b2-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="37.58" transform="rotate(-0 73.87 37.58)">70 000</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="135.69" transform="rotate(-90 19.27 135.69)">TOTEMP</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 99.92 247.80 
+L 129.98 230.02 
+L 160.04 251.19 
+L 190.10 228.57 
+L 220.16 183.31 
+L 250.22 174.01 
+L 280.28 143.96 
+L 310.34 171.29 
+L 340.40 121.04 
+L 370.46 80.14 
+L 400.52 73.19 
+" clip-path="url(#m56c6b2-p19611b62cc)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m56c6b2-m8ebacfd4a7" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m56c6b2-p19611b62cc)">
+     <use xlink:href="#m56c6b2-m8ebacfd4a7" x="99.92" y="247.80" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m8ebacfd4a7" x="129.98" y="230.02" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m8ebacfd4a7" x="160.04" y="251.19" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m8ebacfd4a7" x="190.10" y="228.57" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m8ebacfd4a7" x="220.16" y="183.31" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m8ebacfd4a7" x="250.22" y="174.01" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m8ebacfd4a7" x="280.28" y="143.96" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m8ebacfd4a7" x="310.34" y="171.29" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m8ebacfd4a7" x="340.40" y="121.04" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m8ebacfd4a7" x="370.46" y="80.14" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m8ebacfd4a7" x="400.52" y="73.19" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 430.58 110.05 
+L 460.65 62.38 
+L 490.71 42.15 
+L 520.77 47.34 
+L 550.83 20.19 
+" clip-path="url(#m56c6b2-p19611b62cc)" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m56c6b2-maed7b5c049" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m56c6b2-p19611b62cc)">
+     <use xlink:href="#m56c6b2-maed7b5c049" x="430.58" y="110.05" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-maed7b5c049" x="460.65" y="62.38" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-maed7b5c049" x="490.71" y="42.15" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-maed7b5c049" x="520.77" y="47.34" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-maed7b5c049" x="550.83" y="20.19" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 430.58 91.72 
+L 460.65 95.55 
+L 490.71 96.89 
+L 520.77 96.89 
+L 550.83 96.89 
+" clip-path="url(#m56c6b2-p19611b62cc)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m56c6b2-m36eaa3c0dc" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m56c6b2-p19611b62cc)">
+     <use xlink:href="#m56c6b2-m36eaa3c0dc" x="430.58" y="91.72" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m36eaa3c0dc" x="460.65" y="95.55" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m36eaa3c0dc" x="490.71" y="96.89" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m36eaa3c0dc" x="520.77" y="96.89" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m56c6b2-m36eaa3c0dc" x="550.83" y="96.89" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 77.37 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <g>
+     <path d="M 89.07 25.66 
+L 102.07 25.66 
+L 115.07 25.66 
+" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m56c6b2-mf5c9cb3040" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m56c6b2-mf5c9cb3040" x="102.07" y="25.66" style="fill: var(--primary); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="30.21" transform="rotate(-0 125.47 30.21)">Train</text>
+    </g>
+    <g>
+     <path d="M 89.07 45.16 
+L 102.07 45.16 
+L 115.07 45.16 
+" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m56c6b2-m35f44d3dd3" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m56c6b2-m35f44d3dd3" x="102.07" y="45.16" style="fill: var(--lake-700); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="49.71" transform="rotate(-0 125.47 49.71)">Test</text>
+    </g>
+    <g>
+     <path d="M 89.07 64.67 
+L 102.07 64.67 
+L 115.07 64.67 
+" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m56c6b2-m9b1e9ac443" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m56c6b2-m9b1e9ac443" x="102.07" y="64.67" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="69.22" transform="rotate(-0 125.47 69.22)">GradientBoostingRegressor (recursive)</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m56c6b2-p19611b62cc">
+   <rect x="77.37" y="8.64" width="496" height="254.1"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>The fit is poor, but the reason for this is simple. Since this isn’t always on the radar of many data science practitioners, let me highlight a fundamental characteristic of decision tree-based algorithms:</p>
 <blockquote>Trees can ever output values that are higher or lower than any target that they have seen during training.</blockquote>
 <p>This means that using tree-based algorithms without additional adjustments will result in poor models when there’s a trend in the data, as we see here.</p>
 <h3>Dealing with trends</h3>
 <p>There are several ways to help the tree produce more meaningful values, including:</p>
 <ul><li>imposing a trend, or</li><li>differencing the data.</li></ul>
-<p>Imposing a trend means that you fit a really simple model, such as a line, through the data <span class="tf" data-t="&lt;em>y &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf--> and subtract it from <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->, giving you detrended targets <span class="tf" data-t="&lt;em>y&lt;/em>’ = &lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">y&#x27; = y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf--> — <span class="tf" data-t="detrend(&lt;em>y&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>detrend</mtext><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{detrend}(y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">detrend</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span></span></span></span></span><!--/tf-->. Then, you train the model on <span class="tf" data-t="&lt;em>y&lt;/em>’"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">y&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf-->. While it is easy to do with numpy or scikit-learn, it is even easier with sktime.</p>
+<p>Imposing a trend means that you fit a really simple model, such as a line, through the data <em>y </em> and subtract it from <em>y</em>, giving you detrended targets <em>y</em>’ = <em>y</em> — detrend(<em>y</em>). Then, you train the model on <em>y</em>’. While it is easy to do with numpy or scikit-learn, it is even easier with sktime.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.transformations.series.detrend <span class="hljs-keyword">import</span> Detrender
 
 
 detrender = Detrender().fit(y_train)
 detrended_y = detrender.transform(y_train)
 plot_series(y_train, y_train - detrended_y, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Trend&quot;</span>])</code></pre></div>
-<figure><img src="img/1-KsSB5eEk4T8dmnwK7lpeCw.webp" alt="Training series TOTEMP with a fitted linear trend line rising from about 59,600 to 67,800 between 1947 and 1957." width="1333" height="351" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-KsSB5eEk4T8dmnwK7lpeCw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 582.017344 292.38" width="582" role="img" aria-label="The training series TOTEMP with a fitted linear trend line rising from about 59,600 to 67,800 between 1947 and 1957.">
+ <g>
+  <g>
+   <path d="M 0 292.38 
+L 582.01 292.38 
+L 582.01 0 
+L 0 0 
+L 0 292.38 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+L 573.37 8.64 
+L 77.37 8.64 
+L 77.37 262.74 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m38ced8-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m38ced8-m6a9aebe293" x="145.01" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="145.01" y="280.49" transform="rotate(-0 145.01 280.49)">1948</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m38ced8-m6a9aebe293" x="235.19" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="235.19" y="280.49" transform="rotate(-0 235.19 280.49)">1950</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m38ced8-m6a9aebe293" x="325.37" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="325.37" y="280.49" transform="rotate(-0 325.37 280.49)">1952</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m38ced8-m6a9aebe293" x="415.55" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="415.55" y="280.49" transform="rotate(-0 415.55 280.49)">1954</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m38ced8-m6a9aebe293" x="505.74" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="505.74" y="280.49" transform="rotate(-0 505.74 280.49)">1956</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 77.37 239.34 
+L 573.37 239.34 
+" clip-path="url(#m38ced8-p43ae94762e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="244.47" transform="rotate(-0 73.87 244.47)">60 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 185.68 
+L 573.37 185.68 
+" clip-path="url(#m38ced8-p43ae94762e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="190.81" transform="rotate(-0 73.87 190.81)">62 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 132.03 
+L 573.37 132.03 
+" clip-path="url(#m38ced8-p43ae94762e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="137.16" transform="rotate(-0 73.87 137.16)">64 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 78.37 
+L 573.37 78.37 
+" clip-path="url(#m38ced8-p43ae94762e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="83.50" transform="rotate(-0 73.87 83.50)">66 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 24.72 
+L 573.37 24.72 
+" clip-path="url(#m38ced8-p43ae94762e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="29.85" transform="rotate(-0 73.87 29.85)">68 000</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="135.69" transform="rotate(-90 19.27 135.69)">TOTEMP</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 99.92 230.67 
+L 145.01 209.24 
+L 190.10 234.75 
+L 235.19 207.50 
+L 280.28 152.93 
+L 325.37 141.71 
+L 370.46 105.50 
+L 415.55 138.44 
+L 460.65 77.86 
+L 505.74 28.56 
+L 550.83 20.19 
+" clip-path="url(#m38ced8-p43ae94762e)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m38ced8-m8ebacfd4a7" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m38ced8-p43ae94762e)">
+     <use xlink:href="#m38ced8-m8ebacfd4a7" x="99.92" y="230.67" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m8ebacfd4a7" x="145.01" y="209.24" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m8ebacfd4a7" x="190.10" y="234.75" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m8ebacfd4a7" x="235.19" y="207.50" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m8ebacfd4a7" x="280.28" y="152.93" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m8ebacfd4a7" x="325.37" y="141.71" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m8ebacfd4a7" x="370.46" y="105.50" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m8ebacfd4a7" x="415.55" y="138.44" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m8ebacfd4a7" x="460.65" y="77.86" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m8ebacfd4a7" x="505.74" y="28.56" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m8ebacfd4a7" x="550.83" y="20.19" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 99.92 251.19 
+L 145.01 229.08 
+L 190.10 206.98 
+L 235.19 184.87 
+L 280.28 162.77 
+L 325.37 140.67 
+L 370.46 118.56 
+L 415.55 96.46 
+L 460.65 74.36 
+L 505.74 52.25 
+L 550.83 30.15 
+" clip-path="url(#m38ced8-p43ae94762e)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m38ced8-m36eaa3c0dc" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m38ced8-p43ae94762e)">
+     <use xlink:href="#m38ced8-m36eaa3c0dc" x="99.92" y="251.19" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m36eaa3c0dc" x="145.01" y="229.08" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m36eaa3c0dc" x="190.10" y="206.98" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m36eaa3c0dc" x="235.19" y="184.87" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m36eaa3c0dc" x="280.28" y="162.77" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m36eaa3c0dc" x="325.37" y="140.67" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m36eaa3c0dc" x="370.46" y="118.56" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m36eaa3c0dc" x="415.55" y="96.46" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m36eaa3c0dc" x="460.65" y="74.36" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m36eaa3c0dc" x="505.74" y="52.25" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m38ced8-m36eaa3c0dc" x="550.83" y="30.15" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 77.37 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <g>
+     <path d="M 89.07 25.66 
+L 102.07 25.66 
+L 115.07 25.66 
+" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m38ced8-mf5c9cb3040" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m38ced8-mf5c9cb3040" x="102.07" y="25.66" style="fill: var(--primary); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="30.21" transform="rotate(-0 125.47 30.21)">Train</text>
+    </g>
+    <g>
+     <path d="M 89.07 45.16 
+L 102.07 45.16 
+L 115.07 45.16 
+" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m38ced8-m9b1e9ac443" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m38ced8-m9b1e9ac443" x="102.07" y="45.16" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="49.71" transform="rotate(-0 125.47 49.71)">Trend</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m38ced8-p43ae94762e">
+   <rect x="77.37" y="8.64" width="496" height="254.1"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>The actual detrended time series — subtracting the orange from the blue line — looks like this:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>plot_series(detrended_y, labels=[<span class="hljs-string">&quot;Detrended&quot;</span>])</code></pre></div>
-<figure><img src="img/1-rJVqp3H559--5Cn4qCJTsA.webp" alt="Detrended TOTEMP, the series minus its linear trend, fluctuates around zero between about -1,600 and 900 with no remaining trend." width="1336" height="356" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-rJVqp3H559--5Cn4qCJTsA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 578.299609 296.963728" width="578" role="img" aria-label="The detrended TOTEMP series fluctuates around zero between about -1,600 and 900, without a visible trend.">
+ <g>
+  <g>
+   <path d="M 0 296.96 
+L 578.29 296.96 
+L 578.29 0 
+L 0 0 
+L 0 296.96 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 73.65 267.32 
+L 569.65 267.32 
+L 569.65 13.22 
+L 73.65 13.22 
+L 73.65 267.32 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m9d118e-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9d118e-m6a9aebe293" x="141.29" y="267.32" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="141.29" y="285.08" transform="rotate(-0 141.29 285.08)">1948</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m9d118e-m6a9aebe293" x="231.47" y="267.32" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="231.47" y="285.08" transform="rotate(-0 231.47 285.08)">1950</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m9d118e-m6a9aebe293" x="321.65" y="267.32" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="321.65" y="285.08" transform="rotate(-0 321.65 285.08)">1952</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m9d118e-m6a9aebe293" x="411.84" y="267.32" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="411.84" y="285.08" transform="rotate(-0 411.84 285.08)">1954</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m9d118e-m6a9aebe293" x="502.02" y="267.32" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="502.02" y="285.08" transform="rotate(-0 502.02 285.08)">1956</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 73.65 249.65 
+L 569.65 249.65 
+" clip-path="url(#m9d118e-p87c705746a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="254.78" transform="rotate(-0 70.15 254.78)">-1 500</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 73.65 202.47 
+L 569.65 202.47 
+" clip-path="url(#m9d118e-p87c705746a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="207.60" transform="rotate(-0 70.15 207.60)">-1 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 73.65 155.30 
+L 569.65 155.30 
+" clip-path="url(#m9d118e-p87c705746a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="160.43" transform="rotate(-0 70.15 160.43)">-500</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 73.65 108.12 
+L 569.65 108.12 
+" clip-path="url(#m9d118e-p87c705746a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="113.25" transform="rotate(-0 70.15 113.25)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 73.65 60.94 
+L 569.65 60.94 
+" clip-path="url(#m9d118e-p87c705746a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="66.07" transform="rotate(-0 70.15 66.07)">500</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 73.65 13.76 
+L 569.65 13.76 
+" clip-path="url(#m9d118e-p87c705746a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="18.89" transform="rotate(-0 70.15 18.89)">1 000</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="140.27" transform="rotate(-90 19.27 140.27)">TOTEMP (detrended)</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 96.20 35.98 
+L 141.29 38.33 
+L 186.38 205.80 
+L 231.47 187.68 
+L 276.56 73.50 
+L 321.65 111.80 
+L 366.75 62.16 
+L 411.84 255.77 
+L 456.93 120.45 
+L 502.02 24.77 
+L 547.11 73.07 
+" clip-path="url(#m9d118e-p87c705746a)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m9d118e-m8ebacfd4a7" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m9d118e-p87c705746a)">
+     <use xlink:href="#m9d118e-m8ebacfd4a7" x="96.20" y="35.98" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9d118e-m8ebacfd4a7" x="141.29" y="38.33" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9d118e-m8ebacfd4a7" x="186.38" y="205.80" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9d118e-m8ebacfd4a7" x="231.47" y="187.68" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9d118e-m8ebacfd4a7" x="276.56" y="73.50" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9d118e-m8ebacfd4a7" x="321.65" y="111.80" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9d118e-m8ebacfd4a7" x="366.75" y="62.16" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9d118e-m8ebacfd4a7" x="411.84" y="255.77" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9d118e-m8ebacfd4a7" x="456.93" y="120.45" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9d118e-m8ebacfd4a7" x="502.02" y="24.77" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9d118e-m8ebacfd4a7" x="547.11" y="73.07" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 73.65 108.12 
+L 569.65 108.12 
+" clip-path="url(#m9d118e-p87c705746a)" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 73.65 267.32 
+L 73.65 13.22 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 73.65 267.32 
+L 569.65 267.32 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m9d118e-p87c705746a">
+   <rect x="73.65" y="13.22" width="496" height="254.1"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>You can see that the time series no longer shows a trend, making it easier to train a tree-based model. Fortunately, you don’t need to manually detrend the time series, train a model on the detrended version, and then reintroduce the trend — sktime has you covered!</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.forecasting.compose <span class="hljs-keyword">import</span> TransformedTargetForecaster
 
@@ -126,17 +2070,619 @@ pipeline.fit(y_train, X_train)
 y_pred = pipeline.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>), X=X_test)
 
 plot_series(y_train, y_test, y_pred, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Test&quot;</span>, <span class="hljs-string">&quot;Prediction&quot;</span>])</code></pre></div>
-<figure><img src="img/1-Pym2of97teqb3jyVxz1uXQ.webp" alt="Forecast from the trend-aware pipeline rises like the test data but sits roughly 2,000 to 3,000 above it, a much better fit than the flat forecast." width="1333" height="351" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-Pym2of97teqb3jyVxz1uXQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 582.017344 292.38" width="582" role="img" aria-label="The forecast of the pipeline with a detrender rises like the test data but sits roughly 2,000 to 3,000 above it.">
+ <g>
+  <g>
+   <path d="M 0 292.38 
+L 582.01 292.38 
+L 582.01 0 
+L 0 0 
+L 0 292.38 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+L 573.37 8.64 
+L 77.37 8.64 
+L 77.37 262.74 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="mb5e44b-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#mb5e44b-m6a9aebe293" x="129.98" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="129.98" y="280.49" transform="rotate(-0 129.98 280.49)">1948</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mb5e44b-m6a9aebe293" x="190.10" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="190.10" y="280.49" transform="rotate(-0 190.10 280.49)">1950</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mb5e44b-m6a9aebe293" x="250.22" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="250.22" y="280.49" transform="rotate(-0 250.22 280.49)">1952</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mb5e44b-m6a9aebe293" x="310.34" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="310.34" y="280.49" transform="rotate(-0 310.34 280.49)">1954</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mb5e44b-m6a9aebe293" x="370.46" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="370.46" y="280.49" transform="rotate(-0 370.46 280.49)">1956</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mb5e44b-m6a9aebe293" x="430.58" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="430.58" y="280.49" transform="rotate(-0 430.58 280.49)">1958</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mb5e44b-m6a9aebe293" x="490.71" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="490.71" y="280.49" transform="rotate(-0 490.71 280.49)">1960</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#mb5e44b-m6a9aebe293" x="550.83" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="550.83" y="280.49" transform="rotate(-0 550.83 280.49)">1962</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 77.37 254.45 
+L 573.37 254.45 
+" clip-path="url(#mb5e44b-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="259.57" transform="rotate(-0 73.87 259.57)">60 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 216.30 
+L 573.37 216.30 
+" clip-path="url(#mb5e44b-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="221.43" transform="rotate(-0 73.87 221.43)">62 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 178.15 
+L 573.37 178.15 
+" clip-path="url(#mb5e44b-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="183.28" transform="rotate(-0 73.87 183.28)">64 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 140.01 
+L 573.37 140.01 
+" clip-path="url(#mb5e44b-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="145.14" transform="rotate(-0 73.87 145.14)">66 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 101.86 
+L 573.37 101.86 
+" clip-path="url(#mb5e44b-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="106.99" transform="rotate(-0 73.87 106.99)">68 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 63.71 
+L 573.37 63.71 
+" clip-path="url(#mb5e44b-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="68.84" transform="rotate(-0 73.87 68.84)">70 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 25.57 
+L 573.37 25.57 
+" clip-path="url(#mb5e44b-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="30.70" transform="rotate(-0 73.87 30.70)">72 000</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="135.69" transform="rotate(-90 19.27 135.69)">TOTEMP</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 99.92 248.29 
+L 129.98 233.05 
+L 160.04 251.19 
+L 190.10 231.81 
+L 220.16 193.01 
+L 250.22 185.04 
+L 280.28 159.29 
+L 310.34 182.71 
+L 340.40 139.64 
+L 370.46 104.59 
+L 400.52 98.64 
+" clip-path="url(#mb5e44b-p19611b62cc)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="mb5e44b-m8ebacfd4a7" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#mb5e44b-p19611b62cc)">
+     <use xlink:href="#mb5e44b-m8ebacfd4a7" x="99.92" y="248.29" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m8ebacfd4a7" x="129.98" y="233.05" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m8ebacfd4a7" x="160.04" y="251.19" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m8ebacfd4a7" x="190.10" y="231.81" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m8ebacfd4a7" x="220.16" y="193.01" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m8ebacfd4a7" x="250.22" y="185.04" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m8ebacfd4a7" x="280.28" y="159.29" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m8ebacfd4a7" x="310.34" y="182.71" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m8ebacfd4a7" x="340.40" y="139.64" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m8ebacfd4a7" x="370.46" y="104.59" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m8ebacfd4a7" x="400.52" y="98.64" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 430.58 130.22 
+L 460.65 89.37 
+L 490.71 72.03 
+L 520.77 76.47 
+L 550.83 53.20 
+" clip-path="url(#mb5e44b-p19611b62cc)" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="mb5e44b-maed7b5c049" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#mb5e44b-p19611b62cc)">
+     <use xlink:href="#mb5e44b-maed7b5c049" x="430.58" y="130.22" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-maed7b5c049" x="460.65" y="89.37" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-maed7b5c049" x="490.71" y="72.03" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-maed7b5c049" x="520.77" y="76.47" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-maed7b5c049" x="550.83" y="53.20" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 430.58 75.63 
+L 460.65 59.16 
+L 490.71 51.61 
+L 520.77 35.93 
+L 550.83 20.19 
+" clip-path="url(#mb5e44b-p19611b62cc)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="mb5e44b-m36eaa3c0dc" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#mb5e44b-p19611b62cc)">
+     <use xlink:href="#mb5e44b-m36eaa3c0dc" x="430.58" y="75.63" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m36eaa3c0dc" x="460.65" y="59.16" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m36eaa3c0dc" x="490.71" y="51.61" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m36eaa3c0dc" x="520.77" y="35.93" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#mb5e44b-m36eaa3c0dc" x="550.83" y="20.19" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 77.37 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <g>
+     <path d="M 89.07 25.66 
+L 102.07 25.66 
+L 115.07 25.66 
+" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="mb5e44b-mf5c9cb3040" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#mb5e44b-mf5c9cb3040" x="102.07" y="25.66" style="fill: var(--primary); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="30.21" transform="rotate(-0 125.47 30.21)">Train</text>
+    </g>
+    <g>
+     <path d="M 89.07 45.16 
+L 102.07 45.16 
+L 115.07 45.16 
+" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="mb5e44b-m35f44d3dd3" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#mb5e44b-m35f44d3dd3" x="102.07" y="45.16" style="fill: var(--lake-700); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="49.71" transform="rotate(-0 125.47 49.71)">Test</text>
+    </g>
+    <g>
+     <path d="M 89.07 64.67 
+L 102.07 64.67 
+L 115.07 64.67 
+" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="mb5e44b-m9b1e9ac443" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#mb5e44b-m9b1e9ac443" x="102.07" y="64.67" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="69.22" transform="rotate(-0 125.47 69.22)">Prediction</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="mb5e44b-p19611b62cc">
+   <rect x="77.37" y="8.64" width="496" height="254.1"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>Much better! Also, note that without changing any hyperparameters, you get a linear trend. You can also change it to polynomial trends, an exponential trend, square root trend, and many more. You can even use Prophet’s trend logic using <a href="https://www.sktime.net/en/stable/api_reference/auto_generated/sktime.forecasting.trend.ProphetPiecewiseLinearTrendForecaster.html" rel="noopener">ProphetPiecewiseLinearTrendForecaster</a>, if you like.</p>
 <blockquote><strong><em>Note:</em></strong><em> You can also use the * operator to create </em><code><em>TransformedTargetForecaster</em></code><em> pipelines! Just do </em><code><em>Detrender() * forecaster</em></code><em> and see the magic!</em></blockquote>
-<p>As an alternative to imposing a trend, we can use differencing, which is precisely what the “I” in ARIMA represents. Essentially, instead of forecasting <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf--> directly, you forecast <code>y.diff()</code> in pandas logic — that is, the difference between two consecutive time series values.</p>
+<p>As an alternative to imposing a trend, we can use differencing, which is precisely what the “I” in ARIMA represents. Essentially, instead of forecasting <em>y</em> directly, you forecast <code>y.diff()</code> in pandas logic — that is, the difference between two consecutive time series values.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.transformations.series.difference <span class="hljs-keyword">import</span> Differencer
 
 
 differencer = Differencer().fit(y_train)
 detrended_y = differencer.transform(y_train)
 plot_series(detrended_y, labels=[<span class="hljs-string">&quot;Difference&quot;</span>])</code></pre></div>
-<figure><img src="img/1-JC-goVAT2-7nVPwTZwN5jQ.webp" alt="First difference of TOTEMP from 1947 to 1957, swinging between about -1,200 and 2,200 around a positive mean, with no trend." width="1336" height="351" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-JC-goVAT2-7nVPwTZwN5jQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 578.299609 292.38" width="578" role="img" aria-label="The first difference of TOTEMP from 1947 to 1957 swings between about -1,200 and 2,200 around a positive mean.">
+ <g>
+  <g>
+   <path d="M 0 292.38 
+L 578.29 292.38 
+L 578.29 0 
+L 0 0 
+L 0 292.38 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 73.65 262.74 
+L 569.65 262.74 
+L 569.65 8.64 
+L 73.65 8.64 
+L 73.65 262.74 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m9ac5c7-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9ac5c7-m6a9aebe293" x="141.29" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="141.29" y="280.49" transform="rotate(-0 141.29 280.49)">1948</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m9ac5c7-m6a9aebe293" x="231.47" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="231.47" y="280.49" transform="rotate(-0 231.47 280.49)">1950</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m9ac5c7-m6a9aebe293" x="321.65" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="321.65" y="280.49" transform="rotate(-0 321.65 280.49)">1952</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m9ac5c7-m6a9aebe293" x="411.84" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="411.84" y="280.49" transform="rotate(-0 411.84 280.49)">1954</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m9ac5c7-m6a9aebe293" x="502.02" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="502.02" y="280.49" transform="rotate(-0 502.02 280.49)">1956</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 73.65 236.08 
+L 569.65 236.08 
+" clip-path="url(#m9ac5c7-peeec32343c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="241.20" transform="rotate(-0 70.15 241.20)">-1 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 73.65 202.94 
+L 569.65 202.94 
+" clip-path="url(#m9ac5c7-peeec32343c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="208.07" transform="rotate(-0 70.15 208.07)">-500</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 73.65 169.81 
+L 569.65 169.81 
+" clip-path="url(#m9ac5c7-peeec32343c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="174.94" transform="rotate(-0 70.15 174.94)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 73.65 136.68 
+L 569.65 136.68 
+" clip-path="url(#m9ac5c7-peeec32343c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="141.81" transform="rotate(-0 70.15 141.81)">500</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 73.65 103.55 
+L 569.65 103.55 
+" clip-path="url(#m9ac5c7-peeec32343c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="108.67" transform="rotate(-0 70.15 108.67)">1 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 73.65 70.41 
+L 569.65 70.41 
+" clip-path="url(#m9ac5c7-peeec32343c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="75.54" transform="rotate(-0 70.15 75.54)">1 500</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 73.65 37.28 
+L 569.65 37.28 
+" clip-path="url(#m9ac5c7-peeec32343c)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="70.15" y="42.41" transform="rotate(-0 70.15 42.41)">2 000</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="135.69" transform="rotate(-90 19.27 135.69)">TOTEMP (first difference)</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 96.20 169.81 
+L 141.29 116.87 
+L 186.38 232.83 
+L 231.47 102.49 
+L 276.56 35.03 
+L 321.65 142.11 
+L 366.75 80.35 
+L 411.84 251.19 
+L 456.93 20.19 
+L 502.02 48.02 
+L 547.11 149.14 
+" clip-path="url(#m9ac5c7-peeec32343c)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m9ac5c7-m8ebacfd4a7" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m9ac5c7-peeec32343c)">
+     <use xlink:href="#m9ac5c7-m8ebacfd4a7" x="96.20" y="169.81" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9ac5c7-m8ebacfd4a7" x="141.29" y="116.87" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9ac5c7-m8ebacfd4a7" x="186.38" y="232.83" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9ac5c7-m8ebacfd4a7" x="231.47" y="102.49" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9ac5c7-m8ebacfd4a7" x="276.56" y="35.03" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9ac5c7-m8ebacfd4a7" x="321.65" y="142.11" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9ac5c7-m8ebacfd4a7" x="366.75" y="80.35" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9ac5c7-m8ebacfd4a7" x="411.84" y="251.19" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9ac5c7-m8ebacfd4a7" x="456.93" y="20.19" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9ac5c7-m8ebacfd4a7" x="502.02" y="48.02" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m9ac5c7-m8ebacfd4a7" x="547.11" y="149.14" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 73.65 169.81 
+L 569.65 169.81 
+" clip-path="url(#m9ac5c7-peeec32343c)" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 73.65 262.74 
+L 73.65 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 73.65 262.74 
+L 569.65 262.74 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m9ac5c7-peeec32343c">
+   <rect x="73.65" y="8.64" width="496" height="254.1"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <p>And with this object, you can just change the old pipeline to</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>pipeline = TransformedTargetForecaster([
     (<span class="hljs-string">&quot;Difference&quot;</span>, Differencer()),
@@ -144,7 +2690,7 @@ plot_series(detrended_y, labels=[<span class="hljs-string">&quot;Difference&quot
 ])</code></pre></div>
 <p>if you want.</p>
 <h3>Imputation and more</h3>
-<p>Let us assume that there are missing values in the time series <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->, and your model does not how to handle it. You can easily impute by using skime’s versatile <code>Imputer</code> class.</p>
+<p>Let us assume that there are missing values in the time series <em>y</em>, and your model does not how to handle it. You can easily impute by using skime’s versatile <code>Imputer</code> class.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.transformations.series.impute <span class="hljs-keyword">import</span> Imputer
 
 
@@ -233,7 +2779,409 @@ grid.fit(y_train, X_train)</code></pre></div>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>y_pred = grid.predict(fh=np.arange(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>), X=X_test)
 
 plot_series(y_train, y_test, y_pred, labels=[<span class="hljs-string">&quot;Train&quot;</span>, <span class="hljs-string">&quot;Test&quot;</span>, <span class="hljs-string">&quot;Prediction&quot;</span>])</code></pre></div>
-<figure><img src="img/1-aU1gHwJLBp14GRuvW_6CYQ.webp" alt="Forecast of the tuned architecture rises linearly from about 70,000 to 77,000, overshooting the test data, which ends near 70,500." width="1333" height="351" loading="lazy"></figure>
+<figure class="diagram" data-src="img/1-aU1gHwJLBp14GRuvW_6CYQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 582.017344 292.38" width="582" role="img" aria-label="The forecast of the grid-searched pipeline rises almost linearly from about 70,000 to 76,000 and overshoots the test data.">
+ <g>
+  <g>
+   <path d="M 0 292.38 
+L 582.01 292.38 
+L 582.01 0 
+L 0 0 
+L 0 292.38 
+z
+" style="fill: none"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+L 573.37 8.64 
+L 77.37 8.64 
+L 77.37 262.74 
+z
+" style="fill: none"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="m0c1a74-m6a9aebe293" d="M 0 0 
+L 0 4 
+" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+      </defs>
+      <g>
+       <use xlink:href="#m0c1a74-m6a9aebe293" x="129.98" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="129.98" y="280.49" transform="rotate(-0 129.98 280.49)">1948</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m0c1a74-m6a9aebe293" x="190.10" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="190.10" y="280.49" transform="rotate(-0 190.10 280.49)">1950</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m0c1a74-m6a9aebe293" x="250.22" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="250.22" y="280.49" transform="rotate(-0 250.22 280.49)">1952</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m0c1a74-m6a9aebe293" x="310.34" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="310.34" y="280.49" transform="rotate(-0 310.34 280.49)">1954</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m0c1a74-m6a9aebe293" x="370.46" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="370.46" y="280.49" transform="rotate(-0 370.46 280.49)">1956</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m0c1a74-m6a9aebe293" x="430.58" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="430.58" y="280.49" transform="rotate(-0 430.58 280.49)">1958</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m0c1a74-m6a9aebe293" x="490.71" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="490.71" y="280.49" transform="rotate(-0 490.71 280.49)">1960</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#m0c1a74-m6a9aebe293" x="550.83" y="262.74" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="550.83" y="280.49" transform="rotate(-0 550.83 280.49)">1962</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <path d="M 77.37 253.68 
+L 573.37 253.68 
+" clip-path="url(#m0c1a74-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="258.81" transform="rotate(-0 73.87 258.81)">60 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 224.47 
+L 573.37 224.47 
+" clip-path="url(#m0c1a74-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="229.60" transform="rotate(-0 73.87 229.60)">62 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 195.26 
+L 573.37 195.26 
+" clip-path="url(#m0c1a74-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="200.39" transform="rotate(-0 73.87 200.39)">64 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 166.05 
+L 573.37 166.05 
+" clip-path="url(#m0c1a74-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="171.18" transform="rotate(-0 73.87 171.18)">66 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 136.84 
+L 573.37 136.84 
+" clip-path="url(#m0c1a74-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="141.97" transform="rotate(-0 73.87 141.97)">68 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 107.64 
+L 573.37 107.64 
+" clip-path="url(#m0c1a74-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="112.76" transform="rotate(-0 73.87 112.76)">70 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 78.43 
+L 573.37 78.43 
+" clip-path="url(#m0c1a74-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="83.55" transform="rotate(-0 73.87 83.55)">72 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 49.22 
+L 573.37 49.22 
+" clip-path="url(#m0c1a74-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="54.34" transform="rotate(-0 73.87 54.34)">74 000</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <path d="M 77.37 20.01 
+L 573.37 20.01 
+" clip-path="url(#m0c1a74-p19611b62cc)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="73.87" y="25.14" transform="rotate(-0 73.87 25.14)">76 000</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="135.69" transform="rotate(-90 19.27 135.69)">TOTEMP</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 99.92 248.97 
+L 129.98 237.30 
+L 160.04 251.19 
+L 190.10 236.35 
+L 220.16 206.64 
+L 250.22 200.54 
+L 280.28 180.82 
+L 310.34 198.75 
+L 340.40 165.78 
+L 370.46 138.93 
+L 400.52 134.38 
+" clip-path="url(#m0c1a74-p19611b62cc)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m0c1a74-m8ebacfd4a7" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m0c1a74-p19611b62cc)">
+     <use xlink:href="#m0c1a74-m8ebacfd4a7" x="99.92" y="248.97" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m8ebacfd4a7" x="129.98" y="237.30" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m8ebacfd4a7" x="160.04" y="251.19" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m8ebacfd4a7" x="190.10" y="236.35" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m8ebacfd4a7" x="220.16" y="206.64" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m8ebacfd4a7" x="250.22" y="200.54" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m8ebacfd4a7" x="280.28" y="180.82" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m8ebacfd4a7" x="310.34" y="198.75" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m8ebacfd4a7" x="340.40" y="165.78" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m8ebacfd4a7" x="370.46" y="138.93" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m8ebacfd4a7" x="400.52" y="134.38" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 430.58 158.56 
+L 460.65 127.28 
+L 490.71 114.00 
+L 520.77 117.41 
+L 550.83 99.59 
+" clip-path="url(#m0c1a74-p19611b62cc)" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m0c1a74-maed7b5c049" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m0c1a74-p19611b62cc)">
+     <use xlink:href="#m0c1a74-maed7b5c049" x="430.58" y="158.56" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-maed7b5c049" x="460.65" y="127.28" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-maed7b5c049" x="490.71" y="114.00" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-maed7b5c049" x="520.77" y="117.41" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-maed7b5c049" x="550.83" y="99.59" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 430.58 111.00 
+L 460.65 89.02 
+L 490.71 66.56 
+L 520.77 43.62 
+L 550.83 20.19 
+" clip-path="url(#m0c1a74-p19611b62cc)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <defs>
+     <path id="m0c1a74-m36eaa3c0dc" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg); stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#m0c1a74-p19611b62cc)">
+     <use xlink:href="#m0c1a74-m36eaa3c0dc" x="430.58" y="111.00" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m36eaa3c0dc" x="460.65" y="89.02" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m36eaa3c0dc" x="490.71" y="66.56" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m36eaa3c0dc" x="520.77" y="43.62" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+     <use xlink:href="#m0c1a74-m36eaa3c0dc" x="550.83" y="20.19" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 77.37 8.64 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 77.37 262.74 
+L 573.37 262.74 
+" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <g>
+     <path d="M 89.07 25.66 
+L 102.07 25.66 
+L 115.07 25.66 
+" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m0c1a74-mf5c9cb3040" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m0c1a74-mf5c9cb3040" x="102.07" y="25.66" style="fill: var(--primary); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="30.21" transform="rotate(-0 125.47 30.21)">Train</text>
+    </g>
+    <g>
+     <path d="M 89.07 45.16 
+L 102.07 45.16 
+L 115.07 45.16 
+" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m0c1a74-m35f44d3dd3" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m0c1a74-m35f44d3dd3" x="102.07" y="45.16" style="fill: var(--lake-700); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="49.71" transform="rotate(-0 125.47 49.71)">Test</text>
+    </g>
+    <g>
+     <path d="M 89.07 64.67 
+L 102.07 64.67 
+L 115.07 64.67 
+" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+     <defs>
+      <path id="m0c1a74-m9b1e9ac443" d="M 0 2.25 
+C 0.59 2.25 1.16 2.01 1.59 1.59 
+C 2.01 1.16 2.25 0.59 2.25 0 
+C 2.25 -0.59 2.01 -1.16 1.59 -1.59 
+C 1.16 -2.01 0.59 -2.25 0 -2.25 
+C -0.59 -2.25 -1.16 -2.01 -1.59 -1.59 
+C -2.01 -1.16 -2.25 -0.59 -2.25 0 
+C -2.25 0.59 -2.01 1.16 -1.59 1.59 
+C -1.16 2.01 -0.59 2.25 0 2.25 
+z
+" style="stroke: var(--bg)"/>
+     </defs>
+     <g>
+      <use xlink:href="#m0c1a74-m9b1e9ac443" x="102.07" y="64.67" style="fill: var(--terracotta-700); stroke: var(--bg)"/>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="125.47" y="69.22" transform="rotate(-0 125.47 69.22)">Prediction</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="m0c1a74-p19611b62cc">
+   <rect x="77.37" y="8.64" width="496" height="254.1"/>
+  </clipPath>
+ </defs>
+</svg><!--/dg--></figure>
 <h3>Optimize the architecture</h3>
 <p>A great feature of sktime is that we can optimize not only the hyperparameters but also the steps in the pipeline. For example, we’ve included a log transformer in the pipeline — should we keep it, or would it be better to exclude it? sktime offers the <code><a href="https://www.sktime.net/en/latest/api_reference/auto_generated/sktime.transformations.compose.OptionalPassthrough.html" rel="noopener">OptionalPassthrough</a></code> class to answer this question in an easy way:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.transformations.compose <span class="hljs-keyword">import</span> OptionalPassthrough
@@ -258,7 +3206,7 @@ grid = ForecastingGridSearchCV(
 
 grid.fit(y_train, X_train)</code></pre></div>
 <p>This can fundamentally change the architecture of the model and is a very powerful way to build your own AutoML pipeline.</p>
-<p>Another architectural choice to consider is the order of the <strong>Log </strong>and <strong>Difference </strong>steps. It might be better to apply <strong>Difference </strong>first and then <strong>Log</strong>. However, you don’t want to manually define both versions. The problem grows as you add more steps to permute since you can reorder <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> steps in <span class="tf" data-t="&lt;em>n&lt;/em>!"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false">!</mo></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span></span></span></span></span><!--/tf--> ways, which quickly becomes unmanageable. Let’s check out the <code>Permute</code> class!</p>
+<p>Another architectural choice to consider is the order of the <strong>Log </strong>and <strong>Difference </strong>steps. It might be better to apply <strong>Difference </strong>first and then <strong>Log</strong>. However, you don’t want to manually define both versions. The problem grows as you add more steps to permute since you can reorder <em>n</em> steps in <em>n</em>! ways, which quickly becomes unmanageable. Let’s check out the <code>Permute</code> class!</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sktime.forecasting.compose <span class="hljs-keyword">import</span> Permute
 
 
