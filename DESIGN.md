@@ -377,7 +377,7 @@ Article pages follow the site rules with these specifics (`writing/writing.css`,
 - **Shape:** blocks that have a box (code window, callout, images) use `--radius-lg` (12px). Diagrams and formulas have no box.
 - **Callout (`blockquote`):** `--primary-soft` fill, `--primary-text`, Bricolage 20px, `--space-5`/`--space-6` padding, no border. Emphasis inside is **bold**, never italic (`em` is set to normal), since size, face and tint already set it apart.
 - **Code window (`.code`), an exception to "nothing looks like a terminal":** blog code blocks may look like code windows: a sunken well with a bar holding three dots (Terracotta, Marigold, Sage), the language and a Copy button. The dots are decorative and the only Marigold allowed in a code block. Syntax colours are the `code-*` tokens listed under Slides; comments are italic.
-- **Formulas (KaTeX):** always in the text colour (Forest ink, `--primary-text` inside a callout). Never Marigold: KaTeX's `.accent` class (hats, bars) must not pick up the global `.accent` colour, so `.prose .katex .accent` inherits.
+- **Formulas (KaTeX):** in the text colour (Forest ink, `--primary-text` inside a callout). Where a formula colour-codes terms (Shapley values), use only the `--category-N-text` tokens, never hex; highlights use `--accent-soft` or `--category-N-bg`. Never Marigold text: KaTeX's `.accent` class (hats, bars) must not pick up the global `.accent` colour, so `.prose .katex .accent` inherits.
 - **Diagrams:** inline SVG from the shared kit; colours only through the `--dg-*` aliases and semantic tokens (no hex), labels in Figtree 13–17px. Marigold is a fill for the one thing to look at, never label text.
 
 ### Pull quote

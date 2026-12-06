@@ -327,7 +327,7 @@ split_date_strategy = st.dates().<span class="hljs-built_in">map</span>(<span cl
     test = data.query(<span class="hljs-string">&quot;date &gt; @split_date&quot;</span>)
 
     <span class="hljs-keyword">return</span> train, test</code></pre></div>
-<p>Yes, it makes sense. We use <strong>&lt;</strong> and <strong>&gt;</strong>, but what happens with the dates that are equal to <code>split_date</code> ? They just get dropped in our version. 😖 We can fix this with a simple</p>
+<p>Yes, it makes sense. We use <strong>&lt;</strong> and <strong>&gt;</strong>, but what happens with the dates that are equal to <code>split_date</code> ? They just get dropped in our version.  We can fix this with a simple</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">temporal_train_test_split</span>(<span class="hljs-params">data, split_date</span>):
     train = data.query(<span class="hljs-string">&quot;date &lt;= @split_date&quot;</span>) <span class="hljs-comment"># fixed</span>
     test = data.query(<span class="hljs-string">&quot;date &gt; @split_date&quot;</span>)
@@ -360,7 +360,7 @@ split_date_strategy = st.dates().<span class="hljs-built_in">map</span>(<span cl
 <p>Testing your code is a tedious task, but still you have to do it to spot mistakes that might ruin your results. You can test your code by providing input/output pairs (examples), but people tend to hardcode only a handful of examples at most. This leads to a small coverage and your code might still not work for a large fraction of inputs, or for some edge cases that might be important.</p>
 <p>Property-based testing is a convenient way to increase coverage. It tests random inputs and the Hypothesis library can even provide you with simple examples that break your code, so bug fixing becomes much easier. The downside is that you have to come up with <strong>meaningful properties</strong>. Sometimes this is easy, as for our temporal train-test split example. Sorting numbers is another great use case for property-based testing. You only have to check that</p>
 <ol><li>the numbers in the output are in increasing order and</li><li>that no numbers get added or dropped.</li></ol>
-<p><strong>🚀 Try implementing a sorting algorithm of your choice and test it using property-based testing!</strong></p>
+<p><strong> Try implementing a sorting algorithm of your choice and test it using property-based testing!</strong></p>
 <blockquote>Every problem in the complexity class NP is actually a good candidate for property-based testing since verifying solutions can be done efficiently.</blockquote>
 <p>But sometimes it might be hard to make up good properties. Sometimes you also only find a few, but not all defining properties. In this case, you can still check all the properties you can think of and provide some manual examples as in conventional example-based testing.</p>
 <blockquote>Nothing keeps you from using both approaches together! Very often, this is even a great thing to do.</blockquote>

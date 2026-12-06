@@ -46,7 +46,7 @@
     <div class="container">
       <div class="prose">
 <p><span>Y</span>ou can tell the importance of a topic by how many big companies are releasing software packages on it. In the field of marketing mix modeling,</p>
-<ul><li>Google released <a href="https://github.com/google/lightweight_mmm" rel="noopener">LMMM</a></li><li>Meta released <a href="https://github.com/facebookexperimental/Robyn" rel="noopener">Robyn</a></li><li>PyMC Labs released <a href="https://github.com/pymc-labs/pymc-marketing" rel="noopener">PyMC Marketing</a></li><li>(and I released <a href="https://github.com/Garve/mamimo" rel="noopener">mamimo</a> 😇)</li></ul>
+<ul><li>Google released <a href="https://github.com/google/lightweight_mmm" rel="noopener">LMMM</a></li><li>Meta released <a href="https://github.com/facebookexperimental/Robyn" rel="noopener">Robyn</a></li><li>PyMC Labs released <a href="https://github.com/pymc-labs/pymc-marketing" rel="noopener">PyMC Marketing</a></li><li>(and I released <a href="https://github.com/Garve/mamimo" rel="noopener">mamimo</a>)</li></ul>
 <p>Even better than marketing mix modeling is <strong>Bayesian marketing mix modeling, </strong>which Google’s and PyMC Labs’ libraries provide. While LMMM is certainly interesting as well, today, we will focus on PyMC Marketing.</p>
 <p>In this article, you will learn how easy it is to build a state-of-the-art Bayesian marketing mix model nowadays!</p>
 <p>In case you need a refresher, please check out my old article that tells you what Bayesian marketing mix modeling is all about.</p>
@@ -140,7 +140,7 @@ az.summary(
 <p>Insightful, but in addition, it might be helpful to add the following to the library as well:</p>
 <figure><img src="img/0-uk78V7YSHxf6FpC0.webp" alt="Stacked area chart of predicted weekly sales from 2018 to 2021, split into Base, Banners, Radio and TV, with a stable base near 5000." width="963" height="536" loading="lazy"></figure>
 <p>I opened a pull request that is currently still open. You can check it out <a href="https://github.com/pymc-labs/pymc-marketing/pull/247" rel="noopener">here</a>.</p>
-<blockquote><strong><em>Update: </em></strong><em>It was merged! You can use it with </em><code><a href="https://github.com/pymc-labs/pymc-marketing/blob/a59a89c41e7a1166c61ed2ca4293ff792d726622/pymc_marketing/mmm/base.py#L503" rel="noopener"><em>plot_grouped_contribution_breakdown_over_time</em></a></code><em> method. Happy to have contributed! 😄</em></blockquote>
+<blockquote><strong><em>Update: </em></strong><em>It was merged! You can use it with </em><code><a href="https://github.com/pymc-labs/pymc-marketing/blob/a59a89c41e7a1166c61ed2ca4293ff792d726622/pymc_marketing/mmm/base.py#L503" rel="noopener"><em>plot_grouped_contribution_breakdown_over_time</em></a></code><em> method. Happy to have contributed! </em></blockquote>
 <h2><strong>Conclusion</strong></h2>
 <p>Bayesian marketing mix modeling is currently <strong>the</strong> best way to find out which of your marketing channels perform well and which don’t. Building such a model is not too complicated, but still by far not as straightforward as clicking together a scikit-learn model.</p>
 <p>Luckily, the new <a href="https://www.pymc-marketing.io/en/latest/" rel="noopener">PyMC Marketing</a> makes Bayesian marketing mix modeling a breeze compared to what we had to manually code before.</p>

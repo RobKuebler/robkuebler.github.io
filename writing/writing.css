@@ -86,13 +86,14 @@ article.section { padding-block: var(--space-12) var(--space-24); }
 .prose blockquote em { font-style: normal; }
 .page-header .origin a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
-/* Index: same link treatment as the homepage Writing section (no underline until hover) */
-.feature-article { position: relative; transition: box-shadow .25s var(--ease-out); }
-.feature-article:hover, .feature-article:has(.stretched:focus-visible) { box-shadow: var(--shadow-md); }
-.feature-article .stat-line { display: flex; align-items: baseline; gap: var(--space-2); }
-.feature-article .views { font-weight: 600; }
-.feature-article h2 a { color: var(--text); text-decoration: none; }
-.feature-article:hover h2 a, .feature-article h2 a:focus-visible { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* Index: Recommended as a compact two-column list, same hover treatment as the rows below */
+.pick-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: var(--space-12); margin-top: var(--space-3); border-top: 1px solid var(--border); }
+.pick-list li { border-bottom: 1px solid var(--border); }
+.pick-list a { display: flex; flex-direction: column; gap: var(--space-1); height: 100%; padding-block: var(--space-4); color: var(--text); text-decoration: none; }
+.pick-list a:hover { color: var(--text); }
+.pick-list .h3 { font-size: 1.0625rem; font-weight: 600; }
+.pick-list a:hover .h3, .pick-list a:focus-visible .h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 720px) { .pick-list { grid-template-columns: 1fr; } }
 .year { font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; margin-top: var(--space-12); color: var(--text-subtle); }
 .year:first-of-type { margin-top: var(--space-6); }
 .article-list { list-style: none; margin-top: var(--space-3); border-top: 1px solid var(--border); }
