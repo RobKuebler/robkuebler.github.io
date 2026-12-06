@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import stats
-from style import *
+from charts import *
 from registry import figure
 
 np.random.seed(0)
@@ -14,10 +14,9 @@ def two_experiments():
     t = np.linspace(-5.5, 6.5, 500)
     A = stats.norm.pdf(t, 0, 0.9); B = stats.norm.pdf(t, 0.5, 1.7)
     fig, ax = fig_ax(640, 300)
-    ax.fill_between(t, A, color=C.c4, alpha=0.3, lw=0); ax.plot(t, A, color=C.c4)
-    ax.fill_between(t, B, color=C.c1, alpha=0.3, lw=0); ax.plot(t, B, color=C.c1)
-    ax.text(0, A.max() + 0.03, "A", color=C.c4, ha="center", fontsize=17, fontweight="bold")
-    ax.text(0.5, B.max() + 0.03, "B", color=C.c1, ha="center", fontsize=17, fontweight="bold")
+    for name, dens, col in (("A", A, C.c4), ("B", B, C.c1)):
+        band(ax, t, np.zeros_like(t), dens, color=col, alpha=0.3)
+        lines(ax, [(name, (t, dens), col)])
     ax.set_xlim(-5.5, 6.5); ax.set_ylim(0, 0.5)
     ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
     ax.spines["left"].set_visible(False)
@@ -28,9 +27,7 @@ def two_experiments():
 def beta_zoo():
     t = np.linspace(0, 1, 400)
     fig, ax = fig_ax(640, 360)
-    for (a, b), col in zip([(2, 8), (3, 3), (4, 1)], [C.primary, C.c4, C.c1]):
-        ax.plot(t, stats.beta.pdf(t, a, b), color=col, label=f"a = {a}, b = {b}")
-    ax.legend(loc="upper center")
+    lines(ax, {f"a = {a}, b = {b}": (t, stats.beta.pdf(t, a, b)) for a, b in [(2, 8), (3, 3), (4, 1)]})
     ax.set_xlim(0, 1); ax.set_ylim(0, 4.2)
     ax.set_xlabel("conversion rate"); ax.set_ylabel("density")
     ax.grid(axis="x", visible=False)
@@ -41,8 +38,7 @@ def beta_zoo():
 def prior():
     t = np.linspace(0, 1, 1000)
     fig, ax = fig_ax(640, 320)
-    ax.plot(t, stats.beta.pdf(t, 1, 99), color=C.primary)
-    ax.text(0.08, 90, "Beta(1, 99)", color=C.primary, fontsize=14, fontweight="bold", va="center")
+    lines(ax, (t, stats.beta.pdf(t, 1, 99)))
     ax.set_xlim(0, 1); ax.set_ylim(0, 105)
     ax.set_xlabel("conversion rate"); ax.set_ylabel("density")
     ax.grid(axis="x", visible=False)
@@ -56,17 +52,9 @@ def posterior():
     for ax, data, name in zip(axes, (blue_conversions, red_conversions), ("blue rate", "red rate")):
         k, n = data.sum(), len(data)
         post = stats.beta(1 + k, 99 + n - k)
-        lo_, hi_ = post.ppf([0.0005, 0.9995]); g = np.linspace(lo_, hi_, 400); d = post.pdf(g)
-        # 94% HDI: shortest interval holding 94% mass
-        ps = np.linspace(0, 0.06, 2001); w = post.ppf(ps + 0.94) - post.ppf(ps); i = np.argmin(w)
-        lo, hi = post.ppf(ps[i]), post.ppf(ps[i] + 0.94)
-        ax.plot(g, d, color=C.primary); ax.fill_between(g, d, color=C.soft, alpha=0.8)
-        ax.plot([lo, hi], [0.12 * d.max()] * 2, color=C.ink, lw=5, solid_capstyle="butt")
-        ax.text(post.mean(), d.max() * 1.04, f"mean = {post.mean():.2g}", ha="center", color=C.ink, fontsize=13)
-        ax.text(lo, 0.19 * d.max(), f"{lo:.2g}", ha="right", va="bottom", color=C.muted, fontsize=12.5)
-        ax.text(hi, 0.19 * d.max(), f"{hi:.2g}", ha="left", va="bottom", color=C.muted, fontsize=12.5)
-        ax.text((lo + hi) / 2, d.max() * 0.5, "94% HDI", ha="center", color=C.ink, fontsize=13)
-        ax.set_title(name, fontsize=14.5)
-        ax.set_yticks([]); ax.set_ylim(0, d.max() * 1.2)
-        ax.grid(False); ax.spines["left"].set_visible(False)
+        samples = post.ppf((np.arange(20000) + 0.5) / 20000)   # deterministic posterior quantiles instead of random draws
+        density(ax, samples, title=name)
+        ax.xaxis.set_major_locator(plt.MaxNLocator(4))
+        lo, hi = hdi(samples)
+        ax.text((lo + hi) / 2, ax.get_ylim()[1] * 0.3, "94% HDI", ha="center", color=C.ink, fontsize=12.5)
     return fig

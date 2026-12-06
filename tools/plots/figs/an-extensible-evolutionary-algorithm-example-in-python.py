@@ -63,7 +63,7 @@ class Evolution:
         self.mutate_params = mutate_params
         self.pool = Population(pool_size, fitness, individual_class, init_params)
         self.n_offsprings = n_offsprings
-    def step(self):
+    def advance(self):  # the article calls this step()
         mothers, fathers = self.pool.get_parents(self.n_offsprings)
         offsprings = []
         for mother, father in zip(mothers, fathers):
@@ -74,7 +74,7 @@ class Evolution:
 
 from itertools import permutations
 import os
-from style import *
+from charts import *
 from registry import figure
 import matplotlib
 
@@ -103,8 +103,8 @@ LABEL = "f(x) = −x(x−1)(x−2)(x−3)(x−4)"
 
 def base(fitness_lines=False):
     fig, ax = fig_ax(640, 400)
-    ax.plot(XS, f(XS), color=C.primary, lw=2.5, label=LABEL, zorder=2)
-    ax.axhline(0, color=C.axis, lw=1.25, zorder=1)
+    lines(ax, {LABEL: (XS, f(XS))}, weight="bold")
+    ref(ax, y=0, color=C.axis)
     ax.set_xlim(-0.1, 4.1); ax.set_ylim(-4.0, 5.4)
     ax.set_xticks(range(5)); ax.set_yticks([-4, -3, -2, -1, 0, 1, 2, 3, 4])
     ax.set_xlabel("x"); ax.set_ylabel("f(x)")
@@ -113,55 +113,58 @@ def base(fitness_lines=False):
 
 
 def dots(ax, xs, color, label, y=0):
-    ax.scatter(xs, np.full(len(xs), y), s=62, color=color, edgecolor=C.bg, linewidth=1.5, zorder=5, label=label)
+    scatter(ax, [(label, (xs, np.full(len(xs), y)), color)], kind="big")
 
 
-def legend(ax):
-    ax.legend(loc="upper left", fontsize=13, borderaxespad=0.2, labelspacing=0.45)
+KEYS = {"curve": (LABEL, "line", C.series[0]), "fitness": ("fitness", "line", C.c3), "individuals": ("individuals", "dot", C.c1),
+        "offspring": ("offspring", "dot", C.hi), "mutated": ("mutated offspring", "dot", C.hi), "new": ("new individuals", "dot", C.c1)}
+
+
+def keys(ax, *names):
+    legend(ax, [KEYS[n] for n in ("curve",) + names])
 
 
 def fitness_sticks(ax, xs):
-    ax.vlines(xs, 0, f(xs), color=C.c3, lw=2, zorder=3, label="fitness")
+    ax.vlines(xs, 0, f(xs), color=C.c3, lw=2, zorder=3)  # raw: drop lines from points to the curve, no component
 
 
 @figure("img/1-Q95YzaBvNTixfi38hiXlzQ.webp",
         alt="Plot of f(x) = -x(x-1)(x-2)(x-3)(x-4) on the interval 0 to 4. It has a local maximum of about 1.4 near x = 1.45 and the global maximum of about 3.6 near x = 3.6.")
 def target_function():
     fig, ax = base()
-    ax.plot([3.6], [f(3.6)], "o", ms=8, color=C.hi, mec=C.bg, mew=2, zorder=6)
+    scatter(ax, [(None, ([3.6], [f(3.6)]), C.hi)], kind="big")
     ax.annotate("global maximum\nabout 3.6 at x ≈ 3.6", (3.6, f(3.6)), (-14, -6), textcoords="offset points", ha="right", va="top", color=C.ink, fontsize=13)
-    legend(ax)
     return fig
 
 
 @figure("img/1-QL1kKPQmXIGlOkDErE5dkw.webp",
         alt="The same curve with the ten initial individuals as dots on the x-axis, spread between 0.6 and 3.8: 0.596, 1.067, 1.184, 1.431, 1.641, 1.792, 2.068, 2.495, 3.169 and 3.785.")
 def initial_population():
-    fig, ax = base(); dots(ax, POP, C.c1, "individuals"); legend(ax); return fig
+    fig, ax = base(); dots(ax, POP, C.c1, "individuals"); keys(ax, "individuals"); return fig
 
 
 @figure("img/1-tDxXML8Inney46cKgC0K2Q.webp",
         alt="The curve with the ten individuals and vertical lines from each to its fitness, the curve height at its position. The right-most individual has the highest fitness, about 3.1.")
 def fitness_of_population():
-    fig, ax = base(); fitness_sticks(ax, POP); dots(ax, POP, C.c1, "individuals"); legend(ax); return fig
+    fig, ax = base(); fitness_sticks(ax, POP); dots(ax, POP, C.c1, "individuals"); keys(ax, "fitness", "individuals"); return fig
 
 
 @figure("img/1-MYTFH-d-PQ5LSlc3Ean4_A.webp",
         alt="Three offspring, the means of three pairs of parents, are added as orange dots: 1.488, 2.405 and 2.608.")
 def offspring():
-    fig, ax = base(); fitness_sticks(ax, POP); dots(ax, POP, C.c1, "individuals"); dots(ax, OFFSPRING, C.hi, "offspring"); legend(ax); return fig
+    fig, ax = base(); fitness_sticks(ax, POP); dots(ax, POP, C.c1, "individuals"); dots(ax, OFFSPRING, C.hi, "offspring"); keys(ax, "fitness", "individuals", "offspring"); return fig
 
 
 @figure("img/1-8f3zPdkwbgvNycPJx3tz0g.webp",
         alt="The offspring after mutation: each orange dot moved a little, to about 1.69, 2.12 and 2.81, replacing the unmutated offspring.")
 def mutation():
-    fig, ax = base(); fitness_sticks(ax, POP); dots(ax, POP, C.c1, "individuals"); dots(ax, MUTATED, C.hi, "mutated offspring"); legend(ax); return fig
+    fig, ax = base(); fitness_sticks(ax, POP); dots(ax, POP, C.c1, "individuals"); dots(ax, MUTATED, C.hi, "mutated offspring"); keys(ax, "fitness", "individuals", "mutated"); return fig
 
 
 @figure("img/1-pPvKMWPkQlLwreDWMwHW-Q.webp",
         alt="The population after the three least fit individuals (0.596, 2.495 and the new 2.121) died: ten individuals remain, none left of 1.0.")
 def next_generation():
-    fig, ax = base(); dots(ax, SURVIVORS, C.c1, "new individuals"); legend(ax); return fig
+    fig, ax = base(); dots(ax, SURVIVORS, C.c1, "new individuals"); keys(ax, "new"); return fig
 
 
 # ---- 50 epochs of the real algorithm ---------------------------------------------------------
@@ -172,7 +175,7 @@ def run_function(seed, epochs=50):
                     {'lower_bound': 0, 'upper_bound': 4, 'dim': 1})
     hist = []
     for _ in range(epochs):
-        hist.append(fit(evo.pool.individuals[-1])); evo.step()
+        hist.append(fit(evo.pool.individuals[-1])); evo.advance()
     return np.array(hist)
 
 
@@ -182,8 +185,8 @@ def best_fitness_function():
     h = run_function(421)
     j = int(np.argmax(h > 3.0))
     fig, ax = fig_ax(640, 340)
-    ax.step(range(len(h)), h, where="post", color=C.primary, lw=2.5, zorder=3)
-    ax.plot([j], [h[j]], "o", ms=8, color=C.hi, mec=C.bg, mew=2, zorder=5)
+    lines(ax, [(None, (np.arange(len(h)), h))], weight="bold", drawstyle="steps-post")
+    scatter(ax, [(None, ([j], [h[j]]), C.hi)], kind="big")
     ax.text(j - 2, 2.75, "population escapes\nthe local maximum", ha="right", va="center", color=C.ink, fontsize=13)
     ax.set_xlim(-1, 50); ax.set_ylim(0.9, 4.0)
     ax.set_xlabel("epoch"); ax.set_ylabel("fitness of the best individual")
@@ -196,8 +199,8 @@ def map_fig(pts, route=None, h=430):
     fig, ax = fig_ax(640, h)
     if route is not None:
         r = list(route) + [route[0]]
-        ax.plot(pts[r, 0], pts[r, 1], color=C.subtle, lw=1.75, zorder=1, solid_joinstyle="round")
-    ax.scatter(pts[:, 0], pts[:, 1], s=520, color=C.primary, edgecolor=C.bg, linewidth=2, zorder=2)
+        ax.plot(pts[r, 0], pts[r, 1], color=C.subtle, lw=1.75, zorder=1, solid_joinstyle="round")  # raw: tour polyline on a map
+    ax.scatter(pts[:, 0], pts[:, 1], s=520, color=C.primary, edgecolor=C.bg, linewidth=2, zorder=2)  # raw: numbered city nodes (large bubbles with labels)
     for i, (x, y) in enumerate(pts):
         ax.text(x, y, str(i), ha="center", va="center", color=C.bg, fontsize=13, fontweight="600", zorder=3)
     ax.set_xlim(-18, 418); ax.set_ylim(-18, 372)
@@ -245,10 +248,10 @@ def best_fitness_tsp():
     evo = Evolution(100, tsp_fitness, TSP, 30, {'alpha': .5}, {'rate': 1}, {'n_cities': 20})
     hist = []
     for _ in range(1000):
-        hist.append(tsp_fitness(evo.pool.individuals[-1])); evo.step()
+        hist.append(tsp_fitness(evo.pool.individuals[-1])); evo.advance()
     hist = np.array(hist)
     fig, ax = fig_ax(640, 340)
-    ax.plot(hist, color=C.primary, lw=2.5)
+    lines(ax, [(None, (np.arange(len(hist)), hist))], weight="bold")
     ax.set_xlim(0, 1000)
     ax.set_xlabel("epoch"); ax.set_ylabel("fitness of the best individual")
     ax.set_yticks([-3500, -3000, -2500, -2000, -1500]); ax.set_yticklabels(["−3500", "−3000", "−2500", "−2000", "−1500"])
@@ -263,8 +266,8 @@ def big(which):
     ep = 0 if which == "first" else int(z["epochs"])
     fig, ax = fig_ax(640, 440)
     rr = r + [r[0]]
-    ax.plot(pts[rr, 0], pts[rr, 1], color=C.subtle, lw=1.25, zorder=1)
-    ax.scatter(pts[:, 0], pts[:, 1], s=34, color=C.primary, edgecolor=C.bg, linewidth=1.25, zorder=2)
+    ax.plot(pts[rr, 0], pts[rr, 1], color=C.subtle, lw=1.25, zorder=1)  # raw: tour polyline on a map
+    scatter(ax, [(None, (pts[:, 0], pts[:, 1]), C.primary)], kind="dot")
     ax.set_title(f"Epoch {ep:,} · route length {L:,.0f}".replace(",", " "), loc="left", pad=8)
     ax.set_xticks(range(0, 10001, 2000)); ax.set_yticks(range(0, 10001, 2000))
     ax.set_xticklabels([f"{v:,}".replace(",", " ") for v in range(0, 10001, 2000)]); ax.set_yticklabels([f"{v:,}".replace(",", " ") for v in range(0, 10001, 2000)])
@@ -299,7 +302,7 @@ def run_pop(seed, epochs, init=None):
         evo.pool.individuals.sort(key=fit)
     pops = []
     for _ in range(epochs):
-        pops.append(np.array([o.value[0] for o in evo.pool.individuals])); evo.step()
+        pops.append(np.array([o.value[0] for o in evo.pool.individuals])); evo.advance()
     return pops
 
 
@@ -347,7 +350,7 @@ def run_tsp_hist(seed=2, epochs=500):
     hist = []
     for _ in range(epochs):
         b = evo.pool.individuals[-1]
-        hist.append((list(b.value), -tsp_fitness(b))); evo.step()
+        hist.append((list(b.value), -tsp_fitness(b))); evo.advance()
     return hist
 
 

@@ -1,6 +1,6 @@
 import numpy as np
 from random import random, seed
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -28,8 +28,8 @@ def reservoir():
         results.append(r.result)
     freq = np.bincount(results, minlength=20) / len(results)
     fig, ax = fig_ax(640, 340)
-    ax.bar(range(20), freq, color=C.primary, width=0.65)
-    ax.axhline(0.05, color=C.axis, lw=1.25, ls=(0, (4, 4)))
+    bars(ax, list(range(20)), freq)
+    ref(ax, y=0.05)
     ax.text(19.6, 0.0515, "expected 0.05", ha="right", va="bottom", color=C.muted, fontsize=13)
     ax.set_xticks(range(20))
     ax.set_ylim(0, 0.06); ax.set_xlim(-0.7, 19.7)

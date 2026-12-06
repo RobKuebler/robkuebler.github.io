@@ -5,7 +5,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.model_selection import GridSearchCV
 from sklego.meta import ZeroInflatedRegressor
-from style import *
+from charts import *
 from registry import figure
 
 # --- the article's salary dataset (real code) ---
@@ -23,11 +23,11 @@ SD = (_x, 3 * _x + _rng.normal(0, 55, len(_x)))
 
 def salary_ax(fit=None, label=None, label_xy=None, hi=None):
     fig, ax = fig_ax(640, 380)
-    ax.scatter(dataset.Age, dataset.Salary, s=22, color=C.subtle, alpha=0.6, linewidths=0, zorder=3)
+    scatter(ax, [(None, (dataset.Age, dataset.Salary), C.subtle)])
     if fit is not None:
-        ax.plot(AGES.Age, fit, color=C.primary, lw=2.75, zorder=4, solid_joinstyle="round")
+        lines(ax, [(None, (AGES.Age, fit), C.primary)], weight="bold")
     if hi is not None:
-        ax.plot([hi[0]], [hi[1]], "o", ms=9, color=C.hi, mec=C.bg, mew=2, zorder=6)
+        scatter(ax, [(None, ([hi[0]], [hi[1]]), C.hi)], kind="big")
     ax.set_xlim(-2, 101); ax.set_ylim(-6000, 135000)
     ax.set_yticks(range(0, 120001, 20000)); ax.set_yticklabels(["0"] + [f"{k}k" for k in range(20, 121, 20)])
     ax.set_xlabel("Age"); ax.set_ylabel("Salary")
@@ -45,7 +45,7 @@ def tag(ax, x, y, text, color=None, **kw):
 def some_data():
     x, y = SD
     fig, ax = fig_ax(640, 380)
-    ax.scatter(x, y, s=22, color=C.subtle, alpha=0.65, linewidths=0, zorder=3)
+    scatter(ax, [(None, (x, y), C.subtle)])
     ax.set_xlabel("Input"); ax.set_ylabel("Output"); ax.grid(axis="x", visible=False)
     return fig
 
@@ -57,8 +57,8 @@ def some_data_fit():
     lr = LinearRegression().fit(x.reshape(-1, 1), y)
     xs = np.array([-100, 100])
     fig, ax = fig_ax(640, 380)
-    ax.scatter(x, y, s=22, color=C.subtle, alpha=0.65, linewidths=0, zorder=3)
-    ax.plot(xs, lr.predict(xs.reshape(-1, 1)), color=C.primary, lw=2.75, zorder=4)
+    scatter(ax, [(None, (x, y), C.subtle)])
+    lines(ax, [(None, (xs, lr.predict(xs.reshape(-1, 1))), C.primary)], weight="bold")
     ax.set_xlabel("Input"); ax.set_ylabel("Output"); ax.grid(axis="x", visible=False)
     return fig
 
@@ -86,7 +86,7 @@ def salary_linear_mid():
     lr = LinearRegression().fit(XA[m], dataset.Salary[m])
     ages = AGES[(AGES.Age > 17) & (AGES.Age < 70)]
     fig, ax = salary_ax()
-    ax.plot(ages.Age, lr.predict(ages), color=C.primary, lw=2.75, zorder=4)
+    lines(ax, [(None, (ages.Age, lr.predict(ages)), C.primary)], weight="bold")
     tag(ax, 46, 30000, "linear regression on ages 18 to 69", rotation=0, ha="left")
     return fig
 
@@ -104,7 +104,7 @@ def zir_default():
     pred = zir.predict(AGES)
     fig, ax = salary_ax(pred, hi=None)
     miss = dataset[(dataset.Age == 70)]
-    ax.plot([70], [0], "o", ms=9, color=C.hi, mec=C.bg, mew=2, zorder=6)
+    scatter(ax, [(None, ([70], [0]), C.hi)], kind="big")
     tag(ax, 71.5, 12000, "SVM predicts a salary\nfor age 70 (true: 0)", color=C.ink, fontsize=13)
     tag(ax, 3, 112000, "zero-inflated regressor\n(SVM + linear regression)", ha="left", va="top")
     return fig

@@ -1,5 +1,5 @@
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -35,10 +35,10 @@ def stream_fig(data, ylim):
     t = np.arange(len(data))
     fig, ax = fig_ax(640, 330)
     sl = slice(None, None, 10)
-    ax.fill_between(t[sl], (means - bands)[sl], (means + bands)[sl], color=C.soft2, alpha=0.55, lw=0, zorder=1)
-    ax.plot(t, data, color=C.c4, lw=0.6, alpha=0.8, zorder=2)
-    ax.plot(t, means, color=C.hi, lw=2.25, zorder=4)
-    ax.scatter(out, data[out], s=22, color=C.c1, edgecolor=C.bg, linewidth=0.7, zorder=5)
+    band(ax, t[sl], (means - bands)[sl], (means + bands)[sl], color=C.soft2, alpha=0.55)
+    lines(ax, [(None, (t, data), C.c4)], weight="thin", alpha=0.8)
+    lines(ax, [(None, (t, means), C.hi)])
+    scatter(ax, [(None, (out, data[out]), C.c1)])
     ax.set_xlim(0, len(data)); ax.set_ylim(*ylim)
     ax.set_xlabel("element in the stream"); ax.set_ylabel("value")
     ax.grid(axis="x", visible=False)

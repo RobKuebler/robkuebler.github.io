@@ -1,6 +1,6 @@
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from style import *
+from charts import *
 from registry import figure
 
 rng = np.random.default_rng(0)
@@ -22,14 +22,13 @@ def draw(ax, boundary=None, line=None):
     gx, gy = np.meshgrid(np.linspace(*XL, 200), np.linspace(*YL, 200))
     if boundary is not None:
         z = boundary(gx, gy)
-        ax.contourf(gx, gy, z, levels=[-1, 0.5, 2], colors=[C.c4, C.c1], alpha=0.22, antialiased=True)
+        regions(ax, gx, gy, z, [-1, 0.5, 2], colors=[C.c4, C.c1])
         if line is None:
-            ax.contour(gx, gy, z, levels=[0.5], colors=[C.ink], linewidths=2.5)
+            ax.contour(gx, gy, z, levels=[0.5], colors=[C.ink], linewidths=2.5)  # raw: decision-boundary contour line (no component)
         else:
-            ax.plot(*line, color=C.ink, lw=2.5, solid_capstyle="butt", zorder=4)
-    ax.scatter(PTS[:, 0], PTS[:, 1], s=12, color=C.subtle, alpha=0.35, lw=0)
-    for k, c in ((0, C.c4), (1, C.c1)):
-        ax.scatter(LAB[LAB_Y == k, 0], LAB[LAB_Y == k, 1], s=70, color=c, ec=C.bg, lw=1.5, zorder=5)
+            lines(ax, [(None, line, C.ink)], weight="bold", solid_capstyle="butt")
+    scatter(ax, [(None, (PTS[:, 0], PTS[:, 1]), C.subtle)], kind="dense", alpha=0.35)
+    scatter(ax, [(None, (LAB[LAB_Y == k, 0], LAB[LAB_Y == k, 1]), c) for k, c in ((0, C.c4), (1, C.c1))], kind="big")
 
 
 @figure("img/1-N_-e0F1E34AWduZLKw7a3g.webp", alt="Scatter plot of a two-class dataset: two overlapping gray blobs, left centered at x = -2 and right at x = 2, with only four labeled points, two blue on the left and two red nearer the right.", origin="approx", note="Synthetic two-blob data; the four labeled points are at the positions shown in the original.")

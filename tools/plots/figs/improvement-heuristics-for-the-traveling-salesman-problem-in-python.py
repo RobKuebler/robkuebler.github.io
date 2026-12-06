@@ -1,7 +1,7 @@
 import math
 import random
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 # --- the article's code -------------------------------------------------------------------
@@ -79,10 +79,10 @@ def nearest_city(distance_matrix, start):
 def draw(tour, changed=(), w=640, h=470):
     fig, ax = fig_ax(w, h)
     xs = [cities[c][0] for c in tour]; ys = [cities[c][1] for c in tour]
-    ax.plot(xs, ys, color=C.primary, lw=1.75, zorder=1)
-    ax.scatter([c[0] for c in cities], [c[1] for c in cities], s=46, color=C.primary, edgecolor=C.bg, linewidth=1.5, zorder=2)
+    lines(ax, (xs, ys), weight="thin")
+    scatter(ax, (np.array([c[0] for c in cities]), np.array([c[1] for c in cities])))
     if changed:
-        ax.scatter([cities[c][0] for c in changed], [cities[c][1] for c in changed], s=110, color=C.hi, edgecolor=C.bg, linewidth=2, zorder=3)
+        scatter(ax, [(None, ([cities[c][0] for c in changed], [cities[c][1] for c in changed]), C.hi)], kind="big")
     ax.set_title(f"Length = {tour_length(tour):.2f}", loc="left", pad=10)
     ax.axis("off")
     ax.margins(0.04)

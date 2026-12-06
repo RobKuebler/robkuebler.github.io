@@ -1,7 +1,7 @@
 import math
 import random
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -93,11 +93,11 @@ def optimal_tour():
     return best
 
 
-def draw_cities(ax, tour=None):
+def draw_cities(ax, tour=None, label=None):
     xs = [c[0] for c in cities]; ys = [c[1] for c in cities]
     if tour:
-        ax.plot([cities[i][0] for i in tour], [cities[i][1] for i in tour], color=C.ink, lw=1.5, zorder=1)
-    ax.scatter(xs, ys, s=46, color=C.primary, zorder=3, edgecolor=C.bg, linewidth=1.5)
+        lines(ax, [(label, ([cities[i][0] for i in tour], [cities[i][1] for i in tour]), C.ink)], weight="thin")  # ink: the tour
+    scatter(ax, (np.array(xs), np.array(ys)))
     ax.set_aspect("equal"); ax.axis("off")
 
 
@@ -117,8 +117,8 @@ def optimal_with_hull():
     tour = optimal_tour()
     fig, ax = fig_ax(560, 480)
     hull = HULL
-    ax.plot([cities[i][0] for i in hull], [cities[i][1] for i in hull], color=C.muted, lw=1.5, ls=(0, (4, 3)), zorder=0)
-    draw_cities(ax, tour)
+    lines(ax, [("Convex hull", ([cities[i][0] for i in hull], [cities[i][1] for i in hull]), C.muted)], weight="thin", dashed=True, zorder=0)
+    draw_cities(ax, tour, label="Optimal tour")
     # hull labels in tour order: start at the top-left city and go clockwise
     hv = hull[:-1]
     start = min(hv, key=lambda i: (cities[i][0] - 0) ** 2 + (cities[i][1] - 1) ** 2)
@@ -131,9 +131,6 @@ def optimal_with_hull():
         x, y = cities[i]
         dx, dy = x - cx, y - cy; L = math.hypot(dx, dy)
         ax.annotate(str(n_), (x, y), (14 * dx / L, 14 * dy / L), textcoords="offset points", ha="center", va="center", color=C.ink, fontsize=15, fontweight="bold")
-    ax.plot([], [], color=C.ink, lw=1.5, label="Optimal tour")
-    ax.plot([], [], color=C.muted, lw=1.5, ls=(0, (4, 3)), label="Convex hull")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=2)
     return fig
 
 

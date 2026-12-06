@@ -1,6 +1,6 @@
 import numpy as np
 from scipy.stats import binom
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -9,8 +9,8 @@ def coin_pmf():
     k = np.arange(280, 721)
     p = binom.pmf(k, 1000, 0.5)
     fig, ax = fig_ax(640, 360)
-    ax.fill_between(k, p, step="mid", color=C.primary, lw=0)
-    ax.plot([500], [p[k == 500][0]], "o", ms=8, color=C.hi, mec=C.bg, mew=2, zorder=5)
+    bars(ax, k, p, width=1.2)
+    scatter(ax, [(None, ([500], [p[k == 500][0]]), C.hi)], kind="big")
     ax.annotate("P(X = 500) ≈ 0.025", (500, p[k == 500][0]), (40, -2), textcoords="offset points", color=C.ink, fontsize=13, va="center")
     ax.set_xlabel("number of heads"); ax.set_ylabel("probability")
     ax.set_xlim(280, 720); ax.set_ylim(0, 0.028)
@@ -23,8 +23,8 @@ def entropy():
     p = np.linspace(0.01, 0.99, 200)
     I = -p * np.log2(p) - (1 - p) * np.log2(1 - p)
     fig, ax = fig_ax(520, 340)
-    ax.plot(p, I, color=C.primary)
-    ax.plot([0.5], [1], "o", ms=8, color=C.hi, mec=C.bg, mew=2, zorder=5)
+    lines(ax, [(None, (p, I), C.primary)])
+    scatter(ax, [(None, ([0.5], [1]), C.hi)], kind="big")
     ax.set_xlabel("p"); ax.set_ylabel("I(p)")
     ax.set_xlim(0, 1); ax.set_ylim(0, 1.08)
     return fig
@@ -38,10 +38,9 @@ def streaming():
          .883,.883,.884,.885,.889,.887,.887,.889,.888,.888,.886,.885,.884,.883,.882,.883,.885,.880,.881,.881,.880,.882,.882,.881]
     full = 0.908
     fig, ax = fig_ax(640, 380)
-    ax.plot([0, len(v) - 1], [full, full], color=C.c4, ls=(0, (5, 4)))
-    ax.plot(v, color=C.primary)
-    ax.text(len(v) - 1, full + 0.012, "built at once", color=C.c4, ha="right", fontweight="bold", fontsize=13.5)
-    ax.text(len(v) - 1, v[-1] - 0.03, "built incrementally", color=C.primary, ha="right", fontweight="bold", fontsize=13.5)
+    ref(ax, y=full, color=C.c4)
+    lines(ax, [(None, (np.arange(len(v)), v), C.primary)])
+    legend(ax, [("built incrementally", "line", C.primary), ("built at once", "dashed", C.c4)])
     ax.set_xlabel("number of samples seen"); ax.set_ylabel("accuracy")
     ax.set_xlim(0, len(v) - 1); ax.set_ylim(0.46, 0.95)
     ax.grid(axis="x", visible=False)

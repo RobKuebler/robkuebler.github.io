@@ -1,5 +1,5 @@
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 TRAIN = [360, 342, 406, 396, 420, 472, 548, 559, 463, 407, 362, 405, 417, 391, 419, 461, 472, 535, 622, 606, 508, 461, 390, 432]
@@ -20,17 +20,11 @@ def forecast():
     ens = gen_mean(np.array([NAIVE, ETS, TREND]), 100)
     xt = np.arange(24); xf = np.arange(24, 36)
     fig, ax = fig_ax(640, 340)
-    ax.plot(xt, TRAIN, color=C.ink, lw=2)
-    for y, c, lab, dy in [(NAIVE, C.c3, "Naive", 0), (TREND, C.c4, "Trend", 0), (ETS, C.c1, "ETS", 0)]:
-        ax.plot(xf, y, color=c, lw=2, marker="o", ms=4)
-    ax.plot(xf, ens, color=C.hi, lw=3.5, marker="o", ms=5, zorder=1, alpha=0.9)
-    ax.axvline(23.5, color=C.axis, lw=1.25, ls=(0, (4, 4)))
-    ax.text(10, 345, "Train", color=C.ink, fontweight="bold", ha="center", fontsize=14)
-    ax.text(36.4, NAIVE[-1] - 18, "Naive", color=C.c3, fontweight="bold", va="center", fontsize=13.5)
-    ax.text(36.4, TREND[-1] + 8, "Trend", color=C.c4, fontweight="bold", va="center", fontsize=13.5)
-    ax.text(30.4, 640, "ETS", color=C.c1, fontweight="bold", va="center", ha="right", fontsize=13.5)
-    ax.text(32.6, 588, "Ensemble (p = 100)", color=C.hi_stroke, fontweight="bold", va="center", ha="left", fontsize=13.5)
-    ax.set_xlim(-0.5, 41); ax.set_ylim(320, 660)
+    lines(ax, [("Train", (xt, TRAIN), C.ink)])
+    lines(ax, [("Naive", (xf, NAIVE), C.c3), ("Trend", (xf, TREND), C.c4), ("ETS", (xf, ETS), C.c1)], marker=True)
+    lines(ax, [("Ensemble (p = 100)", (xf, ens), C.hi)], weight="bold", marker=True, zorder=1, alpha=0.9)
+    ref(ax, x=23.5, color=C.axis)
+    ax.set_xlim(-0.5, 36); ax.set_ylim(320, 660)
     ticks = [0, 4, 8, 12, 16, 20, 24, 28, 32, 35]
     mon = ["Jan", "May", "Sep"]
     ax.set_xticks([0, 12, 24, 35]); ax.set_xticklabels(["Jan 1959", "Jan 1960", "Jan 1961", "Dec 1961"])

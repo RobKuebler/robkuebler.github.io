@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import gaussian_kde
 import matplotlib.pyplot as plt
-from style import *
+from charts import *
 from registry import figure
 
 # --- data: exactly the article's code ---
@@ -50,21 +50,11 @@ def sample(n_chains=4, n_draw=1000, n_tune=500, seed=1):
     return np.array(out).reshape(-1, 5)
 
 
-def hdi(x, mass=0.94):
-    x = np.sort(x); n = int(np.ceil(mass * len(x)))
-    j = np.argmin(x[n - 1:] - x[: len(x) - n + 1])
-    return x[j], x[j + n - 1]
-
-
 _S = None
 def draws():
     global _S
     if _S is None: _S = sample()
     return _S
-
-
-def _fmt(v):
-    return f"{v:.2g}"
 
 
 @figure("img/1-xMUfd_fLiI4TOJuZh1mAoA.webp", alt="Five posterior density plots for the strengths of players 0 to 4. Means: -2.1, -0.26, 1.3, 1.1 and 0.025, with 94% intervals of increasing width for the players with fewer games; player 4, who never played, keeps the prior.", origin="code",
@@ -74,31 +64,15 @@ def posteriors():
     fig, axes = plt.subplots(2, 3, figsize=(640 / 72, 330 / 72))
     for i, ax in enumerate(axes.ravel()):
         if i >= 5: ax.axis("off"); continue
-        x = S[:, i]; g = np.linspace(x.min() - 0.5, x.max() + 0.5, 300); d = gaussian_kde(x)(g)
-        ax.fill_between(g, d, color=C.soft, lw=0); ax.plot(g, d, color=C.primary, lw=1.75)
-        lo, hi = hdi(x)
-        ax.plot([lo, hi], [0, 0], color=C.ink, lw=3, solid_capstyle="butt", clip_on=False)
-        ax.text(x.mean(), d.max() * 0.62, f"mean {_fmt(x.mean())}", ha="center", fontsize=12.5, color=C.ink, bbox=dict(fc=C.bg, ec="none", pad=1, alpha=0.8))
-        ax.text(lo, d.max() * 0.13, _fmt(lo), ha="center", fontsize=12, color=C.muted, bbox=dict(fc=C.bg, ec="none", pad=0.8, alpha=0.8))
-        ax.text(hi, d.max() * 0.13, _fmt(hi), ha="center", fontsize=12, color=C.muted, bbox=dict(fc=C.bg, ec="none", pad=0.8, alpha=0.8))
-        ax.set_title(f"strength[{i}]", fontsize=13.5)
-        ax.set_yticks([]); ax.grid(False); ax.spines["left"].set_visible(False)
-        ax.tick_params(labelsize=12)
-        ax.set_ylim(-d.max() * 0.04, d.max() * 1.05)
+        density(ax, S[:, i], title=f"strength[{i}]")
     fig.tight_layout(h_pad=1.2, w_pad=0.8)
     return fig
 
 
 @figure("img/1-pv_-VAagAYLvatJ8ohyKog.webp", alt="Forest plot of the 94% intervals of the five player strengths: player 0 is lowest, players 2 and 3 are highest, player 3 and especially player 4 have much wider intervals.", origin="code")
-def forest():
+def forest_plot():
     S = draws()
     fig, ax = fig_ax(520, 300)
-    for i in range(5):
-        y = 4 - i; x = S[:, i]
-        lo, hi = hdi(x); q1, q3 = np.percentile(x, [25, 75])
-        ax.plot([lo, hi], [y, y], color=C.primary, lw=1.75)
-        ax.plot([q1, q3], [y, y], color=C.primary, lw=5, solid_capstyle="butt")
-        ax.plot([np.median(x)], [y], "o", ms=7, color=C.bg, mec=C.primary, mew=1.75, zorder=5)
-    ax.set_yticks(range(5)); ax.set_yticklabels([f"strength[{i}]" for i in range(4, -1, -1)])
-    ax.set_ylim(-0.6, 4.6); ax.set_xlabel("94% HDI (thick: middle 50%)"); ax.grid(axis="y", visible=False)
+    lo, hi = zip(*[hdi(S[:, i]) for i in range(5)])
+    forest(ax, [f"strength[{i}]" for i in range(5)], np.median(S, 0), lo, hi, q=np.percentile(S, [25, 75], axis=0))
     return fig

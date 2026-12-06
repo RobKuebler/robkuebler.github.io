@@ -1,6 +1,6 @@
 import math
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -10,13 +10,12 @@ def histogram():
     rng = np.random.default_rng(0)
     means = rng.binomial(500, 0.6, 10_000) / 500 * 100
     fig, ax = fig_ax(640, 380)
-    ax.hist(means, bins=20, color=C.primary, edgecolor=C.bg, linewidth=1.25, zorder=3)
-    ax.axvline(60, color=C.hi, lw=2, zorder=4)
+    hist(ax, means, bins=20)
+    ref(ax, x=60, color=C.hi)
     ax.set_ylim(0, ax.get_ylim()[1] * 1.12)
     ax.annotate("true rate 60%", (60, ax.get_ylim()[1] * 0.97), (8, 0), textcoords="offset points", color=C.ink, fontsize=13, va="top")
     ax.set_xticks(np.arange(52.5, 67.6, 2.5)); ax.set_xticklabels([f"{v:g}%" for v in np.arange(52.5, 67.6, 2.5)])
     ax.set_xlabel("Sample mean (%)"); ax.set_ylabel("Frequency")
-    ax.grid(axis="x", visible=False)
     return fig
 
 
@@ -26,7 +25,7 @@ def hoeffding():
     eps = [0.01, 0.02, 0.03, 0.04, 0.05]; dl = [0.01, 0.05, 0.10, 0.15, 0.20]
     n = np.array([[math.ceil(math.log(2 / d) / (2 * e ** 2)) for d in dl] for e in eps])
     fig, ax = fig_ax(640, 360)
-    ax.pcolormesh(np.log(n), cmap=seq_cmap, edgecolors=C.bg, linewidth=3, vmin=np.log(n).min() - 0.6, vmax=np.log(n).max() + 0.2)
+    heat(ax, np.log(n), gap=True, vmin=np.log(n).min() - 0.6, vmax=np.log(n).max() + 0.2)
     for i in range(5):
         for j in range(5):
             dark = np.log(n[i, j]) > np.log(n).min() + 0.55 * (np.log(n).max() - np.log(n).min())

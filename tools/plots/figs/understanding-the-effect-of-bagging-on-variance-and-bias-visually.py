@@ -2,12 +2,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.collections import PatchCollection
 from matplotlib.patches import Rectangle
-from matplotlib.lines import Line2D
 from scipy.stats import norm
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeRegressor
-from style import *
+from charts import *
 from registry import figure
 
 h = lambda x: 3 * np.sin(x) + x          # the hidden function of the article
@@ -27,7 +26,7 @@ def style_xy(ax):
         alt="The hidden function 3 sin(x) + x on the interval 0 to 10: it rises to a first hump near x=2, dips near x=4.3, rises to a peak of 11 near x=8.2 and falls slightly towards x=10.")
 def truth():
     fig, ax = fig_ax(640, 300)
-    ax.plot(grid, h(grid), color=C.primary)
+    lines(ax, (grid, h(grid)))
     style_xy(ax); ax.set_xlabel("x"); ax.set_ylabel("y without noise")
     return fig
 
@@ -40,17 +39,14 @@ def three_sets():
     fig, axs = plt.subplots(1, 3, figsize=(640 / 72, 270 / 72), sharey=True)
     for i, ax in enumerate(axs):
         x, y = sample(10, rng)
-        ax.plot(grid, h(grid), color=C.subtle, ls=(0, (4, 3)), lw=1.75)
-        ax.vlines(x, h(x), y, color=C.c1, lw=1.5, ls=(0, (1, 2)))
-        ax.scatter(x, y, s=42, color=C.primary, zorder=4, edgecolor=C.bg, linewidth=1.25)
+        lines(ax, [(None, (grid, h(grid)), C.subtle)], weight="thin", dashed=True)
+        ax.vlines(x, h(x), y, color=C.c1, lw=1.5, ls=(0, (1, 2)))  # raw: noise stems, no component
+        scatter(ax, [(None, (x, y), C.primary)])
         style_xy(ax); ax.set_xlabel("x"); ax.set_xticks([0, 5, 10])
     axs[0].set_ylabel("y")
     axs[0].set_ylim(-2, 15)
-    axs[0].legend(handles=[Line2D([], [], color=C.subtle, ls=(0, (4, 3)), lw=1.75, label="Truth"),
-                           Line2D([], [], color=C.c1, ls=(0, (1, 2)), lw=1.5, label="Noise"),
-                           Line2D([], [], color=C.primary, marker="o", ls="", ms=7, label="Training data")],
-                  loc="upper left", fontsize=12, handlelength=1.6)
     fig.tight_layout()
+    legend(axs[0], [("Truth", "dashed", C.subtle), ("Noise", "dashed", C.c1), ("Training data", "dot", C.primary)])
     return fig
 
 
@@ -65,25 +61,22 @@ def dt_lr_one():
     lr = LinearRegression().fit(x.reshape(-1, 1), y)
     G = grid.reshape(-1, 1)
     fig, ax = fig_ax(640, 380)
-    ax.plot(grid, h(grid), color=C.subtle, ls=(0, (4, 3)), lw=1.75)
-    ax.plot(grid, dt.predict(G), color=C.primary)
-    ax.plot(grid, lr.predict(G), color=C.c4)
-    ax.vlines(x, h(x), y, color=C.c1, lw=1.5, ls=(0, (1, 2)))
-    ax.scatter(x, y, s=42, color=C.ink, zorder=4, edgecolor=C.bg, linewidth=1.25)
+    lines(ax, [(None, (grid, h(grid)), C.subtle)], weight="thin", dashed=True)
+    lines(ax, [(None, (grid, dt.predict(G)), C.primary), (None, (grid, lr.predict(G)), C.c4)])
+    ax.vlines(x, h(x), y, color=C.c1, lw=1.5, ls=(0, (1, 2)))  # raw: noise stems, no component
+    scatter(ax, [(None, (x, y), C.ink)])
     style_xy(ax); ax.set_xlabel("x"); ax.set_ylabel("y")
-    ax.legend(handles=[Line2D([], [], color=C.subtle, ls=(0, (4, 3)), lw=1.75, label="Truth"),
-                       Line2D([], [], color=C.primary, label="Decision tree"),
-                       Line2D([], [], color=C.c4, label="Linear regression"),
-                       Line2D([], [], color=C.c1, ls=(0, (1, 2)), lw=1.5, label="Noise"),
-                       Line2D([], [], color=C.ink, marker="o", ls="", ms=7, label="Training data")],
-              loc="upper left", fontsize=12.5)
+    legend(ax, [("Truth", "dashed", C.subtle), ("Decision tree", "line", C.primary), ("Linear regression", "line", C.c4), ("Noise", "dashed", C.c1), ("Training data", "dot", C.ink)])
     return fig
 
 
-def band(ax, curves, color, a=0.28):
+def pct_band(ax, curves, color, a=0.28):
     lo, med, hi = np.percentile(curves, [5, 50, 95], axis=0)
-    ax.fill_between(grid, lo, hi, color=color, alpha=a, lw=0)
-    ax.plot(grid, med, color=color, lw=2)
+    band(ax, grid, lo, hi, med, color=color, alpha=a)
+
+
+def truth_line(ax, color=C.ink):
+    lines(ax, [(None, (grid, h(grid)), color)], weight="thin", dashed=True)
 
 
 def fits(n_rep, seed=0):
@@ -104,8 +97,8 @@ def tubes():
     dts, lrs = fits(3000)
     fig, axs = plt.subplots(1, 2, figsize=(640 / 72, 320 / 72), sharey=True)
     for ax, cur, col, ttl in [(axs[0], dts, C.primary, "Decision trees"), (axs[1], lrs, C.c4, "Linear regression")]:
-        band(ax, cur, col)
-        ax.plot(grid, h(grid), color=C.ink, ls=(0, (4, 3)), lw=1.75)
+        pct_band(ax, cur, col)
+        truth_line(ax)
         style_xy(ax); ax.set_xlabel("x"); ax.set_title(ttl); ax.set_ylim(-5, 15)
     axs[0].set_ylabel("prediction")
     axs[1].text(9.8, 12.2, "truth", color=C.ink, ha="right", fontsize=13)
@@ -120,11 +113,9 @@ def normals():
     xs = np.linspace(-4.5, 4.5, 800)
     fig, ax = fig_ax(640, 330)
     for sd, col, lab in [(1, C.c4, "Variance 1"), (0.1, C.primary, "Variance 0.01")]:
-        ax.plot(xs, norm.pdf(xs, 0, sd), color=col)
+        lines(ax, [(lab, (xs, norm.pdf(xs, 0, sd)), col)])
         m = np.abs(xs) <= 3 * sd
-        ax.fill_between(xs[m], norm.pdf(xs[m], 0, sd), color=col, alpha=0.18, lw=0)
-    ax.text(1.0, 0.33, "Variance 1", color=C.c4, fontweight="bold", fontsize=14)
-    ax.text(0.45, 3.4, "Variance 0.01", color=C.primary, fontweight="bold", fontsize=14)
+        band(ax, xs[m], np.zeros(m.sum()), norm.pdf(xs[m], 0, sd), color=col)
     ax.set_xlim(-4.5, 4.5); ax.set_ylim(0, 4.3)
     ax.set_xlabel("value"); ax.set_ylabel("density")
     ax.grid(axis="x", visible=False)
@@ -143,13 +134,11 @@ def dt_vs_rf():
         dts.append(DecisionTreeRegressor().fit(x.reshape(-1, 1), y).predict(G))
         rfs.append(RandomForestRegressor(n_estimators=100, n_jobs=1).fit(x.reshape(-1, 1), y).predict(G))
     fig, ax = fig_ax(640, 360)
-    band(ax, np.array(dts), C.c4, 0.22)
-    band(ax, np.array(rfs), C.primary, 0.4)
-    ax.plot(grid, h(grid), color=C.ink, ls=(0, (4, 3)), lw=1.75)
+    pct_band(ax, np.array(dts), C.c4, 0.22)
+    pct_band(ax, np.array(rfs), C.primary, 0.4)
+    truth_line(ax)
     style_xy(ax); ax.set_ylim(-3, 15); ax.set_xlabel("x"); ax.set_ylabel("prediction")
-    ax.text(0.2, 13.6, "Decision trees", color=C.c4, fontweight="bold")
-    ax.text(0.2, 12.0, "Random forests", color=C.primary, fontweight="bold")
-    ax.text(0.2, 10.4, "truth", color=C.ink, fontweight="bold")
+    legend(ax, [("Decision trees", "area", C.c4), ("Random forests", "area", C.primary), ("truth", "dashed", C.ink)])
     return fig
 
 
@@ -171,7 +160,7 @@ SEED_DATA = 21  # new random dataset: shown in the scatter plot and used as the 
 def scatter2d():
     X, y = sample2d(50, np.random.RandomState(SEED_DATA))
     fig, ax = fig_ax(640, 420)
-    sc = ax.scatter(X[:, 0], X[:, 1], c=y, cmap=seq_cmap, vmin=VMIN, vmax=VMAX, s=70, edgecolor=C.muted, linewidth=0.75, zorder=3)
+    sc = ax.scatter(X[:, 0], X[:, 1], c=y, cmap=seq_cmap, vmin=VMIN, vmax=VMAX, s=70, edgecolor=C.muted, linewidth=0.75, zorder=3)  # raw: pale end of the scale vanishes without the dark edge
     ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.set_xlabel("x_1"); ax.set_ylabel("x_2")
     cb = fig.colorbar(sc, ax=ax, pad=0.02, fraction=0.04)
     cb.outline.set_visible(False); cb.set_label("y"); cb.ax.tick_params(length=0)
@@ -227,13 +216,13 @@ def mosaic(kind, seed):
             dt = DecisionTreeRegressor().fit(X, y)
             rects = [Rectangle((a[0], a[1]), b[0] - a[0], b[1] - a[1]) for a, b, v in leaves(dt)]
             cols = [seq_cmap((v - VMIN) / (VMAX - VMIN)) for a, b, v in leaves(dt)]
-            ax.add_collection(PatchCollection(rects, facecolors=cols, edgecolors=cols, linewidths=0.6))
+            ax.add_collection(PatchCollection(rects, facecolors=cols, edgecolors=cols, linewidths=0.6))  # raw: exact tree leaves as rectangles
         else:
             rf = RandomForestRegressor(n_estimators=100, max_features=1, random_state=0).fit(X, y)
             Z = rf.predict(P).reshape(gx.shape)
             L = np.clip(np.round((Z - VMIN) / (VMAX - VMIN) * 39), 0, 39).astype(int)  # 40 colour levels
             rects, cols = merged_rects(L, ex)
-            ax.add_collection(PatchCollection(rects, facecolors=cols, edgecolors=cols, linewidths=0.4, antialiaseds=False))
+            ax.add_collection(PatchCollection(rects, facecolors=cols, edgecolors=cols, linewidths=0.4, antialiaseds=False))  # raw: merged rectangles keep SVG small
         ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.set_aspect("equal")
         ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
         for s in ax.spines.values(): s.set_visible(True); s.set_color(C.axis); s.set_linewidth(1)

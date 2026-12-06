@@ -47,7 +47,7 @@ for slug in mods:
             fig_re = re.compile(r'<figure(?: class="diagram")?[^>]*>\s*<img src="' + esc + r'"[^>]*>(\s*<figcaption>[\s\S]*?</figcaption>)?\s*</figure>')
             new = lambda m: '<figure class="diagram" data-src="' + f["src"] + '">' + svg + '<!--/dg-->' + (m.group(1) or "") + '</figure>'
             # figures already converted keep their data-src, which is not the img tag: match them too
-            conv_re = re.compile(r'<figure class="diagram" data-src="' + esc + r'"><svg class="dg-svg dg-mpl"[\s\S]*?</svg><!--/dg-->(\s*<figcaption>[\s\S]*?</figcaption>)?\s*</figure>')
+            conv_re = re.compile(r'<figure class="diagram" data-src="' + esc + r'"><svg class="dg-svg dg-mpl[^"]*"[\s\S]*?</svg><!--/dg-->(\s*<figcaption>[\s\S]*?</figcaption>)?\s*</figure>')
             html, n1 = conv_re.subn(new, html)
             html, n2 = fig_re.subn(new, html)
             if n1 + n2 == 0: print("NOT FOUND", slug, f["src"])

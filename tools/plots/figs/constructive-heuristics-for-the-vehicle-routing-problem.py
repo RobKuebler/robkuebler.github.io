@@ -1,7 +1,7 @@
 import math
 import random
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 # --- the article's code -------------------------------------------------------------------
@@ -53,10 +53,10 @@ def base(title=True, result=None):
     total = 0
     for v, r in enumerate(result or []):
         t = r["tour"]
-        ax.plot([cities[c][0] for c in t], [cities[c][1] for c in t], color=COLORS[v], lw=1.75, zorder=1)
+        lines(ax, [(None, ([cities[c][0] for c in t], [cities[c][1] for c in t]), COLORS[v])])
         total += r["length"]
-    ax.scatter([c[0] for c in cities[1:]], [c[1] for c in cities[1:]], s=46, color=C.ink if not result else C.muted, edgecolor=C.bg, linewidth=1.5, zorder=2)
-    ax.scatter([0.5], [0.5], s=130, color=C.hi, edgecolor=C.bg, linewidth=2, zorder=3)
+    scatter(ax, [(None, ([c[0] for c in cities[1:]], [c[1] for c in cities[1:]]), C.ink if not result else C.muted)])
+    scatter(ax, [(None, ([0.5], [0.5]), C.hi)], kind="big")
     if result and title:
         ax.set_title(f"Length = {total:.2f}", loc="left", pad=10)
     ax.axis("off")
@@ -72,7 +72,7 @@ def overview():
 
 @figure("img/1-DoenXecyVpzO8jhCPvYvDQ.webp",
         alt="Scatter plot of 30 random customer locations in the unit square, with the depot in the centre highlighted and labelled.")
-def scatter():
+def scatter_plot():
     fig, ax = base(title=False)
     ax.annotate("depot", (0.5, 0.5), (0.62, 0.43), textcoords="data", color=C.ink, fontsize=14, fontweight="600", va="center",
                 arrowprops=dict(arrowstyle="-", color=C.muted, lw=1.25, shrinkA=2, shrinkB=7))
@@ -98,13 +98,13 @@ def frame_vrp(tours_pts, visited, closed):
     total = 0
     for v, t in enumerate(tours_pts):
         if len(t) > 1:
-            ax.plot([cities[c][0] for c in t], [cities[c][1] for c in t], color=COLORS[v], lw=1.75, zorder=1)
+            lines(ax, [(None, ([cities[c][0] for c in t], [cities[c][1] for c in t]), COLORS[v])])
             total += sum(distance_matrix[t[i]][t[i + 1]] for i in range(len(t) - 1))
     vis = [c for c in range(1, len(cities)) if c in visited]
     unv = [c for c in range(1, len(cities)) if c not in visited]
-    ax.scatter([cities[c][0] for c in unv], [cities[c][1] for c in unv], s=46, color=C.ink, edgecolor=C.bg, linewidth=1.5, zorder=2)
-    ax.scatter([cities[c][0] for c in vis], [cities[c][1] for c in vis], s=46, color=C.muted, edgecolor=C.bg, linewidth=1.5, zorder=2)
-    ax.scatter([0.5], [0.5], s=130, color=C.hi, edgecolor=C.bg, linewidth=2, zorder=3)
+    scatter(ax, [(None, ([cities[c][0] for c in unv], [cities[c][1] for c in unv]), C.ink),
+                 (None, ([cities[c][0] for c in vis], [cities[c][1] for c in vis]), C.muted)])
+    scatter(ax, [(None, ([0.5], [0.5]), C.hi)], kind="big")
     ax.set_title(f"Length = {total:.2f}", loc="left", pad=10)
     ax.axis("off"); ax.margins(0.04)
     return fig

@@ -3,7 +3,7 @@ from scipy.optimize import minimize
 from sklearn.base import BaseEstimator, RegressorMixin
 from sklearn.linear_model import LinearRegression
 from sklearn.utils.validation import check_X_y, check_array, check_is_fitted
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -34,11 +34,8 @@ def lad():
     lad_ = LADRegression().fit(X, y); lr = LinearRegression().fit(X, y)
     xs = np.array([[-1.2], [3.0]])
     fig, ax = fig_ax(640, 380)
-    ax.scatter(X[:, 0], y, s=48, color=C.muted, edgecolors=C.bg, linewidths=1.25, zorder=3)
-    ax.plot(xs[:, 0], lad_.predict(xs), color=C.primary, lw=3)
-    ax.plot(xs[:, 0], lr.predict(xs), color=C.c1, lw=3)
-    ax.text(3.05, lad_.predict([[3.0]])[0], "LAD regression", color=C.primary, fontweight="bold", va="center", fontsize=14)
-    ax.text(3.05, lr.predict([[3.0]])[0], "Linear regression", color=C.c1, fontweight="bold", va="center", fontsize=14)
+    scatter(ax, [(None, (X[:, 0], y), C.muted)])
+    lines(ax, [("LAD regression", (xs[:, 0], lad_.predict(xs)), C.primary), ("Linear regression", (xs[:, 0], lr.predict(xs)), C.c1)], weight="bold")
     ax.set_xlim(-1.4, 4.4); ax.set_xticks([-1, 0, 1, 2, 3]); ax.set_ylim(-20, 108)
     ax.set_xlabel("X"); ax.set_ylabel("y"); ax.grid(axis="x", visible=False)
     return fig

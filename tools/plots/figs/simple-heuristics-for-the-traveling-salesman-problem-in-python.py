@@ -1,6 +1,6 @@
 import random, math
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 random.seed(123)
@@ -61,9 +61,9 @@ def plot(result=None, lw=1.5):
     xs = [c[0] for c in cities]; ys = [c[1] for c in cities]
     if result:
         t = result["tour"]
-        ax.plot([cities[i][0] for i in t], [cities[i][1] for i in t], color=C.c4 if lw < 1.2 else C.primary, lw=lw, zorder=1, alpha=1 if lw > 1.2 else 0.8)
+        lines(ax, [(None, ([cities[i][0] for i in t], [cities[i][1] for i in t]), C.c4 if lw < 1.2 else C.primary)], weight="thin" if lw < 1.2 else "normal", zorder=1)
         ax.set_title(f"Length = {result['length']:.2f}", loc="center")
-    ax.scatter(xs, ys, s=70, color=C.primary if not result or lw < 1.2 else C.hi if False else C.primary, zorder=3, edgecolor=C.bg, linewidth=1.2)
+    scatter(ax, (xs, ys), kind="big")
     ax.axis("off")
     ax.margins(0.04)
     return fig
@@ -108,12 +108,12 @@ def rand_c():
 def _aframe(partial_tour, length, label_fn=None):
     fig, ax = fig_ax(640, 470)
     if partial_tour:
-        ax.plot([cities[i][0] for i in partial_tour], [cities[i][1] for i in partial_tour], color=C.primary, lw=1.75, zorder=1)
+        lines(ax, ([cities[i][0] for i in partial_tour], [cities[i][1] for i in partial_tour]), zorder=1)
         ax.set_title(f"Length = {length:.2f}", loc="left", pad=10)
-    ax.scatter([c[0] for c in cities], [c[1] for c in cities], s=46, color=C.primary, edgecolor=C.bg, linewidth=1.5, zorder=2)
+    scatter(ax, ([c[0] for c in cities], [c[1] for c in cities]))
     if partial_tour:
         last = partial_tour[-1] if label_fn is None else label_fn
-        ax.scatter([cities[last][0]], [cities[last][1]], s=110, color=C.hi, edgecolor=C.bg, linewidth=2, zorder=3)
+        scatter(ax, [(None, ([cities[last][0]], [cities[last][1]]), C.hi)], kind="big")
     ax.axis("off")
     ax.set_xlim(-0.04, 1.04); ax.set_ylim(-0.04, 1.04)
     return fig

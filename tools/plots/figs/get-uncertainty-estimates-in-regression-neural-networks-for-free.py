@@ -1,5 +1,5 @@
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 # The article uses TensorFlow; here the same network (3 x 32 ReLU, 2 outputs: mu and ln sigma) and the same loss
@@ -51,14 +51,13 @@ def train(X, y, seed=0, epochs=100, bs=32, lr=1e-3):
 
 def draw(X, y, predict=None, ylim=None):
     fig, ax = fig_ax(640, 300)
-    ax.scatter(X, y, s=7, color=C.subtle, alpha=0.55, linewidths=0, zorder=2, label="data")
+    scatter(ax, [(None, (X, y), C.subtle)], kind="dense")
     if predict:
         g = np.linspace(-1, 7, 300)
         mu, sg = predict(g)
-        ax.fill_between(g, mu - 3 * sg, mu + 3 * sg, color=C.soft2, alpha=0.55, lw=0, zorder=1, label="μ ± 3σ")
-        ax.plot(g, mu, color=C.primary, lw=2.75, zorder=3, label="μ")
-        h, l = ax.get_legend_handles_labels()
-        ax.legend([h[2], h[1], h[0]], [l[2], l[1], l[0]], loc="upper right", ncol=3, bbox_to_anchor=(1, 1.16), columnspacing=1.2, handlelength=1.4, markerscale=4)
+        band(ax, g, mu - 3 * sg, mu + 3 * sg, color=C.soft2, alpha=0.55)
+        lines(ax, [(None, (g, mu), C.primary)], weight="bold", zorder=4)
+        legend(ax, [("data", "dot", C.subtle), ("μ", "line", C.primary), ("μ ± 3σ", "area", C.soft2)])
     ax.set_xlim(-1.15, 7.15)
     ax.set_xlabel("x"); ax.set_ylabel("y")
     ax.set_xticks(range(-1, 8))

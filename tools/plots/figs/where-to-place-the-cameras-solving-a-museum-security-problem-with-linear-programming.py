@@ -1,7 +1,7 @@
 import numpy as np
 import networkx as nx
 from scipy.optimize import milp, LinearConstraint, Bounds
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -19,10 +19,10 @@ def draw(graph, pos, chosen=None, w=640, h=460, pad=0.1, s=1150):
     fig, ax = fig_ax(w, h)
     ax.axis("off")
     for u, v in graph.edges():
-        ax.plot([pos[u][0], pos[v][0]], [pos[u][1], pos[v][1]], color=C.subtle, lw=1.75, zorder=1, solid_capstyle="round")
+        lines(ax, [(None, ([pos[u][0], pos[v][0]], [pos[u][1], pos[v][1]]), C.subtle)], solid_capstyle="round")
     for i in graph.nodes():
         on = chosen is not None and chosen[i] == 1
-        ax.scatter([pos[i][0]], [pos[i][1]], s=s, color=C.primary if on else C.soft, edgecolors=C.primary if on else C.soft2, linewidths=1.75, zorder=3)
+        ax.scatter([pos[i][0]], [pos[i][1]], s=s, color=C.primary if on else C.soft, edgecolors=C.primary if on else C.soft2, linewidths=1.75, zorder=3)  # raw: huge numbered node discs, size is the point
         ax.text(pos[i][0], pos[i][1], str(i), ha="center", va="center", fontsize=14.5, color=C.bg if on else C.ink, fontweight="bold" if on else "normal", zorder=4)
     xs = np.array([p[0] for p in pos.values()]); ys = np.array([p[1] for p in pos.values()])
     dx = (xs.max() - xs.min()) * pad; dy = (ys.max() - ys.min()) * pad * 1.2

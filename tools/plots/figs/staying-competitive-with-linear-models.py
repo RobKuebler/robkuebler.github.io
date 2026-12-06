@@ -7,7 +7,7 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.compose import TransformedTargetRegressor
 from sktime.datasets import load_airline
-from style import *
+from charts import *
 from registry import figure
 
 # ---- toy data, exactly as in the article ----
@@ -20,19 +20,10 @@ X1 = x.reshape(-1, 1)
 
 
 def toy(ax):
-    ax.scatter(x, y, s=46, color=C.muted, zorder=4, edgecolor=C.bg, linewidth=1.25)
+    scatter(ax, [("Data", (x, y), C.muted)], kind="big")
     ax.set_xlabel("x"); ax.set_ylabel("y")
     ax.set_xlim(-0.3, 10.3)
     ax.grid(axis="x", visible=False)
-
-
-def tags(ax, items, y0=9.8, step=0.9, x0=0.2):
-    """Direct labels in the empty top-left corner; items are (text, colour)."""
-    for i, (txt, col) in enumerate(items):
-        ax.text(x0, y0 - i * step, txt, color=col, fontsize=13.5, fontweight="bold", va="center")
-
-
-DATA = ("● Data", C.muted)
 
 
 @figure("img/1-F4gIxKRJwW4kIBbv_sPP2A.webp",
@@ -40,9 +31,8 @@ DATA = ("● Data", C.muted)
 def linear_fit():
     lr = LinearRegression().fit(X1, y)
     fig, ax = fig_ax(640, 340)
-    ax.plot(grid, lr.predict(G), color=C.primary)
+    lines(ax, [("Simple linear model", (grid, lr.predict(G)), C.primary)])
     toy(ax)
-    tags(ax, [("Simple linear model", C.primary), DATA])
     return fig
 
 
@@ -51,10 +41,8 @@ def linear_fit():
 def poly4():
     m = make_pipeline(PolynomialFeatures(degree=4), LinearRegression()).fit(X1, y)
     fig, ax = fig_ax(640, 340)
-    ax.plot(grid, m.predict(G), color=C.primary)
+    lines(ax, [("Polynomial features up to degree 4", (grid, m.predict(G)), C.primary)])
     toy(ax)
-    ax.text(0.9, 12.5, "Polynomial features up to degree 4", color=C.primary, fontsize=13.5, fontweight="bold")
-    ax.text(0.9, 10.5, "● Data", color=C.muted, fontsize=13.5, fontweight="bold")
     return fig
 
 
@@ -66,12 +54,10 @@ def poly9():
     from scipy.interpolate import BarycentricInterpolator
     interp = BarycentricInterpolator(x, y)
     fig, ax = fig_ax(640, 340)
-    ax.plot(grid, interp(grid), color=C.primary)
+    lines(ax, [("Polynomial features up to degree 9", (grid, interp(grid)), C.primary)])
     toy(ax)
     ax.set_yticks(np.arange(0, 60001, 10000)); ax.set_yticklabels(["0"] + [f"{k}k" for k in range(10, 61, 10)])
     ax.set_ylim(-3000, 66000)
-    ax.text(2.6, 30000, "Polynomial features\nup to degree 9", color=C.primary, fontsize=13.5, fontweight="bold", va="center")
-    ax.text(2.6, 21000, "● Data", color=C.muted, fontsize=13.5, fontweight="bold", va="center")
     return fig
 
 
@@ -85,9 +71,8 @@ def fit_mlp():
 def nn():
     mlpr = fit_mlp()
     fig, ax = fig_ax(640, 340)
-    ax.plot(grid, mlpr.predict(G), color=C.c1)
+    lines(ax, [("Neural network fit", (grid, mlpr.predict(G)), C.c1)])
     toy(ax)
-    tags(ax, [("Neural network fit", C.c1), DATA])
     return fig
 
 
@@ -98,10 +83,8 @@ def nn_linear():
     clever = lambda v: np.maximum(v.reshape(-1, 1) @ mlpr.coefs_[0] + mlpr.intercepts_[0], 0)
     lin = LinearRegression().fit(clever(x), y)
     fig, ax = fig_ax(640, 340)
-    ax.plot(grid, mlpr.predict(G), color=C.c1)
-    ax.plot(grid, lin.predict(clever(grid)), color=C.primary)
+    lines(ax, [("Neural network fit", (grid, mlpr.predict(G)), C.c1), ("Linear model, better features", (grid, lin.predict(clever(grid))), C.primary)])
     toy(ax)
-    tags(ax, [("Neural network fit", C.c1), ("Linear model, better features", C.primary), DATA])
     return fig
 
 
@@ -114,9 +97,8 @@ def tree_fit():
 def tree():
     dt = tree_fit()
     fig, ax = fig_ax(640, 340)
-    ax.plot(grid, dt.predict(G), color=C.c4)
+    lines(ax, [("Decision tree fit", (grid, dt.predict(G)), C.c4)])
     toy(ax)
-    tags(ax, [("Decision tree fit", C.c4), DATA])
     return fig
 
 
@@ -128,10 +110,9 @@ def tree_linear():
     feats = lambda v: pd.get_dummies(pd.cut(v, bins=bins), prefix="x").values.astype(float)
     lin = LinearRegression().fit(feats(x), y)
     fig, ax = fig_ax(640, 340)
-    ax.plot(grid, dt.predict(G), color=C.c4, lw=6)
-    ax.plot(grid, lin.predict(feats(grid)), color=C.primary, lw=2.25)
+    lines(ax, [("Decision tree fit", (grid, dt.predict(G)), C.c4)], weight="bold")
+    lines(ax, [("Linear model, binned features", (grid, lin.predict(feats(grid))), C.primary)], weight="thin")
     toy(ax)
-    tags(ax, [("Decision tree fit", C.c4), ("Linear model, binned features", C.primary), DATA])
     return fig
 
 
@@ -141,7 +122,7 @@ t = 1949 + np.arange(len(ya)) / 12
 
 
 def air(ax, t=t, yv=ya.values):
-    ax.plot(t, yv, color=C.muted, lw=2.25)
+    lines(ax, [("Data", (t, yv), C.muted)])
     ax.set_xlabel("Year"); ax.set_ylabel("Number of passengers")
     ax.grid(axis="x", visible=False)
     ax.set_xlim(t[0], t[-1])
@@ -158,7 +139,7 @@ def month_X(index):
         alt="Monthly air passengers from 1949 to 1960: a clear upward trend plus a yearly seasonal pattern whose swings grow over time.")
 def air_data():
     fig, ax = fig_ax(640, 340)
-    ax.plot(t, ya.values, color=C.primary)
+    lines(ax, (t, ya.values))
     ax.set_xlabel("Year"); ax.set_ylabel("Number of passengers")
     ax.grid(axis="x", visible=False); ax.set_xlim(t[0], t[-1])
     return fig
@@ -170,8 +151,7 @@ def air_trend():
     xs = np.arange(len(ya)).reshape(-1, 1)
     f = LinearRegression().fit(xs, ya).predict(xs)
     fig, ax = fig_ax(640, 340)
-    air(ax); ax.plot(t, f, color=C.c1)
-    ax.text(1949.2, 600, "Data", color=C.muted, fontweight="bold"); ax.text(1949.2, 540, "Forecast (only trend)", color=C.c1, fontweight="bold")
+    air(ax); lines(ax, [("Forecast (only trend)", (t, f), C.c1)])
     return fig
 
 
@@ -181,8 +161,7 @@ def air_season():
     X = month_X(ya.index)
     f = LinearRegression().fit(X, ya).predict(X)
     fig, ax = fig_ax(640, 340)
-    air(ax); ax.plot(t, f, color=C.c1)
-    ax.text(1949.2, 600, "Data", color=C.muted, fontweight="bold"); ax.text(1949.2, 540, "Forecast (trend + seasonality)", color=C.c1, fontweight="bold")
+    air(ax); lines(ax, [("Forecast (trend + seasonality)", (t, f), C.c1)])
     return fig
 
 
@@ -198,8 +177,7 @@ def air_log():
     lr, X = log_model()
     f = lr.predict(X)
     fig, ax = fig_ax(640, 340)
-    air(ax); ax.plot(t, f, color=C.primary)
-    ax.text(1949.2, 600, "Data", color=C.muted, fontweight="bold"); ax.text(1949.2, 540, "Forecast (trend + seasonality + log)", color=C.primary, fontweight="bold")
+    air(ax); lines(ax, [("Forecast (trend + seasonality + log)", (t, f), C.primary)])
     return fig
 
 
@@ -212,9 +190,8 @@ def air_long():
     f = lr.predict(Xf)
     tf = 1949 + np.arange(len(future)) / 12
     fig, ax = fig_ax(640, 340)
-    ax.plot(tf, f, color=C.primary, lw=1.75)
+    lines(ax, (tf, f))
     ax.set_xlabel("Year"); ax.set_ylabel("Number of passengers")
     ax.set_xlim(1949, tf[-1]); ax.grid(axis="x", visible=False)
     ax.set_yticks(np.arange(0, 1_000_001, 200_000)); ax.set_yticklabels(["0"] + [f"{k}k" for k in range(200, 1001, 200)])
-    ax.text(1952, 900_000, "Long-term prediction", color=C.primary, fontweight="bold")
     return fig

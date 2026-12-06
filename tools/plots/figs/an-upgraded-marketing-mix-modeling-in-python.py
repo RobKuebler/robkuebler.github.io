@@ -8,7 +8,7 @@ from sklearn.utils.validation import check_is_fitted, check_array, validate_data
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LinearRegression
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -75,13 +75,11 @@ def stack_fig(contrib, title):
     order = ["Base", "Banners", "Radio", "TV"]
     cols = {"Base": C.soft2, "Banners": C.c2, "Radio": C.c4, "TV": C.primary}
     fig, ax = fig_ax(640, 400)
-    ax.stackplot(contrib.index, [contrib[k] for k in order], colors=[cols[k] for k in order], labels=order, lw=0.6, edgecolor=C.bg)
+    stack(ax, contrib.index, {k: contrib[k] for k in order}, colors=[cols[k] for k in order])
     ax.set_ylim(0, 18500); ax.set_xlim(contrib.index[0], contrib.index[-1])
     ax.set_ylabel("Sales"); ax.grid(axis="x", visible=False)
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:,.0f}".replace(",", " ")))
     ax.set_title(title, pad=34)
-    h, l = ax.get_legend_handles_labels()
-    ax.legend(h[::-1], l[::-1], ncol=4, loc="lower left", bbox_to_anchor=(-0.01, 1.0), columnspacing=1.6, handlelength=1.2, borderaxespad=0.2)
     return fig
 
 
@@ -89,7 +87,7 @@ def stack_fig(contrib, title):
 def saturation_proto():
     x = np.linspace(0, 10, 200)
     fig, ax = fig_ax(640, 380)
-    ax.plot(x, 1 - np.exp(-0.7 * x), color=C.primary, lw=3)
+    lines(ax, (x, 1 - np.exp(-0.7 * x)), weight="bold")
     ax.set_xlabel("Original spendings"); ax.set_ylabel("Saturated spendings")
     ax.set_xlim(-0.2, 10.2); ax.set_ylim(-0.03, 1.05)
     ax.grid(axis="x", visible=False)
@@ -101,7 +99,7 @@ def saturation_effects():
     fig, axs = plt.subplots(1, 3, figsize=(640 / 72, 250 / 72), sharey=True)
     x = np.linspace(0, 15000, 300)
     for ax, ch in zip(axs, P):
-        ax.plot(x, 1 - np.exp(-P[ch]["a"] * x), color=CH[ch], lw=2.75)
+        lines(ax, [(None, (x, 1 - np.exp(-P[ch]["a"] * x)), CH[ch])], weight="bold")
         ax.set_title(ch, loc="left")
         ax.set_xticks([0, 5000, 10000, 15000]); ax.set_xticklabels(["0", "5k", "10k", "15k"])
         ax.set_ylim(-0.03, 1.05); ax.set_xlim(-300, 15300)
@@ -119,7 +117,7 @@ def carryover_effects():
     for ax, ch in zip(axs, P):
         w = P[ch]["strength"] ** np.arange(P[ch]["length"] + 1)
         eff = np.zeros(6); eff[: len(w)] = w
-        ax.bar(lags, eff, color=CH[ch], width=0.7)
+        bars(ax, lags, eff, colors=[CH[ch]])
         ax.set_title(ch, loc="left")
         ax.set_xticks(lags); ax.set_ylim(0, 1.08)
         ax.grid(axis="x", visible=False)
