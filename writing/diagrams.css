@@ -49,8 +49,8 @@
 .dg-pt { stroke: var(--dg-bg); stroke-width: 2px; }
 .dg-n polygon { fill: var(--dg-fill); stroke: var(--dg-stroke); stroke-width: 1.5px; stroke-linejoin: round; }
 .k-c1 > polygon { fill: var(--category-1-bg); stroke: var(--category-1-text); } .k-c2 > polygon { fill: var(--category-2-bg); stroke: var(--category-2-text); } .k-c3 > polygon { fill: var(--category-3-bg); stroke: var(--category-3-text); } .k-c4 > polygon { fill: var(--category-4-bg); stroke: var(--category-4-text); } .k-plain > polygon { fill: var(--dg-plain); stroke: var(--dg-plain-stroke); } .k-solid > polygon { fill: var(--dg-solid); stroke: var(--dg-solid); }
-.dg-pt.k-soft { fill: var(--dg-fill); stroke: var(--dg-stroke); stroke-width: 1.5px; } .dg-pt.k-plain { fill: var(--dg-plain); stroke: var(--dg-plain-stroke); stroke-width: 1.5px; } .dg-pt.k-c3 { fill: var(--category-3-text); } .dg-pt.k-c2 { fill: var(--category-2-text); }
-.dg-pt.k-c1 { fill: var(--category-1-text); } .dg-pt.k-c4 { fill: var(--category-4-text); } .dg-pt.k-hi { fill: var(--dg-hi); stroke: var(--dg-hi-stroke); }
+.dg-pt.k-soft { fill: var(--dg-fill); stroke: var(--dg-stroke); stroke-width: 1.5px; } .dg-pt.k-plain { fill: var(--dg-plain); stroke: var(--dg-plain-stroke); stroke-width: 1.5px; } .dg-pt.k-c3 { fill: var(--chart-5); } .dg-pt.k-c2 { fill: var(--chart-3); }
+.dg-pt.k-c1 { fill: var(--chart-4); } .dg-pt.k-c4 { fill: var(--chart-2); } .dg-pt.k-hi { fill: var(--dg-hi); stroke: var(--dg-hi-stroke); }
 
 /* strokes */
 .dg-e, .dg-sep, .dg-div, .dg-brace, .dg-curve { fill: none; stroke: var(--dg-line); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
@@ -105,7 +105,7 @@
 .dg-tbl .dg-tbl-h { fill: var(--dg-solid); stroke: var(--dg-solid); }
 .dg-tbl .dg-tbl-ht { fill: var(--dg-on-solid); font-size: calc(0.875rem * var(--dg-boost, 1)); font-weight: 600; }
 .dg-tbl .dg-tbl-t { font-size: calc(0.875rem * var(--dg-boost, 1)); font-weight: 500; }
-.dg-ln-c1 { stroke: var(--category-1-text); } .dg-ln-c2 { stroke: var(--category-2-text); } .dg-ln-c3 { stroke: var(--category-3-text); } .dg-ln-c4 { stroke: var(--category-4-text); } .dg-ln-hi { stroke: var(--dg-hi-stroke); }
+.dg-ln-c1 { stroke: var(--chart-4); } .dg-ln-c2 { stroke: var(--chart-3); } .dg-ln-c3 { stroke: var(--chart-5); } .dg-ln-c4 { stroke: var(--chart-2); } .dg-ln-hi { stroke: var(--dg-hi-stroke); }
 .dg-vs { font-family: var(--font-display); font-size: calc(2.25rem * var(--dg-boost, 1)); font-weight: 700; fill: var(--accent-text); }
 .dg-big { font-family: var(--font-display); font-size: calc(1.125rem * var(--dg-boost, 1)); font-weight: 600; fill: var(--text); }
 .dg-n.k-ghost > :is(rect, circle) { fill: none; stroke: none; }
@@ -126,9 +126,11 @@
 /* shapes + extra kinds (b2) */
 .k-hidden { display: none; }
 .k-dash > :is(rect, circle) { fill: none; stroke: var(--dg-line); stroke-width: 1.5px; stroke-dasharray: 5 5; }
-.dg-k-c1 { stroke: var(--category-1-text); } .dg-k-c2 { stroke: var(--category-2-text); } .dg-k-c3 { stroke: var(--category-3-text); } .dg-k-c4 { stroke: var(--category-4-text); }
-.dg-k-hi { stroke: var(--dg-hi-stroke); } .dg-k-solid { stroke: var(--dg-stroke); } .dg-k-muted { stroke: var(--border-strong); }
-.dg-pt.k-c3 { fill: var(--category-3-text); } .dg-pt.k-muted { fill: var(--text-subtle); }
+.dg-k-c1 { stroke: var(--chart-4); } .dg-k-c2 { stroke: var(--chart-3); } .dg-k-c3 { stroke: var(--chart-5); } .dg-k-c4 { stroke: var(--chart-2); }
+.dg-k-hi { stroke: var(--dg-hi-stroke); } .dg-k-solid { stroke: var(--chart-1); }
+/* series lines in diagrams are 4px, like the plots (axes, dividers and arrows keep their weight) */
+.dg-e-bold:is(.dg-k-c1, .dg-k-c2, .dg-k-c3, .dg-k-c4, .dg-k-hi, .dg-k-solid), .dg-e:is(.dg-ln-c1, .dg-ln-c2, .dg-ln-c3, .dg-ln-c4, .dg-ln-hi) { stroke-width: 4px; } .dg-k-muted { stroke: var(--border-strong); }
+.dg-pt.k-c3 { fill: var(--chart-5); } .dg-pt.k-muted { fill: var(--text-subtle); }
 .dg-math { font-size: calc(1.75rem * var(--dg-boost, 1)); font-weight: 500; }
 
 /* b4 additions: dashed regions, polygon kinds, coloured annotation text/strokes */
@@ -137,7 +139,7 @@
 .k-hi > polygon { fill: var(--dg-hi); stroke: var(--dg-hi-stroke); }
 .dg-pt.k-muted { fill: var(--surface-sunken); stroke: var(--border-strong); stroke-width: 1.5px; }
 .dg-tc1 { fill: var(--category-1-text); } .dg-tc2 { fill: var(--category-2-text); } .dg-tc3 { fill: var(--category-3-text); } .dg-tc4 { fill: var(--category-4-text); }
-.dg-e-c1 { stroke: var(--category-1-text); }
+.dg-e-c1 { stroke: var(--chart-4); }
 .dg-sm { font-size: calc(0.8125rem * var(--dg-boost, 1)); }
 .dg-num { font-size: calc(1.5rem * var(--dg-boost, 1)); font-weight: 600; }
 

@@ -20,7 +20,7 @@ import numpy as np
 from scipy.stats import gaussian_kde
 from style import *
 
-WEIGHT = {"thin": 1.4, "normal": 2.25, "bold": 3.0}
+WEIGHT = {"thin": 2.25, "normal": 3.5, "bold": 4.5}
 DASH = (0, (4, 3))
 KIND = {"dot": dict(s=40, ring=1.25), "dense": dict(s=8, ring=0, alpha=0.55), "big": dict(s=70, ring=1.5)}
 

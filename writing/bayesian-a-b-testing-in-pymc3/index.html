@@ -73,7 +73,7 @@ z
    <g/>
    <g>
     <defs>
-     <path id="m3f1bf9-me5a16a3108" d="M 8.64 -8.64 
+     <path id="m3f1bf9-m823854a62c" d="M 8.64 -8.64 
 L 8.64 -8.64 
 L 9.63 -8.64 
 L 10.62 -8.64 
@@ -1079,12 +1079,12 @@ z
 "/>
     </defs>
     <g clip-path="url(#m3f1bf9-p4e7303bf9f)">
-     <use xlink:href="#m3f1bf9-me5a16a3108" x="0" y="274.28" style="fill: var(--lake-700); fill-opacity: 0.3"/>
+     <use xlink:href="#m3f1bf9-m823854a62c" x="0" y="274.28" style="fill: var(--chart-2); fill-opacity: 0.3"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m3f1bf9-m6e339e3070" d="M 8.64 -8.85 
+     <path id="m3f1bf9-m22e997c5af" d="M 8.64 -8.85 
 L 8.64 -8.64 
 L 9.63 -8.64 
 L 10.62 -8.64 
@@ -2090,7 +2090,7 @@ z
 "/>
     </defs>
     <g clip-path="url(#m3f1bf9-p4e7303bf9f)">
-     <use xlink:href="#m3f1bf9-m6e339e3070" x="0" y="274.28" style="fill: var(--terracotta-700); fill-opacity: 0.3"/>
+     <use xlink:href="#m3f1bf9-m22e997c5af" x="0" y="274.28" style="fill: var(--chart-4); fill-opacity: 0.3"/>
     </g>
    </g>
    <g>
@@ -2185,7 +2185,7 @@ L 387.34 265.58
 L 417.16 265.63 
 L 504.64 265.64 
 L 504.64 265.64 
-" clip-path="url(#m3f1bf9-p4e7303bf9f)" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3f1bf9-p4e7303bf9f)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 8.64 265.42 
@@ -2270,7 +2270,7 @@ L 482.77 265.02
 L 497.68 265.33 
 L 504.64 265.42 
 L 504.64 265.42 
-" clip-path="url(#m3f1bf9-p4e7303bf9f)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3f1bf9-p4e7303bf9f)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 8.64 265.64 
@@ -2282,7 +2282,7 @@ L 504.64 265.64
      <path d="M 16.44 19.16 
 L 26.84 19.16 
 L 37.24 19.16 
-" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="45.04" y="23.71" transform="rotate(-0 45.04 23.71)">A</text>
@@ -2291,7 +2291,7 @@ L 37.24 19.16
      <path d="M 77.33 19.16 
 L 87.73 19.16 
 L 98.13 19.16 
-" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="105.93" y="23.71" transform="rotate(-0 105.93 23.71)">B</text>
@@ -2304,7 +2304,7 @@ L 98.13 19.16
    <rect x="8.64" y="34.64" width="496" height="231"/>
   </clipPath>
  </defs>
-</svg><!--/dg--><figcaption>The outcomes of two experiments. Does A or B yield higher values? And how sure are you about that?</figcaption></figure>
+</svg><!--/dg--><figcaption>The outcomes of two experiments. Does A or <span class="tf" data-t="B"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span><!--/tf--> yield higher values? And how sure are you about that?</figcaption></figure>
 <p>I will briefly explain the motivation behind A/B testing and outline its logic in this article. The problem with this approach is that it uses p-values that are easily misinterpreted.</p>
 <p>Thus, we will take our time to refine this approach with a pinch of <em>Bayesian</em> magic, yielding <strong>Bayesian A/B testing</strong>. To top it off, we will implement a simple Bayesian A/B test using the wonderful PyMC library in Python.</p>
 <blockquote>If you are not entirely sure what Bayesian statistics are or you have never used PyMC before, check out my entry-level articles about this topic:</blockquote>
@@ -2321,7 +2321,7 @@ L 98.13 19.16
 <blockquote>Randomly assign new visitors to your shop to either team blue or team red with a 50% probability. People in team blue will see the blue button, team red the red one. After running this process for some time, you check which team achieved a higher conversion rate.</blockquote>
 <blockquote><em>Terminology:</em> You call the blue team<strong> control group</strong> and the red team<strong> treatment group or test group</strong>. The control group gives you an indication of what happens if you leave everything as is, the treatment group tells you what happens if you do some kind of intervention, such as changing the button color.</blockquote>
 <p>Note that this kind of randomization is essential to evaluate the experiment easily. Things that you should <strong>not</strong> do include:</p>
-<ul><li><strong>Assigning all men to team red and all women to team blue</strong> because even if one team’s conversion rate is much higher, you cannot know if this is due to the button color or merely the gender.</li><li><strong>Assign everyone to team red this week and to team blue the next week</strong> because even if one team’s conversion rate is much higher, you cannot know if this is due to the button color or if people just bought more stuff in one week, regardless of the color. Maybe one of the weeks included holidays like Black Friday, Christmas, or more subtle seasonal patterns.</li><li>…</li></ul>
+<ul><li><strong>Assigning all men to team red and all women to team blue</strong> because even if one team’s conversion rate is much higher, you cannot know if this is due to the button color or merely the gender.</li><li><strong>Assign everyone to team red this week and to team blue the next week</strong> because even if one team’s conversion rate is much higher, you cannot know if this is due to the button color or if people just bought more stuff in one week, regardless of the color. Maybe one of the weeks included holidays like Black Friday, Christmas, or more subtle seasonal patterns.</li><li><span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf--></li></ul>
 <p>You get the idea. In order to distill the <strong>button color effect</strong><em>,</em> there should be no other <strong>confounding</strong> effects that could explain the different conversion rates in both teams.</p>
 <h2>Preparing the A/B Test</h2>
 <p>Suppose you conducted a proper data collection for your A/B test for one day and ended up with some data. You had exactly 10,000 visitors, which you randomly grouped into team blue (control group) and red (treatment group). You also noted whether this visitor bought something (encoded as <strong>1</strong>) or not (encoded as <strong>0</strong>).</p>
@@ -2367,7 +2367,7 @@ red_conversions = np.random.binomial(<span class="hljs-number">1</span>, <span c
 <blockquote>I assume that you have some prior knowledge about using PyMC now, otherwise, check my linked article above.</blockquote>
 <p>To clarify these advantages, let’s analyze our problem in the Bayesian way with the help of PyMC. First, we need to think about which parameters we want to infer. This is easy; there are two unknown parameters:</p>
 <ul><li>the conversion rate of the blue button and</li><li>the conversion rate of the red button.</li></ul>
-<p>We now need to decide on a prior distribution for both parameters. As conversion rates can be between 0 and 1, a <a href="https://en.wikipedia.org/wiki/Beta_distribution" rel="noopener">Beta distribution</a> makes sense. Beta distributions have two parameters, <em>a</em> and <em>b, </em>,and you can create diverse distributions by varying them.</p>
+<p>We now need to decide on a prior distribution for both parameters. As conversion rates can be between 0 and 1, a <a href="https://en.wikipedia.org/wiki/Beta_distribution" rel="noopener">Beta distribution</a> makes sense. Beta distributions have two parameters, <em>a</em> and <em><span class="tf" data-t="b"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf-->, </em>,and you can create diverse distributions by varying them.</p>
 <figure class="diagram" data-src="img/1-S1gncwDig04Hjzw9aLJpRQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 566.984922 359.482109" width="567" role="img" aria-label="Three Beta probability density curves: a=2, b=8 peaks near 0.12, a=3, b=3 is symmetric around 0.5, a=4, b=1 rises toward 1.">
  <g>
   <g>
@@ -2646,7 +2646,7 @@ L 443.18 311.77
 L 484.21 311.83 
 L 547.61 311.84 
 L 547.61 311.84 
-" clip-path="url(#mbd2166-p8ea9e1f0f3)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#mbd2166-p8ea9e1f0f3)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 51.61 311.84 
@@ -2726,7 +2726,7 @@ L 541.39 311.53
 L 545.12 311.79 
 L 547.61 311.84 
 L 547.61 311.84 
-" clip-path="url(#mbd2166-p8ea9e1f0f3)" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#mbd2166-p8ea9e1f0f3)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 51.61 311.84 
@@ -2783,7 +2783,7 @@ L 536.42 65.30
 L 543.88 53.75 
 L 547.61 47.84 
 L 547.61 47.84 
-" clip-path="url(#mbd2166-p8ea9e1f0f3)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#mbd2166-p8ea9e1f0f3)" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 51.61 311.84 
@@ -2800,7 +2800,7 @@ L 547.61 311.84
      <path d="M 59.41 19.16 
 L 69.81 19.16 
 L 80.21 19.16 
-" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="88.01" y="23.71" transform="rotate(-0 88.01 23.71)">a = 2, b = 8</text>
@@ -2809,7 +2809,7 @@ L 80.21 19.16
      <path d="M 190.74 19.16 
 L 201.14 19.16 
 L 211.54 19.16 
-" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="219.34" y="23.71" transform="rotate(-0 219.34 23.71)">a = 3, b = 3</text>
@@ -2818,7 +2818,7 @@ L 211.54 19.16
      <path d="M 322.08 19.16 
 L 332.48 19.16 
 L 342.88 19.16 
-" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="350.68" y="23.71" transform="rotate(-0 350.68 23.71)">a = 4, b = 1</text>
@@ -3027,7 +3027,7 @@ L 99.10 255.00
 L 121.44 255.03 
 L 551.90 255.04 
 L 551.90 255.04 
-" clip-path="url(#m7aa1f8-p69f583fec4)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m7aa1f8-p69f583fec4)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 55.90 255.04 
@@ -3813,7 +3813,7 @@ L 209.99 202.79
 L 223.01 202.86 
 L 227.81 202.91 
 L 227.81 202.91 
-" clip-path="url(#m50274d-p7e47ab1ae2)" style="fill: none; stroke: var(--primary); stroke-width: 1.75; stroke-linecap: round"/>
+" clip-path="url(#m50274d-p7e47ab1ae2)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 64.04 202.91 
@@ -4598,7 +4598,7 @@ L 483.96 202.82
 L 496.99 202.90 
 L 498.36 202.91 
 L 498.36 202.91 
-" clip-path="url(#m50274d-p21528bffa5)" style="fill: none; stroke: var(--primary); stroke-width: 1.75; stroke-linecap: round"/>
+" clip-path="url(#m50274d-p21528bffa5)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 337.30 202.91 

@@ -105,8 +105,8 @@ for (const [slug, list] of Object.entries(tf2BySlug)) {
     if (!t) return m;
     let cur = 0, pieces = [];
     for (const s of t.spans) {
-      const a = plain.indexOf(s.text, cur);
-      if (a < 0) continue;
+      const a = s.at !== undefined && plain.startsWith(s.text, s.at) ? s.at : plain.indexOf(s.text, cur);  // `at`: exact offset (short texts like "x" occur earlier inside words)
+      if (a < 0 || a < cur) continue;
       const b = a + s.text.length; cur = b;
       let hs = map[a], he = b < plain.length ? map[b] : inner.length;
       let raw = inner.slice(hs, he);
@@ -119,6 +119,8 @@ for (const [slug, list] of Object.entries(tf2BySlug)) {
       }
       pieces.push([hs, he, raw, s.latex]);
     }
+    pieces.sort((x, y) => x[0] - y[0]);
+    for (let q = 1; q < pieces.length; q++) if (pieces[q][0] < pieces[q - 1][1]) { pieces[q][0] = pieces[q - 1][1]; pieces[q][2] = inner.slice(pieces[q][0], pieces[q][1]); }  // adjacent spans must not overlap after the <em> widening above
     let res = inner;
     for (const [hs, he, raw, latex] of pieces.reverse()) {
       const k = katex.renderToString(latex, { displayMode: false, throwOnError: true, strict: "ignore", trust: false });

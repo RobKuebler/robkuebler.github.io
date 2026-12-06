@@ -294,7 +294,7 @@ z
   </clipPath>
  </defs>
 </svg><!--/dg--><figcaption>A small dataset consisting of 20 data points.</figcaption></figure>
-<p>Look about linear. Now, whatever linear regression tool we use (<a href="https://www.statsmodels.org/stable/index.html" rel="noopener">statsmodels</a>, <a href="https://scikit-learn.org/stable/" rel="noopener">scikit-learn</a>, R’s lm method, …), we will end up with:</p>
+<p>Look about linear. Now, whatever linear regression tool we use (<a href="https://www.statsmodels.org/stable/index.html" rel="noopener">statsmodels</a>, <a href="https://scikit-learn.org/stable/" rel="noopener">scikit-learn</a>, R’s lm method, <span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf-->), we will end up with:</p>
 <figure class="diagram" data-src="img/1-PF1BvVOAmMWGR9TDPcyQ2A.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 561.123984 374.881016" width="561" role="img" aria-label="The 20 data points with the least-squares line y = 3.20 x + 2.19 running through them.">
  <g>
   <g>
@@ -470,7 +470,7 @@ L 548.18 44.39
    <g>
     <path d="M 52.18 263.02 
 L 548.18 75.55 
-" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 52.18 327.24 
@@ -524,7 +524,7 @@ z
      <path d="M 59.98 19.16 
 L 70.38 19.16 
 L 80.78 19.16 
-" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="88.58" y="23.71" transform="rotate(-0 88.58 23.71)">y = 3.20 x + 2.19</text>
@@ -538,17 +538,17 @@ L 80.78 19.16
   </clipPath>
  </defs>
 </svg><!--/dg--><figcaption>The result of applying a standard linear regression.</figcaption></figure>
-<p>We see that the algorithm computes a slope of around 3.2, an intercept of around 2.19, and hence outputs the model <span class="tf" data-t="&lt;em>y&lt;/em> = 3.2&lt;em>x&lt;/em> + 2.19"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3.2</mn><mi>x</mi><mo>+</mo><mn>2.19</mn></mrow><annotation encoding="application/x-tex">y = 3.2x + 2.19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.2</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.19</span></span></span></span></span><!--/tf-->. So far, so good. If desired, we can even check the p-value for the slope and determine if this apparent positive connection between <em>x</em> and <em>y</em> is significant.</p>
-<p>If you are into this: The t-statistic is around 13.8, the p-value is around 0.0 and a 95% confidence interval is [2.7, 3.7]. In short, this means that <em>x</em> has a significant positive influence on <em>y</em>. Alright, enough of this. Let us get to one of the main drawbacks of linear regression.</p>
+<p>We see that the algorithm computes a slope of around 3.2, an intercept of around 2.19, and hence outputs the model <span class="tf" data-t="&lt;em>y&lt;/em> = 3.2&lt;em>x&lt;/em> + 2.19"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3.2</mn><mi>x</mi><mo>+</mo><mn>2.19</mn></mrow><annotation encoding="application/x-tex">y = 3.2x + 2.19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.2</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.19</span></span></span></span></span><!--/tf-->. So far, so good. If desired, we can even check the p-value for the slope and determine if this apparent positive connection between <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf--> is significant.</p>
+<p>If you are into this: The t-statistic is around 13.8, the p-value is around 0.0 and a 95% confidence interval is [2.7, 3.7]. In short, this means that <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf--> has a significant positive influence on <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->. Alright, enough of this. Let us get to one of the main drawbacks of linear regression.</p>
 <h3>Problem: Single Prediction Output</h3>
-<p>The standard linear regression model outputs a single <em>y</em> value for each input <em>x</em>. Do you want to know the prediction for <span class="tf" data-t="&lt;em>x &lt;/em>= 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf-->? Well, it is <span class="tf" data-t="&lt;em>y&lt;/em> = 2.19"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2.19</mn></mrow><annotation encoding="application/x-tex">y = 2.19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.19</span></span></span></span></span><!--/tf-->, take it or leave it.</p>
+<p>The standard linear regression model outputs a single <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf--> value for each input <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->. Do you want to know the prediction for <span class="tf" data-t="&lt;em>x &lt;/em>= 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf-->? Well, it is <span class="tf" data-t="&lt;em>y&lt;/em> = 2.19"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2.19</mn></mrow><annotation encoding="application/x-tex">y = 2.19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.19</span></span></span></span></span><!--/tf-->, take it or leave it.</p>
 <p>To understand why this is dangerous, ask yourself the following question:</p>
 <blockquote>You have to use a standard linear regression model that was trained on <strong>only 5</strong> data points, and has a decent <span class="tf" data-t="&lt;em>r&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> score. Are you really feeling safe about the predictions made by the model for a new data point?</blockquote>
 <p>Sure, the model outputs a number like 2.19, but could it be possible that the prediction is 1.1? Or even -17.3? Or is the model certain that it is really closely around 2.19?</p>
 <p>I will not lie to you: there are ways to address this issue not only for linear regression but for <strong>any regression</strong> algorithm via <a href="https://en.wikipedia.org/wiki/Bootstrapping_%28statistics%29" rel="noopener">bootstrapping</a>. In short:</p>
 <blockquote>Subsample your data, fit a model on this subsample and use it to make a prediction. Repeat this 1000 times and you obtain 1000 different predictions.</blockquote>
 <p><em>Of course, 1000 should just represent a large number.</em></p>
-<p>You can compute the mean <em>μ</em>, the standard deviation <em>σ</em>, quantiles, or anything you want of these 1000 samples. If you still want to output a single number, just take the mean. However, now you also have the choice of outputting intervals, such as [<em>μ-3σ, μ+3σ</em>].</p>
+<p>You can compute the mean <span class="tf" data-t="&lt;em>μ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span></span></span></span></span><!--/tf-->, the standard deviation <span class="tf" data-t="&lt;em>σ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf-->, quantiles, or anything you want of these 1000 samples. If you still want to output a single number, just take the mean. However, now you also have the choice of outputting intervals, such as [<em><span class="tf" data-t="μ-3"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\mu - 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span><!--/tf-->σ, <span class="tf" data-t="μ+3"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\mu + 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span><!--/tf-->σ</em>].</p>
 <p>This approach works well, but it’s extremely computationally expensive since we have to fit a model 1000 times. Let us, therefore, take another road and upgrade the standard linear regression approach instead.</p>
 <h2>Bayesian Linear Regression</h2>
 <p>First, we have to explore the theory of Bayesian linear regression to then be able to understand the code in PyMC.</p>
@@ -557,11 +557,11 @@ L 80.78 19.16
 <figure class="formula" data-src="img/1-bjtvdqr8jhpCQafjjxuutA.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>ε</mi><mtext> with </mtext><mi>ε</mi><mo>∼</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = ax + b + \varepsilon \text{ with } \varepsilon \sim \mathcal{N}(0, \sigma^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">ε</span><span class="mord text"><span class="mord"> with </span></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.1474em;">N</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></figure>
 <p>or equivalently</p>
 <figure class="formula" data-src="img/1-M1w4AVbTQXheHbXCuNXSew.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>∼</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo separator="true">,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y \sim \mathcal{N}(ax + b, \sigma^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.1474em;">N</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></figure>
-<p>This means that <em>y</em> is normally distributed with mean <em>ax+b </em>(the quantity we always predict) and some standard deviation <em>σ.</em>.</p>
-<p>In Bayesian statistics, we don’t treat <em>a</em> and <em>b</em> as fixed variables, but also as coming from distributions. This is usually the hardest part: How could they be distributed? Let’s just say</p>
+<p>This means that <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf--> is normally distributed with mean <em>ax+<span class="tf" data-t="b"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf--> </em>(the quantity we always predict) and some standard deviation <em><span class="tf" data-t="σ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf-->.</em>.</p>
+<p>In Bayesian statistics, we don’t treat <em>a</em> and <span class="tf" data-t="&lt;em>b&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf--> as fixed variables, but also as coming from distributions. This is usually the hardest part: How could they be distributed? Let’s just say</p>
 <figure class="formula" data-src="img/1-_8iTT6veG6l4P-EYJOlKYg.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo>∼</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>16</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a, b \sim \mathcal{N}(0, 16)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.1474em;">N</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">16</span><span class="mclose">)</span></span></span></span></span></figure>
-<p>This tells the model that without any data, we expect the slope and intercept of the line to be around zero with a standard deviation of four, i.e. we expect <em>a</em> and <em>b</em> to be around -12 and 12. The prior is something we have to play around with if <em>things don’t work out</em>. This means that PyMC does not give a proper result, or the prediction performance of the model is bad.</p>
-<p>But we missed a parameter: what about <em>σ? </em>?We <em>could</em> give it the same normal distributions as <em>a</em> and <em>b. </em>.What we do instead is model<em> σ² </em>directly because we never need <em>σ </em> directly, but only <em>σ</em>² for the variance of <em>y</em>. Since <em>σ</em>² is a positive number, we choose a prior distribution that yields exclusively positive values as well, such as the <a href="https://en.wikipedia.org/wiki/Exponential_distribution" rel="noopener">Exponential distribution,</a> the <a href="https://en.wikipedia.org/wiki/Gamma_distribution" rel="noopener">Gamma distribution,</a> or the <a href="https://en.wikipedia.org/wiki/Half-normal_distribution" rel="noopener">Half-normal distribution</a>. Let us go for the exponential distribution.</p>
+<p>This tells the model that without any data, we expect the slope and intercept of the line to be around zero with a standard deviation of four, i.e. we expect <em>a</em> and <span class="tf" data-t="&lt;em>b&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf--> to be around -12 and 12. The prior is something we have to play around with if <em>things don’t work out</em>. This means that PyMC does not give a proper result, or the prediction performance of the model is bad.</p>
+<p>But we missed a parameter: what about <em><span class="tf" data-t="σ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf-->? </em>?We <em>could</em> give it the same normal distributions as <em>a</em> and <em><span class="tf" data-t="b"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf-->. </em>.What we do instead is model<em> <span class="tf" data-t="σ²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> </em>directly because we never need <em><span class="tf" data-t="σ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf--> </em> directly, but only <span class="tf" data-t="&lt;em>σ&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> for the variance of <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->. Since <span class="tf" data-t="&lt;em>σ&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> is a positive number, we choose a prior distribution that yields exclusively positive values as well, such as the <a href="https://en.wikipedia.org/wiki/Exponential_distribution" rel="noopener">Exponential distribution,</a> the <a href="https://en.wikipedia.org/wiki/Gamma_distribution" rel="noopener">Gamma distribution,</a> or the <a href="https://en.wikipedia.org/wiki/Half-normal_distribution" rel="noopener">Half-normal distribution</a>. Let us go for the exponential distribution.</p>
 <figure class="formula" data-src="img/1-ty5BBWVU-dQQZU5Q3eYcCA.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>∼</mo><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi></mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2 \sim \mathrm{Exp}(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Exp</span></span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span></figure>
 <p>Examples of exponential distributions are the following:</p>
 <figure class="diagram" data-src="img/1-8oi6NzAtUIm9NYyTSZdRYw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 554.105078 374.881016" width="554" role="img" aria-label="Exponential densities f(x) = lambda e^(-lambda x) for lambda 1, 2, and 8; larger lambda starts higher and decays faster.">
@@ -772,7 +772,7 @@ L 430.04 298.91
 L 492.35 300.70 
 L 534.73 301.79 
 L 534.73 301.79 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 38.73 247.50 
@@ -799,7 +799,7 @@ L 464.94 302.10
 L 499.83 303.66 
 L 534.73 305.02 
 L 534.73 305.02 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 38.73 47.94 
@@ -853,7 +853,7 @@ L 427.55 313.52
 L 474.91 313.79 
 L 534.73 313.94 
 L 534.73 313.94 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 38.73 327.24 
@@ -873,7 +873,7 @@ L 534.73 327.24
      <path d="M 46.53 19.16 
 L 56.93 19.16 
 L 67.33 19.16 
-" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="75.13" y="23.71" transform="rotate(-0 75.13 23.71)">λ = 1</text>
@@ -882,7 +882,7 @@ L 67.33 19.16
      <path d="M 133.65 19.16 
 L 144.05 19.16 
 L 154.45 19.16 
-" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="162.25" y="23.71" transform="rotate(-0 162.25 23.71)">λ = 2</text>
@@ -891,7 +891,7 @@ L 154.45 19.16
      <path d="M 220.77 19.16 
 L 231.17 19.16 
 L 241.57 19.16 
-" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="249.37" y="23.71" transform="rotate(-0 249.37 23.71)">λ = 8</text>
@@ -1661,7 +1661,7 @@ L 138.78 194.91
 L 141.88 195.22 
 L 150.75 195.48 
 L 150.75 195.48 
-" clip-path="url(#m12af32-pf380c185ca)" style="fill: none; stroke: var(--primary); stroke-width: 1.75; stroke-linecap: round"/>
+" clip-path="url(#m12af32-pf380c185ca)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 56.88 195.49 
@@ -2433,7 +2433,7 @@ L 300.09 195.19
 L 309.85 195.49 
 L 325.81 195.48 
 L 325.81 195.48 
-" clip-path="url(#m12af32-p73ff7ebdaa)" style="fill: none; stroke: var(--primary); stroke-width: 1.75; stroke-linecap: round"/>
+" clip-path="url(#m12af32-p73ff7ebdaa)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 230.08 195.49 
@@ -3193,7 +3193,7 @@ L 482.69 195.49
 L 498.65 195.44 
 L 500.87 195.48 
 L 500.87 195.48 
-" clip-path="url(#m12af32-pa3a90698b4)" style="fill: none; stroke: var(--primary); stroke-width: 1.75; stroke-linecap: round"/>
+" clip-path="url(#m12af32-pa3a90698b4)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 380.21 195.49 
@@ -3258,7 +3258,7 @@ z
 <p>We can see that the model comes to the same conclusion as the standard linear regression: A slope of around 3.2 and an intercept of around 2.2. We even see that the standard error is about 1.1. But here, we also get credible intervals for free!</p>
 <p>Looking at these figures, it seems like the model is still unsure about the parameters. Look at the slope, for example. With a probability of 94%, the slope <em>a</em> is between 2.7 and 3.7, which is still a rather wide interval. The same goes for the other parameters we estimated.</p>
 <blockquote>The great thing about Bayesian reasoning: All of these distributions narrow down further, i.e. the model gets more certain the more data we provide.</blockquote>
-<p>This is all good, but the goal was not to estimate the model’s parameters. Don’t get me wrong, it’s nice to have them, but actually, we are interested in getting <strong>predictions</strong> for new values of <em>x</em>.</p>
+<p>This is all good, but the goal was not to estimate the model’s parameters. Don’t get me wrong, it’s nice to have them, but actually, we are interested in getting <strong>predictions</strong> for new values of <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->.</p>
 <h3>Getting Predictions</h3>
 <p>Unfortunately, this is not as straightforward as in scikit-learn’s fit-predict paradigm. It’s still easy, and you can create a model with changeable inputs as follows:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">with</span> pm.Model() <span class="hljs-keyword">as</span> predictive_model:
@@ -3272,7 +3272,7 @@ z
     obs = pm.Normal(<span class="hljs-string">&#x27;observation&#x27;</span>, a*x_ + b, s, observed=y_)
     
     trace = pm.sample()</code></pre></div>
-<p>I have marked the changes for you in bold. It’s basically telling the model to use a placeholder <em>x_ </em> which was initially filled with our training data <em>x. </em>.We then <em>train </em>the model, i.e. get posterior distributions for all of the parameters. We can pass the model new data via</p>
+<p>I have marked the changes for you in bold. It’s basically telling the model to use a placeholder <em><span class="tf" data-t="x"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->_ </em> which was initially filled with our training data <em><span class="tf" data-t="x"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->. </em>.We then <em>train </em>the model, i.e. get posterior distributions for all of the parameters. We can pass the model new data via</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -3283,7 +3283,7 @@ x_new = np.linspace(-<span class="hljs-number">3</span>, <span class="hljs-numbe
     posterior = pm.sample_posterior_predictive(trace)</code></pre></div>
 <p>This is basically all you have to do! To have a better understanding, let us check what’s inside <code>posterior</code> : It’s an array structure that contains the new observations. Let’s grab them and store them as <code>y_pred</code> .</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>y_pred = posterior.posterior_predictive[<span class="hljs-string">&quot;observation&quot;</span>]</code></pre></div>
-<p>The variable <code>y_pred</code> is an array containing 6x2000 = 12000 observations for each of the 50 inputs in <code>x_new</code> , hence its dimensions are 6x2000x50. You can also inspect this via <code>y_pred.shape</code> .</p>
+<p>The variable <code>y_pred</code> is an array containing <span class="tf" data-t="6x2000 = 12000"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>2000</mn><mo>=</mo><mn>12000</mn></mrow><annotation encoding="application/x-tex">6 \times 2000 = 12000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12000</span></span></span></span></span><!--/tf--> observations for each of the 50 inputs in <code>x_new</code> , hence its dimensions are 6x2000x50. You can also inspect this via <code>y_pred.shape</code> .</p>
 <p>Using this array, we can get the mean and the standard deviation across the 12000 samples for each of the 50 new inputs and visualize the result.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>y_mean = y_pred.mean(dim=[<span class="hljs-string">&#x27;chain&#x27;</span>, <span class="hljs-string">&#x27;draw&#x27;</span>])
 y_std = y_pred.std(dim=[<span class="hljs-string">&#x27;chain&#x27;</span>, <span class="hljs-string">&#x27;draw&#x27;</span>])
@@ -3470,7 +3470,7 @@ L 548.18 44.39
    </g>
    <g>
     <defs>
-     <path id="m8673cf-m572a6910e1" d="M 52.18 -151.74 
+     <path id="m8673cf-mbe80f7b33b" d="M 52.18 -151.74 
 L 52.18 -72.25 
 L 62.31 -76.27 
 L 72.43 -80.98 
@@ -3576,7 +3576,7 @@ z
 "/>
     </defs>
     <g clip-path="url(#m8673cf-pc4117e00a1)">
-     <use xlink:href="#m8673cf-m572a6910e1" x="0" y="374.88" style="fill: var(--primary); fill-opacity: 0.18"/>
+     <use xlink:href="#m8673cf-mbe80f7b33b" x="0" y="374.88" style="fill: var(--chart-1); fill-opacity: 0.18"/>
     </g>
    </g>
    <g>
@@ -3630,7 +3630,7 @@ L 517.82 87.16
 L 527.94 83.38 
 L 538.06 79.38 
 L 548.18 75.74 
-" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--primary); stroke-width: 1.4; stroke-linecap: round"/>
+" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--chart-1); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 52.18 327.24 
@@ -3686,7 +3686,7 @@ L 80.78 23.71
 L 80.78 14.61 
 L 59.98 14.61 
 z
-" style="fill: var(--primary)"/>
+" style="fill: var(--chart-1)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="88.58" y="23.71" transform="rotate(-0 88.58 23.71)">prediction mean ± 3σ</text>
@@ -3702,14 +3702,14 @@ z
 </svg><!--/dg--></figure>
 <h2>Conclusion and Outlook</h2>
 <p>In this article, you have learned the difference between regular linear regression and its Bayesian counterpart. Linear regression models output single values as predictions, while Bayesian linear regression models can output distributions as predictions.</p>
-<p>This has the advantage that we can quantify the uncertainty for our predictions, and be careful when the prediction interval is too large. In our example, we could see that the slope is clearly positive. Maybe it is not 3.2, but with a high probability, it is between 1.7 and 3.7. <em>In fact, I used 3 as a slope and 2 as an intercept. </em>So, if it is better to underestimate the true <em>y</em>, let us use 1.7 as the slope. If overestimating is better, we could use 2.7.</p>
+<p>This has the advantage that we can quantify the uncertainty for our predictions, and be careful when the prediction interval is too large. In our example, we could see that the slope is clearly positive. Maybe it is not 3.2, but with a high probability, it is between 1.7 and 3.7. <em>In fact, I used 3 as a slope and 2 as an intercept. </em>So, if it is better to underestimate the true <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->, let us use 1.7 as the slope. If overestimating is better, we could use 2.7.</p>
 <p>We have used PyMC to implement Bayesian linear regression for one variable. Of course, you can add as many variables as you wish as long as your machine can handle them. Either explicitly like</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>a = pm.Normal(<span class="hljs-string">&#x27;slope&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">16</span>)
 a2 = pm.Normal(<span class="hljs-string">&#x27;slope2&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">16</span>)
 a3 = pm.Normal(<span class="hljs-string">&#x27;slope3&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">16</span>)</code></pre></div>
 <p>or more compact and scalable as</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>a = pm.Normal(<span class="hljs-string">&#x27;slopes&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">16</span>, shape=<span class="hljs-number">3</span>)</code></pre></div>
-<p>Now, you should try it out on your own! It’s fun to play around with, especially if you leave the path of very simple models. You can use different distributions than the normal distribution for <em>y</em>, for example, the <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution" rel="noopener">Student’s <em>t</em>-distribution</a> or the <a href="https://en.wikipedia.org/wiki/Cauchy_distribution" rel="noopener">Cauchy distribution</a>.</p>
+<p>Now, you should try it out on your own! It’s fun to play around with, especially if you leave the path of very simple models. You can use different distributions than the normal distribution for <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->, for example, the <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution" rel="noopener">Student’s <em>t</em>-distribution</a> or the <a href="https://en.wikipedia.org/wiki/Cauchy_distribution" rel="noopener">Cauchy distribution</a>.</p>
 <p>The tails of these two distributions are wider than the ones of the normal distribution. This has the effect that outliers don’t surprise, and hence influence the model as much as in the case of the normal distribution.</p>
 <figure class="diagram" data-src="img/1-UgXrD6gcNpR1bBVPyM1ZaQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 326.081016" width="513" role="img" aria-label="3 different distributions. Note that the normal distribution has the highest peak, but flattens rapidly towards the edges.">
  <g>
@@ -3894,7 +3894,7 @@ L 451.18 296.33
 L 476.04 296.42 
 L 504.64 296.44 
 L 504.64 296.44 
-" clip-path="url(#m3f806f-pd7539dce36)" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3f806f-pd7539dce36)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 8.64 293.87 
@@ -4001,7 +4001,7 @@ L 482.26 292.85
 L 497.18 293.57 
 L 504.64 293.87 
 L 504.64 293.87 
-" clip-path="url(#m3f806f-pd7539dce36)" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3f806f-pd7539dce36)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 8.64 288.98 
@@ -4102,7 +4102,7 @@ L 476.04 287.01
 L 490.96 288.13 
 L 504.64 288.98 
 L 504.64 288.98 
-" clip-path="url(#m3f806f-pd7539dce36)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3f806f-pd7539dce36)" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 8.64 296.44 
@@ -4119,7 +4119,7 @@ L 504.64 296.44
      <path d="M 16.44 19.16 
 L 26.84 19.16 
 L 37.24 19.16 
-" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="45.04" y="23.71" transform="rotate(-0 45.04 23.71)">Normal</text>
@@ -4128,7 +4128,7 @@ L 37.24 19.16
      <path d="M 115.47 19.16 
 L 125.87 19.16 
 L 136.27 19.16 
-" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="144.07" y="23.71" transform="rotate(-0 144.07 23.71)">Student's t</text>
@@ -4137,7 +4137,7 @@ L 136.27 19.16
      <path d="M 238.22 19.16 
 L 248.62 19.16 
 L 259.02 19.16 
-" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="266.82" y="23.71" transform="rotate(-0 266.82 23.71)">Cauchy</text>

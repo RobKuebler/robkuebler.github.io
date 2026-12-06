@@ -60,7 +60,7 @@
 <p>To circumvent these problems, we can do some clever <strong>feature engineering</strong> that allows us to incorporate some marketing domain knowledge into the model. Do not worry; marketing experience is not required to understand these concepts — they come pretty naturally. The following techniques will improve performance and make the model more realistic.</p>
 <h3>Advertising Adstock</h3>
 <p>This feature engineering that we will do is a crucial component called <a href="https://en.wikipedia.org/wiki/Advertising_adstock" rel="noopener"><strong>advertising adstock</strong></a><em>, </em>a term coined by Simon Broadbent [1]. It is a fancy word that encapsulates two simple concepts:</p>
-<ol><li>We assume that the more money you spend on advertising, the higher your sales get. However, the increase gets weaker the more we spend. For example, increasing the TV spends from 0 € to 100,000 € increases our sales a lot, but increasing it from 100,000,000 € to 100,100,000 € does not do that much anymore. This is called a <strong>saturation effect</strong> or the<em> </em><strong>effect of diminishing returns</strong><em>.</em></li><li>If you spend money on advertising week <em>T</em>, often people will not immediately buy your product, but a few (let us say <em>x</em>) weeks later. This is because the product might be expensive, and people want to think about it carefully or compare it to similar products from other companies. Whatever the reason might be, the sale in week <em>T + x </em> is partially caused by the advertising you played in week <em>T, </em>,so it should also get some credits. This is called the <strong>carryover</strong> or <strong>lagged effect</strong>.</li></ol>
+<ol><li>We assume that the more money you spend on advertising, the higher your sales get. However, the increase gets weaker the more we spend. For example, increasing the TV spends from 0 € to 100,000 € increases our sales a lot, but increasing it from 100,000,000 € to 100,100,000 € does not do that much anymore. This is called a <strong>saturation effect</strong> or the<em> </em><strong>effect of diminishing returns</strong><em>.</em></li><li>If you spend money on advertising week <span class="tf" data-t="&lt;em>T&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span><!--/tf-->, often people will not immediately buy your product, but a few (let us say <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->) weeks later. This is because the product might be expensive, and people want to think about it carefully or compare it to similar products from other companies. Whatever the reason might be, the sale in week <em><span class="tf" data-t="T + x"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">T + x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf--> </em> is partially caused by the advertising you played in week <em><span class="tf" data-t="T"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span><!--/tf-->, </em>,so it should also get some credits. This is called the <strong>carryover</strong> or <strong>lagged effect</strong>.</li></ol>
 <p>Both facts are pretty easy to understand, and business people dig them.</p>
 <blockquote>Our new model is still linear, but with adstock features instead of raw spendings as input. This makes the model much stronger while keeping it interpretable.</blockquote>
 <h3>Building Saturation and Carryover Effects in scikit-learn</h3>
@@ -289,7 +289,7 @@ L 461.38 22.94
 L 502.12 22.60 
 L 538.07 22.43 
 L 538.07 22.43 
-" clip-path="url(#mc33631-pb4c554e959)" style="fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#mc33631-pb4c554e959)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 51.61 301.24 
@@ -345,7 +345,7 @@ L 547.61 301.24
 <p>(16, 0, 0, 0, 0, 4, 8, 0, 0, 0),</p>
 <p>meaning that we spent 16 in the first week, nothing from week 2 to 5, 4 in week 6, etc.</p>
 <p>We now want that spendings in one week to get partially carried over to the following weeks in an <strong>exponential</strong> fashion. This means: In week 1 there is a spend of 16. Then we carry over 50%, meaning</p>
-<ul><li><span class="tf" data-t="0.5 * 16 = 8"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>⋅</mo><mn>16</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">0.5 \cdot 16 = 8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></span><!--/tf--> to week 2,</li><li><span class="tf" data-t="0.5² * 16 = 4"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.5</mn><mn>2</mn></msup><mo>⋅</mo><mn>16</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0.5^{2} \cdot 16 = 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">0.</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></span><!--/tf--> to week 3,</li><li><span class="tf" data-t="0.5³ * 16 = 2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.5</mn><mn>3</mn></msup><mo>⋅</mo><mn>16</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0.5^{3} \cdot 16 = 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">0.</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span><!--/tf--> to week 4,</li><li>…</li></ul>
+<ul><li><span class="tf" data-t="0.5 * 16 = 8"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>⋅</mo><mn>16</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">0.5 \cdot 16 = 8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></span><!--/tf--> to week 2,</li><li><span class="tf" data-t="0.5² * 16 = 4"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.5</mn><mn>2</mn></msup><mo>⋅</mo><mn>16</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0.5^{2} \cdot 16 = 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">0.</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></span><!--/tf--> to week 3,</li><li><span class="tf" data-t="0.5³ * 16 = 2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.5</mn><mn>3</mn></msup><mo>⋅</mo><mn>16</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0.5^{3} \cdot 16 = 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">0.</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span><!--/tf--> to week 4,</li><li><span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf--></li></ul>
 <p>This introduces two hyperparameters: the <strong>strength</strong> (how much gets carried over?) and the <strong>length</strong> (how long does it get carried over?) of the carryover effect. If we use a <strong>strength of 50%</strong> and a <strong>length of 2</strong>, the spending sequence from above becomes</p>
 <p>(16, 8, 4, 0, 0, 4, 10, 5, 2, 0).</p>
 <p>I believe that you can write some loops to implement this behavior; a nice and fast way is using convolutions, though. I will not explain it in detail, so just take the code as a present.</p>
@@ -515,7 +515,7 @@ tuned_model = RandomizedSearchCV(
 })
 
 tuned_model.predict(X_new)</code></pre></div>
-<p>Note that the <strong>prediction always starts out with an adstock of zero</strong>, i.e. the model does not know about any carryovers from the past unless you put it into your prediction data frame. For example, if you want to know the sales in week <em>w</em>, and you feed the model only the spendings of week <em>w</em>, it will not consider carryovers from the weeks <em>w</em>-1, <em>w</em>-2, … before. <strong>You have to include the weeks before as well if you want the model to build up an adstock</strong>, even if you are only interested in the prediction for the last observation.</p>
+<p>Note that the <strong>prediction always starts out with an adstock of zero</strong>, i.e. the model does not know about any carryovers from the past unless you put it into your prediction data frame. For example, if you want to know the sales in week <span class="tf" data-t="&lt;em>w&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span><!--/tf-->, and you feed the model only the spendings of week <span class="tf" data-t="&lt;em>w&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span><!--/tf-->, it will not consider carryovers from the weeks <span class="tf" data-t="&lt;em>w&lt;/em>-1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w - 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>w&lt;/em>-2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">w - 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf--> before. <strong>You have to include the weeks before as well if you want the model to build up an adstock</strong>, even if you are only interested in the prediction for the last observation.</p>
 <p>You can even extend the training data with more features that are not spendings, so-called <em>control variables</em>. If you do not specify any preprocessing in the <code>ColumnTransformer</code> object, the raw values will directly get passed to the <code>LinearRegression</code> and be considered for training and predictions.</p>
 <h2>Interpreting the Model</h2>
 <p>Using the data from above, we can create some pretty pictures that help us get insights from the model.</p>
@@ -669,7 +669,7 @@ L 171.25 161.54
 L 202.23 156.20 
 L 214.52 154.14 
 L 214.52 154.14 
-" clip-path="url(#m1cecdd-pce5b77fb07)" style="fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#m1cecdd-pce5b77fb07)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 51.61 188.29 
@@ -826,7 +826,7 @@ L 393.82 43.91
 L 401.84 42.48 
 L 409.32 41.32 
 L 409.32 41.32 
-" clip-path="url(#m1cecdd-pb421742002)" style="fill: none; stroke: var(--lake-700); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#m1cecdd-pb421742002)" style="fill: none; stroke: var(--chart-2); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 246.40 188.29 
@@ -966,7 +966,7 @@ L 458.28 33.56
 L 476.44 33.54 
 L 604.11 33.54 
 L 604.11 33.54 
-" clip-path="url(#m1cecdd-p8328fdddbc)" style="fill: none; stroke: var(--plum-700); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#m1cecdd-p8328fdddbc)" style="fill: none; stroke: var(--chart-3); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 441.20 188.29 
@@ -1173,7 +1173,7 @@ L 94.31 189.03
 L 94.31 38.11 
 L 76.52 38.11 
 z
-" clip-path="url(#mdc84bd-p282b646076)" style="fill: var(--primary)"/>
+" clip-path="url(#mdc84bd-p282b646076)" style="fill: var(--chart-1)"/>
    </g>
    <g>
     <path d="M 104.14 189.03 
@@ -1181,7 +1181,7 @@ L 121.92 189.03
 L 121.92 109.81 
 L 104.14 109.81 
 z
-" clip-path="url(#mdc84bd-p282b646076)" style="fill: var(--primary)"/>
+" clip-path="url(#mdc84bd-p282b646076)" style="fill: var(--chart-1)"/>
    </g>
    <g>
     <path d="M 131.75 189.03 
@@ -1189,7 +1189,7 @@ L 149.53 189.03
 L 149.53 147.45 
 L 131.75 147.45 
 z
-" clip-path="url(#mdc84bd-p282b646076)" style="fill: var(--primary)"/>
+" clip-path="url(#mdc84bd-p282b646076)" style="fill: var(--chart-1)"/>
    </g>
    <g>
     <path d="M 159.36 189.03 
@@ -1197,7 +1197,7 @@ L 177.15 189.03
 L 177.15 167.21 
 L 159.36 167.21 
 z
-" clip-path="url(#mdc84bd-p282b646076)" style="fill: var(--primary)"/>
+" clip-path="url(#mdc84bd-p282b646076)" style="fill: var(--chart-1)"/>
    </g>
    <g>
     <path d="M 186.98 189.03 
@@ -1205,7 +1205,7 @@ L 204.76 189.03
 L 204.76 177.58 
 L 186.98 177.58 
 z
-" clip-path="url(#mdc84bd-p282b646076)" style="fill: var(--primary)"/>
+" clip-path="url(#mdc84bd-p282b646076)" style="fill: var(--chart-1)"/>
    </g>
    <g>
     <path d="M 214.59 189.03 
@@ -1213,7 +1213,7 @@ L 232.37 189.03
 L 232.37 189.03 
 L 214.59 189.03 
 z
-" clip-path="url(#mdc84bd-p282b646076)" style="fill: var(--primary)"/>
+" clip-path="url(#mdc84bd-p282b646076)" style="fill: var(--chart-1)"/>
    </g>
    <g>
     <text style="font-weight: 600; font-size: 15px;  text-anchor: start; fill: var(--text)" x="68.73" y="20.03" transform="rotate(-0 68.73 20.03)">TV</text>
@@ -1360,7 +1360,7 @@ L 282.54 189.03
 L 282.54 38.11 
 L 264.76 38.11 
 z
-" clip-path="url(#mdc84bd-p790d1defc8)" style="fill: var(--lake-700)"/>
+" clip-path="url(#mdc84bd-p790d1defc8)" style="fill: var(--chart-2)"/>
    </g>
    <g>
     <path d="M 292.37 189.03 
@@ -1368,7 +1368,7 @@ L 310.15 189.03
 L 310.15 189.03 
 L 292.37 189.03 
 z
-" clip-path="url(#mdc84bd-p790d1defc8)" style="fill: var(--lake-700)"/>
+" clip-path="url(#mdc84bd-p790d1defc8)" style="fill: var(--chart-2)"/>
    </g>
    <g>
     <path d="M 319.98 189.03 
@@ -1376,7 +1376,7 @@ L 337.76 189.03
 L 337.76 189.03 
 L 319.98 189.03 
 z
-" clip-path="url(#mdc84bd-p790d1defc8)" style="fill: var(--lake-700)"/>
+" clip-path="url(#mdc84bd-p790d1defc8)" style="fill: var(--chart-2)"/>
    </g>
    <g>
     <path d="M 347.59 189.03 
@@ -1384,7 +1384,7 @@ L 365.38 189.03
 L 365.38 189.03 
 L 347.59 189.03 
 z
-" clip-path="url(#mdc84bd-p790d1defc8)" style="fill: var(--lake-700)"/>
+" clip-path="url(#mdc84bd-p790d1defc8)" style="fill: var(--chart-2)"/>
    </g>
    <g>
     <path d="M 375.21 189.03 
@@ -1392,7 +1392,7 @@ L 392.99 189.03
 L 392.99 189.03 
 L 375.21 189.03 
 z
-" clip-path="url(#mdc84bd-p790d1defc8)" style="fill: var(--lake-700)"/>
+" clip-path="url(#mdc84bd-p790d1defc8)" style="fill: var(--chart-2)"/>
    </g>
    <g>
     <path d="M 402.82 189.03 
@@ -1400,7 +1400,7 @@ L 420.60 189.03
 L 420.60 189.03 
 L 402.82 189.03 
 z
-" clip-path="url(#mdc84bd-p790d1defc8)" style="fill: var(--lake-700)"/>
+" clip-path="url(#mdc84bd-p790d1defc8)" style="fill: var(--chart-2)"/>
    </g>
    <g>
     <text style="font-weight: 600; font-size: 15px;  text-anchor: start; fill: var(--text)" x="256.96" y="20.03" transform="rotate(-0 256.96 20.03)">Radio</text>
@@ -1544,7 +1544,7 @@ L 470.77 189.03
 L 470.77 38.11 
 L 452.99 38.11 
 z
-" clip-path="url(#mdc84bd-p195087e387)" style="fill: var(--plum-700)"/>
+" clip-path="url(#mdc84bd-p195087e387)" style="fill: var(--chart-3)"/>
    </g>
    <g>
     <path d="M 480.60 189.03 
@@ -1552,7 +1552,7 @@ L 498.38 189.03
 L 498.38 189.03 
 L 480.60 189.03 
 z
-" clip-path="url(#mdc84bd-p195087e387)" style="fill: var(--plum-700)"/>
+" clip-path="url(#mdc84bd-p195087e387)" style="fill: var(--chart-3)"/>
    </g>
    <g>
     <path d="M 508.21 189.03 
@@ -1560,7 +1560,7 @@ L 526.00 189.03
 L 526.00 189.03 
 L 508.21 189.03 
 z
-" clip-path="url(#mdc84bd-p195087e387)" style="fill: var(--plum-700)"/>
+" clip-path="url(#mdc84bd-p195087e387)" style="fill: var(--chart-3)"/>
    </g>
    <g>
     <path d="M 535.83 189.03 
@@ -1568,7 +1568,7 @@ L 553.61 189.03
 L 553.61 189.03 
 L 535.83 189.03 
 z
-" clip-path="url(#mdc84bd-p195087e387)" style="fill: var(--plum-700)"/>
+" clip-path="url(#mdc84bd-p195087e387)" style="fill: var(--chart-3)"/>
    </g>
    <g>
     <path d="M 563.44 189.03 
@@ -1576,7 +1576,7 @@ L 581.22 189.03
 L 581.22 189.03 
 L 563.44 189.03 
 z
-" clip-path="url(#mdc84bd-p195087e387)" style="fill: var(--plum-700)"/>
+" clip-path="url(#mdc84bd-p195087e387)" style="fill: var(--chart-3)"/>
    </g>
    <g>
     <path d="M 591.05 189.03 
@@ -1584,7 +1584,7 @@ L 608.84 189.03
 L 608.84 189.03 
 L 591.05 189.03 
 z
-" clip-path="url(#mdc84bd-p195087e387)" style="fill: var(--plum-700)"/>
+" clip-path="url(#mdc84bd-p195087e387)" style="fill: var(--chart-3)"/>
    </g>
    <g>
     <text style="font-weight: 600; font-size: 15px;  text-anchor: start; fill: var(--text)" x="445.20" y="20.03" transform="rotate(-0 445.20 20.03)">Banners</text>
@@ -2256,7 +2256,7 @@ z
    </g>
    <g>
     <defs>
-     <path id="m453de3-m9c4eb1b1f3" d="M 77.37 -113.62 
+     <path id="m453de3-m3bb1359fff" d="M 77.37 -113.62 
 L 77.37 -113.62 
 L 79.87 -118.13 
 L 82.36 -121.13 
@@ -2662,12 +2662,12 @@ z
 " style="stroke: var(--bg); stroke-width: 0.6"/>
     </defs>
     <g clip-path="url(#m453de3-p3dd8388b39)">
-     <use xlink:href="#m453de3-m9c4eb1b1f3" x="0" y="391.67" style="fill: var(--plum-700); stroke: var(--bg); stroke-width: 0.6"/>
+     <use xlink:href="#m453de3-m3bb1359fff" x="0" y="391.67" style="fill: var(--chart-3); stroke: var(--bg); stroke-width: 0.6"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m453de3-mc3b0adf48e" d="M 77.37 -113.62 
+     <path id="m453de3-mbba2b1d6d4" d="M 77.37 -113.62 
 L 77.37 -113.62 
 L 79.87 -160.11 
 L 82.36 -164.53 
@@ -3073,12 +3073,12 @@ z
 " style="stroke: var(--bg); stroke-width: 0.6"/>
     </defs>
     <g clip-path="url(#m453de3-p3dd8388b39)">
-     <use xlink:href="#m453de3-mc3b0adf48e" x="0" y="391.67" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 0.6"/>
+     <use xlink:href="#m453de3-mbba2b1d6d4" x="0" y="391.67" style="fill: var(--chart-2); stroke: var(--bg); stroke-width: 0.6"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m453de3-m5464fe7c26" d="M 77.37 -192.46 
+     <path id="m453de3-m870b97530b" d="M 77.37 -192.46 
 L 77.37 -113.62 
 L 79.87 -204.50 
 L 82.36 -204.41 
@@ -3484,7 +3484,7 @@ z
 " style="stroke: var(--bg); stroke-width: 0.6"/>
     </defs>
     <g clip-path="url(#m453de3-p3dd8388b39)">
-     <use xlink:href="#m453de3-m5464fe7c26" x="0" y="391.67" style="fill: var(--primary); stroke: var(--bg); stroke-width: 0.6"/>
+     <use xlink:href="#m453de3-m870b97530b" x="0" y="391.67" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 0.6"/>
     </g>
    </g>
    <g>
@@ -3508,7 +3508,7 @@ L 189.63 43.11
 L 189.63 34.01 
 L 168.83 34.01 
 z
-" style="fill: var(--plum-700)"/>
+" style="fill: var(--chart-3)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="197.43" y="43.11" transform="rotate(-0 197.43 43.11)">Banners</text>
@@ -3519,7 +3519,7 @@ L 295.11 43.11
 L 295.11 34.01 
 L 274.31 34.01 
 z
-" style="fill: var(--lake-700)"/>
+" style="fill: var(--chart-2)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="302.91" y="43.11" transform="rotate(-0 302.91 43.11)">Radio</text>
@@ -3530,7 +3530,7 @@ L 383.64 43.11
 L 383.64 34.01 
 L 362.84 34.01 
 z
-" style="fill: var(--primary)"/>
+" style="fill: var(--chart-1)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="391.44" y="43.11" transform="rotate(-0 391.44 43.11)">TV</text>
@@ -4159,7 +4159,7 @@ z
    </g>
    <g>
     <defs>
-     <path id="m282b76-me716b59508" d="M 77.37 -123.83 
+     <path id="m282b76-m72f9a36eca" d="M 77.37 -123.83 
 L 77.37 -123.83 
 L 79.87 -152.47 
 L 82.36 -148.61 
@@ -4565,12 +4565,12 @@ z
 " style="stroke: var(--bg); stroke-width: 0.6"/>
     </defs>
     <g clip-path="url(#m282b76-p3dd8388b39)">
-     <use xlink:href="#m282b76-me716b59508" x="0" y="391.67" style="fill: var(--plum-700); stroke: var(--bg); stroke-width: 0.6"/>
+     <use xlink:href="#m282b76-m72f9a36eca" x="0" y="391.67" style="fill: var(--chart-3); stroke: var(--bg); stroke-width: 0.6"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m282b76-m31de810aae" d="M 77.37 -123.83 
+     <path id="m282b76-ma9f3d3e08d" d="M 77.37 -123.83 
 L 77.37 -123.83 
 L 79.87 -202.10 
 L 82.36 -192.95 
@@ -4976,12 +4976,12 @@ z
 " style="stroke: var(--bg); stroke-width: 0.6"/>
     </defs>
     <g clip-path="url(#m282b76-p3dd8388b39)">
-     <use xlink:href="#m282b76-m31de810aae" x="0" y="391.67" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 0.6"/>
+     <use xlink:href="#m282b76-ma9f3d3e08d" x="0" y="391.67" style="fill: var(--chart-2); stroke: var(--bg); stroke-width: 0.6"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m282b76-m2ab5837f7a" d="M 77.37 -192.46 
+     <path id="m282b76-m7af2c20a74" d="M 77.37 -192.46 
 L 77.37 -123.83 
 L 79.87 -250.15 
 L 82.36 -229.80 
@@ -5387,7 +5387,7 @@ z
 " style="stroke: var(--bg); stroke-width: 0.6"/>
     </defs>
     <g clip-path="url(#m282b76-p3dd8388b39)">
-     <use xlink:href="#m282b76-m2ab5837f7a" x="0" y="391.67" style="fill: var(--primary); stroke: var(--bg); stroke-width: 0.6"/>
+     <use xlink:href="#m282b76-m7af2c20a74" x="0" y="391.67" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 0.6"/>
     </g>
    </g>
    <g>
@@ -5411,7 +5411,7 @@ L 189.63 43.11
 L 189.63 34.01 
 L 168.83 34.01 
 z
-" style="fill: var(--plum-700)"/>
+" style="fill: var(--chart-3)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="197.43" y="43.11" transform="rotate(-0 197.43 43.11)">Banners</text>
@@ -5422,7 +5422,7 @@ L 295.11 43.11
 L 295.11 34.01 
 L 274.31 34.01 
 z
-" style="fill: var(--lake-700)"/>
+" style="fill: var(--chart-2)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="302.91" y="43.11" transform="rotate(-0 302.91 43.11)">Radio</text>
@@ -5433,7 +5433,7 @@ L 383.64 43.11
 L 383.64 34.01 
 L 362.84 34.01 
 z
-" style="fill: var(--primary)"/>
+" style="fill: var(--chart-1)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="391.44" y="43.11" transform="rotate(-0 391.44 43.11)">TV</text>

@@ -430,9 +430,9 @@ Eyebrows are allowed in decks, unlike the site, where `.eyebrow` is never a kick
 
 ## 7. Charts
 
-Chart tokens (`--chart-*`, `--seq-*`, `--div-*`) come from the Evergreen & Marigold design system's `tokens.css`; they aren't in `shared.css` yet because no site page has a chart. Slides define what they need locally.
+The Writing plots (`tools/plots`, matplotlib → inline SVG) and the line colours in the Writing diagrams use `--chart-1` … `--chart-5` from `shared.css` (mirrored in `assets/deck.css`): Evergreen-900, Lake-500, Plum-800, Terracotta-500, Sage-600. Dark and light steps alternate so that neighbouring series differ in lightness as well as hue and stay apart at a distance and in greyscale; the Lake and Terracotta steps are 2.6:1 and 3.2:1 on Linen, so series lines are thick: **3.5px in plots, 4px in diagrams** (axes, grid and dividers keep their weight). Sequential and diverging ramps (`--seq-*`, `--div-*`) still come from the design system's `tokens.css` and are defined locally where used. Marigold stays the one highlight, never a series. Series colours are never used for text.
 
-- Categorical series use `--chart-1` … `--chart-8` **in order**. On light grounds put charts on `--surface` (white), where all eight reach at least 3:1. They stay distinguishable under deuteranopia, protanopia and tritanopia.
+- Categorical series use `--chart-1` … `--chart-5` **in order** (the site defines five; the design system's `--chart-1` … `--chart-8` go further). On white the light steps reach about 3:1, on Linen a little less, hence the thick lines.
 - **More than six series?** Don't add colours. Show the top four or five and group the rest as `--chart-other`, or highlight one series and grey out the rest, or use small multiples. Label lines directly instead of using a legend.
 - **Forecasts:** history in `--text`, forecast in `--primary` (dashed), interval in `--primary-soft`, "today" marker in `--accent`.
 - **Magnitudes:** the Evergreen sequential ramp (`--seq-1` … `--seq-7`). **Signed values and forecast error:** the diverging ramp (`--div-1` … `--div-7`), Terracotta → neutral → Lake.
