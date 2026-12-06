@@ -367,6 +367,19 @@ Every talk is a compact, newest-first entry row; talks without a date or venue y
 ### Writing
 Featured articles as cards with a stretched title link; the rest as `.article-row`s: view count in Bricolage `--accent-text` with tabular figures, title underlined in Marigold on hover.
 
+### Blog posts (`/writing/<article>/`)
+Article pages follow the site rules with these specifics (`writing/writing.css`, `writing/diagrams.css`):
+- **Column:** `.prose` is 40rem wide (about 70 characters), Figtree 18px, line-height 1.7. Code windows, callouts, diagrams, formulas and images all use the full column width. Only wide data tables (`.table--wide`) may break out of it, up to 70rem.
+- **Phones (≤480px):** body drops to 17px / 1.65 so the 335px column holds about 35–40 characters. Inline `code` is 0.9em on a `--surface-sunken` chip (`--surface` inside a callout). The code Copy button is 44px tall.
+- **Wide diagrams on phones:** a diagram never scales below 60% of its drawn size (`copy.js` sets `min-width`); narrower than that it scrolls sideways inside `.diagram`, which becomes a keyboard-focusable group while it scrolls.
+- **Images:** every content image has real alt text describing what it shows; empty alt is only for purely decorative images.
+- **Vertical rhythm:** paragraphs and lists are `--space-6` (24px) apart. Every block element (code window, callout, figure, table, formula, diagram) has `--space-8` (32px) above and below. Directly under an h2/h3 the gap tightens to `--space-3`. h2 has `--space-12` above.
+- **Shape:** blocks that have a box (code window, callout, images) use `--radius-lg` (12px). Diagrams and formulas have no box.
+- **Callout (`blockquote`):** `--primary-soft` fill, `--primary-text`, Bricolage 20px, `--space-5`/`--space-6` padding, no border. Emphasis inside is **bold**, never italic (`em` is set to normal), since size, face and tint already set it apart.
+- **Code window (`.code`), an exception to "nothing looks like a terminal":** blog code blocks may look like code windows: a sunken well with a bar holding three dots (Terracotta, Marigold, Sage), the language and a Copy button. The dots are decorative and the only Marigold allowed in a code block. Syntax colours are the `code-*` tokens listed under Slides; comments are italic.
+- **Formulas (KaTeX):** always in the text colour (Forest ink, `--primary-text` inside a callout). Never Marigold: KaTeX's `.accent` class (hats, bars) must not pick up the global `.accent` colour, so `.prose .katex .accent` inherits.
+- **Diagrams:** inline SVG from the shared kit; colours only through the `--dg-*` aliases and semantic tokens (no hex), labels in Figtree 13–17px. Marigold is a fill for the one thing to look at, never label text.
+
 ### Pull quote
 Bricolage `.h1` quote in `--primary-text` with an 88px opening quote mark in `--accent-strong`.
 

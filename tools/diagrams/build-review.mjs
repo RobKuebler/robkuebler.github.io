@@ -4,7 +4,7 @@ import { render, esc } from '../lib/diagrams-render.mjs';
 import { readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { renderInner, figureClass } from '../lib/tables-render.mjs';
-const katex = createRequire(import.meta.url)('../../assets/vendor/katex-0.16.11/katex.min.js');
+const katex = createRequire(import.meta.url)('../../assets/vendor/katex-0.19.1/katex.min.js');
 // default view: only the new batches (n*.mjs, new/*.json); "?all" shows the earlier approved figures too (server passes --all)
 const ALL = process.argv.includes('--all');
 const batchFiles = readdirSync(new URL('./specs/', import.meta.url)).filter((f) => (ALL ? /^(b\d|pilot|n\d)/ : /^n\d+\.mjs$/).test(f) && f.endsWith('.mjs')).sort();
@@ -54,7 +54,7 @@ const rows = sect('plots', 'Plots and diagrams', specRows) + sect('tables', 'Tab
 const nav = '<nav class="bar"><a href="#plots">Plots and diagrams (' + specRows.length + ')</a><a href="#tables">Tables (' + tableRows.length + ')</a><a href="#formulas">Formulas (' + formulaRows.length + ')</a><a href="#skipped">Left as images (' + skipRows.length + ')</a></nav>';
 
 const html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Diagram review</title>' +
-  '<link rel="stylesheet" href="/assets/fonts/fonts.css"><link rel="stylesheet" href="/shared.css"><link rel="stylesheet" href="/writing/writing.css"><link rel="stylesheet" href="/writing/diagrams.css"><link rel="stylesheet" href="/assets/vendor/katex-0.16.11/katex.min.css">' +
+  '<link rel="stylesheet" href="/assets/fonts/fonts.css"><link rel="stylesheet" href="/shared.css"><link rel="stylesheet" href="/writing/writing.css"><link rel="stylesheet" href="/writing/diagrams.css"><link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css">' +
   '<style>' +
   'body{background:var(--bg);color:var(--text);font-family:var(--font-text);margin:0}' +
   '.wrap{max-width:1600px;margin:0 auto;padding:var(--space-8) var(--gutter)}' +

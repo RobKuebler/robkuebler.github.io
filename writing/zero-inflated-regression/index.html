@@ -46,12 +46,12 @@
       <div class="prose">
 <h2>Zero-Inflated Data</h2>
 <p>When working on regression problems, you often have target values that are continuously and evenly distributed in some range. Let me illustrate what I mean by this. Consider the following dataset 2-dimensional dataset:</p>
-<figure><img src="img/1-WUKaMzQXAiuzGa_a6cXV8Q.webp" alt="Image by the author." width="1080" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-WUKaMzQXAiuzGa_a6cXV8Q.webp" alt="The same scatter with a red linear regression line that fits the data well along the upward trend." width="1080" height="541" loading="lazy"></figure>
 <p>In this case, the target values are all scattered in the range from about -300 to 400. Applying linear regression, we end up with the following model:</p>
-<figure><img src="img/1-hvoIWdseDknrJaDp625XLg.webp" alt="Image by the author." width="1080" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-hvoIWdseDknrJaDp625XLg.webp" alt="Data list with many zeros and a few small positive numbers, an example of a zero-inflated dataset." width="1080" height="541" loading="lazy"></figure>
 <p>Nothing new, nothing fancy.</p>
 <p>However, some datasets have an <strong>unusually high amount of zero</strong> targets in them. This is what we call a <strong>zero-inflated dataset</strong>.</p>
-<figure><img src="img/1-9x_NIh92rLzR7tb5M-33HA.webp" alt="Image by the author." width="1812" height="164" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-9x_NIh92rLzR7tb5M-33HA.webp" alt="Scatter of salary versus age: salaries rise from age 18 to 70 and are zero for children and retirees." width="1812" height="164" loading="lazy"></figure>
 <p>Examples of such behavior are datasets with the target being the count of rare events. This includes the amount of</p>
 <ul><li>defects in manufacturing,</li><li>tornados or other natural disasters on a given date and place, or</li><li>crimes in some neighborhoods.</li></ul>
 <p>The typical pattern is that usually, nothing bad happens, i.e., the target is zero. But occasionally, for example, when a manufacturing machine malfunctions for some hours, the count skyrockets. In this case, the model has to predict something different from zero.</p>
@@ -59,14 +59,14 @@
 <p>Many models can get distracted by such behavior, including linear regression, support vector machines, and neural networks. <strong>The chance that one of these models outputs a zero is relatively tiny.</strong></p>
 <p>For example, take a simple linear regression with one feature, as depicted above. The algorithm’s output is a line that takes a zero value<strong> exactly once</strong>. The problem persists in higher dimensions, too. Or recall that neural networks can be expressed as a complex, nested formula — if you plug in random numbers, the chance is high that you won’t receive a zero as output.</p>
 <p>But instead of talking about hypothetical scenarios, let us visualize the problem with a toy dataset.</p>
-<figure><img src="img/1-bP1vKWv4agd_tFojsGSZcA.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-bP1vKWv4agd_tFojsGSZcA.webp" alt="Salary scatter with a nearly flat red linear regression line near 38,000, a poor fit that ignores the zero values." width="1094" height="541" loading="lazy"></figure>
 <p>This dataset consists of two columns:</p>
 <ul><li>the feature <em>Age</em> of a person and</li><li>the target <em>Salary</em> of this person.</li></ul>
 <p>In this made-up dataset, we can see that children and teens do not earn a salary. Starting at some age, money-making begins. People gain more experience and hence the salary increases with age. Ultimately, people retire and don’t earn a salary anymore—<em>the story of life.</em></p>
 <p>It is immediately clear that a simple linear regression will not work well here. Let’s do it anyway. 😎</p>
-<figure><img src="img/1-y6HH1rrIs-MnfyluaeEQkw.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-y6HH1rrIs-MnfyluaeEQkw.webp" alt="Salary scatter with a red linear regression line fit only to ages 20 to 70, following the rising salaries well." width="1094" height="541" loading="lazy"></figure>
 <p>Not a great fit. A line cannot capture all the variation in the data, but notice that if we fit a line to the data between the ages of approximately 20 and 70, the fit in this interval would be great.</p>
-<figure><img src="img/1-TDGLsDIEQQKIpwXhlvdMvw.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-TDGLsDIEQQKIpwXhlvdMvw.webp" alt="Flow diagram of prediction: a classifier decides if the output is zero (yes outputs 0), otherwise a regressor R produces R(x)." width="1094" height="541" loading="lazy"></figure>
 <p>But this solves only part of the problem. We want a general-purpose model that can also make predictions for young and old people. Besides tree-based methods, let us look at a simple yet effective approach to solving this problem.</p>
 <h2>The Zero-Inflated Regressor</h2>
 <p>We will now define an estimator that solves the problems related to zero-inflated datasets. Afterward, we use an already implemented version of it on our salary dataset.</p>
@@ -74,11 +74,11 @@
 <p>The idea is quite simple. Consider the following two-step approach:</p>
 <ol><li>Train a <strong>classifier</strong> <strong>C</strong> that tells us whether the regression output is zero.</li><li>Train a <strong>regressor</strong> <strong>R</strong> on the part of the data with a non-zero target.</li></ol>
 <p>If a data point goes into the model, the classifier first checks if the output should be zero. If yes, output zero. Otherwise, output the result of the regressor for this data point.</p>
-<figure><img src="img/1-yOB-iIj9INHDoNIIBFpYVA.webp" alt="Image by the author." width="875" height="451" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-yOB-iIj9INHDoNIIBFpYVA.webp" alt="Zero-inflated regressor fit on salary data: red line is zero before about 18 and after 70 and rises linearly in between." width="875" height="451" loading="lazy"></figure>
 <p>This is what we call a <strong>meta-model</strong>, i.e., a model that consists of other models. The great thing is that you can plug in <em>any</em> classifier and regressor you like.</p>
 <h3>Using the Model</h3>
 <p>Let’s get back to our salary dataset.</p>
-<figure><img src="img/1-bP1vKWv4agd_tFojsGSZcA.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-bP1vKWv4agd_tFojsGSZcA.webp" alt="Salary scatter with a nearly flat red linear regression line near 38,000, a poor fit that ignores the zero values." width="1094" height="541" loading="lazy"></figure>
 <p>We see that the classifier has to capture the zero targets on both ends of the age axis. A simple logistic regression cannot do this (<em>think about why!</em>), but an SVM classifier with an RBF kernel might be sufficient.</p>
 <p>The problem is that we have to implement this meta-regressor now. While I believe you could do this on your own, I want to point you to an <a href="https://github.com/koaning/scikit-lego/blob/main/sklego/meta/zero_inflated_regressor.py" rel="noopener"><strong><em>awesome</em></strong>, already available implementation</a> of this approach.</p>
 <blockquote>Note: I am the creator of this implementation and hence biased towards it.</blockquote>
@@ -106,7 +106,7 @@ zir = ZeroInflatedRegressor(
 <span class="hljs-comment"># Easy fit!</span>
 zir.fit(dataset[[<span class="hljs-string">&#x27;Age&#x27;</span>]], dataset.Salary)</code></pre></div>
 <p>We can now plot the result:</p>
-<figure><img src="img/1-LBNtJonkbpVTFTR_ms_pDQ.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-LBNtJonkbpVTFTR_ms_pDQ.webp" alt="Tuned zero-inflated regressor fit on salary data: zero outside ages 18 to 70, with a tighter linear fit between them." width="1094" height="541" loading="lazy"></figure>
 <p>This is precisely the behavior we want to see!</p>
 <p>The only thing is that we have to deduct some points because the SVM misses a zero output at age 70. This, in turn, creates an outlier for the linear regression, which then tilts the line down a bit too much. Luckily, we can also use the <code>ZeroInflatedReressor</code> inside some hyperparameter optimization.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> GridSearchCV
@@ -120,17 +120,21 @@ grid = GridSearchCV(
 
 grid.fit(dataset[[<span class="hljs-string">&#x27;Age&#x27;</span>]], dataset.Salary)</code></pre></div>
 <p>You can get the best SVM parameter C via <code>grid.best_params_</code> , which is 4 in our case. The result:</p>
-<figure><img src="img/1-fcoZExjSXbM8YleAPf7BUg.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-fcoZExjSXbM8YleAPf7BUg.webp" alt="Decision tree (max_depth=4) fit on salary data: a red staircase rising from 32,000 to 104,000 between ages 18 and 70, and zero elsewhere." width="1094" height="541" loading="lazy"></figure>
 <h2>Conclusion</h2>
 <p>We have looked at regression datasets that have many zeroes as targets — zero-inflated data. This can unsettle many regressors, such as support vector machines as well as neural networks.</p>
 <p>To circumvent this problem, we introduced the zero-inflated regressor, a meta-model consisting of a base classifier and a base regressor. The classifier checks whether the base regressor has to work or if the prediction should be zero anyway. Otherwise, the base regressor takes over and outputs a number. Of course, this number can also be zero, but usually, it is not.</p>
 <blockquote>In some sense, the classifier makes the life of the regressor easier by keeping the regressor’s head free from clutter.</blockquote>
 <p>Finally, you might ask: <em>“You mentioned tree-based models. What about them? They should be able to deal with zero-inflated datasets as well.”</em> And yes, they can! Let us train a decision tree with a depth of 4 on the same dataset.</p>
-<figure><img src="img/1-QuSyLugTa1JRoCdMcLp2kg.webp" alt="Image by the author." width="1094" height="541" loading="lazy"><figcaption>Image by the author.</figcaption></figure>
+<figure><img src="img/1-QuSyLugTa1JRoCdMcLp2kg.webp" alt="Salary against age: a depth-4 decision tree fit as a red staircase through the scatter, zero below 18 and above 70." width="1094" height="541" loading="lazy"></figure>
 <p>This also looks fine but has the usual step shape we always see with trees. This is not surprising, though, as decision trees are basically only piecewise constant functions. So are random forests and gradient boosting algorithms because they are sums of trees.</p>
 <p>The fit is good, but not as good as ours — a simple linear regression equipped with a support vector machine works better in our case. As usual, try out different models for your dataset at hand. Now you have another tool at your disposal that you can try out.</p>
 <p>Have fun!</p>
       </div>
+      <nav class="article-end" aria-label="More writing">
+        <a class="btn btn--outline" href="/writing/">All writing</a>
+        <div class="article-end-pair"><a class="article-end-link" href="/writing/the-explainable-boosting-machine/"><span class="small subtle">Older</span><span class="h3">The Explainable Boosting Machine</span></a><a class="article-end-link" href="/writing/bayesian-a-b-testing-in-pymc3/"><span class="small subtle">Newer</span><span class="h3">Bayesian A/B Testing in PyMC3</span></a></div>
+      </nav>
     </div>
   </article>
 </main>
