@@ -309,18 +309,14 @@ def article_page(r, content):
 
 def build_index():
     meta = sorted(json.loads(META.read_text()).values(), key=lambda r: r["date"], reverse=True)
-    def views(v):
-        return f"{v/1000:.0f}k" if v >= 10000 else f"{v/1000:.1f}k".replace(".0k", "k")
-    def card(r, show_views=True):
-        v = f'<span class="stat-line"><span class="h3">{views(r["views"])}</span> <span class="small subtle">views</span></span>' if r.get("views") and show_views else f'<span class="small subtle">{fmt_date(r["date"])}</span>'
-        return (f'<article class="card feature-article">{v}<h3 class="h2"><a class="stretched" href="/writing/{r["slug"]}/">{esc(r["title"])}</a></h3>'
-                f'<p class="small muted">{esc(r["description"])}</p></article>')
+    def pick(r):
+        return (f'<li><a href="/writing/{r["slug"]}/"><span class="h3">{esc(r["title"])}</span>'
+                f'<span class="small muted">{esc(r["description"])}</span></a></li>')
     rec = sorted([r for r in meta if r["recommended"]], key=lambda r: -r.get("views", 0))
-    latest = meta[:3]
     by_year = {}
     for r in meta: by_year.setdefault(r["date"][:4], []).append(r)
     rows = "".join(
-        f'<h3 class="year">{y}</h3><ul class="article-list">' +
+        f'<h2 class="year">{y}</h2><ul class="article-list">' +
         "".join(f'<li><a href="/writing/{r["slug"]}/"><span class="h3">{esc(r["title"])}</span><span class="small subtle">{fmt_date(r["date"])} · {r["minutes"]} min</span></a></li>' for r in rs) + "</ul>"
         for y, rs in by_year.items())
     return (HEAD.format(title="Writing – Robert Kübler", desc="Articles on probability, Bayesian methods, causal inference, recommender systems and algorithms.", extra="", crumb_href="/", crumb="Home")
@@ -334,13 +330,7 @@ def build_index():
   <section class="section reveal">
     <div class="container">
       <p class="eyebrow">Recommended</p>
-      <div class="card-grid">{"".join(card(r) for r in rec)}</div>
-    </div>
-  </section>
-  <section class="section section--surface reveal">
-    <div class="container">
-      <p class="eyebrow">Latest</p>
-      <div class="card-grid">{"".join(card(r, False) for r in latest)}</div>
+      <ul class="pick-list">{"".join(pick(r) for r in rec)}</ul>
     </div>
   </section>
   <section class="section reveal">
