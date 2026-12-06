@@ -68,11 +68,11 @@
 <h3>Decision variables</h3>
 <p>To formulate a linear program, we have to think about the variables we can influence first, the so-called <strong>decision variables</strong>. In our case, we can decide for each room if we want to place a camera or not.</p>
 <figure class="formula" data-src="img/1-wnv1JIOWb9mBRlwHEfgm6w.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>0</mn><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>do not put camera in room </mtext><mi>i</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>put camera in room </mtext><mi>i</mi></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">x_i = \begin{cases}0, &amp; \text{do not put camera in room } i\\ 1, &amp; \text{put camera in room } i\end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0</span><span class="mpunct">,</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">1</span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">do not put camera in room </span></span><span class="mord mathnormal">i</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">put camera in room </span></span><span class="mord mathnormal">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><figcaption>Our decision variables.</figcaption></figure>
-<p>Note that <em>x</em> is binary, which makes this also an <em>NP</em>-complete problem, i.e., we <strong>don't expect a polynomial-time solution</strong> here. In this case, we are not dealing with a linear program, but a {0, 1}-Program. More generally, people also call this a (<strong>Mixed) Integer Linear Program</strong> ((M)ILP).</p>
+<p>Note that <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf--> is binary, which makes this also an <em>NP</em>-complete problem, i.e., we <strong>don't expect a polynomial-time solution</strong> here. In this case, we are not dealing with a linear program, but a {0, 1}-Program. More generally, people also call this a (<strong>Mixed) Integer Linear Program</strong> (<span class="tf" data-t="(M)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(M)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mclose">)</span></span></span></span></span><!--/tf-->ILP).</p>
 <h3>Objective</h3>
 <p>For a linear program, we need a linear expression that we want to maximize or minimize. In our case, we want to <strong>minimize </strong>the number of cameras. Conveniently, the objective is just</p>
 <figure class="formula" data-src="img/1-hw1GfNamlnuXuGzvf_zEFA.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>number of cameras</mtext><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\text{number of cameras} = \sum_{i=1}^{n} x_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">number of cameras</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.9291em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><figcaption>Our objective.</figcaption></figure>
-<p>We could let the optimizer run now, but the result would be a vector <em>x</em> full of zeros, since this is what minimizes the objective. We still need some constraints that encapsulate the rules we have to follow.</p>
+<p>We could let the optimizer run now, but the result would be a vector <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf--> full of zeros, since this is what minimizes the objective. We still need some constraints that encapsulate the rules we have to follow.</p>
 <h3>Constraints</h3>
 <p>The rules are that each edge needs to have at least one node that is set to one. So, for each edge <span class="tf" data-t="&lt;em>e&lt;/em> = (&lt;em>u&lt;/em>, &lt;em>v&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">e = (u, v)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">)</span></span></span></span></span><!--/tf--> in the graph, we need either <span class="tf" data-t="&lt;em>x&lt;/em>ᵤ = 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>u</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_{u} = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">u</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--> or <span class="tf" data-t="&lt;em>x&lt;/em>ᵥ = 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>v</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_{v} = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf-->. It is also fine to have both set to one.</p>
 <p>But how can we encode this “or”<strong> </strong>condition? For linear programs, we typically want to have linear equalities or inequalities. In our case, the easiest way is to add</p>
@@ -110,27 +110,27 @@ z
    <g>
     <path d="M 49.97 124.14 
 L 170.52 30.99 
-" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 49.97 124.14 
 L 170.52 217.28 
-" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 170.52 30.99 
 L 291.08 124.14 
-" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 170.52 217.28 
 L 291.08 124.14 
-" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 291.08 124.14 
 L 463.30 124.14 
-" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -197,7 +197,7 @@ z
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> cvxpy <span class="hljs-keyword">as</span> cp
 
 x = cp.Variable(<span class="hljs-built_in">len</span>(graph.nodes()), boolean=<span class="hljs-literal">True</span>)</code></pre></div>
-<p>Two things to note: We create <em>n</em> variables at once as an array by passing a number to the <code>cp.Variable(...)</code> . Furthermore, the <code>boolean</code> keyword restricts our solution to {0, 1} values. Let us now add the objective and constraints!</p>
+<p>Two things to note: We create <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> variables at once as an array by passing a number to the <code>cp.Variable(...)</code> . Furthermore, the <code>boolean</code> keyword restricts our solution to {0, 1} values. Let us now add the objective and constraints!</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>objective = cp.Minimize(x.<span class="hljs-built_in">sum</span>())
 
 constraints = [
@@ -226,117 +226,117 @@ z
    <g>
     <path d="M 463.30 262.32 
 L 391.49 253.82 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 214.40 179.06 
 L 138.73 175.10 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 214.40 179.06 
 L 267.70 154.62 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 196.59 151.31 
 L 123.74 143.08 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 196.59 151.31 
 L 267.70 154.62 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 447.07 325.08 
 L 401.40 299.19 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 73.83 97.28 
 L 166.02 85.03 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 73.83 97.28 
 L 49.97 125.13 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 391.49 253.82 
 L 401.40 299.19 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 391.49 253.82 
 L 337.58 205.04 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 174.10 114.58 
 L 166.02 85.03 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 174.10 114.58 
 L 123.74 143.08 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 174.10 114.58 
 L 267.70 154.62 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 174.10 114.58 
 L 109.80 72.64 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 61.72 42.91 
 L 109.80 72.64 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 138.73 175.10 
 L 123.74 143.08 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 166.02 85.03 
 L 252.05 68.37 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 252.05 68.37 
 L 324.08 82.82 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 324.08 82.82 
 L 324.44 118.10 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 374.56 328.56 
 L 401.40 299.19 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 123.74 143.08 
 L 49.97 125.13 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 267.70 154.62 
 L 337.58 205.04 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 267.70 154.62 
 L 324.44 118.10 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -538,117 +538,117 @@ z
    <g>
     <path d="M 463.30 262.32 
 L 391.49 253.82 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 214.40 179.06 
 L 138.73 175.10 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 214.40 179.06 
 L 267.70 154.62 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 196.59 151.31 
 L 123.74 143.08 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 196.59 151.31 
 L 267.70 154.62 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 447.07 325.08 
 L 401.40 299.19 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 73.83 97.28 
 L 166.02 85.03 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 73.83 97.28 
 L 49.97 125.13 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 391.49 253.82 
 L 401.40 299.19 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 391.49 253.82 
 L 337.58 205.04 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 174.10 114.58 
 L 166.02 85.03 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 174.10 114.58 
 L 123.74 143.08 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 174.10 114.58 
 L 267.70 154.62 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 174.10 114.58 
 L 109.80 72.64 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 61.72 42.91 
 L 109.80 72.64 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 138.73 175.10 
 L 123.74 143.08 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 166.02 85.03 
 L 252.05 68.37 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 252.05 68.37 
 L 324.08 82.82 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 324.08 82.82 
 L 324.44 118.10 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 374.56 328.56 
 L 401.40 299.19 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 123.74 143.08 
 L 49.97 125.13 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 267.70 154.62 
 L 337.58 205.04 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 267.70 154.62 
 L 324.44 118.10 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -690,7 +690,7 @@ z
    </g>
    <g>
     <defs>
-     <path id="md72986-mce04797b21" d="M 0 15 
+     <path id="md72986-m752ddd4737" d="M 0 15 
 C 3.97 15 7.79 13.41 10.60 10.60 
 C 13.41 7.79 15 3.97 15 0 
 C 15 -3.97 13.41 -7.79 10.60 -10.60 
@@ -700,10 +700,10 @@ C -13.41 -7.79 -15 -3.97 -15 0
 C -15 3.97 -13.41 7.79 -10.60 10.60 
 C -7.79 13.41 -3.97 15 0 15 
 z
-" style="stroke: var(--primary); stroke-width: 1.75"/>
+" style="stroke: var(--chart-1); stroke-width: 1.75"/>
     </defs>
     <g clip-path="url(#md72986-pb6d9c71958)">
-     <use xlink:href="#md72986-mce04797b21" x="391.49" y="253.82" style="fill: var(--primary); stroke: var(--primary); stroke-width: 1.75"/>
+     <use xlink:href="#md72986-m752ddd4737" x="391.49" y="253.82" style="fill: var(--chart-1); stroke: var(--chart-1); stroke-width: 1.75"/>
     </g>
    </g>
    <g>
@@ -718,12 +718,12 @@ z
    </g>
    <g>
     <g clip-path="url(#md72986-pb6d9c71958)">
-     <use xlink:href="#md72986-mce04797b21" x="138.73" y="175.10" style="fill: var(--primary); stroke: var(--primary); stroke-width: 1.75"/>
+     <use xlink:href="#md72986-m752ddd4737" x="138.73" y="175.10" style="fill: var(--chart-1); stroke: var(--chart-1); stroke-width: 1.75"/>
     </g>
    </g>
    <g>
     <g clip-path="url(#md72986-pb6d9c71958)">
-     <use xlink:href="#md72986-mce04797b21" x="166.02" y="85.03" style="fill: var(--primary); stroke: var(--primary); stroke-width: 1.75"/>
+     <use xlink:href="#md72986-m752ddd4737" x="166.02" y="85.03" style="fill: var(--chart-1); stroke: var(--chart-1); stroke-width: 1.75"/>
     </g>
    </g>
    <g>
@@ -733,7 +733,7 @@ z
    </g>
    <g>
     <g clip-path="url(#md72986-pb6d9c71958)">
-     <use xlink:href="#md72986-mce04797b21" x="324.08" y="82.82" style="fill: var(--primary); stroke: var(--primary); stroke-width: 1.75"/>
+     <use xlink:href="#md72986-m752ddd4737" x="324.08" y="82.82" style="fill: var(--chart-1); stroke: var(--chart-1); stroke-width: 1.75"/>
     </g>
    </g>
    <g>
@@ -743,22 +743,22 @@ z
    </g>
    <g>
     <g clip-path="url(#md72986-pb6d9c71958)">
-     <use xlink:href="#md72986-mce04797b21" x="123.74" y="143.08" style="fill: var(--primary); stroke: var(--primary); stroke-width: 1.75"/>
+     <use xlink:href="#md72986-m752ddd4737" x="123.74" y="143.08" style="fill: var(--chart-1); stroke: var(--chart-1); stroke-width: 1.75"/>
     </g>
    </g>
    <g>
     <g clip-path="url(#md72986-pb6d9c71958)">
-     <use xlink:href="#md72986-mce04797b21" x="267.70" y="154.62" style="fill: var(--primary); stroke: var(--primary); stroke-width: 1.75"/>
+     <use xlink:href="#md72986-m752ddd4737" x="267.70" y="154.62" style="fill: var(--chart-1); stroke: var(--chart-1); stroke-width: 1.75"/>
     </g>
    </g>
    <g>
     <g clip-path="url(#md72986-pb6d9c71958)">
-     <use xlink:href="#md72986-mce04797b21" x="49.97" y="125.13" style="fill: var(--primary); stroke: var(--primary); stroke-width: 1.75"/>
+     <use xlink:href="#md72986-m752ddd4737" x="49.97" y="125.13" style="fill: var(--chart-1); stroke: var(--chart-1); stroke-width: 1.75"/>
     </g>
    </g>
    <g>
     <g clip-path="url(#md72986-pb6d9c71958)">
-     <use xlink:href="#md72986-mce04797b21" x="401.40" y="299.19" style="fill: var(--primary); stroke: var(--primary); stroke-width: 1.75"/>
+     <use xlink:href="#md72986-m752ddd4737" x="401.40" y="299.19" style="fill: var(--chart-1); stroke: var(--chart-1); stroke-width: 1.75"/>
     </g>
    </g>
    <g>
@@ -768,7 +768,7 @@ z
    </g>
    <g>
     <g clip-path="url(#md72986-pb6d9c71958)">
-     <use xlink:href="#md72986-mce04797b21" x="109.80" y="72.64" style="fill: var(--primary); stroke: var(--primary); stroke-width: 1.75"/>
+     <use xlink:href="#md72986-m752ddd4737" x="109.80" y="72.64" style="fill: var(--chart-1); stroke: var(--chart-1); stroke-width: 1.75"/>
     </g>
    </g>
    <g>

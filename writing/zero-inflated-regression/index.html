@@ -603,7 +603,7 @@ L 556.77 41.02
    <g>
     <path d="M 83.32 257.87 
 L 534.23 38.78 
-" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 60.77 301.24 
@@ -1476,7 +1476,7 @@ L 535.64 206.48
 L 540.46 206.42 
 L 545.27 206.36 
 L 550.09 206.30 
-" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 63.72 301.24 
@@ -1706,7 +1706,7 @@ z
     </g></g>
    </g>
    <g>
-    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--primary)" x="362.28" y="243.13" transform="rotate(-0 362.28 243.13)">linear regression</text>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--chart-1)" x="362.28" y="243.13" transform="rotate(-0 362.28 243.13)">linear regression</text>
    </g>
   </g>
  </g>
@@ -1943,7 +1943,7 @@ L 391.18 75.70
 L 395.99 72.59 
 L 400.81 69.49 
 L 405.62 66.38 
-" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 63.72 301.24 
@@ -2173,7 +2173,7 @@ z
     </g></g>
    </g>
    <g>
-    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--primary)" x="294.87" y="226.53" transform="rotate(-0 294.87 226.53)">linear regression on ages 18 to 69</text>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--chart-1)" x="294.87" y="226.53" transform="rotate(-0 294.87 226.53)">linear regression on ages 18 to 69</text>
    </g>
   </g>
  </g>
@@ -2188,7 +2188,7 @@ z
 <p>We will now define an estimator that solves the problems related to zero-inflated datasets. Afterward, we use an already implemented version of it on our salary dataset.</p>
 <h3>Definition</h3>
 <p>The idea is quite simple. Consider the following two-step approach:</p>
-<ol><li>Train a <strong>classifier</strong> <strong>C</strong> that tells us whether the regression output is zero.</li><li>Train a <strong>regressor</strong> <strong>R</strong> on the part of the data with a non-zero target.</li></ol>
+<ol><li>Train a <strong>classifier</strong> <strong><span class="tf" data-t="C"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span><!--/tf--></strong> that tells us whether the regression output is zero.</li><li>Train a <strong>regressor</strong> <strong><span class="tf" data-t="R"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span><!--/tf--></strong> on the part of the data with a non-zero target.</li></ol>
 <p>If a data point goes into the model, the classifier first checks if the output should be zero. If yes, output zero. Otherwise, output the result of the regressor for this data point.</p>
 <figure class="diagram" data-src="img/1-yOB-iIj9INHDoNIIBFpYVA.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 320" width="640" role="img" aria-label="Prediction time. The input x goes into a classifier C that asks whether the output should be zero. If C(x) = 1 (yes), the output is 0. If C(x) = 0 (no), x goes on to a regressor R, and the output is R(x)."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><path class="dg-e" d="M69 110 L121 110" marker-end="url(#dg1a)"/><path class="dg-e" d="M358 110 L491 110" marker-end="url(#dg1a)"/><foreignObject class="dg-fo-box" x="275" y="66" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-el dg-halo" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> (no)</span></div></foreignObject><path class="dg-e" d="M240 148 L240 232" marker-end="url(#dg1a)"/><foreignObject class="dg-fo-box" x="180" y="172" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-el dg-halo" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> (yes)</span></div></foreignObject><path class="dg-e" d="M565 148 L565 228" marker-end="url(#dg1a)"/><g class="dg-n k-soft"><circle cx="42" cy="110" r="24"/><text class="dg-t dg-nl" x="42" y="110" text-anchor="middle" dominant-baseline="central"><tspan class="dg-v">x</tspan></text></g><g class="dg-n k-soft"><rect x="125" y="75" width="230" height="70"/><foreignObject class="dg-fo-box" x="90" y="74" width="300" height="72"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center">Classifier <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span><br>Should the output be zero?</span></div></foreignObject></g><g class="dg-n k-soft"><rect x="495" y="75" width="140" height="70"/><foreignObject class="dg-fo-box" x="415" y="92" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center">Regressor <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span></div></foreignObject></g><g class="dg-n k-soft"><circle cx="240" cy="262" r="26"/><text class="dg-t dg-nl" x="240" y="262" text-anchor="middle" dominant-baseline="central">0</text></g><g class="dg-n k-soft"><circle cx="565" cy="262" r="30"/><foreignObject class="dg-fo-box" x="415" y="244" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></span></div></foreignObject></g><text class="dg-t dg-cap" x="320" y="26" text-anchor="middle" dominant-baseline="central">Prediction time</text></svg><!--/dg--></figure>
 <p>This is what we call a <strong>meta-model</strong>, i.e., a model that consists of other models. The great thing is that you can plug in <em>any</em> classifier and regressor you like.</p>
@@ -2903,7 +2903,7 @@ L 535.64 288.78
 L 540.46 288.78 
 L 545.27 288.78 
 L 550.09 288.78 
-" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 63.72 301.24 
@@ -3155,8 +3155,8 @@ z
     <text style="font-weight: 700; font-size: 13px;  fill: var(--text)" transform="translate(417.66 263.88)">for age 70 (true: 0)</text>
    </g>
    <g>
-    <text style="font-weight: 700; font-size: 14px;  fill: var(--primary)" transform="translate(87.80 68.40)">zero-inflated regressor</text>
-    <text style="font-weight: 700; font-size: 14px;  fill: var(--primary)" transform="translate(87.80 85.21)">(SVM + linear regression)</text>
+    <text style="font-weight: 700; font-size: 14px;  fill: var(--chart-1)" transform="translate(87.80 68.40)">zero-inflated regressor</text>
+    <text style="font-weight: 700; font-size: 14px;  fill: var(--chart-1)" transform="translate(87.80 85.21)">(SVM + linear regression)</text>
    </g>
   </g>
  </g>
@@ -3178,7 +3178,7 @@ grid = GridSearchCV(
 )
 
 grid.fit(dataset[[<span class="hljs-string">&#x27;Age&#x27;</span>]], dataset.Salary)</code></pre></div>
-<p>You can get the best SVM parameter C via <code>grid.best_params_</code> , which is 4 in our case. The result:</p>
+<p>You can get the best SVM parameter <span class="tf" data-t="C"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span><!--/tf--> via <code>grid.best_params_</code> , which is 4 in our case. The result:</p>
 <figure class="diagram" data-src="img/1-fcoZExjSXbM8YleAPf7BUg.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 576.435091 348.88" width="576" role="img" aria-label="Zero-inflated regressor after grid search (SVM with C=4): zero below 18 and above 70, and a linear fit through the salaries in between.">
  <g>
   <g>
@@ -3453,7 +3453,7 @@ L 535.64 288.78
 L 540.46 288.78 
 L 545.27 288.78 
 L 550.09 288.78 
-" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 63.72 301.24 
@@ -3683,8 +3683,8 @@ z
     </g></g>
    </g>
    <g>
-    <text style="font-weight: 700; font-size: 14px;  fill: var(--primary)" transform="translate(87.80 68.40)">zero-inflated regressor</text>
-    <text style="font-weight: 700; font-size: 14px;  fill: var(--primary)" transform="translate(87.80 85.21)">(SVM with C = 4 + linear regression)</text>
+    <text style="font-weight: 700; font-size: 14px;  fill: var(--chart-1)" transform="translate(87.80 68.40)">zero-inflated regressor</text>
+    <text style="font-weight: 700; font-size: 14px;  fill: var(--chart-1)" transform="translate(87.80 85.21)">(SVM with C = 4 + linear regression)</text>
    </g>
   </g>
  </g>
@@ -3973,7 +3973,7 @@ L 535.64 288.78
 L 540.46 288.78 
 L 545.27 288.78 
 L 550.09 288.78 
-" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 63.72 301.24 
@@ -4203,7 +4203,7 @@ z
     </g></g>
    </g>
    <g>
-    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--primary)" x="87.80" y="67.00" transform="rotate(-0 87.80 67.00)">decision tree (max depth 4)</text>
+    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--chart-1)" x="87.80" y="67.00" transform="rotate(-0 87.80 67.00)">decision tree (max depth 4)</text>
    </g>
   </g>
  </g>

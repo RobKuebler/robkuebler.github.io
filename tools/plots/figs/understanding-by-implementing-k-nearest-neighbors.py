@@ -7,6 +7,7 @@ from registry import figure
 
 regions_component = regions   # the figure function `regions` below shadows the component
 
+KNN_SEED = 1
 CLS = [C.c4, C.c1, C.c2]   # class 0, 1, 2
 
 
@@ -127,3 +128,28 @@ def anim_k():
         legend(ax)
         figs.append(fig)
     return figs
+
+
+# 1-nearest-neighbour map, seven classes (notebook: make_blobs(30, centers=np.random.randn(7, 2)) + KNeighborsClassifier(1); the unseeded centres are drawn with a fixed seed here)
+CLS7 = [C.primary, C.c4, C.c1, C.c2, C.c3, C.hi, C.muted]
+MARK7 = ["o", "s", "^", "v", "<", ">", "X"]
+
+
+@figure("img/1-Ld4rA3NDhqd8WU0wya0UwQ.webp", alt="The decision region of a 1-nearest neighbor classifier: seven classes, every point owns the patch of the plane that is closer to it than to any other point, so the borders are straight lines between neighbouring points.", origin="approx",
+        note="the notebook draws the seven blob centres without a seed, so the points differ from the original; same recipe, 30 points, 7 classes")
+def one_nn():
+    X, y = make_blobs(n_samples=30, centers=np.random.default_rng(KNN_SEED).normal(size=(7, 2)), random_state=0)
+    knn = KNeighborsClassifier(n_neighbors=1).fit(X, y)
+    fig, ax = fig_ax(640, 270)
+    pad = 0.6
+    x0, x1, y0, y1 = X[:, 0].min() - pad, X[:, 0].max() + pad, X[:, 1].min() - pad, X[:, 1].max() + pad
+    gx, gy = np.meshgrid(np.linspace(x0, x1, 700), np.linspace(y0, y1, 300))
+    z = knn.predict(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape)
+    lv = np.arange(-0.5, 7.5)
+    regions_component(ax, gx, gy, z, lv, colors=CLS7)
+    ax.contour(gx, gy, z, levels=lv, colors=C.muted, linewidths=1.0, alpha=0.7, zorder=2)  # raw: region borders
+    for k in range(7):
+        scatter(ax, [(None, tuple(X[y == k].T), CLS7[k])], kind="big", marker=MARK7[k])
+    ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect("auto")
+    ax.axis("off")
+    return fig

@@ -121,7 +121,7 @@ az.summary(
 )</code></pre></div>
 <p>I got something like this:</p>
 <figure class="table table--wide" data-src="img/1-xcGjWYfiDgc9uxSeNbRKOQ.webp"><div class="tbl-box"><div class="tbl-wrap" role="region" tabindex="0" aria-label="Table"><table class="tbl tbl--pandas"><thead><tr><th scope="col" class="idx"></th><th scope="col" class="r">mean</th><th scope="col" class="r">sd</th><th scope="col" class="r">hdi_3%</th><th scope="col" class="r">hdi_97%</th><th scope="col" class="r">mcse_mean</th><th scope="col" class="r">mcse_sd</th><th scope="col" class="r">ess_bulk</th><th scope="col" class="r">ess_tail</th><th scope="col" class="r">r_hat</th></tr></thead><tbody><tr><th scope="row" class="idx">intercept</th><td class="r">0.275</td><td class="r">0.007</td><td class="r">0.262</td><td class="r">0.289</td><td class="r">0.000</td><td class="r">0.000</td><td class="r">2922.0</td><td class="r">2657.0</td><td class="r">1.0</td></tr><tr><th scope="row" class="idx">beta_channel[TV]</th><td class="r">0.440</td><td class="r">0.029</td><td class="r">0.390</td><td class="r">0.495</td><td class="r">0.001</td><td class="r">0.001</td><td class="r">1686.0</td><td class="r">2148.0</td><td class="r">1.0</td></tr><tr><th scope="row" class="idx">beta_channel[Radio]</th><td class="r">0.340</td><td class="r">0.165</td><td class="r">0.208</td><td class="r">0.512</td><td class="r">0.010</td><td class="r">0.007</td><td class="r">1042.0</td><td class="r">433.0</td><td class="r">1.0</td></tr><tr><th scope="row" class="idx">beta_channel[Banners]</th><td class="r">0.417</td><td class="r">0.303</td><td class="r">0.168</td><td class="r">0.867</td><td class="r">0.009</td><td class="r">0.007</td><td class="r">1565.0</td><td class="r">1183.0</td><td class="r">1.0</td></tr><tr><th scope="row" class="idx">alpha[TV]</th><td class="r">0.490</td><td class="r">0.014</td><td class="r">0.465</td><td class="r">0.515</td><td class="r">0.000</td><td class="r">0.000</td><td class="r">2917.0</td><td class="r">2544.0</td><td class="r">1.0</td></tr><tr><th scope="row" class="idx">alpha[Radio]</th><td class="r">0.214</td><td class="r">0.024</td><td class="r">0.170</td><td class="r">0.260</td><td class="r">0.000</td><td class="r">0.000</td><td class="r">3190.0</td><td class="r">3011.0</td><td class="r">1.0</td></tr><tr><th scope="row" class="idx">alpha[Banners]</th><td class="r">0.033</td><td class="r">0.023</td><td class="r">0.000</td><td class="r">0.074</td><td class="r">0.000</td><td class="r">0.000</td><td class="r">2055.0</td><td class="r">1359.0</td><td class="r">1.0</td></tr><tr><th scope="row" class="idx">lam[TV]</th><td class="r">3.296</td><td class="r">0.302</td><td class="r">2.740</td><td class="r">3.871</td><td class="r">0.007</td><td class="r">0.005</td><td class="r">1729.0</td><td class="r">2195.0</td><td class="r">1.0</td></tr><tr><th scope="row" class="idx">lam[Radio]</th><td class="r">2.109</td><td class="r">0.591</td><td class="r">0.971</td><td class="r">3.197</td><td class="r">0.019</td><td class="r">0.014</td><td class="r">1056.0</td><td class="r">441.0</td><td class="r">1.0</td></tr><tr><th scope="row" class="idx">lam[Banners]</th><td class="r">1.290</td><td class="r">0.592</td><td class="r">0.184</td><td class="r">2.269</td><td class="r">0.014</td><td class="r">0.010</td><td class="r">1544.0</td><td class="r">1157.0</td><td class="r">1.0</td></tr><tr><th scope="row" class="idx">sigma</th><td class="r">0.028</td><td class="r">0.001</td><td class="r">0.025</td><td class="r">0.031</td><td class="r">0.000</td><td class="r">0.000</td><td class="r">3698.0</td><td class="r">2853.0</td><td class="r">1.0</td></tr></tbody></table></div></div></figure>
-<p>Judging from the 1.0s in the <strong>r_hat</strong> column, we can see that the chains seem to have converged just fine, i.e., the results in the rest of the table are reliable.</p>
+<p>Judging from the 1.0s in the <strong><span class="tf" data-t="r"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></span><!--/tf-->_hat</strong> column, we can see that the chains seem to have converged just fine, i.e., the results in the rest of the table are reliable.</p>
 <p>We can also check what the model believes are the correct values for all parameters. For example, the channel TV carryover <code>alpha[TV]</code> is between 0.465 and 0.515 with a 94% probability, as seen in the columns <strong>hdi_3% and hdi_97%</strong>. If the model had to decide on a single number, it would be 0.49, as you can see in the <strong>mean</strong> column.</p>
 <blockquote><strong><em>Note: </em></strong><em>For creating this dataset, I used saturation values of 0.5 for TV, 0.2 for radio, and 0 for banners. Our PyMC model was able to pick this up quite decently!</em></blockquote>
 <p>For the visual folks:</p>
@@ -269,7 +269,7 @@ L 497.54 8.64
    </g>
    <g>
     <defs>
-     <path id="m18cb59-m7d693b934f" d="M 468.93 -273.49 
+     <path id="m18cb59-md1f072b4ec" d="M 468.93 -273.49 
 L 468.93 -272.23 
 L 469.71 -272.10 
 L 470.49 -271.94 
@@ -475,12 +475,12 @@ z
 " style="stroke: var(--text); stroke-opacity: 0.85; stroke-width: 1.25"/>
     </defs>
     <g clip-path="url(#m18cb59-pc74c6770d4)">
-     <use xlink:href="#m18cb59-m7d693b934f" x="0" y="333.48" style="fill: var(--primary); fill-opacity: 0.85; stroke: var(--text); stroke-opacity: 0.85; stroke-width: 1.25"/>
+     <use xlink:href="#m18cb59-md1f072b4ec" x="0" y="333.48" style="fill: var(--chart-1); fill-opacity: 0.85; stroke: var(--text); stroke-opacity: 0.85; stroke-width: 1.25"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m18cb59-mc46d3510f7" d="M 196.51 -187.10 
+     <path id="m18cb59-m37ef55c35c" d="M 196.51 -187.10 
 L 196.51 -185.37 
 L 197.74 -185.23 
 L 198.97 -185.06 
@@ -686,12 +686,12 @@ z
 " style="stroke: var(--text); stroke-opacity: 0.85; stroke-width: 1.25"/>
     </defs>
     <g clip-path="url(#m18cb59-pc74c6770d4)">
-     <use xlink:href="#m18cb59-mc46d3510f7" x="0" y="333.48" style="fill: var(--lake-700); fill-opacity: 0.85; stroke: var(--text); stroke-opacity: 0.85; stroke-width: 1.25"/>
+     <use xlink:href="#m18cb59-m37ef55c35c" x="0" y="333.48" style="fill: var(--chart-2); fill-opacity: 0.85; stroke: var(--text); stroke-opacity: 0.85; stroke-width: 1.25"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m18cb59-m45fe4a3e6f" d="M 84.22 -122.42 
+     <path id="m18cb59-mcffbd86b84" d="M 84.22 -122.42 
 L 84.22 -76.80 
 L 85.26 -73.39 
 L 86.29 -70.21 
@@ -897,7 +897,7 @@ z
 " style="stroke: var(--text); stroke-opacity: 0.85; stroke-width: 1.25"/>
     </defs>
     <g clip-path="url(#m18cb59-pc74c6770d4)">
-     <use xlink:href="#m18cb59-m45fe4a3e6f" x="0" y="333.48" style="fill: var(--terracotta-700); fill-opacity: 0.85; stroke: var(--text); stroke-opacity: 0.85; stroke-width: 1.25"/>
+     <use xlink:href="#m18cb59-mcffbd86b84" x="0" y="333.48" style="fill: var(--chart-4); fill-opacity: 0.85; stroke: var(--text); stroke-opacity: 0.85; stroke-width: 1.25"/>
     </g>
    </g>
    <g>
@@ -1122,32 +1122,32 @@ L 541.13 8.64
    <g>
     <path d="M 393.90 51.95 
 L 467.14 51.95 
-" clip-path="url(#m0691d0-p28fc25b42b)" style="fill: none; stroke: var(--primary); stroke-width: 1.75; stroke-linecap: round"/>
+" clip-path="url(#m0691d0-p28fc25b42b)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 417.24 51.95 
 L 443.25 51.95 
-" clip-path="url(#m0691d0-p28fc25b42b)" style="fill: none; stroke: var(--primary); stroke-width: 5"/>
+" clip-path="url(#m0691d0-p28fc25b42b)" style="fill: none; stroke: var(--chart-1); stroke-width: 5"/>
    </g>
    <g>
     <path d="M 103.51 124.14 
 L 174.43 124.14 
-" clip-path="url(#m0691d0-p28fc25b42b)" style="fill: none; stroke: var(--primary); stroke-width: 1.75; stroke-linecap: round"/>
+" clip-path="url(#m0691d0-p28fc25b42b)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 124.56 124.14 
 L 150.88 124.14 
-" clip-path="url(#m0691d0-p28fc25b42b)" style="fill: none; stroke: var(--primary); stroke-width: 5"/>
+" clip-path="url(#m0691d0-p28fc25b42b)" style="fill: none; stroke: var(--chart-1); stroke-width: 5"/>
    </g>
    <g>
     <path d="M 296.50 196.32 
 L 372.20 196.32 
-" clip-path="url(#m0691d0-p28fc25b42b)" style="fill: none; stroke: var(--primary); stroke-width: 1.75; stroke-linecap: round"/>
+" clip-path="url(#m0691d0-p28fc25b42b)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 320.92 196.32 
 L 348.05 196.32 
-" clip-path="url(#m0691d0-p28fc25b42b)" style="fill: none; stroke: var(--primary); stroke-width: 5"/>
+" clip-path="url(#m0691d0-p28fc25b42b)" style="fill: none; stroke: var(--chart-1); stroke-width: 5"/>
    </g>
    <g>
     <path d="M 67.67 239.64 
@@ -1170,7 +1170,7 @@ L 563.67 239.64
    </g>
    <g>
     <defs>
-     <path id="m0691d0-m8a0103719a" d="M 0 3.5 
+     <path id="m0691d0-ma3faac6c0b" d="M 0 3.5 
 C 0.92 3.5 1.81 3.13 2.47 2.47 
 C 3.13 1.81 3.5 0.92 3.5 0 
 C 3.5 -0.92 3.13 -1.81 2.47 -2.47 
@@ -1180,20 +1180,20 @@ C -3.13 -1.81 -3.5 -0.92 -3.5 0
 C -3.5 0.92 -3.13 1.81 -2.47 2.47 
 C -1.81 3.13 -0.92 3.5 0 3.5 
 z
-" style="stroke: var(--primary); stroke-width: 1.75"/>
+" style="stroke: var(--chart-1); stroke-width: 1.75"/>
     </defs>
     <g clip-path="url(#m0691d0-p28fc25b42b)">
-     <use xlink:href="#m0691d0-m8a0103719a" x="429.46" y="51.95" style="fill: var(--bg); stroke: var(--primary); stroke-width: 1.75"/>
+     <use xlink:href="#m0691d0-ma3faac6c0b" x="429.46" y="51.95" style="fill: var(--bg); stroke: var(--chart-1); stroke-width: 1.75"/>
     </g>
    </g>
    <g>
     <g clip-path="url(#m0691d0-p28fc25b42b)">
-     <use xlink:href="#m0691d0-m8a0103719a" x="138.19" y="124.14" style="fill: var(--bg); stroke: var(--primary); stroke-width: 1.75"/>
+     <use xlink:href="#m0691d0-ma3faac6c0b" x="138.19" y="124.14" style="fill: var(--bg); stroke: var(--chart-1); stroke-width: 1.75"/>
     </g>
    </g>
    <g>
     <g clip-path="url(#m0691d0-p28fc25b42b)">
-     <use xlink:href="#m0691d0-m8a0103719a" x="333.87" y="196.32" style="fill: var(--bg); stroke: var(--primary); stroke-width: 1.75"/>
+     <use xlink:href="#m0691d0-ma3faac6c0b" x="333.87" y="196.32" style="fill: var(--bg); stroke: var(--chart-1); stroke-width: 1.75"/>
     </g>
    </g>
   </g>
@@ -1361,7 +1361,7 @@ L 573.37 52.52
    </g>
    <g>
     <defs>
-     <path id="m951d5c-mce3f030f23" d="M 77.37 -164.02 
+     <path id="m951d5c-m698cca70f8" d="M 77.37 -164.02 
 L 77.37 -130.94 
 L 79.87 -194.11 
 L 82.36 -165.65 
@@ -1767,12 +1767,12 @@ z
 "/>
     </defs>
     <g clip-path="url(#m951d5c-pc34c1ea3b3)">
-     <use xlink:href="#m951d5c-mce3f030f23" x="0" y="341.48" style="fill: var(--lake-700); fill-opacity: 0.22"/>
+     <use xlink:href="#m951d5c-m698cca70f8" x="0" y="341.48" style="fill: var(--chart-2); fill-opacity: 0.22"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m951d5c-m1c4b78cf67" d="M 77.37 -153.48 
+     <path id="m951d5c-mce68ecf796" d="M 77.37 -153.48 
 L 77.37 -141.93 
 L 79.87 -203.69 
 L 82.36 -176.61 
@@ -2178,7 +2178,7 @@ z
 "/>
     </defs>
     <g clip-path="url(#m951d5c-pc34c1ea3b3)">
-     <use xlink:href="#m951d5c-m1c4b78cf67" x="0" y="341.48" style="fill: var(--lake-700); fill-opacity: 0.38"/>
+     <use xlink:href="#m951d5c-mce68ecf796" x="0" y="341.48" style="fill: var(--chart-2); fill-opacity: 0.38"/>
     </g>
    </g>
    <g>
@@ -2382,7 +2382,7 @@ L 568.39 144.81
 L 570.88 212.34 
 L 573.37 244.77 
 L 573.37 244.77 
-" clip-path="url(#m951d5c-pc34c1ea3b3)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m951d5c-pc34c1ea3b3)" style="fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 77.37 311.84 
@@ -2399,7 +2399,7 @@ L 573.37 311.84
      <path d="M 85.17 19.16 
 L 95.57 19.16 
 L 105.97 19.16 
-" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="113.77" y="23.71" transform="rotate(-0 113.77 23.71)">observed sales</text>
@@ -2410,7 +2410,7 @@ L 255.50 23.71
 L 255.50 14.61 
 L 234.70 14.61 
 z
-" style="fill: var(--lake-700)"/>
+" style="fill: var(--chart-2)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="263.30" y="23.71" transform="rotate(-0 263.30 23.71)">prediction (94% and 50% HDI)</text>
@@ -2557,7 +2557,7 @@ L 547.61 54.80
    </g>
    <g>
     <defs>
-     <path id="m9f51af-m0e46c69508" d="M 51.61 -109.69 
+     <path id="m9f51af-m0404f150a6" d="M 51.61 -109.69 
 L 51.61 -104.55 
 L 54.10 -152.04 
 L 56.59 -130.66 
@@ -2963,12 +2963,12 @@ z
 "/>
     </defs>
     <g clip-path="url(#m9f51af-p43cecc9fe2)">
-     <use xlink:href="#m9f51af-m0e46c69508" x="0" y="341.48" style="fill: var(--primary); fill-opacity: 0.25"/>
+     <use xlink:href="#m9f51af-m0404f150a6" x="0" y="341.48" style="fill: var(--chart-1); fill-opacity: 0.25"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m9f51af-m3393fe7fc1" d="M 51.61 -109.36 
+     <path id="m9f51af-m515e821051" d="M 51.61 -109.36 
 L 51.61 -103.32 
 L 54.10 -103.32 
 L 56.59 -103.32 
@@ -3374,7 +3374,7 @@ z
 "/>
     </defs>
     <g clip-path="url(#m9f51af-p43cecc9fe2)">
-     <use xlink:href="#m9f51af-m3393fe7fc1" x="0" y="341.48" style="fill: var(--lake-700); fill-opacity: 0.3"/>
+     <use xlink:href="#m9f51af-m515e821051" x="0" y="341.48" style="fill: var(--chart-2); fill-opacity: 0.3"/>
     </g>
    </g>
    <g>
@@ -3578,7 +3578,7 @@ L 542.62 123.67
 L 545.11 177.53 
 L 547.61 203.39 
 L 547.61 203.39 
-" clip-path="url(#m9f51af-p43cecc9fe2)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+" clip-path="url(#m9f51af-p43cecc9fe2)" style="fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 51.61 234.17 
@@ -3782,13 +3782,13 @@ L 542.62 193.35
 L 545.11 245.91 
 L 547.61 260.36 
 L 547.61 260.36 
-" clip-path="url(#m9f51af-p43cecc9fe2)" style="fill: none; stroke: var(--primary); stroke-width: 1.4; stroke-linecap: round"/>
+" clip-path="url(#m9f51af-p43cecc9fe2)" style="fill: none; stroke: var(--chart-1); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 51.61 235.07 
 L 547.61 235.07 
 L 547.61 235.07 
-" clip-path="url(#m9f51af-p43cecc9fe2)" style="fill: none; stroke: var(--lake-700); stroke-width: 1.4; stroke-linecap: round"/>
+" clip-path="url(#m9f51af-p43cecc9fe2)" style="fill: none; stroke: var(--chart-2); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 51.61 311.84 
@@ -3805,7 +3805,7 @@ L 547.61 311.84
      <path d="M 59.41 19.16 
 L 69.81 19.16 
 L 80.21 19.16 
-" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="88.01" y="23.71" transform="rotate(-0 88.01 23.71)">sales</text>
@@ -3816,7 +3816,7 @@ L 165.33 23.71
 L 165.33 14.61 
 L 144.53 14.61 
 z
-" style="fill: var(--primary)"/>
+" style="fill: var(--chart-1)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="173.13" y="23.71" transform="rotate(-0 173.13 23.71)">channel contribution</text>
@@ -3827,7 +3827,7 @@ L 351.69 23.71
 L 351.69 14.61 
 L 330.89 14.61 
 z
-" style="fill: var(--lake-700)"/>
+" style="fill: var(--chart-2)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="359.49" y="23.71" transform="rotate(-0 359.49 23.71)">intercept ≈ 0.28</text>
@@ -4416,7 +4416,7 @@ z
    </g>
    <g>
     <defs>
-     <path id="m3509c8-mb0dd099a05" d="M 77.37 -107.68 
+     <path id="m3509c8-mc6e8d93f89" d="M 77.37 -107.68 
 L 77.37 -107.68 
 L 79.87 -108.13 
 L 82.36 -113.02 
@@ -4822,12 +4822,12 @@ z
 " style="stroke: var(--bg); stroke-width: 0.6"/>
     </defs>
     <g clip-path="url(#m3509c8-p4986ac2536)">
-     <use xlink:href="#m3509c8-mb0dd099a05" x="0" y="372.28" style="fill: var(--lake-700); stroke: var(--bg); stroke-width: 0.6"/>
+     <use xlink:href="#m3509c8-mc6e8d93f89" x="0" y="372.28" style="fill: var(--chart-2); stroke: var(--bg); stroke-width: 0.6"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m3509c8-m5f0d97e487" d="M 77.37 -107.68 
+     <path id="m3509c8-mc224dad401" d="M 77.37 -107.68 
 L 77.37 -107.68 
 L 79.87 -154.16 
 L 82.36 -156.90 
@@ -5233,12 +5233,12 @@ z
 " style="stroke: var(--bg); stroke-width: 0.6"/>
     </defs>
     <g clip-path="url(#m3509c8-p4986ac2536)">
-     <use xlink:href="#m3509c8-m5f0d97e487" x="0" y="372.28" style="fill: var(--terracotta-700); stroke: var(--bg); stroke-width: 0.6"/>
+     <use xlink:href="#m3509c8-mc224dad401" x="0" y="372.28" style="fill: var(--chart-4); stroke: var(--bg); stroke-width: 0.6"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m3509c8-mc071bf3056" d="M 77.37 -192.46 
+     <path id="m3509c8-m19de71898d" d="M 77.37 -192.46 
 L 77.37 -107.68 
 L 79.87 -201.12 
 L 82.36 -203.81 
@@ -5644,7 +5644,7 @@ z
 " style="stroke: var(--bg); stroke-width: 0.6"/>
     </defs>
     <g clip-path="url(#m3509c8-p4986ac2536)">
-     <use xlink:href="#m3509c8-mc071bf3056" x="0" y="372.28" style="fill: var(--primary); stroke: var(--bg); stroke-width: 0.6"/>
+     <use xlink:href="#m3509c8-m19de71898d" x="0" y="372.28" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 0.6"/>
     </g>
    </g>
    <g>
@@ -5665,7 +5665,7 @@ L 189.63 23.71
 L 189.63 14.61 
 L 168.83 14.61 
 z
-" style="fill: var(--lake-700)"/>
+" style="fill: var(--chart-2)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="197.43" y="23.71" transform="rotate(-0 197.43 23.71)">Banners</text>
@@ -5676,7 +5676,7 @@ L 295.11 23.71
 L 295.11 14.61 
 L 274.31 14.61 
 z
-" style="fill: var(--terracotta-700)"/>
+" style="fill: var(--chart-4)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="302.91" y="23.71" transform="rotate(-0 302.91 23.71)">Radio</text>
@@ -5687,7 +5687,7 @@ L 383.64 23.71
 L 383.64 14.61 
 L 362.84 14.61 
 z
-" style="fill: var(--primary)"/>
+" style="fill: var(--chart-1)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="391.44" y="23.71" transform="rotate(-0 391.44 23.71)">TV</text>

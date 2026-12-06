@@ -2,6 +2,8 @@ import numpy as np
 from charts import *
 from registry import figure
 
+regions_component = regions   # the figure function `regions` below shadows the component
+
 np.random.seed(0)
 X = np.random.randn(100, 2)  # features
 y = ((X[:, 0] > 0) * (X[:, 1] < 0))  # labels (0 and 1)
@@ -78,4 +80,75 @@ def split_only():
     fig, ax = base()
     points(ax); hline(ax)
     ax.texts[0].remove()
+    return fig
+
+
+# header: decision regions of a fully grown tree on random 2D data with five classes (notebook cells 2, 6-8; same seed chain, so the data is the original's)
+from dataclasses import dataclass
+
+
+@dataclass
+class Node:
+    feature: int = None
+    value: float = None
+    left: object = None
+    right: object = None
+
+
+class DecisionTreeClassifier:
+    def __init__(self):
+        self.root = Node()
+
+    @staticmethod
+    def _gini(y):
+        counts = np.bincount(y); p = counts / counts.sum()
+        return (p * (1 - p)).sum()
+
+    def _split(self, X, y):
+        best_gain, best_feature, best_split = float("-inf"), None, None
+        for feature in range(X.shape[1]):
+            for split in np.unique(X[:, feature]):
+                lm = X[:, feature] < split
+                gain = self._gini(y) - (lm.mean() * self._gini(y[lm]) if lm.any() else 0) - ((~lm).mean() * self._gini(y[~lm]) if (~lm).any() else 0)
+                if gain > best_gain:
+                    best_gain, best_feature, best_split = gain, feature, split
+        return best_feature, best_split
+
+    def _build_tree(self, X, y):
+        feature, split = self._split(X, y)
+        lm = X[:, feature] < split
+        if lm.sum() == 0 or (~lm).sum() == 0:
+            return Node(value=np.argmax(np.bincount(y)))
+        return Node(feature, split, self._build_tree(X[lm], y[lm]), self._build_tree(X[~lm], y[~lm]))
+
+    def fit(self, X, y):
+        self.root = self._build_tree(X, y); return self
+
+    def predict(self, X):
+        out = np.empty(len(X), dtype=int)
+        def walk(node, idx):
+            if node.feature is None:
+                out[idx] = node.value; return
+            m = X[idx, node.feature] < node.value
+            walk(node.left, idx[m]); walk(node.right, idx[~m])
+        walk(self.root, np.arange(len(X)))
+        return out
+
+
+@figure("img/1-AYLEaI2Jzn5JDLlVQKnYZQ.webp", alt="Decision regions of a very deep decision tree on 2D data with five classes: a patchwork of many small rectangles that wraps individual points, an overfit model.", origin="code")
+def overfit_header():
+    np.random.seed(0)
+    np.random.randn(100, 2)   # the earlier cells of the notebook consume this part of the random stream
+    X = np.random.uniform(0, 1, size=(50, 2)); y = np.random.randint(5, size=50)
+    dt = DecisionTreeClassifier().fit(X, y)
+    cols = [C.primary, C.c4, C.c1, C.c2, C.hi]
+    fig, ax = fig_ax(640, 430)
+    gx, gy = np.meshgrid(np.linspace(-0.1, 1.1, 720), np.linspace(-0.1, 1.1, 600))
+    z = dt.predict(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape)
+    lv = np.arange(-0.5, 5.5)
+    regions_component(ax, gx, gy, z, lv, colors=cols)
+    ax.contour(gx, gy, z, levels=lv, colors=C.muted, linewidths=1.0, alpha=0.8, zorder=2)  # raw: region borders
+    for k, mk in zip(range(5), ["o", "s", "^", "v", "X"]):
+        scatter(ax, [(None, tuple(X[y == k].T), cols[k])], kind="big", marker=mk)
+    ax.set_xlim(-0.1, 1.1); ax.set_ylim(-0.1, 1.1); ax.axis("off")
     return fig

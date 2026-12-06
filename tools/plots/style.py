@@ -3,7 +3,7 @@
 Usage in a plot script:
     from style import fig_ax, save, C
     fig, ax = fig_ax(640, 380)          # natural size in px (<= 640)
-    ax.plot(x, y, color=C.primary)       # series colours: C.primary, C.c4 (lake), C.c1 (terracotta), C.c2 (plum), C.c3 (sage), C.hi (marigold, ONE highlight)
+    ax.plot(x, y, color=C.primary)       # series colours in order: C.primary (evergreen-900), C.c4 (lake-500), C.c2 (plum-800), C.c1 (terracotta-500), C.c3 (sage-600), C.hi (marigold, ONE highlight)
     save(fig, "out.svg")
 """
 import re
@@ -13,6 +13,11 @@ import matplotlib.pyplot as plt
 # palette: hex (what matplotlib draws with) -> CSS token (what ends up in the SVG)
 TOKENS = {
     "#1f5c4a": "var(--primary)",
+    "#0e4233": "var(--chart-1)",
+    "#6d9dc9": "var(--chart-2)",
+    "#6a3766": "var(--chart-3)",
+    "#d9644a": "var(--chart-4)",
+    "#6d8476": "var(--chart-5)",
     "#306796": "var(--lake-700)",
     "#9f422e": "var(--terracotta-700)",
     "#864a81": "var(--plum-700)",
@@ -32,11 +37,12 @@ TOKENS = {
 
 
 class C:
-    primary = "#1f5c4a"; c4 = "#306796"; c1 = "#9f422e"; c2 = "#864a81"; c3 = "#55695d"
+    # series colours = --chart-1..5 in shared.css (evergreen-900, lake-500, plum-800, terracotta-500, sage-600); the names keep their hue
+    primary = "#0e4233"; c4 = "#6d9dc9"; c2 = "#6a3766"; c1 = "#d9644a"; c3 = "#6d8476"
     hi = "#ed952e"; hi_stroke = "#b26913"
     ink = "#1c2a24"; muted = "#475047"; subtle = "#5e665c"
     grid = "#ddddd6"; axis = "#c8c8c0"; soft = "#e5f0eb"; soft2 = "#b6cec4"; bg = "#f5f3ec"
-    series = [primary, c4, c1, c2, c3]   # categorical order
+    series = [primary, c4, c2, c1, c3]   # categorical order
 
 
 from matplotlib.colors import LinearSegmentedColormap
@@ -52,7 +58,7 @@ mpl.rcParams.update({
     "axes.grid": True, "grid.color": C.grid, "grid.linewidth": 1.0, "axes.axisbelow": True,
     "axes.labelsize": 14, "axes.titlesize": 15, "axes.titleweight": "600", "axes.titlecolor": C.ink, "axes.titlelocation": "left",
     "xtick.labelsize": 13.5, "ytick.labelsize": 13.5, "xtick.major.size": 4, "ytick.major.size": 0, "xtick.major.width": 1.25,
-    "lines.linewidth": 2.25, "lines.solid_capstyle": "round", "lines.solid_joinstyle": "round", "patch.linewidth": 1.0,
+    "lines.linewidth": 3.5, "lines.solid_capstyle": "round", "lines.solid_joinstyle": "round", "patch.linewidth": 1.0,
     "axes.prop_cycle": mpl.cycler(color=C.series),
     "legend.frameon": False, "legend.fontsize": 13, "legend.labelcolor": C.ink,
     "figure.dpi": 72, "savefig.dpi": 72, "axes.unicode_minus": False,

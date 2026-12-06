@@ -54,8 +54,8 @@
 <p><em>Let us recall the problem definition:</em> Imagine that you flip a coin with 0 on one and 1 on the other side a hundred times and write down the results. You end up with</p>
 <p>1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0</p>
 <p>These are 57 ones and 43 zeroes. We want to answer the following question:</p>
-<blockquote><em>What is the probability θ of receiving 1?</em></blockquote>
-<p>Again, a simple (and the maximum likelihood) answer is 57/100=57%. This approach yields a single number, but we also want to be able to describe the uncertainty of this result. Is this 57% quite safe, or if it is also likely that <em>θ </em> might be even 65% or 45%? That’s what Bayesian inference is for: we get estimates, including free predictions about the uncertainty of the estimate.</p>
+<blockquote><em>What is the probability <span class="tf" data-t="θ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span><!--/tf--> of receiving 1?</em></blockquote>
+<p>Again, a simple (and the maximum likelihood) answer is 57/100=57%. This approach yields a single number, but we also want to be able to describe the uncertainty of this result. Is this 57% quite safe, or if it is also likely that <em><span class="tf" data-t="θ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span><!--/tf--> </em> might be even 65% or 45%? That’s what Bayesian inference is for: we get estimates, including free predictions about the uncertainty of the estimate.</p>
 <p>Let us reiterate a few mathematical details swiftly because it makes following the PyMC code much easier.</p>
 <h3>A little bit of Notation and Theory, for the last time</h3>
 <p>In math, we want to find the posterior distribution of our parameter:</p>
@@ -101,10 +101,10 @@ c124.7 8 235 61.7 331 161 31.3 33.3 59.7 72.7 85 118l7 13v35z"/></svg></span></s
 <p>Without these two ingredients, we can’t proceed. So, let us quickly revise what these quantities are.</p>
 <p>The likelihood for a single coin flip (i.e. data = one coin flip) is given by</p>
 <figure class="formula" data-src="img/1-SjpXJWV8iWbTHmKajYW55A.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>p</mi><mo stretchy="false">(</mo><mtext>a coin shows 1</mtext><mo>∣</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>θ</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>p</mi><mo stretchy="false">(</mo><mtext>a coin shows 0</mtext><mo>∣</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mi>θ</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}p(\text{a coin shows 1} \mid \theta) &amp;= \theta\\ p(\text{a coin shows 0} \mid \theta) &amp;= 1 - \theta\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.7em;vertical-align:-1.1em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6em;"><span style="top:-3.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord text"><span class="mord">a coin shows 1</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span></span></span><span style="top:-2.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord text"><span class="mord">a coin shows 0</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6em;"><span style="top:-3.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span><span style="top:-2.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1em;"><span></span></span></span></span></span></span></span></span></span></span></span></figure>
-<p>We say that the result of a coin flip such as above, which we call <em>C</em> now, is <em>Bernoulli</em> distributed, often denoted as <em>C</em>~Ber(<em>θ</em>). This is all we need to compute the likelihood term in the Bayes formula.</p>
+<p>We say that the result of a coin flip such as above, which we call <span class="tf" data-t="&lt;em>C&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span><!--/tf--> now, is <em>Bernoulli</em> distributed, often denoted as <span class="tf" data-t="&lt;em>C&lt;/em>~Ber(&lt;em>θ&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∼</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C \sim \mathrm{Ber}(\theta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Ber</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span></span></span></span></span><!--/tf-->. This is all we need to compute the likelihood term in the Bayes formula.</p>
 <p>Regarding the prior, let us choose the one from the last article, i.e. a Beta(2, 2) prior. We have</p>
 <figure class="formula" data-src="img/1-w5MW91IXnRH8_KCFC9lW2g.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn><mo>⋅</mo><mi>θ</mi><mo>⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(\theta) = 6 \cdot \theta \cdot (1 - \theta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span></span></span></span></span></figure>
-<p>and denote this as <em>θ~</em>Beta(2, 2). The 6 is only there to normalize this density, i.e. the integral of <em>f</em> between 0 and 1 is one.</p>
+<p>and denote this as <em><span class="tf" data-t="θ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span><!--/tf-->~</em>Beta(2, 2). The 6 is only there to normalize this density, i.e. the integral of <span class="tf" data-t="&lt;em>f&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></span><!--/tf--> between 0 and 1 is one.</p>
 <p><strong>Alright, everybody, enough with the formulas!</strong> Let us finally work with PyMC to solve the initial problem without manual calculations, but with a little bit of programming.</p>
 <h2>Introduction to PyMC</h2>
 <p>Let us first explain why we even need PyMC, what the output is, and how it helps us solve our Bayesian inference problem. Then, we will dive right into the code!</p>
@@ -114,7 +114,7 @@ c124.7 8 235 61.7 331 161 31.3 33.3 59.7 72.7 85 118l7 13v35z"/></svg></span></s
 <ul><li>complicated likelihoods and priors, or even</li><li>for simple likelihoods and priors if they don’t play well together.</li></ul>
 <p>Anyway, that’s what PyMC is there for: Internally, it uses <a href="https://en.wikipedia.org/wiki/Markov_chain_Monte_Carlo" rel="noopener">MCMC algorithms</a> or <a href="https://en.wikipedia.org/wiki/Variational_Bayesian_methods" rel="noopener">Variational Inference</a> to help us out. <em>Please, don’t be discouraged when you read the Wikipedia articles. It’s difficult but I might write some articles about that in the future.</em></p>
 <blockquote>In simple terms, PyMC can’t give us a formula for the posterior distribution. However, it can give us as many samples as we like from the posterior distribution without explicitly calculating the denominator.</blockquote>
-<p>If we can get samples from a distribution, it’s nearly as good as having a formula for it. Why? Because we can estimate a lot of interesting statistics from these samples, such as the mean (take the average of all elements), median, standard deviation, quantiles, … and even visualize it by plotting a histogram or density plot.</p>
+<p>If we can get samples from a distribution, it’s nearly as good as having a formula for it. Why? Because we can estimate a lot of interesting statistics from these samples, such as the mean (take the average of all elements), median, standard deviation, quantiles, <span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf--> and even visualize it by plotting a histogram or density plot.</p>
 <figure class="diagram" data-src="img/1-8kJWYRaEhQMTHXmDjVcshw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 318.081094" width="513" role="img" aria-label="Histogram of 2000 samples from a standard normal distribution: a bell shape centred at 0 that ranges from about -4 to 3.">
  <g>
   <g>
@@ -238,7 +238,7 @@ L 43.71 270.44
 L 43.71 268.98 
 L 31.18 268.98 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 43.71 270.44 
@@ -246,7 +246,7 @@ L 56.23 270.44
 L 56.23 270.44 
 L 43.71 270.44 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 56.23 270.44 
@@ -254,7 +254,7 @@ L 68.76 270.44
 L 68.76 268.98 
 L 56.23 268.98 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 68.76 270.44 
@@ -262,7 +262,7 @@ L 81.28 270.44
 L 81.28 266.06 
 L 68.76 266.06 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 81.28 270.44 
@@ -270,7 +270,7 @@ L 93.81 270.44
 L 93.81 255.85 
 L 81.28 255.85 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 93.81 270.44 
@@ -278,7 +278,7 @@ L 106.33 270.44
 L 106.33 257.31 
 L 93.81 257.31 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 106.33 270.44 
@@ -286,7 +286,7 @@ L 118.86 270.44
 L 118.86 251.48 
 L 106.33 251.48 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 118.86 270.44 
@@ -294,7 +294,7 @@ L 131.38 270.44
 L 131.38 250.02 
 L 118.86 250.02 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 131.38 270.44 
@@ -302,7 +302,7 @@ L 143.91 270.44
 L 143.91 226.69 
 L 131.38 226.69 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 143.91 270.44 
@@ -310,7 +310,7 @@ L 156.43 270.44
 L 156.43 209.20 
 L 143.91 209.20 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 156.43 270.44 
@@ -318,7 +318,7 @@ L 168.96 270.44
 L 168.96 172.74 
 L 156.43 172.74 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 168.96 270.44 
@@ -326,7 +326,7 @@ L 181.48 270.44
 L 181.48 145.04 
 L 168.96 145.04 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 181.48 270.44 
@@ -334,7 +334,7 @@ L 194.01 270.44
 L 194.01 123.17 
 L 181.48 123.17 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 194.01 270.44 
@@ -342,7 +342,7 @@ L 206.53 270.44
 L 206.53 111.50 
 L 194.01 111.50 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 206.53 270.44 
@@ -350,7 +350,7 @@ L 219.06 270.44
 L 219.06 72.13 
 L 206.53 72.13 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 219.06 270.44 
@@ -358,7 +358,7 @@ L 231.58 270.44
 L 231.58 41.51 
 L 219.06 41.51 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 231.58 270.44 
@@ -366,7 +366,7 @@ L 244.11 270.44
 L 244.11 44.43 
 L 231.58 44.43 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 244.11 270.44 
@@ -374,7 +374,7 @@ L 256.64 270.44
 L 256.64 21.10 
 L 244.11 21.10 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 256.64 270.44 
@@ -382,7 +382,7 @@ L 269.16 270.44
 L 269.16 44.43 
 L 256.64 44.43 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 269.16 270.44 
@@ -390,7 +390,7 @@ L 281.69 270.44
 L 281.69 95.46 
 L 269.16 95.46 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 281.69 270.44 
@@ -398,7 +398,7 @@ L 294.21 270.44
 L 294.21 59.01 
 L 281.69 59.01 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 294.21 270.44 
@@ -406,7 +406,7 @@ L 306.74 270.44
 L 306.74 66.30 
 L 294.21 66.30 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 306.74 270.44 
@@ -414,7 +414,7 @@ L 319.26 270.44
 L 319.26 156.70 
 L 306.74 156.70 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 319.26 270.44 
@@ -422,7 +422,7 @@ L 331.79 270.44
 L 331.79 162.54 
 L 319.26 162.54 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 331.79 270.44 
@@ -430,7 +430,7 @@ L 344.31 270.44
 L 344.31 188.78 
 L 331.79 188.78 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 344.31 270.44 
@@ -438,7 +438,7 @@ L 356.84 270.44
 L 356.84 217.94 
 L 344.31 217.94 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 356.84 270.44 
@@ -446,7 +446,7 @@ L 369.36 270.44
 L 369.36 222.32 
 L 356.84 222.32 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 369.36 270.44 
@@ -454,7 +454,7 @@ L 381.89 270.44
 L 381.89 235.44 
 L 369.36 235.44 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 381.89 270.44 
@@ -462,7 +462,7 @@ L 394.41 270.44
 L 394.41 251.48 
 L 381.89 251.48 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 394.41 270.44 
@@ -470,7 +470,7 @@ L 406.94 270.44
 L 406.94 260.23 
 L 394.41 260.23 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 406.94 270.44 
@@ -478,7 +478,7 @@ L 419.46 270.44
 L 419.46 260.23 
 L 406.94 260.23 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 419.46 270.44 
@@ -486,7 +486,7 @@ L 431.99 270.44
 L 431.99 266.06 
 L 419.46 266.06 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 431.99 270.44 
@@ -494,7 +494,7 @@ L 444.51 270.44
 L 444.51 267.52 
 L 431.99 267.52 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 444.51 270.44 
@@ -502,7 +502,7 @@ L 457.04 270.44
 L 457.04 268.98 
 L 444.51 268.98 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 457.04 270.44 
@@ -510,7 +510,7 @@ L 469.56 270.44
 L 469.56 270.44 
 L 457.04 270.44 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <path d="M 469.56 270.44 
@@ -518,7 +518,7 @@ L 482.09 270.44
 L 482.09 268.98 
 L 469.56 268.98 
 z
-" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--primary); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+" clip-path="url(#m4056fc-pbede264b23)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
   </g>
  </g>
@@ -667,7 +667,7 @@ L 444.51 8.64
    <g/>
    <g>
     <defs>
-     <path id="m5d57c6-mee50605dba" d="M 31.18 -48.22 
+     <path id="m5d57c6-m684aa6926b" d="M 31.18 -48.22 
 L 31.18 -47.64 
 L 32.31 -47.64 
 L 33.44 -47.64 
@@ -1473,7 +1473,7 @@ z
 "/>
     </defs>
     <g clip-path="url(#m5d57c6-pbede264b23)">
-     <use xlink:href="#m5d57c6-mee50605dba" x="0" y="318.08" style="fill: var(--primary); fill-opacity: 0.18"/>
+     <use xlink:href="#m5d57c6-m684aa6926b" x="0" y="318.08" style="fill: var(--chart-1); fill-opacity: 0.18"/>
     </g>
    </g>
    <g>
@@ -1587,7 +1587,7 @@ L 470.79 269.58
 L 477.57 269.80 
 L 482.09 269.83 
 L 482.09 269.83 
-" clip-path="url(#m5d57c6-pbede264b23)" style="fill: none; stroke: var(--primary); stroke-width: 1.4; stroke-linecap: round"/>
+" clip-path="url(#m5d57c6-pbede264b23)" style="fill: none; stroke: var(--chart-1); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 8.64 270.44 
@@ -1636,13 +1636,13 @@ tosses = [
 <h3>Understanding the Code</h3>
 <p>If you followed this and my older articles that I mentioned in the beginning closely, the code should make kind of sense to you.</p>
 <p>The only weird part should be the context manager in the first line, <code>with pm.Model() as model:</code> . It’s just a programmatic design choice that the PyMC people have made. You open up a model (like you open a file in plain Python) and do things inside this context. In our case, we define distributions and sample.</p>
-<p>We then start defining our prior <em>θ ~ </em> Beta(2, 2), which in PyMC language is</p>
+<p>We then start defining our prior <em><span class="tf" data-t="θ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span><!--/tf--> ~ </em> Beta(2, 2), which in PyMC language is</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>theta = pm.Beta(<span class="hljs-string">&#x27;theta&#x27;</span>, <span class="hljs-number">2</span>, <span class="hljs-number">2</span>)</code></pre></div>
 <p>PyMC distributions always want a name, that’s always the first parameter you have to specify. Usually, I just use the variable name again. Then the two parameters for the Beta distribution follow, in our case <span class="tf" data-t="&lt;em>a &lt;/em>= 2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a = 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>b &lt;/em>= 2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b = 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span><!--/tf-->. Done with the prior!</p>
-<p>Then we have to tell the model how the likelihood works. We already established that a coin flip just follows a Bernoulli distribution Ber(<em>θ</em>). The code for this is</p>
+<p>Then we have to tell the model how the likelihood works. We already established that a coin flip just follows a Bernoulli distribution <span class="tf" data-t="Ber(&lt;em>θ&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{Ber}(\theta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Ber</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span></span></span></span></span><!--/tf-->. The code for this is</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>data = pm.Bernoulli(<span class="hljs-string">&#x27;data&#x27;</span>, theta, observed=tosses)</code></pre></div>
-<p>This way, the model knows that each coin flip is a Bernoulli variable with the parameter <em>θ. </em>.In addition, we easily pass the observed data of 0/1 tosses as a list.</p>
-<blockquote><em>What confused me when using PyMC for the first time: </em>You don’t have to specify the complete likelihood p(data | θ) for all observed data. A single coin flip is enough, as PyMC multiplies these small single coin flip likelihoods together for you, i.e. you specify p(single toss| θ) for each toss and PyMC computes</blockquote>
+<p>This way, the model knows that each coin flip is a Bernoulli variable with the parameter <em><span class="tf" data-t="θ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span><!--/tf-->. </em>.In addition, we easily pass the observed data of 0/1 tosses as a list.</p>
+<blockquote><em>What confused me when using PyMC for the first time: </em>You don’t have to specify the complete likelihood p(data | <span class="tf" data-t="θ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span><!--/tf-->) for all observed data. A single coin flip is enough, as PyMC multiplies these small single coin flip likelihoods together for you, i.e. you specify p(single toss| <span class="tf" data-t="θ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span><!--/tf-->) for each toss and PyMC computes</blockquote>
 <figure class="formula" data-src="img/1-daWCMhfxT9BuNuj6YXSTLg.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mtext>data</mtext><mo>∣</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mtext>toss</mtext><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mtext>toss</mtext><mi>n</mi></msub><mo>∣</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>p</mi><mo stretchy="false">(</mo><msub><mtext>toss</mtext><mi>i</mi></msub><mo>∣</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p(\text{data} \mid \theta) = p(\text{toss}_1, \ldots, \text{toss}_n \mid \theta) = \prod_{i=1}^{n} p(\text{toss}_i \mid \theta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord text"><span class="mord">data</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord"><span class="mord text"><span class="mord">toss</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">toss</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.9291em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∏</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord"><span class="mord text"><span class="mord">toss</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span></span></span></span></span></figure>
 <p>This is done because we always expect the tosses to be stochastically independent of each other.</p>
 <p>At last, let the sampling begin!</p>
@@ -2465,7 +2465,7 @@ L 485.23 259.24
 L 506.33 260.43 
 L 507.95 260.49 
 L 507.95 260.49 
-" clip-path="url(#m5abb61-pdd3e04c56b)" style="fill: none; stroke: var(--primary); stroke-width: 1.75; stroke-linecap: round"/>
+" clip-path="url(#m5abb61-pdd3e04c56b)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 97.43 260.83 
@@ -2521,14 +2521,14 @@ z
   </clipPath>
  </defs>
 </svg><!--/dg--></figure>
-<p>You can see that the mean and also the mode of the posterior distribution is around 57%. The 99% HPD (<strong>highest posterior density</strong>) is a so-called <strong>credible interval</strong> containing <em>θ</em> with a probability of 99%. The HDP especially is the shortest interval with this property. Looking back to the <a href="https://towardsdatascience.com/beginner-friendly-bayesian-inference-2e2839a9ae18" rel="noopener">old article</a>, we can see that we got the same numbers when calculating everything by hand. Nice!</p>
+<p>You can see that the mean and also the mode of the posterior distribution is around 57%. The 99% HPD (<strong>highest posterior density</strong>) is a so-called <strong>credible interval</strong> containing <span class="tf" data-t="&lt;em>θ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span><!--/tf--> with a probability of 99%. The HDP especially is the shortest interval with this property. Looking back to the <a href="https://towardsdatascience.com/beginner-friendly-bayesian-inference-2e2839a9ae18" rel="noopener">old article</a>, we can see that we got the same numbers when calculating everything by hand. Nice!</p>
 <p>So, we can answer the question again:</p>
 <blockquote>If we are expected to give a single number, we would go for 57%. Otherwise, we are able to say that it’s somewhere between 45% and 69% with a probability of 99%.</blockquote>
-<blockquote><strong><em>IMPORTANT: </em></strong>This is a completely different statement than what you can obtain from confidence intervals when tackling this problem the frequentist way. Confidence intervals let you make statements like: “If you compute this interval a lot of times for different data samples from the same distribution, in 99% of the cases the true (fixed) parameter θ<em> </em>lies within the interval.<em>”. </em>This statement is hard to wrap your head around, and actually not what we want to state. But this is a different story. Just remember that a credible interval has an easy inerpretation.</blockquote>
+<blockquote><strong><em>IMPORTANT: </em></strong>This is a completely different statement than what you can obtain from confidence intervals when tackling this problem the frequentist way. Confidence intervals let you make statements like: “If you compute this interval a lot of times for different data samples from the same distribution, in 99% of the cases the true (fixed) parameter <span class="tf" data-t="θ&lt;em> &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span><!--/tf-->lies within the interval.<em>”. </em>This statement is hard to wrap your head around, and actually not what we want to state. But this is a different story. Just remember that a credible interval has an easy inerpretation.</blockquote>
 <h2>Conclusion and Outlook</h2>
 <p>In this article, we have yet again analyzed the coin problem which we have solved analytically already in the past. This time, however, we used PyMC to solve it for us. The code is extremely short and simple (so is the problem), but yields the same results we expected, which is a nice sanity check.</p>
 <p>But the real fun starts now: You can start building more complicated models, such as <a href="https://en.wikipedia.org/wiki/Bayesian_linear_regression" rel="noopener">Bayesian linear regression</a>, where each weight is a parameter, for example with a normally distributed prior for each parameter. By doing this, we have credible intervals around each parameter and even around predictions, which is a great thing to have. You could also implement <a href="https://en.wikipedia.org/wiki/Latent_Dirichlet_allocation" rel="noopener">Latent Dirichlet allocation</a> for unsupervised topic modeling for NLP problems in PyMC or <a href="https://facebook.github.io/prophet/" rel="noopener">Facebook’s Prophet</a> for time series forecasting.</p>
-<p>But you can start smaller. How about you have data that is <a href="https://en.wikipedia.org/wiki/Binomial_distribution" rel="noopener">binomially distributed</a> with parameters <em>n</em> and <em>p</em>, which you want to estimate. You can simulate it via <code>np.random.binomial(<span class="tf" data-t="n=23"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>23</mn></mrow><annotation encoding="application/x-tex">n=23</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">23</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="p=0.1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">p=0.1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.1</span></span></span></span></span><!--/tf-->, size=100)</code> using numpy, for example. <em>p</em> is a probability again, you know which prior works well for that. <em>n</em> is an integer. Distributions over integers are another binomial distribution, or the <a href="https://en.wikipedia.org/wiki/Poisson_distribution" rel="noopener">Poisson distribution</a>, among others. Just play around a bit!</p>
+<p>But you can start smaller. How about you have data that is <a href="https://en.wikipedia.org/wiki/Binomial_distribution" rel="noopener">binomially distributed</a> with parameters <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>p&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span><!--/tf-->, which you want to estimate. You can simulate it via <code>np.random.binomial(<span class="tf" data-t="n=23"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>23</mn></mrow><annotation encoding="application/x-tex">n=23</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">23</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="p=0.1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">p=0.1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.1</span></span></span></span></span><!--/tf-->, size=100)</code> using numpy, for example. <span class="tf" data-t="&lt;em>p&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span><!--/tf--> is a probability again, you know which prior works well for that. <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> is an integer. Distributions over integers are another binomial distribution, or the <a href="https://en.wikipedia.org/wiki/Poisson_distribution" rel="noopener">Poisson distribution</a>, among others. Just play around a bit!</p>
       </div>
       <nav class="article-end" aria-label="More writing">
         <a class="btn btn--outline" href="/writing/">All writing</a>

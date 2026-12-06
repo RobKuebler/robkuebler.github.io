@@ -47,14 +47,14 @@
     <div class="container">
       <div class="prose">
 <h2>Motivation</h2>
-<p>Imagine that, for whatever reason, you want to do a diet consisting of apples and strawberries only. You don’t really favor one fruit over the other, but you want to make sure that you…</p>
+<p>Imagine that, for whatever reason, you want to do a diet consisting of apples and strawberries only. You don’t really favor one fruit over the other, but you want to make sure that you<span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf--></p>
 <ol><li>get enough vitamin C and</li><li>get enough calories.</li></ol>
 <p>In addition to having a different amount of vitamin C and calories, apples and strawberries also come with a different price tag. So it’s natural to ask for the <strong>cheapest</strong> diet that fulfills both of your <em>constraints</em>.</p>
 <h2>Numerical example</h2>
 <p>Let’s say that you want to consume at least <strong>300 mg of vitamin C</strong> (which is way too much, but it makes the problem nicer) each day, as well as at least <strong>2000 calories</strong>. The fruit data looks like this:</p>
 <figure class="table" data-src="img/1-nAphSye8N5qpMDunP8_oaQ.webp"><div class="tbl-box"><p class="tbl-note tbl-pre">per 100 g</p><div class="tbl-wrap" role="region" tabindex="0" aria-label="Nutrients per 100 g: apple has 4.6 mg vitamin C, 52 kcal and costs 0.30 euro; strawberry has 58.8 mg vitamin C, 33 kcal and costs 0.40 euro"><table class="tbl tbl--plain"><thead><tr><th scope="col" class="idx"></th><th scope="col" class="r">Apple</th><th scope="col" class="r">Strawberry</th></tr></thead><tbody><tr><th scope="row" class="idx">Vitamin C (mg)</th><td class="r">4.6</td><td class="r">58.8</td></tr><tr><th scope="row" class="idx">Calories (kcal)</th><td class="r">52</td><td class="r">33</td></tr><tr><th scope="row" class="idx">Price (€)</th><td class="r">0.30</td><td class="r">0.40</td></tr></tbody></table></div></div></figure>
-<p>How can you find the optimal combination of apples and strawberries now? It is always good to start with variables: We denote the mass of apples you consume each day as <em>A</em>, and the mass of strawberries as <em>S </em> (both in 100 g units)<em>. </em>Since <em>A</em> and <em>S</em> are quantities, <strong>they should both be greater or equal to zero</strong>.</p>
-<p>With these definitions, we can write the costs in terms of <em>A</em>, <em>S</em>, and the prices: <strong><span class="tf" data-t="&lt;em>c&lt;/em> = 0.3*&lt;em>A&lt;/em> + 0.4*&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0.3</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">c = 0.3\cdot A + 0.4\cdot S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf--></strong>. <em>c</em> should be minimized, but this is easy so far: <em>Don’t eat anything, spend 0€. </em>However, we did not incorporate our nutrition constraints at the moment. They are <strong><span class="tf" data-t="4.6*&lt;em>A&lt;/em> + 58.8*&lt;em>S&lt;/em> ≥ 300"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.6</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>58.8</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">4.6\cdot A + 58.8\cdot S \geq 300</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4.6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">58.8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">300</span></span></span></span></span><!--/tf--></strong> and <strong><span class="tf" data-t="52*&lt;em>A&lt;/em> + 33*&lt;em>S&lt;/em> ≥ 2000"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>52</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>33</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>2000</mn></mrow><annotation encoding="application/x-tex">52\cdot A + 33\cdot S \geq 2000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">52</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">33</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2000</span></span></span></span></span><!--/tf--></strong>. The diet <span class="tf" data-t="&lt;em>A &lt;/em>= 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>S &lt;/em>= 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf--> violates these constraints and is hence not a solution.</p>
+<p>How can you find the optimal combination of apples and strawberries now? It is always good to start with variables: We denote the mass of apples you consume each day as <span class="tf" data-t="&lt;em>A&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span><!--/tf-->, and the mass of strawberries as <em><span class="tf" data-t="S"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf--> </em> (both in 100 <span class="tf" data-t="g"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span><!--/tf--> units)<em>. </em>Since <em>A</em> and <span class="tf" data-t="&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf--> are quantities, <strong>they should both be greater or equal to zero</strong>.</p>
+<p>With these definitions, we can write the costs in terms of <span class="tf" data-t="&lt;em>A&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf-->, and the prices: <strong><span class="tf" data-t="&lt;em>c&lt;/em> = 0.3*&lt;em>A&lt;/em> + 0.4*&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0.3</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">c = 0.3\cdot A + 0.4\cdot S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf--></strong>. <span class="tf" data-t="&lt;em>c&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span><!--/tf--> should be minimized, but this is easy so far: <em>Don’t eat anything, spend 0€. </em>However, we did not incorporate our nutrition constraints at the moment. They are <strong><span class="tf" data-t="4.6*&lt;em>A&lt;/em> + 58.8*&lt;em>S&lt;/em> ≥ 300"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.6</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>58.8</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">4.6\cdot A + 58.8\cdot S \geq 300</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4.6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">58.8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">300</span></span></span></span></span><!--/tf--></strong> and <strong><span class="tf" data-t="52*&lt;em>A&lt;/em> + 33*&lt;em>S&lt;/em> ≥ 2000"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>52</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>33</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>2000</mn></mrow><annotation encoding="application/x-tex">52\cdot A + 33\cdot S \geq 2000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">52</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">33</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2000</span></span></span></span></span><!--/tf--></strong>. The diet <span class="tf" data-t="&lt;em>A &lt;/em>= 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>S &lt;/em>= 0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><!--/tf--> violates these constraints and is hence not a solution.</p>
 <blockquote>The problem above is a simple case of a <em>linear program</em> with two variables and four constraints which can be solved via <em>linear programming</em>.</blockquote>
 <p>In a leaner notation, we have to solve the following problem:</p>
 <figure class="formula" data-src="img/1-k2h3fDemqjntoIUuhIoAIw.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.16em" columnalign="right left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>minimize</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>c</mi><mo>=</mo><mn>0.3</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mi>S</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>subject to</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>4.6</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>58.8</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>300</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>52</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>33</mn><mo>⋅</mo><mi>S</mi><mo>≥</mo><mn>2000</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>A</mi><mo>≥</mo><mn>0</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>S</mi><mo>≥</mo><mn>0</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{array}{rl}\text{minimize} &amp; c = 0.3 \cdot A + 0.4 \cdot S\\ \text{subject to} &amp; 4.6 \cdot A + 58.8 \cdot S \geq 300\\ &amp; 52 \cdot A + 33 \cdot S \geq 2000\\ &amp; A \geq 0\\ &amp; S \geq 0\end{array}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:6em;vertical-align:-2.75em;"></span><span class="mord"><span class="mtable"><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.25em;"><span style="top:-5.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">minimize</span></span></span></span><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">subject to</span></span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"></span></span><span style="top:-0.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.75em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.25em;"><span style="top:-5.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4.6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">58.8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">300</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">52</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">33</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">2000</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span><span style="top:-0.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.75em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span></span></span></span></span></span></span></figure>
@@ -290,7 +290,7 @@ L 543.31 34.64
    </g>
    <g>
     <defs>
-     <path id="mc76d1d-madefedc0d7" d="M 47.31 -355.64 
+     <path id="mc76d1d-m0ba9ae4881" d="M 47.31 -355.64 
 L 47.31 -298.72 
 L 49.81 -297.49 
 L 52.30 -296.25 
@@ -696,14 +696,14 @@ z
 "/>
     </defs>
     <g clip-path="url(#mc76d1d-pcc9b1ad743)">
-     <use xlink:href="#mc76d1d-madefedc0d7" x="0" y="390.28" style="fill: var(--primary); fill-opacity: 0.18"/>
+     <use xlink:href="#mc76d1d-m0ba9ae4881" x="0" y="390.28" style="fill: var(--chart-1); fill-opacity: 0.18"/>
     </g>
    </g>
    <g>
     <path d="M 47.31 91.55 
 L 543.31 337.61 
 L 543.31 337.61 
-" clip-path="url(#mc76d1d-pcc9b1ad743)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#mc76d1d-pcc9b1ad743)" style="fill: none; stroke: var(--chart-4); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 47.31 342.64 
@@ -726,7 +726,7 @@ L 543.31 342.64
      <path d="M 55.11 19.16 
 L 65.51 19.16 
 L 75.91 19.16 
-" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="83.71" y="23.71" transform="rotate(-0 83.71 23.71)">Vitamin C</text>
@@ -995,7 +995,7 @@ L 543.31 34.64
    </g>
    <g>
     <defs>
-     <path id="m37a5af-m011e5b6636" d="M 47.31 -355.64 
+     <path id="m37a5af-m03a30ced67" d="M 47.31 -355.64 
 L 47.31 -298.72 
 L 49.81 -297.49 
 L 52.30 -296.25 
@@ -1401,12 +1401,12 @@ z
 "/>
     </defs>
     <g clip-path="url(#m37a5af-pcc9b1ad743)">
-     <use xlink:href="#m37a5af-m011e5b6636" x="0" y="390.28" style="fill: var(--terracotta-700); fill-opacity: 0.1"/>
+     <use xlink:href="#m37a5af-m03a30ced67" x="0" y="390.28" style="fill: var(--chart-4); fill-opacity: 0.1"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m37a5af-md4038ae488" d="M 47.31 -355.64 
+     <path id="m37a5af-m6db6444e9b" d="M 47.31 -355.64 
 L 47.31 -195.71 
 L 49.81 -195.65 
 L 52.30 -195.59 
@@ -1812,12 +1812,12 @@ z
 "/>
     </defs>
     <g clip-path="url(#m37a5af-pcc9b1ad743)">
-     <use xlink:href="#m37a5af-md4038ae488" x="0" y="390.28" style="fill: var(--lake-700); fill-opacity: 0.1"/>
+     <use xlink:href="#m37a5af-m6db6444e9b" x="0" y="390.28" style="fill: var(--chart-2); fill-opacity: 0.1"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m37a5af-m823f48191a" d="M 47.31 -355.64 
+     <path id="m37a5af-m09ae01cb95" d="M 47.31 -355.64 
 L 47.31 -298.72 
 L 49.81 -297.49 
 L 52.30 -296.25 
@@ -2223,20 +2223,20 @@ z
 "/>
     </defs>
     <g clip-path="url(#m37a5af-pcc9b1ad743)">
-     <use xlink:href="#m37a5af-m823f48191a" x="0" y="390.28" style="fill: var(--primary); fill-opacity: 0.3"/>
+     <use xlink:href="#m37a5af-m09ae01cb95" x="0" y="390.28" style="fill: var(--chart-1); fill-opacity: 0.3"/>
     </g>
    </g>
    <g>
     <path d="M 47.31 91.55 
 L 543.31 337.61 
 L 543.31 337.61 
-" clip-path="url(#m37a5af-pcc9b1ad743)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#m37a5af-pcc9b1ad743)" style="fill: none; stroke: var(--chart-4); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 47.31 194.56 
 L 543.31 206.78 
 L 543.31 206.78 
-" clip-path="url(#m37a5af-pcc9b1ad743)" style="fill: none; stroke: var(--lake-700); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#m37a5af-pcc9b1ad743)" style="fill: none; stroke: var(--chart-2); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 47.31 342.64 
@@ -2253,7 +2253,7 @@ L 543.31 342.64
      <path d="M 55.11 19.16 
 L 65.51 19.16 
 L 75.91 19.16 
-" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="83.71" y="23.71" transform="rotate(-0 83.71 23.71)">Vitamin C</text>
@@ -2262,7 +2262,7 @@ L 75.91 19.16
      <path d="M 170.12 19.16 
 L 180.52 19.16 
 L 190.92 19.16 
-" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="198.72" y="23.71" transform="rotate(-0 198.72 23.71)">Calories</text>
@@ -2273,7 +2273,7 @@ L 295.26 23.71
 L 295.26 14.61 
 L 274.46 14.61 
 z
-" style="fill: var(--primary)"/>
+" style="fill: var(--chart-1)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="303.06" y="23.71" transform="rotate(-0 303.06 23.71)">feasible region</text>
@@ -2287,9 +2287,9 @@ z
   </clipPath>
  </defs>
 </svg><!--/dg--></figure>
-<p>Also, we have the constraints that <em>A</em> and <em>S</em> should be positive, but that’s how I restricted the plot anyway. This means that the solution that we search for <strong>has to be somewhere in the top right region</strong> with the crosshatch pattern because only these points respect all the constraints. We call this region the <em>feasible region</em>.</p>
-<p>Ok, we know <strong>where</strong> to look now, but what was the goal again? <strong>Minimizing 0.3*<em>A</em> + 0.4*<em>S</em>!</strong></p>
-<p>We can now blindly plug in some values from the feasible region but as there is an infinite amount of points we can’t expect to get the correct solution. For example, <span class="tf" data-t="&lt;em>A &lt;/em>= 60"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">A = 60</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">60</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>S &lt;/em>= 3"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">S = 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span><!--/tf--> is a candidate. The costs for this diet are <span class="tf" data-t="0.3*60 + 0.4*3 = 19.2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mo>⋅</mo><mn>60</mn><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mn>3</mn><mo>=</mo><mn>19.2</mn></mrow><annotation encoding="application/x-tex">0.3\cdot 60 + 0.4\cdot 3 = 19.2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">60</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">19.2</span></span></span></span></span><!--/tf--> € and it consists of <strong>6 kg of apples and 300 g strawberries</strong>.</p>
+<p>Also, we have the constraints that <em>A</em> and <span class="tf" data-t="&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf--> should be positive, but that’s how I restricted the plot anyway. This means that the solution that we search for <strong>has to be somewhere in the top right region</strong> with the crosshatch pattern because only these points respect all the constraints. We call this region the <em>feasible region</em>.</p>
+<p>Ok, we know <strong>where</strong> to look now, but what was the goal again? <strong>Minimizing <span class="tf" data-t="0.3*&lt;em>A&lt;/em> + 0.4*&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mo>⋅</mo><mi>A</mi><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">0.3 \cdot A + 0.4 \cdot S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf-->!</strong></p>
+<p>We can now blindly plug in some values from the feasible region but as there is an infinite amount of points we can’t expect to get the correct solution. For example, <span class="tf" data-t="&lt;em>A &lt;/em>= 60"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">A = 60</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">60</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>S &lt;/em>= 3"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">S = 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span><!--/tf--> is a candidate. The costs for this diet are <span class="tf" data-t="0.3*60 + 0.4*3 = 19.2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mo>⋅</mo><mn>60</mn><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mn>3</mn><mo>=</mo><mn>19.2</mn></mrow><annotation encoding="application/x-tex">0.3\cdot 60 + 0.4\cdot 3 = 19.2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">60</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">19.2</span></span></span></span></span><!--/tf--> € and it consists of <strong>6 kg of apples and 300 <span class="tf" data-t="g"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span><!--/tf--> strawberries</strong>.</p>
 <blockquote>6 kg of apples a day keeps every doctor forever away.</blockquote>
 <figure class="diagram" data-src="img/1-Qb3UDyXa35Zxt8U68G-WFQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 556.254531 390.282109" width="556" role="img" aria-label="Feasible region above both lines with a cross at S=3, A=60 labelled as some solution candidate.">
  <g>
@@ -2518,7 +2518,7 @@ L 543.31 34.64
    </g>
    <g>
     <defs>
-     <path id="m55b35d-m011e5b6636" d="M 47.31 -355.64 
+     <path id="m55b35d-m03a30ced67" d="M 47.31 -355.64 
 L 47.31 -298.72 
 L 49.81 -297.49 
 L 52.30 -296.25 
@@ -2924,12 +2924,12 @@ z
 "/>
     </defs>
     <g clip-path="url(#m55b35d-pcc9b1ad743)">
-     <use xlink:href="#m55b35d-m011e5b6636" x="0" y="390.28" style="fill: var(--terracotta-700); fill-opacity: 0.1"/>
+     <use xlink:href="#m55b35d-m03a30ced67" x="0" y="390.28" style="fill: var(--chart-4); fill-opacity: 0.1"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m55b35d-md4038ae488" d="M 47.31 -355.64 
+     <path id="m55b35d-m6db6444e9b" d="M 47.31 -355.64 
 L 47.31 -195.71 
 L 49.81 -195.65 
 L 52.30 -195.59 
@@ -3335,12 +3335,12 @@ z
 "/>
     </defs>
     <g clip-path="url(#m55b35d-pcc9b1ad743)">
-     <use xlink:href="#m55b35d-md4038ae488" x="0" y="390.28" style="fill: var(--lake-700); fill-opacity: 0.1"/>
+     <use xlink:href="#m55b35d-m6db6444e9b" x="0" y="390.28" style="fill: var(--chart-2); fill-opacity: 0.1"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="m55b35d-m823f48191a" d="M 47.31 -355.64 
+     <path id="m55b35d-m09ae01cb95" d="M 47.31 -355.64 
 L 47.31 -298.72 
 L 49.81 -297.49 
 L 52.30 -296.25 
@@ -3746,20 +3746,20 @@ z
 "/>
     </defs>
     <g clip-path="url(#m55b35d-pcc9b1ad743)">
-     <use xlink:href="#m55b35d-m823f48191a" x="0" y="390.28" style="fill: var(--primary); fill-opacity: 0.3"/>
+     <use xlink:href="#m55b35d-m09ae01cb95" x="0" y="390.28" style="fill: var(--chart-1); fill-opacity: 0.3"/>
     </g>
    </g>
    <g>
     <path d="M 47.31 91.55 
 L 543.31 337.61 
 L 543.31 337.61 
-" clip-path="url(#m55b35d-pcc9b1ad743)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#m55b35d-pcc9b1ad743)" style="fill: none; stroke: var(--chart-4); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 47.31 194.56 
 L 543.31 206.78 
 L 543.31 206.78 
-" clip-path="url(#m55b35d-pcc9b1ad743)" style="fill: none; stroke: var(--lake-700); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#m55b35d-pcc9b1ad743)" style="fill: none; stroke: var(--chart-2); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 47.31 342.64 
@@ -3779,7 +3779,7 @@ L 543.31 342.64
      <path d="M 55.11 19.16 
 L 65.51 19.16 
 L 75.91 19.16 
-" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="83.71" y="23.71" transform="rotate(-0 83.71 23.71)">Vitamin C</text>
@@ -3788,7 +3788,7 @@ L 75.91 19.16
      <path d="M 170.12 19.16 
 L 180.52 19.16 
 L 190.92 19.16 
-" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="198.72" y="23.71" transform="rotate(-0 198.72 23.71)">Calories</text>
@@ -3799,7 +3799,7 @@ L 295.26 23.71
 L 295.26 14.61 
 L 274.46 14.61 
 z
-" style="fill: var(--primary)"/>
+" style="fill: var(--chart-1)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="303.06" y="23.71" transform="rotate(-0 303.06 23.71)">feasible region</text>
@@ -3834,7 +3834,7 @@ z
   </clipPath>
  </defs>
 </svg><!--/dg--></figure>
-<p>Can you think of a better candidate? To minimize the costs, small values of <em>A</em> and <em>S</em> are favorable, so how we move from the ✖ to the bottom and left?</p>
+<p>Can you think of a better candidate? To minimize the costs, small values of <em>A</em> and <span class="tf" data-t="&lt;em>S&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></span><!--/tf--> are favorable, so how we move from the ✖ to the bottom and left?</p>
 <figure class="diagram" data-src="img/1-hDbGbo6mwXFWcVFfamlqgA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 556.254531 390.282109" width="556" role="img" aria-label="Same feasible region with a second cross at the corner where both lines meet, around S=2.2 and A=37, labelled as a better solution.">
  <g>
   <g>
@@ -4062,7 +4062,7 @@ L 543.31 34.64
    </g>
    <g>
     <defs>
-     <path id="mde79af-m011e5b6636" d="M 47.31 -355.64 
+     <path id="mde79af-m03a30ced67" d="M 47.31 -355.64 
 L 47.31 -298.72 
 L 49.81 -297.49 
 L 52.30 -296.25 
@@ -4468,12 +4468,12 @@ z
 "/>
     </defs>
     <g clip-path="url(#mde79af-pcc9b1ad743)">
-     <use xlink:href="#mde79af-m011e5b6636" x="0" y="390.28" style="fill: var(--terracotta-700); fill-opacity: 0.1"/>
+     <use xlink:href="#mde79af-m03a30ced67" x="0" y="390.28" style="fill: var(--chart-4); fill-opacity: 0.1"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="mde79af-md4038ae488" d="M 47.31 -355.64 
+     <path id="mde79af-m6db6444e9b" d="M 47.31 -355.64 
 L 47.31 -195.71 
 L 49.81 -195.65 
 L 52.30 -195.59 
@@ -4879,12 +4879,12 @@ z
 "/>
     </defs>
     <g clip-path="url(#mde79af-pcc9b1ad743)">
-     <use xlink:href="#mde79af-md4038ae488" x="0" y="390.28" style="fill: var(--lake-700); fill-opacity: 0.1"/>
+     <use xlink:href="#mde79af-m6db6444e9b" x="0" y="390.28" style="fill: var(--chart-2); fill-opacity: 0.1"/>
     </g>
    </g>
    <g>
     <defs>
-     <path id="mde79af-m823f48191a" d="M 47.31 -355.64 
+     <path id="mde79af-m09ae01cb95" d="M 47.31 -355.64 
 L 47.31 -298.72 
 L 49.81 -297.49 
 L 52.30 -296.25 
@@ -5290,20 +5290,20 @@ z
 "/>
     </defs>
     <g clip-path="url(#mde79af-pcc9b1ad743)">
-     <use xlink:href="#mde79af-m823f48191a" x="0" y="390.28" style="fill: var(--primary); fill-opacity: 0.3"/>
+     <use xlink:href="#mde79af-m09ae01cb95" x="0" y="390.28" style="fill: var(--chart-1); fill-opacity: 0.3"/>
     </g>
    </g>
    <g>
     <path d="M 47.31 91.55 
 L 543.31 337.61 
 L 543.31 337.61 
-" clip-path="url(#mde79af-pcc9b1ad743)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#mde79af-pcc9b1ad743)" style="fill: none; stroke: var(--chart-4); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 47.31 194.56 
 L 543.31 206.78 
 L 543.31 206.78 
-" clip-path="url(#mde79af-pcc9b1ad743)" style="fill: none; stroke: var(--lake-700); stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#mde79af-pcc9b1ad743)" style="fill: none; stroke: var(--chart-2); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
     <path d="M 47.31 342.64 
@@ -5331,7 +5331,7 @@ Q 265.80 215.95 265.80 201.94
      <path d="M 55.11 19.16 
 L 65.51 19.16 
 L 75.91 19.16 
-" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="83.71" y="23.71" transform="rotate(-0 83.71 23.71)">Vitamin C</text>
@@ -5340,7 +5340,7 @@ L 75.91 19.16
      <path d="M 170.12 19.16 
 L 180.52 19.16 
 L 190.92 19.16 
-" style="fill: none; stroke: var(--lake-700); stroke-width: 2.25; stroke-linecap: round"/>
+" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="198.72" y="23.71" transform="rotate(-0 198.72 23.71)">Calories</text>
@@ -5351,7 +5351,7 @@ L 295.26 23.71
 L 295.26 14.61 
 L 274.46 14.61 
 z
-" style="fill: var(--primary)"/>
+" style="fill: var(--chart-1)"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="303.06" y="23.71" transform="rotate(-0 303.06 23.71)">feasible region</text>
