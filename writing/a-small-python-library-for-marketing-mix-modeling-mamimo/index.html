@@ -47,12 +47,12 @@
     <div class="container">
       <div class="prose">
 <p>Hello! I noticed that people are really interested in my articles about marketing mix modeling, and that’s why I have created a small present for you: a small library that helps you create simple marketing mix models yourself! In this article, I will show you how to use it.</p>
-<blockquote><strong><em>⚠ Obligatory warning ⚠:</em></strong><em> I tried my best to make this library as solid and error-free as possible. However, there might still be bugs, so please always do some sanity checks afterwards before reporting anything to the stakeholders. If you spot an error or request a feature, just drop me a message or — even better — create a </em><a href="https://github.com/Garve/mamimo" rel="noopener"><em>pull request on Github</em></a><em>! 😉</em></blockquote>
+<blockquote><strong><em> Obligatory warning:</em></strong><em> I tried my best to make this library as solid and error-free as possible. However, there might still be bugs, so please always do some sanity checks afterwards before reporting anything to the stakeholders. If you spot an error or request a feature, just drop me a message or — even better — create a </em><a href="https://github.com/Garve/mamimo" rel="noopener"><em>pull request on Github</em></a><em>! </em></blockquote>
 <p>In case you don’t know what marketing mix modeling is, imagine you are in a company selling stuff. To sell even more of that said stuff, you do advertising. At some point, you want to know how good your advertising was performing per channel, i.e., TV, radio, web banners, … and answer questions like: “This 1000 € that I put into TV ads that week, by how much did this increase my revenue?”. Marketing mix modeling is a simple way to do that. You can find more information in my articles about it:</p>
 <p><a href="https://towardsdatascience.com/introduction-to-marketing-mix-modeling-in-python-d0dd81f4e794" rel="noopener">Introduction to Marketing Mix Modeling in Python</a></p>
 <p><a href="https://towardsdatascience.com/an-upgraded-marketing-mix-modeling-in-python-5ebb3bddc1b6" rel="noopener">An Upgraded Marketing Mix Modeling in Python</a></p>
 <p>The library I created is creatively called <a href="https://github.com/Garve/mamimo" rel="noopener"><strong>MaMiMo</strong></a>, and if you know how to use scikit-learn, you can also use this one. Let the fun begin with a simple</p>
-<blockquote><code>pip install mamimo</code></blockquote>
+<p><code>pip install mamimo</code></p>
 <h2>A Small Example</h2>
 <p>If you have read both of the top articles — which I assume from now on — you probably remember that we used an artificial dataset there. We then defined some saturation and carryover transformations to conduct marketing mix modeling. I put a similar but slightly more complicated example dataset into mamimo to get you started:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> mamimo.datasets <span class="hljs-keyword">import</span> load_fake_mmm
@@ -104,7 +104,7 @@ model = Pipeline([
 <span class="hljs-comment"># Output:</span>
 <span class="hljs-comment"># 0.10985072579909416</span></code></pre></div>
 <figure><img src="img/1-3HdCf58ZXMnuGlsX6egOgg.webp" alt="Observed weekly sales versus a first untuned model's predictions, which oscillate between 11,000 and 21,000 with no trend and miss the spike." width="835" height="557" loading="lazy"></figure>
-<p>Even training and evaluation on the same set <strong>(never 👏 do 👏 that 👏in 👏 production 👏)</strong> yields a pretty bad result — we are <strong>underfitting</strong>. So, let us tune some hyperparameters.</p>
+<p>Even training and evaluation on the same set <strong>(never  do  that in  production)</strong> yields a pretty bad result — we are <strong>underfitting</strong>. So, let us tune some hyperparameters.</p>
 <h3>Hyperparameter Tuning</h3>
 <p>Let us use sklearn’s <code>RandomSearchCV</code> today to tune the hyperparameters. We will tune the saturation exponent and the carryover strength and length for all channels separately. You can address the <strong>radio carryover length</strong> via <code>adstock__radio_pipe__carryover__window</code>, for example.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> scipy.stats <span class="hljs-keyword">import</span> uniform, randint

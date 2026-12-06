@@ -106,19 +106,15 @@
 .feature-article h4 a { color: var(--text); text-decoration: none; }
 .feature-article:hover h4 a, .feature-article h4 a:focus-visible { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .feature-article .read { margin-top: auto; padding-top: var(--space-2); color: var(--link); display: inline-flex; align-items: center; gap: var(--space-1); }
-.feature-article .views { font-weight: 600; }
 .article-list { margin-top: var(--space-8); border-bottom: 1px solid var(--border); }
 .article-row { display: flex; gap: var(--space-6); align-items: baseline; padding-block: var(--space-6); border-top: 1px solid var(--border); color: var(--text); text-decoration: none; }
 .article-row .article-text { min-width: 0; }
 .article-row:hover { color: var(--text); text-decoration: none; }
 .article-row:hover .article-text .h3, .article-row:focus-visible .article-text .h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.article-views { flex: none; width: 72px; display: flex; flex-direction: column; }
-.article-views .h3 { color: var(--text); font-variant-numeric: tabular-nums; }
 .article-row > .ext { flex: none; align-self: center; color: var(--text-muted); }
 @media (max-width: 480px) {
   /* Phone: the view count sits above the title so the title gets the full width */
   .article-row { flex-wrap: wrap; row-gap: var(--space-1); }
-  .article-views { width: auto; flex-basis: 100%; flex-direction: row; align-items: baseline; gap: var(--space-2); }
   .article-row .article-text { flex: 1 1 0; }
 }
 .article-text { flex: 1; display: flex; flex-direction: column; gap: var(--space-1); }

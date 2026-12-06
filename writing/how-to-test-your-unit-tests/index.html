@@ -84,7 +84,7 @@
 <p>The output will look like this:</p>
 <figure><img src="img/1-RkzIBoze61DaN55XVpweWw.webp" alt="Terminal output of mutmut: 3 mutants checked, 2 killed and 1 survived, circled in red." width="1705" height="1066" loading="lazy"></figure>
 <p>You can see several things here, especially <strong>at the bottom</strong>:</p>
-<ol><li>Three mutants were created. (<em>side note: + to -, / to *, 2 to 3 in our case</em>)</li><li>Two out of these three mutants were <em>killed</em>, meaning that the unit test that passed before failed after the file was changed, which is good 🎉.</li><li>One mutant survived, meaning that the test still passed although the source code changed. This is bad 🙁. We have even seen this survivor already:</li></ol>
+<ol><li>Three mutants were created. (<em>side note: + to -, / to *, 2 to 3 in our case</em>)</li><li>Two out of these three mutants were <em>killed</em>, meaning that the unit test that passed before failed after the file was changed, which is good.</li><li>One mutant survived, meaning that the test still passed although the source code changed. This is bad. We have even seen this survivor already:</li></ol>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">mean</span>(<span class="hljs-params">x, y</span>): 
     <span class="hljs-keyword">return</span> (x-y) / <span class="hljs-number">2</span> <span class="hljs-comment"># the surviving mutant</span></code></pre></div>
 <p>You can also create an HTML report via <code>mutmut html</code> and open it in a browser:</p>
@@ -93,7 +93,7 @@
 <blockquote><strong><em>Note:</em></strong><em> Sometimes two weak single tests can make one better test suite. For example, if you add the assertion </em><code><em>assert mean(-1, 1) == 0</em></code><em> — another weak test as the mutant </em><code><em>return (x+y) * 2</em></code><em> would survive — in total no mutant would survive mutmut’s procedure, improving the test suite.</em></blockquote>
 <h2>Conclusion</h2>
 <p>In this article, we have seen that passing tests and even 100% test coverage can be deceiving. A passing test is nice, but if it still passes even after changing the function that is being tested, this is a red flag that indicates that the test might be weak.</p>
-<p>Mutation testing offers a structured way of changing (mutating) the function. The Python library mutmut even allows us to change our source code automatically (a backup is created beforehand) and check which tests still pass (🙁) and which ones fail after the mutation (🎉).</p>
+<p>Mutation testing offers a structured way of changing (mutating) the function. The Python library mutmut even allows us to change our source code automatically (a backup is created beforehand) and check which tests still pass () and which ones fail after the mutation ().</p>
 <p>This hardens your test suite, which in turn lets you produce the correct code that is necessary for faultless analyses.</p>
       </div>
       <nav class="article-end" aria-label="More writing">
