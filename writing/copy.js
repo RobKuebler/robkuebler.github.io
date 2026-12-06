@@ -2,6 +2,7 @@
 document.querySelectorAll('.code').forEach((box) => {
   const btn = box.querySelector('.code-copy');
   const code = box.querySelector('pre');
+  btn.setAttribute('aria-live', 'polite');
   btn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(code.innerText);
