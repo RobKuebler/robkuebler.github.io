@@ -100,6 +100,8 @@
 .author-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4) var(--space-12); margin-bottom: var(--space-12); }
 .author-row .entry-meta { gap: 0; }
 .author-row .lead { flex: 999 1 480px; }
+.writing-cta { margin: calc(-1 * var(--space-4)) 0 var(--space-12); }
+.writing-cta .btn { font-size: 1.125rem; min-height: 56px; padding-inline: var(--space-8); }
 .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-6); }
 .feature-article { position: relative; transition: box-shadow .25s var(--ease-out); }
 .feature-article:hover, .feature-article:has(.stretched:focus-visible) { box-shadow: var(--shadow-md); }
