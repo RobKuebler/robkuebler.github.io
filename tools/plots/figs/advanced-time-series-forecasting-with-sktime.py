@@ -1,7 +1,7 @@
 import warnings
 import numpy as np
 import pandas as pd
-from style import *
+from charts import *
 from registry import figure
 
 warnings.filterwarnings("ignore")
@@ -23,10 +23,10 @@ yr = lambda s: np.array([p.year for p in s.index])
 
 
 def series_plot(series, ylabel="TOTEMP", ylim=None, h=330, last_label_pad=0.0):
-    """series: list of (label, pandas Series, colour); lines are labelled directly at their right end (legend if crowded)."""
+    """series: list of (label, pandas Series, colour); legend above the plot."""
     fig, ax = fig_ax(640, h)
-    for label, s, col in series:
-        ax.plot(yr(s), s.values, color=col, marker="o", ms=4.5, mec=C.bg, mew=1.2)
+    lines(ax, [(label, (yr(s), s.values), col) for label, s, col in series], marker=True)
+    if len(series) == 1: ax.get_legend().remove()
     ax.set_ylabel(ylabel)
     ax.xaxis.set_major_locator(plt.MultipleLocator(2))
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:,.0f}".replace(",", " ")))
@@ -34,15 +34,9 @@ def series_plot(series, ylabel="TOTEMP", ylim=None, h=330, last_label_pad=0.0):
     return fig, ax
 
 
-def legend_out(ax, series, loc="upper left"):
-    from matplotlib.lines import Line2D
-    ax.legend([Line2D([0], [0], color=c, marker="o", ms=4.5, mec=C.bg) for _, _, c in series], [l for l, _, _ in series], loc=loc)
-
-
 def forecast_fig(pred, pred_label, pred_col=C.c1, ylim=None):
     ser = [("Train", y_train, C.primary), ("Test", y_test, C.c4), (pred_label, pred, pred_col)]
     fig, ax = series_plot(ser)
-    legend_out(ax, ser)
     if ylim: ax.set_ylim(*ylim)
     return fig
 
@@ -51,7 +45,6 @@ def forecast_fig(pred, pred_label, pred_col=C.c1, ylim=None):
 def split_plot():
     ser = [("Train", y_train, C.primary), ("Test", y_test, C.c4)]
     fig, ax = series_plot(ser)
-    legend_out(ax, ser)
     return fig
 
 
@@ -79,7 +72,6 @@ def trend_plot():
     d = Detrender().fit(y_train)
     ser = [("Train", y_train, C.primary), ("Trend", y_train - d.transform(y_train), C.c1)]
     fig, ax = series_plot(ser)
-    legend_out(ax, ser)
     return fig
 
 
@@ -87,7 +79,7 @@ def trend_plot():
 def detrended_plot():
     d = Detrender().fit(y_train).transform(y_train)
     fig, ax = series_plot([("Detrended", d, C.primary)], ylabel="TOTEMP (detrended)")
-    ax.axhline(0, color=C.axis, lw=1.25)
+    ref(ax, y=0, color=C.axis)
     return fig
 
 
@@ -102,7 +94,7 @@ def pipeline_plot():
 def diff_plot():
     d = Differencer().fit(y_train).transform(y_train)
     fig, ax = series_plot([("Difference", d, C.primary)], ylabel="TOTEMP (first difference)")
-    ax.axhline(0, color=C.axis, lw=1.25)
+    ref(ax, y=0, color=C.axis)
     return fig
 
 

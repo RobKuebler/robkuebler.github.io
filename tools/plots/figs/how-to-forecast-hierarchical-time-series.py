@@ -2,7 +2,7 @@ import warnings
 import numpy as np
 import matplotlib.pyplot as plt
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
-from style import *
+from charts import *
 from registry import figure
 
 warnings.filterwarnings("ignore")
@@ -54,14 +54,12 @@ def all_forecasts():
     names = ["sales_cat_A", "sales_cat_B", "sales_dog_C", "sales_dog_D", "sales_dog_E", "sales_cat", "sales_dog", "sales_total"]
     fig, axes = plt.subplots(4, 2, figsize=(640 / 72, 760 / 72))
     for ax, k in zip(axes.ravel(), names):
-        ax.plot(t, series[k], color=C.primary, lw=1.4)
-        ax.plot(np.arange(140, 200), test_fc[k], color=C.c1, lw=1.4)
-        ax.plot(np.arange(200, 260), future_fc[k], color=C.c1, lw=1.4)
-        ax.set_title(nice(k), fontsize=13.5)
+        lines(ax, [(None, (t, series[k]), C.primary), (None, (np.arange(140, 200), test_fc[k]), C.c1), (None, (np.arange(200, 260), future_fc[k]), C.c1)], weight="thin")
+        ax.set_title(nice(k), fontsize=13.5, loc="left")
         ax.set_xlim(0, 260); ax.set_xticks([0, 50, 100, 150, 200, 250])
         ax.tick_params(labelsize=12); ax.grid(axis="x", visible=False)
-    axes[0, 0].plot([], [], color=C.primary, label="history"); axes[0, 0].plot([], [], color=C.c1, label="forecast")
-    axes[0, 0].legend(loc="upper left", fontsize=12, ncol=2, handlelength=1.2, columnspacing=1)
+    legend(axes[0, 0], [("history", "line", C.primary), ("forecast", "line", C.c1)])
+    axes[0, 1].set_title(axes[0, 1].get_title(loc="left"), fontsize=13.5, loc="left", pad=36)   # same title height as the first panel
     fig.tight_layout(h_pad=1.2, w_pad=1.5)
     return fig
 
@@ -77,11 +75,8 @@ def line_fig(h=300):
 def bottom_up():
     fig, ax = line_fig(300)
     x = np.arange(140, 200)
-    ax.plot(x, series["sales_total"][140:], color=C.subtle, lw=1.5, label="history")
-    ax.plot(x, test_fc["sales_total"], color=C.c4, label="direct forecast")
-    ax.plot(x, bottom_up_test, color=C.c1, label="bottom-up forecast")
+    lines(ax, [("history", (x, series["sales_total"][140:]), C.subtle), ("direct forecast", (x, test_fc["sales_total"])), ("bottom-up forecast", (x, bottom_up_test), C.c1)])
     ax.set_ylabel("sales total")
-    ax.legend(loc="upper right", ncol=3, fontsize=12.5, handlelength=1.4, columnspacing=1.2, bbox_to_anchor=(1, 1.16))
     return fig
 
 
@@ -90,11 +85,8 @@ def bottom_up():
 def top_down_all():
     fig, ax = fig_ax(640, 340)
     x = np.arange(200, 260)
-    cols = {"sales_total": C.primary, "sales_dog": C.c4, "sales_cat": C.c1, "sales_cat_B": C.c2, "sales_cat_A": C.c3}
-    for k, c in cols.items():
-        ax.plot(x, td_future[k], color=c)
-        ax.text(261, td_future[k][-1], nice(k).replace("sales ", ""), color=c, va="center", fontsize=13, fontweight="bold")
-    ax.set_xlim(200, 275); ax.set_xticks([200, 220, 240, 260])
+    lines(ax, {nice(k).replace("sales ", ""): (x, td_future[k]) for k in ["sales_total", "sales_dog", "sales_cat", "sales_cat_B", "sales_cat_A"]})
+    ax.set_xlim(200, 260); ax.set_xticks([200, 220, 240, 260])
     ax.set_ylim(0, None); ax.grid(axis="x", visible=False)
     ax.set_xlabel("day"); ax.set_ylabel("top-down forecast")
     return fig
@@ -105,9 +97,6 @@ def top_down_all():
 def top_down_cat_a():
     fig, ax = line_fig(300)
     x = np.arange(140, 200)
-    ax.plot(x, series["sales_cat_A"][140:], color=C.subtle, lw=1.5, label="history")
-    ax.plot(x, test_fc["sales_cat_A"], color=C.c4, label="direct forecast")
-    ax.plot(x, td_test["sales_cat_A"], color=C.c1, label="top-down forecast")
+    lines(ax, [("history", (x, series["sales_cat_A"][140:]), C.subtle), ("direct forecast", (x, test_fc["sales_cat_A"])), ("top-down forecast", (x, td_test["sales_cat_A"]), C.c1)])
     ax.set_ylabel("sales cat A")
-    ax.legend(loc="upper right", ncol=3, fontsize=12.5, handlelength=1.4, columnspacing=1.2, bbox_to_anchor=(1, 1.16))
     return fig

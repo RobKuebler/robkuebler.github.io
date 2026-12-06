@@ -2,7 +2,7 @@ import os
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LinearRegression
-from style import *
+from charts import *
 from registry import figure
 
 data = pd.read_csv(os.path.join(os.path.dirname(__file__), "..", "data", "rolling_data.csv"), index_col="t")
@@ -20,7 +20,7 @@ def rolling(w):
 
 def tline(vals, x0, ylabel, ylim=None, w=640, h=300):
     fig, ax = fig_ax(w, h)
-    ax.plot(np.arange(x0, x0 + len(vals)), vals, color=C.primary, lw=1.75)
+    lines(ax, (np.arange(x0, x0 + len(vals)), vals), weight="thin")
     ax.set_xlim(0, 1000); ax.set_xlabel("time"); ax.set_ylabel(ylabel)
     ax.grid(axis="x", visible=False)
     return fig, ax
@@ -28,12 +28,13 @@ def tline(vals, x0, ylabel, ylim=None, w=640, h=300):
 
 from matplotlib.colors import ListedColormap
 TCMAP = ListedColormap(seq_cmap(np.linspace(0.3, 1, 256)))
+_scatter = scatter   # the figure function 'scatter' below shadows the component
 
 
 def tscatter(ax):
-    sc = ax.scatter(X, Y, c=T, cmap=TCMAP, s=14, lw=0, vmin=0, vmax=1000)
+    _scatter(ax, (X, Y), kind="dense", alpha=1, c=T, cmap=TCMAP, vmin=0, vmax=1000)
     ax.set_xlabel("x"); ax.set_ylabel("y")
-    return sc
+    return ax.collections[-1]
 
 
 def cbar(fig, sc, ax):
@@ -44,10 +45,8 @@ def cbar(fig, sc, ax):
 @figure("img/1-JbSNi9qq97mDs5_iINhLmA.webp", alt="Two noisy time series over 1000 time steps, x and y. Both wander upward overall, y stays above x, and they rise and fall together around 300 and 670 but move in opposite directions around 720 to 950.", origin="code")
 def series():
     fig, ax = fig_ax(640, 320)
-    ax.plot(T, Y, color=C.c1, lw=1.25); ax.plot(T, X, color=C.c4, lw=1.25)
-    ax.text(1010, Y[-1], "y", color=C.c1, fontweight="bold", va="center", fontsize=15)
-    ax.text(1010, X[-1] - 1, "x", color=C.c4, fontweight="bold", va="center", fontsize=15)
-    ax.set_xlim(0, 1040); ax.set_xlabel("time"); ax.grid(axis="x", visible=False)
+    lines(ax, [("y", (T, Y), C.c1), ("x", (T, X), C.c4)], weight="thin")
+    ax.set_xlim(0, 1000); ax.set_xlabel("time"); ax.grid(axis="x", visible=False)
     return fig
 
 
@@ -64,7 +63,7 @@ def scatter_lr():
     fig, ax = fig_ax(640, 380)
     sc = tscatter(ax); cbar(fig, sc, ax)
     xs = np.array([X.min(), X.max()])
-    ax.plot(xs, lr.predict(pd.DataFrame({"x": xs})), color=C.hi_stroke, lw=2.5)
+    lines(ax, [(None, (xs, lr.predict(pd.DataFrame({"x": xs}))), C.hi_stroke)])
     return fig
 
 
@@ -72,7 +71,7 @@ def scatter_lr():
 def slope30():
     s, _ = rolling(30)
     fig, ax = tline(s, 30, "slope")
-    ax.axhline(0, color=C.axis, lw=1.25)
+    ref(ax, y=0, color=C.axis)
     return fig
 
 
@@ -86,7 +85,7 @@ def intercept30():
 def slope200():
     s, _ = rolling(200)
     fig, ax = tline(s, 200, "slope")
-    ax.axhline(0, color=C.axis, lw=1.25)
+    ref(ax, y=0, color=C.axis)
     return fig
 
 
@@ -103,7 +102,7 @@ def walk():
     for t in range(20):
         a.append(np.random.normal(a[-1], 1))
     fig, ax = fig_ax(640, 300)
-    ax.plot(a, color=C.primary)
+    lines(ax, (np.arange(len(a)), a))
     ax.set_xlabel("t"); ax.set_ylabel("a"); ax.set_xticks([0, 5, 10, 15, 20]); ax.grid(axis="x", visible=False)
     return fig
 
@@ -118,14 +117,16 @@ TRUE_A = np.sin(T / 20) / 3
 TRUE_B = np.sqrt(T)
 
 
-def band(kind, truth):
+def band_plot(kind, truth):
     k = 0 if kind == "slope" else 1
     mu, s = (Z["slope_mean"], Z["slope_std"]) if k == 0 else (Z["int_mean"], Z["int_std"])
     fig, ax = fig_ax(640, 320)
-    ax.fill_between(T, mu - 2 * s, mu + 2 * s, color=C.primary, alpha=0.18, lw=0)
-    ax.plot(T, mu, color=C.primary, lw=1.5)
+    band(ax, T, mu - 2 * s, mu + 2 * s, mu)
+    ent = [("estimate ± 2σ", "area", C.primary)]
     if truth:
-        ax.plot(T, TRUE_A if k == 0 else TRUE_B, color=C.ink, lw=1.5, ls=(0, (4, 3)))
+        lines(ax, [(None, (T, TRUE_A if k == 0 else TRUE_B), C.ink)], weight="thin", dashed=True)
+        ent.append((f"true {kind}", "dashed", C.ink))
+    legend(ax, ent)
     ax.set_xlim(0, 1000); ax.set_xlabel("time"); ax.set_ylabel(kind); ax.grid(axis="x", visible=False)
     return fig, ax
 
@@ -136,32 +137,28 @@ def ppc():
     grid = np.linspace(-4, 40, 300)
     fig, ax = fig_ax(640, 320)
     for ys in Z["ypp"]:
-        ax.plot(grid, gaussian_kde(ys)(grid), color=C.primary, alpha=0.18, lw=1.25)
-    ax.plot(grid, gaussian_kde(Y)(grid), color=C.ink, lw=3)
+        lines(ax, [(None, (grid, gaussian_kde(ys)(grid)), C.primary)], weight="thin", alpha=0.18)
+    lines(ax, [(None, (grid, gaussian_kde(Y)(grid)), C.ink)], weight="bold")
     ax.set_xlabel("y"); ax.set_yticks([]); ax.grid(axis="y", visible=False); ax.set_xlim(-4, 40)
-    ax.text(0.02, 0.93, "observed", color=C.ink, transform=ax.transAxes, fontweight="bold", fontsize=14)
-    ax.text(0.02, 0.84, "posterior predictive samples", color=C.primary, transform=ax.transAxes, fontweight="bold", fontsize=14)
+    legend(ax, [("observed", "line", C.ink), ("posterior predictive samples", "line", C.primary)])
     return fig
 
 
 @figure("img/1-cC_u31301BzBYRYEkRHPew.webp", alt="Estimated slope over time from the Bayesian rolling model: a smooth wavy line oscillating between about -0.3 and 0.3 with a shaded plus-minus 2 sigma band.", origin="code", note=RNOTE)
 def post_slope():
-    fig, ax = band("slope", False)
-    ax.text(0.99, 0.04, "mean ± 2σ band", ha="right", transform=ax.transAxes, color=C.primary, fontsize=13)
+    fig, ax = band_plot("slope", False)
     return fig
 
 
 @figure("img/1-EALaiRm3dapnvZAFWeVy0A.webp", alt="Estimated slope with uncertainty band and the dashed true slope sin(t/20)/3; the estimate follows the true oscillation.", origin="code", note=RNOTE)
 def post_slope_truth():
-    fig, ax = band("slope", True)
-    ax.text(0.99, 0.04, "dashed: true slope", ha="right", transform=ax.transAxes, color=C.ink, fontsize=13)
+    fig, ax = band_plot("slope", True)
     return fig
 
 
 @figure("img/1-7qSWkTW5NvPMBhzsFefZvg.webp", alt="Estimated intercept over time with uncertainty band and dashed true curve sqrt(t), rising from 0 to about 32.", origin="code", note=RNOTE)
 def post_intercept():
-    fig, ax = band("intercept", True)
-    ax.text(0.99, 0.04, "dashed: true intercept", ha="right", transform=ax.transAxes, color=C.ink, fontsize=13)
+    fig, ax = band_plot("intercept", True)
     return fig
 
 
@@ -169,5 +166,5 @@ def post_intercept():
 def true_line():
     fig, ax = fig_ax(640, 380)
     sc = tscatter(ax); cbar(fig, sc, ax)
-    ax.plot(X, TRUE_A * X + TRUE_B, color=C.hi_stroke, lw=1.5)
+    lines(ax, [(None, (X, TRUE_A * X + TRUE_B), C.hi_stroke)], weight="thin")
     return fig

@@ -11,7 +11,7 @@ from sklearn.linear_model import SGDOneClassSVM
 from sklearn.neighbors import LocalOutlierFactor
 from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import make_pipeline
-from style import *
+from charts import *
 from registry import figure
 
 # --- data from the article's real keras code (tools/plots/tf_outlier_ae.py, run in tools/plots/.venv-tf with tensorflow)
@@ -35,7 +35,7 @@ def circle_ax(w=420, h=420):
 def circle():
     fig, ax = fig_ax(420, 420)
     ax.set_aspect("equal")
-    ax.scatter(*CIRCLE.T, s=12, color=C.primary, alpha=0.55, lw=0)
+    scatter(ax, (CIRCLE[:, 0], CIRCLE[:, 1]), kind="dense")
     ax.set_xlim(-1.3, 1.3); ax.set_ylim(-1.3, 1.3)
     return fig
 
@@ -44,8 +44,8 @@ def circle():
         alt="The same ring with two added outliers: one at the center (0, 0) and one far away at (2, 2), both marked in orange.", origin="code")
 def circle_outliers():
     fig, ax = circle_ax()
-    ax.scatter(*CIRCLE.T, s=12, color=C.primary, alpha=0.55, lw=0)
-    ax.scatter(*OUTLIERS.T, s=70, color=C.hi, edgecolor=C.hi_stroke, lw=1.25, zorder=5)
+    scatter(ax, (CIRCLE[:, 0], CIRCLE[:, 1]), kind="dense")
+    scatter(ax, [(None, (OUTLIERS[:, 0], OUTLIERS[:, 1]), C.hi)], kind="big")
     ax.annotate("(0, 0)", (0, 0), (10, 8), textcoords="offset points", color=C.ink, fontsize=13)
     ax.annotate("(2, 2)", (2, 2), (-10, -20), textcoords="offset points", color=C.ink, fontsize=13, ha="right")
     return fig
@@ -58,11 +58,11 @@ def reconstruction():
     fig, ax = circle_ax(440, 440)
     ax.set_xticks([-1, -0.5, 0, 0.5, 1, 1.5, 2]); ax.set_yticks([-1, -0.5, 0, 0.5, 1, 1.5, 2])
     ax.set_xticklabels(["-1.0", "-0.5", "0.0", "0.5", "1.0", "1.5", "2.0"]); ax.set_yticklabels(["-1.0", "-0.5", "0.0", "0.5", "1.0", "1.5", "2.0"])
-    ax.scatter(*WITH_OUT[:-2].T, s=12, color=C.primary, alpha=0.4, lw=0, label="Original data")
-    ax.scatter(*OUTLIERS.T, s=30, color=C.primary, lw=0)
-    ax.scatter(*REC[:-2].T, s=12, color=C.c1, lw=0, label="Reconstructed data")
-    ax.legend(loc="upper left", markerscale=1.8, handletextpad=0.2)
+    scatter(ax, [("Original data", (WITH_OUT[:-2, 0], WITH_OUT[:-2, 1]), C.primary)], kind="dense", alpha=0.4)
+    scatter(ax, [(None, (OUTLIERS[:, 0], OUTLIERS[:, 1]), C.primary)])
+    scatter(ax, [("Reconstructed data", (REC[:-2, 0], REC[:-2, 1]), C.c1)], kind="dense", alpha=1)
     ax.set_title("Circle data with outliers and reconstruction", loc="left", pad=8)
+    legend(ax)
     return fig
 
 
@@ -72,13 +72,13 @@ def outliers_on_curve():
     fig, ax = fig_ax(460, 420)
     ax.set_aspect("equal")
     rec = REC
-    ax.scatter(*rec[:-2].T, s=16, color=C.primary, lw=0)
-    ax.scatter(*rec[-2:].T, s=55, color=C.hi, edgecolor=C.hi_stroke, lw=1, zorder=5)
+    scatter(ax, (rec[:-2, 0], rec[:-2, 1]), kind="dense", alpha=1)
+    scatter(ax, [(None, (rec[-2:, 0], rec[-2:, 1]), C.hi)], kind="big")
     ax.set_xlim(-1.12, 1.12); ax.set_ylim(-1.12, 1.12)
     ticks = [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1]
     ax.set_xticks(ticks); ax.set_yticks(ticks)
     ax.set_xticklabels(["%.2f" % v for v in ticks], fontsize=12); ax.set_yticklabels(["%.2f" % v for v in ticks], fontsize=12)
-    ax.text(0.0, 0.0, "Outliers", ha="center", va="center", color=C.hi_stroke, fontsize=18, fontweight="600")
+    ax.text(0.0, 0.0, "Outliers", ha="center", va="center", color=C.ink, fontsize=18, fontweight="600")
     for p, start in zip(rec[-2:], ((0.0, -0.14), (0.1, 0.14))):
         ax.annotate("", p, start, arrowprops=dict(arrowstyle="-|>", color=C.hi_stroke, lw=1.5, shrinkA=0, shrinkB=5))
     return fig
@@ -101,11 +101,11 @@ def unroll():
         return ax
     col = _tcol((T - T.min()) / (T.max() - T.min()))
     a1 = mk(34, 134, "Original data"); a2 = mk(256, 134, ""); a3 = mk(500, 134, "Decoded data")
-    a1.scatter(*CIRCLE.T, s=6, c=col, lw=0); a1.set_aspect("equal"); a1.set_xlim(-1.35, 1.35); a1.set_ylim(-1.35, 1.35)
+    scatter(a1, (CIRCLE[:, 0], CIRCLE[:, 1]), kind="dense", alpha=1, c=col); a1.set_aspect("equal"); a1.set_xlim(-1.35, 1.35); a1.set_ylim(-1.35, 1.35)
     a2.set_position([256 / W, (base + ph / 2 - 24) / H, 134 / W, 48 / H]); fig.text((256 + 67) / W, (base + ph + 3) / H, "Encoded (1D) data", ha="center", va="bottom", fontsize=13, fontweight="600")
-    a2.scatter(LAT[:, 0], np.zeros(len(LAT)), s=8, c=col, lw=0); a2.set_xlim(LAT.min() - 0.1, LAT.max() + 0.1); a2.set_ylim(-1, 1)
+    scatter(a2, (LAT[:, 0], np.zeros(len(LAT))), kind="dense", alpha=1, c=col); a2.set_xlim(LAT.min() - 0.1, LAT.max() + 0.1); a2.set_ylim(-1, 1)
     a2.set_yticks([]); a2.grid(axis="y", visible=False)
-    a3.scatter(*REC[:-2].T, s=7, c=col, lw=0); a3.set_aspect("equal"); a3.set_xlim(-1.35, 1.35); a3.set_ylim(-1.35, 1.35)
+    scatter(a3, (REC[:-2, 0], REC[:-2, 1]), kind="dense", alpha=1, c=col); a3.set_aspect("equal"); a3.set_xlim(-1.35, 1.35); a3.set_ylim(-1.35, 1.35)
     for a in (a1, a3):
         a.set_xticks([-1, 0, 1]); a.set_yticks([-1, 0, 1])
     a2.set_xticks(np.arange(np.ceil(LAT.min()), np.floor(LAT.max()) + 1))
@@ -143,7 +143,7 @@ def _grid(ae_file=None):
             ax = axs[i, j]
             if name == "Autoencoder":
                 y_pred, Z = ae["pred"][i], ae["Z"][i]
-                ax.contour(xx, yy, Z, levels=[0], colors=C.ink, linewidths=1.5)
+                ax.contour(xx, yy, Z, levels=[0], colors=C.ink, linewidths=1.5)  # raw: decision-boundary line, no component for contour lines
             else:
                 algo = dict(algos)[name]
                 if name == "Local outlier factor":
@@ -151,8 +151,9 @@ def _grid(ae_file=None):
                 else:
                     y_pred = algo.fit(X).predict(X)
                     Z = algo.predict(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)
-                    ax.contour(xx, yy, Z, levels=[0], colors=C.ink, linewidths=1.5)
-            ax.scatter(X[:, 0], X[:, 1], s=5, color=np.where(y_pred == 1, C.hi, C.c4), lw=0)
+                    ax.contour(xx, yy, Z, levels=[0], colors=C.ink, linewidths=1.5)  # raw: decision-boundary line, no component for contour lines
+            m = y_pred == 1
+            scatter(ax, [(None, (X[m, 0], X[m, 1]), C.hi), (None, (X[~m, 0], X[~m, 1]), C.c4)], kind="dense", alpha=1)
             ax.set_xlim(-7, 7); ax.set_ylim(-7, 7)
             ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
             for sp in ax.spines.values():

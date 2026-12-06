@@ -1,6 +1,6 @@
 import timeit
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -16,10 +16,8 @@ def list_vs_set():
         t_list.append(min(timeit.repeat(lambda: [x in l for x in targets], number=1, repeat=5)) / 20 * 1e3)
         t_set.append(min(timeit.repeat(lambda: [x in s for x in targets], number=1, repeat=5)) / 20 * 1e3)
     fig, ax = fig_ax(640, 380)
-    ax.plot(sizes, t_list, color=C.c1)
-    ax.plot(sizes, t_set, color=C.primary, lw=4.5, zorder=5, solid_capstyle="butt")
-    ax.text(sizes[-1] + 1500, np.mean(t_list[-4:]), "list", color=C.c1, fontweight="bold", va="center")
-    ax.text(sizes[-1] + 1500, max(t_list) * 0.07, "set", color=C.primary, fontweight="bold", va="center")
+    lines(ax, [("list", (sizes, t_list), C.c1)])
+    lines(ax, [("set", (sizes, t_set), C.primary)], weight="bold")
     ax.set_xlabel("number of elements"); ax.set_ylabel("search time (ms)")
     ax.set_xlim(0, 118_000); ax.set_ylim(0, None)
     ax.set_xticks([0, 25_000, 50_000, 75_000, 100_000]); ax.set_xticklabels(["0", "25k", "50k", "75k", "100k"])

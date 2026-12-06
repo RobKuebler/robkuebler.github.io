@@ -84,24 +84,24 @@ probability = counter / n_numbers
 <h3>The Solution</h3>
 <p>Use sets! The magic is that, internally, elements within sets get <a href="https://en.wikipedia.org/wiki/Hash_function" rel="noopener">hashed</a>. Simply speaking, you can see it as each element having a fixed address, kind of like in a normal array. This way, checking if an element is in a set boils down to hashing the element, looking at that address, knocking on the door and seeing if someone is there. This can be done in constant time (the hashing is usually negligible).</p>
 <p>Comparing searching times in lists vs sets gives the following results on my machine:</p>
-<figure class="diagram" data-src="img/1-pOhZUcsimbh7x67xZvSDwA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 556.250312 348.882148" width="556" role="img" aria-label="Time to search an element in a list versus a set as the collection grows from 1,000 to 100,000 elements: the list time grows linearly (noisy), the set time stays flat near zero.">
+<figure class="diagram" data-src="img/1-pOhZUcsimbh7x67xZvSDwA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 556.250312 374.883164" width="556" role="img" aria-label="Time to search an element in a list versus a set as the collection grows from 1,000 to 100,000 elements: the list time grows linearly (noisy), the set time stays flat near zero.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 556.25 348.88 
+   <path d="M 0 374.88 
+L 556.25 374.88 
 L 556.25 0 
 L 0 0 
-L 0 348.88 
+L 0 374.88 
 z
 " style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.61 301.24 
-L 547.61 301.24 
-L 547.61 8.64 
-L 51.61 8.64 
-L 51.61 301.24 
+    <path d="M 51.61 327.24 
+L 547.61 327.24 
+L 547.61 34.64 
+L 51.61 34.64 
+L 51.61 327.24 
 z
 " style="fill: none"/>
    </g>
@@ -114,355 +114,380 @@ L 0 4
 " style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
-       <use xlink:href="#mc60252-m6a9aebe293" x="51.61" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+       <use xlink:href="#mc60252-m6a9aebe293" x="51.61" y="327.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
       </g>
      </g>
      <g>
-      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="51.61" y="318.99" transform="rotate(-0 51.61 318.99)">0</text>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="51.61" y="344.99" transform="rotate(-0 51.61 344.99)">0</text>
      </g>
     </g>
     <g>
      <g>
       <g>
-       <use xlink:href="#mc60252-m6a9aebe293" x="156.69" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+       <use xlink:href="#mc60252-m6a9aebe293" x="156.69" y="327.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
       </g>
      </g>
      <g>
-      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="156.69" y="318.99" transform="rotate(-0 156.69 318.99)">25k</text>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="156.69" y="344.99" transform="rotate(-0 156.69 344.99)">25k</text>
      </g>
     </g>
     <g>
      <g>
       <g>
-       <use xlink:href="#mc60252-m6a9aebe293" x="261.77" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+       <use xlink:href="#mc60252-m6a9aebe293" x="261.77" y="327.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
       </g>
      </g>
      <g>
-      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="261.77" y="318.99" transform="rotate(-0 261.77 318.99)">50k</text>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="261.77" y="344.99" transform="rotate(-0 261.77 344.99)">50k</text>
      </g>
     </g>
     <g>
      <g>
       <g>
-       <use xlink:href="#mc60252-m6a9aebe293" x="366.86" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+       <use xlink:href="#mc60252-m6a9aebe293" x="366.86" y="327.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
       </g>
      </g>
      <g>
-      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="366.86" y="318.99" transform="rotate(-0 366.86 318.99)">75k</text>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="366.86" y="344.99" transform="rotate(-0 366.86 344.99)">75k</text>
      </g>
     </g>
     <g>
      <g>
       <g>
-       <use xlink:href="#mc60252-m6a9aebe293" x="471.94" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
+       <use xlink:href="#mc60252-m6a9aebe293" x="471.94" y="327.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
       </g>
      </g>
      <g>
-      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="471.94" y="318.99" transform="rotate(-0 471.94 318.99)">100k</text>
+      <text style="font-size: 13.5px;  text-anchor: middle; fill: var(--text-muted)" x="471.94" y="344.99" transform="rotate(-0 471.94 344.99)">100k</text>
      </g>
     </g>
     <g>
-     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="299.61" y="336.87" transform="rotate(-0 299.61 336.87)">number of elements</text>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="299.61" y="362.87" transform="rotate(-0 299.61 362.87)">number of elements</text>
     </g>
    </g>
    <g>
     <g>
      <g>
-      <path d="M 51.61 301.24 
-L 547.61 301.24 
-" clip-path="url(#mc60252-pdc82ae5844)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 51.61 327.24 
+L 547.61 327.24 
+" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
-      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="306.36" transform="rotate(-0 48.11 306.36)">0.0</text>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="332.36" transform="rotate(-0 48.11 332.36)">0.0</text>
      </g>
     </g>
     <g>
      <g>
-      <path d="M 51.61 244.58 
-L 547.61 244.58 
-" clip-path="url(#mc60252-pdc82ae5844)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 51.61 282.46 
+L 547.61 282.46 
+" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
-      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="249.71" transform="rotate(-0 48.11 249.71)">0.2</text>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="287.59" transform="rotate(-0 48.11 287.59)">0.2</text>
      </g>
     </g>
     <g>
      <g>
-      <path d="M 51.61 187.92 
-L 547.61 187.92 
-" clip-path="url(#mc60252-pdc82ae5844)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 51.61 237.69 
+L 547.61 237.69 
+" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
-      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="193.05" transform="rotate(-0 48.11 193.05)">0.4</text>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="242.82" transform="rotate(-0 48.11 242.82)">0.4</text>
      </g>
     </g>
     <g>
      <g>
-      <path d="M 51.61 131.26 
-L 547.61 131.26 
-" clip-path="url(#mc60252-pdc82ae5844)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 51.61 192.91 
+L 547.61 192.91 
+" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
-      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="136.39" transform="rotate(-0 48.11 136.39)">0.6</text>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="198.04" transform="rotate(-0 48.11 198.04)">0.6</text>
      </g>
     </g>
     <g>
      <g>
-      <path d="M 51.61 74.60 
-L 547.61 74.60 
-" clip-path="url(#mc60252-pdc82ae5844)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 51.61 148.14 
+L 547.61 148.14 
+" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
-      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="79.73" transform="rotate(-0 48.11 79.73)">0.8</text>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="153.27" transform="rotate(-0 48.11 153.27)">0.8</text>
      </g>
     </g>
     <g>
      <g>
-      <path d="M 51.61 17.94 
-L 547.61 17.94 
-" clip-path="url(#mc60252-pdc82ae5844)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 51.61 103.37 
+L 547.61 103.37 
+" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
-      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="23.07" transform="rotate(-0 48.11 23.07)">1.0</text>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="108.49" transform="rotate(-0 48.11 108.49)">1.0</text>
      </g>
     </g>
     <g>
-     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="154.94" transform="rotate(-90 19.27 154.94)">search time (ms)</text>
+     <g>
+      <path d="M 51.61 58.59 
+L 547.61 58.59 
+" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+     </g>
+     <g/>
+     <g>
+      <text style="font-size: 13.5px;  text-anchor: end; fill: var(--text-muted)" x="48.11" y="63.72" transform="rotate(-0 48.11 63.72)">1.2</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="180.94" transform="rotate(-90 19.27 180.94)">search time (ms)</text>
     </g>
    </g>
    <g>
-    <path d="M 55.81 298.82 
-L 60.01 297.03 
-L 64.22 294.38 
-L 68.42 290.88 
-L 72.62 289.56 
-L 76.83 287.39 
-L 81.03 285.79 
-L 85.23 280.65 
-L 89.44 280.30 
-L 93.64 276.48 
-L 97.84 277.78 
-L 102.05 277.25 
-L 106.25 275.66 
-L 110.45 262.20 
-L 114.66 268.30 
-L 118.86 273.75 
-L 123.06 259.91 
-L 127.27 257.56 
-L 131.47 255.63 
-L 135.67 259.05 
-L 139.88 257.35 
-L 144.08 259.25 
-L 148.28 261.01 
-L 152.49 247.67 
-L 156.69 239.09 
-L 160.89 243.55 
-L 165.10 235.69 
-L 169.30 240.98 
-L 173.50 228.69 
-L 177.71 171.28 
-L 181.91 225.42 
-L 186.11 224.49 
-L 190.32 226.83 
-L 194.52 224.35 
-L 198.72 257.87 
-L 202.93 260.42 
-L 207.13 244.80 
-L 211.33 251.97 
-L 215.54 221.61 
-L 219.74 195.82 
-L 223.94 251.65 
-L 228.15 241.75 
-L 232.35 253.77 
-L 236.55 198.57 
-L 240.76 127.85 
-L 244.96 183.72 
-L 249.16 207.20 
-L 253.37 202.60 
-L 257.57 165.71 
-L 261.77 165.93 
-L 265.98 186.17 
-L 270.18 178.64 
-L 274.38 173.34 
-L 278.59 193.82 
-L 282.79 174.77 
-L 287.00 171.95 
-L 291.20 178.35 
-L 295.40 172.91 
-L 299.61 159.53 
-L 303.81 153.93 
-L 308.01 170.11 
-L 312.22 159.70 
-L 316.42 142.24 
-L 320.62 165.12 
-L 324.83 139.72 
-L 329.03 138.04 
-L 333.23 149.10 
-L 337.44 131.15 
-L 341.64 140.43 
-L 345.84 131.78 
-L 350.05 133.99 
-L 354.25 89.36 
-L 358.45 128.63 
-L 362.66 135.54 
-L 366.86 119.72 
-L 371.06 113.10 
-L 375.27 130.39 
-L 379.47 142.33 
-L 383.67 123.25 
-L 387.88 102.77 
-L 392.08 108.15 
-L 396.28 136.60 
-L 400.49 131.17 
-L 404.69 138.26 
-L 408.89 78.80 
-L 413.10 94.55 
-L 417.30 65.85 
-L 421.50 77.71 
-L 425.71 24.55 
-L 429.91 82.05 
-L 434.11 37.89 
-L 438.32 48.29 
-L 442.52 75.32 
-L 446.72 63.24 
-L 450.93 48.15 
-L 455.13 68.29 
-L 459.33 45.95 
-L 463.54 22.57 
-L 467.74 57.60 
-L 471.94 92.77 
-" clip-path="url(#mc60252-pdc82ae5844)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 55.81 325.48 
+L 60.01 324.55 
+L 64.22 322.15 
+L 68.42 320.40 
+L 72.62 319.27 
+L 76.83 317.86 
+L 81.03 315.95 
+L 85.23 313.72 
+L 89.44 312.33 
+L 93.64 309.50 
+L 97.84 309.04 
+L 102.05 309.47 
+L 106.25 309.09 
+L 110.45 298.81 
+L 114.66 302.67 
+L 118.86 305.90 
+L 123.06 297.42 
+L 127.27 293.68 
+L 131.47 293.88 
+L 135.67 290.90 
+L 139.88 288.57 
+L 144.08 290.76 
+L 148.28 293.41 
+L 152.49 288.62 
+L 156.69 281.01 
+L 160.89 286.61 
+L 165.10 279.58 
+L 169.30 283.77 
+L 173.50 275.59 
+L 177.71 277.88 
+L 181.91 270.50 
+L 186.11 273.63 
+L 190.32 273.07 
+L 194.52 267.85 
+L 198.72 270.74 
+L 202.93 273.49 
+L 207.13 268.15 
+L 211.33 257.78 
+L 215.54 268.60 
+L 219.74 253.09 
+L 223.94 259.81 
+L 228.15 244.05 
+L 232.35 258.66 
+L 236.55 238.04 
+L 240.76 246.78 
+L 244.96 237.45 
+L 249.16 256.23 
+L 253.37 249.31 
+L 257.57 226.26 
+L 261.77 234.33 
+L 265.98 238.07 
+L 270.18 237.04 
+L 274.38 234.87 
+L 278.59 240.84 
+L 282.79 228.98 
+L 287.00 228.87 
+L 291.20 218.73 
+L 295.40 216.92 
+L 299.61 210.16 
+L 303.81 217.90 
+L 308.01 222.17 
+L 312.22 214.75 
+L 316.42 210.38 
+L 320.62 222.75 
+L 324.83 192.72 
+L 329.03 210.95 
+L 333.23 211.75 
+L 337.44 213.32 
+L 341.64 210.31 
+L 345.84 196.68 
+L 350.05 198.36 
+L 354.25 178.77 
+L 358.45 187.12 
+L 362.66 187.12 
+L 366.86 182.46 
+L 371.06 188.09 
+L 375.27 187.86 
+L 379.47 205.65 
+L 383.67 194.74 
+L 387.88 48.57 
+L 392.08 179.38 
+L 396.28 243.16 
+L 400.49 170.65 
+L 404.69 184.48 
+L 408.89 146.39 
+L 413.10 161.64 
+L 417.30 140.91 
+L 421.50 176.90 
+L 425.71 112.50 
+L 429.91 163.09 
+L 434.11 135.03 
+L 438.32 141.36 
+L 442.52 128.89 
+L 446.72 133.78 
+L 450.93 113.93 
+L 455.13 202.27 
+L 459.33 98.53 
+L 463.54 131.02 
+L 467.74 141.41 
+L 471.94 181.27 
+" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 51.61 301.24 
-L 51.61 8.64 
+    <path d="M 55.81 327.22 
+L 60.01 327.23 
+L 64.22 327.23 
+L 68.42 327.23 
+L 72.62 327.22 
+L 76.83 327.22 
+L 81.03 327.22 
+L 85.23 327.22 
+L 89.44 327.22 
+L 93.64 327.22 
+L 97.84 327.22 
+L 102.05 327.22 
+L 106.25 327.22 
+L 110.45 327.22 
+L 114.66 327.22 
+L 118.86 327.22 
+L 123.06 327.22 
+L 127.27 327.22 
+L 131.47 327.22 
+L 135.67 327.22 
+L 139.88 327.22 
+L 144.08 327.22 
+L 148.28 327.22 
+L 152.49 327.23 
+L 156.69 327.22 
+L 160.89 327.22 
+L 165.10 327.22 
+L 169.30 327.22 
+L 173.50 327.22 
+L 177.71 327.22 
+L 181.91 327.22 
+L 186.11 327.22 
+L 190.32 327.22 
+L 194.52 327.22 
+L 198.72 327.22 
+L 202.93 327.22 
+L 207.13 327.22 
+L 211.33 327.22 
+L 215.54 327.22 
+L 219.74 327.22 
+L 223.94 327.22 
+L 228.15 327.22 
+L 232.35 327.22 
+L 236.55 327.22 
+L 240.76 327.22 
+L 244.96 327.23 
+L 249.16 327.22 
+L 253.37 327.22 
+L 257.57 327.22 
+L 261.77 327.22 
+L 265.98 327.22 
+L 270.18 327.22 
+L 274.38 327.22 
+L 278.59 327.22 
+L 282.79 327.22 
+L 287.00 327.22 
+L 291.20 327.22 
+L 295.40 327.22 
+L 299.61 327.22 
+L 303.81 327.22 
+L 308.01 327.22 
+L 312.22 327.23 
+L 316.42 327.22 
+L 320.62 327.22 
+L 324.83 327.22 
+L 329.03 327.22 
+L 333.23 327.22 
+L 337.44 327.22 
+L 341.64 327.22 
+L 345.84 327.22 
+L 350.05 327.22 
+L 354.25 327.22 
+L 358.45 327.22 
+L 362.66 327.22 
+L 366.86 327.22 
+L 371.06 327.23 
+L 375.27 327.22 
+L 379.47 327.22 
+L 383.67 327.22 
+L 387.88 327.22 
+L 392.08 327.22 
+L 396.28 327.22 
+L 400.49 327.22 
+L 404.69 327.22 
+L 408.89 327.23 
+L 413.10 327.23 
+L 417.30 327.22 
+L 421.50 327.23 
+L 425.71 327.22 
+L 429.91 327.22 
+L 434.11 327.22 
+L 438.32 327.22 
+L 442.52 327.22 
+L 446.72 327.22 
+L 450.93 327.22 
+L 455.13 327.22 
+L 459.33 327.22 
+L 463.54 327.22 
+L 467.74 327.22 
+L 471.94 327.22 
+" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 51.61 327.24 
+L 51.61 34.64 
 " style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 51.61 301.24 
-L 547.61 301.24 
+    <path d="M 51.61 327.24 
+L 547.61 327.24 
 " style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--terracotta-700)" x="478.25" y="58.36" transform="rotate(-0 478.25 58.36)">list</text>
-   </g>
-   <g>
-    <text style="font-weight: 700; font-size: 14px;  text-anchor: start; fill: var(--primary)" x="478.25" y="285.37" transform="rotate(-0 478.25 285.37)">set</text>
-   </g>
-   <g>
-    <path d="M 55.81 301.22 
-L 60.01 301.22 
-L 64.22 301.22 
-L 68.42 301.22 
-L 72.62 301.21 
-L 76.83 301.21 
-L 81.03 301.22 
-L 85.23 301.21 
-L 89.44 301.21 
-L 93.64 301.22 
-L 97.84 301.22 
-L 102.05 301.21 
-L 106.25 301.21 
-L 110.45 301.22 
-L 114.66 301.22 
-L 118.86 301.21 
-L 123.06 301.22 
-L 127.27 301.22 
-L 131.47 301.22 
-L 135.67 301.22 
-L 139.88 301.22 
-L 144.08 301.22 
-L 148.28 301.22 
-L 152.49 301.21 
-L 156.69 301.21 
-L 160.89 301.22 
-L 165.10 301.22 
-L 169.30 301.21 
-L 173.50 301.22 
-L 177.71 301.21 
-L 181.91 301.22 
-L 186.11 301.22 
-L 190.32 301.21 
-L 194.52 301.22 
-L 198.72 301.22 
-L 202.93 301.22 
-L 207.13 301.22 
-L 211.33 301.22 
-L 215.54 301.21 
-L 219.74 301.22 
-L 223.94 301.22 
-L 228.15 301.23 
-L 232.35 301.22 
-L 236.55 301.22 
-L 240.76 301.22 
-L 244.96 301.22 
-L 249.16 301.22 
-L 253.37 301.21 
-L 257.57 301.22 
-L 261.77 301.22 
-L 265.98 301.21 
-L 270.18 301.22 
-L 274.38 301.21 
-L 278.59 301.21 
-L 282.79 301.21 
-L 287.00 301.21 
-L 291.20 301.22 
-L 295.40 301.22 
-L 299.61 301.22 
-L 303.81 301.22 
-L 308.01 301.22 
-L 312.22 301.22 
-L 316.42 301.22 
-L 320.62 301.21 
-L 324.83 301.22 
-L 329.03 301.22 
-L 333.23 301.21 
-L 337.44 301.22 
-L 341.64 301.21 
-L 345.84 301.21 
-L 350.05 301.22 
-L 354.25 301.21 
-L 358.45 301.22 
-L 362.66 301.22 
-L 366.86 301.22 
-L 371.06 301.22 
-L 375.27 301.21 
-L 379.47 301.21 
-L 383.67 301.21 
-L 387.88 301.22 
-L 392.08 301.22 
-L 396.28 301.21 
-L 400.49 301.21 
-L 404.69 301.22 
-L 408.89 301.22 
-L 413.10 301.22 
-L 417.30 301.22 
-L 421.50 301.22 
-L 425.71 301.22 
-L 429.91 301.22 
-L 434.11 301.21 
-L 438.32 301.22 
-L 442.52 301.22 
-L 446.72 301.22 
-L 450.93 301.22 
-L 455.13 301.21 
-L 459.33 301.22 
-L 463.54 301.22 
-L 467.74 301.22 
-L 471.94 301.21 
-" clip-path="url(#mc60252-pdc82ae5844)" style="fill: none; stroke: var(--primary); stroke-width: 4.5"/>
+    <g>
+     <path d="M 59.41 19.16 
+L 69.81 19.16 
+L 80.21 19.16 
+" style="fill: none; stroke: var(--terracotta-700); stroke-width: 2.25; stroke-linecap: round"/>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="88.01" y="23.71" transform="rotate(-0 88.01 23.71)">list</text>
+    </g>
+    <g>
+     <path d="M 130.50 19.16 
+L 140.90 19.16 
+L 151.30 19.16 
+" style="fill: none; stroke: var(--primary); stroke-width: 2.25; stroke-linecap: round"/>
+    </g>
+    <g>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="159.10" y="23.71" transform="rotate(-0 159.10 23.71)">set</text>
+    </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="mc60252-pdc82ae5844">
-   <rect x="51.61" y="8.64" width="496" height="292.6"/>
+  <clipPath id="mc60252-p92eee7f70e">
+   <rect x="51.61" y="34.64" width="496" height="292.6"/>
   </clipPath>
  </defs>
 </svg><!--/dg--><figcaption>You can clearly see that the list searching time grows linearly, while the set searching time remains flat.</figcaption></figure>

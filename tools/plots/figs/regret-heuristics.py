@@ -1,6 +1,6 @@
 import math, random
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -49,8 +49,8 @@ def tour():
     res = regretful_insert_with_best_start(dm, k=2)
     t = res["tour"]
     fig, ax = fig_ax(520, 400)
-    ax.plot([cities[i][0] for i in t], [cities[i][1] for i in t], color=C.muted, lw=1.5, zorder=1)
-    ax.scatter([c[0] for c in cities], [c[1] for c in cities], s=48, color=C.primary, zorder=3, edgecolors=C.bg, linewidths=1.5)
+    lines(ax, [(None, ([cities[i][0] for i in t], [cities[i][1] for i in t]), C.muted)], weight="thin")
+    scatter(ax, [(None, ([c[0] for c in cities], [c[1] for c in cities]), C.primary)])
     ax.set_title(f"Length = {res['length']:.2f}", loc="center")
     ax.axis("off")
     return fig
@@ -98,10 +98,10 @@ def best_run(fn):
 def frame_tour(tour, total):
     fig, ax = fig_ax(520, 400)
     seen = set(tour)
-    ax.plot([CITIES[i][0] for i in tour], [CITIES[i][1] for i in tour], color=C.muted, lw=1.5, zorder=1)
+    lines(ax, [(None, ([CITIES[i][0] for i in tour], [CITIES[i][1] for i in tour]), C.muted)], weight="thin")
     rest = [i for i in range(len(CITIES)) if i not in seen]
-    ax.scatter([CITIES[i][0] for i in rest], [CITIES[i][1] for i in rest], s=48, color=C.subtle, zorder=3, edgecolors=C.bg, linewidths=1.5)
-    ax.scatter([CITIES[i][0] for i in seen], [CITIES[i][1] for i in seen], s=48, color=C.primary, zorder=3, edgecolors=C.bg, linewidths=1.5)
+    scatter(ax, [(None, ([CITIES[i][0] for i in rest], [CITIES[i][1] for i in rest]), C.subtle),
+                 (None, ([CITIES[i][0] for i in seen], [CITIES[i][1] for i in seen]), C.primary)])
     ax.set_title(f"Length = {total:.2f}", loc="center")
     ax.axis("off")
     ax.set_xlim(-0.05, 1.05); ax.set_ylim(-0.05, 1.05)

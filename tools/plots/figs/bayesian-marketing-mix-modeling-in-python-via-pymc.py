@@ -3,7 +3,7 @@ import pandas as pd
 from scipy.stats import gaussian_kde, beta as beta_dist
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
-from style import *
+from charts import *
 from registry import figure
 
 # ---- data: the article's dataset ----
@@ -94,10 +94,9 @@ def prior_post():
     pr, li, po = norm.pdf(p, 0.5, 0.08), norm.pdf(p, 0.8, 0.05), norm.pdf(p, 0.65, 0.04)
     po = po / po.max() * 10; pr = pr / pr.max() * 5; li = li / li.max() * 8
     fig, ax = fig_ax(640, 360)
-    ax.plot(p, pr, color=C.c4); ax.plot(p, li, color=C.c1); ax.plot(p, po, color=C.primary, lw=3)
-    ax.text(0.47, 5.3, "prior", color=C.c4, fontweight="bold", ha="right"); ax.text(0.83, 8.1, "likelihood", color=C.c1, fontweight="bold")
-    ax.text(0.62, 10.2, "posterior", color=C.primary, fontweight="bold", ha="right")
-    ax.plot([p[np.argmax(po)]], [10], "o", ms=8, color=C.hi, mec=C.bg, mew=2, zorder=5)
+    lines(ax, [(None, (p, pr), C.c4), (None, (p, li), C.c1)]); lines(ax, [(None, (p, po), C.primary)], weight="bold")
+    legend(ax, [("prior", "line", C.c4), ("likelihood", "line", C.c1), ("posterior", "line", C.primary)])
+    scatter(ax, [(None, ([p[np.argmax(po)]], [10]), C.hi)], kind="big")
     ax.set_xlabel("p"); ax.set_ylabel("density"); ax.set_xlim(0, 1); ax.set_ylim(0, 11.5); ax.grid(axis="x", visible=False)
     return fig
 
@@ -111,15 +110,8 @@ def posterior_grid():
     for ax, n in zip(axes.ravel(), names + [None]):
         if n is None: ax.axis("off"); continue
         x = d[n] * (1e5 if n.startswith("sat") else 1); lo, hi = hdi(x)
-        gx = np.linspace(np.percentile(x, 0.2), np.percentile(x, 99.8), 300); dd = gaussian_kde(x)(gx)
-        ax.fill_between(gx, dd, color=C.soft, lw=0); ax.plot(gx, dd, color=C.primary, lw=1.75)
-        ax.plot([lo, hi], [0, 0], color=C.ink, lw=3, solid_capstyle="butt", clip_on=False)
-        ax.text(0.5, 0.58, f"mean {g(x.mean())}", transform=ax.transAxes, ha="center", fontsize=12, color=C.ink, bbox=dict(fc=C.bg, ec="none", pad=1, alpha=0.8))
-        ax.text(lo, dd.max() * 0.13, g(lo), ha="center", fontsize=11.5, color=C.muted, bbox=dict(fc=C.bg, ec="none", pad=0.8, alpha=0.8))
-        ax.text(hi, dd.max() * 0.13, g(hi), ha="center", fontsize=11.5, color=C.muted, bbox=dict(fc=C.bg, ec="none", pad=0.8, alpha=0.8))
-        ax.set_title(lab(n) + (" (×10^-5)" if n.startswith("sat") else ""), fontsize=13.5); ax.set_yticks([]); ax.grid(False); ax.spines["left"].set_visible(False)
+        density(ax, x, title=lab(n) + (" (×10^-5)" if n.startswith("sat") else ""), fmt=g)
         ax.tick_params(labelsize=11); ax.xaxis.get_offset_text().set_fontsize(10)
-        ax.set_ylim(-dd.max() * 0.04, dd.max() * 1.05)
         ax.locator_params(axis="x", nbins=3)
     fig.tight_layout(h_pad=1.0, w_pad=0.6)
     return fig
@@ -131,12 +123,13 @@ def _pair(xn, yn, w=520, h=380, n=700):
     gs = GridSpec(2, 2, width_ratios=[4, 1], height_ratios=[1, 4], hspace=0.05, wspace=0.05)
     ax = fig.add_subplot(gs[1, 0]); axt = fig.add_subplot(gs[0, 0], ); axr = fig.add_subplot(gs[1, 1])
     sel = np.random.default_rng(0).choice(len(x), n, replace=False)
-    ax.scatter(x[sel], yv[sel], s=9, color=C.primary, alpha=0.4, lw=0)
+    scatter(ax, (x[sel], yv[sel]), kind="dense", alpha=0.4)
     ax.set_xlim(x.min() - 0.03 * np.ptp(x), x.max() + 0.03 * np.ptp(x)); ax.set_ylim(yv.min() - 0.03 * np.ptp(yv), yv.max() + 0.03 * np.ptp(yv))
     gx = np.linspace(x.min(), x.max(), 200); gy = np.linspace(yv.min(), yv.max(), 200)
     axt.set_xlim(ax.get_xlim()); axr.set_ylim(ax.get_ylim())
-    axt.fill_between(gx, gaussian_kde(x)(gx), color=C.soft, lw=0); axt.plot(gx, gaussian_kde(x)(gx), color=C.primary, lw=1.5)
-    kd = gaussian_kde(yv)(gy); axr.fill_betweenx(gy, kd, color=C.soft, lw=0); axr.plot(kd, gy, color=C.primary, lw=1.5)
+    kx = gaussian_kde(x)(gx); band(axt, gx, np.zeros_like(gx), kx, kx)
+    kd = gaussian_kde(yv)(gy); axr.fill_betweenx(gy, kd, color=C.primary, alpha=0.18, lw=0)  # raw: sideways density band
+    lines(axr, (kd, gy), weight="thin")
     for a in (axt, axr):
         a.set_xticks([]) if a is axr else a.set_yticks([]); a.grid(False)
     axt.set_xticks([]); axr.set_yticks([]); axt.set_yticks([]); axr.set_xticks([])
@@ -170,12 +163,10 @@ def predictive():
     m, s = _predict(posterior())
     t = np.arange(len(y))
     fig, ax = fig_ax(640, 320)
-    ax.fill_between(t, m - 2 * s, m + 2 * s, color=C.soft2, alpha=0.6, lw=0)
-    ax.plot(t, y, color=C.c1, lw=1.75)
-    ax.plot(t, m, color=C.primary, lw=1.5)
-    ax.text(201, y[-1] + 700, "observed", color=C.c1, fontweight="bold", fontsize=13)
-    ax.text(201, m[-1] - 1100, "predicted", color=C.primary, fontweight="bold", fontsize=13)
-    ax.set_xlim(0, 235); ax.set_xlabel("week"); ax.set_ylabel("sales"); ax.grid(axis="x", visible=False)
+    lines(ax, [(None, (t, y), C.c1)], weight="thin")
+    band(ax, t, m - 2 * s, m + 2 * s, m)
+    legend(ax, [("observed", "line", C.c1), ("predicted", "line", C.primary)])
+    ax.set_xlim(0, len(y) - 1); ax.set_xlabel("week"); ax.set_ylabel("sales"); ax.grid(axis="x", visible=False)
     return fig
 
 
@@ -190,16 +181,8 @@ def contributions_area():
     adj = uc.div(uc.sum(axis=1), axis=0).mul(y, axis=0)
     cols = {"Base": C.soft2, "Banners": C.c1, "Radio": C.c4, "TV": C.primary}
     fig, ax = fig_ax(640, 380)
-    ax.stackplot(adj.index, [adj[k] for k in cols], colors=list(cols.values()), lw=0.6, edgecolor=C.bg)
-    cum = adj[list(cols)].cumsum(axis=1).iloc[-1]; prev = 0
-    last = adj.index[-1] + pd.Timedelta(days=12)
-    mids = adj[list(cols)].cumsum(axis=1).mean(); ys = []; prevm = 0
-    for k in cols:
-        ys.append((prevm + mids[k]) / 2); prevm = mids[k]
-    for i in range(1, len(ys)): ys[i] = max(ys[i], ys[i - 1] + 1500)
-    for (k, c), yy in zip(cols.items(), ys):
-        ax.text(last, yy, k, color=C.muted if k == "Base" else c, fontweight="bold", va="center", fontsize=13)
+    stack(ax, adj.index, {k: adj[k] for k in cols}, colors=list(cols.values()))
     import matplotlib.dates as mdates
     ax.xaxis.set_major_locator(mdates.YearLocator()); ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    ax.set_xlim(adj.index[0], adj.index[-1] + pd.Timedelta(days=95)); ax.set_ylabel("sales"); ax.grid(axis="x", visible=False)
+    ax.set_xlim(adj.index[0], adj.index[-1]); ax.set_ylabel("sales"); ax.grid(axis="x", visible=False)
     return fig

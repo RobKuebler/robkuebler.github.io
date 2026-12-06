@@ -1,6 +1,6 @@
 import numpy as np
 from sklearn.linear_model import LinearRegression
-from style import *
+from charts import *
 from registry import figure
 
 # ---- code from the article ----
@@ -25,7 +25,7 @@ assert abs(lr.coef_[0] - 0.50) < 0.005 and abs(deming_slope - 1.03) < 0.005    #
         alt="Scatter plot of 500 noisy weights in kg (30 to 110) against heights in cm (140 to 205): a positive but diffuse trend.")
 def noisy():
     fig, ax = fig_ax(640, 380)
-    ax.scatter(x, y, s=22, color=C.c4, alpha=0.7, edgecolor="none")
+    scatter(ax, [(None, (x, y), C.c4)], kind="dense")
     ax.set_xlabel("Weight in kg, including scale error"); ax.set_ylabel("Height in cm")
     return fig
 
@@ -35,14 +35,8 @@ def noisy():
 def compare():
     xs = np.array([30, 115])
     fig, ax = fig_ax(640, 400)
-    ax.scatter(x, y, s=18, color=C.c4, alpha=0.45, edgecolor="none")
-    ax.scatter(x_true, y, s=18, color=C.primary, alpha=0.6, edgecolor="none")
-    ax.plot(xs, lr.predict(xs.reshape(-1, 1)), color=C.c4, lw=3)
-    ax.plot(xs, deming_intercept + deming_slope * xs, color=C.c1, lw=3)
+    scatter(ax, [(None, (x, y), C.c4), (None, (x_true, y), C.primary)], kind="dense")
+    lines(ax, [(None, (xs, lr.predict(xs.reshape(-1, 1))), C.c4), (None, (xs, deming_intercept + deming_slope * xs), C.c1)], weight="bold")
     ax.set_xlabel("Weight in kg"); ax.set_ylabel("Height in cm")
-    from matplotlib.lines import Line2D
-    ax.legend(handles=[Line2D([], [], color=C.c4, marker="o", ls="", ms=6, alpha=0.6, label="Noisy data"),
-                       Line2D([], [], color=C.primary, marker="o", ls="", ms=6, alpha=0.8, label="True data"),
-                       Line2D([], [], color=C.c4, lw=3, label="Normal regression"),
-                       Line2D([], [], color=C.c1, lw=3, label="Deming regression")], loc="upper left", fontsize=12.5)
+    legend(ax, [("Noisy data", "dot", C.c4), ("True data", "dot", C.primary), ("Normal regression", "line", C.c4), ("Deming regression", "line", C.c1)])
     return fig

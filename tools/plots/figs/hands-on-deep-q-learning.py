@@ -1,5 +1,5 @@
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -24,7 +24,7 @@ def reward():
     for i in range(920, 1000): r[i] = max(r[i], rng.gamma(2, 22) * (0.4 + (i - 920) / 80 * 1.6))
     r[928] = 90; r[975] = 105; r[999] = 835
     fig, ax = fig_ax(640, 380)
-    ax.plot(np.arange(1, n + 1), r, color=C.primary, lw=1.25)
+    lines(ax, [(None, (np.arange(1, n + 1), r), C.primary)], weight="thin")
     ax.set_xlim(0, 1010); ax.set_ylim(0, 1300)
     ax.set_xlabel("Episode"); ax.set_ylabel("Reward")
     ax.set_yticks(range(0, 1201, 200))

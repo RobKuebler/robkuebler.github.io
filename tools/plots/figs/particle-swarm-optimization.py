@@ -1,6 +1,6 @@
 import numpy as np
 from matplotlib.colors import ListedColormap
-from style import *
+from charts import *
 from registry import figure
 
 HEAT = ListedColormap(seq_cmap(np.linspace(0, 0.62, 256)))
@@ -33,16 +33,16 @@ def panel(f, lim, n=64, nlev=16):
     fig, ax = fig_ax(420, 420)
     g = np.linspace(-lim, lim, n)
     X, Y = np.meshgrid(g, g)
-    ax.contourf(X, Y, f(np.array([X, Y])), levels=nlev, cmap=HEAT, antialiased=True)
+    ax.contourf(X, Y, f(np.array([X, Y])), levels=nlev, cmap=HEAT, antialiased=True)  # raw: contour heatmap on a truncated seq_cmap, regions() is for class colours
     ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_aspect("equal")
     ax.grid(False); ax.axis("off")
-    ax.plot([0], [0], "x", ms=11, mew=3, color=C.hi_stroke, zorder=6)
+    ax.plot([0], [0], "x", ms=11, mew=3, color=C.hi_stroke, zorder=6)  # raw: x marker at the minimum
     return fig, ax
 
 
 def arrows(ax, x, v, scale=1.0):
-    ax.quiver(x[0], x[1], v[0] * scale, v[1] * scale, angles="xy", scale_units="xy", scale=1, width=0.004, headwidth=4.5, headlength=5, color=C.ink, zorder=4)
-    ax.scatter(x[0], x[1], s=18, color=C.ink, zorder=5, lw=0)
+    ax.quiver(x[0], x[1], v[0] * scale, v[1] * scale, angles="xy", scale_units="xy", scale=1, width=0.004, headwidth=4.5, headlength=5, color=C.ink, zorder=4)  # raw: velocity arrows
+    scatter(ax, [(None, (x[0], x[1]), C.ink)])
 
 
 def start():
@@ -54,7 +54,7 @@ def start():
 def static():
     x, v = start()
     fig, ax = panel(sphere, 6)
-    ax.scatter(x[0], x[1], s=22, color=C.ink, zorder=5, lw=0, clip_on=True)
+    scatter(ax, [(None, (x[0], x[1]), C.ink)])
     return fig
 
 
@@ -91,5 +91,5 @@ def bad_init():
     v = rng.normal(0, 0.1, (2, 100))
     x, v = pso(sphere, x, v, 100)
     fig, ax = panel(sphere, 6)
-    ax.scatter(x[0], x[1], s=14, color=C.ink, zorder=5, lw=0)
+    scatter(ax, [(None, (x[0], x[1]), C.ink)])
     return fig

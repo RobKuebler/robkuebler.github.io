@@ -1,5 +1,5 @@
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 # --- tiny numpy re-implementation of the article's Keras models (no TensorFlow here) ---
@@ -53,29 +53,34 @@ def _clean(ax):
 
 
 def _scatter(ax, x, y, n=1500):
-    ax.scatter(x[:n], y[:n], s=3, color=C.c4, alpha=0.55, lw=0, zorder=2)
+    scatter(ax, [(None, (x[:n], y[:n]), C.c4)], kind="dense")
 
 
 def _plot(title, x, y, grid_x, pred, w=640, h=400, lim=None, lw=2.25, label=True, ylim=None):
     fig, ax = fig_ax(w, h)
     _scatter(ax, x, y)
-    ax.plot(grid_x, pred, color=C.c1, lw=lw, zorder=3)
+    lines(ax, [(None, (grid_x, pred), C.c1)])
     _clean(ax)
     if lim: ax.set_xlim(-lim, lim)
     if ylim: ax.set_ylim(*ylim)
     ax.set_title(title)
+    legend(ax, [("data", "dot", C.c4), ("model", "line", C.c1)])
     return fig, ax
 
 
 X, Y = data()
 Xs, Ys = X[:20000], Y[:20000]
+def dots(ax):
+    scatter(ax, [(None, (X[:NP, 0], Y[:NP, 0]), C.c4)], kind="dense")
+
+
 NP = 2500  # dots drawn in the scatter plots (small markers keep the SVG small)
 
 
 @figure("img/1-UAX1RzvbTlrZxU5L91uEaQ.webp", alt="Noisy sine wave data from x = -6 to 6, about two periods.", origin="approx")
 def raw():
     fig, ax = fig_ax(640, 380)
-    ax.scatter(X[:NP, 0], Y[:NP, 0], s=2.2, color=C.c4, alpha=0.5, lw=0)
+    dots(ax)
     ax.set_xlim(-6.3, 6.3)
     ax.grid(False)
     return fig
@@ -87,10 +92,10 @@ def relu_fit():
     net = Net(1000, "relu", 1).fit(Xs, Ys, steps=1500, lr=0.003, batch=1024)
     g = np.linspace(-6, 6, 400)[:, None]
     fig, ax = fig_ax(640, 380)
-    ax.scatter(X[:NP, 0], Y[:NP, 0], s=2.2, color=C.c4, alpha=0.5, lw=0)
-    ax.plot(g, net(g), color=C.c1, lw=2.5)
-    ax.text(6.1, net(np.array([[6.0]]))[0, 0] + 0.05, "model", color=C.c1, fontweight="bold", va="center")
-    ax.set_xlim(-6.3, 7.6)
+    dots(ax)
+    lines(ax, [(None, (g, net(g)), C.c1)])
+    legend(ax, [("data", "dot", C.c4), ("model", "line", C.c1)])
+    ax.set_xlim(-6.3, 6.3)
     ax.grid(False)
     return fig
 
@@ -99,8 +104,9 @@ def _extrap(act, h, lim, steps, lr, seed, ylim=None):
     net = Net(h, act, seed).fit(Xs, Ys, steps=steps, lr=lr, batch=1024)
     g = np.linspace(-lim, lim, 1500)[:, None]
     fig, ax = fig_ax(640, 380)
-    ax.scatter(X[:NP, 0], Y[:NP, 0], s=2.5, color=C.c4, alpha=0.75, lw=0, zorder=3)
-    ax.plot(g, net(g), color=C.c1, lw=1.75, zorder=2)
+    dots(ax)
+    lines(ax, [(None, (g, net(g)), C.c1)], weight="thin")
+    legend(ax, [("data", "dot", C.c4), ("model", "line", C.c1)])
     ax.set_xlim(-lim, lim); ax.grid(False)
     if ylim: ax.set_ylim(*ylim)
     return fig
@@ -139,8 +145,9 @@ def sine1():
     lim = 16
     g = np.linspace(-lim, lim, 1500)[:, None]
     fig, ax = fig_ax(640, 380)
-    ax.scatter(X[:NP, 0], Y[:NP, 0], s=2.5, color=C.c4, alpha=0.75, lw=0, zorder=3)
-    ax.plot(g, net(g), color=C.c1, lw=1.75, zorder=2)
+    dots(ax)
+    lines(ax, [(None, (g, net(g)), C.c1)], weight="thin")
+    legend(ax, [("data", "dot", C.c4), ("model", "line", C.c1)])
     ax.set_xlim(-lim, lim); ax.grid(False)
     return fig
 
@@ -152,8 +159,9 @@ def sine100():
     lim = 31
     g = np.linspace(-lim, lim, 3000)[:, None]
     fig, ax = fig_ax(640, 380)
-    ax.scatter(X[:NP, 0], Y[:NP, 0], s=2.5, color=C.c4, alpha=0.75, lw=0, zorder=3)
-    ax.plot(g, net(g), color=C.c1, lw=1.75, zorder=2)
+    dots(ax)
+    lines(ax, [(None, (g, net(g)), C.c1)], weight="thin")
+    legend(ax, [("data", "dot", C.c4), ("model", "line", C.c1)])
     ax.set_xlim(-lim, lim); ax.grid(False)
     return fig
 
@@ -172,7 +180,7 @@ _ts = 3 * np.sin(_t) + 2 * np.sin(2 * _t) - np.sin(3 * _t) + _t + 0.1 * _r.stand
 @figure("img/1-R0NiqxFNjKAohcafapEmIw.webp", alt="Toy time series over 50 steps: a noisy upward linear trend from 0 to about 45 with a small repeating wiggle.", origin="code")
 def ts_data():
     fig, ax = fig_ax(640, 340)
-    ax.plot(_t, _ts, color=C.c4)
+    lines(ax, [(None, (_t, _ts), C.c4)])
     ax.set_xlabel("step"); ax.grid(axis="x", visible=False)
     return fig
 
@@ -218,11 +226,9 @@ def after_training():
     se = sine(tt, a, w, p)
     fig, ax = fig_ax(640, 380)
     edgy = _ts + 1.3 * np.random.default_rng(7).standard_normal(_ts.shape)  # the data is rougher than the smooth fitted model
-    ax.plot(tt, tr + se, color=C.primary, lw=2.25, zorder=2)
-    ax.plot(_t, edgy, color=C.c1, lw=1.25, marker="o", ms=3, zorder=3)
-    ax.text(100.5, (tr + se)[-1, 0], "model", color=C.primary, fontweight="bold", va="center")
-    ax.text(50.5, _ts[-1, 0] - 6, "data", color=C.c1, fontweight="bold", va="center")
-    ax.set_xlim(0, 112); ax.set_xlabel("step"); ax.grid(axis="x", visible=False)
+    lines(ax, [("model", (tt, tr + se), C.primary)])
+    lines(ax, [("data", (_t, edgy), C.c1)], weight="thin", marker=True)
+    ax.set_xlim(0, 100); ax.set_xlabel("step"); ax.grid(axis="x", visible=False)
     return fig
 
 
@@ -236,11 +242,6 @@ def decomposition():
     (a, w, p), _ = curve_fit(sine, tt[:, 0], se[:, 0], p0=[2.5, 1.0, 0.0])
     se = sine(tt, a, w, p)
     fig, ax = fig_ax(640, 380)
-    ax.plot(_t, _ts, color=C.c1, lw=1.75)
-    ax.plot(tt, tr, color=C.primary)
-    ax.plot(tt, se, color=C.c4)
-    ax.text(100.5, tr[-1, 0], "trend", color=C.primary, fontweight="bold", va="center")
-    ax.text(100.5, se[-1, 0], "seasonality", color=C.c4, fontweight="bold", va="center")
-    ax.text(50.5, _ts[-1, 0] - 6, "data", color=C.c1, fontweight="bold", va="center")
-    ax.set_xlim(0, 120); ax.set_xlabel("step"); ax.grid(axis="x", visible=False)
+    lines(ax, [("data", (_t, _ts), C.c1), ("trend", (tt, tr), C.primary), ("seasonality", (tt, se), C.c4)])
+    ax.set_xlim(0, 100); ax.set_xlabel("step"); ax.grid(axis="x", visible=False)
     return fig

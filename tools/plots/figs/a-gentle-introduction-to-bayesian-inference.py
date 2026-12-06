@@ -1,5 +1,5 @@
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -11,8 +11,8 @@ def posterior():
     prior = 0.001
     post = prior / (prior + (1 - prior) * 0.5 ** n)
     fig, ax = fig_ax(640, 360)
-    ax.plot(n, post * 100, color=C.primary, marker="o", ms=5, mec=C.bg, mew=1.5)
-    ax.plot([10], [post[9] * 100], "o", ms=9, color=C.hi, mec=C.bg, mew=2, zorder=5)
+    lines(ax, (n, post * 100), marker=True)
+    scatter(ax, [(None, ([10], [post[9] * 100]), C.hi)], kind="big")
     ax.annotate(f"{post[9]*100:.0f}% after 10 correct", (10, post[9] * 100), (-14, 12), textcoords="offset points", ha="right", color=C.ink, fontsize=13)
     ax.set_xticks(n)
     ax.set_yticks(range(0, 101, 20)); ax.set_yticklabels([f"{v}%" for v in range(0, 101, 20)])

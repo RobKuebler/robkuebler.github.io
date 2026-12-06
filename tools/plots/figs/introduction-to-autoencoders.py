@@ -1,12 +1,12 @@
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 
 def noise(seed):
     rng = np.random.default_rng(seed)
     fig, ax = fig_ax(250, 250)
-    ax.pcolormesh(rng.random((28, 28)), cmap=seq_cmap, vmin=0, vmax=1, edgecolors="none")
+    heat(ax, rng.random((28, 28)), vmin=0, vmax=1)
     ax.set_aspect("equal"); ax.invert_yaxis(); ax.axis("off")
     return fig
 

@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import beta
-from style import *
+from charts import *
 from registry import figure
 
 PRIORS = [(10, 10, "Coin is\nabout fair"), (1, 10, "Biased\ntowards 0"), (0.5, 0.5, "Biased towards\n0 or 1"), (1, 1, "No idea\nat all")]
@@ -12,7 +12,7 @@ ones, n = 57, 100
 def grid(curves, titles, ylims, ticks):
     fig, axs = plt.subplots(1, 4, figsize=(640 / 72, 240 / 72))
     for ax, y, t, yl, tk in zip(axs, curves, titles, ylims, ticks):
-        ax.plot(theta, y, color=C.primary)
+        lines(ax, [(None, (theta, y), C.primary)], weight="thin")
         ax.set_title(t, fontsize=12.5, loc="left", pad=8, linespacing=1.2)
         ax.set_xlim(0, 1); ax.set_ylim(*yl); ax.set_yticks(tk); ax.set_xticks([0, 0.5, 1]); ax.set_xticklabels(["0", "0.5", "1"])
         ax.set_xlabel("θ")
@@ -32,10 +32,9 @@ def priors():
 def posterior100():
     fig, ax = fig_ax(640, 300)
     y = beta.pdf(theta, 2 + ones, 2 + n - ones)
-    ax.fill_between(theta, y, color=C.soft, lw=0)
-    ax.plot(theta, y, color=C.primary)
+    band(ax, theta, 0 * y, y, y)   # area under the pdf
     j = int(np.argmax(y)); m = theta[j]   # the marker sits exactly on the highest point of the plotted curve
-    ax.plot([m], [y[j]], "o", ms=8, color=C.hi, mec=C.bg, mew=2, zorder=5)
+    scatter(ax, [(None, ([m], [y[j]]), C.hi)], kind="big")
     ax.annotate("mode ≈ %.2f" % m, (m, y[j]), (14, -4), textcoords="offset points", color=C.ink, fontsize=13, va="center")
     ax.set_xlim(0, 1); ax.set_ylim(0, 9.5)
     ax.set_xlabel("θ"); ax.set_ylabel("posterior density")
@@ -52,8 +51,7 @@ def posterior_100_500():
     for tosses, k in [(100, ones), (200, 113), (300, 168), (400, 222), (500, 275)]:
         fig, ax = fig_ax(640, 300)
         y = beta.pdf(theta, 2 + k, 2 + tosses - k)
-        ax.fill_between(theta, y, color=C.soft, lw=0)
-        ax.plot(theta, y, color=C.primary)
+        band(ax, theta, 0 * y, y, y)   # area under the pdf
         ax.set_xlim(0.3, 0.8); ax.set_ylim(0, 19.5)
         ax.set_xlabel("θ"); ax.set_ylabel("posterior density")
         ax.grid(axis="x", visible=False)

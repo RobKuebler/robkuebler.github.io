@@ -1,5 +1,5 @@
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -19,7 +19,7 @@ def mountain_car():
     drops = rng.random(t.size) < 0.12
     y[(t > 50000) & (t < 80000) & drops] = -200
     fig, ax = fig_ax(640, 380)
-    ax.plot(t, y, color=C.primary, lw=2)
+    lines(ax, (t, y))
     ax.set_xlabel("timestep"); ax.set_ylabel("mean reward (10 runs)")
     ax.set_xlim(0, 122000); ax.set_xticks(range(0, 120001, 20000)); ax.set_xticklabels(["0"] + [f"{k}k" for k in range(20, 121, 20)])
     ax.grid(axis="x", visible=False)
@@ -38,7 +38,7 @@ def breakout():
     y = np.maximum(y, np.where(t > 6e5, 2.5, 0))
     y[:8] = np.abs(rng.normal(0.4, 0.2, 8))
     fig, ax = fig_ax(640, 380)
-    ax.plot(t, y, color=C.primary, lw=1.25)
+    lines(ax, (t, y), weight="thin")
     ax.set_xlabel("timestep"); ax.set_ylabel("mean reward")
     ax.set_xlim(0, 3.1e6); ax.set_ylim(0, 36)
     ax.set_xticks(np.arange(0, 3.01e6, 5e5)); ax.set_xticklabels(["0", "0.5M", "1M", "1.5M", "2M", "2.5M", "3M"])

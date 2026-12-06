@@ -1,6 +1,6 @@
 import random
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 # ---- code from the article ----
@@ -40,7 +40,7 @@ assert path == [4, 17, 7, 14, 10, 4], path     # the output printed in the artic
 
 
 def base(ax):
-    ax.scatter(P[:, 0], P[:, 1], s=58, color=C.primary, zorder=4, edgecolor=C.bg, linewidth=1.25)
+    scatter(ax, [(None, (P[:, 0], P[:, 1]), C.primary)])
     ax.axis("off")
     ax.margins(0.06)
 
@@ -57,9 +57,9 @@ def points_only():
         alt="The same twenty points with the convex hull drawn as a polygon through the five outermost points; all other points lie inside it.")
 def hull():
     fig, ax = fig_ax(560, 390)
-    ax.plot(P[path, 0], P[path, 1], color=C.c1, lw=2.25, zorder=3)
+    lines(ax, [(None, (P[path, 0], P[path, 1]), C.c1)])
     base(ax)
-    ax.scatter(P[path[:-1], 0], P[path[:-1], 1], s=58, color=C.c1, zorder=5, edgecolor=C.bg, linewidth=1.25)
+    scatter(ax, [(None, (P[path[:-1], 0], P[path[:-1], 1]), C.c1)])
     return fig
 
 
@@ -72,11 +72,8 @@ def left_right():
     left = np.array([check_is_left((0, 0), (1, 1), p) for p in pts])
     A = np.array(pts)
     fig, ax = fig_ax(560, 400)
-    ax.plot([0, 1], [0, 1], color=C.ink, lw=1.5, zorder=2)
-    ax.scatter(A[left, 0], A[left, 1], s=40, color=C.primary, zorder=3, edgecolor=C.bg, linewidth=1)
-    ax.scatter(A[~left, 0], A[~left, 1], s=40, color=C.c1, zorder=3, edgecolor=C.bg, linewidth=1)
-    ax.text(0.0, 1.04, "left of the line", color=C.primary, fontweight="bold", transform=ax.transAxes)
-    ax.text(1.0, 1.04, "right of the line", color=C.c1, fontweight="bold", ha="right", transform=ax.transAxes)
+    lines(ax, [(None, ([0, 1], [0, 1]), C.ink)], weight="thin")
+    scatter(ax, [("left of the line", (A[left, 0], A[left, 1]), C.primary), ("right of the line", (A[~left, 0], A[~left, 1]), C.c1)])
     ax.set_xlim(-0.03, 1.03); ax.set_ylim(-0.03, 1.03)
     return fig
 
@@ -85,6 +82,6 @@ def left_right():
         alt="The point set with a line segment between two inner points. Points lie on both sides of the segment, so it is not an edge of the convex hull.")
 def not_hull():
     fig, ax = fig_ax(560, 390)
-    ax.plot(P[[12, 13], 0], P[[12, 13], 1], color=C.c1, lw=2.25, zorder=3)
+    lines(ax, [(None, (P[[12, 13], 0], P[[12, 13], 1]), C.c1)])
     base(ax)
     return fig

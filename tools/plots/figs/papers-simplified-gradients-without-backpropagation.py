@@ -1,5 +1,5 @@
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 
@@ -15,8 +15,8 @@ def forward_gradients():
     g = ((f(theta + h * v) - f(theta)) / h).reshape(-1, 1) * v
     sub = g[np.random.default_rng(1).choice(len(g), 3000, replace=False)]
     fig, ax = fig_ax(640, 400)
-    ax.scatter(sub[:, 0], sub[:, 1], s=5, color=C.c4, alpha=0.35, lw=0)
-    ax.plot([4], [2], "o", ms=9, color=C.hi, mec=C.bg, mew=2, zorder=5)
+    scatter(ax, [(None, (sub[:, 0], sub[:, 1]), C.c4)], kind="dense")
+    scatter(ax, [(None, ([4], [2]), C.hi)], kind="big")
     ax.annotate("true gradient (4, 2)", (4, 2), (34, 46), textcoords="offset points", color=C.ink, fontsize=13,
                 arrowprops=dict(arrowstyle="-", color=C.subtle, lw=1.25, shrinkA=2, shrinkB=6))
     ax.set_xlim(-8, 100); ax.set_ylim(-26, 80)

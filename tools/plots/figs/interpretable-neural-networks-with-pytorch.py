@@ -1,6 +1,6 @@
 import numpy as np
 from scipy.ndimage import gaussian_filter1d
-from style import *
+from charts import *
 from registry import figure
 
 X = np.linspace(-5, 5, 100)
@@ -8,7 +8,7 @@ X = np.linspace(-5, 5, 100)
 
 def curve_fig(y, title, ylim, yticks):
     fig, ax = fig_ax(640, 340)
-    ax.plot(X, y, color=C.primary)
+    lines(ax, (X, y))
     ax.axvspan(-3, 3, color=C.soft, alpha=0.7, lw=0, zorder=0)
     ax.text(0, ylim[1] - (ylim[1] - ylim[0]) * 0.03, "range of the training data", ha="center", va="top", fontsize=12.5, color=C.subtle)
     ax.set_xlim(-5.2, 5.2); ax.set_ylim(*ylim); ax.set_yticks(yticks)

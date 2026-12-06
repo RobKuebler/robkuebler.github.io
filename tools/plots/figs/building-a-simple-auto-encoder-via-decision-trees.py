@@ -1,7 +1,7 @@
 import numpy as np
 from sklearn.datasets import load_digits
 from sklearn.ensemble import RandomTreesEmbedding
-from style import *
+from charts import *
 from registry import figure
 
 X = load_digits().data
@@ -61,7 +61,7 @@ def make(k):
         rec = encode_decode(d.data[i]).reshape(8, 8)
         fig, axs = plt.subplots(1, 2, figsize=(420 / 72, 240 / 72))
         for ax, im, title in zip(axs, (orig, rec), ("Original", "eForest reconstruction")):
-            ax.pcolormesh(np.arange(9), np.arange(9), im, cmap=seq_cmap, vmin=0, vmax=16, edgecolors="none", rasterized=False)
+            heat(ax, im, vmin=0, vmax=16)
             ax.set_ylim(8, 0); ax.set_aspect("equal")
             ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
             for sp in ax.spines.values(): sp.set_visible(False)

@@ -2,7 +2,7 @@ import warnings
 import numpy as np
 import pandas as pd
 import matplotlib.dates as mdates
-from style import *
+from charts import *
 from registry import figure
 
 warnings.filterwarnings("ignore")
@@ -110,28 +110,23 @@ def time_axis(ax):
     ax.set_ylabel("Sales")
 
 
-def sales_ax(pred=None, w=640, h=360):
+def sales_ax(pred=None, w=640, h=360, obs=C.subtle):
     fig, ax = fig_ax(w, h)
-    ax.plot(y.index, y.values, color=C.subtle, lw=1.75, zorder=3)
+    series = [(None, (y.index, y.values), obs)]
     if pred is not None:
-        ax.plot(y.index, pred, color=C.primary, lw=2.0, zorder=4)
+        series.append((None, (y.index, pred), C.primary))
+    lines(ax, series, zorder=3)
     time_axis(ax)
     ax.set_ylim(0, 52000)
     ax.set_yticks(range(0, 50001, 10000)); ax.set_yticklabels(["0"] + [f"{k}k" for k in range(10, 51, 10)])
     return fig, ax
 
 
-def label_series(ax, observed_xy, predicted_xy, dy=(0, 0)):
-    ax.annotate("observed", observed_xy, color=C.muted, fontsize=13.5, fontweight="bold", ha="left", va="bottom", xytext=(0, 0), textcoords="offset points")
-    ax.annotate("predicted", predicted_xy, color=C.primary, fontsize=13.5, fontweight="bold", ha="left", va="top", xytext=(0, 0), textcoords="offset points")
-
-
 @figure("img/1-ZPOHYeAOTAxYNQ78EqeVlg.webp", origin="code",
         alt="Weekly sales from January 2018 to autumn 2021: a clear upward trend from about 8,000 to 30,000, with a huge spike to about 48,500 in the first week of January 2020.")
 def sales():
-    fig, ax = sales_ax()
-    ax.lines[0].set_color(C.primary); ax.lines[0].set_linewidth(2.25)
-    ax.plot([pd.Timestamp("2020-01-05")], [y.max()], "o", ms=8, color=C.hi, mec=C.bg, mew=2, zorder=6)
+    fig, ax = sales_ax(obs=C.primary)
+    scatter(ax, [(None, ([pd.Timestamp("2020-01-05")], [y.max()]), C.hi)], kind="big")
     ax.annotate("first week of\nJanuary 2020", (pd.Timestamp("2020-01-05"), y.max()), (-14, -6), textcoords="offset points", ha="right", va="top", color=C.ink, fontsize=13)
     ax.set_ylabel("Sales")
     return fig
@@ -139,8 +134,7 @@ def sales():
 
 def vs(pred, alt_note=None):
     fig, ax = sales_ax(pred)
-    ax.annotate("observed", (pd.Timestamp("2018-02-15"), 45500), color=C.muted, fontsize=13.5, fontweight="bold")
-    ax.annotate("predicted", (pd.Timestamp("2018-02-15"), 40500), color=C.primary, fontsize=13.5, fontweight="bold")
+    legend(ax, [("observed", "line", C.muted), ("predicted", "line", C.primary)])
     return fig
 
 
@@ -171,7 +165,7 @@ def tuned_time():
 def area(df, colors, w=640, h=400, legend_labels=None):
     fig, ax = fig_ax(w, h)
     cols = list(df.columns)
-    ax.stackplot(df.index, [df[c].values for c in cols], colors=colors, edgecolor=C.bg, linewidth=0.5, zorder=3)
+    stack(ax, df.index, {c: df[c].values for c in cols}, colors=colors)
     time_axis(ax)
     ax.set_ylim(0, 52000)
     ax.set_yticks(range(0, 50001, 10000)); ax.set_yticklabels(["0"] + [f"{k}k" for k in range(10, 51, 10)])
@@ -188,6 +182,7 @@ def breakdown_full():
     cols_c = [to_hex(c) for c in div_cmap(np.linspace(0, 1, 12))] if False else None
     colors = [base[i % 5] for i in range(len(cols))]
     fig, ax, cols = area(df, colors, 640, 400)
+    ax.get_legend().remove()   # the 17 entries are the point of this figure: unreadable; the note on the right replaces the key
     for i, a in enumerate(ax.collections):
         a.set_alpha(0.35 + 0.65 * ((i // 5) % 2 == 0))
     ax.text(1.02, 0.5, "17 components:\nTV, radio, banners,\nspecial date, trend,\n12 months, base", transform=ax.transAxes, color=C.muted, fontsize=13, va="center")
@@ -200,7 +195,4 @@ def breakdown_grouped():
     df = contrib[['Baseline', 'Banners', 'Radio', 'TV', 'Special Date']]
     colors = [C.soft2, C.c1, C.c4, C.c3, C.hi]
     fig, ax, cols = area(df, colors, 640, 400)
-    from matplotlib.patches import Patch
-    hs = [Patch(facecolor=c, edgecolor="none") for c in colors][::-1]
-    ax.legend(hs, cols[::-1], loc="upper left", fontsize=13, handlelength=1.2, borderaxespad=0.3, labelspacing=0.35)
     return fig

@@ -1,11 +1,12 @@
 import numpy as np
 from scipy.stats import gaussian_kde, beta
-from style import *
+from charts import *
 from registry import figure
 
 
 
 SEED = 0
+chart_hist = hist   # the figure function below shadows the component
 
 
 def hdi(samples, prob):
@@ -19,7 +20,7 @@ def hdi(samples, prob):
 def hist():
     x = np.random.default_rng(1).standard_normal(2000)
     fig, ax = fig_ax(640, 340)
-    ax.hist(x, bins=36, color=C.primary, edgecolor=C.bg, linewidth=1)
+    chart_hist(ax, x, bins=36)
     ax.set_yticks([]); ax.grid(axis="y", visible=False)
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("sample value")
@@ -33,8 +34,7 @@ def kde():
     g = np.linspace(-3.6, 3.6, 400)
     fig, ax = fig_ax(640, 340)
     d = gaussian_kde(x)(g)
-    ax.fill_between(g, d, color=C.soft, lw=0)
-    ax.plot(g, d, color=C.primary, lw=2.5)
+    band(ax, g, 0 * d, d, d)   # area under the density
     ax.set_yticks([]); ax.grid(axis="y", visible=False)
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("sample value"); ax.set_ylim(0, d.max() * 1.08)
@@ -46,18 +46,9 @@ def kde():
 def posterior():
     th = beta(59, 45).rvs(2000, random_state=SEED)
     lo, hi = hdi(th, 0.99)
-    g = np.linspace(0.40, 0.74, 400)
-    d = gaussian_kde(th)(g)
     fig, ax = fig_ax(640, 340)
-    ax.fill_between(g, d, color=C.soft, lw=0)
-    ax.plot(g, d, color=C.primary, lw=2.5)
-    ax.plot([lo, hi], [0, 0], color=C.hi, lw=7, solid_capstyle="butt", zorder=4, clip_on=False)
-    ax.axvline(th.mean(), ymax=0.9, color=C.axis, lw=1.25, ls=(0, (4, 4)))
-    ax.text(th.mean(), d.max() * 1.08, f"mean = {th.mean():.2f}", ha="center", va="bottom", color=C.ink, fontsize=14)
-    for v in (lo, hi):
-        ax.text(v, d.max() * 0.13, f"{v:.2f}", ha="center", va="bottom", color=C.ink, fontsize=13.5)
-    ax.text((lo + hi) / 2, d.max() * 0.13, "99% HPD interval", ha="center", va="bottom", color=C.muted, fontsize=13.5)
-    ax.set_ylim(0, d.max() * 1.2); ax.set_xlim(0.40, 0.74)
-    ax.set_yticks([]); ax.grid(axis="y", visible=False); ax.spines["left"].set_visible(False)
+    density(ax, th, mass=0.99, fmt=lambda v: f"{v:.2f}")
+    ax.set_xlim(0.40, 0.74)
+    ax.text((lo + hi) / 2, ax.get_ylim()[1] * 0.02, "99% HPD interval", ha="center", va="bottom", color=C.muted, fontsize=13.5)
     ax.set_xlabel("θ, the probability of receiving 1")
     return fig

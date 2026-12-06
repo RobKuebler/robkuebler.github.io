@@ -1,5 +1,5 @@
 import numpy as np
-from style import *
+from charts import *
 from registry import figure
 
 np.random.seed(0)
@@ -19,19 +19,16 @@ def base(h=400):
 
 
 def points(ax):
-    for k, name in ((0, "class 0"), (1, "class 1")):
-        m = y == k
-        ax.scatter(X[m, 0], X[m, 1], s=34, color=COL[k], edgecolor=C.bg, linewidth=0.8, zorder=3,
-                   label=name)
+    scatter(ax, [(name, (X[y == k, 0], X[y == k, 1]), COL[k]) for k, name in ((0, "class 0"), (1, "class 1"))])
 
 
 def hline(ax, x0=XL[0], x1=XL[1], y0=0):
-    ax.plot([x0, x1], [y0, y0], color=C.ink, lw=2.25, ls=(0, (5, 3)), zorder=4)
+    lines(ax, [(None, ([x0, x1], [y0, y0]), C.ink)], dashed=True, zorder=4)
     ax.text(x1 - 0.05, y0 + 0.08, "split", ha="right", va="bottom", color=C.ink, fontsize=14, fontweight="bold", zorder=5)
 
 
 def vline(ax, y0=YL[0], y1=0, x=0):
-    ax.plot([x, x], [y0, y1], color=C.ink, lw=2.25, ls=(0, (5, 3)), zorder=4)
+    lines(ax, [(None, ([x, x], [y0, y1]), C.ink)], dashed=True, zorder=4)
     ax.text(x + 0.08, y0 + 0.08, "split", ha="left", va="bottom", color=C.ink, fontsize=14, fontweight="bold", zorder=5)
 
 
@@ -68,9 +65,9 @@ def second_split():
 @figure("img/1-w-yUoIK7YSJA2Dtsb-51gQ.webp", alt="The scatter with shaded regions after both splits: purple for the top and the lower left, yellow for the lower right, matching the colour of the points inside.")
 def regions():
     fig, ax = base()
-    ax.fill_between(XL, 0, YL[1], color=C.c2, alpha=0.14, lw=0, zorder=1)
-    ax.fill_between([XL[0], 0], YL[0], 0, color=C.c2, alpha=0.14, lw=0, zorder=1)
-    ax.fill_between([0, XL[1]], YL[0], 0, color=C.hi, alpha=0.22, lw=0, zorder=1)
+    band(ax, XL, [0, 0], [YL[1]] * 2, color=C.c2, alpha=0.14)
+    band(ax, [XL[0], 0], [YL[0]] * 2, [0, 0], color=C.c2, alpha=0.14)
+    band(ax, [0, XL[1]], [YL[0]] * 2, [0, 0], color=C.hi, alpha=0.22)
     points(ax); hline(ax); vline(ax)
     ax.texts[0].remove(); ax.texts[0].remove()
     return fig
