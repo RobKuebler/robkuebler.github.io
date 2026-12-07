@@ -11,9 +11,10 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Constructive Heuristics for the Vehicle Routing Problem" />
   <meta property="og:description" content="Deliver your goods to your customers like a pro" />
-  <meta property="og:url" content="https://robert-kuebler.de/writing/constructive-heuristics-for-the-vehicle-routing-problem/" />
+  <meta property="og:url" content="https://medium.com/@dr-robert-kuebler/constructive-heuristics-for-the-vehicle-routing-problem-3ffc5d713133" />
   <meta property="og:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta property="article:published_time" content="2023-11-15" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -43,7 +44,7 @@
       <h1 class="h1">Constructive Heuristics for the Vehicle Routing Problem</h1>
       <p class="lead">Deliver your goods to your customers like a pro</p>
       <p class="meta"><time datetime="2023-11-15">November 15, 2023</time> · 5 min read</p>
-      <div class="tags"><span class="tag tag--on-brand">Vehicle Routing Problem</span><span class="tag tag--on-brand">Traveling Salesman</span><span class="tag tag--on-brand">Algorithms</span></div>
+      <div class="tags"><a class="tag tag--on-brand" href="/writing/?tag=Vehicle%20Routing%20Problem">Vehicle Routing Problem</a><a class="tag tag--on-brand" href="/writing/?tag=Traveling%20Salesman">Traveling Salesman</a><a class="tag tag--on-brand" href="/writing/?tag=Algorithms">Algorithms</a></div>
     </div>
   </section>
   <article class="section">
@@ -54,59 +55,17 @@
 <figure class="diagram" data-src="img/1-MJyhup3pE4iV8oE3cHGQpA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 379.18" width="513" role="img" aria-label="Three delivery tours, drawn in three colours, all starting and ending at the central depot (orange): one covers the left half, one the upper right, one the lower right.">
  <g>
   <g>
-   <path d="M 0 379.18 
-L 513.28 379.18 
-L 513.28 0 
-L 0 0 
-L 0 379.18 
-z
-" style="fill: none"/>
+   <path d="M 0 379.18 513.28 379.18 513.28 0 0 0 0 379.18 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 174.03 
-L 268.49 112.13 
-L 289.75 60.36 
-L 362.26 30.69 
-L 442.00 22.04 
-L 451.17 75.26 
-L 371.70 123.19 
-L 415.56 169.34 
-L 275.69 174.03 
-" clip-path="url(#m9944e0-p43bbc76631)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 174.03 268.49 112.13 289.75 60.36 362.26 30.69 442.00 22.04 451.17 75.26 371.70 123.19 415.56 169.34 275.69 174.03" clip-path="url(#m9944e0-p43bbc76631)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 174.03 
-L 294.49 235.68 
-L 313.69 234.25 
-L 313.82 260.26 
-L 357.80 295.23 
-L 407.71 291.07 
-L 458.57 299.08 
-L 486.26 323.66 
-L 484.08 343.73 
-L 326.38 332.07 
-L 275.69 174.03 
-" clip-path="url(#m9944e0-p43bbc76631)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 174.03 294.49 235.68 313.69 234.25 313.82 260.26 357.80 295.23 407.71 291.07 458.57 299.08 486.26 323.66 484.08 343.73 326.38 332.07 275.69 174.03" clip-path="url(#m9944e0-p43bbc76631)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 174.03 
-L 179.83 193.02 
-L 179.73 211.42 
-L 190.98 214.01 
-L 191.13 235.10 
-L 227.51 318.17 
-L 242.59 325.55 
-L 210.51 346.05 
-L 143.32 357.13 
-L 43.17 325.71 
-L 54.04 189.91 
-L 123.43 134.01 
-L 89.82 67.44 
-L 27.01 22.96 
-L 194.38 63.25 
-L 275.69 174.03 
-" clip-path="url(#m9944e0-p43bbc76631)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 174.03 179.83 193.02 179.73 211.42 190.98 214.01 191.13 235.10 227.51 318.17 242.59 325.55 210.51 346.05 143.32 357.13 43.17 325.71 54.04 189.91 123.43 134.01 89.82 67.44 27.01 22.96 194.38 63.25 275.69 174.03" clip-path="url(#m9944e0-p43bbc76631)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -186,8 +145,8 @@ z
 <p>But while you only have a single “truck” in the TSP, you can have several ones in the VRP.</p>
 <h3>Some facts</h3>
 <p>The vehicle routing problem is an <em>NP</em>-complete problem, meaning that there is probably no polynomial time algorithm to solve it. This follows directly from the fact that it is a generalization of the traveling salesman problem. And if the TSP is <em>NP</em>-hard already, so is the VRP.</p>
-<p>The easiest algorithm would be brute-force, i.e., we try all different possible assignments to the drivers as well as orders in which each of them can visit their customers. But how many possibilities are there? For the TSP we got <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->!, and that is what we should retrieve from our general formula with <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf--> drivers for <span class="tf" data-t="&lt;em>k&lt;/em> = 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf-->.</p>
-<blockquote><strong><em>Here is a short version of the math:</em></strong><em> if you assign </em><span class="tf" data-t="n&lt;em>₁"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">n_{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--><em><!--x--> to driver 1, </em><span class="tf" data-t="n&lt;em>₂"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">n_{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--><em><!--x--> to driver 2, <span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf-->, </em><span class="tf" data-t="nₖ&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">n_{k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--><em><!--x--> to driver </em><span class="tf" data-t="k&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf--><em><!--x-->, then there are </em><span class="tf" data-t="n&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--><em><!--x-->! permutations, just as in the TSP case. But how many ways are there to assign the </em><span class="tf" data-t="nᵢ&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">n_{i}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--><em><!--x--> customers to driver </em><span class="tf" data-t="i&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span><!--/tf--><em><!--x--> for all </em><span class="tf" data-t="i&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span><!--/tf--><em><!--x-->? It turns out that there are <span class="tf" data-t="C(&lt;/em>n&lt;em>-1, &lt;/em>k&lt;em>-1)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(n-1,  k-1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span><!--/tf--> ways, where <span class="tf" data-t="C"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span><!--/tf--> is the binomial coefficient — meaning that we have <span class="tf" data-t="C(&lt;/em>n&lt;em>-1, &lt;/em>k&lt;em>-1)·&lt;/em>n&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>⋅</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">C(n-1,  k-1) \cdot n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->! permutations we have to try, which is </em><span class="tf" data-t="O&lt;em>(&lt;/em>nᵏ&lt;em>⁻¹·&lt;/em>n&lt;em>!)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>⋅</mo><mi>n</mi><mo stretchy="false">!</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{k-1}\cdot n!)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mclose">!)</span></span></span></span></span><!--/tf--><em><!--x-->. This is valid if each driver should get at least 1 customer to serve, so there are no empty tours. And for </em><span class="tf" data-t="k&lt;em> = 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--><em><!--x--> we get </em><span class="tf" data-t="n&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--><em><!--x-->! again since <span class="tf" data-t="C(&lt;/em>n&lt;em>, 0) = 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C(n, 0) = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf-->.</em></blockquote>
+<p>The easiest algorithm would be brute-force, i.e., we try all different possible assignments to the drivers as well as orders in which each of them can visit their customers. But how many possibilities are there? For the TSP we got <span class="tf" data-t="&lt;em>n&lt;/em>!"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false">!</mo></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span></span></span></span></span><!--/tf-->, and that is what we should retrieve from our general formula with <span class="tf" data-t="&lt;em>k&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf--> drivers for <span class="tf" data-t="&lt;em>k&lt;/em> = 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf-->.</p>
+<blockquote><strong><em>Here is a short version of the math:</em></strong><em> if you assign </em><span class="tf" data-t="n&lt;em>₁"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">n_{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--><em><!--x--> to driver 1, </em><span class="tf" data-t="n&lt;em>₂"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">n_{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--><em><!--x--> to driver 2, <span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf-->, </em><span class="tf" data-t="nₖ&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">n_{k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--><em><!--x--> to driver </em><span class="tf" data-t="k&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><!--/tf--><em><!--x-->, then there are </em><span class="tf" data-t="n&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--><em><!--x-->! permutations, just as in the TSP case. But how many ways are there to assign the </em><span class="tf" data-t="nᵢ&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">n_{i}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--><em><!--x--> customers to driver </em><span class="tf" data-t="i&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span><!--/tf--><em><!--x--> for all </em><span class="tf" data-t="i&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span><!--/tf--><em><!--x-->? It turns out that there are <span class="tf" data-t="C(&lt;/em>n&lt;em>-1, &lt;/em>k&lt;em>-1)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(n-1,  k-1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span><!--/tf--> ways, where <span class="tf" data-t="C"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span><!--/tf--> is the binomial coefficient — meaning that we have <span class="tf" data-t="C(&lt;/em>n&lt;em>-1, &lt;/em>k&lt;em>-1)·&lt;/em>n&lt;em>!"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>⋅</mo><mi>n</mi><mo stretchy="false">!</mo></mrow><annotation encoding="application/x-tex">C(n-1,  k-1) \cdot n!</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span></span></span></span></span><!--/tf--> permutations we have to try, which is </em><span class="tf" data-t="O&lt;em>(&lt;/em>nᵏ&lt;em>⁻¹·&lt;/em>n&lt;em>!)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>⋅</mo><mi>n</mi><mo stretchy="false">!</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{k-1}\cdot n!)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mclose">!)</span></span></span></span></span><!--/tf--><em><!--x-->. This is valid if each driver should get at least 1 customer to serve, so there are no empty tours. And for </em><span class="tf" data-t="k&lt;em> = 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--><em><!--x--> we get </em><span class="tf" data-t="n&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--><em><!--x-->! again since <span class="tf" data-t="C(&lt;/em>n&lt;em>, 0) = 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C(n, 0) = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf-->.</em></blockquote>
 <p>Let us write some heuristics that are faster than this!</p>
 <h2>Constructive Heuristics</h2>
 <p>Since the run time of a naive brute-force algorithm is too high, we want to settle with algorithms that might not be optimal but are much faster. So, let us create a map with some locations to visit first.</p>
@@ -208,13 +167,7 @@ plt.axis(<span class="hljs-string">&quot;off&quot;</span>)</code></pre></div>
 <figure class="diagram" data-src="img/1-DoenXecyVpzO8jhCPvYvDQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 379.18" width="513" role="img" aria-label="Scatter plot of 30 random customer locations in the unit square, with the depot in the centre highlighted and labelled.">
  <g>
   <g>
-   <path d="M 0 379.18 
-L 513.28 379.18 
-L 513.28 0 
-L 0 0 
-L 0 379.18 
-z
-" style="fill: none"/>
+   <path d="M 0 379.18 513.28 379.18 513.28 0 0 0 0 379.18 z" style="fill: none"/>
   </g>
   <g>
    <g>
@@ -315,13 +268,7 @@ distance_matrix = [
 <figure class="diagram" data-src="img/1-IrOcJn0kNGCOjQUuCude9Q.webp"><svg class="dg-svg dg-mpl dg-slides" viewBox="0 0 513.28 400.577656" width="513" role="img" aria-label="Animation of the nearest city heuristic with three vehicles: starting at the depot, each step sends the vehicle that is closest to an unvisited city to that city, until all 30 cities are served and the vehicles return to the depot; final length 5.53."><g class="dg-frame" data-label="Start">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
@@ -403,19 +350,11 @@ z
 </g><g class="dg-frame" data-label="City 1 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-" clip-path="url(#meebef4f1-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52" clip-path="url(#meebef4f1-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -512,20 +451,11 @@ z
 </g><g class="dg-frame" data-label="City 2 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-" clip-path="url(#meebef4f2-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76" clip-path="url(#meebef4f2-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -622,21 +552,11 @@ z
 </g><g class="dg-frame" data-label="City 3 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-" clip-path="url(#meebef4f3-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09" clip-path="url(#meebef4f3-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -733,22 +653,11 @@ z
 </g><g class="dg-frame" data-label="City 4 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-" clip-path="url(#meebef4f4-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44" clip-path="url(#meebef4f4-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -845,23 +754,11 @@ z
 </g><g class="dg-frame" data-label="City 5 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f5-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f5-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -958,28 +855,14 @@ z
 </g><g class="dg-frame" data-label="City 6 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f6-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f6-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-" clip-path="url(#meebef4f6-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08" clip-path="url(#meebef4f6-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1076,29 +959,14 @@ z
 </g><g class="dg-frame" data-label="City 7 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f7-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f7-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-" clip-path="url(#meebef4f7-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65" clip-path="url(#meebef4f7-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1195,30 +1063,14 @@ z
 </g><g class="dg-frame" data-label="City 8 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f8-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f8-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-" clip-path="url(#meebef4f8-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65" clip-path="url(#meebef4f8-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1315,31 +1167,14 @@ z
 </g><g class="dg-frame" data-label="City 9 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f9-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f9-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-" clip-path="url(#meebef4f9-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63" clip-path="url(#meebef4f9-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1436,32 +1271,14 @@ z
 </g><g class="dg-frame" data-label="City 10 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f10-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f10-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-" clip-path="url(#meebef4f10-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47" clip-path="url(#meebef4f10-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1558,33 +1375,14 @@ z
 </g><g class="dg-frame" data-label="City 11 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f11-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f11-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-" clip-path="url(#meebef4f11-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48" clip-path="url(#meebef4f11-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1681,34 +1479,14 @@ z
 </g><g class="dg-frame" data-label="City 12 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f12-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f12-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-" clip-path="url(#meebef4f12-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06" clip-path="url(#meebef4f12-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1805,35 +1583,14 @@ z
 </g><g class="dg-frame" data-label="City 13 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f13-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f13-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-" clip-path="url(#meebef4f13-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12" clip-path="url(#meebef4f13-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1930,40 +1687,17 @@ z
 </g><g class="dg-frame" data-label="City 14 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f14-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f14-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-" clip-path="url(#meebef4f14-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12" clip-path="url(#meebef4f14-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-" clip-path="url(#meebef4f14-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41" clip-path="url(#meebef4f14-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2060,41 +1794,17 @@ z
 </g><g class="dg-frame" data-label="City 15 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f15-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f15-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-" clip-path="url(#meebef4f15-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12" clip-path="url(#meebef4f15-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-" clip-path="url(#meebef4f15-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82" clip-path="url(#meebef4f15-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2191,42 +1901,17 @@ z
 </g><g class="dg-frame" data-label="City 16 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f16-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f16-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-" clip-path="url(#meebef4f16-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12" clip-path="url(#meebef4f16-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-" clip-path="url(#meebef4f16-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40" clip-path="url(#meebef4f16-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2323,43 +2008,17 @@ z
 </g><g class="dg-frame" data-label="City 17 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-" clip-path="url(#meebef4f17-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66" clip-path="url(#meebef4f17-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-" clip-path="url(#meebef4f17-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12" clip-path="url(#meebef4f17-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-" clip-path="url(#meebef4f17-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49" clip-path="url(#meebef4f17-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2456,44 +2115,17 @@ z
 </g><g class="dg-frame" data-label="City 18 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-" clip-path="url(#meebef4f18-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59" clip-path="url(#meebef4f18-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-" clip-path="url(#meebef4f18-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12" clip-path="url(#meebef4f18-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-" clip-path="url(#meebef4f18-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49" clip-path="url(#meebef4f18-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2590,45 +2222,17 @@ z
 </g><g class="dg-frame" data-label="City 19 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-" clip-path="url(#meebef4f19-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74" clip-path="url(#meebef4f19-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-" clip-path="url(#meebef4f19-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12" clip-path="url(#meebef4f19-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-" clip-path="url(#meebef4f19-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49" clip-path="url(#meebef4f19-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2725,46 +2329,17 @@ z
 </g><g class="dg-frame" data-label="City 20 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-" clip-path="url(#meebef4f20-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74" clip-path="url(#meebef4f20-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-" clip-path="url(#meebef4f20-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12" clip-path="url(#meebef4f20-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-" clip-path="url(#meebef4f20-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57" clip-path="url(#meebef4f20-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2861,47 +2436,17 @@ z
 </g><g class="dg-frame" data-label="City 21 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-" clip-path="url(#meebef4f21-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74" clip-path="url(#meebef4f21-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-" clip-path="url(#meebef4f21-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12" clip-path="url(#meebef4f21-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-" clip-path="url(#meebef4f21-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57 242.59 346.95" clip-path="url(#meebef4f21-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2998,48 +2543,17 @@ z
 </g><g class="dg-frame" data-label="City 22 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-" clip-path="url(#meebef4f22-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74" clip-path="url(#meebef4f22-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-" clip-path="url(#meebef4f22-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12" clip-path="url(#meebef4f22-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 210.51 367.44 
-" clip-path="url(#meebef4f22-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57 242.59 346.95 210.51 367.44" clip-path="url(#meebef4f22-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3136,49 +2650,17 @@ z
 </g><g class="dg-frame" data-label="City 23 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-" clip-path="url(#meebef4f23-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74" clip-path="url(#meebef4f23-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-" clip-path="url(#meebef4f23-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12" clip-path="url(#meebef4f23-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 210.51 367.44 
-L 143.32 378.53 
-" clip-path="url(#meebef4f23-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57 242.59 346.95 210.51 367.44 143.32 378.53" clip-path="url(#meebef4f23-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3275,50 +2757,17 @@ z
 </g><g class="dg-frame" data-label="City 24 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-" clip-path="url(#meebef4f24-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74" clip-path="url(#meebef4f24-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-" clip-path="url(#meebef4f24-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12" clip-path="url(#meebef4f24-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 210.51 367.44 
-L 143.32 378.53 
-L 43.17 347.11 
-" clip-path="url(#meebef4f24-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57 242.59 346.95 210.51 367.44 143.32 378.53 43.17 347.11" clip-path="url(#meebef4f24-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3415,51 +2864,17 @@ z
 </g><g class="dg-frame" data-label="City 25 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-" clip-path="url(#meebef4f25-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74" clip-path="url(#meebef4f25-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-L 326.38 353.47 
-" clip-path="url(#meebef4f25-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12 326.38 353.47" clip-path="url(#meebef4f25-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 210.51 367.44 
-L 143.32 378.53 
-L 43.17 347.11 
-" clip-path="url(#meebef4f25-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57 242.59 346.95 210.51 367.44 143.32 378.53 43.17 347.11" clip-path="url(#meebef4f25-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3556,52 +2971,17 @@ z
 </g><g class="dg-frame" data-label="City 26 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-" clip-path="url(#meebef4f26-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74" clip-path="url(#meebef4f26-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-L 326.38 353.47 
-" clip-path="url(#meebef4f26-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12 326.38 353.47" clip-path="url(#meebef4f26-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 210.51 367.44 
-L 143.32 378.53 
-L 43.17 347.11 
-L 54.04 211.31 
-" clip-path="url(#meebef4f26-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57 242.59 346.95 210.51 367.44 143.32 378.53 43.17 347.11 54.04 211.31" clip-path="url(#meebef4f26-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3698,53 +3078,17 @@ z
 </g><g class="dg-frame" data-label="City 27 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-" clip-path="url(#meebef4f27-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74" clip-path="url(#meebef4f27-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-L 326.38 353.47 
-" clip-path="url(#meebef4f27-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12 326.38 353.47" clip-path="url(#meebef4f27-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 210.51 367.44 
-L 143.32 378.53 
-L 43.17 347.11 
-L 54.04 211.31 
-L 123.43 155.41 
-" clip-path="url(#meebef4f27-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57 242.59 346.95 210.51 367.44 143.32 378.53 43.17 347.11 54.04 211.31 123.43 155.41" clip-path="url(#meebef4f27-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3841,54 +3185,17 @@ z
 </g><g class="dg-frame" data-label="City 28 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-" clip-path="url(#meebef4f28-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74" clip-path="url(#meebef4f28-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-L 326.38 353.47 
-" clip-path="url(#meebef4f28-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12 326.38 353.47" clip-path="url(#meebef4f28-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 210.51 367.44 
-L 143.32 378.53 
-L 43.17 347.11 
-L 54.04 211.31 
-L 123.43 155.41 
-L 89.82 88.84 
-" clip-path="url(#meebef4f28-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57 242.59 346.95 210.51 367.44 143.32 378.53 43.17 347.11 54.04 211.31 123.43 155.41 89.82 88.84" clip-path="url(#meebef4f28-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3985,55 +3292,17 @@ z
 </g><g class="dg-frame" data-label="City 29 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-" clip-path="url(#meebef4f29-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74" clip-path="url(#meebef4f29-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-L 326.38 353.47 
-" clip-path="url(#meebef4f29-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12 326.38 353.47" clip-path="url(#meebef4f29-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 210.51 367.44 
-L 143.32 378.53 
-L 43.17 347.11 
-L 54.04 211.31 
-L 123.43 155.41 
-L 89.82 88.84 
-L 27.01 44.35 
-" clip-path="url(#meebef4f29-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57 242.59 346.95 210.51 367.44 143.32 378.53 43.17 347.11 54.04 211.31 123.43 155.41 89.82 88.84 27.01 44.35" clip-path="url(#meebef4f29-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4130,56 +3399,17 @@ z
 </g><g class="dg-frame" data-label="City 30 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-" clip-path="url(#meebef4f30-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74" clip-path="url(#meebef4f30-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-L 326.38 353.47 
-" clip-path="url(#meebef4f30-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12 326.38 353.47" clip-path="url(#meebef4f30-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 210.51 367.44 
-L 143.32 378.53 
-L 43.17 347.11 
-L 54.04 211.31 
-L 123.43 155.41 
-L 89.82 88.84 
-L 27.01 44.35 
-L 194.38 84.64 
-" clip-path="url(#meebef4f30-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57 242.59 346.95 210.51 367.44 143.32 378.53 43.17 347.11 54.04 211.31 123.43 155.41 89.82 88.84 27.01 44.35 194.38 84.64" clip-path="url(#meebef4f30-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g/>
    <g>
@@ -4260,59 +3490,17 @@ z
 </g><g class="dg-frame" data-label="Back to the depot">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-L 275.69 195.42 
-" clip-path="url(#meebef4f31-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74 275.69 195.42" clip-path="url(#meebef4f31-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-L 326.38 353.47 
-L 275.69 195.42 
-" clip-path="url(#meebef4f31-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12 326.38 353.47 275.69 195.42" clip-path="url(#meebef4f31-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 210.51 367.44 
-L 143.32 378.53 
-L 43.17 347.11 
-L 54.04 211.31 
-L 123.43 155.41 
-L 89.82 88.84 
-L 27.01 44.35 
-L 194.38 84.64 
-L 275.69 195.42 
-" clip-path="url(#meebef4f31-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57 242.59 346.95 210.51 367.44 143.32 378.53 43.17 347.11 54.04 211.31 123.43 155.41 89.82 88.84 27.01 44.35 194.38 84.64 275.69 195.42" clip-path="url(#meebef4f31-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g/>
    <g>
@@ -4440,59 +3628,17 @@ plot(result, cities)</code></pre></div>
 <figure class="diagram" data-src="img/1-fayMd83ry7TzcaPrjOeccA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 400.577656" width="513" role="img" aria-label="Result of the nearest city heuristic for three vehicles, total length 5.53. The three tours fan out from the depot without much overlap.">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 289.75 81.76 
-L 362.26 52.09 
-L 442.00 43.44 
-L 451.17 96.66 
-L 371.70 144.59 
-L 415.56 190.74 
-L 275.69 195.42 
-" clip-path="url(#m350afc-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 289.75 81.76 362.26 52.09 442.00 43.44 451.17 96.66 371.70 144.59 415.56 190.74 275.69 195.42" clip-path="url(#m350afc-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 313.69 255.65 
-L 313.82 281.65 
-L 357.80 316.63 
-L 407.71 312.47 
-L 458.57 320.48 
-L 486.26 345.06 
-L 484.08 365.12 
-L 326.38 353.47 
-L 275.69 195.42 
-" clip-path="url(#m350afc-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 313.69 255.65 313.82 281.65 357.80 316.63 407.71 312.47 458.57 320.48 486.26 345.06 484.08 365.12 326.38 353.47 275.69 195.42" clip-path="url(#m350afc-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 210.51 367.44 
-L 143.32 378.53 
-L 43.17 347.11 
-L 54.04 211.31 
-L 123.43 155.41 
-L 89.82 88.84 
-L 27.01 44.35 
-L 194.38 84.64 
-L 275.69 195.42 
-" clip-path="url(#m350afc-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 191.13 256.49 227.51 339.57 242.59 346.95 210.51 367.44 143.32 378.53 43.17 347.11 54.04 211.31 123.43 155.41 89.82 88.84 27.01 44.35 194.38 84.64 275.69 195.42" clip-path="url(#m350afc-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4581,29 +3727,17 @@ z
 <figure class="diagram" data-src="img/1-vhwENerfSmOHwsoHyDxeIA.webp"><svg class="dg-svg dg-mpl dg-slides" viewBox="0 0 513.28 400.577656" width="513" role="img" aria-label="Animation of the greedy insertion heuristic with three vehicles: at each step the city and tour position that lengthen the total route the least is inserted, until all 30 cities are served; final length 5.88."><g class="dg-frame" data-label="Start">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 275.69 195.42 
-" clip-path="url(#m964b72f0-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 275.69 195.42" clip-path="url(#m964b72f0-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 275.69 195.42 
-" clip-path="url(#m964b72f0-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 275.69 195.42" clip-path="url(#m964b72f0-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 275.69 195.42 
-" clip-path="url(#m964b72f0-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 275.69 195.42" clip-path="url(#m964b72f0-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4684,30 +3818,17 @@ z
 </g><g class="dg-frame" data-label="City 1 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f1-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f1-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 275.69 195.42 
-" clip-path="url(#m964b72f1-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 275.69 195.42" clip-path="url(#m964b72f1-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 275.69 195.42 
-" clip-path="url(#m964b72f1-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 275.69 195.42" clip-path="url(#m964b72f1-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4804,31 +3925,17 @@ z
 </g><g class="dg-frame" data-label="City 2 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f2-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f2-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f2-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f2-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 275.69 195.42 
-" clip-path="url(#m964b72f2-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 275.69 195.42" clip-path="url(#m964b72f2-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4925,32 +4032,17 @@ z
 </g><g class="dg-frame" data-label="City 3 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f3-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f3-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f3-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f3-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f3-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f3-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5047,33 +4139,17 @@ z
 </g><g class="dg-frame" data-label="City 4 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f4-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f4-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f4-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f4-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f4-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f4-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5170,34 +4246,17 @@ z
 </g><g class="dg-frame" data-label="City 5 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f5-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f5-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f5-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f5-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f5-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f5-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5294,35 +4353,17 @@ z
 </g><g class="dg-frame" data-label="City 6 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f6-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f6-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f6-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f6-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f6-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f6-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5419,36 +4460,17 @@ z
 </g><g class="dg-frame" data-label="City 7 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f7-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f7-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f7-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f7-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f7-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f7-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5545,37 +4567,17 @@ z
 </g><g class="dg-frame" data-label="City 8 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f8-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f8-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f8-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f8-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f8-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f8-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5672,38 +4674,17 @@ z
 </g><g class="dg-frame" data-label="City 9 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f9-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f9-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f9-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f9-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f9-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f9-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5800,39 +4781,17 @@ z
 </g><g class="dg-frame" data-label="City 10 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f10-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f10-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f10-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f10-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f10-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f10-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5929,40 +4888,17 @@ z
 </g><g class="dg-frame" data-label="City 11 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f11-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f11-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f11-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f11-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f11-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f11-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6059,41 +4995,17 @@ z
 </g><g class="dg-frame" data-label="City 12 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f12-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f12-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f12-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f12-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f12-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f12-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6190,42 +5102,17 @@ z
 </g><g class="dg-frame" data-label="City 13 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f13-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f13-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f13-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 242.59 346.95 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f13-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f13-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f13-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6322,43 +5209,17 @@ z
 </g><g class="dg-frame" data-label="City 14 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f14-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f14-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 242.59 346.95 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f14-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 242.59 346.95 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f14-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 123.43 155.41 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f14-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 123.43 155.41 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f14-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6455,44 +5316,17 @@ z
 </g><g class="dg-frame" data-label="City 15 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f15-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f15-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f15-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f15-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 123.43 155.41 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f15-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 123.43 155.41 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f15-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6589,45 +5423,17 @@ z
 </g><g class="dg-frame" data-label="City 16 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 451.17 96.66 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f16-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 451.17 96.66 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f16-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f16-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f16-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 123.43 155.41 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f16-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 123.43 155.41 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f16-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6724,46 +5530,17 @@ z
 </g><g class="dg-frame" data-label="City 17 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f17-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f17-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f17-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f17-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 123.43 155.41 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f17-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 123.43 155.41 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f17-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6860,47 +5637,17 @@ z
 </g><g class="dg-frame" data-label="City 18 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f18-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f18-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f18-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 326.38 353.47 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f18-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 123.43 155.41 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f18-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 123.43 155.41 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f18-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6997,48 +5744,17 @@ z
 </g><g class="dg-frame" data-label="City 19 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f19-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f19-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f19-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 326.38 353.47 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f19-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f19-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f19-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -7135,49 +5851,17 @@ z
 </g><g class="dg-frame" data-label="City 20 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f20-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f20-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 357.80 316.63 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f20-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 326.38 353.47 357.80 316.63 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f20-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f20-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f20-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -7274,50 +5958,17 @@ z
 </g><g class="dg-frame" data-label="City 21 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 415.56 190.74 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f21-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 415.56 190.74 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f21-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 357.80 316.63 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f21-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 326.38 353.47 357.80 316.63 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f21-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f21-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f21-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -7414,51 +6065,17 @@ z
 </g><g class="dg-frame" data-label="City 22 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 415.56 190.74 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f22-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 415.56 190.74 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f22-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 357.80 316.63 
-L 407.71 312.47 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f22-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 326.38 353.47 357.80 316.63 407.71 312.47 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f22-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f22-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f22-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -7555,52 +6172,17 @@ z
 </g><g class="dg-frame" data-label="City 23 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 415.56 190.74 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f23-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 415.56 190.74 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f23-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 357.80 316.63 
-L 407.71 312.47 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f23-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 326.38 353.47 357.80 316.63 407.71 312.47 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f23-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 194.38 84.64 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f23-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 194.38 84.64 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f23-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -7697,53 +6279,17 @@ z
 </g><g class="dg-frame" data-label="City 24 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 415.56 190.74 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f24-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 415.56 190.74 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f24-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 357.80 316.63 
-L 458.57 320.48 
-L 407.71 312.47 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f24-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 326.38 353.47 357.80 316.63 458.57 320.48 407.71 312.47 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f24-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 194.38 84.64 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f24-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 194.38 84.64 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f24-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -7840,54 +6386,17 @@ z
 </g><g class="dg-frame" data-label="City 25 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 415.56 190.74 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f25-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 415.56 190.74 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f25-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 357.80 316.63 
-L 458.57 320.48 
-L 407.71 312.47 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f25-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 326.38 353.47 357.80 316.63 458.57 320.48 407.71 312.47 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f25-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 194.38 84.64 
-L 89.82 88.84 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f25-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 194.38 84.64 89.82 88.84 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f25-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -7984,55 +6493,17 @@ z
 </g><g class="dg-frame" data-label="City 26 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 415.56 190.74 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f26-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 415.56 190.74 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f26-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 357.80 316.63 
-L 486.26 345.06 
-L 458.57 320.48 
-L 407.71 312.47 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f26-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 326.38 353.47 357.80 316.63 486.26 345.06 458.57 320.48 407.71 312.47 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f26-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 194.38 84.64 
-L 89.82 88.84 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f26-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 194.38 84.64 89.82 88.84 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f26-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -8129,56 +6600,17 @@ z
 </g><g class="dg-frame" data-label="City 27 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 415.56 190.74 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f27-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 415.56 190.74 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f27-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 357.80 316.63 
-L 484.08 365.12 
-L 486.26 345.06 
-L 458.57 320.48 
-L 407.71 312.47 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f27-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 326.38 353.47 357.80 316.63 484.08 365.12 486.26 345.06 458.57 320.48 407.71 312.47 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f27-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 194.38 84.64 
-L 89.82 88.84 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f27-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 194.38 84.64 89.82 88.84 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f27-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -8275,57 +6707,17 @@ z
 </g><g class="dg-frame" data-label="City 28 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 415.56 190.74 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f28-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 415.56 190.74 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f28-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 357.80 316.63 
-L 484.08 365.12 
-L 486.26 345.06 
-L 458.57 320.48 
-L 407.71 312.47 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f28-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 210.51 367.44 242.59 346.95 326.38 353.47 357.80 316.63 484.08 365.12 486.26 345.06 458.57 320.48 407.71 312.47 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f28-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 194.38 84.64 
-L 27.01 44.35 
-L 89.82 88.84 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f28-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 194.38 84.64 27.01 44.35 89.82 88.84 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f28-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -8422,58 +6814,17 @@ z
 </g><g class="dg-frame" data-label="City 29 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 415.56 190.74 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f29-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 415.56 190.74 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f29-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 143.32 378.53 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 357.80 316.63 
-L 484.08 365.12 
-L 486.26 345.06 
-L 458.57 320.48 
-L 407.71 312.47 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f29-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 143.32 378.53 210.51 367.44 242.59 346.95 326.38 353.47 357.80 316.63 484.08 365.12 486.26 345.06 458.57 320.48 407.71 312.47 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f29-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 194.38 84.64 
-L 27.01 44.35 
-L 89.82 88.84 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f29-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 194.38 84.64 27.01 44.35 89.82 88.84 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f29-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -8570,59 +6921,17 @@ z
 </g><g class="dg-frame" data-label="City 30 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 415.56 190.74 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m964b72f30-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 415.56 190.74 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m964b72f30-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 43.17 347.11 
-L 143.32 378.53 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 357.80 316.63 
-L 484.08 365.12 
-L 486.26 345.06 
-L 458.57 320.48 
-L 407.71 312.47 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m964b72f30-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 43.17 347.11 143.32 378.53 210.51 367.44 242.59 346.95 326.38 353.47 357.80 316.63 484.08 365.12 486.26 345.06 458.57 320.48 407.71 312.47 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m964b72f30-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 194.38 84.64 
-L 27.01 44.35 
-L 89.82 88.84 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m964b72f30-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 194.38 84.64 27.01 44.35 89.82 88.84 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m964b72f30-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g/>
    <g>
@@ -8734,59 +7043,17 @@ z
 <figure class="diagram" data-src="img/1-ockWhY7lQdRFuSLUc5LQAA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 400.577656" width="513" role="img" aria-label="Result of the greedy insertion heuristic for three vehicles, total length 5.88. The tours overlap more than with the nearest city heuristic and are longer.">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 275.69 195.42 
-L 415.56 190.74 
-L 371.70 144.59 
-L 451.17 96.66 
-L 442.00 43.44 
-L 362.26 52.09 
-L 289.75 81.76 
-L 268.49 133.52 
-L 275.69 195.42 
-" clip-path="url(#m8f5bcd-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 415.56 190.74 371.70 144.59 451.17 96.66 442.00 43.44 362.26 52.09 289.75 81.76 268.49 133.52 275.69 195.42" clip-path="url(#m8f5bcd-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 191.13 256.49 
-L 227.51 339.57 
-L 43.17 347.11 
-L 143.32 378.53 
-L 210.51 367.44 
-L 242.59 346.95 
-L 326.38 353.47 
-L 357.80 316.63 
-L 484.08 365.12 
-L 486.26 345.06 
-L 458.57 320.48 
-L 407.71 312.47 
-L 313.82 281.65 
-L 294.49 257.08 
-L 275.69 195.42 
-" clip-path="url(#m8f5bcd-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 191.13 256.49 227.51 339.57 43.17 347.11 143.32 378.53 210.51 367.44 242.59 346.95 326.38 353.47 357.80 316.63 484.08 365.12 486.26 345.06 458.57 320.48 407.71 312.47 313.82 281.65 294.49 257.08 275.69 195.42" clip-path="url(#m8f5bcd-pe3902f619c)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 275.69 195.42 
-L 194.38 84.64 
-L 27.01 44.35 
-L 89.82 88.84 
-L 123.43 155.41 
-L 54.04 211.31 
-L 179.83 214.41 
-L 179.73 232.82 
-L 190.98 235.40 
-L 313.69 255.65 
-L 275.69 195.42 
-" clip-path="url(#m8f5bcd-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 275.69 195.42 194.38 84.64 27.01 44.35 89.82 88.84 123.43 155.41 54.04 211.31 179.83 214.41 179.73 232.82 190.98 235.40 313.69 255.65 275.69 195.42" clip-path="url(#m8f5bcd-pe3902f619c)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>

@@ -16,6 +16,8 @@ function build(vis){
   const parts=vis.split('⟦K⟧');
   return parts.map(p=>[...p].map(chRe).join(TAG)).join(TAG+'('+TFRE+')'+TAG);
 }
+function inTf(str,off){TFRANGE.lastIndex=0;let x;const from=Math.max(0,str.lastIndexOf('<span class="tf"',off));TFRANGE.lastIndex=from;x=TFRANGE.exec(str);return !!x&&x.index<off&&off<x.index+x[0].length}
+const TFRANGE=/<span class="tf"(?: data-t="[^"]*"| data-tf="[^"]*")>[\s\S]*?<!--\/tf-->/g;
 module.exports=function apply(patches,log){
   const byFile={};
   for(const p of patches)(byFile[p.slug]??=[]).push(p);
@@ -27,7 +29,10 @@ module.exports=function apply(patches,log){
     for(const p of list){
       const re=new RegExp(build(p.vis),'g');
       let n=0;
-      s=s.replace(re,(m)=>{
+      s=s.replace(re,(m,...a)=>{
+        const off=a[a.length-2],str=a[a.length-1];
+        if(str.lastIndexOf('<',off)>str.lastIndexOf('>',off))return m;
+        if(inTf(str,off))return m;  // inside an already converted formula (its KaTeX markup or annotation)  // inside a tag/attribute (e.g. data-t of an already converted span): leave it, keeps re-runs idempotent
         n++;
         const mm=[...m.matchAll(new RegExp(TFRE,'g'))].map(x=>x[0]);
         let tex=typeof p.tex==='function'?'':p.tex;const texs=mm.map(t=>dec(t.match(/<annotation encoding="application\/x-tex">([^<]*)<\/annotation>/)[1]));if(typeof p.tex==='function')tex=p.tex(texs);

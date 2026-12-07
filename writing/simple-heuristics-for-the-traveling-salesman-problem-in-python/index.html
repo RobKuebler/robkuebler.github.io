@@ -11,9 +11,10 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Simple Heuristics for the Traveling Salesman Problem in Python" />
   <meta property="og:description" content="Plan your next road trip with style!" />
-  <meta property="og:url" content="https://robert-kuebler.de/writing/simple-heuristics-for-the-traveling-salesman-problem-in-python/" />
+  <meta property="og:url" content="https://medium.com/@dr-robert-kuebler/simple-heuristics-for-the-traveling-salesman-problem-in-python-995d491c5521" />
   <meta property="og:image" content="https://robert-kuebler.de/writing/simple-heuristics-for-the-traveling-salesman-problem-in-python/img/1-O43V5eXsApqI21OKkJeCrA.webp" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://robert-kuebler.de/writing/simple-heuristics-for-the-traveling-salesman-problem-in-python/img/1-O43V5eXsApqI21OKkJeCrA.webp" />
   <meta property="article:published_time" content="2023-10-30" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -43,7 +44,7 @@
       <h1 class="h1">Simple Heuristics for the Traveling Salesman Problem in Python</h1>
       <p class="lead">Plan your next road trip with style!</p>
       <p class="meta"><time datetime="2023-10-30">October 30, 2023</time> · 7 min read</p>
-      <div class="tags"><span class="tag tag--on-brand">Traveling Salesman</span><span class="tag tag--on-brand">Algorithms</span><span class="tag tag--on-brand">Heuristics</span></div>
+      <div class="tags"><a class="tag tag--on-brand" href="/writing/?tag=Traveling%20Salesman">Traveling Salesman</a><a class="tag tag--on-brand" href="/writing/?tag=Algorithms">Algorithms</a><a class="tag tag--on-brand" href="/writing/?tag=Heuristics">Heuristics</a></div>
     </div>
   </section>
   <article class="section">
@@ -57,7 +58,7 @@
 <p>In this article, I will show you how to solve this problem using heuristics and simple Python code. Your key takeaway will be that coming up with a working solution even to very difficult problems does not have to be hard. Often it is good enough, and if not, you can still use your brain or the brains of others to improve your initial solution.</p>
 <h3>Some facts</h3>
 <p>Before we solve it ourselves, I want to stress that this problem is <em>NP-complete</em>, which means that there is <em>probably </em>no algorithm that solves this problem exactly in polynomial time.</p>
-<p>The easiest algorithm to solve it is brute force, i.e. try out all possible tours. How many are there? Let’s assume that you have <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> cities 1 to <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->. You can start in one of the <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> cities. Then you can go to one of the remaining <span class="tf" data-t="&lt;em>n&lt;/em>-1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--> cities. Then to the remaining <span class="tf" data-t="&lt;em>n&lt;/em>-2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n - 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span><!--/tf--> cities, and so on. You end up with <span class="tf" data-t="&lt;em>n&lt;/em>! = &lt;em>n &lt;/em>· (&lt;em>n&lt;/em>-1) · (&lt;em>n&lt;/em>-2)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false">!</mo><mo>=</mo><mi>n</mi><mo>⋅</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">n! = n \cdot (n-1) \cdot (n-2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span></span></span></span></span><!--/tf--> · <span class="tf" data-t="… · 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\ldots \cdot 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--> possibilities. Which is maybe manageable only for small values of <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->, say 20.</p>
+<p>The easiest algorithm to solve it is brute force, i.e. try out all possible tours. How many are there? Let’s assume that you have <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> cities 1 to <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->. You can start in one of the <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> cities. Then you can go to one of the remaining <span class="tf" data-t="&lt;em>n&lt;/em>-1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--> cities. Then to the remaining <span class="tf" data-t="&lt;em>n&lt;/em>-2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n - 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span><!--/tf--> cities, and so on. You end up with <span class="tf" data-t="&lt;em>n&lt;/em>! = &lt;em>n &lt;/em>· (&lt;em>n&lt;/em>-1) · (&lt;em>n&lt;/em>-2) · … · 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false">!</mo><mo>=</mo><mi>n</mi><mo>⋅</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>⋅</mo><mo>…</mo><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n! = n \cdot (n-1) \cdot (n-2) \cdot \ldots \cdot 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--> possibilities. Which is maybe manageable only for small values of <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf-->, say 20.</p>
 <p>There are also other, smarter exact algorithms such as the <a href="https://en.wikipedia.org/wiki/Held%E2%80%93Karp_algorithm" rel="noopener">Held-Karp algorithm</a> which provably finds the shortest tour in time <span class="tf" data-t="&lt;em>O&lt;/em>(&lt;em>n&lt;/em>²·2&lt;em>ⁿ&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>⋅</mo><msup><mn>2</mn><mi>n</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{2}\cdot 2^{n})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->. This is much faster than brute force, even if the run time complexity is still horrible. The disadvantage of this algorithm is that the memory requirement is also exponential, which makes it hard to apply, even for medium-sized problems.</p>
 <p><strong>Note:</strong> There is no (classical) algorithm substantially faster than the Held-Karp algorithm. People are not even sure if you can solve it in time <em><span class="tf" data-t="O&lt;/em>(1.9999&lt;em>ⁿ&lt;/em>)&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mn>1.9999</mn><mi>n</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1.9999^{n})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1.999</span><span class="mord"><span class="mord">9</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->.</em></p>
 <h2>Constructive Heuristics</h2>
@@ -66,13 +67,7 @@
 <figure class="diagram" data-src="img/1-bKsvvHZz_ganEk9pAFln7Q.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 629.53 433.08" width="630" role="img" aria-label="Thirty randomly placed cities as dots on a square map, with no route drawn yet.">
  <g>
   <g>
-   <path d="M 0 433.08 
-L 629.53 433.08 
-L 629.53 0 
-L 0 0 
-L 0 433.08 
-z
-" style="fill: none"/>
+   <path d="M 0 433.08 629.53 433.08 629.53 0 0 0 0 433.08 z" style="fill: none"/>
   </g>
   <g>
    <g>
@@ -149,13 +144,7 @@ plt.axis(<span class="hljs-string">&quot;off&quot;</span>)</code></pre></div>
 <figure class="diagram" data-src="img/1-5O_0y-3B7n_1eEI833H8MA.webp"><svg class="dg-svg dg-mpl dg-slides" viewBox="0 0 513.28 379.18" width="513" role="img" aria-label="Animation of the nearest city heuristic starting at city 0: each step walks to the closest unvisited city (the newest city is marked in orange), finally returning to the start."><g class="dg-frame" data-label="Start">
  <g>
   <g>
-   <path d="M 0 379.18 
-L 513.28 379.18 
-L 513.28 0 
-L 0 0 
-L 0 379.18 
-z
-" style="fill: none"/>
+   <path d="M 0 379.18 513.28 379.18 513.28 0 0 0 0 379.18 z" style="fill: none"/>
   </g>
   <g>
    <g>
@@ -215,19 +204,11 @@ z
 </g><g class="dg-frame" data-label="Step 1 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-" clip-path="url(#m955b26f1-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97" clip-path="url(#m955b26f1-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -307,20 +288,11 @@ z
 </g><g class="dg-frame" data-label="Step 2 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-" clip-path="url(#m955b26f2-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86" clip-path="url(#m955b26f2-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -400,21 +372,11 @@ z
 </g><g class="dg-frame" data-label="Step 3 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-" clip-path="url(#m955b26f3-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44" clip-path="url(#m955b26f3-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -494,22 +456,11 @@ z
 </g><g class="dg-frame" data-label="Step 4 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-" clip-path="url(#m955b26f4-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17" clip-path="url(#m955b26f4-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -589,23 +540,11 @@ z
 </g><g class="dg-frame" data-label="Step 5 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-" clip-path="url(#m955b26f5-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11" clip-path="url(#m955b26f5-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -685,24 +624,11 @@ z
 </g><g class="dg-frame" data-label="Step 6 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-" clip-path="url(#m955b26f6-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52" clip-path="url(#m955b26f6-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -782,25 +708,11 @@ z
 </g><g class="dg-frame" data-label="Step 7 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-" clip-path="url(#m955b26f7-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72" clip-path="url(#m955b26f7-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -880,26 +792,11 @@ z
 </g><g class="dg-frame" data-label="Step 8 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-" clip-path="url(#m955b26f8-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03" clip-path="url(#m955b26f8-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -979,27 +876,11 @@ z
 </g><g class="dg-frame" data-label="Step 9 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-" clip-path="url(#m955b26f9-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44" clip-path="url(#m955b26f9-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1079,28 +960,11 @@ z
 </g><g class="dg-frame" data-label="Step 10 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-" clip-path="url(#m955b26f10-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74" clip-path="url(#m955b26f10-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1180,29 +1044,11 @@ z
 </g><g class="dg-frame" data-label="Step 11 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-" clip-path="url(#m955b26f11-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62" clip-path="url(#m955b26f11-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1282,30 +1128,11 @@ z
 </g><g class="dg-frame" data-label="Step 12 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-" clip-path="url(#m955b26f12-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90" clip-path="url(#m955b26f12-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1385,31 +1212,11 @@ z
 </g><g class="dg-frame" data-label="Step 13 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-" clip-path="url(#m955b26f13-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21" clip-path="url(#m955b26f13-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1489,32 +1296,11 @@ z
 </g><g class="dg-frame" data-label="Step 14 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-" clip-path="url(#m955b26f14-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68" clip-path="url(#m955b26f14-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1594,33 +1380,11 @@ z
 </g><g class="dg-frame" data-label="Step 15 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-" clip-path="url(#m955b26f15-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44" clip-path="url(#m955b26f15-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1700,34 +1464,11 @@ z
 </g><g class="dg-frame" data-label="Step 16 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-" clip-path="url(#m955b26f16-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08" clip-path="url(#m955b26f16-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1807,35 +1548,11 @@ z
 </g><g class="dg-frame" data-label="Step 17 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-" clip-path="url(#m955b26f17-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30" clip-path="url(#m955b26f17-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1915,36 +1632,11 @@ z
 </g><g class="dg-frame" data-label="Step 18 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-" clip-path="url(#m955b26f18-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49" clip-path="url(#m955b26f18-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2024,37 +1716,11 @@ z
 </g><g class="dg-frame" data-label="Step 19 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-L 92.30 113.78 
-" clip-path="url(#m955b26f19-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49 92.30 113.78" clip-path="url(#m955b26f19-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2134,38 +1800,11 @@ z
 </g><g class="dg-frame" data-label="Step 20 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-L 92.30 113.78 
-L 36.76 73.21 
-" clip-path="url(#m955b26f20-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49 92.30 113.78 36.76 73.21" clip-path="url(#m955b26f20-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2245,39 +1884,11 @@ z
 </g><g class="dg-frame" data-label="Step 21 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-L 92.30 113.78 
-L 36.76 73.21 
-L 184.74 109.95 
-" clip-path="url(#m955b26f21-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49 92.30 113.78 36.76 73.21 184.74 109.95" clip-path="url(#m955b26f21-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2357,40 +1968,11 @@ z
 </g><g class="dg-frame" data-label="Step 22 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-L 92.30 113.78 
-L 36.76 73.21 
-L 184.74 109.95 
-L 269.07 107.33 
-" clip-path="url(#m955b26f22-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49 92.30 113.78 36.76 73.21 184.74 109.95 269.07 107.33" clip-path="url(#m955b26f22-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2470,41 +2052,11 @@ z
 </g><g class="dg-frame" data-label="Step 23 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-L 92.30 113.78 
-L 36.76 73.21 
-L 184.74 109.95 
-L 269.07 107.33 
-L 250.27 154.53 
-" clip-path="url(#m955b26f23-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49 92.30 113.78 36.76 73.21 184.74 109.95 269.07 107.33 250.27 154.53" clip-path="url(#m955b26f23-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2584,42 +2136,11 @@ z
 </g><g class="dg-frame" data-label="Step 24 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-L 92.30 113.78 
-L 36.76 73.21 
-L 184.74 109.95 
-L 269.07 107.33 
-L 250.27 154.53 
-L 341.52 164.62 
-" clip-path="url(#m955b26f24-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49 92.30 113.78 36.76 73.21 184.74 109.95 269.07 107.33 250.27 154.53 341.52 164.62" clip-path="url(#m955b26f24-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2699,43 +2220,11 @@ z
 </g><g class="dg-frame" data-label="Step 25 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-L 92.30 113.78 
-L 36.76 73.21 
-L 184.74 109.95 
-L 269.07 107.33 
-L 250.27 154.53 
-L 341.52 164.62 
-L 380.30 206.71 
-" clip-path="url(#m955b26f25-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49 92.30 113.78 36.76 73.21 184.74 109.95 269.07 107.33 250.27 154.53 341.52 164.62 380.30 206.71" clip-path="url(#m955b26f25-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2815,44 +2304,11 @@ z
 </g><g class="dg-frame" data-label="Step 26 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-L 92.30 113.78 
-L 36.76 73.21 
-L 184.74 109.95 
-L 269.07 107.33 
-L 250.27 154.53 
-L 341.52 164.62 
-L 380.30 206.71 
-L 411.79 120.91 
-" clip-path="url(#m955b26f26-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49 92.30 113.78 36.76 73.21 184.74 109.95 269.07 107.33 250.27 154.53 341.52 164.62 380.30 206.71 411.79 120.91" clip-path="url(#m955b26f26-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2932,45 +2388,11 @@ z
 </g><g class="dg-frame" data-label="Step 27 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-L 92.30 113.78 
-L 36.76 73.21 
-L 184.74 109.95 
-L 269.07 107.33 
-L 250.27 154.53 
-L 341.52 164.62 
-L 380.30 206.71 
-L 411.79 120.91 
-L 403.69 72.37 
-" clip-path="url(#m955b26f27-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49 92.30 113.78 36.76 73.21 184.74 109.95 269.07 107.33 250.27 154.53 341.52 164.62 380.30 206.71 411.79 120.91 403.69 72.37" clip-path="url(#m955b26f27-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3050,46 +2472,11 @@ z
 </g><g class="dg-frame" data-label="Step 28 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-L 92.30 113.78 
-L 36.76 73.21 
-L 184.74 109.95 
-L 269.07 107.33 
-L 250.27 154.53 
-L 341.52 164.62 
-L 380.30 206.71 
-L 411.79 120.91 
-L 403.69 72.37 
-L 333.17 80.26 
-" clip-path="url(#m955b26f28-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49 92.30 113.78 36.76 73.21 184.74 109.95 269.07 107.33 250.27 154.53 341.52 164.62 380.30 206.71 411.79 120.91 403.69 72.37 333.17 80.26" clip-path="url(#m955b26f28-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3169,47 +2556,11 @@ z
 </g><g class="dg-frame" data-label="Step 29 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-L 92.30 113.78 
-L 36.76 73.21 
-L 184.74 109.95 
-L 269.07 107.33 
-L 250.27 154.53 
-L 341.52 164.62 
-L 380.30 206.71 
-L 411.79 120.91 
-L 403.69 72.37 
-L 333.17 80.26 
-L 60.66 225.47 
-" clip-path="url(#m955b26f29-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49 92.30 113.78 36.76 73.21 184.74 109.95 269.07 107.33 250.27 154.53 341.52 164.62 380.30 206.71 411.79 120.91 403.69 72.37 333.17 80.26 60.66 225.47" clip-path="url(#m955b26f29-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3289,48 +2640,11 @@ z
 </g><g class="dg-frame" data-label="Step 30 of 30">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 199.01 367.86 
-L 214.03 342.44 
-L 227.37 349.17 
-L 301.46 355.11 
-L 329.23 321.52 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 290.35 289.62 
-L 290.24 265.90 
-L 273.26 267.21 
-L 181.88 266.68 
-L 181.74 247.44 
-L 171.79 245.08 
-L 171.88 228.30 
-L 122.01 174.49 
-L 92.30 113.78 
-L 36.76 73.21 
-L 184.74 109.95 
-L 269.07 107.33 
-L 250.27 154.53 
-L 341.52 164.62 
-L 380.30 206.71 
-L 411.79 120.91 
-L 403.69 72.37 
-L 333.17 80.26 
-L 60.66 225.47 
-L 51.05 349.31 
-" clip-path="url(#m955b26f30-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 199.01 367.86 214.03 342.44 227.37 349.17 301.46 355.11 329.23 321.52 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 290.35 289.62 290.24 265.90 273.26 267.21 181.88 266.68 181.74 247.44 171.79 245.08 171.88 228.30 122.01 174.49 92.30 113.78 36.76 73.21 184.74 109.95 269.07 107.33 250.27 154.53 341.52 164.62 380.30 206.71 411.79 120.91 403.69 72.37 333.17 80.26 60.66 225.47 51.05 349.31" clip-path="url(#m955b26f30-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3477,48 +2791,11 @@ plot(result, cities)</code></pre></div>
 <figure class="diagram" data-src="img/1-Ja7o_nM4hTbSnQHeLkw72w.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 629.53 450.477656" width="630" role="img" aria-label="Nearest city tour starting at city 0, length 5.17. It contains a loop in the bottom right and one long edge that crosses another.">
  <g>
   <g>
-   <path d="M 0 450.47 
-L 629.53 450.47 
-L 629.53 0 
-L 0 0 
-L 0 450.47 
-z
-" style="fill: none"/>
+   <path d="M 0 450.47 629.53 450.47 629.53 0 0 0 0 450.47 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.27 390.33 
-L 174.89 426.43 
-L 257.83 413.70 
-L 278.81 381.67 
-L 297.42 390.15 
-L 400.86 397.64 
-L 439.63 355.32 
-L 501.25 350.53 
-L 564.03 359.73 
-L 598.21 387.98 
-L 595.52 411.03 
-L 385.35 315.13 
-L 385.19 285.25 
-L 361.49 286.90 
-L 233.91 286.22 
-L 233.72 261.99 
-L 219.83 259.02 
-L 219.96 237.87 
-L 150.33 170.08 
-L 108.85 93.60 
-L 31.31 42.49 
-L 237.91 88.78 
-L 355.64 85.47 
-L 329.39 144.94 
-L 456.79 157.65 
-L 510.93 210.67 
-L 554.89 102.58 
-L 543.58 41.43 
-L 445.14 51.37 
-L 64.69 234.31 
-L 51.27 390.33 
-" clip-path="url(#md84e7a-p168dfcefbd)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.27 390.33 174.89 426.43 257.83 413.70 278.81 381.67 297.42 390.15 400.86 397.64 439.63 355.32 501.25 350.53 564.03 359.73 598.21 387.98 595.52 411.03 385.35 315.13 385.19 285.25 361.49 286.90 233.91 286.22 233.72 261.99 219.83 259.02 219.96 237.87 150.33 170.08 108.85 93.60 31.31 42.49 237.91 88.78 355.64 85.47 329.39 144.94 456.79 157.65 510.93 210.67 554.89 102.58 543.58 41.43 445.14 51.37 64.69 234.31 51.27 390.33" clip-path="url(#md84e7a-p168dfcefbd)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3585,48 +2862,11 @@ z
 <figure class="diagram" data-src="img/1-tpw4Ad0nAenRCrKt8vF2KQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 629.53 450.477656" width="630" role="img" aria-label="Nearest city tour with the best starting city, length 4.86: a shorter, cleaner tour than the first one.">
  <g>
   <g>
-   <path d="M 0 450.47 
-L 629.53 450.47 
-L 629.53 0 
-L 0 0 
-L 0 450.47 
-z
-" style="fill: none"/>
+   <path d="M 0 450.47 629.53 450.47 629.53 0 0 0 0 450.47 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 329.39 144.94 
-L 355.64 85.47 
-L 445.14 51.37 
-L 543.58 41.43 
-L 554.89 102.58 
-L 456.79 157.65 
-L 510.93 210.67 
-L 385.19 285.25 
-L 361.49 286.90 
-L 385.35 315.13 
-L 439.63 355.32 
-L 501.25 350.53 
-L 564.03 359.73 
-L 598.21 387.98 
-L 595.52 411.03 
-L 400.86 397.64 
-L 297.42 390.15 
-L 278.81 381.67 
-L 257.83 413.70 
-L 174.89 426.43 
-L 51.27 390.33 
-L 64.69 234.31 
-L 150.33 170.08 
-L 108.85 93.60 
-L 31.31 42.49 
-L 237.91 88.78 
-L 219.96 237.87 
-L 219.83 259.02 
-L 233.72 261.99 
-L 233.91 286.22 
-L 329.39 144.94 
-" clip-path="url(#m93543d-p168dfcefbd)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 329.39 144.94 355.64 85.47 445.14 51.37 543.58 41.43 554.89 102.58 456.79 157.65 510.93 210.67 385.19 285.25 361.49 286.90 385.35 315.13 439.63 355.32 501.25 350.53 564.03 359.73 598.21 387.98 595.52 411.03 400.86 397.64 297.42 390.15 278.81 381.67 257.83 413.70 174.89 426.43 51.27 390.33 64.69 234.31 150.33 170.08 108.85 93.60 31.31 42.49 237.91 88.78 219.96 237.87 219.83 259.02 233.72 261.99 233.91 286.22 329.39 144.94" clip-path="url(#m93543d-p168dfcefbd)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3704,13 +2944,7 @@ z
 <figure class="diagram" data-src="img/1-KwzSgPe-lGwtHQSt3W9sdA.webp"><svg class="dg-svg dg-mpl dg-slides" viewBox="0 0 513.28 379.18" width="513" role="img" aria-label="Animation of the greedy insertion heuristic: in each step the city that increases the tour length least is inserted at its best position (marked in orange), until all 30 cities are on the tour."><g class="dg-frame" data-label="Start">
  <g>
   <g>
-   <path d="M 0 379.18 
-L 513.28 379.18 
-L 513.28 0 
-L 0 0 
-L 0 379.18 
-z
-" style="fill: none"/>
+   <path d="M 0 379.18 513.28 379.18 513.28 0 0 0 0 379.18 z" style="fill: none"/>
   </g>
   <g>
    <g>
@@ -3770,20 +3004,11 @@ z
 </g><g class="dg-frame" data-label="Step 1 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf1-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf1-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3863,21 +3088,11 @@ z
 </g><g class="dg-frame" data-label="Step 2 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf2-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf2-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -3957,22 +3172,11 @@ z
 </g><g class="dg-frame" data-label="Step 3 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 214.03 342.44 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf3-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 214.03 342.44 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf3-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4052,23 +3256,11 @@ z
 </g><g class="dg-frame" data-label="Step 4 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf4-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf4-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4148,24 +3340,11 @@ z
 </g><g class="dg-frame" data-label="Step 5 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 181.88 266.68 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf5-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 181.88 266.68 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf5-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4245,25 +3424,11 @@ z
 </g><g class="dg-frame" data-label="Step 6 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 181.74 247.44 
-L 181.88 266.68 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf6-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 181.74 247.44 181.88 266.68 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf6-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4343,26 +3508,11 @@ z
 </g><g class="dg-frame" data-label="Step 7 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 171.79 245.08 
-L 181.74 247.44 
-L 181.88 266.68 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf7-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 171.79 245.08 181.74 247.44 181.88 266.68 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf7-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4442,27 +3592,11 @@ z
 </g><g class="dg-frame" data-label="Step 8 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf8-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf8-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4542,28 +3676,11 @@ z
 </g><g class="dg-frame" data-label="Step 9 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf9-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf9-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4643,29 +3760,11 @@ z
 </g><g class="dg-frame" data-label="Step 10 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf10-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf10-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4745,30 +3844,11 @@ z
 </g><g class="dg-frame" data-label="Step 11 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf11-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf11-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4848,31 +3928,11 @@ z
 </g><g class="dg-frame" data-label="Step 12 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.35 289.62 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf12-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.35 289.62 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf12-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -4952,32 +4012,11 @@ z
 </g><g class="dg-frame" data-label="Step 13 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf13-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf13-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5057,33 +4096,11 @@ z
 </g><g class="dg-frame" data-label="Step 14 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 329.23 321.52 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf14-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 329.23 321.52 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf14-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5163,34 +4180,11 @@ z
 </g><g class="dg-frame" data-label="Step 15 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf15-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf15-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5270,35 +4264,11 @@ z
 </g><g class="dg-frame" data-label="Step 16 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf16-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf16-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5378,36 +4348,11 @@ z
 </g><g class="dg-frame" data-label="Step 17 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf17-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf17-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5487,37 +4432,11 @@ z
 </g><g class="dg-frame" data-label="Step 18 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf18-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 442.82 347.44 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf18-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5597,38 +4516,11 @@ z
 </g><g class="dg-frame" data-label="Step 19 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf19-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf19-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5708,39 +4600,11 @@ z
 </g><g class="dg-frame" data-label="Step 20 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 92.30 113.78 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf20-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 92.30 113.78 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf20-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5820,40 +4684,11 @@ z
 </g><g class="dg-frame" data-label="Step 21 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 92.30 113.78 
-L 184.74 109.95 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf21-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 92.30 113.78 184.74 109.95 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf21-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -5933,41 +4768,11 @@ z
 </g><g class="dg-frame" data-label="Step 22 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 92.30 113.78 
-L 184.74 109.95 
-L 250.27 154.53 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf22-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 92.30 113.78 184.74 109.95 250.27 154.53 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf22-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6047,42 +4852,11 @@ z
 </g><g class="dg-frame" data-label="Step 23 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 92.30 113.78 
-L 184.74 109.95 
-L 269.07 107.33 
-L 250.27 154.53 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf23-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 92.30 113.78 184.74 109.95 269.07 107.33 250.27 154.53 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf23-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6162,43 +4936,11 @@ z
 </g><g class="dg-frame" data-label="Step 24 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 92.30 113.78 
-L 184.74 109.95 
-L 269.07 107.33 
-L 341.52 164.62 
-L 250.27 154.53 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf24-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 92.30 113.78 184.74 109.95 269.07 107.33 341.52 164.62 250.27 154.53 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf24-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6278,44 +5020,11 @@ z
 </g><g class="dg-frame" data-label="Step 25 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 92.30 113.78 
-L 184.74 109.95 
-L 269.07 107.33 
-L 333.17 80.26 
-L 341.52 164.62 
-L 250.27 154.53 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf25-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 92.30 113.78 184.74 109.95 269.07 107.33 333.17 80.26 341.52 164.62 250.27 154.53 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf25-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6395,45 +5104,11 @@ z
 </g><g class="dg-frame" data-label="Step 26 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 92.30 113.78 
-L 184.74 109.95 
-L 269.07 107.33 
-L 333.17 80.26 
-L 411.79 120.91 
-L 341.52 164.62 
-L 250.27 154.53 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf26-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 92.30 113.78 184.74 109.95 269.07 107.33 333.17 80.26 411.79 120.91 341.52 164.62 250.27 154.53 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf26-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6513,46 +5188,11 @@ z
 </g><g class="dg-frame" data-label="Step 27 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 92.30 113.78 
-L 184.74 109.95 
-L 269.07 107.33 
-L 333.17 80.26 
-L 403.69 72.37 
-L 411.79 120.91 
-L 341.52 164.62 
-L 250.27 154.53 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf27-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 92.30 113.78 184.74 109.95 269.07 107.33 333.17 80.26 403.69 72.37 411.79 120.91 341.52 164.62 250.27 154.53 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf27-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6632,47 +5272,11 @@ z
 </g><g class="dg-frame" data-label="Step 28 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 92.30 113.78 
-L 184.74 109.95 
-L 269.07 107.33 
-L 333.17 80.26 
-L 403.69 72.37 
-L 411.79 120.91 
-L 380.30 206.71 
-L 341.52 164.62 
-L 250.27 154.53 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf28-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 92.30 113.78 184.74 109.95 269.07 107.33 333.17 80.26 403.69 72.37 411.79 120.91 380.30 206.71 341.52 164.62 250.27 154.53 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf28-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6752,48 +5356,11 @@ z
 </g><g class="dg-frame" data-label="Step 29 of 29">
  <g>
   <g>
-   <path d="M 0 400.57 
-L 513.28 400.57 
-L 513.28 0 
-L 0 0 
-L 0 400.57 
-z
-" style="fill: none"/>
+   <path d="M 0 400.57 513.28 400.57 513.28 0 0 0 0 400.57 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.05 349.31 
-L 60.66 225.47 
-L 36.76 73.21 
-L 92.30 113.78 
-L 184.74 109.95 
-L 269.07 107.33 
-L 333.17 80.26 
-L 403.69 72.37 
-L 411.79 120.91 
-L 380.30 206.71 
-L 341.52 164.62 
-L 250.27 154.53 
-L 122.01 174.49 
-L 171.79 245.08 
-L 171.88 228.30 
-L 181.74 247.44 
-L 181.88 266.68 
-L 273.26 267.21 
-L 290.24 265.90 
-L 290.35 289.62 
-L 373.37 317.72 
-L 418.33 325.03 
-L 442.82 347.44 
-L 440.89 365.74 
-L 329.23 321.52 
-L 301.46 355.11 
-L 214.03 342.44 
-L 227.37 349.17 
-L 199.01 367.86 
-L 139.60 377.97 
-L 51.05 349.31 
-" clip-path="url(#mbb03fdf29-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.05 349.31 60.66 225.47 36.76 73.21 92.30 113.78 184.74 109.95 269.07 107.33 333.17 80.26 403.69 72.37 411.79 120.91 380.30 206.71 341.52 164.62 250.27 154.53 122.01 174.49 171.79 245.08 171.88 228.30 181.74 247.44 181.88 266.68 273.26 267.21 290.24 265.90 290.35 289.62 373.37 317.72 418.33 325.03 442.82 347.44 440.89 365.74 329.23 321.52 301.46 355.11 214.03 342.44 227.37 349.17 199.01 367.86 139.60 377.97 51.05 349.31" clip-path="url(#mbb03fdf29-pe3902f619c)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -6912,48 +5479,11 @@ plot(result, cities)</code></pre></div>
 <figure class="diagram" data-src="img/1-482znPdo5OzINNUQW8QA2g.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 629.53 450.477656" width="630" role="img" aria-label="Greedy insertion tour with the best starting city, length 4.95: similar in quality to the nearest city tour.">
  <g>
   <g>
-   <path d="M 0 450.47 
-L 629.53 450.47 
-L 629.53 0 
-L 0 0 
-L 0 450.47 
-z
-" style="fill: none"/>
+   <path d="M 0 450.47 629.53 450.47 629.53 0 0 0 0 450.47 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.27 390.33 
-L 64.69 234.31 
-L 31.31 42.49 
-L 108.85 93.60 
-L 237.91 88.78 
-L 355.64 85.47 
-L 445.14 51.37 
-L 543.58 41.43 
-L 554.89 102.58 
-L 510.93 210.67 
-L 456.79 157.65 
-L 329.39 144.94 
-L 150.33 170.08 
-L 219.83 259.02 
-L 219.96 237.87 
-L 233.72 261.99 
-L 233.91 286.22 
-L 361.49 286.90 
-L 385.19 285.25 
-L 385.35 315.13 
-L 501.25 350.53 
-L 564.03 359.73 
-L 598.21 387.98 
-L 595.52 411.03 
-L 439.63 355.32 
-L 400.86 397.64 
-L 278.81 381.67 
-L 297.42 390.15 
-L 257.83 413.70 
-L 174.89 426.43 
-L 51.27 390.33 
-" clip-path="url(#m637717-p168dfcefbd)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 51.27 390.33 64.69 234.31 31.31 42.49 108.85 93.60 237.91 88.78 355.64 85.47 445.14 51.37 543.58 41.43 554.89 102.58 510.93 210.67 456.79 157.65 329.39 144.94 150.33 170.08 219.83 259.02 219.96 237.87 233.72 261.99 233.91 286.22 361.49 286.90 385.19 285.25 385.35 315.13 501.25 350.53 564.03 359.73 598.21 387.98 595.52 411.03 439.63 355.32 400.86 397.64 278.81 381.67 297.42 390.15 257.83 413.70 174.89 426.43 51.27 390.33" clip-path="url(#m637717-p168dfcefbd)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -7019,48 +5549,11 @@ z
 <figure class="diagram" data-src="img/1-dqi3veKr_EF5vbluA7NVww.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 629.53 450.477656" width="630" role="img" aria-label="A random tour through the same 30 cities with many crossing edges, length 15.86.">
  <g>
   <g>
-   <path d="M 0 450.47 
-L 629.53 450.47 
-L 629.53 0 
-L 0 0 
-L 0 450.47 
-z
-" style="fill: none"/>
+   <path d="M 0 450.47 629.53 450.47 629.53 0 0 0 0 450.47 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 219.83 259.02 
-L 297.42 390.15 
-L 361.49 286.90 
-L 501.25 350.53 
-L 278.81 381.67 
-L 233.91 286.22 
-L 554.89 102.58 
-L 150.33 170.08 
-L 564.03 359.73 
-L 51.27 390.33 
-L 64.69 234.31 
-L 329.39 144.94 
-L 439.63 355.32 
-L 400.86 397.64 
-L 598.21 387.98 
-L 219.96 237.87 
-L 237.91 88.78 
-L 385.35 315.13 
-L 108.85 93.60 
-L 233.72 261.99 
-L 543.58 41.43 
-L 595.52 411.03 
-L 445.14 51.37 
-L 456.79 157.65 
-L 31.31 42.49 
-L 174.89 426.43 
-L 355.64 85.47 
-L 385.19 285.25 
-L 510.93 210.67 
-L 257.83 413.70 
-L 219.83 259.02 
-" clip-path="url(#m28dc93-p168dfcefbd)" style="fill: none; stroke: var(--chart-2); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 219.83 259.02 297.42 390.15 361.49 286.90 501.25 350.53 278.81 381.67 233.91 286.22 554.89 102.58 150.33 170.08 564.03 359.73 51.27 390.33 64.69 234.31 329.39 144.94 439.63 355.32 400.86 397.64 598.21 387.98 219.96 237.87 237.91 88.78 385.35 315.13 108.85 93.60 233.72 261.99 543.58 41.43 595.52 411.03 445.14 51.37 456.79 157.65 31.31 42.49 174.89 426.43 355.64 85.47 385.19 285.25 510.93 210.67 257.83 413.70 219.83 259.02" clip-path="url(#m28dc93-p168dfcefbd)" style="fill: none; stroke: var(--chart-2); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -7123,48 +5616,11 @@ z
 <figure class="diagram" data-src="img/1-9QjIa_4i3xtEP6nGZ-poBQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 629.53 450.477656" width="630" role="img" aria-label="A random tour through the same 30 cities with many crossing edges, length 16.66.">
  <g>
   <g>
-   <path d="M 0 450.47 
-L 629.53 450.47 
-L 629.53 0 
-L 0 0 
-L 0 450.47 
-z
-" style="fill: none"/>
+   <path d="M 0 450.47 629.53 450.47 629.53 0 0 0 0 450.47 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 598.21 387.98 
-L 174.89 426.43 
-L 297.42 390.15 
-L 595.52 411.03 
-L 150.33 170.08 
-L 361.49 286.90 
-L 237.91 88.78 
-L 219.83 259.02 
-L 31.31 42.49 
-L 257.83 413.70 
-L 445.14 51.37 
-L 51.27 390.33 
-L 233.72 261.99 
-L 554.89 102.58 
-L 233.91 286.22 
-L 219.96 237.87 
-L 278.81 381.67 
-L 329.39 144.94 
-L 564.03 359.73 
-L 385.19 285.25 
-L 108.85 93.60 
-L 439.63 355.32 
-L 385.35 315.13 
-L 400.86 397.64 
-L 355.64 85.47 
-L 456.79 157.65 
-L 501.25 350.53 
-L 510.93 210.67 
-L 64.69 234.31 
-L 543.58 41.43 
-L 598.21 387.98 
-" clip-path="url(#mbdc60e-p168dfcefbd)" style="fill: none; stroke: var(--chart-2); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 598.21 387.98 174.89 426.43 297.42 390.15 595.52 411.03 150.33 170.08 361.49 286.90 237.91 88.78 219.83 259.02 31.31 42.49 257.83 413.70 445.14 51.37 51.27 390.33 233.72 261.99 554.89 102.58 233.91 286.22 219.96 237.87 278.81 381.67 329.39 144.94 564.03 359.73 385.19 285.25 108.85 93.60 439.63 355.32 385.35 315.13 400.86 397.64 355.64 85.47 456.79 157.65 501.25 350.53 510.93 210.67 64.69 234.31 543.58 41.43 598.21 387.98" clip-path="url(#mbdc60e-p168dfcefbd)" style="fill: none; stroke: var(--chart-2); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -7227,48 +5683,11 @@ z
 <figure class="diagram" data-src="img/1-ZeDDbnkWbh5q3b0MquuE6Q.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 629.53 450.477656" width="630" role="img" aria-label="A random tour through the same 30 cities with many crossing edges, length 12.97.">
  <g>
   <g>
-   <path d="M 0 450.47 
-L 629.53 450.47 
-L 629.53 0 
-L 0 0 
-L 0 450.47 
-z
-" style="fill: none"/>
+   <path d="M 0 450.47 629.53 450.47 629.53 0 0 0 0 450.47 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 329.39 144.94 
-L 150.33 170.08 
-L 64.69 234.31 
-L 456.79 157.65 
-L 233.72 261.99 
-L 510.93 210.67 
-L 257.83 413.70 
-L 355.64 85.47 
-L 278.81 381.67 
-L 400.86 397.64 
-L 385.19 285.25 
-L 219.83 259.02 
-L 361.49 286.90 
-L 237.91 88.78 
-L 233.91 286.22 
-L 31.31 42.49 
-L 445.14 51.37 
-L 219.96 237.87 
-L 51.27 390.33 
-L 595.52 411.03 
-L 564.03 359.73 
-L 598.21 387.98 
-L 385.35 315.13 
-L 501.25 350.53 
-L 297.42 390.15 
-L 174.89 426.43 
-L 439.63 355.32 
-L 543.58 41.43 
-L 554.89 102.58 
-L 108.85 93.60 
-L 329.39 144.94 
-" clip-path="url(#m33f6dd-p168dfcefbd)" style="fill: none; stroke: var(--chart-2); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 329.39 144.94 150.33 170.08 64.69 234.31 456.79 157.65 233.72 261.99 510.93 210.67 257.83 413.70 355.64 85.47 278.81 381.67 400.86 397.64 385.19 285.25 219.83 259.02 361.49 286.90 237.91 88.78 233.91 286.22 31.31 42.49 445.14 51.37 219.96 237.87 51.27 390.33 595.52 411.03 564.03 359.73 598.21 387.98 385.35 315.13 501.25 350.53 297.42 390.15 174.89 426.43 439.63 355.32 543.58 41.43 554.89 102.58 108.85 93.60 329.39 144.94" clip-path="url(#m33f6dd-p168dfcefbd)" style="fill: none; stroke: var(--chart-2); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -7359,7 +5778,7 @@ z
 <p>If you want to see how you can also solve the TSP using evolutionary algorithms, check out my other article!</p>
 <p><a href="https://towardsdatascience.com/an-extensible-evolutionary-algorithm-example-in-python-7372c56a557b" rel="noopener">An extensible Evolutionary Algorithm Example in Python</a></p>
 <h2>References</h2>
-<p>[1] Rosenkrantz, D. <span class="tf" data-t="J"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi></mrow><annotation encoding="application/x-tex">J</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span></span></span></span></span><!--/tf-->., Stearns, R. <span class="tf" data-t="E"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span><!--/tf-->., &amp; Lewis, II, P. <span class="tf" data-t="M"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span></span><!--/tf-->. (1977). An analysis of several heuristics for the traveling salesman problem. <em>SIAM journal on computing</em>, <em>6</em>(3), 563–581. (<a href="https://www.researchgate.net/publication/220616869_An_Analysis_of_Several_Heuristics_for_the_Traveling_Salesman_Problem" rel="noopener"><strong>Link</strong></a>)</p>
+<p>[1] Rosenkrantz, D. J., Stearns, R. E., &amp; Lewis, II, P. M. (1977). An analysis of several heuristics for the traveling salesman problem. <em>SIAM journal on computing</em>, <em>6</em>(3), 563–581. (<a href="https://www.researchgate.net/publication/220616869_An_Analysis_of_Several_Heuristics_for_the_Traveling_Salesman_Problem" rel="noopener"><strong>Link</strong></a>)</p>
       </div>
       <nav class="article-end" aria-label="More writing">
         <a class="btn btn--outline" href="/writing/">All writing</a>

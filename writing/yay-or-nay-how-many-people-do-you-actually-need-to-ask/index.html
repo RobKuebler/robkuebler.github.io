@@ -10,9 +10,10 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Yay or Nay: How Many People Do You Actually Need to Ask?" />
   <meta property="og:description" content="Understanding the Chernoff and Hoeffding bounds with the Mars Oxygen Referendum" />
-  <meta property="og:url" content="https://robert-kuebler.de/writing/yay-or-nay-how-many-people-do-you-actually-need-to-ask/" />
+  <meta property="og:url" content="https://medium.com/@dr-robert-kuebler/yay-or-nay-how-many-people-do-you-actually-need-to-ask-c67f37a465b1" />
   <meta property="og:image" content="https://robert-kuebler.de/writing/yay-or-nay-how-many-people-do-you-actually-need-to-ask/img/1-Uy4obPGRWG2hFLADrDHdyg.webp" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://robert-kuebler.de/writing/yay-or-nay-how-many-people-do-you-actually-need-to-ask/img/1-Uy4obPGRWG2hFLADrDHdyg.webp" />
   <meta property="article:published_time" content="2025-12-01" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -42,7 +43,7 @@
       <h1 class="h1">Yay or Nay: How Many People Do You Actually Need to Ask?</h1>
       <p class="lead">Understanding the Chernoff and Hoeffding bounds with the Mars Oxygen Referendum</p>
       <p class="meta"><time datetime="2025-12-01">December 1, 2025</time> · 6 min read</p>
-      <div class="tags"><span class="tag tag--on-brand">Probability Theory</span><span class="tag tag--on-brand">Statistics</span><span class="tag tag--on-brand">Mathematics</span></div>
+      <div class="tags"><a class="tag tag--on-brand" href="/writing/?tag=Probability%20Theory">Probability Theory</a><a class="tag tag--on-brand" href="/writing/?tag=Statistics">Statistics</a><a class="tag tag--on-brand" href="/writing/?tag=Mathematics">Mathematics</a></div>
     </div>
   </section>
   <article class="section">
@@ -55,37 +56,23 @@
 <p>So we do what we always do in these situations. <strong>We take a sample.</strong></p>
 <figure><img src="img/1-Uy4obPGRWG2hFLADrDHdyg.webp" alt="using Gemini." width="2816" height="1536" loading="lazy"><figcaption>using Gemini.</figcaption></figure>
 <p>We decide to call <strong>500 random citizens</strong>. 300 say “Yes” and 200 say “No” to the oxygen increase. This gives us an approval rate of 60%. We might be tempted to celebrate, but a careful statistician knows that we have a problem.</p>
-<h2><strong>The Problem with Randomness</strong></h2>
+<h2>The Problem with Randomness</h2>
 <p>The result we just got is random. It depends entirely on who picked up the phone. What if we just happened to call the only 300 people who really love oxygen? What if the other 999,500 people hate the idea?</p>
 <p>This is the fundamental anxiety of statistics. When we look at a subset of data, the result is a<strong> random variable</strong>. We cannot be 100% sure that our sample reflects reality. To illustrate this, I simulated querying 500 people with a true approval rate of 60% 10,000 times. Here is how a histogram might look like:</p>
 <figure class="diagram" data-src="img/1-gGGymoE2yZjQR0-5hwswjQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 569.1375 348.881094" width="569" role="img" aria-label="Histogram of 10,000 simulated polls of 500 people with a true approval rate of 60 percent. The sample means are centred on 60 percent and spread from about 52.5 to 67.5 percent.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 569.13 348.88 
-L 569.13 0 
-L 0 0 
-L 0 348.88 
-z
-" style="fill: none"/>
+   <path d="M 0 348.88 569.13 348.88 569.13 0 0 0 0 348.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 64.49 301.24 
-L 560.49 301.24 
-L 560.49 8.64 
-L 64.49 8.64 
-L 64.49 301.24 
-z
-" style="fill: none"/>
+    <path d="M 64.49 301.24 560.49 301.24 560.49 8.64 64.49 8.64 64.49 301.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="m8cc2db-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="m8cc2db-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#m8cc2db-m6a9aebe293" x="126.82" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -162,9 +149,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 64.49 301.24 
-L 560.49 301.24 
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 301.24 560.49 301.24" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -173,9 +158,7 @@ L 560.49 301.24
     </g>
     <g>
      <g>
-      <path d="M 64.49 263.79 
-L 560.49 263.79 
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 263.79 560.49 263.79" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -184,9 +167,7 @@ L 560.49 263.79
     </g>
     <g>
      <g>
-      <path d="M 64.49 226.34 
-L 560.49 226.34 
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 226.34 560.49 226.34" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -195,9 +176,7 @@ L 560.49 226.34
     </g>
     <g>
      <g>
-      <path d="M 64.49 188.89 
-L 560.49 188.89 
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 188.89 560.49 188.89" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -206,9 +185,7 @@ L 560.49 188.89
     </g>
     <g>
      <g>
-      <path d="M 64.49 151.44 
-L 560.49 151.44 
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 151.44 560.49 151.44" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -217,9 +194,7 @@ L 560.49 151.44
     </g>
     <g>
      <g>
-      <path d="M 64.49 113.99 
-L 560.49 113.99 
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 113.99 560.49 113.99" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -228,9 +203,7 @@ L 560.49 113.99
     </g>
     <g>
      <g>
-      <path d="M 64.49 76.54 
-L 560.49 76.54 
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 76.54 560.49 76.54" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -239,9 +212,7 @@ L 560.49 76.54
     </g>
     <g>
      <g>
-      <path d="M 64.49 39.09 
-L 560.49 39.09 
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 39.09 560.49 39.09" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -253,179 +224,73 @@ L 560.49 39.09
     </g>
    </g>
    <g>
-    <path d="M 325.75 301.24 
-L 325.75 8.64 
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke-dasharray: 9,6.75; stroke-dashoffset: 0; stroke: var(--accent); stroke-width: 2.25"/>
+    <path d="M 325.75 301.24 325.75 8.64" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: none; stroke-dasharray: 9,6.75; stroke-dashoffset: 0; stroke: var(--accent); stroke-width: 2.25"/>
    </g>
    <g>
-    <path d="M 64.49 301.24 
-L 64.49 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 64.49 301.24 64.49 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 64.49 301.24 
-L 560.49 301.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 64.49 301.24 560.49 301.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 87.04 301.24 
-L 109.58 301.24 
-L 109.58 300.94 
-L 87.04 300.94 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 87.04 301.24 109.58 301.24 109.58 300.94 87.04 300.94 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 109.58 301.24 
-L 132.13 301.24 
-L 132.13 299.89 
-L 109.58 299.89 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 109.58 301.24 132.13 301.24 132.13 299.89 109.58 299.89 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 132.13 301.24 
-L 154.67 301.24 
-L 154.67 299.74 
-L 132.13 299.74 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 132.13 301.24 154.67 301.24 154.67 299.74 132.13 299.74 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 154.67 301.24 
-L 177.22 301.24 
-L 177.22 297.94 
-L 154.67 297.94 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 154.67 301.24 177.22 301.24 177.22 297.94 154.67 297.94 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 177.22 301.24 
-L 199.77 301.24 
-L 199.77 284.76 
-L 177.22 284.76 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 177.22 301.24 199.77 301.24 199.77 284.76 177.22 284.76 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 199.77 301.24 
-L 222.31 301.24 
-L 222.31 268.88 
-L 199.77 268.88 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 199.77 301.24 222.31 301.24 222.31 268.88 199.77 268.88 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 222.31 301.24 
-L 244.86 301.24 
-L 244.86 241.92 
-L 222.31 241.92 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 222.31 301.24 244.86 301.24 244.86 241.92 222.31 241.92 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 244.86 301.24 
-L 267.40 301.24 
-L 267.40 195.33 
-L 244.86 195.33 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 244.86 301.24 267.40 301.24 267.40 195.33 244.86 195.33 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 267.40 301.24 
-L 289.95 301.24 
-L 289.95 107.55 
-L 267.40 107.55 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 267.40 301.24 289.95 301.24 289.95 107.55 267.40 107.55 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 289.95 301.24 
-L 312.49 301.24 
-L 312.49 99.46 
-L 289.95 99.46 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 289.95 301.24 312.49 301.24 312.49 99.46 289.95 99.46 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 312.49 301.24 
-L 335.04 301.24 
-L 335.04 92.27 
-L 312.49 92.27 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 312.49 301.24 335.04 301.24 335.04 92.27 312.49 92.27 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 335.04 301.24 
-L 357.58 301.24 
-L 357.58 52.43 
-L 335.04 52.43 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 335.04 301.24 357.58 301.24 357.58 52.43 335.04 52.43 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 357.58 301.24 
-L 380.13 301.24 
-L 380.13 133.31 
-L 357.58 133.31 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 357.58 301.24 380.13 301.24 380.13 133.31 357.58 133.31 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 380.13 301.24 
-L 402.67 301.24 
-L 402.67 181.55 
-L 380.13 181.55 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 380.13 301.24 402.67 301.24 402.67 181.55 380.13 181.55 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 402.67 301.24 
-L 425.22 301.24 
-L 425.22 230.23 
-L 402.67 230.23 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 402.67 301.24 425.22 301.24 425.22 230.23 402.67 230.23 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 425.22 301.24 
-L 447.77 301.24 
-L 447.77 265.13 
-L 425.22 265.13 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 425.22 301.24 447.77 301.24 447.77 265.13 425.22 265.13 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 447.77 301.24 
-L 470.31 301.24 
-L 470.31 281.61 
-L 447.77 281.61 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 447.77 301.24 470.31 301.24 470.31 281.61 447.77 281.61 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 470.31 301.24 
-L 492.86 301.24 
-L 492.86 295.39 
-L 470.31 295.39 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 470.31 301.24 492.86 301.24 492.86 295.39 470.31 295.39 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 492.86 301.24 
-L 515.40 301.24 
-L 515.40 298.99 
-L 492.86 298.99 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 492.86 301.24 515.40 301.24 515.40 298.99 492.86 298.99 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
-    <path d="M 515.40 301.24 
-L 537.95 301.24 
-L 537.95 299.44 
-L 515.40 299.44 
-z
-" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 515.40 301.24 537.95 301.24 537.95 299.44 515.40 299.44 z" clip-path="url(#m8cc2db-pc5619af44a)" style="fill: var(--chart-1); stroke: var(--bg); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="333.75" y="27.29" transform="rotate(-0 333.75 27.29)">true rate 60%</text>
@@ -439,13 +304,13 @@ z
  </defs>
 </svg><!--/dg--></figure>
 <p>You can see that it spreads around the 60% quite a bit, reaching from around 52.5% up to 67.5%. This already shows us that asking 500 people might not be enough to get a good estimate of the real approval rate.</p>
-<h2><strong>Statistics to the Rescue</strong></h2>
+<h2>Statistics to the Rescue</h2>
 <p>We need a mathematical guarantee. We want to be able to say something like:</p>
 <blockquote>I am 95% confident that the true approval rating is between 59% and 61%.</blockquote>
 <p>In this article, we will see how certain inequality formulas come into play here. While the Central Limit Theorem tells us that our sample average approaches the true mean, these inequalities give us strict exponential bounds on the probability that our estimate is wrong. It allows us to calculate exactly how many people we need to ask to be confident within a specific margin of error.</p>
 <h2>Mathematical Model</h2>
 <p>Let us first translate our Mars referendum problem into mathematical language. We are interested in the true proportion of people who are in favor of the oxygen increase. We will call this unknown true proportion <span class="tf" data-t="&lt;em>p&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span><!--/tf-->. If 60% of the colony wants the increase, then <span class="tf" data-t="&lt;em>p&lt;/em> = 0.6"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">p = 0.6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.6</span></span></span></span></span><!--/tf-->. Our goal is to bound <span class="tf" data-t="&lt;em>p&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span><!--/tf--> as accurately as possible.</p>
-<p>To do this, we query <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> random people. We can define the response of the <em>i</em>-th person we ask as a random variable <span class="tf" data-t="&lt;em>Xᵢ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">X_{i}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf-->. Since the answer is binary (Yes or No), we model this as a <strong>Bernoulli variable</strong>.</p>
+<p>To do this, we query <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> random people. We can define the response of the <span class="tf" data-t="&lt;em>i&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span><!--/tf-->-th person we ask as a random variable <span class="tf" data-t="&lt;em>Xᵢ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">X_{i}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf-->. Since the answer is binary (Yes or No), we model this as a <strong>Bernoulli variable</strong>.</p>
 <figure class="formula" data-src="img/1-xu0NmwaD2O6yFmNGlgCJNA.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if person </mtext><mi>i</mi><mtext> is in favor</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if person </mtext><mi>i</mi><mtext> objects</mtext></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">X_i = \begin{cases}1 &amp; \text{if person } i \text{ is in favor}\\ 0 &amp; \text{if person } i \text{ objects}\end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if person </span></span><span class="mord mathnormal">i</span><span class="mord text"><span class="mord"> is in favor</span></span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if person </span></span><span class="mord mathnormal">i</span><span class="mord text"><span class="mord"> objects</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></figure>
 <p>The probability that any specific person says “Yes” is exactly the true proportion <em><span class="tf" data-t="p = P&lt;/em>(&lt;em>Xᵢ = 1&lt;/em>)&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p = P(X_{i} = 1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span><!--/tf-->.</em></p>
 <p><strong>The assumption of independence</strong></p>
@@ -460,20 +325,20 @@ z
 <p>Here is what the Greek letters represent in our polling context.</p>
 <ul><li><strong>Margin of error <span class="tf" data-t="&lt;em>ε&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf-->.</strong> If we want to be accurate within 1%, then <span class="tf" data-t="&lt;em>ε&lt;/em> = 0.01"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\varepsilon = 0.01</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.01</span></span></span></span></span><!--/tf-->.</li><li><strong>Confidence parameter <span class="tf" data-t="&lt;em>δ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span><!--/tf-->.</strong> This is the probability that our poll is wrong. If we want to be 95% confident, then <span class="tf" data-t="&lt;em>δ&lt;/em> = 0.05"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\delta = 0.05</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.05</span></span></span></span></span><!--/tf-->.</li></ul>
 <p>So, the formula means:</p>
-<blockquote>I am (1 - <strong><span class="tf" data-t="&lt;em>δ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span><!--/tf--></strong>) confident that the true approval rating is between <em><span class="tf" data-t="X"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span></span><!--/tf-->̅ </em>- <em><span class="tf" data-t="ε"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--> and </em><em><span class="tf" data-t="X"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span></span><!--/tf-->̅ </em><strong><em>+ </em><!--x--><span class="tf" data-t="ε&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--></strong>.</blockquote>
+<blockquote>I am <span class="tf" data-t="(1 - &lt;strong>&lt;em>δ&lt;/em>&lt;/strong>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1 - \delta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mclose">)</span></span></span></span></span><!--/tf--> confident that the true approval rating is between <em><span class="tf" data-t="X"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span></span><!--/tf-->̅ </em>- <em><span class="tf" data-t="ε"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--> and </em><em><span class="tf" data-t="X"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span></span><!--/tf-->̅ </em><strong><em>+ </em><!--x--><span class="tf" data-t="ε&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--></strong>.</blockquote>
 <p>Our objective is now clear. We need to find a sample size <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> large enough so that the probability of being “far off” (more than <span class="tf" data-t="&lt;em>ε&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf-->) is “very small” (less than <span class="tf" data-t="&lt;em>δ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span><!--/tf-->).</p>
 <h2>Chernoff Bound</h2>
 <p>We have our problem set up. We want to ensure that the difference between our sample mean <em><span class="tf" data-t="X"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span></span><!--/tf-->̅</em> and the true proportion <span class="tf" data-t="&lt;em>p&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span><!--/tf--> is small. To solve this, we turn to a famous result in probability theory known as the <a href="https://en.wikipedia.org/wiki/Chernoff_bound" rel="noopener"><strong>Chernoff bound</strong></a>. It has many forms, such as an additive and a multiplicative one. Also, there are tradeoffs between</p>
 <ul><li>tight bounds that are harder to handle since the expressions are complex, and</li><li>looser bounds with simpler formulas that make it easier to work with.</li></ul>
 <p>You can find the different forms on the websites that I linked. The important thing is that the inequality below follows from the formulas <a href="https://en.wikipedia.org/wiki/Chernoff_bound#Multiplicative_form_%28relative_error%29" rel="noopener">on Wikipedia</a>:</p>
 <figure class="formula" data-src="img/1-GWxnbv2wUi_zs4ArE59Lng.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mo>−</mo><mi>p</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mi>ε</mi><mo stretchy="false">)</mo><mo>≤</mo><mn>2</mn><mi>exp</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><msup><mi>ε</mi><mn>2</mn></msup><mrow><mn>3</mn><mi>p</mi></mrow></mfrac><mi>n</mi><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(|\bar{X} - p| \geq \varepsilon) \leq 2\exp\left(-\frac{\varepsilon^2}{3p}n\right)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0701em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord">∣</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">ε</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4411em;vertical-align:-0.95em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">exp</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">−</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mord mathnormal">p</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal">n</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span></span></span></span><figcaption>Chernoff bound for our example.</figcaption></figure>
-<p>Here, you can see that the error of being more than <span class="tf" data-t="&lt;em>ε&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--><strong><em> </em></strong>away from the true parameter <span class="tf" data-t="&lt;em>p&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span><!--/tf--> <strong>decreases exponentially in <em>n</em></strong>, which is great news! This is something much stronger than we get from <a href="https://en.wikipedia.org/wiki/Chebyshev%27s_inequality" rel="noopener">Chebyshev’s inequality</a>, for example.</p>
+<p>Here, you can see that the error of being more than <span class="tf" data-t="&lt;em>ε&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--><strong><em> </em></strong>away from the true parameter <span class="tf" data-t="&lt;em>p&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span><!--/tf--> <strong>decreases exponentially in <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--></strong>, which is great news! This is something much stronger than we get from <a href="https://en.wikipedia.org/wiki/Chebyshev%27s_inequality" rel="noopener">Chebyshev’s inequality</a>, for example.</p>
 <p>If we want to find the <span class="tf" data-t="&lt;em>n&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span><!--/tf--> that makes this probability smaller than <span class="tf" data-t="&lt;em>δ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span><!--/tf-->, we can solve</p>
 <figure class="formula" data-src="img/1-qqXsjrxhugkP_M2OycQE3w.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mi>exp</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><msup><mi>ε</mi><mn>2</mn></msup><mrow><mn>3</mn><mi>p</mi></mrow></mfrac><mi>n</mi><mo fence="true">)</mo></mrow><mo>=</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">2\exp\left(-\frac{\varepsilon^2}{3p}n\right) = \delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.4411em;vertical-align:-0.95em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">exp</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">−</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mord mathnormal">p</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal">n</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span></figure>
 <p>which in turn yields</p>
 <figure class="formula" data-src="img/1-giL786pBuzzwFxVNoQR2bQ.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo>=</mo><mrow><mo fence="true">⌈</mo><mfrac><mrow><mn>3</mn><mi>p</mi><mi>ln</mi><mo>⁡</mo><mfrac><mn>2</mn><mi>δ</mi></mfrac></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac><mo fence="true">⌉</mo></mrow></mrow><annotation encoding="application/x-tex">n = \left\lceil\frac{3p\ln\frac{2}{\delta}}{\varepsilon^2}\right\rceil</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.5301em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">⌈</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5801em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.735em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0379em;">δ</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">⌉</span></span></span></span></span></span></span><figcaption>The minimum sample size according to the Chernoff bound.</figcaption></figure>
 <p>where the brackets mean “round up to the next integer”.</p>
-<p>So, we need to query at least this number of people to ensure that we make an error more than <em><span class="tf" data-t="ε"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--> </em> with probability less than <em> <span class="tf" data-t="δ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span><!--/tf-->. </em>.For<span class="tf" data-t="&lt;em> ε&lt;/em> = 0.01"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\varepsilon = 0.01</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.01</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>δ&lt;/em> = 0.05"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\delta = 0.05</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.05</span></span></span></span></span><!--/tf-->, and <span class="tf" data-t="&lt;em>p&lt;/em> = 0.6"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">p = 0.6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.6</span></span></span></span></span><!--/tf-->, we get <strong><span class="tf" data-t="&lt;em>n&lt;/em> = 66,400"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>66,400</mn></mrow><annotation encoding="application/x-tex">n = 66{,}400</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">66</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">400</span></span></span></span></span><!--/tf--></strong>, which is much bigger than the initial 500.</p>
+<p>So, we need to query at least this number of people to ensure that we make an error more than <em><span class="tf" data-t="ε"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--> </em> with probability less than <em> <span class="tf" data-t="δ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span><!--/tf--></em>. For<span class="tf" data-t="&lt;em> ε&lt;/em> = 0.01"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\varepsilon = 0.01</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.01</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>δ&lt;/em> = 0.05"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\delta = 0.05</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.05</span></span></span></span></span><!--/tf-->, and <span class="tf" data-t="&lt;em>p&lt;/em> = 0.6"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">p = 0.6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.6</span></span></span></span></span><!--/tf-->, we get <strong><span class="tf" data-t="&lt;em>n&lt;/em> = 66,400"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>66,400</mn></mrow><annotation encoding="application/x-tex">n = 66{,}400</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">66</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">400</span></span></span></span></span><!--/tf--></strong>, which is much bigger than the initial 500.</p>
 <blockquote><strong><em>And this approach even has another problem: we have to know <span class="tf" data-t="p"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span><!--/tf-->.</em></strong><em> But if you do the math, you can see that an </em><strong><em>upper bound</em></strong><em> for </em><span class="tf" data-t="p&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span><!--/tf--><em><!--x--> is enough to know to get a valid minimum sample size. If you are unsure, you can use </em><span class="tf" data-t="p&lt;em> = 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--><em><!--x--> in the worst case.</em></blockquote>
 <p>So, we have achieved what we wanted! But let me show you a different inequality that sometimes works better than Chernoff’s.</p>
 <h2>Hoeffding’s Inequality</h2>
@@ -483,27 +348,15 @@ z
 <figure class="formula" data-src="img/1-uorCInJaMUf3Y3AEjz14pw.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo>=</mo><mrow><mo fence="true">⌈</mo><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mfrac><mn>2</mn><mi>δ</mi></mfrac></mrow><mrow><mn>2</mn><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mo fence="true">⌉</mo></mrow></mrow><annotation encoding="application/x-tex">n = \left\lceil\frac{\ln\frac{2}{\delta}}{2\varepsilon^2}\right\rceil</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.5301em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">⌈</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5801em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.735em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0379em;">δ</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">⌉</span></span></span></span></span></span></span><figcaption>The minimum sample size according to the Hoeffding’s inequality.</figcaption></figure>
 <p>For<span class="tf" data-t="&lt;em> ε&lt;/em> = 0.01"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\varepsilon = 0.01</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.01</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>δ&lt;/em> = 0.05"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\delta = 0.05</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.05</span></span></span></span></span><!--/tf-->, we get <strong><span class="tf" data-t="&lt;em>n&lt;/em> = 18,445"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>18,445</mn></mrow><annotation encoding="application/x-tex">n = 18{,}445</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">18</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">445</span></span></span></span></span><!--/tf--></strong>. Still big, but less than the over 60,000 from before.</p>
 <blockquote><strong><em>Homework for you:</em></strong><em> In general, you can show that Hoeffding’s inequality is better than Chernoff’s in our case if and only if </em><span class="tf" data-t="p&lt;em> &amp;gt; 1/6"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">p &gt; 1/6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/6</span></span></span></span></span><!--/tf--><em><!--x-->.</em></blockquote>
-<p>Here are some more examples for different values of <span class="tf" data-t="&lt;em>ε&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--> and <em><span class="tf" data-t="δ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span><!--/tf-->:</em>:</p>
+<p>Here are some more examples for different values of <span class="tf" data-t="&lt;em>ε&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--> and <em><span class="tf" data-t="δ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span><!--/tf--></em>:</p>
 <figure class="diagram" data-src="img/1-VwgZzEFwq4fjFlTnuBg5zg.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 556.197578 330.117813" width="556" role="img" aria-label="Table of minimum sample sizes from Hoeffding's inequality. Margin of error from 1 to 5 percent in rows, confidence parameter delta from 1 to 20 percent in columns. The largest value is 26,492 (1 percent, 1 percent), the smallest 461; the case 1 percent and 5 percent gives 18,445.">
  <g>
   <g>
-   <path d="M 0 330.11 
-L 556.19 330.11 
-L 556.19 0 
-L 0 0 
-L 0 330.11 
-z
-" style="fill: none"/>
+   <path d="M 0 330.11 556.19 330.11 556.19 0 0 0 0 330.11 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.55 321.47 
-L 547.55 321.47 
-L 547.55 44.27 
-L 51.55 44.27 
-L 51.55 321.47 
-z
-" style="fill: none"/>
+    <path d="M 51.55 321.47 547.55 321.47 547.55 44.27 51.55 44.27 51.55 321.47 z" style="fill: none"/>
    </g>
    <g>
     <g>
@@ -537,7 +390,7 @@ z
      </g>
     </g>
     <g>
-     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="299.55" y="19.27" transform="rotate(-0 299.55 19.27)">δ (probability of being wrong)</text>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="299.55" y="19.27" transform="rotate(-0 299.55 19.27)"><span class="tf" data-t="δ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span><!--/tf--> (probability of being wrong)</text>
     </g>
    </g>
    <g>
@@ -572,160 +425,35 @@ z
      </g>
     </g>
     <g>
-     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="182.87" transform="rotate(-90 19.27 182.87)">ε (margin of error)</text>
+     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text-muted)" x="19.27" y="182.87" transform="rotate(-90 19.27 182.87)"><span class="tf" data-t="ε"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--> (margin of error)</text>
     </g>
    </g>
    <g>
-    <path d="M 51.55 44.27 
-L 150.75 44.27 
-L 150.75 99.71 
-L 51.55 99.71 
-L 51.55 44.27 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #114738; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 150.75 44.27 
-L 249.95 44.27 
-L 249.95 99.71 
-L 150.75 99.71 
-L 150.75 44.27 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #185140; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 249.95 44.27 
-L 349.15 44.27 
-L 349.15 99.71 
-L 249.95 99.71 
-L 249.95 44.27 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #1b5645; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 349.15 44.27 
-L 448.35 44.27 
-L 448.35 99.71 
-L 349.15 99.71 
-L 349.15 44.27 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #1e5a49; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 448.35 44.27 
-L 547.55 44.27 
-L 547.55 99.71 
-L 448.35 99.71 
-L 448.35 44.27 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #235f4d; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 51.55 99.71 
-L 150.75 99.71 
-L 150.75 155.15 
-L 51.55 155.15 
-L 51.55 99.71 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #457867; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 150.75 99.71 
-L 249.95 99.71 
-L 249.95 155.15 
-L 150.75 155.15 
-L 150.75 99.71 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #5c8878; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 249.95 99.71 
-L 349.15 99.71 
-L 349.15 155.15 
-L 249.95 155.15 
-L 249.95 99.71 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #6a9384; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 349.15 99.71 
-L 448.35 99.71 
-L 448.35 155.15 
-L 349.15 155.15 
-L 349.15 99.71 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #739a8c; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 448.35 99.71 
-L 547.55 99.71 
-L 547.55 155.15 
-L 448.35 155.15 
-L 448.35 99.71 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #7ba092; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 51.55 155.15 
-L 150.75 155.15 
-L 150.75 210.59 
-L 51.55 210.59 
-L 51.55 155.15 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #7a9f91; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 150.75 155.15 
-L 249.95 155.15 
-L 249.95 210.59 
-L 150.75 210.59 
-L 150.75 155.15 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #91b1a6; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 249.95 155.15 
-L 349.15 155.15 
-L 349.15 210.59 
-L 249.95 210.59 
-L 249.95 155.15 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #9ebbb1; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 349.15 155.15 
-L 448.35 155.15 
-L 448.35 210.59 
-L 349.15 210.59 
-L 349.15 155.15 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #a6c2b7; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 448.35 155.15 
-L 547.55 155.15 
-L 547.55 210.59 
-L 448.35 210.59 
-L 448.35 155.15 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #adc6bd; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 51.55 210.59 
-L 150.75 210.59 
-L 150.75 266.03 
-L 51.55 266.03 
-L 51.55 210.59 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #9ebbb1; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 150.75 210.59 
-L 249.95 210.59 
-L 249.95 266.03 
-L 150.75 266.03 
-L 150.75 210.59 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #b2cac1; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 249.95 210.59 
-L 349.15 210.59 
-L 349.15 266.03 
-L 249.95 266.03 
-L 249.95 210.59 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #bdd3ca; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 349.15 210.59 
-L 448.35 210.59 
-L 448.35 266.03 
-L 349.15 266.03 
-L 349.15 210.59 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #c6d9d1; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 448.35 210.59 
-L 547.55 210.59 
-L 547.55 266.03 
-L 448.35 266.03 
-L 448.35 210.59 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #ccded7; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 51.55 266.03 
-L 150.75 266.03 
-L 150.75 321.47 
-L 51.55 321.47 
-L 51.55 266.03 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #b7cec5; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 150.75 266.03 
-L 249.95 266.03 
-L 249.95 321.47 
-L 150.75 321.47 
-L 150.75 266.03 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #cbddd6; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 249.95 266.03 
-L 349.15 266.03 
-L 349.15 321.47 
-L 249.95 321.47 
-L 249.95 266.03 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #d4e4dd; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 349.15 266.03 
-L 448.35 266.03 
-L 448.35 321.47 
-L 349.15 321.47 
-L 349.15 266.03 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #dae7e2; stroke: var(--bg); stroke-width: 3"/>
-    <path d="M 448.35 266.03 
-L 547.55 266.03 
-L 547.55 321.47 
-L 448.35 321.47 
-L 448.35 266.03 
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #deeae5; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 51.55 44.27 150.75 44.27 150.75 99.71 51.55 99.71 51.55 44.27" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #114738; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 150.75 44.27 249.95 44.27 249.95 99.71 150.75 99.71 150.75 44.27" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #185140; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 249.95 44.27 349.15 44.27 349.15 99.71 249.95 99.71 249.95 44.27" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #1b5645; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 349.15 44.27 448.35 44.27 448.35 99.71 349.15 99.71 349.15 44.27" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #1e5a49; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 448.35 44.27 547.55 44.27 547.55 99.71 448.35 99.71 448.35 44.27" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #235f4d; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 51.55 99.71 150.75 99.71 150.75 155.15 51.55 155.15 51.55 99.71" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #457867; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 150.75 99.71 249.95 99.71 249.95 155.15 150.75 155.15 150.75 99.71" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #5c8878; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 249.95 99.71 349.15 99.71 349.15 155.15 249.95 155.15 249.95 99.71" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #6a9384; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 349.15 99.71 448.35 99.71 448.35 155.15 349.15 155.15 349.15 99.71" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #739a8c; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 448.35 99.71 547.55 99.71 547.55 155.15 448.35 155.15 448.35 99.71" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #7ba092; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 51.55 155.15 150.75 155.15 150.75 210.59 51.55 210.59 51.55 155.15" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #7a9f91; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 150.75 155.15 249.95 155.15 249.95 210.59 150.75 210.59 150.75 155.15" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #91b1a6; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 249.95 155.15 349.15 155.15 349.15 210.59 249.95 210.59 249.95 155.15" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #9ebbb1; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 349.15 155.15 448.35 155.15 448.35 210.59 349.15 210.59 349.15 155.15" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #a6c2b7; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 448.35 155.15 547.55 155.15 547.55 210.59 448.35 210.59 448.35 155.15" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #adc6bd; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 51.55 210.59 150.75 210.59 150.75 266.03 51.55 266.03 51.55 210.59" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #9ebbb1; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 150.75 210.59 249.95 210.59 249.95 266.03 150.75 266.03 150.75 210.59" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #b2cac1; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 249.95 210.59 349.15 210.59 349.15 266.03 249.95 266.03 249.95 210.59" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #bdd3ca; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 349.15 210.59 448.35 210.59 448.35 266.03 349.15 266.03 349.15 210.59" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #c6d9d1; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 448.35 210.59 547.55 210.59 547.55 266.03 448.35 266.03 448.35 210.59" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #ccded7; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 51.55 266.03 150.75 266.03 150.75 321.47 51.55 321.47 51.55 266.03" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #b7cec5; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 150.75 266.03 249.95 266.03 249.95 321.47 150.75 321.47 150.75 266.03" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #cbddd6; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 249.95 266.03 349.15 266.03 349.15 321.47 249.95 321.47 249.95 266.03" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #d4e4dd; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 349.15 266.03 448.35 266.03 448.35 321.47 349.15 321.47 349.15 266.03" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #dae7e2; stroke: var(--bg); stroke-width: 3"/>
+    <path d="M 448.35 266.03 547.55 266.03 547.55 321.47 448.35 321.47 448.35 266.03" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: #deeae5; stroke: var(--bg); stroke-width: 3"/>
    </g>
    <g>
     <text style="font-size: 14px;  text-anchor: middle; fill: var(--bg)" x="101.15" y="75.63" transform="rotate(-0 101.15 75.63)">26 492</text>
@@ -803,13 +531,7 @@ L 448.35 266.03
     <text style="font-size: 14px;  text-anchor: middle; fill: var(--text)" x="497.95" y="297.39" transform="rotate(-0 497.95 297.39)">461</text>
    </g>
    <g>
-    <path d="M 150.75 44.27 
-L 249.95 44.27 
-L 249.95 99.71 
-L 150.75 99.71 
-L 150.75 44.27 
-z
-" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: miter"/>
+    <path d="M 150.75 44.27 249.95 44.27 249.95 99.71 150.75 99.71 150.75 44.27 z" clip-path="url(#m5e2314-paae7cda9d5)" style="fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: miter"/>
    </g>
   </g>
  </g>
@@ -819,7 +541,7 @@ z
   </clipPath>
  </defs>
 </svg><!--/dg--><figcaption>Hoeffding results.</figcaption></figure>
-<p>Here, you can see that <em><span class="tf" data-t="ε"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--> </em> has a bigger influence on the minimum sample size<em> </em>than <em><span class="tf" data-t="δ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span><!--/tf-->. </em>.Once you go from 1% to 2%, the minimum sample sizes drop significantly. So, if you are willing to make a 2% error in the result, you can even get away with way fewer than 10,000 people, which is <strong>less than 1% of the population</strong>.</p>
+<p>Here, you can see that <em><span class="tf" data-t="ε"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span><!--/tf--> </em> has a bigger influence on the minimum sample size<em> </em>than <em><span class="tf" data-t="δ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span><!--/tf--></em>. Once you go from 1% to 2%, the minimum sample sizes drop significantly. So, if you are willing to make a 2% error in the result, you can even get away with way fewer than 10,000 people, which is <strong>less than 1% of the population</strong>.</p>
 <h2>Conclusion</h2>
 <p>We have done the hard work. We defined our problem, derived the bound, and plugged in our desired constraints: a <strong>1% margin of error</strong> with <strong>95% confidence</strong>. The formula gives us a clear answer: <strong>18,445</strong>.</p>
 <p>We now know we only need to survey roughly <strong>1.8%</strong> of the population. By asking just over 18,000 people, we obtain the same scientific certainty as if we had asked hundreds of thousands, saving the colony massive amounts of oxygen and administrative effort.</p>
