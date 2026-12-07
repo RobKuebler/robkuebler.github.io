@@ -142,7 +142,7 @@ most_popular_articles = (
     .group_by(<span class="hljs-string">&quot;customer_id&quot;</span>)                                               <span class="hljs-comment"># second arrow</span>
     .agg(pl.col(<span class="hljs-string">&quot;article_id&quot;</span>).sort_by(<span class="hljs-string">&quot;count&quot;</span>, descending=<span class="hljs-literal">True</span>).head(<span class="hljs-number">10</span>)) <span class="hljs-comment"># second arrow</span>
 )</code></pre></div>
-<p><strong>By the way:</strong> This version <strong>runs for about about a minute</strong> on my machine already. I did not create a pandas version for this, and I’m definitely scared to do so and let it run. If you are brave, give it a try!</p>
+<p><strong>By the way:</strong> This version <strong>runs for about a minute</strong> on my machine already. I did not create a pandas version for this, and I’m definitely scared to do so and let it run. If you are brave, give it a try!</p>
 <h3>A Small Improvement</h3>
 <p>So far, some users might have less than ten recommendations, and some even have none. An easy thing to do is pad each customer’s recommendations to ten articles. For example,</p>
 <ul><li>using random articles, or</li><li>using the most popular articles across all customers from our first popularity-based recommender.</li></ul>
