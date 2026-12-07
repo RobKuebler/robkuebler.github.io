@@ -65,14 +65,27 @@ article.section { padding-block: var(--space-12) var(--space-24); }
 .prose figcaption { margin-top: var(--space-2); text-align: center; font-size: 0.8125rem; line-height: 1.45; font-weight: 500; color: var(--text-subtle); }
 /* Code window: sunken Linen well like the slide decks, bar with dots, language and copy button */
 .code { border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-sunken); color: var(--text); border: 1px solid var(--border); }
-.code-bar { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4); border-bottom: 1px solid var(--border); }
+.code-bar { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border-bottom: 1px solid var(--border); }
 .code-dots { flex: none; width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--terracotta-400); box-shadow: 18px 0 0 var(--marigold-400), 36px 0 0 var(--sage-400); margin-right: 36px; }
 .code-lang { flex: 1; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted); }
-.code-copy { display: none; align-items: center; min-height: var(--control-md); padding-inline: var(--space-4); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: transparent; color: var(--text); font: 600 0.8125rem/1 var(--font-text); cursor: pointer; transition: background-color .2s var(--ease-out), color .2s var(--ease-out); }
-.js .code-copy { display: inline-flex; }
-.code-copy:hover { background: var(--surface); }
-.code-copy[data-done] { color: var(--primary-text); border-color: var(--primary-text); }
 .code pre { overflow-x: auto; padding: var(--space-4) var(--space-5); tab-size: 4; }
+/* Copy buttons (code, diagrams, formulas): one look, revealed on hover or focus, always on touch screens */
+.copy-btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-sm); padding-inline: var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: 600 0.8125rem/1 var(--font-text); cursor: pointer; opacity: 0; transition: opacity .2s var(--ease-out) .3s, background-color .2s var(--ease-out), color .2s var(--ease-out); }
+.code:hover .copy-btn, .code:focus-within .copy-btn, .copy-bar:hover .copy-btn, .copy-bar:focus-within .copy-btn, :is(figure, .code):hover + .copy-bar .copy-btn, :is(figure, .code):focus-within + .copy-bar .copy-btn, .copy-btn[data-state] { opacity: 1; transition-delay: 0s; }
+@media (hover: none) { .copy-btn { opacity: 1; } }
+.copy-btn:hover { background: var(--surface-sunken); }
+.copy-btn[data-state="done"] { color: var(--primary-text); border-color: var(--primary-text); }
+.copy-btn:disabled { cursor: progress; }
+/* Copy buttons for figures, tables and code sit in the margin beside the block (vertically centred on its content) on wide screens with a pointer; code's header button is hidden there. Phones and tablets get none, except code, which keeps its header button. */
+.copy-bar { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  .prose { position: relative; }
+  .prose > .copy-bar { margin: 0; position: absolute; top: var(--top, 0); transform: translateY(-50%); left: var(--left, 100%); z-index: 1; display: flex; flex-direction: column; gap: var(--space-2); padding-left: var(--space-3); }
+  .copy-bar .copy-btn { width: var(--control-sm); min-height: var(--control-sm); padding: 0; justify-content: center; }
+  .prose > .copy-bar[hidden] { display: none; }
+  .code .code-copy { display: none; }
+  .copy-bar .copy-btn span { display: none; }  /* icon only; the name is in the tooltip and aria-label */
+}
 /* Code tokens (highlight.js classes from the export), same mapping as the slide decks, all ≥ 4.5:1 */
 .code .hljs-keyword, .code .hljs-operator { color: var(--plum-700); font-weight: 600; }
 .code .hljs-string { color: var(--terracotta-700); }
@@ -169,7 +182,7 @@ a.tag--on-brand:hover, a.tag--on-brand:focus-visible { background: var(--surface
 
 /* Print: black on white, no chrome, show where links go */
 @media print {
-  .site-nav, .site-footer, .skip-link, .article-end, .code-copy, .dg-controls, .dg-copy-bar { display: none; }
+  .site-nav, .site-footer, .skip-link, .article-end, .copy-btn, .copy-bar, .dg-controls { display: none; }
   .page-header, .section { background: none; color: #000; padding-block: 0; }
   .page-header * { color: #000; }
   .prose { max-width: none; font-size: 11pt; }
