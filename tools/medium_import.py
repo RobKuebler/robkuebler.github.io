@@ -218,6 +218,7 @@ def convert(src, slug_hint=None):
     meta = json.loads(META.read_text()) if META.exists() else {}
     old = meta.get(slug, {})
     rec["recommended"] = old.get("recommended", False)
+    if old.get("tags"): rec["tags"] = old["tags"]  # keep hand-curated tags
     if "views" in old: rec["views"] = old["views"]
     meta[slug] = rec
     META.write_text(json.dumps(dict(sorted(meta.items())), indent=2, ensure_ascii=False) + "\n")
@@ -313,19 +314,11 @@ def article_page(r, content):
   </article>
 """ + FOOT)
 
-TOPICS = [  # (slug, label, pattern over title + tags + description)
-    ("probability", "Probability", r"probab|inequalit|random|dice|sixes|cards|derange|balls into bins|coin|yay or nay|expectation"),
-    ("bayesian", "Bayesian methods", r"bayes|pymc"),
-    ("causal", "Causal inference", r"causal|meta-learner|tarnet|dragonnet|uplift"),
-    ("recommenders", "Recommender systems", r"recommend"),
-    ("marketing", "Marketing mix modeling", r"marketing|mamimo"),
-    ("ml", "Machine learning", r"neural|regression|autoencoder|decision tree|nearest|naive bayes|forecast|reinforcement|shapley|boosting|outlier|embedding|label propagation|bagging|learning|unit test|explainable|interpretable|symbolic"),
-    ("algorithms", "Algorithms", r"algorithm|sort|heuristic|travel|hull|subset sum|shortest|recursion|interview|swarm|evolutionary|linear programming|closest points|2sum|permutation|search problems|streaming"),
-]
-
-def topics_of(r):
-    hay = " ".join([r["title"], r.get("description", ""), " ".join(r["tags"])]).lower()
-    return [s for s, _, p in TOPICS if re.search(p, hay)]
+# Tags are curated by hand in articles.json (the Medium tags were too fine-grained and overlapping).
+# Keep to this list so the dropdown on the index stays coherent.
+TAGS = ["Probability", "Bayesian Methods", "Statistics", "Causal Inference", "Machine Learning", "Deep Learning",
+        "Explainable AI", "Reinforcement Learning", "Time Series", "Recommender Systems", "Marketing Mix Modeling",
+        "Algorithms", "Optimization", "Software Engineering"]
 
 def build_index():
     meta = sorted(json.loads(META.read_text()).values(), key=lambda r: r["date"], reverse=True)
@@ -337,7 +330,7 @@ def build_index():
     for r in meta: by_year.setdefault(r["date"][:4], []).append(r)
     rows = "".join(
         f'<h2 class="year">{y}</h2><ul class="article-list">' +
-        "".join(f'<li data-topics="{" ".join(topics_of(r))}" data-tags="|{esc("|".join(t.lower() for t in r["tags"]))}|"><a href="/writing/{r["slug"]}/"><span class="h3">{esc(r["title"])}</span><span class="small subtle row-meta">{fmt_date(r["date"])} · {r["minutes"]} min</span><span class="small muted row-dek">{esc(r["description"])}</span></a></li>' for r in rs) + "</ul>"
+        "".join(f'<li data-tags="|{esc("|".join(t.lower() for t in r["tags"]))}|"><a href="/writing/{r["slug"]}/"><span class="h3">{esc(r["title"])}</span><span class="small subtle row-meta">{fmt_date(r["date"])} · {r["minutes"]} min</span><span class="small muted row-dek">{esc(r["description"])}</span></a></li>' for r in rs) + "</ul>"
         for y, rs in by_year.items())
     return (HEAD.format(title="Writing – Robert Kübler", desc="Articles on probability, Bayesian methods, causal inference, recommender systems and algorithms.", extra='  <script src="/writing/index.js" defer></script>\n', crumb_href="/", crumb="Home")
         + f"""  <section class="page-header" data-theme="dark">
@@ -358,8 +351,8 @@ def build_index():
       <p class="eyebrow">All articles</p>
       <div class="topic-filter" role="search" hidden>
         <input type="search" class="filter-search" placeholder="Search articles" aria-label="Search articles" autocomplete="off" />
-        <select class="filter-select" aria-label="Filter by topic">
-          <option value="">All topics</option>{"".join(f'<option value="{s}">{l}</option>' for s, l, _ in TOPICS)}
+        <select class="filter-select" aria-label="Filter by tag">
+          <option value="">All tags</option>{"".join(f'<option value="{esc(t)}">{esc(t)}</option>' for t in TAGS)}
         </select>
       </div>
       <p class="small muted filter-status" role="status" aria-live="polite" hidden></p>
