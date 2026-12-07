@@ -1,24 +1,75 @@
-// Copy button for code blocks. The button is hidden by CSS until this script has set the .js class.
-document.querySelectorAll('.code').forEach((box) => {
-  const btn = box.querySelector('.code-copy');
-  const code = box.querySelector('pre');
+// Copy buttons (code, diagrams, formulas) share one look; they show on hover or focus (always on touch screens), see .copy-btn in writing.css.
+const ICON = (d) => '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const ICON_COPY = ICON('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'), ICON_OK = ICON('<path d="M5 12.5 10 17.5 19 7"/>');
+// run() does the copying and returns the confirmation text ("Copied", "Saved").
+function copyButton(label, run, btn = document.createElement('button')) {
+  btn.type = 'button';
+  btn.classList.add('copy-btn');
   btn.setAttribute('aria-live', 'polite');
+  const idle = ICON_COPY + '<span>' + label + '</span>';
+  btn.innerHTML = idle;
+  btn.title = btn.ariaLabel = label;
+  let timer;
+  const say = (text, ok) => {
+    btn.title = btn.ariaLabel = text;
+    btn.innerHTML = (ok ? ICON_OK : ICON_COPY) + '<span>' + text + '</span>';
+    btn.dataset.state = ok ? 'done' : 'error';
+    clearTimeout(timer);
+    timer = setTimeout(() => { btn.innerHTML = idle; btn.title = btn.ariaLabel = label; delete btn.dataset.state; }, 2000);
+  };
   btn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(code.innerText);
-    } catch {
-      const r = document.createRange();
-      r.selectNodeContents(code);
-      const s = getSelection();
-      s.removeAllRanges();
-      s.addRange(r);
-      document.execCommand('copy');
-      s.removeAllRanges();
-    }
-    btn.textContent = 'Copied';
-    btn.dataset.done = '';
-    setTimeout(() => { btn.textContent = 'Copy'; delete btn.dataset.done; }, 2000);
+    btn.disabled = true;
+    try { say(await run(), true); } catch { say('Failed', false); }
+    btn.disabled = false;
   });
+  return btn;
+}
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const t = document.createElement('textarea');
+    t.value = text;
+    t.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(t);
+    t.select();
+    const ok = document.execCommand('copy');
+    t.remove();
+    if (!ok) throw new Error('copy');
+  }
+  return 'Copied';
+}
+// Buttons for figures, tables and code live in a bar right after the block. CSS shows it only on wide screens with a pointer, in the margin beside the block;
+// the bar is placed here: --top is the middle of the content (not its caption), --left the block's right edge. With no room for it (wide tables on mid-size screens) it is hidden.
+const bars = [];
+const FIGURE_PARTS = (el) => el.querySelectorAll(':scope > svg, :scope > .katex-display');
+function placeBars() {
+  const room = document.documentElement.clientWidth;
+  bars.forEach(([el, bar, parts]) => {
+    const list = [...parts(el)];
+    if (!list.length) return;
+    const root = el.parentElement.getBoundingClientRect(), box = el.getBoundingClientRect();
+    const top = list[0].getBoundingClientRect().top, bottom = list[list.length - 1].getBoundingClientRect().bottom;
+    bar.style.setProperty('--top', (top + bottom) / 2 - root.top + 'px');
+    bar.style.setProperty('--left', box.right - root.left + 'px');
+    bar.hidden = box.right + 56 > room;
+  });
+}
+function copyBar(el, btn, parts = FIGURE_PARTS) {
+  const bar = document.createElement('div');
+  bar.className = 'copy-bar';
+  bar.append(btn);
+  el.after(bar);
+  if (!bars.length) new ResizeObserver(placeBars).observe(el.parentElement);
+  bars.push([el, bar, parts]);
+  placeBars();
+}
+
+document.querySelectorAll('.code').forEach((box) => {
+  const code = box.querySelector('pre');
+  const copy = () => copyText(code.innerText);
+  copyButton('Copy', copy, box.querySelector('.code-copy'));  // header button: phones and tablets
+  copyBar(box, copyButton('Copy code', copy), (el) => [el]);  // margin button: wide screens (the header one is hidden there)
 });
 
 // Wide diagrams: never scale below 60% of the drawn size; scroll sideways instead, and make that scroller reachable by keyboard.
@@ -128,6 +179,13 @@ async function dgRender(fig) {
   img.src = url;
   await img.decode();
 
+  const png = dgFrame(fig, img, w, h);
+  URL.revokeObjectURL(url);
+  return png;
+}
+
+// PNG with the page's background, a thin border and rounded corners around an image of w×h CSS px.
+function dgFrame(fig, img, w, h) {
   const css = getComputedStyle(fig), tok = (n) => css.getPropertyValue(n).trim();
   const scale = 2, pad = 32, cw = w + 2 * pad, ch = h + 2 * pad;
   const canvas = document.createElement('canvas');
@@ -143,49 +201,127 @@ async function dgRender(fig) {
   g.strokeStyle = tok('--border-strong');
   g.stroke();
   g.drawImage(img, pad, pad, w, h);
-  URL.revokeObjectURL(url);
   return new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error('toBlob'))), 'image/png'));
 }
 
+// Formulas: KaTeX is HTML, so it goes through an SVG foreignObject with the KaTeX stylesheet and fonts inlined.
+let fmCss;
+const fmStyles = () => fmCss ||= (async () => {
+  const dir = '/assets/vendor/katex-0.19.1/';
+  let css = await (await fetch(dir + 'katex.min.css')).text();
+  css = css.replace(/,url\(fonts\/[^)]+\) format\("(?:woff|truetype)"\)/g, '');
+  const files = [...new Set([...css.matchAll(/url\((fonts\/[^)]+)\)/g)].map((m) => m[1]))];
+  const data = Object.fromEntries(await Promise.all(files.map(async (f) => {
+    const buf = new Uint8Array(await (await fetch(dir + f)).arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+    return [f, 'data:font/woff2;base64,' + btoa(bin)];
+  })));
+  return css.replace(/url\((fonts\/[^)]+)\)/g, (_, f) => 'url(' + data[f] + ')');
+})();
+
+async function fmRender(fig) {
+  await document.fonts.ready;
+  const shown = [...fig.querySelectorAll('.katex-display')];
+  // Natural width: from the leftmost to the rightmost edge of any piece of the rendered math (the block itself spans the whole column).
+  const extent = (d) => { const r = [...d.querySelectorAll('.katex-html *:not(svg, svg *)')].map((e) => e.getBoundingClientRect()).filter((b) => b.width); return Math.max(...r.map((b) => b.right)) - Math.min(...r.map((b) => b.left)); };
+  const w = Math.ceil(Math.max(...shown.map(extent))) + 2;
+  const h = Math.ceil(shown.reduce((n, d) => n + d.querySelector('.katex-html').getBoundingClientRect().height, 0));
+  const css = getComputedStyle(fig);
+  const box = document.createElementNS('http://www.w3.org/1999/xhtml', 'div');
+  box.setAttribute('style', `width:${w}px;font-size:${css.fontSize};line-height:${css.lineHeight};color:${css.color}`);
+  shown.forEach((d) => { const c = d.cloneNode(true); c.style.cssText = 'margin:0;width:100%'; box.append(c); });
+  const hl = css.getPropertyValue('--accent-soft').trim();
+  const style = document.createElementNS('http://www.w3.org/1999/xhtml', 'style');
+  style.textContent = await fmStyles() + `.fm-hl{background:${hl};box-shadow:-0.5em 0 0 ${hl},0.5em 0 0 ${hl};border-radius:3px}`;
+  box.prepend(style);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(box)}</foreignObject></svg>`;
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await img.decode();
+  return dgFrame(fig, img, w, h);
+}
+
+async function copyImage(render, name) {
+  const png = render();
+  if (window.ClipboardItem && navigator.clipboard?.write) {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+    return 'Copied';
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(await png);
+  a.download = (document.title.split(' | ')[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || name) + '.png';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  return 'Saved';
+}
+
 document.querySelectorAll('figure.diagram').forEach((fig) => {
-  const svg = fig.querySelector(':scope > svg');
-  if (!svg || !window.ClipboardItem && !HTMLCanvasElement.prototype.toBlob) return;
-  const bar = document.createElement('div');
-  bar.className = 'dg-copy-bar';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'dg-copy';
-  btn.setAttribute('aria-live', 'polite');
-  const idle = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy image</span>';
-  const check = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg><span>';
-  btn.innerHTML = idle;
-  let timer;
-  const say = (text, ok) => {
-    btn.innerHTML = check + text + '</span>';
-    btn.dataset.state = ok ? 'done' : 'error';
-    clearTimeout(timer);
-    timer = setTimeout(() => { btn.innerHTML = idle; delete btn.dataset.state; }, 2000);
-  };
-  btn.addEventListener('click', async () => {
-    btn.disabled = true;
-    try {
-      const png = dgRender(fig);
-      if (window.ClipboardItem && navigator.clipboard?.write) {
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
-        say('Copied', true);
-      } else {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(await png);
-        a.download = (document.title.split(' | ')[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'diagram') + '.png';
-        a.click();
-        URL.revokeObjectURL(a.href);
-        say('Saved', true);
-      }
-    } catch {
-      say('Failed', false);
+  if (fig.querySelector(':scope > svg')) copyBar(fig, copyButton('Copy image', () => copyImage(() => dgRender(fig), 'diagram')));
+});
+document.querySelectorAll('figure.formula').forEach((fig) => {
+  if (fig.querySelector('.katex-display annotation[encoding="application/x-tex"]')) copyBar(fig, copyButton('Copy image', () => copyImage(() => fmRender(fig), 'formula')));
+});
+
+// Tables: one click puts both an HTML table (pastes as cells into Excel, Sheets, Word) and Markdown (pastes as text into editors, GitHub, chat) on the clipboard.
+const cellText = (c) => {
+  const k = c.cloneNode(true);
+  k.querySelectorAll('.katex').forEach((m) => { const t = m.querySelector('annotation[encoding="application/x-tex"]')?.textContent.trim(); m.replaceWith(t ? '$' + t + '$' : m.textContent); });
+  return k.textContent.replace(/\s+/g, ' ').trim();
+};
+const cellsOf = (tr) => [...tr.children].flatMap((c) => [c, ...Array((c.colSpan || 1) - 1).fill(null)]);
+function tableMarkdown(table) {
+  const head = [...table.querySelectorAll('thead tr')], body = [...table.querySelectorAll('tbody tr, tfoot tr')];
+  const rows = body.map((tr) => cellsOf(tr).map((c) => (c ? cellText(c) : '')));
+  const first = (head.length ? head : body.slice(0, 1)).map((tr) => cellsOf(tr));
+  const n = Math.max(...first.map((r) => r.length), ...rows.map((r) => r.length));
+  const header = Array.from({ length: n }, (_, i) => [...new Set(first.map((r) => (r[i] ? cellText(r[i]) : '')).filter(Boolean))].join(' '));
+  const align = Array.from({ length: n }, (_, i) => { const c = (body[0] ? cellsOf(body[0])[i] : null) || first[0]?.[i]; return c?.classList.contains('r') ? '---:' : c?.classList.contains('c') ? ':---:' : '---'; });
+  const line = (r) => '| ' + Array.from({ length: n }, (_, i) => (r[i] || '').replace(/\|/g, '\\|')).join(' | ') + ' |';
+  return [line(header), '| ' + align.join(' | ') + ' |', ...(head.length ? rows : rows.slice(1)).map(line)].join('\n');
+}
+function tableHtml(table) {
+  const t = table.cloneNode(true);
+  t.querySelectorAll('.katex').forEach((m) => { const x = m.querySelector('annotation[encoding="application/x-tex"]')?.textContent.trim(); m.replaceWith(x ? '$' + x + '$' : m.textContent); });
+  [t, ...t.querySelectorAll('*')].forEach((e) => [...e.attributes].forEach((a) => { if (!['colspan', 'rowspan'].includes(a.name)) e.removeAttribute(a.name); }));
+  return t.outerHTML;
+}
+document.querySelectorAll('figure.table').forEach((fig) => {
+  const tables = [...fig.querySelectorAll('table')];
+  if (!tables.length) return;
+  copyBar(fig, copyButton('Copy table', async () => {
+    const md = tables.map(tableMarkdown).join('\n\n'), html = tables.map(tableHtml).join('');
+    if (window.ClipboardItem && navigator.clipboard?.write) {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([md], { type: 'text/plain' }) })]);
+      return 'Copied';
     }
-    btn.disabled = false;
+    return copyText(md);
+  }), (el) => el.querySelectorAll('.tbl-wrap'));
+});
+
+// Normal selecting and copying: formulas in the selection come out as LaTeX ($…$ inline, $$…$$ display) instead of KaTeX's rendered text.
+document.addEventListener('copy', (e) => {
+  const sel = getSelection();
+  if (!sel.rangeCount || sel.isCollapsed || !e.clipboardData) return;
+  const r = sel.getRangeAt(0).cloneRange();
+  const wrap = (n) => { const el = n && (n.nodeType === 1 ? n : n.parentElement); return el?.closest('.katex-display') || el?.closest('.katex'); };
+  const a = wrap(r.startContainer), b = wrap(r.endContainer);
+  if (a) r.setStartBefore(a);
+  if (b) r.setEndAfter(b);
+  const frag = r.cloneContents();
+  if (!frag.querySelector('.katex')) return;
+  frag.querySelectorAll('.copy-bar').forEach((n) => n.remove());
+  frag.querySelectorAll('.katex-display, .katex').forEach((k) => {
+    if (!k.parentNode) return;
+    const tex = k.querySelector('annotation[encoding="application/x-tex"]')?.textContent.trim();
+    if (tex) k.replaceWith(k.classList.contains('katex-display') ? '$$' + tex + '$$' : '$' + tex + '$');
   });
-  bar.append(btn);
-  fig.prepend(bar);
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:-9999px;top:0;white-space:pre-wrap';
+  box.append(frag);
+  document.body.append(box);
+  e.clipboardData.setData('text/plain', box.innerText);
+  e.clipboardData.setData('text/html', box.innerHTML);
+  box.remove();
+  e.preventDefault();
 });
