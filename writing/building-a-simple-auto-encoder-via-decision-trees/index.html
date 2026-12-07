@@ -11,6 +11,8 @@
   <meta property="og:title" content="Building a simple Auto Encoder via Decision Trees" />
   <meta property="og:description" content="How to build an Auto Encoder using random Decision Trees: eForest" />
   <meta property="og:url" content="https://robert-kuebler.de/writing/building-a-simple-auto-encoder-via-decision-trees/" />
+  <meta property="og:image" content="https://robert-kuebler.de/writing/building-a-simple-auto-encoder-via-decision-trees/img/1-Zrhfl1xoWdtO6kGRLe99Gg.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="article:published_time" content="2020-01-03" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -140,7 +142,7 @@ indices <span class="hljs-operator">=</span> []
     <span class="hljs-keyword">start</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">start</span> <span class="hljs-operator">+</span> n_leaves
 <span class="hljs-keyword">return</span> np.array(indices).transpose()</code></pre></div>
 <p>The decoding took me a bit more time, and it is also inefficient the way I did it, please bear with me! :<span class="tf" data-t="D"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></span><!--/tf--> I just needed a quick proof-of-concept.</p>
-<p>You can find my code <a href="https://github.com/Garve/TreeAutoEncoder/blob/master/rted.py" rel="noopener">here</a>. Please, feel free to improve it!</p>
+<p>You can find my code <a href="https://github.com/Garve/TreeAutoEncoder/blob/master/rted.py" rel="noopener">on GitHub</a>. Please, feel free to improve it!</p>
 <p>My graphical results:</p>
 <figure><img src="img/1-zzpPr1q9EoBSgdFu97G46g.webp" alt="Heatmaps of an 8x8 digit zero: the original beside the eForest reconstruction, which is very similar apart from slight blur." width="697" height="351" loading="lazy"></figure>
 <figure><img src="img/1-wu2vRYE0sJ9aJCfdZIr_5g.webp" alt="Original 8x8 digit 1 next to its decision-tree (eForest) reconstruction; the reconstruction is a blurrier but recognisable 1." width="697" height="351" loading="lazy"></figure>

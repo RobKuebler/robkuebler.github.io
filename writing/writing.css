@@ -27,7 +27,7 @@ article.section { padding-block: var(--space-12) var(--space-24); }
 .prose figure.formula { overflow-x: auto; overflow-y: hidden; padding-block: var(--space-2); font-size: calc(1.15rem * var(--fs, 1)); }
 .prose .tf .katex { font-size: 1.05em; }
 .prose figure.formula .katex-display { margin: 0; width: max-content; min-width: 100%; }
-.prose figure.formula .fm-hl { background: var(--accent-soft); box-shadow: -0.5em 0 0 var(--accent-soft), 0.5em 0 0 var(--accent-soft); border-radius: 2px; }  /* highlighted matrix row, via \htmlClass{fm-hl}{…} */
+.prose figure.formula .fm-hl { background: var(--accent-soft); box-shadow: -0.5em 0 0 var(--accent-soft), 0.5em 0 0 var(--accent-soft); border-radius: var(--radius-xs); }  /* highlighted matrix row, via \htmlClass{fm-hl}{…} */
 /* Tables: pandas / polars dumps, paper tables and hand-made grids, rebuilt as real tables (tools/apply_tables.mjs) */
 .prose figure.table { margin-block: var(--space-8); }
 .tbl-box { width: fit-content; max-width: 100%; margin-inline: auto; }

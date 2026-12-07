@@ -284,6 +284,8 @@ def article_page(r, content):
              f'  <meta property="og:title" content="{esc(r["title"])}" />\n'
              f'  <meta property="og:description" content="{esc(r["description"])}" />\n'
              f'  <meta property="og:url" content="{url}" />\n'
+             '  <meta property="og:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />\n'
+             '  <meta name="twitter:card" content="summary" />\n'
              f'  <meta property="article:published_time" content="{r["date"]}" />\n')
     tags = "".join(f'<span class="tag tag--on-brand">{esc(t)}</span>' for t in r["tags"][:3])
     sub = f'<p class="lead">{esc(r["subtitle"])}</p>' if r["subtitle"] else ""

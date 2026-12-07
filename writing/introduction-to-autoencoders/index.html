@@ -11,6 +11,8 @@
   <meta property="og:title" content="Introduction to Autoencoders" />
   <meta property="og:description" content="How to streamline your data with Tensorflow" />
   <meta property="og:url" content="https://robert-kuebler.de/writing/introduction-to-autoencoders/" />
+  <meta property="og:image" content="https://robert-kuebler.de/writing/introduction-to-autoencoders/img/1-NrwSEeEP18rFrlH0W5-tzA.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="article:published_time" content="2022-05-16" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -175,7 +177,7 @@ X_test = X_test.reshape(-<span class="hljs-number">1</span>, <span class="hljs-n
 <p>We will now build an autoencoder for this dataset. But why should we even succeed? The answer is that handwritten digits are a tiny<strong> subset</strong> of all potential 28x28 pixel pictures. They have very special pixel patterns. As an example, the following would never be considered numbers, although they are 28x28 pixel images:</p>
 <figure><img src="img/1-9TlkrpAv4Aw6xLLXecZF4g.webp" alt="A 28x28 pixel image of random colored noise with no recognizable digit pattern." width="251" height="248" loading="lazy"></figure>
 <figure><img src="img/1-w1Sv9VU2NHIols9zdPRAcQ.webp" alt="A second 28x28 pixel image of random colored noise, again with no digit-like structure." width="251" height="248" loading="lazy"></figure>
-<figure><img src="img/1-MO7Quf0gHeLLk2G6bnKBHg.webp" alt="Not digits." width="251" height="248" loading="lazy"><figcaption>Not digits.</figcaption></figure>
+<figure><img src="img/1-MO7Quf0gHeLLk2G6bnKBHg.webp" alt="28 by 28 image of random coloured noise, not a handwritten digit" width="251" height="248" loading="lazy"><figcaption>Not digits.</figcaption></figure>
 <p>But how many dimensions do we need to express the MNIST dataset? Unfortunately, there is no general answer to this. Usually, we try to make the dimension as small as possible such that the reconstruction (decoding) is <em>good enough</em>.</p>
 <p>We could now build another simple feedforward autoencoder again, and I encourage you to do so. What we will do instead is to build an autoencoder using <strong>convolutional layers</strong> because we deal with image data here. These kinds of autoencoders are then conveniently called <strong>convolutional autoencoders</strong>. Straight to the point, right?</p>
 <p>Note that the pixel values of the images are between 0 and 1 for faster and stable training, and the shape of a single image is (<em>height</em> = 28, <em>width</em> = 28, <em>channels</em> = 1) for the convolutional layers to work.</p>

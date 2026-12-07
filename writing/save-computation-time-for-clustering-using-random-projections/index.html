@@ -11,6 +11,8 @@
   <meta property="og:title" content="Save Computation Time for Clustering using Random Projections" />
   <meta property="og:description" content="An easy way to speed up algorithms such as the k-means clustering" />
   <meta property="og:url" content="https://robert-kuebler.de/writing/save-computation-time-for-clustering-using-random-projections/" />
+  <meta property="og:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
+  <meta name="twitter:card" content="summary" />
   <meta property="article:published_time" content="2020-01-22" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -724,7 +726,7 @@ z
 <p>One of the main drawbacks of this algorithm is that you have to know the number of clusters <strong>beforehand</strong>, as it is a hyperparameter of the algorithm. Usually, you can find the best number of clusters by testing a few numbers and picking the <em>best</em> among them.</p>
 <p>But wait, how can we even say if <strong>one clustering is better than another</strong> <strong>clustering</strong>? Let me introduce to you a number quantifying this.</p>
 <h3>The Silhouette Score</h3>
-<p>The silhouette score is one way to measure how good a clustering is. You can find how to compute it <a href="https://en.wikipedia.org/wiki/Silhouette_%28clustering%29" rel="noopener">here</a>. In short:</p>
+<p>The silhouette score is one way to measure how good a clustering is. You can find how to compute it <a href="https://en.wikipedia.org/wiki/Silhouette_%28clustering%29" rel="noopener">on Wikipedia</a>. In short:</p>
 <blockquote>The silhouette score is a number between -1 and 1. A silhouette score of about 1 means that each point is much closer to the points in its cluster than to points from any other cluster. This is a sign of a good clustering.</blockquote>
 <p>The following python script ties everything together we have learned so far:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.datasets <span class="hljs-keyword">import</span> make_blobs
