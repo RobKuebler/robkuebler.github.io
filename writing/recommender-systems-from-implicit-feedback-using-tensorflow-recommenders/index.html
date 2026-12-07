@@ -80,7 +80,7 @@
 <p>Training something like this sounds way more complicated than training a binary classifier, but several libraries get us covered. I will show you how to do it with <a href="https://www.tensorflow.org/recommenders" rel="noopener"><strong>TensorFlow Recommenders</strong></a> since this is the most flexible library that I know. Another library worth mentioning that is easy to use, but inflexible is <a href="https://benfred.github.io/implicit/" rel="noopener">implicit</a>.</p>
 <h2>Training With TensorFlow Recommenders</h2>
 <p>We will now see how easy it is to put this logic described before into code. Just to play with open cards, I’m following the <a href="https://www.tensorflow.org/recommenders/examples/basic_retrieval" rel="noopener">guide from the official TFRS website</a>. I just tried to make it more concise.</p>
-<h3><em>Preparations and data generation</em></h3>
+<h3>Preparations and data generation</h3>
 <p>First, let us do a</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>pip install tensorflow tensorflow-recommenders tensorflow-datasets</code></pre></div>
 <p>and then we can load some data via</p>
@@ -145,7 +145,7 @@ unique_movies = tf.data.Dataset.from_tensor_slices(ratings_df[<span class="hljs-
 <p>Using this dataset, we can define the task that I talked about before:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>task = tfrs.tasks.Retrieval()</code></pre></div>
 <p>We can now fit the model!</p>
-<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Makefile</span><button class="code-copy" type="button">Copy</button></div><pre><code>model = MovielensModel(user_model, movie_model, task)
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>model = MovielensModel(user_model, movie_model, task)
 model.compile(optimizer=tf.keras.optimizers.Adagrad(learning_rate=0.1))
 
 model.fit(ratings.batch(10000).cache(), epochs=5)</code></pre></div>
@@ -202,7 +202,7 @@ c242.7,-294.7,395.3,-681.7,458,-1161c21.3,-164.7,33.3,-350.7,36,-558
 l0,-144c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
 -470,-1265c-4.7,-6,-9.7,-11.7,-15,-17c-0.7,-0.7,-6.7,-1,-18,-1z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span></span></span></span></span><figcaption>The optimal identity matrix.</figcaption></figure>
 <p>This is because if you take the softmax of an array if one number is way higher than the others, this number will be close to 1. So the other numbers must be close to zero. Just try it out:</p>
-<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>x = np.array([1, 2, 10])
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>x = np.array([1, 2, 10])
 np.exp(x) / np.exp(x).<span class="hljs-built_in">sum</span>() <span class="hljs-comment"># softmax</span>
 
 <span class="hljs-comment"># Output:</span>

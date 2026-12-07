@@ -548,7 +548,7 @@ model = Pipeline([
   </clipPath>
  </defs>
 </svg><!--/dg--></figure>
-<p>Even training and evaluation on the same set <strong>(never  do  that in  production)</strong> yields a pretty bad result — we are <strong>underfitting</strong>. So, let us tune some hyperparameters.</p>
+<p>Even training and evaluation on the same set <strong>(never 👏 do 👏 that 👏in 👏 production 👏)</strong> yields a pretty bad result — we are <strong>underfitting</strong>. So, let us tune some hyperparameters.</p>
 <h3>Hyperparameter Tuning</h3>
 <p>Let us use sklearn’s <code>RandomSearchCV</code> today to tune the hyperparameters. We will tune the saturation exponent and the carryover strength and length for all channels separately. You can address the <strong>radio carryover length</strong> via <code>adstock__radio_pipe__carryover__window</code>, for example.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> scipy.stats <span class="hljs-keyword">import</span> uniform, randint

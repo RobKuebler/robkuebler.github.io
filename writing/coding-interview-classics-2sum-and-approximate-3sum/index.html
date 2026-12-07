@@ -184,7 +184,7 @@ Notice that the order of the output <span class="hljs-keyword">and</span> the or
         
     <span class="hljs-keyword">return</span> result</code></pre></div>
 <p>This looks good, but it has a serious flaw: the outputs are not necessarily unique. For <code>nums = [-1, -1, -1, 2]</code> the output would be</p>
-<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>[[-1, -1, 2], [-1, -1, 2], [-1, -1, 2]]</code></pre></div>
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang"></span><button class="code-copy" type="button">Copy</button></div><pre><code>[[-1, -1, 2], [-1, -1, 2], [-1, -1, 2]]</code></pre></div>
 <p>We could remove duplicates in the end, but this is inefficient. Let’s do better! To solve the problem, let us think about why this happens: it is because sometimes when <code>outer</code> , <code>left</code> or <code>right</code> change, they still point at the same number as before. If <code>outer</code> moves from 0 to 1, it still points at -1, for example, so <code>left</code> and <code>right</code> will find the same solutions as before again.</p>
 <blockquote>The remedy is to increase the step size. Whenever a solution is found, don’t just move the pointers by 1, but until they point at a new number.</blockquote>
 <p>And here it is:</p>
