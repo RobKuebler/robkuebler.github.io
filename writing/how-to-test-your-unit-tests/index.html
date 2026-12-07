@@ -97,7 +97,7 @@
 <blockquote class="note"><strong><em>Note:</em></strong><em> Sometimes two weak single tests can make one better test suite. For example, if you add the assertion </em><code><em>assert mean(-1, 1) == 0</em></code><em> — another weak test as the mutant </em><code><em>return (x+y) * 2</em></code><em> would survive — in total no mutant would survive mutmut’s procedure, improving the test suite.</em></blockquote>
 <h2>Conclusion</h2>
 <p>In this article, we have seen that passing tests and even 100% test coverage can be deceiving. A passing test is nice, but if it still passes even after changing the function that is being tested, this is a red flag that indicates that the test might be weak.</p>
-<p>Mutation testing offers a structured way of changing (mutating) the function. The Python library mutmut even allows us to change our source code automatically (a backup is created beforehand) and check which tests still pass () and which ones fail after the mutation ().</p>
+<p>Mutation testing offers a structured way of changing (mutating) the function. The Python library mutmut even allows us to change our source code automatically (a backup is created beforehand) and check which tests still pass (🙁) and which ones fail after the mutation (🎉).</p>
 <p>This hardens your test suite, which in turn lets you produce the correct code that is necessary for faultless analyses.</p>
       </div>
       <nav class="article-end" aria-label="More writing">

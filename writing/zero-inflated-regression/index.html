@@ -2681,7 +2681,7 @@ z
  </defs>
 </svg><!--/dg--></figure>
 <p>This is precisely the behavior we want to see!</p>
-<p>The only thing is that we have to deduct some points because the SVM misses a zero output at age 70. This, in turn, creates an outlier for the linear regression, which then tilts the line down a bit too much. Luckily, we can also use the <code>ZeroInflatedReressor</code> inside some hyperparameter optimization.</p>
+<p>The only thing is that we have to deduct some points because the SVM misses a zero output at age 70. This, in turn, creates an outlier for the linear regression, which then tilts the line down a bit too much. Luckily, we can also use the <code>ZeroInflatedRegressor</code> inside some hyperparameter optimization.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> GridSearchCV
 
 grid = GridSearchCV(
@@ -3066,7 +3066,7 @@ z
    </g>
    <g>
     <text style="font-weight: 700; font-size: 14px;  fill: var(--chart-1)" transform="translate(87.80 68.40)">zero-inflated regressor</text>
-    <text style="font-weight: 700; font-size: 14px;  fill: var(--chart-1)" transform="translate(87.80 85.21)">(SVM with <span class="tf" data-t="C = 4"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">C = 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></span><!--/tf--> + linear regression)</text>
+    <text style="font-weight: 700; font-size: 14px;  fill: var(--chart-1)" transform="translate(87.80 85.21)">(SVM with C = 4 + linear regression)</text>
    </g>
   </g>
  </g>

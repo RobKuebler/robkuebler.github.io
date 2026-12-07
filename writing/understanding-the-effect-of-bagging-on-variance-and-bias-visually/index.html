@@ -50,7 +50,7 @@
     <div class="container">
       <div class="prose">
 <p><span>T</span>here exist a vast amount of great articles describing how Bagging methods like random forests work on an algorithmic level and why Bagging is a good thing to do. Usually, the essence is the following:</p>
-<blockquote>“You train a lot of decision trees on different parts of the training set and average their predictions into a final prediction. The prediction gets better, because the variance of the random forest is smaller compared to the variance of a single decision tree. (dartboard.png)”</blockquote>
+<blockquote>“You train a lot of decision trees on different parts of the training set and average their predictions into a final prediction. The prediction gets better, because the variance of the random forest is smaller compared to the variance of a single decision tree.”</blockquote>
 <blockquote>— some article</blockquote>
 <p>Of course, I am paraphrasing here. The articles include great pictures, code, and many more thoughts. But what I often miss is a good intuition on <em>why</em> Bagging is a good idea and <em>how to see</em> the variance reduction in action, using a real dataset.</p>
 <p>Thus, in this article, I want to address both of these shortcomings and give intuitive reasoning why the random forest algorithm works and how you can see the improvement in the variance graphically. You can consider this article an exploration of these two topics that goes deeper than the average article about the Bias-Variance Dilemma while being not as deep as a fully-fledged research paper. Still, I will provide links to resources that I find helpful, so you can go into greater depth whenever desired.</p>

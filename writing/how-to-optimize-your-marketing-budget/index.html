@@ -249,7 +249,7 @@ problem = cp.Problem(
     cp.<span class="hljs-built_in">sum</span>(radio) &lt;= <span class="hljs-number">300000</span> <span class="hljs-comment"># new constraint</span>
 ]</code></pre></div>
 <p>Easy as that. We can let the optimization run again and we end up with slightly reduced optimized sales of 4,990,178.80 €. But if we check the sum of the radio spends now</p>
-<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">sum</span>(radio.value)
+<div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-built_in">sum</span>(radio.value)
 
 <span class="hljs-comment"># Output: </span>
 <span class="hljs-comment"># 299999.9992275703</span></code></pre></div>
