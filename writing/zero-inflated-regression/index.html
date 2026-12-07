@@ -6,13 +6,14 @@
   <title>Zero-Inflated Regression – Robert Kübler</title>
   <meta name="description" content="Teach your regressor how to output zero" />
   <script src="/writing/copy.js" defer></script>
-  <link rel="canonical" href="https://towardsdatascience.com/zero-inflated-regression-c7dfc656d8af" />
+  <link rel="canonical" href="https://medium.com/data-science/zero-inflated-regression-c7dfc656d8af" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Zero-Inflated Regression" />
   <meta property="og:description" content="Teach your regressor how to output zero" />
-  <meta property="og:url" content="https://robert-kuebler.de/writing/zero-inflated-regression/" />
+  <meta property="og:url" content="https://medium.com/data-science/zero-inflated-regression-c7dfc656d8af" />
   <meta property="og:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta property="article:published_time" content="2021-04-14" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -42,7 +43,7 @@
       <h1 class="h1">Zero-Inflated Regression</h1>
       <p class="lead">Teach your regressor how to output zero</p>
       <p class="meta"><time datetime="2021-04-14">April 14, 2021</time> · 5 min read</p>
-      <div class="tags"><span class="tag tag--on-brand">Regression</span><span class="tag tag--on-brand">Artificial Intelligence</span><span class="tag tag--on-brand">Machine Learning</span></div>
+      <div class="tags"><a class="tag tag--on-brand" href="/writing/?tag=Regression">Regression</a><a class="tag tag--on-brand" href="/writing/?tag=Artificial%20Intelligence">Artificial Intelligence</a><a class="tag tag--on-brand" href="/writing/?tag=Machine%20Learning">Machine Learning</a></div>
     </div>
   </section>
   <article class="section">
@@ -53,31 +54,17 @@
 <figure class="diagram" data-src="img/1-WUKaMzQXAiuzGa_a6cXV8Q.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 565.418672 348.88" width="565" role="img" aria-label="Scatter of about 100 points between input -100 and 100 with output rising roughly linearly from about -300 to 350, with noise.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 565.41 348.88 
-L 565.41 0 
-L 0 0 
-L 0 348.88 
-z
-" style="fill: none"/>
+   <path d="M 0 348.88 565.41 348.88 565.41 0 0 0 0 348.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 60.77 301.24 
-L 556.77 301.24 
-L 556.77 8.64 
-L 60.77 8.64 
-L 60.77 301.24 
-z
-" style="fill: none"/>
+    <path d="M 60.77 301.24 556.77 301.24 556.77 8.64 60.77 8.64 60.77 301.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="m1c174f-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="m1c174f-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#m1c174f-m6a9aebe293" x="81.04" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -174,9 +161,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 60.77 264.69 
-L 556.77 264.69 
-" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 264.69 556.77 264.69" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -185,9 +170,7 @@ L 556.77 264.69
     </g>
     <g>
      <g>
-      <path d="M 60.77 227.41 
-L 556.77 227.41 
-" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 227.41 556.77 227.41" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -196,9 +179,7 @@ L 556.77 227.41
     </g>
     <g>
      <g>
-      <path d="M 60.77 190.13 
-L 556.77 190.13 
-" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 190.13 556.77 190.13" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -207,9 +188,7 @@ L 556.77 190.13
     </g>
     <g>
      <g>
-      <path d="M 60.77 152.85 
-L 556.77 152.85 
-" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 152.85 556.77 152.85" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -218,9 +197,7 @@ L 556.77 152.85
     </g>
     <g>
      <g>
-      <path d="M 60.77 115.58 
-L 556.77 115.58 
-" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 115.58 556.77 115.58" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -229,9 +206,7 @@ L 556.77 115.58
     </g>
     <g>
      <g>
-      <path d="M 60.77 78.30 
-L 556.77 78.30 
-" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 78.30 556.77 78.30" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -240,9 +215,7 @@ L 556.77 78.30
     </g>
     <g>
      <g>
-      <path d="M 60.77 41.02 
-L 556.77 41.02 
-" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 41.02 556.77 41.02" clip-path="url(#m1c174f-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -254,14 +227,10 @@ L 556.77 41.02
     </g>
    </g>
    <g>
-    <path d="M 60.77 301.24 
-L 60.77 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 60.77 301.24 60.77 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 60.77 301.24 
-L 556.77 301.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 60.77 301.24 556.77 301.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <defs>
@@ -402,31 +371,17 @@ z
 <figure class="diagram" data-src="img/1-hvoIWdseDknrJaDp625XLg.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 565.418672 348.88" width="565" role="img" aria-label="The same scatter with a straight linear regression line that follows the upward trend well.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 565.41 348.88 
-L 565.41 0 
-L 0 0 
-L 0 348.88 
-z
-" style="fill: none"/>
+   <path d="M 0 348.88 565.41 348.88 565.41 0 0 0 0 348.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 60.77 301.24 
-L 556.77 301.24 
-L 556.77 8.64 
-L 60.77 8.64 
-L 60.77 301.24 
-z
-" style="fill: none"/>
+    <path d="M 60.77 301.24 556.77 301.24 556.77 8.64 60.77 8.64 60.77 301.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="m32b84b-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="m32b84b-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#m32b84b-m6a9aebe293" x="83.32" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -523,9 +478,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 60.77 264.69 
-L 556.77 264.69 
-" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 264.69 556.77 264.69" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -534,9 +487,7 @@ L 556.77 264.69
     </g>
     <g>
      <g>
-      <path d="M 60.77 227.41 
-L 556.77 227.41 
-" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 227.41 556.77 227.41" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -545,9 +496,7 @@ L 556.77 227.41
     </g>
     <g>
      <g>
-      <path d="M 60.77 190.13 
-L 556.77 190.13 
-" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 190.13 556.77 190.13" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -556,9 +505,7 @@ L 556.77 190.13
     </g>
     <g>
      <g>
-      <path d="M 60.77 152.85 
-L 556.77 152.85 
-" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 152.85 556.77 152.85" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -567,9 +514,7 @@ L 556.77 152.85
     </g>
     <g>
      <g>
-      <path d="M 60.77 115.58 
-L 556.77 115.58 
-" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 115.58 556.77 115.58" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -578,9 +523,7 @@ L 556.77 115.58
     </g>
     <g>
      <g>
-      <path d="M 60.77 78.30 
-L 556.77 78.30 
-" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 78.30 556.77 78.30" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -589,9 +532,7 @@ L 556.77 78.30
     </g>
     <g>
      <g>
-      <path d="M 60.77 41.02 
-L 556.77 41.02 
-" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 60.77 41.02 556.77 41.02" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -603,19 +544,13 @@ L 556.77 41.02
     </g>
    </g>
    <g>
-    <path d="M 83.32 257.87 
-L 534.23 38.78 
-" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
+    <path d="M 83.32 257.87 534.23 38.78" clip-path="url(#m32b84b-p3be84e35ee)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 60.77 301.24 
-L 60.77 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 60.77 301.24 60.77 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 60.77 301.24 
-L 556.77 301.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 60.77 301.24 556.77 301.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <defs>
@@ -757,22 +692,11 @@ z
 <figure class="diagram" data-src="img/1-9x_NIh92rLzR7tb5M-33HA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 78.88" width="513" role="img" aria-label="A short sample of a zero-inflated count series: data = [0, 0, 0, 2, 0, 0, 1, 0, 6, 6, 0, 0, 0, 0, 1, 2, 3, 4, 0, 0, 0, 11, 0, 0, ...], mostly zeros with a few positive counts.">
  <g>
   <g>
-   <path d="M 0 78.88 
-L 513.28 78.88 
-L 513.28 0 
-L 0 0 
-L 0 78.88 
-z
-" style="fill: none"/>
+   <path d="M 0 78.88 513.28 78.88 513.28 0 0 0 0 78.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 8.64 70.24 
-L 504.64 70.24 
-L 504.64 8.64 
-L 8.64 8.64 
-z
-" clip-path="url(#m6dc416-p8ddd1cb508)" style="fill: var(--primary-soft); stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter"/>
+    <path d="M 8.64 70.24 504.64 70.24 504.64 8.64 8.64 8.64 z" clip-path="url(#m6dc416-p8ddd1cb508)" style="fill: var(--primary-soft); stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g>
     <text style="font-size: 13px;  text-anchor: middle; fill: var(--text)" x="256.64" y="42.81" transform="rotate(-0 256.64 42.81)">data = [0, 0, 0, 2, 0, 0, 1, 0, 6, 6, 0, 0, 0, 0, 1, 2, 3, 4, 0, 0, 0, 11, 0, 0, ...]</text>
@@ -795,31 +719,17 @@ z
 <figure class="diagram" data-src="img/1-bP1vKWv4agd_tFojsGSZcA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 576.435091 348.88" width="576" role="img" aria-label="Salary against age for 200 people: zero for children and teens under 18 and for everyone over 70, between 20 000 and 128 000 in between, rising with age.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 576.43 348.88 
-L 576.43 0 
-L 0 0 
-L 0 348.88 
-z
-" style="fill: none"/>
+   <path d="M 0 348.88 576.43 348.88 576.43 0 0 0 0 348.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-L 559.72 8.64 
-L 63.72 8.64 
-L 63.72 301.24 
-z
-" style="fill: none"/>
+    <path d="M 63.72 301.24 559.72 301.24 559.72 8.64 63.72 8.64 63.72 301.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="mfead70-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="mfead70-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#mfead70-m6a9aebe293" x="73.35" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -886,9 +796,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 63.72 288.78 
-L 559.72 288.78 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 288.78 559.72 288.78" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -897,9 +805,7 @@ L 559.72 288.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 247.28 
-L 559.72 247.28 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 247.28 559.72 247.28" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -908,9 +814,7 @@ L 559.72 247.28
     </g>
     <g>
      <g>
-      <path d="M 63.72 205.78 
-L 559.72 205.78 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 205.78 559.72 205.78" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -919,9 +823,7 @@ L 559.72 205.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 164.27 
-L 559.72 164.27 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 164.27 559.72 164.27" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -930,9 +832,7 @@ L 559.72 164.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 122.77 
-L 559.72 122.77 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 122.77 559.72 122.77" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -941,9 +841,7 @@ L 559.72 122.77
     </g>
     <g>
      <g>
-      <path d="M 63.72 81.27 
-L 559.72 81.27 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 81.27 559.72 81.27" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -952,9 +850,7 @@ L 559.72 81.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 39.76 
-L 559.72 39.76 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 39.76 559.72 39.76" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -966,14 +862,10 @@ L 559.72 39.76
     </g>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 63.72 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 63.72 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 559.72 301.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <defs>
@@ -1207,31 +1099,17 @@ z
 <figure class="diagram" data-src="img/1-y6HH1rrIs-MnfyluaeEQkw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 576.435091 348.88" width="576" role="img" aria-label="The salary scatter with a nearly flat linear regression line at about 38 000, which fits neither the zeros nor the rising salaries.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 576.43 348.88 
-L 576.43 0 
-L 0 0 
-L 0 348.88 
-z
-" style="fill: none"/>
+   <path d="M 0 348.88 576.43 348.88 576.43 0 0 0 0 348.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-L 559.72 8.64 
-L 63.72 8.64 
-L 63.72 301.24 
-z
-" style="fill: none"/>
+    <path d="M 63.72 301.24 559.72 301.24 559.72 8.64 63.72 8.64 63.72 301.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="mf56249-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="mf56249-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#mf56249-m6a9aebe293" x="73.35" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -1298,9 +1176,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 63.72 288.78 
-L 559.72 288.78 
-" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 288.78 559.72 288.78" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1309,9 +1185,7 @@ L 559.72 288.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 247.28 
-L 559.72 247.28 
-" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 247.28 559.72 247.28" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1320,9 +1194,7 @@ L 559.72 247.28
     </g>
     <g>
      <g>
-      <path d="M 63.72 205.78 
-L 559.72 205.78 
-" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 205.78 559.72 205.78" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1331,9 +1203,7 @@ L 559.72 205.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 164.27 
-L 559.72 164.27 
-" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 164.27 559.72 164.27" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1342,9 +1212,7 @@ L 559.72 164.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 122.77 
-L 559.72 122.77 
-" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 122.77 559.72 122.77" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1353,9 +1221,7 @@ L 559.72 122.77
     </g>
     <g>
      <g>
-      <path d="M 63.72 81.27 
-L 559.72 81.27 
-" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 81.27 559.72 81.27" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1364,9 +1230,7 @@ L 559.72 81.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 39.76 
-L 559.72 39.76 
-" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 39.76 559.72 39.76" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1378,117 +1242,13 @@ L 559.72 39.76
     </g>
    </g>
    <g>
-    <path d="M 73.35 212.26 
-L 78.17 212.20 
-L 82.98 212.14 
-L 87.80 212.08 
-L 92.61 212.02 
-L 97.43 211.96 
-L 102.25 211.90 
-L 107.06 211.84 
-L 111.88 211.78 
-L 116.69 211.72 
-L 121.51 211.66 
-L 126.32 211.60 
-L 131.14 211.54 
-L 135.95 211.48 
-L 140.77 211.42 
-L 145.59 211.36 
-L 150.40 211.30 
-L 155.22 211.24 
-L 160.03 211.18 
-L 164.85 211.12 
-L 169.66 211.06 
-L 174.48 211.00 
-L 179.29 210.94 
-L 184.11 210.88 
-L 188.93 210.82 
-L 193.74 210.76 
-L 198.56 210.70 
-L 203.37 210.64 
-L 208.19 210.58 
-L 213.00 210.52 
-L 217.82 210.46 
-L 222.63 210.40 
-L 227.45 210.34 
-L 232.27 210.28 
-L 237.08 210.22 
-L 241.90 210.16 
-L 246.71 210.10 
-L 251.53 210.04 
-L 256.34 209.98 
-L 261.16 209.92 
-L 265.97 209.86 
-L 270.79 209.79 
-L 275.61 209.73 
-L 280.42 209.67 
-L 285.24 209.61 
-L 290.05 209.55 
-L 294.87 209.49 
-L 299.68 209.43 
-L 304.50 209.37 
-L 309.31 209.31 
-L 314.13 209.25 
-L 318.94 209.19 
-L 323.76 209.13 
-L 328.58 209.07 
-L 333.39 209.01 
-L 338.21 208.95 
-L 343.02 208.89 
-L 347.84 208.83 
-L 352.65 208.77 
-L 357.47 208.71 
-L 362.28 208.65 
-L 367.10 208.59 
-L 371.92 208.53 
-L 376.73 208.47 
-L 381.55 208.41 
-L 386.36 208.35 
-L 391.18 208.29 
-L 395.99 208.23 
-L 400.81 208.17 
-L 405.62 208.11 
-L 410.44 208.05 
-L 415.26 207.99 
-L 420.07 207.93 
-L 424.89 207.87 
-L 429.70 207.81 
-L 434.52 207.75 
-L 439.33 207.69 
-L 444.15 207.63 
-L 448.96 207.57 
-L 453.78 207.51 
-L 458.60 207.45 
-L 463.41 207.39 
-L 468.23 207.33 
-L 473.04 207.27 
-L 477.86 207.21 
-L 482.67 207.15 
-L 487.49 207.09 
-L 492.30 207.03 
-L 497.12 206.96 
-L 501.94 206.90 
-L 506.75 206.84 
-L 511.57 206.78 
-L 516.38 206.72 
-L 521.20 206.66 
-L 526.01 206.60 
-L 530.83 206.54 
-L 535.64 206.48 
-L 540.46 206.42 
-L 545.27 206.36 
-L 550.09 206.30 
-" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
+    <path d="M 73.35 212.26 78.17 212.20 82.98 212.14 87.80 212.08 92.61 212.02 97.43 211.96 102.25 211.90 107.06 211.84 111.88 211.78 116.69 211.72 121.51 211.66 126.32 211.60 131.14 211.54 135.95 211.48 140.77 211.42 145.59 211.36 150.40 211.30 155.22 211.24 160.03 211.18 164.85 211.12 169.66 211.06 174.48 211.00 179.29 210.94 184.11 210.88 188.93 210.82 193.74 210.76 198.56 210.70 203.37 210.64 208.19 210.58 213.00 210.52 217.82 210.46 222.63 210.40 227.45 210.34 232.27 210.28 237.08 210.22 241.90 210.16 246.71 210.10 251.53 210.04 256.34 209.98 261.16 209.92 265.97 209.86 270.79 209.79 275.61 209.73 280.42 209.67 285.24 209.61 290.05 209.55 294.87 209.49 299.68 209.43 304.50 209.37 309.31 209.31 314.13 209.25 318.94 209.19 323.76 209.13 328.58 209.07 333.39 209.01 338.21 208.95 343.02 208.89 347.84 208.83 352.65 208.77 357.47 208.71 362.28 208.65 367.10 208.59 371.92 208.53 376.73 208.47 381.55 208.41 386.36 208.35 391.18 208.29 395.99 208.23 400.81 208.17 405.62 208.11 410.44 208.05 415.26 207.99 420.07 207.93 424.89 207.87 429.70 207.81 434.52 207.75 439.33 207.69 444.15 207.63 448.96 207.57 453.78 207.51 458.60 207.45 463.41 207.39 468.23 207.33 473.04 207.27 477.86 207.21 482.67 207.15 487.49 207.09 492.30 207.03 497.12 206.96 501.94 206.90 506.75 206.84 511.57 206.78 516.38 206.72 521.20 206.66 526.01 206.60 530.83 206.54 535.64 206.48 540.46 206.42 545.27 206.36 550.09 206.30" clip-path="url(#mf56249-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 63.72 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 63.72 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 559.72 301.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <defs>
@@ -1722,31 +1482,17 @@ z
 <figure class="diagram" data-src="img/1-TDGLsDIEQQKIpwXhlvdMvw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 576.435091 348.88" width="576" role="img" aria-label="The salary scatter with a linear regression line fitted only to ages 18 to 69: it follows the rising salaries well, but cannot represent the zeros.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 576.43 348.88 
-L 576.43 0 
-L 0 0 
-L 0 348.88 
-z
-" style="fill: none"/>
+   <path d="M 0 348.88 576.43 348.88 576.43 0 0 0 0 348.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-L 559.72 8.64 
-L 63.72 8.64 
-L 63.72 301.24 
-z
-" style="fill: none"/>
+    <path d="M 63.72 301.24 559.72 301.24 559.72 8.64 63.72 8.64 63.72 301.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="m201c12-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="m201c12-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#m201c12-m6a9aebe293" x="73.35" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -1813,9 +1559,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 63.72 288.78 
-L 559.72 288.78 
-" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 288.78 559.72 288.78" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1824,9 +1568,7 @@ L 559.72 288.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 247.28 
-L 559.72 247.28 
-" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 247.28 559.72 247.28" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1835,9 +1577,7 @@ L 559.72 247.28
     </g>
     <g>
      <g>
-      <path d="M 63.72 205.78 
-L 559.72 205.78 
-" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 205.78 559.72 205.78" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1846,9 +1586,7 @@ L 559.72 205.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 164.27 
-L 559.72 164.27 
-" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 164.27 559.72 164.27" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1857,9 +1595,7 @@ L 559.72 164.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 122.77 
-L 559.72 122.77 
-" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 122.77 559.72 122.77" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1868,9 +1604,7 @@ L 559.72 122.77
     </g>
     <g>
      <g>
-      <path d="M 63.72 81.27 
-L 559.72 81.27 
-" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 81.27 559.72 81.27" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1879,9 +1613,7 @@ L 559.72 81.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 39.76 
-L 559.72 39.76 
-" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 39.76 559.72 39.76" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -1893,69 +1625,13 @@ L 559.72 39.76
     </g>
    </g>
    <g>
-    <path d="M 160.03 224.82 
-L 164.85 221.71 
-L 169.66 218.60 
-L 174.48 215.50 
-L 179.29 212.39 
-L 184.11 209.28 
-L 188.93 206.18 
-L 193.74 203.07 
-L 198.56 199.96 
-L 203.37 196.86 
-L 208.19 193.75 
-L 213.00 190.64 
-L 217.82 187.54 
-L 222.63 184.43 
-L 227.45 181.32 
-L 232.27 178.22 
-L 237.08 175.11 
-L 241.90 172.00 
-L 246.71 168.90 
-L 251.53 165.79 
-L 256.34 162.68 
-L 261.16 159.58 
-L 265.97 156.47 
-L 270.79 153.36 
-L 275.61 150.26 
-L 280.42 147.15 
-L 285.24 144.04 
-L 290.05 140.94 
-L 294.87 137.83 
-L 299.68 134.72 
-L 304.50 131.62 
-L 309.31 128.51 
-L 314.13 125.40 
-L 318.94 122.30 
-L 323.76 119.19 
-L 328.58 116.08 
-L 333.39 112.98 
-L 338.21 109.87 
-L 343.02 106.77 
-L 347.84 103.66 
-L 352.65 100.55 
-L 357.47 97.45 
-L 362.28 94.34 
-L 367.10 91.23 
-L 371.92 88.13 
-L 376.73 85.02 
-L 381.55 81.91 
-L 386.36 78.81 
-L 391.18 75.70 
-L 395.99 72.59 
-L 400.81 69.49 
-L 405.62 66.38 
-" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
+    <path d="M 160.03 224.82 164.85 221.71 169.66 218.60 174.48 215.50 179.29 212.39 184.11 209.28 188.93 206.18 193.74 203.07 198.56 199.96 203.37 196.86 208.19 193.75 213.00 190.64 217.82 187.54 222.63 184.43 227.45 181.32 232.27 178.22 237.08 175.11 241.90 172.00 246.71 168.90 251.53 165.79 256.34 162.68 261.16 159.58 265.97 156.47 270.79 153.36 275.61 150.26 280.42 147.15 285.24 144.04 290.05 140.94 294.87 137.83 299.68 134.72 304.50 131.62 309.31 128.51 314.13 125.40 318.94 122.30 323.76 119.19 328.58 116.08 333.39 112.98 338.21 109.87 343.02 106.77 347.84 103.66 352.65 100.55 357.47 97.45 362.28 94.34 367.10 91.23 371.92 88.13 376.73 85.02 381.55 81.91 386.36 78.81 391.18 75.70 395.99 72.59 400.81 69.49 405.62 66.38" clip-path="url(#m201c12-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 63.72 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 63.72 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 559.72 301.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <defs>
@@ -2192,38 +1868,24 @@ z
 <p>The idea is quite simple. Consider the following two-step approach:</p>
 <ol><li>Train a <strong>classifier</strong> <strong><span class="tf" data-t="C"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span><!--/tf--></strong> that tells us whether the regression output is zero.</li><li>Train a <strong>regressor</strong> <strong><span class="tf" data-t="R"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span><!--/tf--></strong> on the part of the data with a non-zero target.</li></ol>
 <p>If a data point goes into the model, the classifier first checks if the output should be zero. If yes, output zero. Otherwise, output the result of the regressor for this data point.</p>
-<figure class="diagram" data-src="img/1-yOB-iIj9INHDoNIIBFpYVA.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 320" width="640" role="img" aria-label="Prediction time. The input x goes into a classifier C that asks whether the output should be zero. If C(x) = 1 (yes), the output is 0. If C(x) = 0 (no), x goes on to a regressor R, and the output is R(x)."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><path class="dg-e" d="M69 110 L121 110" marker-end="url(#dg1a)"/><path class="dg-e" d="M358 110 L491 110" marker-end="url(#dg1a)"/><foreignObject class="dg-fo-box" x="275" y="66" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-el dg-halo" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> (no)</span></div></foreignObject><path class="dg-e" d="M240 148 L240 232" marker-end="url(#dg1a)"/><foreignObject class="dg-fo-box" x="180" y="172" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-el dg-halo" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> (yes)</span></div></foreignObject><path class="dg-e" d="M565 148 L565 228" marker-end="url(#dg1a)"/><g class="dg-n k-soft"><circle cx="42" cy="110" r="24"/><text class="dg-t dg-nl" x="42" y="110" text-anchor="middle" dominant-baseline="central"><tspan class="dg-v">x</tspan></text></g><g class="dg-n k-soft"><rect x="125" y="75" width="230" height="70"/><foreignObject class="dg-fo-box" x="90" y="74" width="300" height="72"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center">Classifier <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span><br>Should the output be zero?</span></div></foreignObject></g><g class="dg-n k-soft"><rect x="495" y="75" width="140" height="70"/><foreignObject class="dg-fo-box" x="415" y="92" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center">Regressor <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span></div></foreignObject></g><g class="dg-n k-soft"><circle cx="240" cy="262" r="26"/><text class="dg-t dg-nl" x="240" y="262" text-anchor="middle" dominant-baseline="central">0</text></g><g class="dg-n k-soft"><circle cx="565" cy="262" r="30"/><foreignObject class="dg-fo-box" x="415" y="244" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></span></div></foreignObject></g><text class="dg-t dg-cap" x="320" y="26" text-anchor="middle" dominant-baseline="central">Prediction time</text></svg><!--/dg--></figure>
+<figure class="diagram" data-src="img/1-yOB-iIj9INHDoNIIBFpYVA.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 320" width="640" role="img" aria-label="Prediction time. The input x goes into a classifier C that asks whether the output should be zero. If C(x) = 1 (yes), the output is 0. If C(x) = 0 (no), x goes on to a regressor R, and the output is R(x)."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker></defs><path class="dg-e" d="M69 110 121 110" marker-end="url(#dg1a)"/><path class="dg-e" d="M358 110 491 110" marker-end="url(#dg1a)"/><foreignObject class="dg-fo-box" x="275" y="66" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-el dg-halo" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> (no)</span></div></foreignObject><path class="dg-e" d="M240 148 240 232" marker-end="url(#dg1a)"/><foreignObject class="dg-fo-box" x="180" y="172" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-el dg-halo" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> (yes)</span></div></foreignObject><path class="dg-e" d="M565 148 565 228" marker-end="url(#dg1a)"/><g class="dg-n k-soft"><circle cx="42" cy="110" r="24"/><text class="dg-t dg-nl" x="42" y="110" text-anchor="middle" dominant-baseline="central"><tspan class="dg-v">x</tspan></text></g><g class="dg-n k-soft"><rect x="125" y="75" width="230" height="70"/><foreignObject class="dg-fo-box" x="90" y="74" width="300" height="72"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center">Classifier <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span><br>Should the output be zero?</span></div></foreignObject></g><g class="dg-n k-soft"><rect x="495" y="75" width="140" height="70"/><foreignObject class="dg-fo-box" x="415" y="92" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center">Regressor <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span></div></foreignObject></g><g class="dg-n k-soft"><circle cx="240" cy="262" r="26"/><text class="dg-t dg-nl" x="240" y="262" text-anchor="middle" dominant-baseline="central">0</text></g><g class="dg-n k-soft"><circle cx="565" cy="262" r="30"/><foreignObject class="dg-fo-box" x="415" y="244" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></span></div></foreignObject></g><text class="dg-t dg-cap" x="320" y="26" text-anchor="middle" dominant-baseline="central">Prediction time</text></svg><!--/dg--></figure>
 <p>This is what we call a <strong>meta-model</strong>, i.e., a model that consists of other models. The great thing is that you can plug in <em>any</em> classifier and regressor you like.</p>
 <h3>Using the Model</h3>
 <p>Let’s get back to our salary dataset.</p>
 <figure class="diagram" data-src="img/1-bP1vKWv4agd_tFojsGSZcA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 576.435091 348.88" width="576" role="img" aria-label="Salary against age for 200 people: zero for children and teens under 18 and for everyone over 70, between 20 000 and 128 000 in between, rising with age.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 576.43 348.88 
-L 576.43 0 
-L 0 0 
-L 0 348.88 
-z
-" style="fill: none"/>
+   <path d="M 0 348.88 576.43 348.88 576.43 0 0 0 0 348.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-L 559.72 8.64 
-L 63.72 8.64 
-L 63.72 301.24 
-z
-" style="fill: none"/>
+    <path d="M 63.72 301.24 559.72 301.24 559.72 8.64 63.72 8.64 63.72 301.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="mfead70-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="mfead70-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#mfead70-m6a9aebe293" x="73.35" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -2290,9 +1952,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 63.72 288.78 
-L 559.72 288.78 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 288.78 559.72 288.78" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2301,9 +1961,7 @@ L 559.72 288.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 247.28 
-L 559.72 247.28 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 247.28 559.72 247.28" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2312,9 +1970,7 @@ L 559.72 247.28
     </g>
     <g>
      <g>
-      <path d="M 63.72 205.78 
-L 559.72 205.78 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 205.78 559.72 205.78" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2323,9 +1979,7 @@ L 559.72 205.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 164.27 
-L 559.72 164.27 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 164.27 559.72 164.27" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2334,9 +1988,7 @@ L 559.72 164.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 122.77 
-L 559.72 122.77 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 122.77 559.72 122.77" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2345,9 +1997,7 @@ L 559.72 122.77
     </g>
     <g>
      <g>
-      <path d="M 63.72 81.27 
-L 559.72 81.27 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 81.27 559.72 81.27" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2356,9 +2006,7 @@ L 559.72 81.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 39.76 
-L 559.72 39.76 
-" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 39.76 559.72 39.76" clip-path="url(#mfead70-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2370,14 +2018,10 @@ L 559.72 39.76
     </g>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 63.72 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 63.72 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 559.72 301.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <defs>
@@ -2606,9 +2250,9 @@ z
 </svg><!--/dg--></figure>
 <p>We see that the classifier has to capture the zero targets on both ends of the age axis. A simple logistic regression cannot do this (<em>think about why!</em>), but an SVM classifier with an RBF kernel might be sufficient.</p>
 <p>The problem is that we have to implement this meta-regressor now. While I believe you could do this on your own, I want to point you to an <a href="https://github.com/koaning/scikit-lego/blob/main/sklego/meta/zero_inflated_regressor.py" rel="noopener"><strong><em>awesome</em></strong>, already available implementation</a> of this approach.</p>
-<blockquote>Note: I am the creator of this implementation and hence biased towards it.</blockquote>
+<blockquote class="note">Note: I am the creator of this implementation and hence biased towards it.</blockquote>
 <p>It is part of the fabulous <a href="https://github.com/koaning/scikit-lego" rel="noopener">scikit-lego</a> project that you should be aware of. This library contains a lot of helpful scikit-learn compatible extensions, such as estimators, transformers, and more building blocks (hence the name). Let me quote from the project’s <a href="https://github.com/koaning/scikit-lego" rel="noopener">Github page</a>:</p>
-<blockquote>“It was initiated by <a href="https://www.mbrouns.com/" rel="noopener">Matthijs Brouns</a> and <a href="https://koaning.io" rel="noopener">Vincent D. Warmerdam</a> as a tool to teach people how to contribute to open source.”</blockquote>
+<blockquote class="related">“It was initiated by <a href="https://www.mbrouns.com/" rel="noopener">Matthijs Brouns</a> and <a href="https://koaning.io" rel="noopener">Vincent D. Warmerdam</a> as a tool to teach people how to contribute to open source.”</blockquote>
 <p>Shout out to Vincent and Matthijs! So, take it to heart, check out this project, and consider if you can contribute something. I already did.</p>
 <p>Let’s finally code now.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
@@ -2634,31 +2278,17 @@ zir.fit(dataset[[<span class="hljs-string">&#x27;Age&#x27;</span>]], dataset.Sal
 <figure class="diagram" data-src="img/1-LBNtJonkbpVTFTR_ms_pDQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 585.594873 348.88" width="586" role="img" aria-label="Zero-inflated regressor with an SVM classifier and linear regression: the fit is zero below 18 and above 70, and rises linearly in between. The SVM misses the zero at age 70 (highlighted), which tilts the line slightly down.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 585.59 348.88 
-L 585.59 0 
-L 0 0 
-L 0 348.88 
-z
-" style="fill: none"/>
+   <path d="M 0 348.88 585.59 348.88 585.59 0 0 0 0 348.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-L 559.72 8.64 
-L 63.72 8.64 
-L 63.72 301.24 
-z
-" style="fill: none"/>
+    <path d="M 63.72 301.24 559.72 301.24 559.72 8.64 63.72 8.64 63.72 301.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="mbdd80f-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="mbdd80f-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#mbdd80f-m6a9aebe293" x="73.35" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -2725,9 +2355,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 63.72 288.78 
-L 559.72 288.78 
-" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 288.78 559.72 288.78" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2736,9 +2364,7 @@ L 559.72 288.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 247.28 
-L 559.72 247.28 
-" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 247.28 559.72 247.28" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2747,9 +2373,7 @@ L 559.72 247.28
     </g>
     <g>
      <g>
-      <path d="M 63.72 205.78 
-L 559.72 205.78 
-" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 205.78 559.72 205.78" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2758,9 +2382,7 @@ L 559.72 205.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 164.27 
-L 559.72 164.27 
-" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 164.27 559.72 164.27" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2769,9 +2391,7 @@ L 559.72 164.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 122.77 
-L 559.72 122.77 
-" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 122.77 559.72 122.77" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2780,9 +2400,7 @@ L 559.72 122.77
     </g>
     <g>
      <g>
-      <path d="M 63.72 81.27 
-L 559.72 81.27 
-" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 81.27 559.72 81.27" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2791,9 +2409,7 @@ L 559.72 81.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 39.76 
-L 559.72 39.76 
-" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 39.76 559.72 39.76" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -2805,117 +2421,13 @@ L 559.72 39.76
     </g>
    </g>
    <g>
-    <path d="M 73.35 288.78 
-L 78.17 288.78 
-L 82.98 288.78 
-L 87.80 288.78 
-L 92.61 288.78 
-L 97.43 288.78 
-L 102.25 288.78 
-L 107.06 288.78 
-L 111.88 288.78 
-L 116.69 288.78 
-L 121.51 288.78 
-L 126.32 288.78 
-L 131.14 288.78 
-L 135.95 288.78 
-L 140.77 288.78 
-L 145.59 288.78 
-L 150.40 288.78 
-L 155.22 288.78 
-L 160.03 224.82 
-L 164.85 221.71 
-L 169.66 218.60 
-L 174.48 215.50 
-L 179.29 212.39 
-L 184.11 209.28 
-L 188.93 206.18 
-L 193.74 203.07 
-L 198.56 199.96 
-L 203.37 196.86 
-L 208.19 193.75 
-L 213.00 190.64 
-L 217.82 187.54 
-L 222.63 184.43 
-L 227.45 181.32 
-L 232.27 178.22 
-L 237.08 175.11 
-L 241.90 172.00 
-L 246.71 168.90 
-L 251.53 165.79 
-L 256.34 162.68 
-L 261.16 159.58 
-L 265.97 156.47 
-L 270.79 153.36 
-L 275.61 150.26 
-L 280.42 147.15 
-L 285.24 144.04 
-L 290.05 140.94 
-L 294.87 137.83 
-L 299.68 134.72 
-L 304.50 131.62 
-L 309.31 128.51 
-L 314.13 125.40 
-L 318.94 122.30 
-L 323.76 119.19 
-L 328.58 116.08 
-L 333.39 112.98 
-L 338.21 109.87 
-L 343.02 106.77 
-L 347.84 103.66 
-L 352.65 100.55 
-L 357.47 97.45 
-L 362.28 94.34 
-L 367.10 91.23 
-L 371.92 88.13 
-L 376.73 85.02 
-L 381.55 81.91 
-L 386.36 78.81 
-L 391.18 75.70 
-L 395.99 72.59 
-L 400.81 69.49 
-L 405.62 66.38 
-L 410.44 63.27 
-L 415.26 288.78 
-L 420.07 288.78 
-L 424.89 288.78 
-L 429.70 288.78 
-L 434.52 288.78 
-L 439.33 288.78 
-L 444.15 288.78 
-L 448.96 288.78 
-L 453.78 288.78 
-L 458.60 288.78 
-L 463.41 288.78 
-L 468.23 288.78 
-L 473.04 288.78 
-L 477.86 288.78 
-L 482.67 288.78 
-L 487.49 288.78 
-L 492.30 288.78 
-L 497.12 288.78 
-L 501.94 288.78 
-L 506.75 288.78 
-L 511.57 288.78 
-L 516.38 288.78 
-L 521.20 288.78 
-L 526.01 288.78 
-L 530.83 288.78 
-L 535.64 288.78 
-L 540.46 288.78 
-L 545.27 288.78 
-L 550.09 288.78 
-" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
+    <path d="M 73.35 288.78 78.17 288.78 82.98 288.78 87.80 288.78 92.61 288.78 97.43 288.78 102.25 288.78 107.06 288.78 111.88 288.78 116.69 288.78 121.51 288.78 126.32 288.78 131.14 288.78 135.95 288.78 140.77 288.78 145.59 288.78 150.40 288.78 155.22 288.78 160.03 224.82 164.85 221.71 169.66 218.60 174.48 215.50 179.29 212.39 184.11 209.28 188.93 206.18 193.74 203.07 198.56 199.96 203.37 196.86 208.19 193.75 213.00 190.64 217.82 187.54 222.63 184.43 227.45 181.32 232.27 178.22 237.08 175.11 241.90 172.00 246.71 168.90 251.53 165.79 256.34 162.68 261.16 159.58 265.97 156.47 270.79 153.36 275.61 150.26 280.42 147.15 285.24 144.04 290.05 140.94 294.87 137.83 299.68 134.72 304.50 131.62 309.31 128.51 314.13 125.40 318.94 122.30 323.76 119.19 328.58 116.08 333.39 112.98 338.21 109.87 343.02 106.77 347.84 103.66 352.65 100.55 357.47 97.45 362.28 94.34 367.10 91.23 371.92 88.13 376.73 85.02 381.55 81.91 386.36 78.81 391.18 75.70 395.99 72.59 400.81 69.49 405.62 66.38 410.44 63.27 415.26 288.78 420.07 288.78 424.89 288.78 429.70 288.78 434.52 288.78 439.33 288.78 444.15 288.78 448.96 288.78 453.78 288.78 458.60 288.78 463.41 288.78 468.23 288.78 473.04 288.78 477.86 288.78 482.67 288.78 487.49 288.78 492.30 288.78 497.12 288.78 501.94 288.78 506.75 288.78 511.57 288.78 516.38 288.78 521.20 288.78 526.01 288.78 530.83 288.78 535.64 288.78 540.46 288.78 545.27 288.78 550.09 288.78" clip-path="url(#mbdd80f-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 63.72 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 63.72 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 559.72 301.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <defs>
@@ -3184,31 +2696,17 @@ grid.fit(dataset[[<span class="hljs-string">&#x27;Age&#x27;</span>]], dataset.Sa
 <figure class="diagram" data-src="img/1-fcoZExjSXbM8YleAPf7BUg.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 576.435091 348.88" width="576" role="img" aria-label="Zero-inflated regressor after grid search (SVM with C=4): zero below 18 and above 70, and a linear fit through the salaries in between.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 576.43 348.88 
-L 576.43 0 
-L 0 0 
-L 0 348.88 
-z
-" style="fill: none"/>
+   <path d="M 0 348.88 576.43 348.88 576.43 0 0 0 0 348.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-L 559.72 8.64 
-L 63.72 8.64 
-L 63.72 301.24 
-z
-" style="fill: none"/>
+    <path d="M 63.72 301.24 559.72 301.24 559.72 8.64 63.72 8.64 63.72 301.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="m333287-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="m333287-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#m333287-m6a9aebe293" x="73.35" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -3275,9 +2773,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 63.72 288.78 
-L 559.72 288.78 
-" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 288.78 559.72 288.78" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3286,9 +2782,7 @@ L 559.72 288.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 247.28 
-L 559.72 247.28 
-" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 247.28 559.72 247.28" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3297,9 +2791,7 @@ L 559.72 247.28
     </g>
     <g>
      <g>
-      <path d="M 63.72 205.78 
-L 559.72 205.78 
-" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 205.78 559.72 205.78" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3308,9 +2800,7 @@ L 559.72 205.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 164.27 
-L 559.72 164.27 
-" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 164.27 559.72 164.27" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3319,9 +2809,7 @@ L 559.72 164.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 122.77 
-L 559.72 122.77 
-" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 122.77 559.72 122.77" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3330,9 +2818,7 @@ L 559.72 122.77
     </g>
     <g>
      <g>
-      <path d="M 63.72 81.27 
-L 559.72 81.27 
-" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 81.27 559.72 81.27" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3341,9 +2827,7 @@ L 559.72 81.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 39.76 
-L 559.72 39.76 
-" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 39.76 559.72 39.76" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3355,117 +2839,13 @@ L 559.72 39.76
     </g>
    </g>
    <g>
-    <path d="M 73.35 288.78 
-L 78.17 288.78 
-L 82.98 288.78 
-L 87.80 288.78 
-L 92.61 288.78 
-L 97.43 288.78 
-L 102.25 288.78 
-L 107.06 288.78 
-L 111.88 288.78 
-L 116.69 288.78 
-L 121.51 288.78 
-L 126.32 288.78 
-L 131.14 288.78 
-L 135.95 288.78 
-L 140.77 288.78 
-L 145.59 288.78 
-L 150.40 288.78 
-L 155.22 288.78 
-L 160.03 224.82 
-L 164.85 221.71 
-L 169.66 218.60 
-L 174.48 215.50 
-L 179.29 212.39 
-L 184.11 209.28 
-L 188.93 206.18 
-L 193.74 203.07 
-L 198.56 199.96 
-L 203.37 196.86 
-L 208.19 193.75 
-L 213.00 190.64 
-L 217.82 187.54 
-L 222.63 184.43 
-L 227.45 181.32 
-L 232.27 178.22 
-L 237.08 175.11 
-L 241.90 172.00 
-L 246.71 168.90 
-L 251.53 165.79 
-L 256.34 162.68 
-L 261.16 159.58 
-L 265.97 156.47 
-L 270.79 153.36 
-L 275.61 150.26 
-L 280.42 147.15 
-L 285.24 144.04 
-L 290.05 140.94 
-L 294.87 137.83 
-L 299.68 134.72 
-L 304.50 131.62 
-L 309.31 128.51 
-L 314.13 125.40 
-L 318.94 122.30 
-L 323.76 119.19 
-L 328.58 116.08 
-L 333.39 112.98 
-L 338.21 109.87 
-L 343.02 106.77 
-L 347.84 103.66 
-L 352.65 100.55 
-L 357.47 97.45 
-L 362.28 94.34 
-L 367.10 91.23 
-L 371.92 88.13 
-L 376.73 85.02 
-L 381.55 81.91 
-L 386.36 78.81 
-L 391.18 75.70 
-L 395.99 72.59 
-L 400.81 69.49 
-L 405.62 66.38 
-L 410.44 288.78 
-L 415.26 288.78 
-L 420.07 288.78 
-L 424.89 288.78 
-L 429.70 288.78 
-L 434.52 288.78 
-L 439.33 288.78 
-L 444.15 288.78 
-L 448.96 288.78 
-L 453.78 288.78 
-L 458.60 288.78 
-L 463.41 288.78 
-L 468.23 288.78 
-L 473.04 288.78 
-L 477.86 288.78 
-L 482.67 288.78 
-L 487.49 288.78 
-L 492.30 288.78 
-L 497.12 288.78 
-L 501.94 288.78 
-L 506.75 288.78 
-L 511.57 288.78 
-L 516.38 288.78 
-L 521.20 288.78 
-L 526.01 288.78 
-L 530.83 288.78 
-L 535.64 288.78 
-L 540.46 288.78 
-L 545.27 288.78 
-L 550.09 288.78 
-" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
+    <path d="M 73.35 288.78 78.17 288.78 82.98 288.78 87.80 288.78 92.61 288.78 97.43 288.78 102.25 288.78 107.06 288.78 111.88 288.78 116.69 288.78 121.51 288.78 126.32 288.78 131.14 288.78 135.95 288.78 140.77 288.78 145.59 288.78 150.40 288.78 155.22 288.78 160.03 224.82 164.85 221.71 169.66 218.60 174.48 215.50 179.29 212.39 184.11 209.28 188.93 206.18 193.74 203.07 198.56 199.96 203.37 196.86 208.19 193.75 213.00 190.64 217.82 187.54 222.63 184.43 227.45 181.32 232.27 178.22 237.08 175.11 241.90 172.00 246.71 168.90 251.53 165.79 256.34 162.68 261.16 159.58 265.97 156.47 270.79 153.36 275.61 150.26 280.42 147.15 285.24 144.04 290.05 140.94 294.87 137.83 299.68 134.72 304.50 131.62 309.31 128.51 314.13 125.40 318.94 122.30 323.76 119.19 328.58 116.08 333.39 112.98 338.21 109.87 343.02 106.77 347.84 103.66 352.65 100.55 357.47 97.45 362.28 94.34 367.10 91.23 371.92 88.13 376.73 85.02 381.55 81.91 386.36 78.81 391.18 75.70 395.99 72.59 400.81 69.49 405.62 66.38 410.44 288.78 415.26 288.78 420.07 288.78 424.89 288.78 429.70 288.78 434.52 288.78 439.33 288.78 444.15 288.78 448.96 288.78 453.78 288.78 458.60 288.78 463.41 288.78 468.23 288.78 473.04 288.78 477.86 288.78 482.67 288.78 487.49 288.78 492.30 288.78 497.12 288.78 501.94 288.78 506.75 288.78 511.57 288.78 516.38 288.78 521.20 288.78 526.01 288.78 530.83 288.78 535.64 288.78 540.46 288.78 545.27 288.78 550.09 288.78" clip-path="url(#m333287-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 63.72 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 63.72 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 559.72 301.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <defs>
@@ -3686,7 +3066,7 @@ z
    </g>
    <g>
     <text style="font-weight: 700; font-size: 14px;  fill: var(--chart-1)" transform="translate(87.80 68.40)">zero-inflated regressor</text>
-    <text style="font-weight: 700; font-size: 14px;  fill: var(--chart-1)" transform="translate(87.80 85.21)">(SVM with C = 4 + linear regression)</text>
+    <text style="font-weight: 700; font-size: 14px;  fill: var(--chart-1)" transform="translate(87.80 85.21)">(SVM with <span class="tf" data-t="C = 4"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">C = 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></span><!--/tf--> + linear regression)</text>
    </g>
   </g>
  </g>
@@ -3704,31 +3084,17 @@ z
 <figure class="diagram" data-src="img/1-QuSyLugTa1JRoCdMcLp2kg.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 576.435091 348.88" width="576" role="img" aria-label="A decision tree of depth 4 fitted to the salary data: a red staircase that is zero below 18, rises in steps to about 104 000 and drops to zero at 70.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 576.43 348.88 
-L 576.43 0 
-L 0 0 
-L 0 348.88 
-z
-" style="fill: none"/>
+   <path d="M 0 348.88 576.43 348.88 576.43 0 0 0 0 348.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-L 559.72 8.64 
-L 63.72 8.64 
-L 63.72 301.24 
-z
-" style="fill: none"/>
+    <path d="M 63.72 301.24 559.72 301.24 559.72 8.64 63.72 8.64 63.72 301.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="mdfa1f7-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="mdfa1f7-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#mdfa1f7-m6a9aebe293" x="73.35" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -3795,9 +3161,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 63.72 288.78 
-L 559.72 288.78 
-" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 288.78 559.72 288.78" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3806,9 +3170,7 @@ L 559.72 288.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 247.28 
-L 559.72 247.28 
-" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 247.28 559.72 247.28" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3817,9 +3179,7 @@ L 559.72 247.28
     </g>
     <g>
      <g>
-      <path d="M 63.72 205.78 
-L 559.72 205.78 
-" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 205.78 559.72 205.78" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3828,9 +3188,7 @@ L 559.72 205.78
     </g>
     <g>
      <g>
-      <path d="M 63.72 164.27 
-L 559.72 164.27 
-" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 164.27 559.72 164.27" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3839,9 +3197,7 @@ L 559.72 164.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 122.77 
-L 559.72 122.77 
-" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 122.77 559.72 122.77" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3850,9 +3206,7 @@ L 559.72 122.77
     </g>
     <g>
      <g>
-      <path d="M 63.72 81.27 
-L 559.72 81.27 
-" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 81.27 559.72 81.27" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3861,9 +3215,7 @@ L 559.72 81.27
     </g>
     <g>
      <g>
-      <path d="M 63.72 39.76 
-L 559.72 39.76 
-" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 63.72 39.76 559.72 39.76" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3875,117 +3227,13 @@ L 559.72 39.76
     </g>
    </g>
    <g>
-    <path d="M 73.35 288.78 
-L 78.17 288.78 
-L 82.98 288.78 
-L 87.80 288.78 
-L 92.61 288.78 
-L 97.43 288.78 
-L 102.25 288.78 
-L 107.06 288.78 
-L 111.88 288.78 
-L 116.69 288.78 
-L 121.51 288.78 
-L 126.32 288.78 
-L 131.14 288.78 
-L 135.95 288.78 
-L 140.77 288.78 
-L 145.59 288.78 
-L 150.40 288.78 
-L 155.22 288.78 
-L 160.03 221.98 
-L 164.85 221.98 
-L 169.66 221.98 
-L 174.48 221.98 
-L 179.29 201.97 
-L 184.11 201.97 
-L 188.93 201.97 
-L 193.74 201.97 
-L 198.56 201.97 
-L 203.37 201.97 
-L 208.19 201.97 
-L 213.00 178.69 
-L 217.82 178.69 
-L 222.63 178.69 
-L 227.45 178.69 
-L 232.27 178.69 
-L 237.08 178.69 
-L 241.90 178.69 
-L 246.71 178.69 
-L 251.53 149.29 
-L 256.34 149.29 
-L 261.16 149.29 
-L 265.97 149.29 
-L 270.79 149.29 
-L 275.61 149.29 
-L 280.42 149.29 
-L 285.24 149.29 
-L 290.05 149.29 
-L 294.87 149.29 
-L 299.68 149.29 
-L 304.50 149.29 
-L 309.31 112.62 
-L 314.13 112.62 
-L 318.94 112.62 
-L 323.76 112.62 
-L 328.58 112.62 
-L 333.39 112.62 
-L 338.21 112.62 
-L 343.02 112.62 
-L 347.84 112.62 
-L 352.65 112.62 
-L 357.47 112.62 
-L 362.28 112.62 
-L 367.10 71.97 
-L 371.92 71.97 
-L 376.73 71.97 
-L 381.55 71.97 
-L 386.36 71.97 
-L 391.18 71.97 
-L 395.99 71.97 
-L 400.81 71.97 
-L 405.62 71.97 
-L 410.44 288.78 
-L 415.26 288.78 
-L 420.07 288.78 
-L 424.89 288.78 
-L 429.70 288.78 
-L 434.52 288.78 
-L 439.33 288.78 
-L 444.15 288.78 
-L 448.96 288.78 
-L 453.78 288.78 
-L 458.60 288.78 
-L 463.41 288.78 
-L 468.23 288.78 
-L 473.04 288.78 
-L 477.86 288.78 
-L 482.67 288.78 
-L 487.49 288.78 
-L 492.30 288.78 
-L 497.12 288.78 
-L 501.94 288.78 
-L 506.75 288.78 
-L 511.57 288.78 
-L 516.38 288.78 
-L 521.20 288.78 
-L 526.01 288.78 
-L 530.83 288.78 
-L 535.64 288.78 
-L 540.46 288.78 
-L 545.27 288.78 
-L 550.09 288.78 
-" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
+    <path d="M 73.35 288.78 78.17 288.78 82.98 288.78 87.80 288.78 92.61 288.78 97.43 288.78 102.25 288.78 107.06 288.78 111.88 288.78 116.69 288.78 121.51 288.78 126.32 288.78 131.14 288.78 135.95 288.78 140.77 288.78 145.59 288.78 150.40 288.78 155.22 288.78 160.03 221.98 164.85 221.98 169.66 221.98 174.48 221.98 179.29 201.97 184.11 201.97 188.93 201.97 193.74 201.97 198.56 201.97 203.37 201.97 208.19 201.97 213.00 178.69 217.82 178.69 222.63 178.69 227.45 178.69 232.27 178.69 237.08 178.69 241.90 178.69 246.71 178.69 251.53 149.29 256.34 149.29 261.16 149.29 265.97 149.29 270.79 149.29 275.61 149.29 280.42 149.29 285.24 149.29 290.05 149.29 294.87 149.29 299.68 149.29 304.50 149.29 309.31 112.62 314.13 112.62 318.94 112.62 323.76 112.62 328.58 112.62 333.39 112.62 338.21 112.62 343.02 112.62 347.84 112.62 352.65 112.62 357.47 112.62 362.28 112.62 367.10 71.97 371.92 71.97 376.73 71.97 381.55 71.97 386.36 71.97 391.18 71.97 395.99 71.97 400.81 71.97 405.62 71.97 410.44 288.78 415.26 288.78 420.07 288.78 424.89 288.78 429.70 288.78 434.52 288.78 439.33 288.78 444.15 288.78 448.96 288.78 453.78 288.78 458.60 288.78 463.41 288.78 468.23 288.78 473.04 288.78 477.86 288.78 482.67 288.78 487.49 288.78 492.30 288.78 497.12 288.78 501.94 288.78 506.75 288.78 511.57 288.78 516.38 288.78 521.20 288.78 526.01 288.78 530.83 288.78 535.64 288.78 540.46 288.78 545.27 288.78 550.09 288.78" clip-path="url(#mdfa1f7-p685ad7bb64)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 63.72 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 63.72 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 63.72 301.24 
-L 559.72 301.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 63.72 301.24 559.72 301.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <defs>

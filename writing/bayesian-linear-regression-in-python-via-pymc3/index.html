@@ -6,13 +6,14 @@
   <title>Bayesian Linear Regression in Python via PyMC3 – Robert Kübler</title>
   <meta name="description" content="Learn how to infer model parameters and make predictions for new data, including uncertainty estimations" />
   <script src="/writing/copy.js" defer></script>
-  <link rel="canonical" href="https://towardsdatascience.com/bayesian-linear-regression-in-python-via-pymc3-ab8c2c498211" />
+  <link rel="canonical" href="https://medium.com/data-science/bayesian-linear-regression-in-python-via-pymc3-ab8c2c498211" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Bayesian Linear Regression in Python via PyMC3" />
   <meta property="og:description" content="Learn how to infer model parameters and make predictions for new data, including uncertainty estimations" />
-  <meta property="og:url" content="https://robert-kuebler.de/writing/bayesian-linear-regression-in-python-via-pymc3/" />
+  <meta property="og:url" content="https://medium.com/data-science/bayesian-linear-regression-in-python-via-pymc3-ab8c2c498211" />
   <meta property="og:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta property="article:published_time" content="2020-12-30" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -42,7 +43,7 @@
       <h1 class="h1">Bayesian Linear Regression in Python via PyMC3</h1>
       <p class="lead">Learn how to infer model parameters and make predictions for new data, including uncertainty estimations</p>
       <p class="meta"><time datetime="2020-12-30">December 30, 2020</time> · 7 min read</p>
-      <div class="tags"><span class="tag tag--on-brand">Bayesian Statistics</span><span class="tag tag--on-brand">Linear Regression</span><span class="tag tag--on-brand">Hands On Tutorials</span></div>
+      <div class="tags"><a class="tag tag--on-brand" href="/writing/?tag=Bayesian%20Statistics">Bayesian Statistics</a><a class="tag tag--on-brand" href="/writing/?tag=Linear%20Regression">Linear Regression</a><a class="tag tag--on-brand" href="/writing/?tag=Hands%20On%20Tutorials">Hands On Tutorials</a></div>
     </div>
   </section>
   <article class="section">
@@ -52,7 +53,7 @@
 <p><a href="https://towardsdatascience.com/a-gentle-introduction-to-bayesian-inference-6a7552e313cb" rel="noopener">A gentle Introduction to Bayesian Inference</a></p>
 <p><a href="https://towardsdatascience.com/conducting-bayesian-inference-in-python-using-pymc3-d407f8d934a5" rel="noopener">Conducting Bayesian Inference in Python using PyMC3</a></p>
 <p>You can view Bayesian linear regression as a more verbose version of standard linear regression. Linear regression gives you <strong>single values</strong>, for the model parameters as well as the predictions. Bayesian linear regression, in turn, gives you <strong>distributions</strong>.</p>
-<figure class="diagram" data-src="img/1-svXZEaEzrx7RLOAk_0JLDQ.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 290" width="640" role="img" aria-label="Top: x goes into a linear regression and gives one y, a single point at 100 percent. Bottom: x goes into a Bayesian linear regression and gives many values y1 to yn, a whole distribution over y."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><g class="dg-n k-c1"><rect x="130" y="43" width="140" height="54"/><text class="dg-t dg-nl" x="200" y="70" text-anchor="middle" dominant-baseline="central"><tspan x="200" dy="-0.65em">Linear</tspan><tspan x="200" dy="1.3em">regression</tspan></text></g><g class="dg-n k-c3"><rect x="125" y="185" width="150" height="60"/><text class="dg-t dg-nl" x="200" y="215" text-anchor="middle" dominant-baseline="central"><tspan x="200" dy="-0.65em">Bayesian</tspan><tspan x="200" dy="1.3em">linear regression</tspan></text></g><path class="dg-e" d="M40 70 L120 70" marker-end="url(#dg1a)"/><path class="dg-e" d="M282 70 L335 70" marker-end="url(#dg1a)"/><path class="dg-e" d="M368 70 L455 70" marker-end="url(#dg1a)"/><path class="dg-e dg-e-thin dg-e-thin" d="M505 120 L505 22" marker-end="url(#dg1a)"/><path class="dg-e dg-e-thin dg-e-thin" d="M505 120 L620 120" marker-end="url(#dg1a)"/><path class="dg-e dg-e-thin dg-e-thin" d="M565 120 L565 54"/><path class="dg-e dg-e-thin dg-e-thin" d="M498 54 L512 54"/><path class="dg-e" d="M40 215 L112 215" marker-end="url(#dg1a)"/><path class="dg-e" d="M288 215 L345 215" marker-end="url(#dg1a)"/><path class="dg-e dg-e-thin dg-e-thin" d="M505 265 L505 167" marker-end="url(#dg1a)"/><path class="dg-e dg-e-thin dg-e-thin" d="M505 265 L620 265" marker-end="url(#dg1a)"/><path class="dg-e dg-e-bold dg-e-bold" d="M512 262 C530 260 545 250 552 228 C557 208 560 188 568 184 C576 188 580 208 588 238 C592 252 600 260 608 262"/><circle class="dg-pt k-solid" cx="565" cy="54" r="4"/><foreignObject class="dg-fo-box" x="-130" y="52" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span></div></foreignObject><foreignObject class="dg-fo-box" x="-130" y="197" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span></div></foreignObject><foreignObject class="dg-fo-box" x="201" y="52" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></div></foreignObject><foreignObject class="dg-fo-box" x="268" y="197" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div></foreignObject><text class="dg-t dg-free" x="490" y="54" text-anchor="end" dominant-baseline="central">100%</text><foreignObject class="dg-fo-box" x="415" y="122" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-free" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></div></foreignObject><foreignObject class="dg-fo-box" x="415" y="265" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-free" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></div></foreignObject></svg><!--/dg--></figure>
+<figure class="diagram" data-src="img/1-svXZEaEzrx7RLOAk_0JLDQ.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 290" width="640" role="img" aria-label="Top: x goes into a linear regression and gives one y, a single point at 100 percent. Bottom: x goes into a Bayesian linear regression and gives many values y1 to yn, a whole distribution over y."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker></defs><g class="dg-n k-c1"><rect x="130" y="43" width="140" height="54"/><text class="dg-t dg-nl" x="200" y="70" text-anchor="middle" dominant-baseline="central"><tspan x="200" dy="-0.65em">Linear</tspan><tspan x="200" dy="1.3em">regression</tspan></text></g><g class="dg-n k-c3"><rect x="125" y="185" width="150" height="60"/><text class="dg-t dg-nl" x="200" y="215" text-anchor="middle" dominant-baseline="central"><tspan x="200" dy="-0.65em">Bayesian</tspan><tspan x="200" dy="1.3em">linear regression</tspan></text></g><path class="dg-e" d="M40 70 120 70" marker-end="url(#dg1a)"/><path class="dg-e" d="M282 70 335 70" marker-end="url(#dg1a)"/><path class="dg-e" d="M368 70 455 70" marker-end="url(#dg1a)"/><path class="dg-e dg-e-thin dg-e-thin" d="M505 120 505 22" marker-end="url(#dg1a)"/><path class="dg-e dg-e-thin dg-e-thin" d="M505 120 620 120" marker-end="url(#dg1a)"/><path class="dg-e dg-e-thin dg-e-thin" d="M565 120 565 54"/><path class="dg-e dg-e-thin dg-e-thin" d="M498 54 512 54"/><path class="dg-e" d="M40 215 112 215" marker-end="url(#dg1a)"/><path class="dg-e" d="M288 215 345 215" marker-end="url(#dg1a)"/><path class="dg-e dg-e-thin dg-e-thin" d="M505 265 505 167" marker-end="url(#dg1a)"/><path class="dg-e dg-e-thin dg-e-thin" d="M505 265 620 265" marker-end="url(#dg1a)"/><path class="dg-e dg-e-bold dg-e-bold" d="M512 262 C530 260 545 250 552 228 C557 208 560 188 568 184 C576 188 580 208 588 238 C592 252 600 260 608 262"/><circle class="dg-pt k-solid" cx="565" cy="54" r="4"/><foreignObject class="dg-fo-box" x="-130" y="52" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span></div></foreignObject><foreignObject class="dg-fo-box" x="-130" y="197" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span></div></foreignObject><foreignObject class="dg-fo-box" x="201" y="52" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></div></foreignObject><foreignObject class="dg-fo-box" x="268" y="197" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-nl" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div></foreignObject><text class="dg-t dg-free" x="490" y="54" text-anchor="end" dominant-baseline="central">100%</text><foreignObject class="dg-fo-box" x="415" y="122" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-free" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></div></foreignObject><foreignObject class="dg-fo-box" x="415" y="265" width="300" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="dg-fo dg-free" style="justify-content:center"><span style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></div></foreignObject></svg><!--/dg--></figure>
 <p>We will see what this exactly means in a second. Let us quickly introduce a simple dataset to be able to compare both linear regression approaches.</p>
 <h2>Linear Regression</h2>
 <p>We have done it all several times: Grabbing a dataset containing features and continuous labels, then shoving a line through the data, and calling it a day. As a running example for this article, let us use the following dataset:</p>
@@ -72,31 +73,17 @@ y = [
 <figure class="diagram" data-src="img/1-U_fbAOQR7u0nz5Q8BM12cw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 561.123984 348.88" width="561" role="img" aria-label="Scatter plot of the 20 data points: y rises roughly linearly with x, between x = -1.7 and 1.6.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 561.12 348.88 
-L 561.12 0 
-L 0 0 
-L 0 348.88 
-z
-" style="fill: none"/>
+   <path d="M 0 348.88 561.12 348.88 561.12 0 0 0 0 348.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 52.18 301.24 
-L 548.18 301.24 
-L 548.18 8.64 
-L 52.18 8.64 
-L 52.18 301.24 
-z
-" style="fill: none"/>
+    <path d="M 52.18 301.24 548.18 301.24 548.18 8.64 52.18 8.64 52.18 301.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="mf0b69f-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="mf0b69f-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#mf0b69f-m6a9aebe293" x="52.18" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -173,9 +160,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 52.18 262.22 
-L 548.18 262.22 
-" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 262.22 548.18 262.22" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -184,9 +169,7 @@ L 548.18 262.22
     </g>
     <g>
      <g>
-      <path d="M 52.18 213.46 
-L 548.18 213.46 
-" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 213.46 548.18 213.46" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -195,9 +178,7 @@ L 548.18 213.46
     </g>
     <g>
      <g>
-      <path d="M 52.18 164.69 
-L 548.18 164.69 
-" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 164.69 548.18 164.69" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -206,9 +187,7 @@ L 548.18 164.69
     </g>
     <g>
      <g>
-      <path d="M 52.18 115.92 
-L 548.18 115.92 
-" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 115.92 548.18 115.92" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -217,9 +196,7 @@ L 548.18 115.92
     </g>
     <g>
      <g>
-      <path d="M 52.18 67.16 
-L 548.18 67.16 
-" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 67.16 548.18 67.16" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -228,9 +205,7 @@ L 548.18 67.16
     </g>
     <g>
      <g>
-      <path d="M 52.18 18.39 
-L 548.18 18.39 
-" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 18.39 548.18 18.39" clip-path="url(#mf0b69f-p08d6fd98ad)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -242,14 +217,10 @@ L 548.18 18.39
     </g>
    </g>
    <g>
-    <path d="M 52.18 301.24 
-L 52.18 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 52.18 301.24 52.18 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 52.18 301.24 
-L 548.18 301.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 52.18 301.24 548.18 301.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <defs>
@@ -300,31 +271,17 @@ z
 <figure class="diagram" data-src="img/1-PF1BvVOAmMWGR9TDPcyQ2A.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 561.123984 374.881016" width="561" role="img" aria-label="The 20 data points with the least-squares line y = 3.20 x + 2.19 running through them.">
  <g>
   <g>
-   <path d="M 0 374.88 
-L 561.12 374.88 
-L 561.12 0 
-L 0 0 
-L 0 374.88 
-z
-" style="fill: none"/>
+   <path d="M 0 374.88 561.12 374.88 561.12 0 0 0 0 374.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 52.18 327.24 
-L 548.18 327.24 
-L 548.18 34.64 
-L 52.18 34.64 
-L 52.18 327.24 
-z
-" style="fill: none"/>
+    <path d="M 52.18 327.24 548.18 327.24 548.18 34.64 52.18 34.64 52.18 327.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="maaaef7-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="maaaef7-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#maaaef7-m6a9aebe293" x="52.18" y="327.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -401,9 +358,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 52.18 288.22 
-L 548.18 288.22 
-" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 288.22 548.18 288.22" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -412,9 +367,7 @@ L 548.18 288.22
     </g>
     <g>
      <g>
-      <path d="M 52.18 239.46 
-L 548.18 239.46 
-" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 239.46 548.18 239.46" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -423,9 +376,7 @@ L 548.18 239.46
     </g>
     <g>
      <g>
-      <path d="M 52.18 190.69 
-L 548.18 190.69 
-" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 190.69 548.18 190.69" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -434,9 +385,7 @@ L 548.18 190.69
     </g>
     <g>
      <g>
-      <path d="M 52.18 141.92 
-L 548.18 141.92 
-" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 141.92 548.18 141.92" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -445,9 +394,7 @@ L 548.18 141.92
     </g>
     <g>
      <g>
-      <path d="M 52.18 93.16 
-L 548.18 93.16 
-" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 93.16 548.18 93.16" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -456,9 +403,7 @@ L 548.18 93.16
     </g>
     <g>
      <g>
-      <path d="M 52.18 44.39 
-L 548.18 44.39 
-" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 44.39 548.18 44.39" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -470,19 +415,13 @@ L 548.18 44.39
     </g>
    </g>
    <g>
-    <path d="M 52.18 263.02 
-L 548.18 75.55 
-" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 52.18 263.02 548.18 75.55" clip-path="url(#maaaef7-pc4117e00a1)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 52.18 327.24 
-L 52.18 34.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 52.18 327.24 52.18 34.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 52.18 327.24 
-L 548.18 327.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 52.18 327.24 548.18 327.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <defs>
@@ -523,13 +462,10 @@ z
    </g>
    <g>
     <g>
-     <path d="M 59.98 19.16 
-L 70.38 19.16 
-L 80.78 19.16 
-" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+     <path d="M 59.98 19.16 70.38 19.16 80.78 19.16" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
-     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="88.58" y="23.71" transform="rotate(-0 88.58 23.71)">y = 3.20 x + 2.19</text>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="88.58" y="23.71" transform="rotate(-0 88.58 23.71)"><span class="tf" data-t="y = 3.20 x + 2.19"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3.20</mn><mi>x</mi><mo>+</mo><mn>2.19</mn></mrow><annotation encoding="application/x-tex">y = 3.20 x + 2.19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.20</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.19</span></span></span></span></span><!--/tf--></text>
     </g>
    </g>
   </g>
@@ -550,7 +486,7 @@ L 80.78 19.16
 <p>I will not lie to you: there are ways to address this issue not only for linear regression but for <strong>any regression</strong> algorithm via <a href="https://en.wikipedia.org/wiki/Bootstrapping_%28statistics%29" rel="noopener">bootstrapping</a>. In short:</p>
 <blockquote>Subsample your data, fit a model on this subsample and use it to make a prediction. Repeat this 1000 times and you obtain 1000 different predictions.</blockquote>
 <p><em>Of course, 1000 should just represent a large number.</em></p>
-<p>You can compute the mean <span class="tf" data-t="&lt;em>μ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span></span></span></span></span><!--/tf-->, the standard deviation <span class="tf" data-t="&lt;em>σ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf-->, quantiles, or anything you want of these 1000 samples. If you still want to output a single number, just take the mean. However, now you also have the choice of outputting intervals, such as [<em><span class="tf" data-t="μ-3"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\mu - 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span><!--/tf-->σ, <span class="tf" data-t="μ+3"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\mu + 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span><!--/tf-->σ</em>].</p>
+<p>You can compute the mean <span class="tf" data-t="&lt;em>μ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span></span></span></span></span><!--/tf-->, the standard deviation <span class="tf" data-t="&lt;em>σ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf-->, quantiles, or anything you want of these 1000 samples. If you still want to output a single number, just take the mean. However, now you also have the choice of outputting intervals, such as <span class="tf" data-t="[&lt;em>μ-3σ, μ+3σ&lt;/em>]"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>μ</mi><mo>−</mo><mn>3</mn><mi>σ</mi><mo separator="true">,</mo><mi>μ</mi><mo>+</mo><mn>3</mn><mi>σ</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\mu - 3\sigma, \mu + 3\sigma]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mclose">]</span></span></span></span></span><!--/tf-->.</p>
 <p>This approach works well, but it’s extremely computationally expensive since we have to fit a model 1000 times. Let us, therefore, take another road and upgrade the standard linear regression approach instead.</p>
 <h2>Bayesian Linear Regression</h2>
 <p>First, we have to explore the theory of Bayesian linear regression to then be able to understand the code in PyMC.</p>
@@ -559,41 +495,27 @@ L 80.78 19.16
 <figure class="formula" data-src="img/1-bjtvdqr8jhpCQafjjxuutA.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>ε</mi><mtext> with </mtext><mi>ε</mi><mo>∼</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = ax + b + \varepsilon \text{ with } \varepsilon \sim \mathcal{N}(0, \sigma^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">ε</span><span class="mord text"><span class="mord"> with </span></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.1474em;">N</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></figure>
 <p>or equivalently</p>
 <figure class="formula" data-src="img/1-M1w4AVbTQXheHbXCuNXSew.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>∼</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo separator="true">,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y \sim \mathcal{N}(ax + b, \sigma^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.1474em;">N</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></figure>
-<p>This means that <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf--> is normally distributed with mean <em>ax+<span class="tf" data-t="b"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf--> </em>(the quantity we always predict) and some standard deviation <em><span class="tf" data-t="σ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf-->.</em>.</p>
-<p>In Bayesian statistics, we don’t treat <em>a</em> and <span class="tf" data-t="&lt;em>b&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf--> as fixed variables, but also as coming from distributions. This is usually the hardest part: How could they be distributed? Let’s just say</p>
+<p>This means that <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf--> is normally distributed with mean <em>ax+<span class="tf" data-t="b"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf--> </em>(the quantity we always predict) and some standard deviation <em><span class="tf" data-t="σ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf--></em>.</p>
+<p>In Bayesian statistics, we don’t treat <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>b&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf--> as fixed variables, but also as coming from distributions. This is usually the hardest part: How could they be distributed? Let’s just say</p>
 <figure class="formula" data-src="img/1-_8iTT6veG6l4P-EYJOlKYg.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo>∼</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>16</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a, b \sim \mathcal{N}(0, 16)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.1474em;">N</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">16</span><span class="mclose">)</span></span></span></span></span></figure>
-<p>This tells the model that without any data, we expect the slope and intercept of the line to be around zero with a standard deviation of four, i.e. we expect <em>a</em> and <span class="tf" data-t="&lt;em>b&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf--> to be around -12 and 12. The prior is something we have to play around with if <em>things don’t work out</em>. This means that PyMC does not give a proper result, or the prediction performance of the model is bad.</p>
-<p>But we missed a parameter: what about <em><span class="tf" data-t="σ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf-->? </em>?We <em>could</em> give it the same normal distributions as <em>a</em> and <em><span class="tf" data-t="b"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf-->. </em>.What we do instead is model<em> <span class="tf" data-t="σ²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> </em>directly because we never need <em><span class="tf" data-t="σ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf--> </em> directly, but only <span class="tf" data-t="&lt;em>σ&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> for the variance of <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->. Since <span class="tf" data-t="&lt;em>σ&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> is a positive number, we choose a prior distribution that yields exclusively positive values as well, such as the <a href="https://en.wikipedia.org/wiki/Exponential_distribution" rel="noopener">Exponential distribution,</a> the <a href="https://en.wikipedia.org/wiki/Gamma_distribution" rel="noopener">Gamma distribution,</a> or the <a href="https://en.wikipedia.org/wiki/Half-normal_distribution" rel="noopener">Half-normal distribution</a>. Let us go for the exponential distribution.</p>
+<p>This tells the model that without any data, we expect the slope and intercept of the line to be around zero with a standard deviation of four, i.e. we expect <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>b&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf--> to be around -12 and 12. The prior is something we have to play around with if <em>things don’t work out</em>. This means that PyMC does not give a proper result, or the prediction performance of the model is bad.</p>
+<p>But we missed a parameter: what about <em><span class="tf" data-t="σ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf--></em>? We <em>could</em> give it the same normal distributions as <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf--> and <em><span class="tf" data-t="b"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span><!--/tf--></em>. What we do instead is model<em> <span class="tf" data-t="σ²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> </em>directly because we never need <em><span class="tf" data-t="σ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf--> </em> directly, but only <span class="tf" data-t="&lt;em>σ&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> for the variance of <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->. Since <span class="tf" data-t="&lt;em>σ&lt;/em>²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> is a positive number, we choose a prior distribution that yields exclusively positive values as well, such as the <a href="https://en.wikipedia.org/wiki/Exponential_distribution" rel="noopener">Exponential distribution,</a> the <a href="https://en.wikipedia.org/wiki/Gamma_distribution" rel="noopener">Gamma distribution,</a> or the <a href="https://en.wikipedia.org/wiki/Half-normal_distribution" rel="noopener">Half-normal distribution</a>. Let us go for the exponential distribution.</p>
 <figure class="formula" data-src="img/1-ty5BBWVU-dQQZU5Q3eYcCA.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>∼</mo><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi></mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2 \sim \mathrm{Exp}(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Exp</span></span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span></figure>
 <p>Examples of exponential distributions are the following:</p>
 <figure class="diagram" data-src="img/1-8oi6NzAtUIm9NYyTSZdRYw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 554.105078 374.881016" width="554" role="img" aria-label="Exponential densities f(x) = lambda e^(-lambda x) for lambda 1, 2, and 8; larger lambda starts higher and decays faster.">
  <g>
   <g>
-   <path d="M 0 374.88 
-L 554.10 374.88 
-L 554.10 0 
-L 0 0 
-L 0 374.88 
-z
-" style="fill: none"/>
+   <path d="M 0 374.88 554.10 374.88 554.10 0 0 0 0 374.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 38.73 327.24 
-L 534.73 327.24 
-L 534.73 34.64 
-L 38.73 34.64 
-L 38.73 327.24 
-z
-" style="fill: none"/>
+    <path d="M 38.73 327.24 534.73 327.24 534.73 34.64 38.73 34.64 38.73 327.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="m6276e2-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="m6276e2-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#m6276e2-m6a9aebe293" x="38.73" y="327.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -660,9 +582,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 38.73 314.03 
-L 534.73 314.03 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 38.73 314.03 534.73 314.03" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -671,9 +591,7 @@ L 534.73 314.03
     </g>
     <g>
      <g>
-      <path d="M 38.73 280.76 
-L 534.73 280.76 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 38.73 280.76 534.73 280.76" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -682,9 +600,7 @@ L 534.73 280.76
     </g>
     <g>
      <g>
-      <path d="M 38.73 247.50 
-L 534.73 247.50 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 38.73 247.50 534.73 247.50" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -693,9 +609,7 @@ L 534.73 247.50
     </g>
     <g>
      <g>
-      <path d="M 38.73 214.24 
-L 534.73 214.24 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 38.73 214.24 534.73 214.24" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -704,9 +618,7 @@ L 534.73 214.24
     </g>
     <g>
      <g>
-      <path d="M 38.73 180.98 
-L 534.73 180.98 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 38.73 180.98 534.73 180.98" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -715,9 +627,7 @@ L 534.73 180.98
     </g>
     <g>
      <g>
-      <path d="M 38.73 147.72 
-L 534.73 147.72 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 38.73 147.72 534.73 147.72" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -726,9 +636,7 @@ L 534.73 147.72
     </g>
     <g>
      <g>
-      <path d="M 38.73 114.46 
-L 534.73 114.46 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 38.73 114.46 534.73 114.46" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -737,9 +645,7 @@ L 534.73 114.46
     </g>
     <g>
      <g>
-      <path d="M 38.73 81.20 
-L 534.73 81.20 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 38.73 81.20 534.73 81.20" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -748,9 +654,7 @@ L 534.73 81.20
     </g>
     <g>
      <g>
-      <path d="M 38.73 47.94 
-L 534.73 47.94 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 38.73 47.94 534.73 47.94" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -762,141 +666,41 @@ L 534.73 47.94
     </g>
    </g>
    <g>
-    <path d="M 38.73 280.76 
-L 81.10 283.49 
-L 123.47 285.99 
-L 168.33 288.41 
-L 215.69 290.75 
-L 265.54 292.97 
-L 317.88 295.08 
-L 372.72 297.06 
-L 430.04 298.91 
-L 492.35 300.70 
-L 534.73 301.79 
-L 534.73 301.79 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 38.73 280.76 81.10 283.49 123.47 285.99 168.33 288.41 215.69 290.75 265.54 292.97 317.88 295.08 372.72 297.06 430.04 298.91 492.35 300.70 534.73 301.79 534.73 301.79" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 38.73 247.50 
-L 53.68 251.40 
-L 68.64 255.06 
-L 83.59 258.51 
-L 98.54 261.76 
-L 115.99 265.31 
-L 133.44 268.62 
-L 150.89 271.70 
-L 168.33 274.58 
-L 188.27 277.63 
-L 208.21 280.44 
-L 228.15 283.03 
-L 250.58 285.71 
-L 273.02 288.16 
-L 295.45 290.40 
-L 320.37 292.66 
-L 345.30 294.70 
-L 372.72 296.72 
-L 402.62 298.69 
-L 432.53 300.43 
-L 464.94 302.10 
-L 499.83 303.66 
-L 534.73 305.02 
-L 534.73 305.02 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 38.73 247.50 53.68 251.40 68.64 255.06 83.59 258.51 98.54 261.76 115.99 265.31 133.44 268.62 150.89 271.70 168.33 274.58 188.27 277.63 208.21 280.44 228.15 283.03 250.58 285.71 273.02 288.16 295.45 290.40 320.37 292.66 345.30 294.70 372.72 296.72 402.62 298.69 432.53 300.43 464.94 302.10 499.83 303.66 534.73 305.02 534.73 305.02" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 38.73 47.94 
-L 43.71 68.49 
-L 48.70 87.46 
-L 53.68 104.96 
-L 58.67 121.12 
-L 63.65 136.02 
-L 68.64 149.77 
-L 73.62 162.46 
-L 78.60 174.17 
-L 83.59 184.97 
-L 88.57 194.94 
-L 93.56 204.14 
-L 98.54 212.63 
-L 103.53 220.47 
-L 108.51 227.69 
-L 113.50 234.36 
-L 118.48 240.52 
-L 123.47 246.20 
-L 128.45 251.44 
-L 133.44 256.27 
-L 138.42 260.73 
-L 143.41 264.85 
-L 148.39 268.65 
-L 153.38 272.15 
-L 158.36 275.39 
-L 163.35 278.37 
-L 168.33 281.13 
-L 173.32 283.67 
-L 178.30 286.01 
-L 183.29 288.18 
-L 190.77 291.12 
-L 198.24 293.72 
-L 205.72 296.03 
-L 213.20 298.07 
-L 220.68 299.88 
-L 228.15 301.49 
-L 235.63 302.91 
-L 245.60 304.56 
-L 255.57 305.97 
-L 265.54 307.17 
-L 278.00 308.42 
-L 290.46 309.44 
-L 305.42 310.42 
-L 322.87 311.30 
-L 342.81 312.05 
-L 365.24 312.65 
-L 392.66 313.14 
-L 427.55 313.52 
-L 474.91 313.79 
-L 534.73 313.94 
-L 534.73 313.94 
-" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 38.73 47.94 43.71 68.49 48.70 87.46 53.68 104.96 58.67 121.12 63.65 136.02 68.64 149.77 73.62 162.46 78.60 174.17 83.59 184.97 88.57 194.94 93.56 204.14 98.54 212.63 103.53 220.47 108.51 227.69 113.50 234.36 118.48 240.52 123.47 246.20 128.45 251.44 133.44 256.27 138.42 260.73 143.41 264.85 148.39 268.65 153.38 272.15 158.36 275.39 163.35 278.37 168.33 281.13 173.32 283.67 178.30 286.01 183.29 288.18 190.77 291.12 198.24 293.72 205.72 296.03 213.20 298.07 220.68 299.88 228.15 301.49 235.63 302.91 245.60 304.56 255.57 305.97 265.54 307.17 278.00 308.42 290.46 309.44 305.42 310.42 322.87 311.30 342.81 312.05 365.24 312.65 392.66 313.14 427.55 313.52 474.91 313.79 534.73 313.94 534.73 313.94" clip-path="url(#m6276e2-p87812aab7f)" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 38.73 327.24 
-L 38.73 34.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 38.73 327.24 38.73 34.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 38.73 327.24 
-L 534.73 327.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 38.73 327.24 534.73 327.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <text style="font-size: 17px;  text-anchor: start; fill: var(--text)" x="261.93" y="161.02" transform="rotate(-0 261.93 161.02)">f(x) = λ e<tspan baseline-shift="super" style="font-size:70%">−λx</tspan></text>
+    <text style="font-size: 17px;  text-anchor: start; fill: var(--text)" x="261.93" y="161.02" transform="rotate(-0 261.93 161.02)"><span class="tf" data-t="f(x) = λ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">f(x) = \lambda</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span></span><!--/tf--> e<tspan baseline-shift="super" style="font-size:70%">−λx</tspan></text>
    </g>
    <g>
     <g>
-     <path d="M 46.53 19.16 
-L 56.93 19.16 
-L 67.33 19.16 
-" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+     <path d="M 46.53 19.16 56.93 19.16 67.33 19.16" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
-     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="75.13" y="23.71" transform="rotate(-0 75.13 23.71)">λ = 1</text>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="75.13" y="23.71" transform="rotate(-0 75.13 23.71)"><span class="tf" data-t="λ = 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--></text>
     </g>
     <g>
-     <path d="M 133.65 19.16 
-L 144.05 19.16 
-L 154.45 19.16 
-" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+     <path d="M 133.65 19.16 144.05 19.16 154.45 19.16" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
-     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="162.25" y="23.71" transform="rotate(-0 162.25 23.71)">λ = 2</text>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="162.25" y="23.71" transform="rotate(-0 162.25 23.71)"><span class="tf" data-t="λ = 2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda = 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span><!--/tf--></text>
     </g>
     <g>
-     <path d="M 220.77 19.16 
-L 231.17 19.16 
-L 241.57 19.16 
-" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
+     <path d="M 220.77 19.16 231.17 19.16 241.57 19.16" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
-     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="249.37" y="23.71" transform="rotate(-0 249.37 23.71)">λ = 8</text>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="249.37" y="23.71" transform="rotate(-0 249.37 23.71)"><span class="tf" data-t="λ = 8"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\lambda = 8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></span><!--/tf--></text>
     </g>
    </g>
   </g>
@@ -929,31 +733,17 @@ az.plot_posterior(trace)</code></pre></div>
 <figure class="diagram" data-src="img/1-YXWSIPxUvoFJJi-mmYgSGQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 516.147987 230.137891" width="516" role="img" aria-label="Posterior densities of slope (mean 3.2), intercept (mean 2.2), and error (mean 1.1) with 94% HDIs for the Bayesian linear regression.">
  <g>
   <g>
-   <path d="M 0 230.13 
-L 516.14 230.13 
-L 516.14 0 
-L 0 0 
-L 0 230.13 
-z
-" style="fill: none"/>
+   <path d="M 0 230.13 516.14 230.13 516.14 0 0 0 0 230.13 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 11.50 201.99 
-L 157.39 201.99 
-L 157.39 24.89 
-L 11.50 24.89 
-L 11.50 201.99 
-z
-" style="fill: none"/>
+    <path d="M 11.50 201.99 157.39 201.99 157.39 24.89 11.50 24.89 11.50 201.99 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="m12af32-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="m12af32-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#m12af32-m6a9aebe293" x="12.45" y="201.99" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -987,724 +777,36 @@ L 0 4
    <g/>
    <g>
     <defs>
-     <path id="m12af32-mdfc131ed84" d="M 18.13 -34.63 
-L 18.13 -34.66 
-L 18.58 -34.67 
-L 19.02 -34.69 
-L 19.46 -34.71 
-L 19.91 -34.73 
-L 20.35 -34.76 
-L 20.80 -34.79 
-L 21.24 -34.82 
-L 21.68 -34.85 
-L 22.13 -34.88 
-L 22.57 -34.91 
-L 23.01 -34.93 
-L 23.46 -34.95 
-L 23.90 -34.96 
-L 24.34 -34.96 
-L 24.79 -34.96 
-L 25.23 -34.96 
-L 25.67 -34.95 
-L 26.12 -34.94 
-L 26.56 -34.93 
-L 27.00 -34.92 
-L 27.45 -34.91 
-L 27.89 -34.90 
-L 28.34 -34.89 
-L 28.78 -34.88 
-L 29.22 -34.88 
-L 29.67 -34.88 
-L 30.11 -34.89 
-L 30.55 -34.90 
-L 31.00 -34.93 
-L 31.44 -34.96 
-L 31.88 -35.00 
-L 32.33 -35.04 
-L 32.77 -35.08 
-L 33.21 -35.14 
-L 33.66 -35.19 
-L 34.10 -35.25 
-L 34.55 -35.32 
-L 34.99 -35.40 
-L 35.43 -35.49 
-L 35.88 -35.61 
-L 36.32 -35.75 
-L 36.76 -35.92 
-L 37.21 -36.10 
-L 37.65 -36.31 
-L 38.09 -36.52 
-L 38.54 -36.74 
-L 38.98 -36.95 
-L 39.42 -37.15 
-L 39.87 -37.34 
-L 40.31 -37.50 
-L 40.75 -37.65 
-L 41.20 -37.78 
-L 41.64 -37.90 
-L 42.09 -38.02 
-L 42.53 -38.15 
-L 42.97 -38.29 
-L 43.42 -38.46 
-L 43.86 -38.67 
-L 44.30 -38.90 
-L 44.75 -39.18 
-L 45.19 -39.50 
-L 45.63 -39.86 
-L 46.08 -40.24 
-L 46.52 -40.66 
-L 46.96 -41.09 
-L 47.41 -41.54 
-L 47.85 -42.00 
-L 48.30 -42.48 
-L 48.74 -42.98 
-L 49.18 -43.50 
-L 49.63 -44.04 
-L 50.07 -44.63 
-L 50.51 -45.26 
-L 50.96 -45.92 
-L 51.40 -46.63 
-L 51.84 -47.39 
-L 52.29 -48.19 
-L 52.73 -49.03 
-L 53.17 -49.92 
-L 53.62 -50.87 
-L 54.06 -51.88 
-L 54.50 -52.95 
-L 54.95 -54.10 
-L 55.39 -55.34 
-L 55.84 -56.67 
-L 56.28 -58.09 
-L 56.72 -59.62 
-L 57.17 -61.24 
-L 57.61 -62.95 
-L 58.05 -64.74 
-L 58.50 -66.60 
-L 58.94 -68.50 
-L 59.38 -70.42 
-L 59.83 -72.36 
-L 60.27 -74.29 
-L 60.71 -76.22 
-L 61.16 -78.15 
-L 61.60 -80.08 
-L 62.05 -82.02 
-L 62.49 -84.00 
-L 62.93 -86.02 
-L 63.38 -88.09 
-L 63.82 -90.24 
-L 64.26 -92.46 
-L 64.71 -94.77 
-L 65.15 -97.17 
-L 65.59 -99.66 
-L 66.04 -102.23 
-L 66.48 -104.87 
-L 66.92 -107.56 
-L 67.37 -110.30 
-L 67.81 -113.06 
-L 68.25 -115.83 
-L 68.70 -118.62 
-L 69.14 -121.43 
-L 69.59 -124.27 
-L 70.03 -127.16 
-L 70.47 -130.10 
-L 70.92 -133.10 
-L 71.36 -136.15 
-L 71.80 -139.24 
-L 72.25 -142.33 
-L 72.69 -145.42 
-L 73.13 -148.46 
-L 73.58 -151.45 
-L 74.02 -154.35 
-L 74.46 -157.14 
-L 74.91 -159.82 
-L 75.35 -162.37 
-L 75.80 -164.77 
-L 76.24 -167.04 
-L 76.68 -169.18 
-L 77.13 -171.21 
-L 77.57 -173.17 
-L 78.01 -175.07 
-L 78.46 -176.97 
-L 78.90 -178.90 
-L 79.34 -180.86 
-L 79.79 -182.88 
-L 80.23 -184.92 
-L 80.67 -186.96 
-L 81.12 -188.95 
-L 81.56 -190.82 
-L 82.00 -192.51 
-L 82.45 -193.99 
-L 82.89 -195.19 
-L 83.34 -196.11 
-L 83.78 -196.73 
-L 84.22 -197.06 
-L 84.67 -197.11 
-L 85.11 -196.90 
-L 85.55 -196.45 
-L 86.00 -195.77 
-L 86.44 -194.89 
-L 86.88 -193.80 
-L 87.33 -192.51 
-L 87.77 -191.05 
-L 88.21 -189.42 
-L 88.66 -187.63 
-L 89.10 -185.73 
-L 89.54 -183.72 
-L 89.99 -181.64 
-L 90.43 -179.51 
-L 90.88 -177.35 
-L 91.32 -175.17 
-L 91.76 -172.95 
-L 92.21 -170.70 
-L 92.65 -168.38 
-L 93.09 -165.98 
-L 93.54 -163.48 
-L 93.98 -160.85 
-L 94.42 -158.09 
-L 94.87 -155.20 
-L 95.31 -152.17 
-L 95.75 -149.01 
-L 96.20 -145.74 
-L 96.64 -142.38 
-L 97.09 -138.96 
-L 97.53 -135.51 
-L 97.97 -132.06 
-L 98.42 -128.67 
-L 98.86 -125.36 
-L 99.30 -122.16 
-L 99.75 -119.09 
-L 100.19 -116.17 
-L 100.63 -113.40 
-L 101.08 -110.75 
-L 101.52 -108.22 
-L 101.96 -105.77 
-L 102.41 -103.40 
-L 102.85 -101.07 
-L 103.29 -98.78 
-L 103.74 -96.54 
-L 104.18 -94.34 
-L 104.63 -92.21 
-L 105.07 -90.15 
-L 105.51 -88.17 
-L 105.96 -86.27 
-L 106.40 -84.43 
-L 106.84 -82.63 
-L 107.29 -80.84 
-L 107.73 -79.01 
-L 108.17 -77.14 
-L 108.62 -75.21 
-L 109.06 -73.22 
-L 109.50 -71.20 
-L 109.95 -69.17 
-L 110.39 -67.18 
-L 110.84 -65.25 
-L 111.28 -63.43 
-L 111.72 -61.74 
-L 112.17 -60.18 
-L 112.61 -58.75 
-L 113.05 -57.43 
-L 113.50 -56.20 
-L 113.94 -55.04 
-L 114.38 -53.93 
-L 114.83 -52.84 
-L 115.27 -51.77 
-L 115.71 -50.73 
-L 116.16 -49.70 
-L 116.60 -48.71 
-L 117.04 -47.76 
-L 117.49 -46.86 
-L 117.93 -46.02 
-L 118.38 -45.25 
-L 118.82 -44.55 
-L 119.26 -43.92 
-L 119.71 -43.36 
-L 120.15 -42.86 
-L 120.59 -42.41 
-L 121.04 -42.00 
-L 121.48 -41.63 
-L 121.92 -41.29 
-L 122.37 -40.96 
-L 122.81 -40.65 
-L 123.25 -40.34 
-L 123.70 -40.04 
-L 124.14 -39.73 
-L 124.59 -39.42 
-L 125.03 -39.10 
-L 125.47 -38.78 
-L 125.92 -38.45 
-L 126.36 -38.12 
-L 126.80 -37.79 
-L 127.25 -37.47 
-L 127.69 -37.17 
-L 128.13 -36.89 
-L 128.58 -36.64 
-L 129.02 -36.44 
-L 129.46 -36.26 
-L 129.91 -36.13 
-L 130.35 -36.02 
-L 130.79 -35.93 
-L 131.24 -35.86 
-L 131.68 -35.81 
-L 132.13 -35.75 
-L 132.57 -35.70 
-L 133.01 -35.65 
-L 133.46 -35.61 
-L 133.90 -35.57 
-L 134.34 -35.53 
-L 134.79 -35.50 
-L 135.23 -35.48 
-L 135.67 -35.46 
-L 136.12 -35.44 
-L 136.56 -35.42 
-L 137.00 -35.39 
-L 137.45 -35.36 
-L 137.89 -35.32 
-L 138.34 -35.27 
-L 138.78 -35.21 
-L 139.22 -35.16 
-L 139.67 -35.10 
-L 140.11 -35.05 
-L 140.55 -35.01 
-L 141.00 -34.97 
-L 141.44 -34.93 
-L 141.88 -34.91 
-L 142.33 -34.89 
-L 142.77 -34.88 
-L 143.21 -34.87 
-L 143.66 -34.86 
-L 144.10 -34.85 
-L 144.54 -34.84 
-L 144.99 -34.83 
-L 145.43 -34.82 
-L 145.88 -34.80 
-L 146.32 -34.79 
-L 146.76 -34.77 
-L 147.21 -34.75 
-L 147.65 -34.73 
-L 148.09 -34.72 
-L 148.54 -34.70 
-L 148.98 -34.69 
-L 149.42 -34.67 
-L 149.87 -34.66 
-L 150.31 -34.65 
-L 150.75 -34.65 
-L 150.75 -34.63 
-L 150.75 -34.63 
-L 150.31 -34.63 
-L 149.87 -34.63 
-L 149.42 -34.63 
-L 148.98 -34.63 
-L 148.54 -34.63 
-L 148.09 -34.63 
-L 147.65 -34.63 
-L 147.21 -34.63 
-L 146.76 -34.63 
-L 146.32 -34.63 
-L 145.88 -34.63 
-L 145.43 -34.63 
-L 144.99 -34.63 
-L 144.54 -34.63 
-L 144.10 -34.63 
-L 143.66 -34.63 
-L 143.21 -34.63 
-L 142.77 -34.63 
-L 142.33 -34.63 
-L 141.88 -34.63 
-L 141.44 -34.63 
-L 141.00 -34.63 
-L 140.55 -34.63 
-L 140.11 -34.63 
-L 139.67 -34.63 
-L 139.22 -34.63 
-L 138.78 -34.63 
-L 138.34 -34.63 
-L 137.89 -34.63 
-L 137.45 -34.63 
-L 137.00 -34.63 
-L 136.56 -34.63 
-L 136.12 -34.63 
-L 135.67 -34.63 
-L 135.23 -34.63 
-L 134.79 -34.63 
-L 134.34 -34.63 
-L 133.90 -34.63 
-L 133.46 -34.63 
-L 133.01 -34.63 
-L 132.57 -34.63 
-L 132.13 -34.63 
-L 131.68 -34.63 
-L 131.24 -34.63 
-L 130.79 -34.63 
-L 130.35 -34.63 
-L 129.91 -34.63 
-L 129.46 -34.63 
-L 129.02 -34.63 
-L 128.58 -34.63 
-L 128.13 -34.63 
-L 127.69 -34.63 
-L 127.25 -34.63 
-L 126.80 -34.63 
-L 126.36 -34.63 
-L 125.92 -34.63 
-L 125.47 -34.63 
-L 125.03 -34.63 
-L 124.59 -34.63 
-L 124.14 -34.63 
-L 123.70 -34.63 
-L 123.25 -34.63 
-L 122.81 -34.63 
-L 122.37 -34.63 
-L 121.92 -34.63 
-L 121.48 -34.63 
-L 121.04 -34.63 
-L 120.59 -34.63 
-L 120.15 -34.63 
-L 119.71 -34.63 
-L 119.26 -34.63 
-L 118.82 -34.63 
-L 118.38 -34.63 
-L 117.93 -34.63 
-L 117.49 -34.63 
-L 117.04 -34.63 
-L 116.60 -34.63 
-L 116.16 -34.63 
-L 115.71 -34.63 
-L 115.27 -34.63 
-L 114.83 -34.63 
-L 114.38 -34.63 
-L 113.94 -34.63 
-L 113.50 -34.63 
-L 113.05 -34.63 
-L 112.61 -34.63 
-L 112.17 -34.63 
-L 111.72 -34.63 
-L 111.28 -34.63 
-L 110.84 -34.63 
-L 110.39 -34.63 
-L 109.95 -34.63 
-L 109.50 -34.63 
-L 109.06 -34.63 
-L 108.62 -34.63 
-L 108.17 -34.63 
-L 107.73 -34.63 
-L 107.29 -34.63 
-L 106.84 -34.63 
-L 106.40 -34.63 
-L 105.96 -34.63 
-L 105.51 -34.63 
-L 105.07 -34.63 
-L 104.63 -34.63 
-L 104.18 -34.63 
-L 103.74 -34.63 
-L 103.29 -34.63 
-L 102.85 -34.63 
-L 102.41 -34.63 
-L 101.96 -34.63 
-L 101.52 -34.63 
-L 101.08 -34.63 
-L 100.63 -34.63 
-L 100.19 -34.63 
-L 99.75 -34.63 
-L 99.30 -34.63 
-L 98.86 -34.63 
-L 98.42 -34.63 
-L 97.97 -34.63 
-L 97.53 -34.63 
-L 97.09 -34.63 
-L 96.64 -34.63 
-L 96.20 -34.63 
-L 95.75 -34.63 
-L 95.31 -34.63 
-L 94.87 -34.63 
-L 94.42 -34.63 
-L 93.98 -34.63 
-L 93.54 -34.63 
-L 93.09 -34.63 
-L 92.65 -34.63 
-L 92.21 -34.63 
-L 91.76 -34.63 
-L 91.32 -34.63 
-L 90.88 -34.63 
-L 90.43 -34.63 
-L 89.99 -34.63 
-L 89.54 -34.63 
-L 89.10 -34.63 
-L 88.66 -34.63 
-L 88.21 -34.63 
-L 87.77 -34.63 
-L 87.33 -34.63 
-L 86.88 -34.63 
-L 86.44 -34.63 
-L 86.00 -34.63 
-L 85.55 -34.63 
-L 85.11 -34.63 
-L 84.67 -34.63 
-L 84.22 -34.63 
-L 83.78 -34.63 
-L 83.34 -34.63 
-L 82.89 -34.63 
-L 82.45 -34.63 
-L 82.00 -34.63 
-L 81.56 -34.63 
-L 81.12 -34.63 
-L 80.67 -34.63 
-L 80.23 -34.63 
-L 79.79 -34.63 
-L 79.34 -34.63 
-L 78.90 -34.63 
-L 78.46 -34.63 
-L 78.01 -34.63 
-L 77.57 -34.63 
-L 77.13 -34.63 
-L 76.68 -34.63 
-L 76.24 -34.63 
-L 75.80 -34.63 
-L 75.35 -34.63 
-L 74.91 -34.63 
-L 74.46 -34.63 
-L 74.02 -34.63 
-L 73.58 -34.63 
-L 73.13 -34.63 
-L 72.69 -34.63 
-L 72.25 -34.63 
-L 71.80 -34.63 
-L 71.36 -34.63 
-L 70.92 -34.63 
-L 70.47 -34.63 
-L 70.03 -34.63 
-L 69.59 -34.63 
-L 69.14 -34.63 
-L 68.70 -34.63 
-L 68.25 -34.63 
-L 67.81 -34.63 
-L 67.37 -34.63 
-L 66.92 -34.63 
-L 66.48 -34.63 
-L 66.04 -34.63 
-L 65.59 -34.63 
-L 65.15 -34.63 
-L 64.71 -34.63 
-L 64.26 -34.63 
-L 63.82 -34.63 
-L 63.38 -34.63 
-L 62.93 -34.63 
-L 62.49 -34.63 
-L 62.05 -34.63 
-L 61.60 -34.63 
-L 61.16 -34.63 
-L 60.71 -34.63 
-L 60.27 -34.63 
-L 59.83 -34.63 
-L 59.38 -34.63 
-L 58.94 -34.63 
-L 58.50 -34.63 
-L 58.05 -34.63 
-L 57.61 -34.63 
-L 57.17 -34.63 
-L 56.72 -34.63 
-L 56.28 -34.63 
-L 55.84 -34.63 
-L 55.39 -34.63 
-L 54.95 -34.63 
-L 54.50 -34.63 
-L 54.06 -34.63 
-L 53.62 -34.63 
-L 53.17 -34.63 
-L 52.73 -34.63 
-L 52.29 -34.63 
-L 51.84 -34.63 
-L 51.40 -34.63 
-L 50.96 -34.63 
-L 50.51 -34.63 
-L 50.07 -34.63 
-L 49.63 -34.63 
-L 49.18 -34.63 
-L 48.74 -34.63 
-L 48.30 -34.63 
-L 47.85 -34.63 
-L 47.41 -34.63 
-L 46.96 -34.63 
-L 46.52 -34.63 
-L 46.08 -34.63 
-L 45.63 -34.63 
-L 45.19 -34.63 
-L 44.75 -34.63 
-L 44.30 -34.63 
-L 43.86 -34.63 
-L 43.42 -34.63 
-L 42.97 -34.63 
-L 42.53 -34.63 
-L 42.09 -34.63 
-L 41.64 -34.63 
-L 41.20 -34.63 
-L 40.75 -34.63 
-L 40.31 -34.63 
-L 39.87 -34.63 
-L 39.42 -34.63 
-L 38.98 -34.63 
-L 38.54 -34.63 
-L 38.09 -34.63 
-L 37.65 -34.63 
-L 37.21 -34.63 
-L 36.76 -34.63 
-L 36.32 -34.63 
-L 35.88 -34.63 
-L 35.43 -34.63 
-L 34.99 -34.63 
-L 34.55 -34.63 
-L 34.10 -34.63 
-L 33.66 -34.63 
-L 33.21 -34.63 
-L 32.77 -34.63 
-L 32.33 -34.63 
-L 31.88 -34.63 
-L 31.44 -34.63 
-L 31.00 -34.63 
-L 30.55 -34.63 
-L 30.11 -34.63 
-L 29.67 -34.63 
-L 29.22 -34.63 
-L 28.78 -34.63 
-L 28.34 -34.63 
-L 27.89 -34.63 
-L 27.45 -34.63 
-L 27.00 -34.63 
-L 26.56 -34.63 
-L 26.12 -34.63 
-L 25.67 -34.63 
-L 25.23 -34.63 
-L 24.79 -34.63 
-L 24.34 -34.63 
-L 23.90 -34.63 
-L 23.46 -34.63 
-L 23.01 -34.63 
-L 22.57 -34.63 
-L 22.13 -34.63 
-L 21.68 -34.63 
-L 21.24 -34.63 
-L 20.80 -34.63 
-L 20.35 -34.63 
-L 19.91 -34.63 
-L 19.46 -34.63 
-L 19.02 -34.63 
-L 18.58 -34.63 
-L 18.13 -34.63 
-z
-"/>
+     <path id="m12af32-mdfc131ed84" d="M 18.13 -34.63 18.13 -34.66 18.58 -34.67 19.02 -34.69 19.46 -34.71 19.91 -34.73 20.35 -34.76 20.80 -34.79 21.24 -34.82 21.68 -34.85 22.13 -34.88 22.57 -34.91 23.01 -34.93 23.46 -34.95 23.90 -34.96 24.34 -34.96 24.79 -34.96 25.23 -34.96 25.67 -34.95 26.12 -34.94 26.56 -34.93 27.00 -34.92 27.45 -34.91 27.89 -34.90 28.34 -34.89 28.78 -34.88 29.22 -34.88 29.67 -34.88 30.11 -34.89 30.55 -34.90 31.00 -34.93 31.44 -34.96 31.88 -35.00 32.33 -35.04 32.77 -35.08 33.21 -35.14 33.66 -35.19 34.10 -35.25 34.55 -35.32 34.99 -35.40 35.43 -35.49 35.88 -35.61 36.32 -35.75 36.76 -35.92 37.21 -36.10 37.65 -36.31 38.09 -36.52 38.54 -36.74 38.98 -36.95 39.42 -37.15 39.87 -37.34 40.31 -37.50 40.75 -37.65 41.20 -37.78 41.64 -37.90 42.09 -38.02 42.53 -38.15 42.97 -38.29 43.42 -38.46 43.86 -38.67 44.30 -38.90 44.75 -39.18 45.19 -39.50 45.63 -39.86 46.08 -40.24 46.52 -40.66 46.96 -41.09 47.41 -41.54 47.85 -42.00 48.30 -42.48 48.74 -42.98 49.18 -43.50 49.63 -44.04 50.07 -44.63 50.51 -45.26 50.96 -45.92 51.40 -46.63 51.84 -47.39 52.29 -48.19 52.73 -49.03 53.17 -49.92 53.62 -50.87 54.06 -51.88 54.50 -52.95 54.95 -54.10 55.39 -55.34 55.84 -56.67 56.28 -58.09 56.72 -59.62 57.17 -61.24 57.61 -62.95 58.05 -64.74 58.50 -66.60 58.94 -68.50 59.38 -70.42 59.83 -72.36 60.27 -74.29 60.71 -76.22 61.16 -78.15 61.60 -80.08 62.05 -82.02 62.49 -84.00 62.93 -86.02 63.38 -88.09 63.82 -90.24 64.26 -92.46 64.71 -94.77 65.15 -97.17 65.59 -99.66 66.04 -102.23 66.48 -104.87 66.92 -107.56 67.37 -110.30 67.81 -113.06 68.25 -115.83 68.70 -118.62 69.14 -121.43 69.59 -124.27 70.03 -127.16 70.47 -130.10 70.92 -133.10 71.36 -136.15 71.80 -139.24 72.25 -142.33 72.69 -145.42 73.13 -148.46 73.58 -151.45 74.02 -154.35 74.46 -157.14 74.91 -159.82 75.35 -162.37 75.80 -164.77 76.24 -167.04 76.68 -169.18 77.13 -171.21 77.57 -173.17 78.01 -175.07 78.46 -176.97 78.90 -178.90 79.34 -180.86 79.79 -182.88 80.23 -184.92 80.67 -186.96 81.12 -188.95 81.56 -190.82 82.00 -192.51 82.45 -193.99 82.89 -195.19 83.34 -196.11 83.78 -196.73 84.22 -197.06 84.67 -197.11 85.11 -196.90 85.55 -196.45 86.00 -195.77 86.44 -194.89 86.88 -193.80 87.33 -192.51 87.77 -191.05 88.21 -189.42 88.66 -187.63 89.10 -185.73 89.54 -183.72 89.99 -181.64 90.43 -179.51 90.88 -177.35 91.32 -175.17 91.76 -172.95 92.21 -170.70 92.65 -168.38 93.09 -165.98 93.54 -163.48 93.98 -160.85 94.42 -158.09 94.87 -155.20 95.31 -152.17 95.75 -149.01 96.20 -145.74 96.64 -142.38 97.09 -138.96 97.53 -135.51 97.97 -132.06 98.42 -128.67 98.86 -125.36 99.30 -122.16 99.75 -119.09 100.19 -116.17 100.63 -113.40 101.08 -110.75 101.52 -108.22 101.96 -105.77 102.41 -103.40 102.85 -101.07 103.29 -98.78 103.74 -96.54 104.18 -94.34 104.63 -92.21 105.07 -90.15 105.51 -88.17 105.96 -86.27 106.40 -84.43 106.84 -82.63 107.29 -80.84 107.73 -79.01 108.17 -77.14 108.62 -75.21 109.06 -73.22 109.50 -71.20 109.95 -69.17 110.39 -67.18 110.84 -65.25 111.28 -63.43 111.72 -61.74 112.17 -60.18 112.61 -58.75 113.05 -57.43 113.50 -56.20 113.94 -55.04 114.38 -53.93 114.83 -52.84 115.27 -51.77 115.71 -50.73 116.16 -49.70 116.60 -48.71 117.04 -47.76 117.49 -46.86 117.93 -46.02 118.38 -45.25 118.82 -44.55 119.26 -43.92 119.71 -43.36 120.15 -42.86 120.59 -42.41 121.04 -42.00 121.48 -41.63 121.92 -41.29 122.37 -40.96 122.81 -40.65 123.25 -40.34 123.70 -40.04 124.14 -39.73 124.59 -39.42 125.03 -39.10 125.47 -38.78 125.92 -38.45 126.36 -38.12 126.80 -37.79 127.25 -37.47 127.69 -37.17 128.13 -36.89 128.58 -36.64 129.02 -36.44 129.46 -36.26 129.91 -36.13 130.35 -36.02 130.79 -35.93 131.24 -35.86 131.68 -35.81 132.13 -35.75 132.57 -35.70 133.01 -35.65 133.46 -35.61 133.90 -35.57 134.34 -35.53 134.79 -35.50 135.23 -35.48 135.67 -35.46 136.12 -35.44 136.56 -35.42 137.00 -35.39 137.45 -35.36 137.89 -35.32 138.34 -35.27 138.78 -35.21 139.22 -35.16 139.67 -35.10 140.11 -35.05 140.55 -35.01 141.00 -34.97 141.44 -34.93 141.88 -34.91 142.33 -34.89 142.77 -34.88 143.21 -34.87 143.66 -34.86 144.10 -34.85 144.54 -34.84 144.99 -34.83 145.43 -34.82 145.88 -34.80 146.32 -34.79 146.76 -34.77 147.21 -34.75 147.65 -34.73 148.09 -34.72 148.54 -34.70 148.98 -34.69 149.42 -34.67 149.87 -34.66 150.31 -34.65 150.75 -34.65 150.75 -34.63 150.75 -34.63 150.31 -34.63 149.87 -34.63 149.42 -34.63 148.98 -34.63 148.54 -34.63 148.09 -34.63 147.65 -34.63 147.21 -34.63 146.76 -34.63 146.32 -34.63 145.88 -34.63 145.43 -34.63 144.99 -34.63 144.54 -34.63 144.10 -34.63 143.66 -34.63 143.21 -34.63 142.77 -34.63 142.33 -34.63 141.88 -34.63 141.44 -34.63 141.00 -34.63 140.55 -34.63 140.11 -34.63 139.67 -34.63 139.22 -34.63 138.78 -34.63 138.34 -34.63 137.89 -34.63 137.45 -34.63 137.00 -34.63 136.56 -34.63 136.12 -34.63 135.67 -34.63 135.23 -34.63 134.79 -34.63 134.34 -34.63 133.90 -34.63 133.46 -34.63 133.01 -34.63 132.57 -34.63 132.13 -34.63 131.68 -34.63 131.24 -34.63 130.79 -34.63 130.35 -34.63 129.91 -34.63 129.46 -34.63 129.02 -34.63 128.58 -34.63 128.13 -34.63 127.69 -34.63 127.25 -34.63 126.80 -34.63 126.36 -34.63 125.92 -34.63 125.47 -34.63 125.03 -34.63 124.59 -34.63 124.14 -34.63 123.70 -34.63 123.25 -34.63 122.81 -34.63 122.37 -34.63 121.92 -34.63 121.48 -34.63 121.04 -34.63 120.59 -34.63 120.15 -34.63 119.71 -34.63 119.26 -34.63 118.82 -34.63 118.38 -34.63 117.93 -34.63 117.49 -34.63 117.04 -34.63 116.60 -34.63 116.16 -34.63 115.71 -34.63 115.27 -34.63 114.83 -34.63 114.38 -34.63 113.94 -34.63 113.50 -34.63 113.05 -34.63 112.61 -34.63 112.17 -34.63 111.72 -34.63 111.28 -34.63 110.84 -34.63 110.39 -34.63 109.95 -34.63 109.50 -34.63 109.06 -34.63 108.62 -34.63 108.17 -34.63 107.73 -34.63 107.29 -34.63 106.84 -34.63 106.40 -34.63 105.96 -34.63 105.51 -34.63 105.07 -34.63 104.63 -34.63 104.18 -34.63 103.74 -34.63 103.29 -34.63 102.85 -34.63 102.41 -34.63 101.96 -34.63 101.52 -34.63 101.08 -34.63 100.63 -34.63 100.19 -34.63 99.75 -34.63 99.30 -34.63 98.86 -34.63 98.42 -34.63 97.97 -34.63 97.53 -34.63 97.09 -34.63 96.64 -34.63 96.20 -34.63 95.75 -34.63 95.31 -34.63 94.87 -34.63 94.42 -34.63 93.98 -34.63 93.54 -34.63 93.09 -34.63 92.65 -34.63 92.21 -34.63 91.76 -34.63 91.32 -34.63 90.88 -34.63 90.43 -34.63 89.99 -34.63 89.54 -34.63 89.10 -34.63 88.66 -34.63 88.21 -34.63 87.77 -34.63 87.33 -34.63 86.88 -34.63 86.44 -34.63 86.00 -34.63 85.55 -34.63 85.11 -34.63 84.67 -34.63 84.22 -34.63 83.78 -34.63 83.34 -34.63 82.89 -34.63 82.45 -34.63 82.00 -34.63 81.56 -34.63 81.12 -34.63 80.67 -34.63 80.23 -34.63 79.79 -34.63 79.34 -34.63 78.90 -34.63 78.46 -34.63 78.01 -34.63 77.57 -34.63 77.13 -34.63 76.68 -34.63 76.24 -34.63 75.80 -34.63 75.35 -34.63 74.91 -34.63 74.46 -34.63 74.02 -34.63 73.58 -34.63 73.13 -34.63 72.69 -34.63 72.25 -34.63 71.80 -34.63 71.36 -34.63 70.92 -34.63 70.47 -34.63 70.03 -34.63 69.59 -34.63 69.14 -34.63 68.70 -34.63 68.25 -34.63 67.81 -34.63 67.37 -34.63 66.92 -34.63 66.48 -34.63 66.04 -34.63 65.59 -34.63 65.15 -34.63 64.71 -34.63 64.26 -34.63 63.82 -34.63 63.38 -34.63 62.93 -34.63 62.49 -34.63 62.05 -34.63 61.60 -34.63 61.16 -34.63 60.71 -34.63 60.27 -34.63 59.83 -34.63 59.38 -34.63 58.94 -34.63 58.50 -34.63 58.05 -34.63 57.61 -34.63 57.17 -34.63 56.72 -34.63 56.28 -34.63 55.84 -34.63 55.39 -34.63 54.95 -34.63 54.50 -34.63 54.06 -34.63 53.62 -34.63 53.17 -34.63 52.73 -34.63 52.29 -34.63 51.84 -34.63 51.40 -34.63 50.96 -34.63 50.51 -34.63 50.07 -34.63 49.63 -34.63 49.18 -34.63 48.74 -34.63 48.30 -34.63 47.85 -34.63 47.41 -34.63 46.96 -34.63 46.52 -34.63 46.08 -34.63 45.63 -34.63 45.19 -34.63 44.75 -34.63 44.30 -34.63 43.86 -34.63 43.42 -34.63 42.97 -34.63 42.53 -34.63 42.09 -34.63 41.64 -34.63 41.20 -34.63 40.75 -34.63 40.31 -34.63 39.87 -34.63 39.42 -34.63 38.98 -34.63 38.54 -34.63 38.09 -34.63 37.65 -34.63 37.21 -34.63 36.76 -34.63 36.32 -34.63 35.88 -34.63 35.43 -34.63 34.99 -34.63 34.55 -34.63 34.10 -34.63 33.66 -34.63 33.21 -34.63 32.77 -34.63 32.33 -34.63 31.88 -34.63 31.44 -34.63 31.00 -34.63 30.55 -34.63 30.11 -34.63 29.67 -34.63 29.22 -34.63 28.78 -34.63 28.34 -34.63 27.89 -34.63 27.45 -34.63 27.00 -34.63 26.56 -34.63 26.12 -34.63 25.67 -34.63 25.23 -34.63 24.79 -34.63 24.34 -34.63 23.90 -34.63 23.46 -34.63 23.01 -34.63 22.57 -34.63 22.13 -34.63 21.68 -34.63 21.24 -34.63 20.80 -34.63 20.35 -34.63 19.91 -34.63 19.46 -34.63 19.02 -34.63 18.58 -34.63 18.13 -34.63 z"/>
     </defs>
     <g clip-path="url(#m12af32-pf380c185ca)">
      <use xlink:href="#m12af32-mdfc131ed84" x="0" y="230.13" style="fill: var(--primary-soft)"/>
     </g>
    </g>
    <g>
-    <path d="M 18.13 195.47 
-L 21.68 195.28 
-L 24.79 195.16 
-L 31.88 195.13 
-L 34.99 194.73 
-L 36.32 194.38 
-L 38.09 193.61 
-L 40.31 192.63 
-L 44.30 191.22 
-L 45.63 190.27 
-L 47.41 188.59 
-L 49.18 186.63 
-L 50.51 184.87 
-L 51.84 182.74 
-L 53.17 180.21 
-L 54.50 177.18 
-L 55.84 173.46 
-L 57.17 168.89 
-L 58.94 161.63 
-L 63.38 142.03 
-L 65.15 132.96 
-L 66.92 122.56 
-L 70.47 100.03 
-L 75.35 67.76 
-L 76.68 60.94 
-L 79.34 49.26 
-L 82.00 37.61 
-L 82.89 34.94 
-L 83.34 34.02 
-L 83.78 33.40 
-L 84.22 33.07 
-L 84.67 33.02 
-L 85.11 33.23 
-L 85.55 33.68 
-L 86.00 34.35 
-L 86.88 36.33 
-L 87.77 39.08 
-L 88.66 42.49 
-L 90.43 50.62 
-L 92.65 61.75 
-L 93.98 69.28 
-L 95.31 77.96 
-L 97.09 91.17 
-L 99.75 111.04 
-L 101.08 119.38 
-L 102.85 129.06 
-L 105.07 139.98 
-L 106.84 147.50 
-L 109.06 156.90 
-L 111.28 166.69 
-L 112.61 171.38 
-L 113.94 175.09 
-L 116.16 180.43 
-L 117.49 183.27 
-L 118.82 185.58 
-L 119.71 186.77 
-L 121.04 188.13 
-L 122.81 189.48 
-L 129.02 193.69 
-L 130.35 194.11 
-L 132.57 194.43 
-L 135.67 194.67 
-L 138.78 194.91 
-L 141.88 195.22 
-L 150.75 195.48 
-L 150.75 195.48 
-" clip-path="url(#m12af32-pf380c185ca)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
+    <path d="M 18.13 195.47 21.68 195.28 24.79 195.16 31.88 195.13 34.99 194.73 36.32 194.38 38.09 193.61 40.31 192.63 44.30 191.22 45.63 190.27 47.41 188.59 49.18 186.63 50.51 184.87 51.84 182.74 53.17 180.21 54.50 177.18 55.84 173.46 57.17 168.89 58.94 161.63 63.38 142.03 65.15 132.96 66.92 122.56 70.47 100.03 75.35 67.76 76.68 60.94 79.34 49.26 82.00 37.61 82.89 34.94 83.34 34.02 83.78 33.40 84.22 33.07 84.67 33.02 85.11 33.23 85.55 33.68 86.00 34.35 86.88 36.33 87.77 39.08 88.66 42.49 90.43 50.62 92.65 61.75 93.98 69.28 95.31 77.96 97.09 91.17 99.75 111.04 101.08 119.38 102.85 129.06 105.07 139.98 106.84 147.50 109.06 156.90 111.28 166.69 112.61 171.38 113.94 175.09 116.16 180.43 117.49 183.27 118.82 185.58 119.71 186.77 121.04 188.13 122.81 189.48 129.02 193.69 130.35 194.11 132.57 194.43 135.67 194.67 138.78 194.91 141.88 195.22 150.75 195.48 150.75 195.48" clip-path="url(#m12af32-pf380c185ca)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 56.88 195.49 
-L 112.11 195.49 
-" style="fill: none; stroke: var(--text); stroke-width: 3"/>
+    <path d="M 56.88 195.49 112.11 195.49" style="fill: none; stroke: var(--text); stroke-width: 3"/>
    </g>
    <g>
-    <path d="M 11.50 201.99 
-L 157.39 201.99 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 11.50 201.99 157.39 201.99" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <g>
-     <path d="M 53.81 98.76 
-L 115.12 98.76 
-L 115.12 84.26 
-L 53.81 84.26 
-z
-" style="fill: var(--bg); opacity: 0.8"/>
+     <path d="M 53.81 98.76 115.12 98.76 115.12 84.26 53.81 84.26 z" style="fill: var(--bg); opacity: 0.8"/>
     </g>
     <text style="font-size: 12.5px;  text-anchor: middle; fill: var(--text)" x="84.46" y="94.76" transform="rotate(-0 84.46 94.76)">mean 3.2</text>
    </g>
    <g>
     <g>
-     <path d="M 46.38 178.21 
-L 67.38 178.21 
-L 67.38 164.29 
-L 46.38 164.29 
-z
-" style="fill: var(--bg); opacity: 0.8"/>
+     <path d="M 46.38 178.21 67.38 178.21 67.38 164.29 46.38 164.29 z" style="fill: var(--bg); opacity: 0.8"/>
     </g>
     <text style="font-size: 12px;  text-anchor: middle; fill: var(--text-muted)" x="56.88" y="174.37" transform="rotate(-0 56.88 174.37)">2.7</text>
    </g>
    <g>
     <g>
-     <path d="M 101.61 178.21 
-L 122.61 178.21 
-L 122.61 164.29 
-L 101.61 164.29 
-z
-" style="fill: var(--bg); opacity: 0.8"/>
+     <path d="M 101.61 178.21 122.61 178.21 122.61 164.29 101.61 164.29 z" style="fill: var(--bg); opacity: 0.8"/>
     </g>
     <text style="font-size: 12px;  text-anchor: middle; fill: var(--text-muted)" x="112.11" y="174.37" transform="rotate(-0 112.11 174.37)">3.7</text>
    </g>
@@ -1714,13 +816,7 @@ z
   </g>
   <g>
    <g>
-    <path d="M 186.56 201.99 
-L 332.44 201.99 
-L 332.44 24.89 
-L 186.56 24.89 
-L 186.56 201.99 
-z
-" style="fill: none"/>
+    <path d="M 186.56 201.99 332.44 201.99 332.44 24.89 186.56 24.89 186.56 201.99 z" style="fill: none"/>
    </g>
    <g>
     <g>
@@ -1757,726 +853,36 @@ z
    <g/>
    <g>
     <defs>
-     <path id="m12af32-m231fdf285d" d="M 193.19 -34.63 
-L 193.19 -34.66 
-L 193.64 -34.67 
-L 194.08 -34.69 
-L 194.52 -34.71 
-L 194.97 -34.74 
-L 195.41 -34.77 
-L 195.85 -34.80 
-L 196.30 -34.83 
-L 196.74 -34.85 
-L 197.18 -34.86 
-L 197.63 -34.87 
-L 198.07 -34.86 
-L 198.52 -34.85 
-L 198.96 -34.82 
-L 199.40 -34.80 
-L 199.85 -34.78 
-L 200.29 -34.76 
-L 200.73 -34.74 
-L 201.18 -34.74 
-L 201.62 -34.74 
-L 202.06 -34.75 
-L 202.51 -34.78 
-L 202.95 -34.81 
-L 203.39 -34.86 
-L 203.84 -34.91 
-L 204.28 -34.98 
-L 204.73 -35.06 
-L 205.17 -35.14 
-L 205.61 -35.23 
-L 206.06 -35.31 
-L 206.50 -35.39 
-L 206.94 -35.45 
-L 207.39 -35.50 
-L 207.83 -35.53 
-L 208.27 -35.54 
-L 208.72 -35.54 
-L 209.16 -35.54 
-L 209.60 -35.55 
-L 210.05 -35.57 
-L 210.49 -35.61 
-L 210.93 -35.68 
-L 211.38 -35.78 
-L 211.82 -35.90 
-L 212.27 -36.05 
-L 212.71 -36.22 
-L 213.15 -36.39 
-L 213.60 -36.57 
-L 214.04 -36.75 
-L 214.48 -36.93 
-L 214.93 -37.12 
-L 215.37 -37.33 
-L 215.81 -37.56 
-L 216.26 -37.81 
-L 216.70 -38.09 
-L 217.14 -38.39 
-L 217.59 -38.72 
-L 218.03 -39.06 
-L 218.47 -39.43 
-L 218.92 -39.81 
-L 219.36 -40.22 
-L 219.81 -40.66 
-L 220.25 -41.15 
-L 220.69 -41.68 
-L 221.14 -42.27 
-L 221.58 -42.92 
-L 222.02 -43.63 
-L 222.47 -44.39 
-L 222.91 -45.21 
-L 223.35 -46.09 
-L 223.80 -47.01 
-L 224.24 -47.98 
-L 224.68 -48.97 
-L 225.13 -49.95 
-L 225.57 -50.89 
-L 226.02 -51.78 
-L 226.46 -52.60 
-L 226.90 -53.35 
-L 227.35 -54.08 
-L 227.79 -54.83 
-L 228.23 -55.66 
-L 228.68 -56.63 
-L 229.12 -57.78 
-L 229.56 -59.17 
-L 230.01 -60.79 
-L 230.45 -62.66 
-L 230.89 -64.74 
-L 231.34 -67.00 
-L 231.78 -69.40 
-L 232.22 -71.90 
-L 232.67 -74.44 
-L 233.11 -77.01 
-L 233.56 -79.57 
-L 234.00 -82.10 
-L 234.44 -84.63 
-L 234.89 -87.14 
-L 235.33 -89.66 
-L 235.77 -92.23 
-L 236.22 -94.86 
-L 236.66 -97.62 
-L 237.10 -100.54 
-L 237.55 -103.66 
-L 237.99 -107.03 
-L 238.43 -110.67 
-L 238.88 -114.59 
-L 239.32 -118.76 
-L 239.77 -123.14 
-L 240.21 -127.64 
-L 240.65 -132.18 
-L 241.10 -136.64 
-L 241.54 -140.92 
-L 241.98 -144.95 
-L 242.43 -148.70 
-L 242.87 -152.15 
-L 243.31 -155.34 
-L 243.76 -158.35 
-L 244.20 -161.22 
-L 244.64 -164.05 
-L 245.09 -166.87 
-L 245.53 -169.72 
-L 245.97 -172.62 
-L 246.42 -175.53 
-L 246.86 -178.42 
-L 247.31 -181.22 
-L 247.75 -183.87 
-L 248.19 -186.32 
-L 248.64 -188.51 
-L 249.08 -190.43 
-L 249.52 -192.07 
-L 249.97 -193.44 
-L 250.41 -194.58 
-L 250.85 -195.50 
-L 251.30 -196.21 
-L 251.74 -196.73 
-L 252.18 -197.03 
-L 252.63 -197.11 
-L 253.07 -196.95 
-L 253.52 -196.54 
-L 253.96 -195.91 
-L 254.40 -195.06 
-L 254.85 -194.02 
-L 255.29 -192.83 
-L 255.73 -191.48 
-L 256.18 -189.98 
-L 256.62 -188.32 
-L 257.06 -186.51 
-L 257.51 -184.53 
-L 257.95 -182.40 
-L 258.39 -180.11 
-L 258.84 -177.67 
-L 259.28 -175.06 
-L 259.72 -172.28 
-L 260.17 -169.29 
-L 260.61 -166.06 
-L 261.06 -162.59 
-L 261.50 -158.89 
-L 261.94 -154.98 
-L 262.39 -150.91 
-L 262.83 -146.72 
-L 263.27 -142.45 
-L 263.72 -138.14 
-L 264.16 -133.82 
-L 264.60 -129.53 
-L 265.05 -125.29 
-L 265.49 -121.14 
-L 265.93 -117.11 
-L 266.38 -113.25 
-L 266.82 -109.57 
-L 267.27 -106.09 
-L 267.71 -102.80 
-L 268.15 -99.69 
-L 268.60 -96.73 
-L 269.04 -93.90 
-L 269.48 -91.16 
-L 269.93 -88.49 
-L 270.37 -85.90 
-L 270.81 -83.36 
-L 271.26 -80.90 
-L 271.70 -78.50 
-L 272.14 -76.17 
-L 272.59 -73.91 
-L 273.03 -71.71 
-L 273.47 -69.57 
-L 273.92 -67.48 
-L 274.36 -65.47 
-L 274.81 -63.54 
-L 275.25 -61.70 
-L 275.69 -59.96 
-L 276.14 -58.33 
-L 276.58 -56.78 
-L 277.02 -55.32 
-L 277.47 -53.91 
-L 277.91 -52.55 
-L 278.35 -51.22 
-L 278.80 -49.92 
-L 279.24 -48.68 
-L 279.68 -47.50 
-L 280.13 -46.40 
-L 280.57 -45.39 
-L 281.01 -44.49 
-L 281.46 -43.69 
-L 281.90 -42.98 
-L 282.35 -42.34 
-L 282.79 -41.76 
-L 283.23 -41.22 
-L 283.68 -40.72 
-L 284.12 -40.26 
-L 284.56 -39.84 
-L 285.01 -39.45 
-L 285.45 -39.10 
-L 285.89 -38.77 
-L 286.34 -38.47 
-L 286.78 -38.19 
-L 287.22 -37.92 
-L 287.67 -37.67 
-L 288.11 -37.44 
-L 288.56 -37.23 
-L 289.00 -37.05 
-L 289.44 -36.88 
-L 289.89 -36.74 
-L 290.33 -36.62 
-L 290.77 -36.50 
-L 291.22 -36.39 
-L 291.66 -36.27 
-L 292.10 -36.15 
-L 292.55 -36.02 
-L 292.99 -35.89 
-L 293.43 -35.76 
-L 293.88 -35.63 
-L 294.32 -35.53 
-L 294.76 -35.43 
-L 295.21 -35.36 
-L 295.65 -35.30 
-L 296.10 -35.25 
-L 296.54 -35.21 
-L 296.98 -35.18 
-L 297.43 -35.14 
-L 297.87 -35.11 
-L 298.31 -35.07 
-L 298.76 -35.03 
-L 299.20 -34.99 
-L 299.64 -34.97 
-L 300.09 -34.94 
-L 300.53 -34.92 
-L 300.97 -34.91 
-L 301.42 -34.89 
-L 301.86 -34.88 
-L 302.31 -34.86 
-L 302.75 -34.84 
-L 303.19 -34.82 
-L 303.64 -34.79 
-L 304.08 -34.77 
-L 304.52 -34.74 
-L 304.97 -34.72 
-L 305.41 -34.70 
-L 305.85 -34.68 
-L 306.30 -34.67 
-L 306.74 -34.65 
-L 307.18 -34.65 
-L 307.63 -34.64 
-L 308.07 -34.64 
-L 308.51 -34.64 
-L 308.96 -34.64 
-L 309.40 -34.63 
-L 309.85 -34.63 
-L 310.29 -34.63 
-L 310.73 -34.63 
-L 311.18 -34.63 
-L 311.62 -34.63 
-L 312.06 -34.63 
-L 312.51 -34.63 
-L 312.95 -34.63 
-L 313.39 -34.63 
-L 313.84 -34.63 
-L 314.28 -34.63 
-L 314.72 -34.63 
-L 315.17 -34.63 
-L 315.61 -34.63 
-L 316.06 -34.63 
-L 316.50 -34.64 
-L 316.94 -34.64 
-L 317.39 -34.64 
-L 317.83 -34.64 
-L 318.27 -34.64 
-L 318.72 -34.65 
-L 319.16 -34.66 
-L 319.60 -34.67 
-L 320.05 -34.68 
-L 320.49 -34.69 
-L 320.93 -34.70 
-L 321.38 -34.71 
-L 321.82 -34.72 
-L 322.26 -34.72 
-L 322.71 -34.72 
-L 323.15 -34.71 
-L 323.60 -34.70 
-L 324.04 -34.69 
-L 324.48 -34.67 
-L 324.93 -34.66 
-L 325.37 -34.65 
-L 325.81 -34.65 
-L 325.81 -34.63 
-L 325.81 -34.63 
-L 325.37 -34.63 
-L 324.93 -34.63 
-L 324.48 -34.63 
-L 324.04 -34.63 
-L 323.60 -34.63 
-L 323.15 -34.63 
-L 322.71 -34.63 
-L 322.26 -34.63 
-L 321.82 -34.63 
-L 321.38 -34.63 
-L 320.93 -34.63 
-L 320.49 -34.63 
-L 320.05 -34.63 
-L 319.60 -34.63 
-L 319.16 -34.63 
-L 318.72 -34.63 
-L 318.27 -34.63 
-L 317.83 -34.63 
-L 317.39 -34.63 
-L 316.94 -34.63 
-L 316.50 -34.63 
-L 316.06 -34.63 
-L 315.61 -34.63 
-L 315.17 -34.63 
-L 314.72 -34.63 
-L 314.28 -34.63 
-L 313.84 -34.63 
-L 313.39 -34.63 
-L 312.95 -34.63 
-L 312.51 -34.63 
-L 312.06 -34.63 
-L 311.62 -34.63 
-L 311.18 -34.63 
-L 310.73 -34.63 
-L 310.29 -34.63 
-L 309.85 -34.63 
-L 309.40 -34.63 
-L 308.96 -34.63 
-L 308.51 -34.63 
-L 308.07 -34.63 
-L 307.63 -34.63 
-L 307.18 -34.63 
-L 306.74 -34.63 
-L 306.30 -34.63 
-L 305.85 -34.63 
-L 305.41 -34.63 
-L 304.97 -34.63 
-L 304.52 -34.63 
-L 304.08 -34.63 
-L 303.64 -34.63 
-L 303.19 -34.63 
-L 302.75 -34.63 
-L 302.31 -34.63 
-L 301.86 -34.63 
-L 301.42 -34.63 
-L 300.97 -34.63 
-L 300.53 -34.63 
-L 300.09 -34.63 
-L 299.64 -34.63 
-L 299.20 -34.63 
-L 298.76 -34.63 
-L 298.31 -34.63 
-L 297.87 -34.63 
-L 297.43 -34.63 
-L 296.98 -34.63 
-L 296.54 -34.63 
-L 296.10 -34.63 
-L 295.65 -34.63 
-L 295.21 -34.63 
-L 294.76 -34.63 
-L 294.32 -34.63 
-L 293.88 -34.63 
-L 293.43 -34.63 
-L 292.99 -34.63 
-L 292.55 -34.63 
-L 292.10 -34.63 
-L 291.66 -34.63 
-L 291.22 -34.63 
-L 290.77 -34.63 
-L 290.33 -34.63 
-L 289.89 -34.63 
-L 289.44 -34.63 
-L 289.00 -34.63 
-L 288.56 -34.63 
-L 288.11 -34.63 
-L 287.67 -34.63 
-L 287.22 -34.63 
-L 286.78 -34.63 
-L 286.34 -34.63 
-L 285.89 -34.63 
-L 285.45 -34.63 
-L 285.01 -34.63 
-L 284.56 -34.63 
-L 284.12 -34.63 
-L 283.68 -34.63 
-L 283.23 -34.63 
-L 282.79 -34.63 
-L 282.35 -34.63 
-L 281.90 -34.63 
-L 281.46 -34.63 
-L 281.01 -34.63 
-L 280.57 -34.63 
-L 280.13 -34.63 
-L 279.68 -34.63 
-L 279.24 -34.63 
-L 278.80 -34.63 
-L 278.35 -34.63 
-L 277.91 -34.63 
-L 277.47 -34.63 
-L 277.02 -34.63 
-L 276.58 -34.63 
-L 276.14 -34.63 
-L 275.69 -34.63 
-L 275.25 -34.63 
-L 274.81 -34.63 
-L 274.36 -34.63 
-L 273.92 -34.63 
-L 273.47 -34.63 
-L 273.03 -34.63 
-L 272.59 -34.63 
-L 272.14 -34.63 
-L 271.70 -34.63 
-L 271.26 -34.63 
-L 270.81 -34.63 
-L 270.37 -34.63 
-L 269.93 -34.63 
-L 269.48 -34.63 
-L 269.04 -34.63 
-L 268.60 -34.63 
-L 268.15 -34.63 
-L 267.71 -34.63 
-L 267.27 -34.63 
-L 266.82 -34.63 
-L 266.38 -34.63 
-L 265.93 -34.63 
-L 265.49 -34.63 
-L 265.05 -34.63 
-L 264.60 -34.63 
-L 264.16 -34.63 
-L 263.72 -34.63 
-L 263.27 -34.63 
-L 262.83 -34.63 
-L 262.39 -34.63 
-L 261.94 -34.63 
-L 261.50 -34.63 
-L 261.06 -34.63 
-L 260.61 -34.63 
-L 260.17 -34.63 
-L 259.72 -34.63 
-L 259.28 -34.63 
-L 258.84 -34.63 
-L 258.39 -34.63 
-L 257.95 -34.63 
-L 257.51 -34.63 
-L 257.06 -34.63 
-L 256.62 -34.63 
-L 256.18 -34.63 
-L 255.73 -34.63 
-L 255.29 -34.63 
-L 254.85 -34.63 
-L 254.40 -34.63 
-L 253.96 -34.63 
-L 253.52 -34.63 
-L 253.07 -34.63 
-L 252.63 -34.63 
-L 252.18 -34.63 
-L 251.74 -34.63 
-L 251.30 -34.63 
-L 250.85 -34.63 
-L 250.41 -34.63 
-L 249.97 -34.63 
-L 249.52 -34.63 
-L 249.08 -34.63 
-L 248.64 -34.63 
-L 248.19 -34.63 
-L 247.75 -34.63 
-L 247.31 -34.63 
-L 246.86 -34.63 
-L 246.42 -34.63 
-L 245.97 -34.63 
-L 245.53 -34.63 
-L 245.09 -34.63 
-L 244.64 -34.63 
-L 244.20 -34.63 
-L 243.76 -34.63 
-L 243.31 -34.63 
-L 242.87 -34.63 
-L 242.43 -34.63 
-L 241.98 -34.63 
-L 241.54 -34.63 
-L 241.10 -34.63 
-L 240.65 -34.63 
-L 240.21 -34.63 
-L 239.77 -34.63 
-L 239.32 -34.63 
-L 238.88 -34.63 
-L 238.43 -34.63 
-L 237.99 -34.63 
-L 237.55 -34.63 
-L 237.10 -34.63 
-L 236.66 -34.63 
-L 236.22 -34.63 
-L 235.77 -34.63 
-L 235.33 -34.63 
-L 234.89 -34.63 
-L 234.44 -34.63 
-L 234.00 -34.63 
-L 233.56 -34.63 
-L 233.11 -34.63 
-L 232.67 -34.63 
-L 232.22 -34.63 
-L 231.78 -34.63 
-L 231.34 -34.63 
-L 230.89 -34.63 
-L 230.45 -34.63 
-L 230.01 -34.63 
-L 229.56 -34.63 
-L 229.12 -34.63 
-L 228.68 -34.63 
-L 228.23 -34.63 
-L 227.79 -34.63 
-L 227.35 -34.63 
-L 226.90 -34.63 
-L 226.46 -34.63 
-L 226.02 -34.63 
-L 225.57 -34.63 
-L 225.13 -34.63 
-L 224.68 -34.63 
-L 224.24 -34.63 
-L 223.80 -34.63 
-L 223.35 -34.63 
-L 222.91 -34.63 
-L 222.47 -34.63 
-L 222.02 -34.63 
-L 221.58 -34.63 
-L 221.14 -34.63 
-L 220.69 -34.63 
-L 220.25 -34.63 
-L 219.81 -34.63 
-L 219.36 -34.63 
-L 218.92 -34.63 
-L 218.47 -34.63 
-L 218.03 -34.63 
-L 217.59 -34.63 
-L 217.14 -34.63 
-L 216.70 -34.63 
-L 216.26 -34.63 
-L 215.81 -34.63 
-L 215.37 -34.63 
-L 214.93 -34.63 
-L 214.48 -34.63 
-L 214.04 -34.63 
-L 213.60 -34.63 
-L 213.15 -34.63 
-L 212.71 -34.63 
-L 212.27 -34.63 
-L 211.82 -34.63 
-L 211.38 -34.63 
-L 210.93 -34.63 
-L 210.49 -34.63 
-L 210.05 -34.63 
-L 209.60 -34.63 
-L 209.16 -34.63 
-L 208.72 -34.63 
-L 208.27 -34.63 
-L 207.83 -34.63 
-L 207.39 -34.63 
-L 206.94 -34.63 
-L 206.50 -34.63 
-L 206.06 -34.63 
-L 205.61 -34.63 
-L 205.17 -34.63 
-L 204.73 -34.63 
-L 204.28 -34.63 
-L 203.84 -34.63 
-L 203.39 -34.63 
-L 202.95 -34.63 
-L 202.51 -34.63 
-L 202.06 -34.63 
-L 201.62 -34.63 
-L 201.18 -34.63 
-L 200.73 -34.63 
-L 200.29 -34.63 
-L 199.85 -34.63 
-L 199.40 -34.63 
-L 198.96 -34.63 
-L 198.52 -34.63 
-L 198.07 -34.63 
-L 197.63 -34.63 
-L 197.18 -34.63 
-L 196.74 -34.63 
-L 196.30 -34.63 
-L 195.85 -34.63 
-L 195.41 -34.63 
-L 194.97 -34.63 
-L 194.52 -34.63 
-L 194.08 -34.63 
-L 193.64 -34.63 
-L 193.19 -34.63 
-z
-"/>
+     <path id="m12af32-m231fdf285d" d="M 193.19 -34.63 193.19 -34.66 193.64 -34.67 194.08 -34.69 194.52 -34.71 194.97 -34.74 195.41 -34.77 195.85 -34.80 196.30 -34.83 196.74 -34.85 197.18 -34.86 197.63 -34.87 198.07 -34.86 198.52 -34.85 198.96 -34.82 199.40 -34.80 199.85 -34.78 200.29 -34.76 200.73 -34.74 201.18 -34.74 201.62 -34.74 202.06 -34.75 202.51 -34.78 202.95 -34.81 203.39 -34.86 203.84 -34.91 204.28 -34.98 204.73 -35.06 205.17 -35.14 205.61 -35.23 206.06 -35.31 206.50 -35.39 206.94 -35.45 207.39 -35.50 207.83 -35.53 208.27 -35.54 208.72 -35.54 209.16 -35.54 209.60 -35.55 210.05 -35.57 210.49 -35.61 210.93 -35.68 211.38 -35.78 211.82 -35.90 212.27 -36.05 212.71 -36.22 213.15 -36.39 213.60 -36.57 214.04 -36.75 214.48 -36.93 214.93 -37.12 215.37 -37.33 215.81 -37.56 216.26 -37.81 216.70 -38.09 217.14 -38.39 217.59 -38.72 218.03 -39.06 218.47 -39.43 218.92 -39.81 219.36 -40.22 219.81 -40.66 220.25 -41.15 220.69 -41.68 221.14 -42.27 221.58 -42.92 222.02 -43.63 222.47 -44.39 222.91 -45.21 223.35 -46.09 223.80 -47.01 224.24 -47.98 224.68 -48.97 225.13 -49.95 225.57 -50.89 226.02 -51.78 226.46 -52.60 226.90 -53.35 227.35 -54.08 227.79 -54.83 228.23 -55.66 228.68 -56.63 229.12 -57.78 229.56 -59.17 230.01 -60.79 230.45 -62.66 230.89 -64.74 231.34 -67.00 231.78 -69.40 232.22 -71.90 232.67 -74.44 233.11 -77.01 233.56 -79.57 234.00 -82.10 234.44 -84.63 234.89 -87.14 235.33 -89.66 235.77 -92.23 236.22 -94.86 236.66 -97.62 237.10 -100.54 237.55 -103.66 237.99 -107.03 238.43 -110.67 238.88 -114.59 239.32 -118.76 239.77 -123.14 240.21 -127.64 240.65 -132.18 241.10 -136.64 241.54 -140.92 241.98 -144.95 242.43 -148.70 242.87 -152.15 243.31 -155.34 243.76 -158.35 244.20 -161.22 244.64 -164.05 245.09 -166.87 245.53 -169.72 245.97 -172.62 246.42 -175.53 246.86 -178.42 247.31 -181.22 247.75 -183.87 248.19 -186.32 248.64 -188.51 249.08 -190.43 249.52 -192.07 249.97 -193.44 250.41 -194.58 250.85 -195.50 251.30 -196.21 251.74 -196.73 252.18 -197.03 252.63 -197.11 253.07 -196.95 253.52 -196.54 253.96 -195.91 254.40 -195.06 254.85 -194.02 255.29 -192.83 255.73 -191.48 256.18 -189.98 256.62 -188.32 257.06 -186.51 257.51 -184.53 257.95 -182.40 258.39 -180.11 258.84 -177.67 259.28 -175.06 259.72 -172.28 260.17 -169.29 260.61 -166.06 261.06 -162.59 261.50 -158.89 261.94 -154.98 262.39 -150.91 262.83 -146.72 263.27 -142.45 263.72 -138.14 264.16 -133.82 264.60 -129.53 265.05 -125.29 265.49 -121.14 265.93 -117.11 266.38 -113.25 266.82 -109.57 267.27 -106.09 267.71 -102.80 268.15 -99.69 268.60 -96.73 269.04 -93.90 269.48 -91.16 269.93 -88.49 270.37 -85.90 270.81 -83.36 271.26 -80.90 271.70 -78.50 272.14 -76.17 272.59 -73.91 273.03 -71.71 273.47 -69.57 273.92 -67.48 274.36 -65.47 274.81 -63.54 275.25 -61.70 275.69 -59.96 276.14 -58.33 276.58 -56.78 277.02 -55.32 277.47 -53.91 277.91 -52.55 278.35 -51.22 278.80 -49.92 279.24 -48.68 279.68 -47.50 280.13 -46.40 280.57 -45.39 281.01 -44.49 281.46 -43.69 281.90 -42.98 282.35 -42.34 282.79 -41.76 283.23 -41.22 283.68 -40.72 284.12 -40.26 284.56 -39.84 285.01 -39.45 285.45 -39.10 285.89 -38.77 286.34 -38.47 286.78 -38.19 287.22 -37.92 287.67 -37.67 288.11 -37.44 288.56 -37.23 289.00 -37.05 289.44 -36.88 289.89 -36.74 290.33 -36.62 290.77 -36.50 291.22 -36.39 291.66 -36.27 292.10 -36.15 292.55 -36.02 292.99 -35.89 293.43 -35.76 293.88 -35.63 294.32 -35.53 294.76 -35.43 295.21 -35.36 295.65 -35.30 296.10 -35.25 296.54 -35.21 296.98 -35.18 297.43 -35.14 297.87 -35.11 298.31 -35.07 298.76 -35.03 299.20 -34.99 299.64 -34.97 300.09 -34.94 300.53 -34.92 300.97 -34.91 301.42 -34.89 301.86 -34.88 302.31 -34.86 302.75 -34.84 303.19 -34.82 303.64 -34.79 304.08 -34.77 304.52 -34.74 304.97 -34.72 305.41 -34.70 305.85 -34.68 306.30 -34.67 306.74 -34.65 307.18 -34.65 307.63 -34.64 308.07 -34.64 308.51 -34.64 308.96 -34.64 309.40 -34.63 309.85 -34.63 310.29 -34.63 310.73 -34.63 311.18 -34.63 311.62 -34.63 312.06 -34.63 312.51 -34.63 312.95 -34.63 313.39 -34.63 313.84 -34.63 314.28 -34.63 314.72 -34.63 315.17 -34.63 315.61 -34.63 316.06 -34.63 316.50 -34.64 316.94 -34.64 317.39 -34.64 317.83 -34.64 318.27 -34.64 318.72 -34.65 319.16 -34.66 319.60 -34.67 320.05 -34.68 320.49 -34.69 320.93 -34.70 321.38 -34.71 321.82 -34.72 322.26 -34.72 322.71 -34.72 323.15 -34.71 323.60 -34.70 324.04 -34.69 324.48 -34.67 324.93 -34.66 325.37 -34.65 325.81 -34.65 325.81 -34.63 325.81 -34.63 325.37 -34.63 324.93 -34.63 324.48 -34.63 324.04 -34.63 323.60 -34.63 323.15 -34.63 322.71 -34.63 322.26 -34.63 321.82 -34.63 321.38 -34.63 320.93 -34.63 320.49 -34.63 320.05 -34.63 319.60 -34.63 319.16 -34.63 318.72 -34.63 318.27 -34.63 317.83 -34.63 317.39 -34.63 316.94 -34.63 316.50 -34.63 316.06 -34.63 315.61 -34.63 315.17 -34.63 314.72 -34.63 314.28 -34.63 313.84 -34.63 313.39 -34.63 312.95 -34.63 312.51 -34.63 312.06 -34.63 311.62 -34.63 311.18 -34.63 310.73 -34.63 310.29 -34.63 309.85 -34.63 309.40 -34.63 308.96 -34.63 308.51 -34.63 308.07 -34.63 307.63 -34.63 307.18 -34.63 306.74 -34.63 306.30 -34.63 305.85 -34.63 305.41 -34.63 304.97 -34.63 304.52 -34.63 304.08 -34.63 303.64 -34.63 303.19 -34.63 302.75 -34.63 302.31 -34.63 301.86 -34.63 301.42 -34.63 300.97 -34.63 300.53 -34.63 300.09 -34.63 299.64 -34.63 299.20 -34.63 298.76 -34.63 298.31 -34.63 297.87 -34.63 297.43 -34.63 296.98 -34.63 296.54 -34.63 296.10 -34.63 295.65 -34.63 295.21 -34.63 294.76 -34.63 294.32 -34.63 293.88 -34.63 293.43 -34.63 292.99 -34.63 292.55 -34.63 292.10 -34.63 291.66 -34.63 291.22 -34.63 290.77 -34.63 290.33 -34.63 289.89 -34.63 289.44 -34.63 289.00 -34.63 288.56 -34.63 288.11 -34.63 287.67 -34.63 287.22 -34.63 286.78 -34.63 286.34 -34.63 285.89 -34.63 285.45 -34.63 285.01 -34.63 284.56 -34.63 284.12 -34.63 283.68 -34.63 283.23 -34.63 282.79 -34.63 282.35 -34.63 281.90 -34.63 281.46 -34.63 281.01 -34.63 280.57 -34.63 280.13 -34.63 279.68 -34.63 279.24 -34.63 278.80 -34.63 278.35 -34.63 277.91 -34.63 277.47 -34.63 277.02 -34.63 276.58 -34.63 276.14 -34.63 275.69 -34.63 275.25 -34.63 274.81 -34.63 274.36 -34.63 273.92 -34.63 273.47 -34.63 273.03 -34.63 272.59 -34.63 272.14 -34.63 271.70 -34.63 271.26 -34.63 270.81 -34.63 270.37 -34.63 269.93 -34.63 269.48 -34.63 269.04 -34.63 268.60 -34.63 268.15 -34.63 267.71 -34.63 267.27 -34.63 266.82 -34.63 266.38 -34.63 265.93 -34.63 265.49 -34.63 265.05 -34.63 264.60 -34.63 264.16 -34.63 263.72 -34.63 263.27 -34.63 262.83 -34.63 262.39 -34.63 261.94 -34.63 261.50 -34.63 261.06 -34.63 260.61 -34.63 260.17 -34.63 259.72 -34.63 259.28 -34.63 258.84 -34.63 258.39 -34.63 257.95 -34.63 257.51 -34.63 257.06 -34.63 256.62 -34.63 256.18 -34.63 255.73 -34.63 255.29 -34.63 254.85 -34.63 254.40 -34.63 253.96 -34.63 253.52 -34.63 253.07 -34.63 252.63 -34.63 252.18 -34.63 251.74 -34.63 251.30 -34.63 250.85 -34.63 250.41 -34.63 249.97 -34.63 249.52 -34.63 249.08 -34.63 248.64 -34.63 248.19 -34.63 247.75 -34.63 247.31 -34.63 246.86 -34.63 246.42 -34.63 245.97 -34.63 245.53 -34.63 245.09 -34.63 244.64 -34.63 244.20 -34.63 243.76 -34.63 243.31 -34.63 242.87 -34.63 242.43 -34.63 241.98 -34.63 241.54 -34.63 241.10 -34.63 240.65 -34.63 240.21 -34.63 239.77 -34.63 239.32 -34.63 238.88 -34.63 238.43 -34.63 237.99 -34.63 237.55 -34.63 237.10 -34.63 236.66 -34.63 236.22 -34.63 235.77 -34.63 235.33 -34.63 234.89 -34.63 234.44 -34.63 234.00 -34.63 233.56 -34.63 233.11 -34.63 232.67 -34.63 232.22 -34.63 231.78 -34.63 231.34 -34.63 230.89 -34.63 230.45 -34.63 230.01 -34.63 229.56 -34.63 229.12 -34.63 228.68 -34.63 228.23 -34.63 227.79 -34.63 227.35 -34.63 226.90 -34.63 226.46 -34.63 226.02 -34.63 225.57 -34.63 225.13 -34.63 224.68 -34.63 224.24 -34.63 223.80 -34.63 223.35 -34.63 222.91 -34.63 222.47 -34.63 222.02 -34.63 221.58 -34.63 221.14 -34.63 220.69 -34.63 220.25 -34.63 219.81 -34.63 219.36 -34.63 218.92 -34.63 218.47 -34.63 218.03 -34.63 217.59 -34.63 217.14 -34.63 216.70 -34.63 216.26 -34.63 215.81 -34.63 215.37 -34.63 214.93 -34.63 214.48 -34.63 214.04 -34.63 213.60 -34.63 213.15 -34.63 212.71 -34.63 212.27 -34.63 211.82 -34.63 211.38 -34.63 210.93 -34.63 210.49 -34.63 210.05 -34.63 209.60 -34.63 209.16 -34.63 208.72 -34.63 208.27 -34.63 207.83 -34.63 207.39 -34.63 206.94 -34.63 206.50 -34.63 206.06 -34.63 205.61 -34.63 205.17 -34.63 204.73 -34.63 204.28 -34.63 203.84 -34.63 203.39 -34.63 202.95 -34.63 202.51 -34.63 202.06 -34.63 201.62 -34.63 201.18 -34.63 200.73 -34.63 200.29 -34.63 199.85 -34.63 199.40 -34.63 198.96 -34.63 198.52 -34.63 198.07 -34.63 197.63 -34.63 197.18 -34.63 196.74 -34.63 196.30 -34.63 195.85 -34.63 195.41 -34.63 194.97 -34.63 194.52 -34.63 194.08 -34.63 193.64 -34.63 193.19 -34.63 z"/>
     </defs>
     <g clip-path="url(#m12af32-p73ff7ebdaa)">
      <use xlink:href="#m12af32-m231fdf285d" x="0" y="230.13" style="fill: var(--primary-soft)"/>
     </g>
    </g>
    <g>
-    <path d="M 193.19 195.47 
-L 199.85 195.35 
-L 202.06 195.38 
-L 204.28 195.15 
-L 207.83 194.60 
-L 210.93 194.45 
-L 212.27 194.08 
-L 214.93 193.00 
-L 216.26 192.32 
-L 217.59 191.41 
-L 219.36 189.91 
-L 220.69 188.45 
-L 222.02 186.50 
-L 223.35 184.04 
-L 226.90 176.77 
-L 228.23 174.47 
-L 229.12 172.34 
-L 230.01 169.34 
-L 230.89 165.39 
-L 232.22 158.23 
-L 237.10 129.59 
-L 238.43 119.46 
-L 239.77 106.99 
-L 241.98 85.17 
-L 243.31 74.79 
-L 245.97 57.51 
-L 247.75 46.25 
-L 248.64 41.62 
-L 249.52 38.06 
-L 250.41 35.55 
-L 251.30 33.91 
-L 251.74 33.40 
-L 252.18 33.09 
-L 252.63 33.02 
-L 253.07 33.18 
-L 253.52 33.58 
-L 253.96 34.22 
-L 254.85 36.10 
-L 255.73 38.65 
-L 256.62 41.80 
-L 257.51 45.60 
-L 258.84 52.46 
-L 260.17 60.84 
-L 261.50 71.24 
-L 263.27 87.68 
-L 266.38 116.88 
-L 267.71 127.32 
-L 269.04 136.23 
-L 270.81 146.76 
-L 272.59 156.22 
-L 274.36 164.66 
-L 275.69 170.17 
-L 277.02 174.81 
-L 278.80 180.20 
-L 280.13 183.73 
-L 281.01 185.64 
-L 281.90 187.15 
-L 283.23 188.91 
-L 284.56 190.29 
-L 285.89 191.36 
-L 287.67 192.45 
-L 289.00 193.08 
-L 290.77 193.62 
-L 295.65 194.83 
-L 300.09 195.19 
-L 309.85 195.49 
-L 325.81 195.48 
-L 325.81 195.48 
-" clip-path="url(#m12af32-p73ff7ebdaa)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
+    <path d="M 193.19 195.47 199.85 195.35 202.06 195.38 204.28 195.15 207.83 194.60 210.93 194.45 212.27 194.08 214.93 193.00 216.26 192.32 217.59 191.41 219.36 189.91 220.69 188.45 222.02 186.50 223.35 184.04 226.90 176.77 228.23 174.47 229.12 172.34 230.01 169.34 230.89 165.39 232.22 158.23 237.10 129.59 238.43 119.46 239.77 106.99 241.98 85.17 243.31 74.79 245.97 57.51 247.75 46.25 248.64 41.62 249.52 38.06 250.41 35.55 251.30 33.91 251.74 33.40 252.18 33.09 252.63 33.02 253.07 33.18 253.52 33.58 253.96 34.22 254.85 36.10 255.73 38.65 256.62 41.80 257.51 45.60 258.84 52.46 260.17 60.84 261.50 71.24 263.27 87.68 266.38 116.88 267.71 127.32 269.04 136.23 270.81 146.76 272.59 156.22 274.36 164.66 275.69 170.17 277.02 174.81 278.80 180.20 280.13 183.73 281.01 185.64 281.90 187.15 283.23 188.91 284.56 190.29 285.89 191.36 287.67 192.45 289.00 193.08 290.77 193.62 295.65 194.83 300.09 195.19 309.85 195.49 325.81 195.48 325.81 195.48" clip-path="url(#m12af32-p73ff7ebdaa)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 230.08 195.49 
-L 276.72 195.49 
-" style="fill: none; stroke: var(--text); stroke-width: 3"/>
+    <path d="M 230.08 195.49 276.72 195.49" style="fill: none; stroke: var(--text); stroke-width: 3"/>
    </g>
    <g>
-    <path d="M 186.56 201.99 
-L 332.44 201.99 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 186.56 201.99 332.44 201.99" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <g>
-     <path d="M 221.76 98.76 
-L 283.06 98.76 
-L 283.06 84.26 
-L 221.76 84.26 
-z
-" style="fill: var(--bg); opacity: 0.8"/>
+     <path d="M 221.76 98.76 283.06 98.76 283.06 84.26 221.76 84.26 z" style="fill: var(--bg); opacity: 0.8"/>
     </g>
     <text style="font-size: 12.5px;  text-anchor: middle; fill: var(--text)" x="252.41" y="94.76" transform="rotate(-0 252.41 94.76)">mean 2.2</text>
    </g>
    <g>
     <g>
-     <path d="M 219.57 178.21 
-L 240.58 178.21 
-L 240.58 164.29 
-L 219.57 164.29 
-z
-" style="fill: var(--bg); opacity: 0.8"/>
+     <path d="M 219.57 178.21 240.58 178.21 240.58 164.29 219.57 164.29 z" style="fill: var(--bg); opacity: 0.8"/>
     </g>
     <text style="font-size: 12px;  text-anchor: middle; fill: var(--text-muted)" x="230.08" y="174.37" transform="rotate(-0 230.08 174.37)">1.7</text>
    </g>
    <g>
     <g>
-     <path d="M 266.22 178.21 
-L 287.23 178.21 
-L 287.23 164.29 
-L 266.22 164.29 
-z
-" style="fill: var(--bg); opacity: 0.8"/>
+     <path d="M 266.22 178.21 287.23 178.21 287.23 164.29 266.22 164.29 z" style="fill: var(--bg); opacity: 0.8"/>
     </g>
     <text style="font-size: 12px;  text-anchor: middle; fill: var(--text-muted)" x="276.72" y="174.37" transform="rotate(-0 276.72 174.37)">2.7</text>
    </g>
@@ -2486,13 +892,7 @@ z
   </g>
   <g>
    <g>
-    <path d="M 361.62 201.99 
-L 507.50 201.99 
-L 507.50 24.89 
-L 361.62 24.89 
-L 361.62 201.99 
-z
-" style="fill: none"/>
+    <path d="M 361.62 201.99 507.50 201.99 507.50 24.89 361.62 24.89 361.62 201.99 z" style="fill: none"/>
    </g>
    <g>
     <g>
@@ -2519,724 +919,36 @@ z
    <g/>
    <g>
     <defs>
-     <path id="m12af32-mca9afbbca3" d="M 368.25 -34.63 
-L 368.25 -34.69 
-L 368.70 -34.73 
-L 369.14 -34.79 
-L 369.58 -34.86 
-L 370.03 -34.97 
-L 370.47 -35.12 
-L 370.91 -35.30 
-L 371.36 -35.54 
-L 371.80 -35.84 
-L 372.24 -36.20 
-L 372.69 -36.64 
-L 373.13 -37.16 
-L 373.57 -37.77 
-L 374.02 -38.47 
-L 374.46 -39.27 
-L 374.90 -40.16 
-L 375.35 -41.14 
-L 375.79 -42.23 
-L 376.24 -43.44 
-L 376.68 -44.79 
-L 377.12 -46.31 
-L 377.57 -48.03 
-L 378.01 -49.99 
-L 378.45 -52.21 
-L 378.90 -54.69 
-L 379.34 -57.44 
-L 379.78 -60.43 
-L 380.23 -63.65 
-L 380.67 -67.07 
-L 381.11 -70.65 
-L 381.56 -74.40 
-L 382.00 -78.30 
-L 382.45 -82.36 
-L 382.89 -86.59 
-L 383.33 -91.02 
-L 383.78 -95.67 
-L 384.22 -100.54 
-L 384.66 -105.63 
-L 385.11 -110.89 
-L 385.55 -116.27 
-L 385.99 -121.69 
-L 386.44 -127.04 
-L 386.88 -132.25 
-L 387.32 -137.24 
-L 387.77 -141.99 
-L 388.21 -146.48 
-L 388.65 -150.76 
-L 389.10 -154.86 
-L 389.54 -158.86 
-L 389.99 -162.81 
-L 390.43 -166.72 
-L 390.87 -170.60 
-L 391.32 -174.38 
-L 391.76 -177.99 
-L 392.20 -181.34 
-L 392.65 -184.33 
-L 393.09 -186.90 
-L 393.53 -189.03 
-L 393.98 -190.73 
-L 394.42 -192.07 
-L 394.86 -193.11 
-L 395.31 -193.94 
-L 395.75 -194.64 
-L 396.20 -195.26 
-L 396.64 -195.82 
-L 397.08 -196.32 
-L 397.53 -196.74 
-L 397.97 -197.02 
-L 398.41 -197.11 
-L 398.86 -196.97 
-L 399.30 -196.54 
-L 399.74 -195.78 
-L 400.19 -194.67 
-L 400.63 -193.19 
-L 401.07 -191.36 
-L 401.52 -189.21 
-L 401.96 -186.81 
-L 402.40 -184.24 
-L 402.85 -181.61 
-L 403.29 -179.01 
-L 403.74 -176.50 
-L 404.18 -174.12 
-L 404.62 -171.83 
-L 405.07 -169.59 
-L 405.51 -167.31 
-L 405.95 -164.90 
-L 406.40 -162.31 
-L 406.84 -159.49 
-L 407.28 -156.45 
-L 407.73 -153.20 
-L 408.17 -149.80 
-L 408.61 -146.30 
-L 409.06 -142.75 
-L 409.50 -139.19 
-L 409.94 -135.66 
-L 410.39 -132.18 
-L 410.83 -128.78 
-L 411.28 -125.48 
-L 411.72 -122.28 
-L 412.16 -119.20 
-L 412.61 -116.24 
-L 413.05 -113.42 
-L 413.49 -110.75 
-L 413.94 -108.22 
-L 414.38 -105.85 
-L 414.82 -103.62 
-L 415.27 -101.53 
-L 415.71 -99.53 
-L 416.15 -97.61 
-L 416.60 -95.72 
-L 417.04 -93.84 
-L 417.49 -91.96 
-L 417.93 -90.07 
-L 418.37 -88.16 
-L 418.82 -86.27 
-L 419.26 -84.38 
-L 419.70 -82.53 
-L 420.15 -80.71 
-L 420.59 -78.93 
-L 421.03 -77.20 
-L 421.48 -75.53 
-L 421.92 -73.91 
-L 422.36 -72.34 
-L 422.81 -70.82 
-L 423.25 -69.35 
-L 423.69 -67.92 
-L 424.14 -66.51 
-L 424.58 -65.12 
-L 425.03 -63.74 
-L 425.47 -62.38 
-L 425.91 -61.04 
-L 426.36 -59.72 
-L 426.80 -58.42 
-L 427.24 -57.15 
-L 427.69 -55.92 
-L 428.13 -54.74 
-L 428.57 -53.62 
-L 429.02 -52.57 
-L 429.46 -51.60 
-L 429.90 -50.73 
-L 430.35 -49.94 
-L 430.79 -49.24 
-L 431.24 -48.62 
-L 431.68 -48.05 
-L 432.12 -47.52 
-L 432.57 -47.01 
-L 433.01 -46.52 
-L 433.45 -46.04 
-L 433.90 -45.55 
-L 434.34 -45.07 
-L 434.78 -44.59 
-L 435.23 -44.11 
-L 435.67 -43.65 
-L 436.11 -43.21 
-L 436.56 -42.81 
-L 437.00 -42.44 
-L 437.44 -42.12 
-L 437.89 -41.82 
-L 438.33 -41.56 
-L 438.78 -41.31 
-L 439.22 -41.07 
-L 439.66 -40.83 
-L 440.11 -40.60 
-L 440.55 -40.36 
-L 440.99 -40.12 
-L 441.44 -39.89 
-L 441.88 -39.67 
-L 442.32 -39.45 
-L 442.77 -39.24 
-L 443.21 -39.04 
-L 443.65 -38.84 
-L 444.10 -38.64 
-L 444.54 -38.46 
-L 444.99 -38.28 
-L 445.43 -38.12 
-L 445.87 -37.98 
-L 446.32 -37.86 
-L 446.76 -37.76 
-L 447.20 -37.66 
-L 447.65 -37.57 
-L 448.09 -37.46 
-L 448.53 -37.34 
-L 448.98 -37.20 
-L 449.42 -37.05 
-L 449.86 -36.87 
-L 450.31 -36.69 
-L 450.75 -36.51 
-L 451.19 -36.34 
-L 451.64 -36.19 
-L 452.08 -36.06 
-L 452.53 -35.95 
-L 452.97 -35.86 
-L 453.41 -35.80 
-L 453.86 -35.75 
-L 454.30 -35.72 
-L 454.74 -35.69 
-L 455.19 -35.67 
-L 455.63 -35.64 
-L 456.07 -35.60 
-L 456.52 -35.55 
-L 456.96 -35.49 
-L 457.40 -35.43 
-L 457.85 -35.36 
-L 458.29 -35.29 
-L 458.74 -35.22 
-L 459.18 -35.15 
-L 459.62 -35.09 
-L 460.07 -35.03 
-L 460.51 -34.98 
-L 460.95 -34.94 
-L 461.40 -34.91 
-L 461.84 -34.89 
-L 462.28 -34.88 
-L 462.73 -34.87 
-L 463.17 -34.87 
-L 463.61 -34.88 
-L 464.06 -34.88 
-L 464.50 -34.87 
-L 464.94 -34.87 
-L 465.39 -34.86 
-L 465.83 -34.85 
-L 466.28 -34.83 
-L 466.72 -34.82 
-L 467.16 -34.80 
-L 467.61 -34.78 
-L 468.05 -34.76 
-L 468.49 -34.75 
-L 468.94 -34.74 
-L 469.38 -34.73 
-L 469.82 -34.73 
-L 470.27 -34.73 
-L 470.71 -34.73 
-L 471.15 -34.73 
-L 471.60 -34.72 
-L 472.04 -34.72 
-L 472.49 -34.71 
-L 472.93 -34.70 
-L 473.37 -34.69 
-L 473.82 -34.67 
-L 474.26 -34.66 
-L 474.70 -34.66 
-L 475.15 -34.65 
-L 475.59 -34.64 
-L 476.03 -34.64 
-L 476.48 -34.64 
-L 476.92 -34.64 
-L 477.36 -34.64 
-L 477.81 -34.63 
-L 478.25 -34.63 
-L 478.69 -34.63 
-L 479.14 -34.63 
-L 479.58 -34.63 
-L 480.03 -34.63 
-L 480.47 -34.63 
-L 480.91 -34.63 
-L 481.36 -34.64 
-L 481.80 -34.64 
-L 482.24 -34.64 
-L 482.69 -34.64 
-L 483.13 -34.65 
-L 483.57 -34.65 
-L 484.02 -34.66 
-L 484.46 -34.67 
-L 484.90 -34.68 
-L 485.35 -34.69 
-L 485.79 -34.70 
-L 486.23 -34.71 
-L 486.68 -34.71 
-L 487.12 -34.72 
-L 487.57 -34.71 
-L 488.01 -34.71 
-L 488.45 -34.70 
-L 488.90 -34.69 
-L 489.34 -34.68 
-L 489.78 -34.67 
-L 490.23 -34.66 
-L 490.67 -34.65 
-L 491.11 -34.65 
-L 491.56 -34.64 
-L 492.00 -34.64 
-L 492.44 -34.64 
-L 492.89 -34.64 
-L 493.33 -34.65 
-L 493.78 -34.66 
-L 494.22 -34.66 
-L 494.66 -34.67 
-L 495.11 -34.69 
-L 495.55 -34.70 
-L 495.99 -34.71 
-L 496.44 -34.71 
-L 496.88 -34.72 
-L 497.32 -34.72 
-L 497.77 -34.71 
-L 498.21 -34.70 
-L 498.65 -34.69 
-L 499.10 -34.68 
-L 499.54 -34.67 
-L 499.98 -34.66 
-L 500.43 -34.65 
-L 500.87 -34.65 
-L 500.87 -34.63 
-L 500.87 -34.63 
-L 500.43 -34.63 
-L 499.98 -34.63 
-L 499.54 -34.63 
-L 499.10 -34.63 
-L 498.65 -34.63 
-L 498.21 -34.63 
-L 497.77 -34.63 
-L 497.32 -34.63 
-L 496.88 -34.63 
-L 496.44 -34.63 
-L 495.99 -34.63 
-L 495.55 -34.63 
-L 495.11 -34.63 
-L 494.66 -34.63 
-L 494.22 -34.63 
-L 493.78 -34.63 
-L 493.33 -34.63 
-L 492.89 -34.63 
-L 492.44 -34.63 
-L 492.00 -34.63 
-L 491.56 -34.63 
-L 491.11 -34.63 
-L 490.67 -34.63 
-L 490.23 -34.63 
-L 489.78 -34.63 
-L 489.34 -34.63 
-L 488.90 -34.63 
-L 488.45 -34.63 
-L 488.01 -34.63 
-L 487.57 -34.63 
-L 487.12 -34.63 
-L 486.68 -34.63 
-L 486.23 -34.63 
-L 485.79 -34.63 
-L 485.35 -34.63 
-L 484.90 -34.63 
-L 484.46 -34.63 
-L 484.02 -34.63 
-L 483.57 -34.63 
-L 483.13 -34.63 
-L 482.69 -34.63 
-L 482.24 -34.63 
-L 481.80 -34.63 
-L 481.36 -34.63 
-L 480.91 -34.63 
-L 480.47 -34.63 
-L 480.03 -34.63 
-L 479.58 -34.63 
-L 479.14 -34.63 
-L 478.69 -34.63 
-L 478.25 -34.63 
-L 477.81 -34.63 
-L 477.36 -34.63 
-L 476.92 -34.63 
-L 476.48 -34.63 
-L 476.03 -34.63 
-L 475.59 -34.63 
-L 475.15 -34.63 
-L 474.70 -34.63 
-L 474.26 -34.63 
-L 473.82 -34.63 
-L 473.37 -34.63 
-L 472.93 -34.63 
-L 472.49 -34.63 
-L 472.04 -34.63 
-L 471.60 -34.63 
-L 471.15 -34.63 
-L 470.71 -34.63 
-L 470.27 -34.63 
-L 469.82 -34.63 
-L 469.38 -34.63 
-L 468.94 -34.63 
-L 468.49 -34.63 
-L 468.05 -34.63 
-L 467.61 -34.63 
-L 467.16 -34.63 
-L 466.72 -34.63 
-L 466.28 -34.63 
-L 465.83 -34.63 
-L 465.39 -34.63 
-L 464.94 -34.63 
-L 464.50 -34.63 
-L 464.06 -34.63 
-L 463.61 -34.63 
-L 463.17 -34.63 
-L 462.73 -34.63 
-L 462.28 -34.63 
-L 461.84 -34.63 
-L 461.40 -34.63 
-L 460.95 -34.63 
-L 460.51 -34.63 
-L 460.07 -34.63 
-L 459.62 -34.63 
-L 459.18 -34.63 
-L 458.74 -34.63 
-L 458.29 -34.63 
-L 457.85 -34.63 
-L 457.40 -34.63 
-L 456.96 -34.63 
-L 456.52 -34.63 
-L 456.07 -34.63 
-L 455.63 -34.63 
-L 455.19 -34.63 
-L 454.74 -34.63 
-L 454.30 -34.63 
-L 453.86 -34.63 
-L 453.41 -34.63 
-L 452.97 -34.63 
-L 452.53 -34.63 
-L 452.08 -34.63 
-L 451.64 -34.63 
-L 451.19 -34.63 
-L 450.75 -34.63 
-L 450.31 -34.63 
-L 449.86 -34.63 
-L 449.42 -34.63 
-L 448.98 -34.63 
-L 448.53 -34.63 
-L 448.09 -34.63 
-L 447.65 -34.63 
-L 447.20 -34.63 
-L 446.76 -34.63 
-L 446.32 -34.63 
-L 445.87 -34.63 
-L 445.43 -34.63 
-L 444.99 -34.63 
-L 444.54 -34.63 
-L 444.10 -34.63 
-L 443.65 -34.63 
-L 443.21 -34.63 
-L 442.77 -34.63 
-L 442.32 -34.63 
-L 441.88 -34.63 
-L 441.44 -34.63 
-L 440.99 -34.63 
-L 440.55 -34.63 
-L 440.11 -34.63 
-L 439.66 -34.63 
-L 439.22 -34.63 
-L 438.78 -34.63 
-L 438.33 -34.63 
-L 437.89 -34.63 
-L 437.44 -34.63 
-L 437.00 -34.63 
-L 436.56 -34.63 
-L 436.11 -34.63 
-L 435.67 -34.63 
-L 435.23 -34.63 
-L 434.78 -34.63 
-L 434.34 -34.63 
-L 433.90 -34.63 
-L 433.45 -34.63 
-L 433.01 -34.63 
-L 432.57 -34.63 
-L 432.12 -34.63 
-L 431.68 -34.63 
-L 431.24 -34.63 
-L 430.79 -34.63 
-L 430.35 -34.63 
-L 429.90 -34.63 
-L 429.46 -34.63 
-L 429.02 -34.63 
-L 428.57 -34.63 
-L 428.13 -34.63 
-L 427.69 -34.63 
-L 427.24 -34.63 
-L 426.80 -34.63 
-L 426.36 -34.63 
-L 425.91 -34.63 
-L 425.47 -34.63 
-L 425.03 -34.63 
-L 424.58 -34.63 
-L 424.14 -34.63 
-L 423.69 -34.63 
-L 423.25 -34.63 
-L 422.81 -34.63 
-L 422.36 -34.63 
-L 421.92 -34.63 
-L 421.48 -34.63 
-L 421.03 -34.63 
-L 420.59 -34.63 
-L 420.15 -34.63 
-L 419.70 -34.63 
-L 419.26 -34.63 
-L 418.82 -34.63 
-L 418.37 -34.63 
-L 417.93 -34.63 
-L 417.49 -34.63 
-L 417.04 -34.63 
-L 416.60 -34.63 
-L 416.15 -34.63 
-L 415.71 -34.63 
-L 415.27 -34.63 
-L 414.82 -34.63 
-L 414.38 -34.63 
-L 413.94 -34.63 
-L 413.49 -34.63 
-L 413.05 -34.63 
-L 412.61 -34.63 
-L 412.16 -34.63 
-L 411.72 -34.63 
-L 411.28 -34.63 
-L 410.83 -34.63 
-L 410.39 -34.63 
-L 409.94 -34.63 
-L 409.50 -34.63 
-L 409.06 -34.63 
-L 408.61 -34.63 
-L 408.17 -34.63 
-L 407.73 -34.63 
-L 407.28 -34.63 
-L 406.84 -34.63 
-L 406.40 -34.63 
-L 405.95 -34.63 
-L 405.51 -34.63 
-L 405.07 -34.63 
-L 404.62 -34.63 
-L 404.18 -34.63 
-L 403.74 -34.63 
-L 403.29 -34.63 
-L 402.85 -34.63 
-L 402.40 -34.63 
-L 401.96 -34.63 
-L 401.52 -34.63 
-L 401.07 -34.63 
-L 400.63 -34.63 
-L 400.19 -34.63 
-L 399.74 -34.63 
-L 399.30 -34.63 
-L 398.86 -34.63 
-L 398.41 -34.63 
-L 397.97 -34.63 
-L 397.53 -34.63 
-L 397.08 -34.63 
-L 396.64 -34.63 
-L 396.20 -34.63 
-L 395.75 -34.63 
-L 395.31 -34.63 
-L 394.86 -34.63 
-L 394.42 -34.63 
-L 393.98 -34.63 
-L 393.53 -34.63 
-L 393.09 -34.63 
-L 392.65 -34.63 
-L 392.20 -34.63 
-L 391.76 -34.63 
-L 391.32 -34.63 
-L 390.87 -34.63 
-L 390.43 -34.63 
-L 389.99 -34.63 
-L 389.54 -34.63 
-L 389.10 -34.63 
-L 388.65 -34.63 
-L 388.21 -34.63 
-L 387.77 -34.63 
-L 387.32 -34.63 
-L 386.88 -34.63 
-L 386.44 -34.63 
-L 385.99 -34.63 
-L 385.55 -34.63 
-L 385.11 -34.63 
-L 384.66 -34.63 
-L 384.22 -34.63 
-L 383.78 -34.63 
-L 383.33 -34.63 
-L 382.89 -34.63 
-L 382.45 -34.63 
-L 382.00 -34.63 
-L 381.56 -34.63 
-L 381.11 -34.63 
-L 380.67 -34.63 
-L 380.23 -34.63 
-L 379.78 -34.63 
-L 379.34 -34.63 
-L 378.90 -34.63 
-L 378.45 -34.63 
-L 378.01 -34.63 
-L 377.57 -34.63 
-L 377.12 -34.63 
-L 376.68 -34.63 
-L 376.24 -34.63 
-L 375.79 -34.63 
-L 375.35 -34.63 
-L 374.90 -34.63 
-L 374.46 -34.63 
-L 374.02 -34.63 
-L 373.57 -34.63 
-L 373.13 -34.63 
-L 372.69 -34.63 
-L 372.24 -34.63 
-L 371.80 -34.63 
-L 371.36 -34.63 
-L 370.91 -34.63 
-L 370.47 -34.63 
-L 370.03 -34.63 
-L 369.58 -34.63 
-L 369.14 -34.63 
-L 368.70 -34.63 
-L 368.25 -34.63 
-z
-"/>
+     <path id="m12af32-mca9afbbca3" d="M 368.25 -34.63 368.25 -34.69 368.70 -34.73 369.14 -34.79 369.58 -34.86 370.03 -34.97 370.47 -35.12 370.91 -35.30 371.36 -35.54 371.80 -35.84 372.24 -36.20 372.69 -36.64 373.13 -37.16 373.57 -37.77 374.02 -38.47 374.46 -39.27 374.90 -40.16 375.35 -41.14 375.79 -42.23 376.24 -43.44 376.68 -44.79 377.12 -46.31 377.57 -48.03 378.01 -49.99 378.45 -52.21 378.90 -54.69 379.34 -57.44 379.78 -60.43 380.23 -63.65 380.67 -67.07 381.11 -70.65 381.56 -74.40 382.00 -78.30 382.45 -82.36 382.89 -86.59 383.33 -91.02 383.78 -95.67 384.22 -100.54 384.66 -105.63 385.11 -110.89 385.55 -116.27 385.99 -121.69 386.44 -127.04 386.88 -132.25 387.32 -137.24 387.77 -141.99 388.21 -146.48 388.65 -150.76 389.10 -154.86 389.54 -158.86 389.99 -162.81 390.43 -166.72 390.87 -170.60 391.32 -174.38 391.76 -177.99 392.20 -181.34 392.65 -184.33 393.09 -186.90 393.53 -189.03 393.98 -190.73 394.42 -192.07 394.86 -193.11 395.31 -193.94 395.75 -194.64 396.20 -195.26 396.64 -195.82 397.08 -196.32 397.53 -196.74 397.97 -197.02 398.41 -197.11 398.86 -196.97 399.30 -196.54 399.74 -195.78 400.19 -194.67 400.63 -193.19 401.07 -191.36 401.52 -189.21 401.96 -186.81 402.40 -184.24 402.85 -181.61 403.29 -179.01 403.74 -176.50 404.18 -174.12 404.62 -171.83 405.07 -169.59 405.51 -167.31 405.95 -164.90 406.40 -162.31 406.84 -159.49 407.28 -156.45 407.73 -153.20 408.17 -149.80 408.61 -146.30 409.06 -142.75 409.50 -139.19 409.94 -135.66 410.39 -132.18 410.83 -128.78 411.28 -125.48 411.72 -122.28 412.16 -119.20 412.61 -116.24 413.05 -113.42 413.49 -110.75 413.94 -108.22 414.38 -105.85 414.82 -103.62 415.27 -101.53 415.71 -99.53 416.15 -97.61 416.60 -95.72 417.04 -93.84 417.49 -91.96 417.93 -90.07 418.37 -88.16 418.82 -86.27 419.26 -84.38 419.70 -82.53 420.15 -80.71 420.59 -78.93 421.03 -77.20 421.48 -75.53 421.92 -73.91 422.36 -72.34 422.81 -70.82 423.25 -69.35 423.69 -67.92 424.14 -66.51 424.58 -65.12 425.03 -63.74 425.47 -62.38 425.91 -61.04 426.36 -59.72 426.80 -58.42 427.24 -57.15 427.69 -55.92 428.13 -54.74 428.57 -53.62 429.02 -52.57 429.46 -51.60 429.90 -50.73 430.35 -49.94 430.79 -49.24 431.24 -48.62 431.68 -48.05 432.12 -47.52 432.57 -47.01 433.01 -46.52 433.45 -46.04 433.90 -45.55 434.34 -45.07 434.78 -44.59 435.23 -44.11 435.67 -43.65 436.11 -43.21 436.56 -42.81 437.00 -42.44 437.44 -42.12 437.89 -41.82 438.33 -41.56 438.78 -41.31 439.22 -41.07 439.66 -40.83 440.11 -40.60 440.55 -40.36 440.99 -40.12 441.44 -39.89 441.88 -39.67 442.32 -39.45 442.77 -39.24 443.21 -39.04 443.65 -38.84 444.10 -38.64 444.54 -38.46 444.99 -38.28 445.43 -38.12 445.87 -37.98 446.32 -37.86 446.76 -37.76 447.20 -37.66 447.65 -37.57 448.09 -37.46 448.53 -37.34 448.98 -37.20 449.42 -37.05 449.86 -36.87 450.31 -36.69 450.75 -36.51 451.19 -36.34 451.64 -36.19 452.08 -36.06 452.53 -35.95 452.97 -35.86 453.41 -35.80 453.86 -35.75 454.30 -35.72 454.74 -35.69 455.19 -35.67 455.63 -35.64 456.07 -35.60 456.52 -35.55 456.96 -35.49 457.40 -35.43 457.85 -35.36 458.29 -35.29 458.74 -35.22 459.18 -35.15 459.62 -35.09 460.07 -35.03 460.51 -34.98 460.95 -34.94 461.40 -34.91 461.84 -34.89 462.28 -34.88 462.73 -34.87 463.17 -34.87 463.61 -34.88 464.06 -34.88 464.50 -34.87 464.94 -34.87 465.39 -34.86 465.83 -34.85 466.28 -34.83 466.72 -34.82 467.16 -34.80 467.61 -34.78 468.05 -34.76 468.49 -34.75 468.94 -34.74 469.38 -34.73 469.82 -34.73 470.27 -34.73 470.71 -34.73 471.15 -34.73 471.60 -34.72 472.04 -34.72 472.49 -34.71 472.93 -34.70 473.37 -34.69 473.82 -34.67 474.26 -34.66 474.70 -34.66 475.15 -34.65 475.59 -34.64 476.03 -34.64 476.48 -34.64 476.92 -34.64 477.36 -34.64 477.81 -34.63 478.25 -34.63 478.69 -34.63 479.14 -34.63 479.58 -34.63 480.03 -34.63 480.47 -34.63 480.91 -34.63 481.36 -34.64 481.80 -34.64 482.24 -34.64 482.69 -34.64 483.13 -34.65 483.57 -34.65 484.02 -34.66 484.46 -34.67 484.90 -34.68 485.35 -34.69 485.79 -34.70 486.23 -34.71 486.68 -34.71 487.12 -34.72 487.57 -34.71 488.01 -34.71 488.45 -34.70 488.90 -34.69 489.34 -34.68 489.78 -34.67 490.23 -34.66 490.67 -34.65 491.11 -34.65 491.56 -34.64 492.00 -34.64 492.44 -34.64 492.89 -34.64 493.33 -34.65 493.78 -34.66 494.22 -34.66 494.66 -34.67 495.11 -34.69 495.55 -34.70 495.99 -34.71 496.44 -34.71 496.88 -34.72 497.32 -34.72 497.77 -34.71 498.21 -34.70 498.65 -34.69 499.10 -34.68 499.54 -34.67 499.98 -34.66 500.43 -34.65 500.87 -34.65 500.87 -34.63 500.87 -34.63 500.43 -34.63 499.98 -34.63 499.54 -34.63 499.10 -34.63 498.65 -34.63 498.21 -34.63 497.77 -34.63 497.32 -34.63 496.88 -34.63 496.44 -34.63 495.99 -34.63 495.55 -34.63 495.11 -34.63 494.66 -34.63 494.22 -34.63 493.78 -34.63 493.33 -34.63 492.89 -34.63 492.44 -34.63 492.00 -34.63 491.56 -34.63 491.11 -34.63 490.67 -34.63 490.23 -34.63 489.78 -34.63 489.34 -34.63 488.90 -34.63 488.45 -34.63 488.01 -34.63 487.57 -34.63 487.12 -34.63 486.68 -34.63 486.23 -34.63 485.79 -34.63 485.35 -34.63 484.90 -34.63 484.46 -34.63 484.02 -34.63 483.57 -34.63 483.13 -34.63 482.69 -34.63 482.24 -34.63 481.80 -34.63 481.36 -34.63 480.91 -34.63 480.47 -34.63 480.03 -34.63 479.58 -34.63 479.14 -34.63 478.69 -34.63 478.25 -34.63 477.81 -34.63 477.36 -34.63 476.92 -34.63 476.48 -34.63 476.03 -34.63 475.59 -34.63 475.15 -34.63 474.70 -34.63 474.26 -34.63 473.82 -34.63 473.37 -34.63 472.93 -34.63 472.49 -34.63 472.04 -34.63 471.60 -34.63 471.15 -34.63 470.71 -34.63 470.27 -34.63 469.82 -34.63 469.38 -34.63 468.94 -34.63 468.49 -34.63 468.05 -34.63 467.61 -34.63 467.16 -34.63 466.72 -34.63 466.28 -34.63 465.83 -34.63 465.39 -34.63 464.94 -34.63 464.50 -34.63 464.06 -34.63 463.61 -34.63 463.17 -34.63 462.73 -34.63 462.28 -34.63 461.84 -34.63 461.40 -34.63 460.95 -34.63 460.51 -34.63 460.07 -34.63 459.62 -34.63 459.18 -34.63 458.74 -34.63 458.29 -34.63 457.85 -34.63 457.40 -34.63 456.96 -34.63 456.52 -34.63 456.07 -34.63 455.63 -34.63 455.19 -34.63 454.74 -34.63 454.30 -34.63 453.86 -34.63 453.41 -34.63 452.97 -34.63 452.53 -34.63 452.08 -34.63 451.64 -34.63 451.19 -34.63 450.75 -34.63 450.31 -34.63 449.86 -34.63 449.42 -34.63 448.98 -34.63 448.53 -34.63 448.09 -34.63 447.65 -34.63 447.20 -34.63 446.76 -34.63 446.32 -34.63 445.87 -34.63 445.43 -34.63 444.99 -34.63 444.54 -34.63 444.10 -34.63 443.65 -34.63 443.21 -34.63 442.77 -34.63 442.32 -34.63 441.88 -34.63 441.44 -34.63 440.99 -34.63 440.55 -34.63 440.11 -34.63 439.66 -34.63 439.22 -34.63 438.78 -34.63 438.33 -34.63 437.89 -34.63 437.44 -34.63 437.00 -34.63 436.56 -34.63 436.11 -34.63 435.67 -34.63 435.23 -34.63 434.78 -34.63 434.34 -34.63 433.90 -34.63 433.45 -34.63 433.01 -34.63 432.57 -34.63 432.12 -34.63 431.68 -34.63 431.24 -34.63 430.79 -34.63 430.35 -34.63 429.90 -34.63 429.46 -34.63 429.02 -34.63 428.57 -34.63 428.13 -34.63 427.69 -34.63 427.24 -34.63 426.80 -34.63 426.36 -34.63 425.91 -34.63 425.47 -34.63 425.03 -34.63 424.58 -34.63 424.14 -34.63 423.69 -34.63 423.25 -34.63 422.81 -34.63 422.36 -34.63 421.92 -34.63 421.48 -34.63 421.03 -34.63 420.59 -34.63 420.15 -34.63 419.70 -34.63 419.26 -34.63 418.82 -34.63 418.37 -34.63 417.93 -34.63 417.49 -34.63 417.04 -34.63 416.60 -34.63 416.15 -34.63 415.71 -34.63 415.27 -34.63 414.82 -34.63 414.38 -34.63 413.94 -34.63 413.49 -34.63 413.05 -34.63 412.61 -34.63 412.16 -34.63 411.72 -34.63 411.28 -34.63 410.83 -34.63 410.39 -34.63 409.94 -34.63 409.50 -34.63 409.06 -34.63 408.61 -34.63 408.17 -34.63 407.73 -34.63 407.28 -34.63 406.84 -34.63 406.40 -34.63 405.95 -34.63 405.51 -34.63 405.07 -34.63 404.62 -34.63 404.18 -34.63 403.74 -34.63 403.29 -34.63 402.85 -34.63 402.40 -34.63 401.96 -34.63 401.52 -34.63 401.07 -34.63 400.63 -34.63 400.19 -34.63 399.74 -34.63 399.30 -34.63 398.86 -34.63 398.41 -34.63 397.97 -34.63 397.53 -34.63 397.08 -34.63 396.64 -34.63 396.20 -34.63 395.75 -34.63 395.31 -34.63 394.86 -34.63 394.42 -34.63 393.98 -34.63 393.53 -34.63 393.09 -34.63 392.65 -34.63 392.20 -34.63 391.76 -34.63 391.32 -34.63 390.87 -34.63 390.43 -34.63 389.99 -34.63 389.54 -34.63 389.10 -34.63 388.65 -34.63 388.21 -34.63 387.77 -34.63 387.32 -34.63 386.88 -34.63 386.44 -34.63 385.99 -34.63 385.55 -34.63 385.11 -34.63 384.66 -34.63 384.22 -34.63 383.78 -34.63 383.33 -34.63 382.89 -34.63 382.45 -34.63 382.00 -34.63 381.56 -34.63 381.11 -34.63 380.67 -34.63 380.23 -34.63 379.78 -34.63 379.34 -34.63 378.90 -34.63 378.45 -34.63 378.01 -34.63 377.57 -34.63 377.12 -34.63 376.68 -34.63 376.24 -34.63 375.79 -34.63 375.35 -34.63 374.90 -34.63 374.46 -34.63 374.02 -34.63 373.57 -34.63 373.13 -34.63 372.69 -34.63 372.24 -34.63 371.80 -34.63 371.36 -34.63 370.91 -34.63 370.47 -34.63 370.03 -34.63 369.58 -34.63 369.14 -34.63 368.70 -34.63 368.25 -34.63 z"/>
     </defs>
     <g clip-path="url(#m12af32-pa3a90698b4)">
      <use xlink:href="#m12af32-mca9afbbca3" x="0" y="230.13" style="fill: var(--primary-soft)"/>
     </g>
    </g>
    <g>
-    <path d="M 368.25 195.44 
-L 369.58 195.26 
-L 370.47 195.01 
-L 371.36 194.59 
-L 372.24 193.93 
-L 373.13 192.97 
-L 374.02 191.66 
-L 374.90 189.97 
-L 375.79 187.90 
-L 376.68 185.34 
-L 377.57 182.10 
-L 378.45 177.92 
-L 379.34 172.69 
-L 380.67 163.06 
-L 382.00 151.83 
-L 383.33 139.11 
-L 384.66 124.50 
-L 388.21 83.64 
-L 389.99 67.32 
-L 391.76 52.14 
-L 392.65 45.80 
-L 393.53 41.10 
-L 394.42 38.06 
-L 395.31 36.19 
-L 396.20 34.87 
-L 397.08 33.81 
-L 397.97 33.11 
-L 398.41 33.02 
-L 398.86 33.16 
-L 399.30 33.59 
-L 399.74 34.35 
-L 400.19 35.46 
-L 401.07 38.77 
-L 401.96 43.32 
-L 404.62 58.30 
-L 406.40 67.82 
-L 407.73 76.93 
-L 412.61 113.89 
-L 413.94 121.91 
-L 415.27 128.60 
-L 417.93 140.06 
-L 421.03 152.93 
-L 422.81 159.30 
-L 425.03 166.38 
-L 427.69 174.20 
-L 429.02 177.56 
-L 429.90 179.40 
-L 430.79 180.89 
-L 432.12 182.61 
-L 435.67 186.48 
-L 437.00 187.68 
-L 438.33 188.57 
-L 441.88 190.46 
-L 444.99 191.85 
-L 446.76 192.37 
-L 448.98 192.92 
-L 452.97 194.26 
-L 454.74 194.43 
-L 457.40 194.70 
-L 461.40 195.21 
-L 464.50 195.25 
-L 474.70 195.47 
-L 482.69 195.49 
-L 498.65 195.44 
-L 500.87 195.48 
-L 500.87 195.48 
-" clip-path="url(#m12af32-pa3a90698b4)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
+    <path d="M 368.25 195.44 369.58 195.26 370.47 195.01 371.36 194.59 372.24 193.93 373.13 192.97 374.02 191.66 374.90 189.97 375.79 187.90 376.68 185.34 377.57 182.10 378.45 177.92 379.34 172.69 380.67 163.06 382.00 151.83 383.33 139.11 384.66 124.50 388.21 83.64 389.99 67.32 391.76 52.14 392.65 45.80 393.53 41.10 394.42 38.06 395.31 36.19 396.20 34.87 397.08 33.81 397.97 33.11 398.41 33.02 398.86 33.16 399.30 33.59 399.74 34.35 400.19 35.46 401.07 38.77 401.96 43.32 404.62 58.30 406.40 67.82 407.73 76.93 412.61 113.89 413.94 121.91 415.27 128.60 417.93 140.06 421.03 152.93 422.81 159.30 425.03 166.38 427.69 174.20 429.02 177.56 429.90 179.40 430.79 180.89 432.12 182.61 435.67 186.48 437.00 187.68 438.33 188.57 441.88 190.46 444.99 191.85 446.76 192.37 448.98 192.92 452.97 194.26 454.74 194.43 457.40 194.70 461.40 195.21 464.50 195.25 474.70 195.47 482.69 195.49 498.65 195.44 500.87 195.48 500.87 195.48" clip-path="url(#m12af32-pa3a90698b4)" style="fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 380.21 195.49 
-L 426.31 195.49 
-" style="fill: none; stroke: var(--text); stroke-width: 3"/>
+    <path d="M 380.21 195.49 426.31 195.49" style="fill: none; stroke: var(--text); stroke-width: 3"/>
    </g>
    <g>
-    <path d="M 361.62 201.99 
-L 507.50 201.99 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 361.62 201.99 507.50 201.99" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <g>
-     <path d="M 371.31 98.76 
-L 432.61 98.76 
-L 432.61 84.26 
-L 371.31 84.26 
-z
-" style="fill: var(--bg); opacity: 0.8"/>
+     <path d="M 371.31 98.76 432.61 98.76 432.61 84.26 371.31 84.26 z" style="fill: var(--bg); opacity: 0.8"/>
     </g>
     <text style="font-size: 12.5px;  text-anchor: middle; fill: var(--text)" x="401.96" y="94.76" transform="rotate(-0 401.96 94.76)">mean 1.1</text>
    </g>
    <g>
     <g>
-     <path d="M 365.89 178.21 
-L 394.53 178.21 
-L 394.53 164.29 
-L 365.89 164.29 
-z
-" style="fill: var(--bg); opacity: 0.8"/>
+     <path d="M 365.89 178.21 394.53 178.21 394.53 164.29 365.89 164.29 z" style="fill: var(--bg); opacity: 0.8"/>
     </g>
     <text style="font-size: 12px;  text-anchor: middle; fill: var(--text-muted)" x="380.21" y="174.37" transform="rotate(-0 380.21 174.37)">0.76</text>
    </g>
    <g>
     <g>
-     <path d="M 415.81 178.21 
-L 436.81 178.21 
-L 436.81 164.29 
-L 415.81 164.29 
-z
-" style="fill: var(--bg); opacity: 0.8"/>
+     <path d="M 415.81 178.21 436.81 178.21 436.81 164.29 415.81 164.29 z" style="fill: var(--bg); opacity: 0.8"/>
     </g>
     <text style="font-size: 12px;  text-anchor: middle; fill: var(--text-muted)" x="426.31" y="174.37" transform="rotate(-0 426.31 174.37)">1.4</text>
    </g>
@@ -3258,7 +970,7 @@ z
  </defs>
 </svg><!--/dg--></figure>
 <p>We can see that the model comes to the same conclusion as the standard linear regression: A slope of around 3.2 and an intercept of around 2.2. We even see that the standard error is about 1.1. But here, we also get credible intervals for free!</p>
-<p>Looking at these figures, it seems like the model is still unsure about the parameters. Look at the slope, for example. With a probability of 94%, the slope <em>a</em> is between 2.7 and 3.7, which is still a rather wide interval. The same goes for the other parameters we estimated.</p>
+<p>Looking at these figures, it seems like the model is still unsure about the parameters. Look at the slope, for example. With a probability of 94%, the slope <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf--> is between 2.7 and 3.7, which is still a rather wide interval. The same goes for the other parameters we estimated.</p>
 <blockquote>The great thing about Bayesian reasoning: All of these distributions narrow down further, i.e. the model gets more certain the more data we provide.</blockquote>
 <p>This is all good, but the goal was not to estimate the model’s parameters. Don’t get me wrong, it’s nice to have them, but actually, we are interested in getting <strong>predictions</strong> for new values of <span class="tf" data-t="&lt;em>x&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->.</p>
 <h3>Getting Predictions</h3>
@@ -3274,7 +986,7 @@ z
     obs = pm.Normal(<span class="hljs-string">&#x27;observation&#x27;</span>, a*x_ + b, s, observed=y_)
     
     trace = pm.sample()</code></pre></div>
-<p>I have marked the changes for you in bold. It’s basically telling the model to use a placeholder <em><span class="tf" data-t="x"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->_ </em> which was initially filled with our training data <em><span class="tf" data-t="x"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->. </em>.We then <em>train </em>the model, i.e. get posterior distributions for all of the parameters. We can pass the model new data via</p>
+<p>I have marked the changes for you in bold. It’s basically telling the model to use a placeholder <em><span class="tf" data-t="x"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf-->_ </em> which was initially filled with our training data <em><span class="tf" data-t="x"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><!--/tf--></em>. We then <em>train </em>the model, i.e. get posterior distributions for all of the parameters. We can pass the model new data via</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -3301,31 +1013,17 @@ plt.legend(loc=<span class="hljs-string">&#x27;upper left&#x27;</span>)</code></
 <figure class="diagram" data-src="img/1-k8oZvtgBetvR0OoP_E3ONw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 561.123984 374.881016" width="561" role="img" aria-label="Linear regression fit through scatter points with a prediction mean line and a wide shaded uncertainty band of plus or minus three sigma.">
  <g>
   <g>
-   <path d="M 0 374.88 
-L 561.12 374.88 
-L 561.12 0 
-L 0 0 
-L 0 374.88 
-z
-" style="fill: none"/>
+   <path d="M 0 374.88 561.12 374.88 561.12 0 0 0 0 374.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 52.18 327.24 
-L 548.18 327.24 
-L 548.18 34.64 
-L 52.18 34.64 
-L 52.18 327.24 
-z
-" style="fill: none"/>
+    <path d="M 52.18 327.24 548.18 327.24 548.18 34.64 52.18 34.64 52.18 327.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="m8673cf-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="m8673cf-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#m8673cf-m6a9aebe293" x="52.18" y="327.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -3402,9 +1100,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 52.18 288.22 
-L 548.18 288.22 
-" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 288.22 548.18 288.22" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3413,9 +1109,7 @@ L 548.18 288.22
     </g>
     <g>
      <g>
-      <path d="M 52.18 239.46 
-L 548.18 239.46 
-" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 239.46 548.18 239.46" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3424,9 +1118,7 @@ L 548.18 239.46
     </g>
     <g>
      <g>
-      <path d="M 52.18 190.69 
-L 548.18 190.69 
-" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 190.69 548.18 190.69" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3435,9 +1127,7 @@ L 548.18 190.69
     </g>
     <g>
      <g>
-      <path d="M 52.18 141.92 
-L 548.18 141.92 
-" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 141.92 548.18 141.92" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3446,9 +1136,7 @@ L 548.18 141.92
     </g>
     <g>
      <g>
-      <path d="M 52.18 93.16 
-L 548.18 93.16 
-" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 93.16 548.18 93.16" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3457,9 +1145,7 @@ L 548.18 93.16
     </g>
     <g>
      <g>
-      <path d="M 52.18 44.39 
-L 548.18 44.39 
-" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 52.18 44.39 548.18 44.39" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -3472,177 +1158,20 @@ L 548.18 44.39
    </g>
    <g>
     <defs>
-     <path id="m8673cf-mbe80f7b33b" d="M 52.18 -151.74 
-L 52.18 -72.25 
-L 62.31 -76.27 
-L 72.43 -80.98 
-L 82.55 -85.40 
-L 92.67 -88.64 
-L 102.80 -93.75 
-L 112.92 -98.21 
-L 123.04 -102.03 
-L 133.16 -106.30 
-L 143.29 -110.26 
-L 153.41 -114.68 
-L 163.53 -119.11 
-L 173.65 -122.97 
-L 183.78 -127.12 
-L 193.90 -131.23 
-L 204.02 -134.81 
-L 214.14 -139.29 
-L 224.27 -143.15 
-L 234.39 -146.93 
-L 244.51 -151.57 
-L 254.63 -155.45 
-L 264.76 -159.33 
-L 274.88 -163.21 
-L 285.00 -166.99 
-L 295.12 -171.47 
-L 305.25 -174.41 
-L 315.37 -178.69 
-L 325.49 -182.28 
-L 335.61 -186.42 
-L 345.74 -190.01 
-L 355.86 -193.78 
-L 365.98 -197.50 
-L 376.10 -201.49 
-L 386.23 -204.22 
-L 396.35 -208.28 
-L 406.47 -211.95 
-L 416.59 -215.55 
-L 426.71 -219.74 
-L 436.84 -223.02 
-L 446.96 -226.21 
-L 457.08 -230.05 
-L 467.20 -233.34 
-L 477.33 -236.28 
-L 487.45 -240.34 
-L 497.57 -243.92 
-L 507.69 -246.80 
-L 517.82 -250.66 
-L 527.94 -253.78 
-L 538.06 -257.26 
-L 548.18 -260.47 
-L 548.18 -337.79 
-L 548.18 -337.79 
-L 538.06 -333.73 
-L 527.94 -329.20 
-L 517.82 -324.77 
-L 507.69 -321.37 
-L 497.57 -316.71 
-L 487.45 -312.27 
-L 477.33 -308.27 
-L 467.20 -303.91 
-L 457.08 -299.98 
-L 446.96 -295.83 
-L 436.84 -291.68 
-L 426.71 -286.98 
-L 416.59 -283.69 
-L 406.47 -279.50 
-L 396.35 -275.70 
-L 386.23 -271.63 
-L 376.10 -266.81 
-L 365.98 -263.32 
-L 355.86 -259.15 
-L 345.74 -255.61 
-L 335.61 -251.86 
-L 325.49 -248.03 
-L 315.37 -244.09 
-L 305.25 -240.44 
-L 295.12 -235.85 
-L 285.00 -232.56 
-L 274.88 -228.90 
-L 264.76 -225.44 
-L 254.63 -221.45 
-L 244.51 -217.48 
-L 234.39 -214.54 
-L 224.27 -210.57 
-L 214.14 -206.56 
-L 204.02 -203.47 
-L 193.90 -199.58 
-L 183.78 -196.19 
-L 173.65 -192.57 
-L 163.53 -188.78 
-L 153.41 -185.63 
-L 143.29 -182.60 
-L 133.16 -178.57 
-L 123.04 -175.44 
-L 112.92 -171.46 
-L 102.80 -168.35 
-L 92.67 -165.56 
-L 82.55 -161.60 
-L 72.43 -157.81 
-L 62.31 -154.99 
-L 52.18 -151.74 
-z
-"/>
+     <path id="m8673cf-mbe80f7b33b" d="M 52.18 -151.74 52.18 -72.25 62.31 -76.27 72.43 -80.98 82.55 -85.40 92.67 -88.64 102.80 -93.75 112.92 -98.21 123.04 -102.03 133.16 -106.30 143.29 -110.26 153.41 -114.68 163.53 -119.11 173.65 -122.97 183.78 -127.12 193.90 -131.23 204.02 -134.81 214.14 -139.29 224.27 -143.15 234.39 -146.93 244.51 -151.57 254.63 -155.45 264.76 -159.33 274.88 -163.21 285.00 -166.99 295.12 -171.47 305.25 -174.41 315.37 -178.69 325.49 -182.28 335.61 -186.42 345.74 -190.01 355.86 -193.78 365.98 -197.50 376.10 -201.49 386.23 -204.22 396.35 -208.28 406.47 -211.95 416.59 -215.55 426.71 -219.74 436.84 -223.02 446.96 -226.21 457.08 -230.05 467.20 -233.34 477.33 -236.28 487.45 -240.34 497.57 -243.92 507.69 -246.80 517.82 -250.66 527.94 -253.78 538.06 -257.26 548.18 -260.47 548.18 -337.79 548.18 -337.79 538.06 -333.73 527.94 -329.20 517.82 -324.77 507.69 -321.37 497.57 -316.71 487.45 -312.27 477.33 -308.27 467.20 -303.91 457.08 -299.98 446.96 -295.83 436.84 -291.68 426.71 -286.98 416.59 -283.69 406.47 -279.50 396.35 -275.70 386.23 -271.63 376.10 -266.81 365.98 -263.32 355.86 -259.15 345.74 -255.61 335.61 -251.86 325.49 -248.03 315.37 -244.09 305.25 -240.44 295.12 -235.85 285.00 -232.56 274.88 -228.90 264.76 -225.44 254.63 -221.45 244.51 -217.48 234.39 -214.54 224.27 -210.57 214.14 -206.56 204.02 -203.47 193.90 -199.58 183.78 -196.19 173.65 -192.57 163.53 -188.78 153.41 -185.63 143.29 -182.60 133.16 -178.57 123.04 -175.44 112.92 -171.46 102.80 -168.35 92.67 -165.56 82.55 -161.60 72.43 -157.81 62.31 -154.99 52.18 -151.74 z"/>
     </defs>
     <g clip-path="url(#m8673cf-pc4117e00a1)">
      <use xlink:href="#m8673cf-mbe80f7b33b" x="0" y="374.88" style="fill: var(--chart-1); fill-opacity: 0.18"/>
     </g>
    </g>
    <g>
-    <path d="M 52.18 262.87 
-L 62.31 259.24 
-L 72.43 255.47 
-L 82.55 251.37 
-L 92.67 247.77 
-L 102.80 243.82 
-L 112.92 240.04 
-L 123.04 236.13 
-L 133.16 232.43 
-L 143.29 228.44 
-L 153.41 224.72 
-L 163.53 220.93 
-L 173.65 217.10 
-L 183.78 213.22 
-L 193.90 209.47 
-L 204.02 205.73 
-L 214.14 201.94 
-L 224.27 198.01 
-L 234.39 194.14 
-L 244.51 190.35 
-L 254.63 186.42 
-L 264.76 182.49 
-L 274.88 178.82 
-L 285.00 175.09 
-L 295.12 171.21 
-L 305.25 167.44 
-L 315.37 163.48 
-L 325.49 159.72 
-L 335.61 155.73 
-L 345.74 152.06 
-L 355.86 148.41 
-L 365.98 144.46 
-L 376.10 140.72 
-L 386.23 136.95 
-L 396.35 132.88 
-L 406.47 129.14 
-L 416.59 125.25 
-L 426.71 121.51 
-L 436.84 117.52 
-L 446.96 113.85 
-L 457.08 109.86 
-L 467.20 106.25 
-L 477.33 102.60 
-L 487.45 98.57 
-L 497.57 94.55 
-L 507.69 90.79 
-L 517.82 87.16 
-L 527.94 83.38 
-L 538.06 79.38 
-L 548.18 75.74 
-" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--chart-1); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 52.18 262.87 62.31 259.24 72.43 255.47 82.55 251.37 92.67 247.77 102.80 243.82 112.92 240.04 123.04 236.13 133.16 232.43 143.29 228.44 153.41 224.72 163.53 220.93 173.65 217.10 183.78 213.22 193.90 209.47 204.02 205.73 214.14 201.94 224.27 198.01 234.39 194.14 244.51 190.35 254.63 186.42 264.76 182.49 274.88 178.82 285.00 175.09 295.12 171.21 305.25 167.44 315.37 163.48 325.49 159.72 335.61 155.73 345.74 152.06 355.86 148.41 365.98 144.46 376.10 140.72 386.23 136.95 396.35 132.88 406.47 129.14 416.59 125.25 426.71 121.51 436.84 117.52 446.96 113.85 457.08 109.86 467.20 106.25 477.33 102.60 487.45 98.57 497.57 94.55 507.69 90.79 517.82 87.16 527.94 83.38 538.06 79.38 548.18 75.74" clip-path="url(#m8673cf-pc4117e00a1)" style="fill: none; stroke: var(--chart-1); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 52.18 327.24 
-L 52.18 34.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 52.18 327.24 52.18 34.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 52.18 327.24 
-L 548.18 327.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 52.18 327.24 548.18 327.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <defs>
@@ -3683,15 +1212,10 @@ z
    </g>
    <g>
     <g>
-     <path d="M 59.98 23.71 
-L 80.78 23.71 
-L 80.78 14.61 
-L 59.98 14.61 
-z
-" style="fill: var(--chart-1)"/>
+     <path d="M 59.98 23.71 80.78 23.71 80.78 14.61 59.98 14.61 z" style="fill: var(--chart-1)"/>
     </g>
     <g>
-     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="88.58" y="23.71" transform="rotate(-0 88.58 23.71)">prediction mean ± 3σ</text>
+     <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="88.58" y="23.71" transform="rotate(-0 88.58 23.71)">prediction mean ± <span class="tf" data-t="3σ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">3\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span><!--/tf--></text>
     </g>
    </g>
   </g>
@@ -3711,36 +1235,22 @@ a2 = pm.Normal(<span class="hljs-string">&#x27;slope2&#x27;</span>, <span class=
 a3 = pm.Normal(<span class="hljs-string">&#x27;slope3&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">16</span>)</code></pre></div>
 <p>or more compact and scalable as</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>a = pm.Normal(<span class="hljs-string">&#x27;slopes&#x27;</span>, <span class="hljs-number">0</span>, <span class="hljs-number">16</span>, shape=<span class="hljs-number">3</span>)</code></pre></div>
-<p>Now, you should try it out on your own! It’s fun to play around with, especially if you leave the path of very simple models. You can use different distributions than the normal distribution for <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->, for example, the <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution" rel="noopener">Student’s <em>t</em>-distribution</a> or the <a href="https://en.wikipedia.org/wiki/Cauchy_distribution" rel="noopener">Cauchy distribution</a>.</p>
+<p>Now, you should try it out on your own! It’s fun to play around with, especially if you leave the path of very simple models. You can use different distributions than the normal distribution for <span class="tf" data-t="&lt;em>y&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span><!--/tf-->, for example, the <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution" rel="noopener">Student’s <span class="tf" data-t="&lt;em>t&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span><!--/tf-->-distribution</a> or the <a href="https://en.wikipedia.org/wiki/Cauchy_distribution" rel="noopener">Cauchy distribution</a>.</p>
 <p>The tails of these two distributions are wider than the ones of the normal distribution. This has the effect that outliers don’t surprise, and hence influence the model as much as in the case of the normal distribution.</p>
 <figure class="diagram" data-src="img/1-UgXrD6gcNpR1bBVPyM1ZaQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 326.081016" width="513" role="img" aria-label="3 different distributions. Note that the normal distribution has the highest peak, but flattens rapidly towards the edges.">
  <g>
   <g>
-   <path d="M 0 326.08 
-L 513.28 326.08 
-L 513.28 0 
-L 0 0 
-L 0 326.08 
-z
-" style="fill: none"/>
+   <path d="M 0 326.08 513.28 326.08 513.28 0 0 0 0 326.08 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 8.64 296.44 
-L 504.64 296.44 
-L 504.64 34.64 
-L 8.64 34.64 
-L 8.64 296.44 
-z
-" style="fill: none"/>
+    <path d="M 8.64 296.44 504.64 296.44 504.64 34.64 8.64 34.64 8.64 296.44 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="m3f806f-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="m3f806f-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#m3f806f-m6a9aebe293" x="58.24" y="296.44" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -3793,353 +1303,35 @@ L 0 4
    </g>
    <g/>
    <g>
-    <path d="M 8.64 296.44 
-L 62.09 296.33 
-L 77.01 296.09 
-L 86.95 295.74 
-L 94.41 295.28 
-L 100.62 294.71 
-L 106.84 293.90 
-L 111.81 293.01 
-L 116.79 291.87 
-L 120.51 290.81 
-L 124.24 289.54 
-L 127.97 288.04 
-L 131.70 286.26 
-L 135.43 284.17 
-L 139.16 281.74 
-L 142.89 278.92 
-L 145.38 276.81 
-L 147.86 274.50 
-L 150.35 271.98 
-L 152.84 269.25 
-L 155.32 266.28 
-L 157.81 263.07 
-L 160.29 259.61 
-L 164.02 253.94 
-L 167.75 247.67 
-L 171.48 240.79 
-L 175.21 233.31 
-L 178.94 225.22 
-L 182.67 216.54 
-L 186.40 207.31 
-L 190.13 197.58 
-L 195.10 183.92 
-L 201.32 166.03 
-L 218.72 115.08 
-L 222.45 104.90 
-L 226.18 95.28 
-L 229.91 86.37 
-L 232.39 80.89 
-L 234.88 75.82 
-L 237.37 71.20 
-L 239.85 67.06 
-L 242.34 63.43 
-L 244.83 60.33 
-L 247.31 57.80 
-L 248.55 56.75 
-L 249.80 55.84 
-L 251.04 55.08 
-L 252.28 54.48 
-L 253.53 54.02 
-L 254.77 53.72 
-L 256.01 53.56 
-L 257.26 53.56 
-L 258.50 53.72 
-L 259.74 54.02 
-L 260.99 54.48 
-L 262.23 55.08 
-L 263.47 55.84 
-L 264.72 56.75 
-L 267.20 58.99 
-L 269.69 61.81 
-L 272.17 65.18 
-L 274.66 69.07 
-L 277.15 73.45 
-L 279.63 78.30 
-L 282.12 83.58 
-L 284.60 89.25 
-L 288.33 98.41 
-L 292.06 108.24 
-L 297.04 122.12 
-L 303.25 140.26 
-L 315.68 176.85 
-L 320.66 190.84 
-L 325.63 204.12 
-L 329.36 213.52 
-L 333.09 222.39 
-L 336.82 230.68 
-L 340.54 238.37 
-L 344.27 245.45 
-L 348.00 251.92 
-L 351.73 257.78 
-L 355.46 263.07 
-L 359.19 267.79 
-L 361.68 270.64 
-L 364.16 273.27 
-L 367.89 276.81 
-L 371.62 279.90 
-L 375.35 282.59 
-L 379.08 284.90 
-L 382.81 286.88 
-L 386.54 288.57 
-L 390.27 289.99 
-L 394.00 291.19 
-L 397.73 292.19 
-L 402.70 293.26 
-L 407.67 294.08 
-L 413.89 294.84 
-L 420.10 295.37 
-L 427.56 295.80 
-L 437.51 296.12 
-L 451.18 296.33 
-L 476.04 296.42 
-L 504.64 296.44 
-L 504.64 296.44 
-" clip-path="url(#m3f806f-pd7539dce36)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 8.64 296.44 62.09 296.33 77.01 296.09 86.95 295.74 94.41 295.28 100.62 294.71 106.84 293.90 111.81 293.01 116.79 291.87 120.51 290.81 124.24 289.54 127.97 288.04 131.70 286.26 135.43 284.17 139.16 281.74 142.89 278.92 145.38 276.81 147.86 274.50 150.35 271.98 152.84 269.25 155.32 266.28 157.81 263.07 160.29 259.61 164.02 253.94 167.75 247.67 171.48 240.79 175.21 233.31 178.94 225.22 182.67 216.54 186.40 207.31 190.13 197.58 195.10 183.92 201.32 166.03 218.72 115.08 222.45 104.90 226.18 95.28 229.91 86.37 232.39 80.89 234.88 75.82 237.37 71.20 239.85 67.06 242.34 63.43 244.83 60.33 247.31 57.80 248.55 56.75 249.80 55.84 251.04 55.08 252.28 54.48 253.53 54.02 254.77 53.72 256.01 53.56 257.26 53.56 258.50 53.72 259.74 54.02 260.99 54.48 262.23 55.08 263.47 55.84 264.72 56.75 267.20 58.99 269.69 61.81 272.17 65.18 274.66 69.07 277.15 73.45 279.63 78.30 282.12 83.58 284.60 89.25 288.33 98.41 292.06 108.24 297.04 122.12 303.25 140.26 315.68 176.85 320.66 190.84 325.63 204.12 329.36 213.52 333.09 222.39 336.82 230.68 340.54 238.37 344.27 245.45 348.00 251.92 351.73 257.78 355.46 263.07 359.19 267.79 361.68 270.64 364.16 273.27 367.89 276.81 371.62 279.90 375.35 282.59 379.08 284.90 382.81 286.88 386.54 288.57 390.27 289.99 394.00 291.19 397.73 292.19 402.70 293.26 407.67 294.08 413.89 294.84 420.10 295.37 427.56 295.80 437.51 296.12 451.18 296.33 476.04 296.42 504.64 296.44 504.64 296.44" clip-path="url(#m3f806f-pd7539dce36)" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 8.64 293.87 
-L 26.04 293.11 
-L 40.96 292.24 
-L 53.39 291.29 
-L 64.57 290.22 
-L 74.52 289.02 
-L 83.22 287.75 
-L 90.68 286.44 
-L 98.14 284.90 
-L 104.35 283.39 
-L 110.57 281.65 
-L 115.54 280.07 
-L 120.51 278.28 
-L 125.49 276.26 
-L 130.46 273.98 
-L 135.43 271.41 
-L 139.16 269.26 
-L 142.89 266.91 
-L 146.62 264.33 
-L 150.35 261.49 
-L 154.08 258.38 
-L 157.81 254.98 
-L 161.54 251.25 
-L 165.27 247.16 
-L 169.00 242.70 
-L 172.73 237.82 
-L 176.45 232.52 
-L 180.18 226.74 
-L 183.91 220.49 
-L 187.64 213.73 
-L 191.37 206.47 
-L 195.10 198.68 
-L 198.83 190.40 
-L 202.56 181.64 
-L 207.53 169.29 
-L 212.50 156.34 
-L 228.67 113.49 
-L 232.39 104.44 
-L 234.88 98.81 
-L 237.37 93.58 
-L 239.85 88.80 
-L 242.34 84.55 
-L 244.83 80.88 
-L 247.31 77.84 
-L 248.55 76.56 
-L 249.80 75.46 
-L 251.04 74.54 
-L 252.28 73.80 
-L 253.53 73.24 
-L 254.77 72.87 
-L 256.01 72.68 
-L 257.26 72.68 
-L 258.50 72.87 
-L 259.74 73.24 
-L 260.99 73.80 
-L 262.23 74.54 
-L 263.47 75.46 
-L 264.72 76.56 
-L 265.96 77.84 
-L 268.44 80.88 
-L 270.93 84.55 
-L 273.42 88.80 
-L 275.90 93.58 
-L 278.39 98.81 
-L 282.12 107.39 
-L 285.85 116.64 
-L 290.82 129.66 
-L 305.74 169.29 
-L 310.71 181.64 
-L 314.44 190.40 
-L 318.17 198.68 
-L 321.90 206.47 
-L 325.63 213.73 
-L 329.36 220.49 
-L 333.09 226.74 
-L 336.82 232.52 
-L 340.54 237.82 
-L 344.27 242.70 
-L 348.00 247.16 
-L 351.73 251.25 
-L 355.46 254.98 
-L 359.19 258.38 
-L 362.92 261.49 
-L 366.65 264.33 
-L 370.38 266.91 
-L 374.11 269.26 
-L 377.84 271.41 
-L 382.81 273.98 
-L 387.78 276.26 
-L 392.76 278.28 
-L 397.73 280.07 
-L 402.70 281.65 
-L 408.92 283.39 
-L 415.13 284.90 
-L 422.59 286.44 
-L 430.05 287.75 
-L 438.75 289.02 
-L 447.45 290.08 
-L 457.40 291.08 
-L 468.58 291.98 
-L 482.26 292.85 
-L 497.18 293.57 
-L 504.64 293.87 
-L 504.64 293.87 
-" clip-path="url(#m3f806f-pd7539dce36)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 8.64 293.87 26.04 293.11 40.96 292.24 53.39 291.29 64.57 290.22 74.52 289.02 83.22 287.75 90.68 286.44 98.14 284.90 104.35 283.39 110.57 281.65 115.54 280.07 120.51 278.28 125.49 276.26 130.46 273.98 135.43 271.41 139.16 269.26 142.89 266.91 146.62 264.33 150.35 261.49 154.08 258.38 157.81 254.98 161.54 251.25 165.27 247.16 169.00 242.70 172.73 237.82 176.45 232.52 180.18 226.74 183.91 220.49 187.64 213.73 191.37 206.47 195.10 198.68 198.83 190.40 202.56 181.64 207.53 169.29 212.50 156.34 228.67 113.49 232.39 104.44 234.88 98.81 237.37 93.58 239.85 88.80 242.34 84.55 244.83 80.88 247.31 77.84 248.55 76.56 249.80 75.46 251.04 74.54 252.28 73.80 253.53 73.24 254.77 72.87 256.01 72.68 257.26 72.68 258.50 72.87 259.74 73.24 260.99 73.80 262.23 74.54 263.47 75.46 264.72 76.56 265.96 77.84 268.44 80.88 270.93 84.55 273.42 88.80 275.90 93.58 278.39 98.81 282.12 107.39 285.85 116.64 290.82 129.66 305.74 169.29 310.71 181.64 314.44 190.40 318.17 198.68 321.90 206.47 325.63 213.73 329.36 220.49 333.09 226.74 336.82 232.52 340.54 237.82 344.27 242.70 348.00 247.16 351.73 251.25 355.46 254.98 359.19 258.38 362.92 261.49 366.65 264.33 370.38 266.91 374.11 269.26 377.84 271.41 382.81 273.98 387.78 276.26 392.76 278.28 397.73 280.07 402.70 281.65 408.92 283.39 415.13 284.90 422.59 286.44 430.05 287.75 438.75 289.02 447.45 290.08 457.40 291.08 468.58 291.98 482.26 292.85 497.18 293.57 504.64 293.87 504.64 293.87" clip-path="url(#m3f806f-pd7539dce36)" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 8.64 288.98 
-L 26.04 287.87 
-L 40.96 286.70 
-L 54.63 285.42 
-L 67.06 284.02 
-L 78.25 282.53 
-L 88.19 280.97 
-L 96.90 279.39 
-L 105.60 277.57 
-L 113.06 275.77 
-L 120.51 273.72 
-L 126.73 271.78 
-L 132.95 269.59 
-L 137.92 267.63 
-L 142.89 265.47 
-L 147.86 263.08 
-L 152.84 260.41 
-L 157.81 257.44 
-L 161.54 254.99 
-L 165.27 252.32 
-L 169.00 249.42 
-L 172.73 246.25 
-L 176.45 242.80 
-L 180.18 239.03 
-L 183.91 234.91 
-L 187.64 230.40 
-L 191.37 225.48 
-L 195.10 220.11 
-L 198.83 214.25 
-L 202.56 207.89 
-L 206.29 200.98 
-L 210.02 193.53 
-L 213.75 185.54 
-L 217.48 177.05 
-L 222.45 165.05 
-L 231.15 143.11 
-L 236.12 130.94 
-L 239.85 122.54 
-L 242.34 117.50 
-L 244.83 113.03 
-L 247.31 109.25 
-L 248.55 107.65 
-L 249.80 106.25 
-L 251.04 105.07 
-L 252.28 104.12 
-L 253.53 103.39 
-L 254.77 102.91 
-L 256.01 102.67 
-L 257.26 102.67 
-L 258.50 102.91 
-L 259.74 103.39 
-L 260.99 104.12 
-L 262.23 105.07 
-L 263.47 106.25 
-L 264.72 107.65 
-L 265.96 109.25 
-L 268.44 113.03 
-L 270.93 117.50 
-L 273.42 122.54 
-L 275.90 128.05 
-L 279.63 136.93 
-L 285.85 152.55 
-L 292.06 168.11 
-L 297.04 179.93 
-L 300.77 188.27 
-L 304.49 196.08 
-L 308.22 203.34 
-L 311.95 210.07 
-L 315.68 216.26 
-L 319.41 221.95 
-L 323.14 227.17 
-L 326.87 231.95 
-L 330.60 236.32 
-L 334.33 240.32 
-L 338.06 243.99 
-L 341.79 247.34 
-L 345.52 250.42 
-L 349.25 253.24 
-L 352.98 255.83 
-L 357.95 258.97 
-L 362.92 261.78 
-L 367.89 264.31 
-L 372.87 266.58 
-L 377.84 268.64 
-L 384.05 270.93 
-L 390.27 272.97 
-L 396.48 274.78 
-L 403.94 276.70 
-L 411.40 278.39 
-L 420.10 280.10 
-L 428.81 281.58 
-L 438.75 283.05 
-L 449.94 284.46 
-L 462.37 285.79 
-L 476.04 287.01 
-L 490.96 288.13 
-L 504.64 288.98 
-L 504.64 288.98 
-" clip-path="url(#m3f806f-pd7539dce36)" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 8.64 288.98 26.04 287.87 40.96 286.70 54.63 285.42 67.06 284.02 78.25 282.53 88.19 280.97 96.90 279.39 105.60 277.57 113.06 275.77 120.51 273.72 126.73 271.78 132.95 269.59 137.92 267.63 142.89 265.47 147.86 263.08 152.84 260.41 157.81 257.44 161.54 254.99 165.27 252.32 169.00 249.42 172.73 246.25 176.45 242.80 180.18 239.03 183.91 234.91 187.64 230.40 191.37 225.48 195.10 220.11 198.83 214.25 202.56 207.89 206.29 200.98 210.02 193.53 213.75 185.54 217.48 177.05 222.45 165.05 231.15 143.11 236.12 130.94 239.85 122.54 242.34 117.50 244.83 113.03 247.31 109.25 248.55 107.65 249.80 106.25 251.04 105.07 252.28 104.12 253.53 103.39 254.77 102.91 256.01 102.67 257.26 102.67 258.50 102.91 259.74 103.39 260.99 104.12 262.23 105.07 263.47 106.25 264.72 107.65 265.96 109.25 268.44 113.03 270.93 117.50 273.42 122.54 275.90 128.05 279.63 136.93 285.85 152.55 292.06 168.11 297.04 179.93 300.77 188.27 304.49 196.08 308.22 203.34 311.95 210.07 315.68 216.26 319.41 221.95 323.14 227.17 326.87 231.95 330.60 236.32 334.33 240.32 338.06 243.99 341.79 247.34 345.52 250.42 349.25 253.24 352.98 255.83 357.95 258.97 362.92 261.78 367.89 264.31 372.87 266.58 377.84 268.64 384.05 270.93 390.27 272.97 396.48 274.78 403.94 276.70 411.40 278.39 420.10 280.10 428.81 281.58 438.75 283.05 449.94 284.46 462.37 285.79 476.04 287.01 490.96 288.13 504.64 288.98 504.64 288.98" clip-path="url(#m3f806f-pd7539dce36)" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 8.64 296.44 
-L 8.64 34.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 8.64 296.44 8.64 34.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 8.64 296.44 
-L 504.64 296.44 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 8.64 296.44 504.64 296.44" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <g>
-     <path d="M 16.44 19.16 
-L 26.84 19.16 
-L 37.24 19.16 
-" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+     <path d="M 16.44 19.16 26.84 19.16 37.24 19.16" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="45.04" y="23.71" transform="rotate(-0 45.04 23.71)">Normal</text>
     </g>
     <g>
-     <path d="M 115.47 19.16 
-L 125.87 19.16 
-L 136.27 19.16 
-" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
+     <path d="M 115.47 19.16 125.87 19.16 136.27 19.16" style="fill: none; stroke: var(--chart-2); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="144.07" y="23.71" transform="rotate(-0 144.07 23.71)">Student's t</text>
     </g>
     <g>
-     <path d="M 238.22 19.16 
-L 248.62 19.16 
-L 259.02 19.16 
-" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
+     <path d="M 238.22 19.16 248.62 19.16 259.02 19.16" style="fill: none; stroke: var(--chart-3); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="266.82" y="23.71" transform="rotate(-0 266.82 23.71)">Cauchy</text>

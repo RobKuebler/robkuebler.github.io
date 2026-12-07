@@ -11,9 +11,10 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Where to Place the Cameras: Solving a Museum Security Problem with Linear Programming" />
   <meta property="og:description" content="A practical guide to vertex cover using linear programming via CVXPY" />
-  <meta property="og:url" content="https://robert-kuebler.de/writing/where-to-place-the-cameras-solving-a-museum-security-problem-with-linear-programming/" />
+  <meta property="og:url" content="https://medium.com/@dr-robert-kuebler/where-to-place-the-cameras-solving-a-museum-security-problem-with-linear-programming-9ba958641097" />
   <meta property="og:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta property="article:published_time" content="2025-07-29" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -43,14 +44,14 @@
       <h1 class="h1">Where to Place the Cameras: Solving a Museum Security Problem with Linear Programming</h1>
       <p class="lead">A practical guide to vertex cover using linear programming via CVXPY</p>
       <p class="meta"><time datetime="2025-07-29">July 29, 2025</time> · 5 min read</p>
-      <div class="tags"></div>
+      <div class="tags"><a class="tag tag--on-brand" href="/writing/?tag=Linear%20Programming">Linear Programming</a><a class="tag tag--on-brand" href="/writing/?tag=Optimization">Optimization</a><a class="tag tag--on-brand" href="/writing/?tag=Algorithms">Algorithms</a></div>
     </div>
   </section>
   <article class="section">
     <div class="container">
       <div class="prose">
 <p>Imagine you are the chief of security in a museum. The museum consists of some <strong>rooms </strong>that are connected via <strong>straight hallways</strong>. Imagine a floor plan like this:</p>
-<figure class="diagram" data-src="img/1-qKGfawUWVHJ4glVTnyy0EQ.webp"><svg class="dg-svg dg-boost  dg-anim" viewBox="0 0 600 415" width="600" role="img" aria-label="Museum floor plan as a graph of five rooms and five hallways. First no cameras; then one camera in the top room covers its two hallways; then three cameras cover all hallways; then two cameras, in the left and middle rooms, cover all hallways as well." style="--n:4;--step:2.6s"><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><g class="dg-frame" style="--i:0"><path class="dg-e" d="M154.18 77.6 L60.82 174.4"/><path class="dg-e" d="M196.21 77.21 L293.79 174.79"/><path class="dg-e" d="M60.82 217.6 L154.18 314.4"/><path class="dg-e" d="M293.79 217.21 L196.21 314.79"/><path class="dg-e" d="M345 196 L530 196"/><g class="dg-n k-soft"><circle cx="175" cy="56" r="30"/><text class="dg-t dg-nl" x="175" y="56" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="40" cy="196" r="30"/><text class="dg-t dg-nl" x="40" y="196" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="315" cy="196" r="30"/><text class="dg-t dg-nl" x="315" y="196" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="175" cy="336" r="30"/><text class="dg-t dg-nl" x="175" y="336" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="560" cy="196" r="30"/><text class="dg-t dg-nl" x="560" y="196" text-anchor="middle" dominant-baseline="central"></text></g><text class="dg-t dg-caption" x="300" y="401" text-anchor="middle" dominant-baseline="central">The floor plan: rooms are nodes, hallways are edges</text></g><g class="dg-frame" style="--i:1"><path class="dg-e dg-e-hi" d="M154.18 77.6 L60.82 174.4"/><path class="dg-e dg-e-hi" d="M196.21 77.21 L293.79 174.79"/><path class="dg-e" d="M60.82 217.6 L154.18 314.4"/><path class="dg-e" d="M293.79 217.21 L196.21 314.79"/><path class="dg-e" d="M345 196 L530 196"/><g class="dg-n k-solid"><circle cx="175" cy="56" r="30"/><g class="dg-ico" transform="translate(175 56)"><rect x="-16" y="-9.5" width="21" height="19" rx="4.5"/><path d="M8.5 -2.5 L16.5 -8 Q18 -8.8 18 -7 L18 7 Q18 8.8 16.5 8 L8.5 2.5 Z"/></g></g><g class="dg-n k-soft"><circle cx="40" cy="196" r="30"/><text class="dg-t dg-nl" x="40" y="196" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="315" cy="196" r="30"/><text class="dg-t dg-nl" x="315" y="196" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="175" cy="336" r="30"/><text class="dg-t dg-nl" x="175" y="336" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="560" cy="196" r="30"/><text class="dg-t dg-nl" x="560" y="196" text-anchor="middle" dominant-baseline="central"></text></g><text class="dg-t dg-caption" x="300" y="401" text-anchor="middle" dominant-baseline="central">The first camera covers the two hallways at its room</text></g><g class="dg-frame" style="--i:2"><path class="dg-e dg-e-hi" d="M154.18 77.6 L60.82 174.4"/><path class="dg-e dg-e-hi" d="M196.21 77.21 L293.79 174.79"/><path class="dg-e dg-e-hi" d="M60.82 217.6 L154.18 314.4"/><path class="dg-e dg-e-hi" d="M293.79 217.21 L196.21 314.79"/><path class="dg-e dg-e-hi" d="M345 196 L530 196"/><g class="dg-n k-solid"><circle cx="175" cy="56" r="30"/><g class="dg-ico" transform="translate(175 56)"><rect x="-16" y="-9.5" width="21" height="19" rx="4.5"/><path d="M8.5 -2.5 L16.5 -8 Q18 -8.8 18 -7 L18 7 Q18 8.8 16.5 8 L8.5 2.5 Z"/></g></g><g class="dg-n k-soft"><circle cx="40" cy="196" r="30"/><text class="dg-t dg-nl" x="40" y="196" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="315" cy="196" r="30"/><text class="dg-t dg-nl" x="315" y="196" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-solid"><circle cx="175" cy="336" r="30"/><g class="dg-ico" transform="translate(175 336)"><rect x="-16" y="-9.5" width="21" height="19" rx="4.5"/><path d="M8.5 -2.5 L16.5 -8 Q18 -8.8 18 -7 L18 7 Q18 8.8 16.5 8 L8.5 2.5 Z"/></g></g><g class="dg-n k-solid"><circle cx="560" cy="196" r="30"/><g class="dg-ico" transform="translate(560 196)"><rect x="-16" y="-9.5" width="21" height="19" rx="4.5"/><path d="M8.5 -2.5 L16.5 -8 Q18 -8.8 18 -7 L18 7 Q18 8.8 16.5 8 L8.5 2.5 Z"/></g></g><text class="dg-t dg-caption" x="300" y="401" text-anchor="middle" dominant-baseline="central">Three cameras cover all hallways</text></g><g class="dg-frame" style="--i:3"><path class="dg-e dg-e-hi" d="M154.18 77.6 L60.82 174.4"/><path class="dg-e dg-e-hi" d="M196.21 77.21 L293.79 174.79"/><path class="dg-e dg-e-hi" d="M60.82 217.6 L154.18 314.4"/><path class="dg-e dg-e-hi" d="M293.79 217.21 L196.21 314.79"/><path class="dg-e dg-e-hi" d="M345 196 L530 196"/><g class="dg-n k-soft"><circle cx="175" cy="56" r="30"/><text class="dg-t dg-nl" x="175" y="56" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-solid"><circle cx="40" cy="196" r="30"/><g class="dg-ico" transform="translate(40 196)"><rect x="-16" y="-9.5" width="21" height="19" rx="4.5"/><path d="M8.5 -2.5 L16.5 -8 Q18 -8.8 18 -7 L18 7 Q18 8.8 16.5 8 L8.5 2.5 Z"/></g></g><g class="dg-n k-solid"><circle cx="315" cy="196" r="30"/><g class="dg-ico" transform="translate(315 196)"><rect x="-16" y="-9.5" width="21" height="19" rx="4.5"/><path d="M8.5 -2.5 L16.5 -8 Q18 -8.8 18 -7 L18 7 Q18 8.8 16.5 8 L8.5 2.5 Z"/></g></g><g class="dg-n k-soft"><circle cx="175" cy="336" r="30"/><text class="dg-t dg-nl" x="175" y="336" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="560" cy="196" r="30"/><text class="dg-t dg-nl" x="560" y="196" text-anchor="middle" dominant-baseline="central"></text></g><text class="dg-t dg-caption" x="300" y="401" text-anchor="middle" dominant-baseline="central">Two cameras cover all hallways as well</text></g></svg><!--/dg--><figcaption>Your museum’s floor plan.</figcaption></figure>
+<figure class="diagram" data-src="img/1-qKGfawUWVHJ4glVTnyy0EQ.webp"><svg class="dg-svg dg-boost  dg-anim" viewBox="0 0 600 415" width="600" role="img" aria-label="Museum floor plan as a graph of five rooms and five hallways. First no cameras; then one camera in the top room covers its two hallways; then three cameras cover all hallways; then two cameras, in the left and middle rooms, cover all hallways as well." style="--n:4;--step:2.6s"><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker></defs><g class="dg-frame" style="--i:0"><path class="dg-e" d="M154.18 77.6 60.82 174.4"/><path class="dg-e" d="M196.21 77.21 293.79 174.79"/><path class="dg-e" d="M60.82 217.6 154.18 314.4"/><path class="dg-e" d="M293.79 217.21 196.21 314.79"/><path class="dg-e" d="M345 196 530 196"/><g class="dg-n k-soft"><circle cx="175" cy="56" r="30"/><text class="dg-t dg-nl" x="175" y="56" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="40" cy="196" r="30"/><text class="dg-t dg-nl" x="40" y="196" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="315" cy="196" r="30"/><text class="dg-t dg-nl" x="315" y="196" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="175" cy="336" r="30"/><text class="dg-t dg-nl" x="175" y="336" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="560" cy="196" r="30"/><text class="dg-t dg-nl" x="560" y="196" text-anchor="middle" dominant-baseline="central"></text></g><text class="dg-t dg-caption" x="300" y="401" text-anchor="middle" dominant-baseline="central">The floor plan: rooms are nodes, hallways are edges</text></g><g class="dg-frame" style="--i:1"><path class="dg-e dg-e-hi" d="M154.18 77.6 60.82 174.4"/><path class="dg-e dg-e-hi" d="M196.21 77.21 293.79 174.79"/><path class="dg-e" d="M60.82 217.6 154.18 314.4"/><path class="dg-e" d="M293.79 217.21 196.21 314.79"/><path class="dg-e" d="M345 196 530 196"/><g class="dg-n k-solid"><circle cx="175" cy="56" r="30"/><g class="dg-ico" transform="translate(175 56)"><rect x="-16" y="-9.5" width="21" height="19" rx="4.5"/><path d="M8.5 -2.5 L16.5 -8 Q18 -8.8 18 -7 L18 7 Q18 8.8 16.5 8 L8.5 2.5 Z"/></g></g><g class="dg-n k-soft"><circle cx="40" cy="196" r="30"/><text class="dg-t dg-nl" x="40" y="196" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="315" cy="196" r="30"/><text class="dg-t dg-nl" x="315" y="196" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="175" cy="336" r="30"/><text class="dg-t dg-nl" x="175" y="336" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="560" cy="196" r="30"/><text class="dg-t dg-nl" x="560" y="196" text-anchor="middle" dominant-baseline="central"></text></g><text class="dg-t dg-caption" x="300" y="401" text-anchor="middle" dominant-baseline="central">The first camera covers the two hallways at its room</text></g><g class="dg-frame" style="--i:2"><path class="dg-e dg-e-hi" d="M154.18 77.6 60.82 174.4"/><path class="dg-e dg-e-hi" d="M196.21 77.21 293.79 174.79"/><path class="dg-e dg-e-hi" d="M60.82 217.6 154.18 314.4"/><path class="dg-e dg-e-hi" d="M293.79 217.21 196.21 314.79"/><path class="dg-e dg-e-hi" d="M345 196 530 196"/><g class="dg-n k-solid"><circle cx="175" cy="56" r="30"/><g class="dg-ico" transform="translate(175 56)"><rect x="-16" y="-9.5" width="21" height="19" rx="4.5"/><path d="M8.5 -2.5 L16.5 -8 Q18 -8.8 18 -7 L18 7 Q18 8.8 16.5 8 L8.5 2.5 Z"/></g></g><g class="dg-n k-soft"><circle cx="40" cy="196" r="30"/><text class="dg-t dg-nl" x="40" y="196" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="315" cy="196" r="30"/><text class="dg-t dg-nl" x="315" y="196" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-solid"><circle cx="175" cy="336" r="30"/><g class="dg-ico" transform="translate(175 336)"><rect x="-16" y="-9.5" width="21" height="19" rx="4.5"/><path d="M8.5 -2.5 L16.5 -8 Q18 -8.8 18 -7 L18 7 Q18 8.8 16.5 8 L8.5 2.5 Z"/></g></g><g class="dg-n k-solid"><circle cx="560" cy="196" r="30"/><g class="dg-ico" transform="translate(560 196)"><rect x="-16" y="-9.5" width="21" height="19" rx="4.5"/><path d="M8.5 -2.5 L16.5 -8 Q18 -8.8 18 -7 L18 7 Q18 8.8 16.5 8 L8.5 2.5 Z"/></g></g><text class="dg-t dg-caption" x="300" y="401" text-anchor="middle" dominant-baseline="central">Three cameras cover all hallways</text></g><g class="dg-frame" style="--i:3"><path class="dg-e dg-e-hi" d="M154.18 77.6 60.82 174.4"/><path class="dg-e dg-e-hi" d="M196.21 77.21 293.79 174.79"/><path class="dg-e dg-e-hi" d="M60.82 217.6 154.18 314.4"/><path class="dg-e dg-e-hi" d="M293.79 217.21 196.21 314.79"/><path class="dg-e dg-e-hi" d="M345 196 530 196"/><g class="dg-n k-soft"><circle cx="175" cy="56" r="30"/><text class="dg-t dg-nl" x="175" y="56" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-solid"><circle cx="40" cy="196" r="30"/><g class="dg-ico" transform="translate(40 196)"><rect x="-16" y="-9.5" width="21" height="19" rx="4.5"/><path d="M8.5 -2.5 L16.5 -8 Q18 -8.8 18 -7 L18 7 Q18 8.8 16.5 8 L8.5 2.5 Z"/></g></g><g class="dg-n k-solid"><circle cx="315" cy="196" r="30"/><g class="dg-ico" transform="translate(315 196)"><rect x="-16" y="-9.5" width="21" height="19" rx="4.5"/><path d="M8.5 -2.5 L16.5 -8 Q18 -8.8 18 -7 L18 7 Q18 8.8 16.5 8 L8.5 2.5 Z"/></g></g><g class="dg-n k-soft"><circle cx="175" cy="336" r="30"/><text class="dg-t dg-nl" x="175" y="336" text-anchor="middle" dominant-baseline="central"></text></g><g class="dg-n k-soft"><circle cx="560" cy="196" r="30"/><text class="dg-t dg-nl" x="560" y="196" text-anchor="middle" dominant-baseline="central"></text></g><text class="dg-t dg-caption" x="300" y="401" text-anchor="middle" dominant-baseline="central">Two cameras cover all hallways as well</text></g></svg><!--/dg--><figcaption>Your museum’s floor plan.</figcaption></figure>
 <p><strong>Now you want to place cameras in the rooms to monitor the hallways. </strong>Since the cameras can rotate, each one can cover <strong>all hallways connected to the room it’s placed in</strong>.</p>
 <p>For example, if you place a camera in the top room, it can monitor <strong>two hallways</strong>:</p>
 
@@ -100,39 +101,23 @@ nx.draw(graph, positions, node_color=<span class="hljs-string">&quot;lightblue&q
 <figure class="diagram" data-src="img/1-X-09lSvajLTSAm5-Lg2uBA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 248.28" width="513" role="img" aria-label="A small museum graph with five rooms numbered 0 to 4: 0 connects to 1 and 2, both connect to 3, and 3 connects to 4.">
  <g>
   <g>
-   <path d="M 0 248.28 
-L 513.28 248.28 
-L 513.28 0 
-L 0 0 
-L 0 248.28 
-z
-" style="fill: none"/>
+   <path d="M 0 248.28 513.28 248.28 513.28 0 0 0 0 248.28 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 49.97 124.14 
-L 170.52 30.99 
-" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 49.97 124.14 170.52 30.99" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 49.97 124.14 
-L 170.52 217.28 
-" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 49.97 124.14 170.52 217.28" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 170.52 30.99 
-L 291.08 124.14 
-" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 170.52 30.99 291.08 124.14" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 170.52 217.28 
-L 291.08 124.14 
-" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 170.52 217.28 291.08 124.14" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 291.08 124.14 
-L 463.30 124.14 
-" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 291.08 124.14 463.30 124.14" clip-path="url(#mbb5f1b-p5f9c3ada86)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -216,129 +201,77 @@ nx.draw(graph, positions, node_color=<span class="hljs-string">&quot;lightblue&q
 <figure class="diagram" data-src="img/1-msmU1n_-eW4fK5JtOsHRgw.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 371.48" width="513" role="img" aria-label="A random graph of 20 numbered nodes (seed 4) with a few cycles and several dangling nodes.">
  <g>
   <g>
-   <path d="M 0 371.48 
-L 513.28 371.48 
-L 513.28 0 
-L 0 0 
-L 0 371.48 
-z
-" style="fill: none"/>
+   <path d="M 0 371.48 513.28 371.48 513.28 0 0 0 0 371.48 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 463.30 262.32 
-L 391.49 253.82 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 463.30 262.32 391.49 253.82" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 214.40 179.06 
-L 138.73 175.10 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 214.40 179.06 138.73 175.10" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 214.40 179.06 
-L 267.70 154.62 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 214.40 179.06 267.70 154.62" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 196.59 151.31 
-L 123.74 143.08 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 196.59 151.31 123.74 143.08" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 196.59 151.31 
-L 267.70 154.62 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 196.59 151.31 267.70 154.62" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 447.07 325.08 
-L 401.40 299.19 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 447.07 325.08 401.40 299.19" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 73.83 97.28 
-L 166.02 85.03 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 73.83 97.28 166.02 85.03" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 73.83 97.28 
-L 49.97 125.13 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 73.83 97.28 49.97 125.13" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 391.49 253.82 
-L 401.40 299.19 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 391.49 253.82 401.40 299.19" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 391.49 253.82 
-L 337.58 205.04 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 391.49 253.82 337.58 205.04" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 174.10 114.58 
-L 166.02 85.03 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 174.10 114.58 166.02 85.03" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 174.10 114.58 
-L 123.74 143.08 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 174.10 114.58 123.74 143.08" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 174.10 114.58 
-L 267.70 154.62 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 174.10 114.58 267.70 154.62" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 174.10 114.58 
-L 109.80 72.64 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 174.10 114.58 109.80 72.64" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 61.72 42.91 
-L 109.80 72.64 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 61.72 42.91 109.80 72.64" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 138.73 175.10 
-L 123.74 143.08 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 138.73 175.10 123.74 143.08" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 166.02 85.03 
-L 252.05 68.37 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 166.02 85.03 252.05 68.37" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 252.05 68.37 
-L 324.08 82.82 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 252.05 68.37 324.08 82.82" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 324.08 82.82 
-L 324.44 118.10 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 324.08 82.82 324.44 118.10" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 374.56 328.56 
-L 401.40 299.19 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 374.56 328.56 401.40 299.19" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 123.74 143.08 
-L 49.97 125.13 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 123.74 143.08 49.97 125.13" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 267.70 154.62 
-L 337.58 205.04 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 267.70 154.62 337.58 205.04" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 267.70 154.62 
-L 324.44 118.10 
-" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 267.70 154.62 324.44 118.10" clip-path="url(#m3b38fc-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -528,129 +461,77 @@ nx.draw(graph, positions, node_color=node_color, node_size=<span class="hljs-num
 <figure class="diagram" data-src="img/1-YHLDXS7iUbzjKqYMZl1v0Q.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 513.28 371.48" width="513" role="img" aria-label="The same 20-node graph with the nine optimal camera nodes highlighted in green: 5, 8, 9, 11, 13, 14, 15, 16 and 18.">
  <g>
   <g>
-   <path d="M 0 371.48 
-L 513.28 371.48 
-L 513.28 0 
-L 0 0 
-L 0 371.48 
-z
-" style="fill: none"/>
+   <path d="M 0 371.48 513.28 371.48 513.28 0 0 0 0 371.48 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 463.30 262.32 
-L 391.49 253.82 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 463.30 262.32 391.49 253.82" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 214.40 179.06 
-L 138.73 175.10 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 214.40 179.06 138.73 175.10" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 214.40 179.06 
-L 267.70 154.62 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 214.40 179.06 267.70 154.62" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 196.59 151.31 
-L 123.74 143.08 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 196.59 151.31 123.74 143.08" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 196.59 151.31 
-L 267.70 154.62 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 196.59 151.31 267.70 154.62" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 447.07 325.08 
-L 401.40 299.19 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 447.07 325.08 401.40 299.19" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 73.83 97.28 
-L 166.02 85.03 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 73.83 97.28 166.02 85.03" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 73.83 97.28 
-L 49.97 125.13 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 73.83 97.28 49.97 125.13" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 391.49 253.82 
-L 401.40 299.19 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 391.49 253.82 401.40 299.19" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 391.49 253.82 
-L 337.58 205.04 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 391.49 253.82 337.58 205.04" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 174.10 114.58 
-L 166.02 85.03 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 174.10 114.58 166.02 85.03" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 174.10 114.58 
-L 123.74 143.08 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 174.10 114.58 123.74 143.08" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 174.10 114.58 
-L 267.70 154.62 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 174.10 114.58 267.70 154.62" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 174.10 114.58 
-L 109.80 72.64 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 174.10 114.58 109.80 72.64" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 61.72 42.91 
-L 109.80 72.64 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 61.72 42.91 109.80 72.64" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 138.73 175.10 
-L 123.74 143.08 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 138.73 175.10 123.74 143.08" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 166.02 85.03 
-L 252.05 68.37 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 166.02 85.03 252.05 68.37" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 252.05 68.37 
-L 324.08 82.82 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 252.05 68.37 324.08 82.82" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 324.08 82.82 
-L 324.44 118.10 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 324.08 82.82 324.44 118.10" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 374.56 328.56 
-L 401.40 299.19 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 374.56 328.56 401.40 299.19" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 123.74 143.08 
-L 49.97 125.13 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 123.74 143.08 49.97 125.13" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 267.70 154.62 
-L 337.58 205.04 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 267.70 154.62 337.58 205.04" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 267.70 154.62 
-L 324.44 118.10 
-" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 267.70 154.62 324.44 118.10" clip-path="url(#md72986-pb6d9c71958)" style="fill: none; stroke: var(--text-subtle); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
     <defs>

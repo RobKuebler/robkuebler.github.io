@@ -11,9 +11,10 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Convex Hulls for the Traveling Salesman Problem" />
   <meta property="og:description" content="Improve your tours with the convex hulls as waypoints" />
-  <meta property="og:url" content="https://robert-kuebler.de/writing/convex-hulls-for-the-traveling-salesman-problem/" />
+  <meta property="og:url" content="https://medium.com/@dr-robert-kuebler/convex-hulls-for-the-traveling-salesman-problem-71622e1867bf" />
   <meta property="og:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta property="article:published_time" content="2023-12-05" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -43,7 +44,7 @@
       <h1 class="h1">Convex Hulls for the Traveling Salesman Problem</h1>
       <p class="lead">Improve your tours with the convex hulls as waypoints</p>
       <p class="meta"><time datetime="2023-12-05">December 5, 2023</time> · 4 min read</p>
-      <div class="tags"><span class="tag tag--on-brand">Algorithms</span><span class="tag tag--on-brand">Operations Research</span><span class="tag tag--on-brand">Heuristics</span></div>
+      <div class="tags"><a class="tag tag--on-brand" href="/writing/?tag=Algorithms">Algorithms</a><a class="tag tag--on-brand" href="/writing/?tag=Operations%20Research">Operations Research</a><a class="tag tag--on-brand" href="/writing/?tag=Heuristics">Heuristics</a></div>
     </div>
   </section>
   <article class="section">
@@ -65,13 +66,7 @@
 <figure class="diagram" data-src="img/1-cZzKPzCMZduJ9E7jdKpT7Q.webp"><svg class="dg-svg dg-mpl dg-slides" viewBox="0 0 348.38 369.297344" width="348" role="img" aria-label="Animation of the convex hull insertion meta algorithm: the 30 cities, then their convex hull as the first tour, then the remaining cities inserted one by one at the cheapest position until the tour has length 4.72."><g class="dg-frame" data-label="Step 1: the cities">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
@@ -134,25 +129,11 @@ z
 </g><g class="dg-frame" data-label="Step 2: convex hull">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 272.35 68.29 
-L 277.76 112.70 
-L 298.47 319.95 
-L 297.18 336.69 
-L 96.06 347.88 
-L 36.95 321.66 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f1-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 272.35 68.29 277.76 112.70 298.47 319.95 297.18 336.69 96.06 347.88 36.95 321.66 27.41 69.05" clip-path="url(#m14ef87f1-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -214,26 +195,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 1 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 298.47 319.95 
-L 297.18 336.69 
-L 96.06 347.88 
-L 36.95 321.66 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f2-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 225.28 75.51 272.35 68.29 277.76 112.70 298.47 319.95 297.18 336.69 96.06 347.88 36.95 321.66 27.41 69.05" clip-path="url(#m14ef87f2-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -295,27 +261,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 2 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 298.47 319.95 
-L 297.18 336.69 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f3-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 225.28 75.51 272.35 68.29 277.76 112.70 298.47 319.95 297.18 336.69 135.72 338.63 96.06 347.88 36.95 321.66 27.41 69.05" clip-path="url(#m14ef87f3-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -377,28 +327,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 3 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 298.47 319.95 
-L 297.18 336.69 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f4-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 225.28 75.51 272.35 68.29 277.76 112.70 298.47 319.95 297.18 336.69 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 27.41 69.05" clip-path="url(#m14ef87f4-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -460,29 +393,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 4 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 298.47 319.95 
-L 297.18 336.69 
-L 204.11 326.97 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f5-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 225.28 75.51 272.35 68.29 277.76 112.70 298.47 319.95 297.18 336.69 204.11 326.97 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 27.41 69.05" clip-path="url(#m14ef87f5-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -544,30 +459,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 5 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 204.11 326.97 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f6-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 225.28 75.51 272.35 68.29 277.76 112.70 282.13 299.44 298.47 319.95 297.18 336.69 204.11 326.97 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 27.41 69.05" clip-path="url(#m14ef87f6-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -629,31 +525,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 6 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 256.74 191.19 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 204.11 326.97 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f7-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 225.28 75.51 272.35 68.29 277.76 112.70 256.74 191.19 282.13 299.44 298.47 319.95 297.18 336.69 204.11 326.97 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 27.41 69.05" clip-path="url(#m14ef87f7-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -715,32 +591,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 7 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 256.74 191.19 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 204.11 326.97 
-L 154.65 321.53 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f8-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 225.28 75.51 272.35 68.29 277.76 112.70 256.74 191.19 282.13 299.44 298.47 319.95 297.18 336.69 204.11 326.97 154.65 321.53 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 27.41 69.05" clip-path="url(#m14ef87f8-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -802,33 +657,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 8 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 126.19 102.67 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 256.74 191.19 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 204.11 326.97 
-L 154.65 321.53 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f9-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 126.19 102.67 225.28 75.51 272.35 68.29 277.76 112.70 256.74 191.19 282.13 299.44 298.47 319.95 297.18 336.69 204.11 326.97 154.65 321.53 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 27.41 69.05" clip-path="url(#m14ef87f9-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -890,34 +723,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 9 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 126.19 102.67 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 256.74 191.19 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 204.11 326.97 
-L 154.65 321.53 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f10-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 126.19 102.67 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 256.74 191.19 282.13 299.44 298.47 319.95 297.18 336.69 204.11 326.97 154.65 321.53 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 27.41 69.05" clip-path="url(#m14ef87f10-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -979,35 +789,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 10 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 256.74 191.19 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 204.11 326.97 
-L 154.65 321.53 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f11-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 256.74 191.19 282.13 299.44 298.47 319.95 297.18 336.69 204.11 326.97 154.65 321.53 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 27.41 69.05" clip-path="url(#m14ef87f11-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1069,36 +855,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 11 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 256.74 191.19 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f12-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 256.74 191.19 282.13 299.44 298.47 319.95 297.18 336.69 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 27.41 69.05" clip-path="url(#m14ef87f12-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1160,37 +921,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 12 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 256.74 191.19 
-L 252.11 292.76 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f13-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 256.74 191.19 252.11 292.76 282.13 299.44 298.47 319.95 297.18 336.69 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 27.41 69.05" clip-path="url(#m14ef87f13-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1252,38 +987,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 13 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 230.85 152.69 
-L 256.74 191.19 
-L 252.11 292.76 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f14-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 230.85 152.69 256.74 191.19 252.11 292.76 282.13 299.44 298.47 319.95 297.18 336.69 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 27.41 69.05" clip-path="url(#m14ef87f14-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1345,39 +1053,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 14 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 230.85 152.69 
-L 256.74 191.19 
-L 252.11 292.76 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 222.65 296.23 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f15-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 230.85 152.69 256.74 191.19 252.11 292.76 282.13 299.44 298.47 319.95 297.18 336.69 222.65 296.23 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 27.41 69.05" clip-path="url(#m14ef87f15-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1439,40 +1119,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 15 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 230.85 152.69 
-L 256.74 191.19 
-L 252.11 292.76 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 222.65 296.23 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 84.32 161.72 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f16-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 230.85 152.69 256.74 191.19 252.11 292.76 282.13 299.44 298.47 319.95 297.18 336.69 222.65 296.23 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 84.32 161.72 27.41 69.05" clip-path="url(#m14ef87f16-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1534,41 +1185,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 16 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 169.93 143.45 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 230.85 152.69 
-L 256.74 191.19 
-L 252.11 292.76 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 222.65 296.23 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 84.32 161.72 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f17-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 169.93 143.45 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 230.85 152.69 256.74 191.19 252.11 292.76 282.13 299.44 298.47 319.95 297.18 336.69 222.65 296.23 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 84.32 161.72 27.41 69.05" clip-path="url(#m14ef87f17-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1630,42 +1251,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 17 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 169.93 143.45 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 230.85 152.69 
-L 256.74 191.19 
-L 196.62 245.35 
-L 252.11 292.76 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 222.65 296.23 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 84.32 161.72 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f18-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 169.93 143.45 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 230.85 152.69 256.74 191.19 196.62 245.35 252.11 292.76 282.13 299.44 298.47 319.95 297.18 336.69 222.65 296.23 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 84.32 161.72 27.41 69.05" clip-path="url(#m14ef87f18-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1727,43 +1317,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 18 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 169.93 143.45 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 230.85 152.69 
-L 256.74 191.19 
-L 196.62 245.35 
-L 196.69 267.05 
-L 252.11 292.76 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 222.65 296.23 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 84.32 161.72 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f19-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 169.93 143.45 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 230.85 152.69 256.74 191.19 196.62 245.35 196.69 267.05 252.11 292.76 282.13 299.44 298.47 319.95 297.18 336.69 222.65 296.23 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 84.32 161.72 27.41 69.05" clip-path="url(#m14ef87f19-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1825,44 +1383,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 19 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 169.93 143.45 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 230.85 152.69 
-L 256.74 191.19 
-L 196.62 245.35 
-L 185.28 246.55 
-L 196.69 267.05 
-L 252.11 292.76 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 222.65 296.23 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 84.32 161.72 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f20-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 169.93 143.45 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 230.85 152.69 256.74 191.19 196.62 245.35 185.28 246.55 196.69 267.05 252.11 292.76 282.13 299.44 298.47 319.95 297.18 336.69 222.65 296.23 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 84.32 161.72 27.41 69.05" clip-path="url(#m14ef87f20-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -1924,45 +1449,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 20 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 169.93 143.45 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 230.85 152.69 
-L 256.74 191.19 
-L 196.62 245.35 
-L 185.28 246.55 
-L 196.69 267.05 
-L 252.11 292.76 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 222.65 296.23 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 117.61 210.95 
-L 84.32 161.72 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f21-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 169.93 143.45 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 230.85 152.69 256.74 191.19 196.62 245.35 185.28 246.55 196.69 267.05 252.11 292.76 282.13 299.44 298.47 319.95 297.18 336.69 222.65 296.23 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 117.61 210.95 84.32 161.72 27.41 69.05" clip-path="url(#m14ef87f21-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2024,46 +1515,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 21 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 169.93 143.45 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 230.85 152.69 
-L 256.74 191.19 
-L 196.62 245.35 
-L 185.28 246.55 
-L 196.69 267.05 
-L 252.11 292.76 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 222.65 296.23 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 117.55 226.30 
-L 117.61 210.95 
-L 84.32 161.72 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f22-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 169.93 143.45 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 230.85 152.69 256.74 191.19 196.62 245.35 185.28 246.55 196.69 267.05 252.11 292.76 282.13 299.44 298.47 319.95 297.18 336.69 222.65 296.23 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 117.55 226.30 117.61 210.95 84.32 161.72 27.41 69.05" clip-path="url(#m14ef87f22-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2125,47 +1581,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 22 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 169.93 143.45 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 230.85 152.69 
-L 256.74 191.19 
-L 196.62 245.35 
-L 185.28 246.55 
-L 196.69 267.05 
-L 252.11 292.76 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 222.65 296.23 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 117.55 226.30 
-L 124.19 228.46 
-L 117.61 210.95 
-L 84.32 161.72 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f23-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 169.93 143.45 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 230.85 152.69 256.74 191.19 196.62 245.35 185.28 246.55 196.69 267.05 252.11 292.76 282.13 299.44 298.47 319.95 297.18 336.69 222.65 296.23 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 117.55 226.30 124.19 228.46 117.61 210.95 84.32 161.72 27.41 69.05" clip-path="url(#m14ef87f23-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2227,48 +1647,11 @@ z
 </g><g class="dg-frame" data-label="Step 3: insert city 23 of 23">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 348.38 369.29 
-L 348.38 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 348.38 369.29 348.38 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 27.41 69.05 
-L 64.49 106.17 
-L 126.19 102.67 
-L 169.93 143.45 
-L 182.49 100.27 
-L 225.28 75.51 
-L 272.35 68.29 
-L 277.76 112.70 
-L 230.85 152.69 
-L 256.74 191.19 
-L 196.62 245.35 
-L 185.28 246.55 
-L 196.69 267.05 
-L 252.11 292.76 
-L 282.13 299.44 
-L 298.47 319.95 
-L 297.18 336.69 
-L 222.65 296.23 
-L 204.11 326.97 
-L 154.65 321.53 
-L 145.75 315.37 
-L 135.72 338.63 
-L 96.06 347.88 
-L 36.95 321.66 
-L 43.37 208.36 
-L 117.55 226.30 
-L 124.28 246.06 
-L 124.19 228.46 
-L 117.61 210.95 
-L 84.32 161.72 
-L 27.41 69.05 
-" clip-path="url(#m14ef87f24-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 27.41 69.05 64.49 106.17 126.19 102.67 169.93 143.45 182.49 100.27 225.28 75.51 272.35 68.29 277.76 112.70 230.85 152.69 256.74 191.19 196.62 245.35 185.28 246.55 196.69 267.05 252.11 292.76 282.13 299.44 298.47 319.95 297.18 336.69 222.65 296.23 204.11 326.97 154.65 321.53 145.75 315.37 135.72 338.63 96.06 347.88 36.95 321.66 43.37 208.36 117.55 226.30 124.28 246.06 124.19 228.46 117.61 210.95 84.32 161.72 27.41 69.05" clip-path="url(#m14ef87f24-p04d9fd3a8a)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2454,48 +1837,11 @@ plot(improved_result, cities)</code></pre></div>
 <figure class="diagram" data-src="img/1-Vfmj4XHNsB4cUE5RbdH8Cg.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 338.282382 369.297344" width="338" role="img" aria-label="A tour through 30 random cities that starts from the convex hull and inserts the remaining cities greedily; its total length is 4.72.">
  <g>
   <g>
-   <path d="M 0 369.29 
-L 338.28 369.29 
-L 338.28 0 
-L 0 0 
-L 0 369.29 
-z
-" style="fill: none"/>
+   <path d="M 0 369.29 338.28 369.29 338.28 0 0 0 0 369.29 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 23.23 45.43 
-L 63.14 85.39 
-L 129.58 81.62 
-L 176.67 125.52 
-L 190.18 79.03 
-L 236.25 52.37 
-L 286.92 44.60 
-L 292.75 92.41 
-L 242.25 135.46 
-L 270.12 176.92 
-L 205.39 235.22 
-L 193.19 236.51 
-L 205.47 258.58 
-L 265.13 286.26 
-L 297.45 293.46 
-L 315.05 315.54 
-L 313.66 333.56 
-L 233.42 290.00 
-L 213.46 323.09 
-L 160.21 317.24 
-L 150.63 310.61 
-L 139.83 335.64 
-L 97.13 345.60 
-L 33.50 317.38 
-L 40.41 195.40 
-L 120.27 214.71 
-L 127.52 235.98 
-L 127.42 217.04 
-L 120.34 198.18 
-L 84.49 145.18 
-L 23.23 45.43 
-" clip-path="url(#m3163a0-p24116b8311)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 23.23 45.43 63.14 85.39 129.58 81.62 176.67 125.52 190.18 79.03 236.25 52.37 286.92 44.60 292.75 92.41 242.25 135.46 270.12 176.92 205.39 235.22 193.19 236.51 205.47 258.58 265.13 286.26 297.45 293.46 315.05 315.54 313.66 333.56 233.42 290.00 213.46 323.09 160.21 317.24 150.63 310.61 139.83 335.64 97.13 345.60 33.50 317.38 40.41 195.40 120.27 214.71 127.52 235.98 127.42 217.04 120.34 198.18 84.49 145.18 23.23 45.43" clip-path="url(#m3163a0-p24116b8311)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2564,59 +1910,14 @@ z
 <figure class="diagram" data-src="img/1-_k5ztHcrWqQ4JvdmHOUF3w.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 375.608241 414.846314" width="376" role="img" aria-label="Optimal tour through the 30 cities with the convex hull dashed. The seven hull cities, numbered 1 to 7, are visited in the same order along the tour as along the hull.">
  <g>
   <g>
-   <path d="M 0 414.84 
-L 375.60 414.84 
-L 375.60 0 
-L 0 0 
-L 0 414.84 
-z
-" style="fill: none"/>
+   <path d="M 0 414.84 375.60 414.84 375.60 0 0 0 0 414.84 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 24.92 52.36 
-L 319.28 51.44 
-L 325.78 104.80 
-L 350.68 353.87 
-L 349.13 373.99 
-L 107.42 387.44 
-L 36.39 355.93 
-L 24.92 52.36 
-" clip-path="url(#md40211-p199e26ee12)" style="fill: none; stroke-dasharray: 9,6.75; stroke-dashoffset: 0; stroke: var(--text-muted); stroke-width: 2.25"/>
+    <path d="M 24.92 52.36 319.28 51.44 325.78 104.80 350.68 353.87 349.13 373.99 107.42 387.44 36.39 355.93 24.92 52.36" clip-path="url(#md40211-p199e26ee12)" style="fill: none; stroke-dasharray: 9,6.75; stroke-dashoffset: 0; stroke: var(--text-muted); stroke-width: 2.25"/>
    </g>
    <g>
-    <path d="M 24.92 52.36 
-L 143.64 92.76 
-L 196.21 141.77 
-L 211.29 89.87 
-L 262.72 60.11 
-L 319.28 51.44 
-L 325.78 104.80 
-L 269.41 152.86 
-L 300.52 199.14 
-L 228.27 264.22 
-L 214.65 265.66 
-L 228.36 290.30 
-L 259.55 325.37 
-L 294.96 321.19 
-L 331.03 329.23 
-L 350.68 353.87 
-L 349.13 373.99 
-L 237.27 362.31 
-L 177.84 355.77 
-L 167.14 348.37 
-L 155.08 376.32 
-L 107.42 387.44 
-L 36.39 355.93 
-L 141.34 265.07 
-L 141.23 243.92 
-L 133.25 241.33 
-L 133.32 222.88 
-L 44.10 219.76 
-L 93.31 163.71 
-L 69.48 96.96 
-L 24.92 52.36 
-" clip-path="url(#md40211-p199e26ee12)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 24.92 52.36 143.64 92.76 196.21 141.77 211.29 89.87 262.72 60.11 319.28 51.44 325.78 104.80 269.41 152.86 300.52 199.14 228.27 264.22 214.65 265.66 228.36 290.30 259.55 325.37 294.96 321.19 331.03 329.23 350.68 353.87 349.13 373.99 237.27 362.31 177.84 355.77 167.14 348.37 155.08 376.32 107.42 387.44 36.39 355.93 141.34 265.07 141.23 243.92 133.25 241.33 133.32 222.88 44.10 219.76 93.31 163.71 69.48 96.96 24.92 52.36" clip-path="url(#md40211-p199e26ee12)" style="fill: none; stroke: var(--text); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
     <defs>
@@ -2688,19 +1989,13 @@ z
    </g>
    <g>
     <g>
-     <path d="M 16.44 19.16 
-L 26.84 19.16 
-L 37.24 19.16 
-" style="fill: none; stroke-dasharray: 14,10.5; stroke-dashoffset: 0; stroke: var(--text-muted); stroke-width: 3.5"/>
+     <path d="M 16.44 19.16 26.84 19.16 37.24 19.16" style="fill: none; stroke-dasharray: 14,10.5; stroke-dashoffset: 0; stroke: var(--text-muted); stroke-width: 3.5"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="45.04" y="23.71" transform="rotate(-0 45.04 23.71)">Convex hull</text>
     </g>
     <g>
-     <path d="M 144.70 19.16 
-L 155.10 19.16 
-L 165.50 19.16 
-" style="fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linecap: round"/>
+     <path d="M 144.70 19.16 155.10 19.16 165.50 19.16" style="fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="173.30" y="23.71" transform="rotate(-0 173.30 23.71)">Optimal tour</text>
@@ -2715,7 +2010,7 @@ L 165.50 19.16
  </defs>
 </svg><!--/dg--></figure>
 <p>You can that the cities in the optimal tour and the convex hull appear in the same order, 1 to 7. This is true for any Euclidean TSP, and the reason is quite intuitive: if you have a tour that visits the hull cities in a different order, let us say we start in hull city 1 and the next hull city is 5. Then we have a tour from the top left corner to the bottom right corner. At some point, we have to visit the hull cities 2 and 6. The path between them will intersect the path between the hull cities 1 and 5.</p>
-<figure class="diagram" data-src="img/1-qBjYb1xuuX6frkcP1R55Hg.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 214" width="640" role="img" aria-label="Four points with edges that stick out of them. On the left, two edges cross. After untangling, on the right, the same four points are connected by two edges that no longer cross."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><path class="dg-e" d="M4 8 L64 20"/><path class="dg-e" d="M242 42 L270 4"/><path class="dg-e" d="M24 136 L94 127"/><path class="dg-e" d="M227 171 L239 206"/><path class="dg-e" d="M374 8 L430 22"/><path class="dg-e" d="M607 44 L628 4"/><path class="dg-e" d="M390 138 L459 128"/><path class="dg-e" d="M592 172 L604 208"/><path class="dg-e dg-e-bold dg-k-c1 dg-e-bold" d="M64 20 L227 171"/><path class="dg-e dg-e-bold dg-k-c1 dg-e-bold" d="M242 42 L94 127"/><path class="dg-e dg-e-bold dg-k-c3 dg-e-bold" d="M430 22 L607 44"/><path class="dg-e dg-e-bold dg-k-c3 dg-e-bold" d="M459 128 L592 172"/><path class="dg-e dg-e-bold dg-e-bold" d="M286 92 L358 92" marker-end="url(#dg1a)"/><circle class="dg-pt k-c4" cx="64" cy="20" r="8"/><circle class="dg-pt k-c4" cx="242" cy="42" r="8"/><circle class="dg-pt k-c4" cx="94" cy="127" r="8"/><circle class="dg-pt k-c4" cx="227" cy="171" r="8"/><circle class="dg-pt k-c4" cx="430" cy="22" r="8"/><circle class="dg-pt k-c4" cx="607" cy="44" r="8"/><circle class="dg-pt k-c4" cx="459" cy="128" r="8"/><circle class="dg-pt k-c4" cx="592" cy="172" r="8"/><text class="dg-t dg-free" x="316" y="68" text-anchor="middle" dominant-baseline="central">untangle</text></svg><!--/dg--></figure>
+<figure class="diagram" data-src="img/1-qBjYb1xuuX6frkcP1R55Hg.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 214" width="640" role="img" aria-label="Four points with edges that stick out of them. On the left, two edges cross. After untangling, on the right, the same four points are connected by two edges that no longer cross."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker></defs><path class="dg-e" d="M4 8 64 20"/><path class="dg-e" d="M242 42 270 4"/><path class="dg-e" d="M24 136 94 127"/><path class="dg-e" d="M227 171 239 206"/><path class="dg-e" d="M374 8 430 22"/><path class="dg-e" d="M607 44 628 4"/><path class="dg-e" d="M390 138 459 128"/><path class="dg-e" d="M592 172 604 208"/><path class="dg-e dg-e-bold dg-k-c1 dg-e-bold" d="M64 20 227 171"/><path class="dg-e dg-e-bold dg-k-c1 dg-e-bold" d="M242 42 94 127"/><path class="dg-e dg-e-bold dg-k-c3 dg-e-bold" d="M430 22 607 44"/><path class="dg-e dg-e-bold dg-k-c3 dg-e-bold" d="M459 128 592 172"/><path class="dg-e dg-e-bold dg-e-bold" d="M286 92 358 92" marker-end="url(#dg1a)"/><circle class="dg-pt k-c4" cx="64" cy="20" r="8"/><circle class="dg-pt k-c4" cx="242" cy="42" r="8"/><circle class="dg-pt k-c4" cx="94" cy="127" r="8"/><circle class="dg-pt k-c4" cx="227" cy="171" r="8"/><circle class="dg-pt k-c4" cx="430" cy="22" r="8"/><circle class="dg-pt k-c4" cx="607" cy="44" r="8"/><circle class="dg-pt k-c4" cx="459" cy="128" r="8"/><circle class="dg-pt k-c4" cx="592" cy="172" r="8"/><text class="dg-t dg-free" x="316" y="68" text-anchor="middle" dominant-baseline="central">untangle</text></svg><!--/dg--></figure>
 <p>If we have such an intersection, we can immediately create a better tour by untangling it, such as the two-opt heuristic is doing. Hence, an optimal tour visits the city in the same order as the convex hull.</p>
 <p>However, this does <strong>not </strong>mean that a tour that is initialized with the convex hull will always be better than just using the heuristic. I did some experiments with random city layouts with 30 cities, and <strong>in about 94%</strong> of the cases, the <strong>meta-algorithm was better</strong>. But sometimes it is not, keep this in mind. Here is the code for the experiment:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>counter = <span class="hljs-number">0</span>

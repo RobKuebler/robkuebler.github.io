@@ -6,13 +6,14 @@
   <title>Hands-On Deep Q-Learning – Robert Kübler</title>
   <meta name="description" content="Level up your agent to win more difficult games!" />
   <script src="/writing/copy.js" defer></script>
-  <link rel="canonical" href="https://towardsdatascience.com/hands-on-deep-q-learning-9073040ce841" />
+  <link rel="canonical" href="https://medium.com/data-science/hands-on-deep-q-learning-9073040ce841" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Hands-On Deep Q-Learning" />
   <meta property="og:description" content="Level up your agent to win more difficult games!" />
-  <meta property="og:url" content="https://robert-kuebler.de/writing/hands-on-deep-q-learning/" />
+  <meta property="og:url" content="https://medium.com/data-science/hands-on-deep-q-learning-9073040ce841" />
   <meta property="og:image" content="https://robert-kuebler.de/writing/hands-on-deep-q-learning/img/0-VjAU-nyeebB1EFFX.webp" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://robert-kuebler.de/writing/hands-on-deep-q-learning/img/0-VjAU-nyeebB1EFFX.webp" />
   <meta property="article:published_time" content="2023-11-25" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -42,7 +43,7 @@
       <h1 class="h1">Hands-On Deep Q-Learning</h1>
       <p class="lead">Level up your agent to win more difficult games!</p>
       <p class="meta"><time datetime="2023-11-25">November 25, 2023</time> · 11 min read</p>
-      <div class="tags"><span class="tag tag--on-brand">Reinforcement Learning</span><span class="tag tag--on-brand">Q Learning</span><span class="tag tag--on-brand">Deep Q Learning</span></div>
+      <div class="tags"><a class="tag tag--on-brand" href="/writing/?tag=Reinforcement%20Learning">Reinforcement Learning</a><a class="tag tag--on-brand" href="/writing/?tag=Q%20Learning">Q Learning</a><a class="tag tag--on-brand" href="/writing/?tag=Deep%20Q%20Learning">Deep Q Learning</a></div>
     </div>
   </section>
   <article class="section">
@@ -55,9 +56,9 @@
 <p>Before you continue, please read my introductory article about reinforcement learning. It gives you some more context and shows you how to conduct a simple, yet effective form of reinforcement learning yourself. It also serves as a basis for this article.</p>
 <p><a href="https://towardsdatascience.com/a-practitioners-guide-to-reinforcement-learning-1f1e249f8fa5" rel="noopener">A Practitioner’s Guide to Reinforcement Learning</a></p>
 <p>In this article, you will learn about deep Q-learning, why we need it, and how to implement it yourself to master a game that looks much more difficult than the ones in my other article.</p>
-<blockquote><strong>You can find the code in </strong><a href="https://github.com/Garve/towards_data_science/blob/main/Hands-On%20Deep%20Q-Learning/Hands-On%20Deep%20Q-Learning.ipynb" rel="noopener"><strong>my Github</strong></a><strong>.</strong></blockquote>
+<blockquote class="related"><strong>You can find the code in </strong><a href="https://github.com/Garve/towards_data_science/blob/main/Hands-On%20Deep%20Q-Learning/Hands-On%20Deep%20Q-Learning.ipynb" rel="noopener"><strong>my Github</strong></a><strong>.</strong></blockquote>
 <h2>Large Observation Spaces</h2>
-<p>In the article linked above, we conducted Q-learning to make an agent play some simple games with small <strong>discrete observation spaces</strong>. In the Frozen Lake game, as an example, you have 16 fields (=states or observations, I use these terms interchangeably from now on.) you can stand on in the 4x4 map. In the <a href="https://gymnasium.farama.org/environments/toy_text/blackjack/" rel="noopener">gymnasium version of the card game Blackjack</a>, there are <span class="tf" data-t="32 · 11 · 2 = 704"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>⋅</mo><mn>11</mn><mo>⋅</mo><mn>2</mn><mo>=</mo><mn>704</mn></mrow><annotation encoding="application/x-tex">32 \cdot 11 \cdot 2 = 704</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">32</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">11</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">704</span></span></span></span></span><!--/tf--> states.</p>
+<p>In the article linked above, we conducted Q-learning to make an agent play some simple games with small <strong>discrete observation spaces</strong>. In the Frozen Lake game, as an example, you have 16 fields (=states or observations, I use these terms interchangeably from now on.) you can stand on in the <span class="tf" data-t="4x4"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4 \times 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></span><!--/tf--> map. In the <a href="https://gymnasium.farama.org/environments/toy_text/blackjack/" rel="noopener">gymnasium version of the card game Blackjack</a>, there are <span class="tf" data-t="32 · 11 · 2 = 704"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>⋅</mo><mn>11</mn><mo>⋅</mo><mn>2</mn><mo>=</mo><mn>704</mn></mrow><annotation encoding="application/x-tex">32 \cdot 11 \cdot 2 = 704</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">32</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">11</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">704</span></span></span></span></span><!--/tf--> states.</p>
 <h3>Q-Learning inefficiencies</h3>
 <p>In simple games such as the ones I mentioned, Q-learning works very well since the Q-tables stay quite small. However, bigger tables mean more work for the algorithm, hence Q-learning becomes more inefficient.</p>
 <p>This typically happens when you have <strong>too many observations </strong>rather than too many actions because the action space is usually tiny compared to the observation space. In the Blackjack environment, you only have 2 actions but 704 states, for example.</p>
@@ -69,34 +70,34 @@
 <p>each of them being <strong>real numbers</strong>. This means that your observation space is <strong>infinite</strong>, and creating a Q-table for it<span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf--> is challenging.</p>
 <h3>Discretized Q-learning</h3>
 <p>As a workaround, you could <strong>discretize</strong> the space, i.e., slicing it into a <strong>finite number</strong> of buckets and mapping each continuous state to one of these buckets. Then you do normal Q-learning.</p>
-<figure class="diagram" data-src="img/1-j5aRs_f6djiYiJOm494T7Q.webp"><svg class="dg-svg " viewBox="0 0 640 120" width="640" role="img" aria-label="A number line for the cart position cut into four buckets at minus 3, 0 and 3: far left, left, right and far right."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><path class="dg-e" d="M10 60 L626 60" marker-end="url(#dg1a)"/><path class="dg-e" d="M150 50 L150 70"/><path class="dg-e" d="M310 50 L310 70"/><path class="dg-e" d="M470 50 L470 70"/><text class="dg-t dg-nl" x="70" y="25" text-anchor="middle" dominant-baseline="central">far left</text><text class="dg-t dg-nl" x="230" y="25" text-anchor="middle" dominant-baseline="central">left</text><text class="dg-t dg-nl" x="390" y="25" text-anchor="middle" dominant-baseline="central">right</text><text class="dg-t dg-nl" x="548" y="25" text-anchor="middle" dominant-baseline="central">far right</text><text class="dg-t dg-nl" x="150" y="90" text-anchor="middle" dominant-baseline="central">−3</text><text class="dg-t dg-nl" x="310" y="90" text-anchor="middle" dominant-baseline="central">0</text><text class="dg-t dg-nl" x="470" y="90" text-anchor="middle" dominant-baseline="central">3</text><text class="dg-t dg-free" x="585" y="90" text-anchor="middle" dominant-baseline="central">cart position</text></svg><!--/dg--><figcaption>Four buckets for the cart position, not a political spectrum.</figcaption></figure>
+<figure class="diagram" data-src="img/1-j5aRs_f6djiYiJOm494T7Q.webp"><svg class="dg-svg " viewBox="0 0 640 120" width="640" role="img" aria-label="A number line for the cart position cut into four buckets at minus 3, 0 and 3: far left, left, right and far right."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker></defs><path class="dg-e" d="M10 60 626 60" marker-end="url(#dg1a)"/><path class="dg-e" d="M150 50 150 70"/><path class="dg-e" d="M310 50 310 70"/><path class="dg-e" d="M470 50 470 70"/><text class="dg-t dg-nl" x="70" y="25" text-anchor="middle" dominant-baseline="central">far left</text><text class="dg-t dg-nl" x="230" y="25" text-anchor="middle" dominant-baseline="central">left</text><text class="dg-t dg-nl" x="390" y="25" text-anchor="middle" dominant-baseline="central">right</text><text class="dg-t dg-nl" x="548" y="25" text-anchor="middle" dominant-baseline="central">far right</text><text class="dg-t dg-nl" x="150" y="90" text-anchor="middle" dominant-baseline="central">−3</text><text class="dg-t dg-nl" x="310" y="90" text-anchor="middle" dominant-baseline="central">0</text><text class="dg-t dg-nl" x="470" y="90" text-anchor="middle" dominant-baseline="central">3</text><text class="dg-t dg-free" x="585" y="90" text-anchor="middle" dominant-baseline="central">cart position</text></svg><!--/dg--><figcaption>Four buckets for the cart position, not a political spectrum.</figcaption></figure>
 <p>This poses the problem that you have to decide how many buckets you want to use. If you use too many, the Q-table will be too large again. If there are too few, very different states will be treated equally, which can lead to poor agent performance. This might happen in the image above, where all cart positions between 0 and 3 are treated the same, for example. Being in position 0.1 is the same as being int he position 2.9, as far as the model is concerned.</p>
 <p>We might still try out this approach in another article, but be aware that it is basically the Q-learning that we know with an extra discretization step for the observations. However, in this article, we want to apply <strong>deep Q-learning</strong> that can <strong>deal with continuous observation spaces</strong> out of the box!</p>
 <h2>Deep Q-Learning</h2>
-<p>Before, we reserved a cell for each Q-value <span class="tf" data-t="&lt;em>Q&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(s,  a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf--> for each state <span class="tf" data-t="&lt;em>s&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf--> and action <em>a </em> in the Q-table. If these tables get too big, let us try a different strategy: <strong>modeling the Q-values via functions</strong>!</p>
+<p>Before, we reserved a cell for each Q-value <span class="tf" data-t="&lt;em>Q&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(s,  a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf--> for each state <span class="tf" data-t="&lt;em>s&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf--> and action <span class="tf" data-t="&lt;em>a &lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf-->  in the Q-table. If these tables get too big, let us try a different strategy: <strong>modeling the Q-values via functions</strong>!</p>
 <p>For a given state <span class="tf" data-t="&lt;em>s&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf--> and action <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf-->, we would like an output that is (close to) the Q-value. Since we can’t make up the function on our own — at least I can’t — let us use a neural network with learnable weights as an approximation.</p>
-<figure class="diagram" data-src="img/0-vDLSKR4KNqNjZTVS.webp"><svg class="dg-svg " viewBox="0 0 640 240" width="640" role="img" aria-label="Q-learning keeps a table of Q-values with states as rows and actions as columns. Deep Q-learning uses a neural network instead: the state goes in, and it returns a Q-value for action A and one for action B."><defs><marker id="dg2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><g class="dg-n k-solid"><rect x="70" y="50" width="110" height="110"/><text class="dg-t dg-nl" x="125" y="105" text-anchor="middle" dominant-baseline="central">Q-values</text></g><path class="dg-e dg-e-thin dg-e-thin" d="M300 105 L372 55"/><path class="dg-e dg-e-thin dg-e-thin" d="M300 105 L372 105"/><path class="dg-e dg-e-thin dg-e-thin" d="M300 105 L372 155"/><path class="dg-e dg-e-thin dg-e-thin" d="M372 55 L446 80"/><path class="dg-e dg-e-thin dg-e-thin" d="M372 55 L446 140"/><path class="dg-e dg-e-thin dg-e-thin" d="M372 105 L446 80"/><path class="dg-e dg-e-thin dg-e-thin" d="M372 105 L446 140"/><path class="dg-e dg-e-thin dg-e-thin" d="M372 155 L446 80"/><path class="dg-e dg-e-thin dg-e-thin" d="M372 155 L446 140"/><circle class="dg-pt k-solid" cx="300" cy="105" r="14"/><circle class="dg-pt k-solid" cx="372" cy="55" r="14"/><circle class="dg-pt k-solid" cx="372" cy="105" r="14"/><circle class="dg-pt k-solid" cx="372" cy="155" r="14"/><circle class="dg-pt k-solid" cx="446" cy="80" r="14"/><circle class="dg-pt k-solid" cx="446" cy="140" r="14"/><text class="dg-t dg-free" x="125" y="28" text-anchor="middle" dominant-baseline="central">Actions</text><text class="dg-t dg-free" x="56" y="100" text-anchor="end" dominant-baseline="central">States</text><text class="dg-t dg-free" x="276" y="105" text-anchor="end" dominant-baseline="central">State</text><text class="dg-t dg-free" x="466" y="80" text-anchor="start" dominant-baseline="central">Q-value for action A</text><text class="dg-t dg-free" x="466" y="140" text-anchor="start" dominant-baseline="central">Q-value for action B</text><text class="dg-t dg-cap" x="120" y="214" text-anchor="middle" dominant-baseline="central">Q-learning</text><text class="dg-t dg-cap" x="380" y="214" text-anchor="middle" dominant-baseline="central">Deep Q-learning</text></svg><!--/dg--><figcaption>Q-learning and deep Q-learning compared.</figcaption></figure>
+<figure class="diagram" data-src="img/0-vDLSKR4KNqNjZTVS.webp"><svg class="dg-svg " viewBox="0 0 640 240" width="640" role="img" aria-label="Q-learning keeps a table of Q-values with states as rows and actions as columns. Deep Q-learning uses a neural network instead: the state goes in, and it returns a Q-value for action A and one for action B."><defs><marker id="dg2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker><marker id="dg2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker></defs><g class="dg-n k-solid"><rect x="70" y="50" width="110" height="110"/><text class="dg-t dg-nl" x="125" y="105" text-anchor="middle" dominant-baseline="central">Q-values</text></g><path class="dg-e dg-e-thin dg-e-thin" d="M300 105 372 55"/><path class="dg-e dg-e-thin dg-e-thin" d="M300 105 372 105"/><path class="dg-e dg-e-thin dg-e-thin" d="M300 105 372 155"/><path class="dg-e dg-e-thin dg-e-thin" d="M372 55 446 80"/><path class="dg-e dg-e-thin dg-e-thin" d="M372 55 446 140"/><path class="dg-e dg-e-thin dg-e-thin" d="M372 105 446 80"/><path class="dg-e dg-e-thin dg-e-thin" d="M372 105 446 140"/><path class="dg-e dg-e-thin dg-e-thin" d="M372 155 446 80"/><path class="dg-e dg-e-thin dg-e-thin" d="M372 155 446 140"/><circle class="dg-pt k-solid" cx="300" cy="105" r="14"/><circle class="dg-pt k-solid" cx="372" cy="55" r="14"/><circle class="dg-pt k-solid" cx="372" cy="105" r="14"/><circle class="dg-pt k-solid" cx="372" cy="155" r="14"/><circle class="dg-pt k-solid" cx="446" cy="80" r="14"/><circle class="dg-pt k-solid" cx="446" cy="140" r="14"/><text class="dg-t dg-free" x="125" y="28" text-anchor="middle" dominant-baseline="central">Actions</text><text class="dg-t dg-free" x="56" y="100" text-anchor="end" dominant-baseline="central">States</text><text class="dg-t dg-free" x="276" y="105" text-anchor="end" dominant-baseline="central">State</text><text class="dg-t dg-free" x="466" y="80" text-anchor="start" dominant-baseline="central">Q-value for action A</text><text class="dg-t dg-free" x="466" y="140" text-anchor="start" dominant-baseline="central">Q-value for action B</text><text class="dg-t dg-cap" x="120" y="214" text-anchor="middle" dominant-baseline="central">Q-learning</text><text class="dg-t dg-cap" x="380" y="214" text-anchor="middle" dominant-baseline="central">Deep Q-learning</text></svg><!--/dg--><figcaption>Q-learning and deep Q-learning compared.</figcaption></figure>
 <p>This is nothing that I have made up, it was described as early as 1993 under the name <strong>QCON </strong>(connectionist Q-learning)<strong> </strong>in the dissertation “<a href="https://isl.anthropomatik.kit.edu/pdf/Lin1993.pdf" rel="noopener">Reinforcement Learning for Robots Using Neural Networks</a>” by Long-Ji Lin. <em>Happy 30th anniversary!</em></p>
 <p>The author also introduces the concept of <strong>experience replay</strong> in its current form that is used in the famous DeepMind paper <a href="https://arxiv.org/abs/1312.5602" rel="noopener">Playing Atari with Deep Reinforcement Learning</a>.</p>
-<p><strong>Note:</strong> You might wonder why the network doesn’t use the state <span class="tf" data-t="&lt;em>s&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf--> and action <em>a</em> as input since this would be the straightforward way to replace the table with a model. Input the state and action, receive a Q-value. The DeepMind paper authors say the following:</p>
+<p><strong>Note:</strong> You might wonder why the network doesn’t use the state <span class="tf" data-t="&lt;em>s&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf--> and action <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf--> as input since this would be the straightforward way to replace the table with a model. Input the state and action, receive a Q-value. The DeepMind paper authors say the following:</p>
 <blockquote>There are several possible ways of parameterizing <span class="tf" data-t="Q"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span></span><!--/tf--> using a neural network. Since <span class="tf" data-t="Q"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span></span><!--/tf--> maps history-action pairs to scalar estimates of their Q-value, the history and the action have been used as inputs to the neural network by some previous approaches [<span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf-->]. The main drawback of this type of architecture is that a separate forward pass is required to compute the Q-value of each action, resulting in a cost that scales linearly with the number of actions. [<span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf-->] The main advantage of [our] type of architecture is the ability to compute Q-values for all possible actions in a given state with only a single forward pass through the network.</blockquote>
 <h3>Intuition</h3>
 <p>In my other article, I told you that the updates in the Q-table are done via the formula</p>
 <figure class="formula" data-src="img/0-BObZBS34fjg6epZP.webp"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>←</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>α</mi><mo>⋅</mo><mrow><mo fence="true">(</mo><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>γ</mi><mo>⋅</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></munder><mi>Q</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>−</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(s, a) \leftarrow Q(s, a) + \alpha \cdot \left(R(s, a) + \gamma \cdot \max_a Q(s&#x27;, a) - Q(s, a)\right)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.85em;vertical-align:-0.7em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size2">(</span></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-2.4em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">max</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size2">)</span></span></span></span></span></span></span></figure>
-<p>In words, it means that we shift our old value <span class="tf" data-t="&lt;em>Q&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(s,  a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf--> slightly into the direction of the target value <span class="tf" data-t="&lt;em>R&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>) + &lt;em>γ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">R(s,  a) + \gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span></span></span></span></span><!--/tf-->·max<em>ₐ</em> <span class="tf" data-t="&lt;em>Q&lt;/em>(&lt;em>s&lt;/em>’, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(s&#x27;,  a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf-->, where <span class="tf" data-t="&lt;em>s&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf--> is a state, and <em><span class="tf" data-t="s’"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">s&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> </em> the next state after taking action <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em> R&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span><!--/tf--> is the reward function, and <span class="tf" data-t="&lt;em>γ&lt;/em> &amp;lt; 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gamma &lt; 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--> is a discount factor. <span class="tf" data-t="&lt;em>α&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></span><!--/tf--> is the learning rate that tells us how far we shift our old Q-value <span class="tf" data-t="&lt;em>Q&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(s,  a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf--> into the direction <span class="tf" data-t="&lt;em>R&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>) + &lt;em>γ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">R(s,  a) + \gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span></span></span></span></span><!--/tf-->·max<em>ₐ</em> <span class="tf" data-t="&lt;em>Q&lt;/em>(&lt;em>s&lt;/em>’, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(s&#x27;,  a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf-->.</p>
+<p>In words, it means that we shift our old value <span class="tf" data-t="&lt;em>Q&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(s,  a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf--> slightly into the direction of the target value <span class="tf" data-t="&lt;em>R&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>) + &lt;em>γ&lt;/em>·max&lt;em>ₐ&lt;/em> &lt;em>Q&lt;/em>(&lt;em>s&lt;/em>’, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>γ</mi><mo>⋅</mo><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></msub><mi>Q</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R(s,  a) + \gamma \cdot \max_{a} Q(s&#x27;,  a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf-->, where <span class="tf" data-t="&lt;em>s&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf--> is a state, and <em><span class="tf" data-t="s’"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">s&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--> </em> the next state after taking action <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em> R&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span><!--/tf--> is the reward function, and <span class="tf" data-t="&lt;em>γ&lt;/em> &amp;lt; 1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gamma &lt; 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span><!--/tf--> is a discount factor. <span class="tf" data-t="&lt;em>α&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></span><!--/tf--> is the learning rate that tells us how far we shift our old Q-value <span class="tf" data-t="&lt;em>Q&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(s,  a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf--> into the direction <span class="tf" data-t="&lt;em>R&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>) + &lt;em>γ&lt;/em>·max&lt;em>ₐ&lt;/em> &lt;em>Q&lt;/em>(&lt;em>s&lt;/em>’, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>γ</mi><mo>⋅</mo><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></msub><mi>Q</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R(s,  a) + \gamma \cdot \max_{a} Q(s&#x27;,  a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf-->.</p>
 <p><strong>Small example.</strong> Let us assume that <span class="tf" data-t="&lt;em>Q&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>) = 3"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">Q(s, a) = 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span><!--/tf-->, <span class="tf" data-t="&lt;em>R&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>) + &lt;em>γ&lt;/em>·max&lt;em>ₐ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>γ</mi><mo>⋅</mo><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">R(s, a) + \gamma \cdot \max_{a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--> <span class="tf" data-t="&lt;em>Q&lt;/em>(&lt;em>s&lt;/em>’, &lt;em>a&lt;/em>) = 4"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">Q(s&#x27;, a) = 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></span><!--/tf-->, and <em><span class="tf" data-t="α =&lt;/em> 0.1&lt;em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\alpha = 0.1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.1</span></span></span></span></span><!--/tf-->. </em>Then our old value of 3 would get updated to <span class="tf" data-t="3 + 0.1·(4–3) = 3.1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><mn>0.1</mn><mo>⋅</mo><mo stretchy="false">(</mo><mn>4</mn><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3.1</mn></mrow><annotation encoding="application/x-tex">3 + 0.1\cdot (4-3) = 3.1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3.1</span></span></span></span></span><!--/tf-->, a little bit further away from 3 into the direction of 4.</p>
 <p>This means that this update rule changes the entries step by step, such that at some point we have <span class="tf" data-t="&lt;em>Q&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>) = &lt;em>R&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>) + &lt;em>γ&lt;/em>·max&lt;em>ₐ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>γ</mi><mo>⋅</mo><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">Q(s, a) = R(s, a) + \gamma \cdot \max_{a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--> <span class="tf" data-t="&lt;em>Q&lt;/em>(&lt;em>s&lt;/em>’, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(s&#x27;,  a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf-->, which is also called the <strong>Bellman equation</strong>.</p>
-<p>The brilliant observation is that we can translate this goal into a simple machine learning task for our neural network. So, let us assume that we do a step in our environment. We start in state <em><span class="tf" data-t="s"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf-->, </em>,do some action <em><span class="tf" data-t="a"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf-->,</em>, and end up in a new state <em><span class="tf" data-t="s’"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">s&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf-->. </em>.We also got a reward <span class="tf" data-t="&lt;em>r&lt;/em> = &lt;em>R&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r = R(s, a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf--> from the environment. Then we proceed with a training step as follows:</p>
-<ol><li>Compute <span class="tf" data-t="&lt;em>N&lt;/em>(&lt;em>s&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(s)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>N&lt;/em>(&lt;em>s&lt;/em>’)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(s&#x27;)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->, which are both vectors of real numbers, one for each action.</li><li>Check out the <em>a</em>-th action of <span class="tf" data-t="&lt;em>N&lt;/em>(&lt;em>s&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(s)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span></span></span></span></span><!--/tf-->, let’s call it <span class="tf" data-t="&lt;em>N&lt;/em>(&lt;em>s&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(s)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span></span></span></span></span><!--/tf-->[<em>a</em>].</li><li>Make sure that <span class="tf" data-t="&lt;em>N&lt;/em>(&lt;em>s&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(s)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span></span></span></span></span><!--/tf-->[<em>a</em>] gets closer to <span class="tf" data-t="&lt;em>R&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>) + &lt;em>γ&lt;/em>·max&lt;em>ₐ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>γ</mi><mo>⋅</mo><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">R(s, a) + \gamma \cdot \max_{a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--> <span class="tf" data-t="&lt;em>N&lt;/em>(&lt;em>s&lt;/em>’)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(s&#x27;)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf--> by performing a gradient update step minimizing the mean squared error, which means <span class="tf" data-t="(&lt;em>R&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>) + &lt;em>γ&lt;/em>·max&lt;em>ₐ&lt;/em> &lt;em>N&lt;/em>(&lt;em>s&lt;/em>’) - &lt;em>Q&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>))²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>γ</mi><mo>⋅</mo><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></msub><mi>N</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>−</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(R(s, a) + \gamma \cdot \max_{a} N(s&#x27;) - Q(s,  a))^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf-->.</li></ol>
-<p>We can then take another step in the environment, get new data <span class="tf" data-t="(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>, &lt;em>s’&lt;/em>, &lt;em>r&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo separator="true">,</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(s,  a,  s&#x27;,  r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span></span></span></span></span><!--/tf--> (<strong>read:</strong> the agent was in state <span class="tf" data-t="&lt;em>s&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf-->, did <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf-->, ended up in <em><span class="tf" data-t="s’"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">s&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf-->,</em>, and got reward <span class="tf" data-t="&lt;em>r&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></span><!--/tf-->), and do steps 1–3 all over again. We do this until we have an agent that is good enough, or we run out of patience or money to train.</p>
+<p>The brilliant observation is that we can translate this goal into a simple machine learning task for our neural network. So, let us assume that we do a step in our environment. We start in state <em><span class="tf" data-t="s"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf--></em>, do some action <em><span class="tf" data-t="a"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf--></em>, and end up in a new state <em><span class="tf" data-t="s’"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">s&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--></em>. We also got a reward <span class="tf" data-t="&lt;em>r&lt;/em> = &lt;em>R&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r = R(s, a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span></span><!--/tf--> from the environment. Then we proceed with a training step as follows:</p>
+<ol><li>Compute <span class="tf" data-t="&lt;em>N&lt;/em>(&lt;em>s&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(s)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span></span></span></span></span><!--/tf--> and <span class="tf" data-t="&lt;em>N&lt;/em>(&lt;em>s&lt;/em>’)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(s&#x27;)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf-->, which are both vectors of real numbers, one for each action.</li><li>Check out the <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf-->-th action of <span class="tf" data-t="&lt;em>N&lt;/em>(&lt;em>s&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(s)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span></span></span></span></span><!--/tf-->, let’s call it <span class="tf" data-t="&lt;em>N&lt;/em>(&lt;em>s&lt;/em>)[&lt;em>a&lt;/em>]"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">[</mo><mi>a</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">N(s)[a]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mopen">[</span><span class="mord mathnormal">a</span><span class="mclose">]</span></span></span></span></span><!--/tf-->.</li><li>Make sure that <span class="tf" data-t="&lt;em>N&lt;/em>(&lt;em>s&lt;/em>)[&lt;em>a&lt;/em>]"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">[</mo><mi>a</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">N(s)[a]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mopen">[</span><span class="mord mathnormal">a</span><span class="mclose">]</span></span></span></span></span><!--/tf--> gets closer to <span class="tf" data-t="&lt;em>R&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>) + &lt;em>γ&lt;/em>·max&lt;em>ₐ&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>γ</mi><mo>⋅</mo><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">R(s, a) + \gamma \cdot \max_{a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><!--/tf--> <span class="tf" data-t="&lt;em>N&lt;/em>(&lt;em>s&lt;/em>’)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(s&#x27;)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><!--/tf--> by performing a gradient update step minimizing the mean squared error, which means <span class="tf" data-t="(&lt;em>R&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>) + &lt;em>γ&lt;/em>·max&lt;em>ₐ&lt;/em> &lt;em>N&lt;/em>(&lt;em>s&lt;/em>’) - &lt;em>Q&lt;/em>(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>))²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>γ</mi><mo>⋅</mo><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></msub><mi>N</mi><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>−</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(R(s, a) + \gamma \cdot \max_{a} N(s&#x27;) - Q(s,  a))^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf-->.</li></ol>
+<p>We can then take another step in the environment, get new data <span class="tf" data-t="(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>, &lt;em>s’&lt;/em>, &lt;em>r&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo separator="true">,</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(s,  a,  s&#x27;,  r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span></span></span></span></span><!--/tf--> (<strong>read:</strong> the agent was in state <span class="tf" data-t="&lt;em>s&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf-->, did <span class="tf" data-t="&lt;em>a&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span><!--/tf-->, ended up in <em><span class="tf" data-t="s’"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">s&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf--></em>, and got reward <span class="tf" data-t="&lt;em>r&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></span><!--/tf-->), and do steps 1–3 all over again. We do this until we have an agent that is good enough, or we run out of patience or money to train.</p>
 <h3>Experience replay</h3>
 <p>The intuition from above has a flaw: <em>it does not work very well like that</em>. When I first started, I implemented this logic and never got any good model.</p>
 <p>The reason was that I updated the model with only a <strong>single training example</strong> each time. This is like performing pure stochastic gradient descent. It might work, but during optimization, the model parameters jump around a lot and it might be hard for them to converge. Another problem is that <strong>subsequent actions are highly correlated </strong>since the state usually does not change much with a single action. Nowadays, we know an easy way to fix both problems: <strong>use mini-batches</strong>!</p>
 <blockquote>The fancy term <em>experience replay</em> is not much more than that.</blockquote>
 <p>You don’t do a single step in the environment, but several ones, and you store the <strong>memories </strong><span class="tf" data-t="(&lt;em>s&lt;/em>, &lt;em>a&lt;/em>, &lt;em>s’&lt;/em>, &lt;em>r&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo separator="true">,</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(s,  a,  s&#x27;,  r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span></span></span></span></span><!--/tf--> away into some data structure, the <strong>replay memory</strong>. It can just be an array, but usually, people use <a href="https://en.wikipedia.org/wiki/Double-ended_queue" rel="noopener">deques</a> (double-ended queues) to realize a <strong>limited </strong>replay memory.</p>
-<figure class="diagram" data-src="img/1-dzVCM2SVCNCLEyOzKHk6cQ.webp"><svg class="dg-svg dg-boost " viewBox="0 0 344 160" width="344" role="img" aria-label="A replay memory of size 6 holding the entries 1 to 6."><defs><marker id="dg3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><text class="dg-t dg-free" x="4" y="12" text-anchor="start" dominant-baseline="central">Replay memory of size 6</text><rect class="dg-bar" x="4" y="30" width="336" height="112"/><line class="dg-div" x1="60" y1="30" x2="60" y2="142"/><line class="dg-div" x1="116" y1="30" x2="116" y2="142"/><line class="dg-div" x1="172" y1="30" x2="172" y2="142"/><line class="dg-div" x1="228" y1="30" x2="228" y2="142"/><line class="dg-div" x1="284" y1="30" x2="284" y2="142"/><text class="dg-t dg-nl" x="32" y="86" text-anchor="middle" dominant-baseline="central">1</text><text class="dg-t dg-nl" x="88" y="86" text-anchor="middle" dominant-baseline="central">2</text><text class="dg-t dg-nl" x="144" y="86" text-anchor="middle" dominant-baseline="central">3</text><text class="dg-t dg-nl" x="200" y="86" text-anchor="middle" dominant-baseline="central">4</text><text class="dg-t dg-nl" x="256" y="86" text-anchor="middle" dominant-baseline="central">5</text><text class="dg-t dg-nl" x="312" y="86" text-anchor="middle" dominant-baseline="central">6</text></svg><!--/dg--></figure>
+<figure class="diagram" data-src="img/1-dzVCM2SVCNCLEyOzKHk6cQ.webp"><svg class="dg-svg dg-boost " viewBox="0 0 344 160" width="344" role="img" aria-label="A replay memory of size 6 holding the entries 1 to 6."><defs><marker id="dg3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker><marker id="dg3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker></defs><text class="dg-t dg-free" x="4" y="12" text-anchor="start" dominant-baseline="central">Replay memory of size 6</text><rect class="dg-bar" x="4" y="30" width="336" height="112"/><line class="dg-div" x1="60" y1="30" x2="60" y2="142"/><line class="dg-div" x1="116" y1="30" x2="116" y2="142"/><line class="dg-div" x1="172" y1="30" x2="172" y2="142"/><line class="dg-div" x1="228" y1="30" x2="228" y2="142"/><line class="dg-div" x1="284" y1="30" x2="284" y2="142"/><text class="dg-t dg-nl" x="32" y="86" text-anchor="middle" dominant-baseline="central">1</text><text class="dg-t dg-nl" x="88" y="86" text-anchor="middle" dominant-baseline="central">2</text><text class="dg-t dg-nl" x="144" y="86" text-anchor="middle" dominant-baseline="central">3</text><text class="dg-t dg-nl" x="200" y="86" text-anchor="middle" dominant-baseline="central">4</text><text class="dg-t dg-nl" x="256" y="86" text-anchor="middle" dominant-baseline="central">5</text><text class="dg-t dg-nl" x="312" y="86" text-anchor="middle" dominant-baseline="central">6</text></svg><!--/dg--></figure>
 <p>Newer memories kick older ones out, once the size limit of the replay memory is reached. This makes sense since very old memories shouldn’t have much impact on what happens now anymore. This also enables the model to adapt to new rules in the game.</p>
-<figure class="diagram" data-src="img/1-d2PYxubK0-57jqMWlxbJQQ.webp"><svg class="dg-svg " viewBox="0 0 520 150" width="520" role="img" aria-label="The replay memory is full with entries 2 to 7: the oldest entry, 1, leaves on the left while the new entry, 7, enters from the right."><defs><marker id="dg4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg4h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><rect class="dg-bar" x="120" y="19" width="336" height="112"/><path class="dg-div" d="M176 19 L176 131"/><path class="dg-div" d="M232 19 L232 131"/><path class="dg-div" d="M288 19 L288 131"/><path class="dg-div" d="M344 19 L344 131"/><path class="dg-div" d="M400 19 L400 131"/><path class="dg-e" d="M110 75 L62 75" marker-end="url(#dg4a)"/><path class="dg-e" d="M500 75 L466 75" marker-end="url(#dg4a)"/><text class="dg-t dg-nl" x="148" y="75" text-anchor="middle" dominant-baseline="central">2</text><text class="dg-t dg-nl" x="204" y="75" text-anchor="middle" dominant-baseline="central">3</text><text class="dg-t dg-nl" x="260" y="75" text-anchor="middle" dominant-baseline="central">4</text><text class="dg-t dg-nl" x="316" y="75" text-anchor="middle" dominant-baseline="central">5</text><text class="dg-t dg-nl" x="372" y="75" text-anchor="middle" dominant-baseline="central">6</text><text class="dg-t dg-nl" x="428" y="75" text-anchor="middle" dominant-baseline="central">7</text><text class="dg-t dg-nl" x="44" y="75" text-anchor="middle" dominant-baseline="central">1</text><text class="dg-t dg-nl" x="516" y="75" text-anchor="middle" dominant-baseline="central">7</text></svg><!--/dg--><figcaption>7 kicks out 1.</figcaption></figure>
+<figure class="diagram" data-src="img/1-d2PYxubK0-57jqMWlxbJQQ.webp"><svg class="dg-svg " viewBox="0 0 520 150" width="520" role="img" aria-label="The replay memory is full with entries 2 to 7: the oldest entry, 1, leaves on the left while the new entry, 7, enters from the right."><defs><marker id="dg4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker><marker id="dg4h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker></defs><rect class="dg-bar" x="120" y="19" width="336" height="112"/><path class="dg-div" d="M176 19 176 131"/><path class="dg-div" d="M232 19 232 131"/><path class="dg-div" d="M288 19 288 131"/><path class="dg-div" d="M344 19 344 131"/><path class="dg-div" d="M400 19 400 131"/><path class="dg-e" d="M110 75 62 75" marker-end="url(#dg4a)"/><path class="dg-e" d="M500 75 466 75" marker-end="url(#dg4a)"/><text class="dg-t dg-nl" x="148" y="75" text-anchor="middle" dominant-baseline="central">2</text><text class="dg-t dg-nl" x="204" y="75" text-anchor="middle" dominant-baseline="central">3</text><text class="dg-t dg-nl" x="260" y="75" text-anchor="middle" dominant-baseline="central">4</text><text class="dg-t dg-nl" x="316" y="75" text-anchor="middle" dominant-baseline="central">5</text><text class="dg-t dg-nl" x="372" y="75" text-anchor="middle" dominant-baseline="central">6</text><text class="dg-t dg-nl" x="428" y="75" text-anchor="middle" dominant-baseline="central">7</text><text class="dg-t dg-nl" x="44" y="75" text-anchor="middle" dominant-baseline="central">1</text><text class="dg-t dg-nl" x="516" y="75" text-anchor="middle" dominant-baseline="central">7</text></svg><!--/dg--><figcaption>7 kicks out 1.</figcaption></figure>
 <h3>Pseudocode</h3>
 <p>Alright, with this knowledge, let us take a look at the pseudocode from the Playing Atari with Deep Reinforcement Learning paper. The only bits that differ are that they potentially preprocess the state <span class="tf" data-t="&lt;em>s&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf--> with some function <span class="tf" data-t="φ"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi></mrow><annotation encoding="application/x-tex">\varphi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">φ</span></span></span></span></span><!--/tf--> (which we don’t do here) and that they remove the max term when the agent reaches a terminal state, i.e., the game ends.</p>
 <figure><img src="img/1-Kk8Z1PT87_Ds_UZQlj2Lpw.webp" alt="From their paper." width="1228" height="625" loading="lazy"><figcaption>From their paper.</figcaption></figure>
@@ -223,31 +224,17 @@ replay_memory = ReplayMemory(max_length=max_memory_size)
 <figure class="diagram" data-src="img/1-soLbxLWoPnjHXlw2vjSirg.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 581.406453 348.881094" width="581" role="img" aria-label="Reward per episode over 1000 training episodes of deep Q-learning on CartPole. Rewards stay near 10 to 20, rise to 200 to 470 around episodes 70 to 150, peak at about 1200 around episode 230, collapse again and only recover at the very end.">
  <g>
   <g>
-   <path d="M 0 348.88 
-L 581.40 348.88 
-L 581.40 0 
-L 0 0 
-L 0 348.88 
-z
-" style="fill: none"/>
+   <path d="M 0 348.88 581.40 348.88 581.40 0 0 0 0 348.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 64.49 301.24 
-L 560.49 301.24 
-L 560.49 8.64 
-L 64.49 8.64 
-L 64.49 301.24 
-z
-" style="fill: none"/>
+    <path d="M 64.49 301.24 560.49 301.24 560.49 8.64 64.49 8.64 64.49 301.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="m51382e-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="m51382e-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#m51382e-m6a9aebe293" x="64.49" y="301.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -314,9 +301,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 64.49 301.24 
-L 560.49 301.24 
-" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 301.24 560.49 301.24" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -325,9 +310,7 @@ L 560.49 301.24
     </g>
     <g>
      <g>
-      <path d="M 64.49 256.22 
-L 560.49 256.22 
-" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 256.22 560.49 256.22" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -336,9 +319,7 @@ L 560.49 256.22
     </g>
     <g>
      <g>
-      <path d="M 64.49 211.20 
-L 560.49 211.20 
-" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 211.20 560.49 211.20" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -347,9 +328,7 @@ L 560.49 211.20
     </g>
     <g>
      <g>
-      <path d="M 64.49 166.19 
-L 560.49 166.19 
-" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 166.19 560.49 166.19" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -358,9 +337,7 @@ L 560.49 166.19
     </g>
     <g>
      <g>
-      <path d="M 64.49 121.17 
-L 560.49 121.17 
-" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 121.17 560.49 121.17" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -369,9 +346,7 @@ L 560.49 121.17
     </g>
     <g>
      <g>
-      <path d="M 64.49 76.16 
-L 560.49 76.16 
-" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 76.16 560.49 76.16" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -380,9 +355,7 @@ L 560.49 76.16
     </g>
     <g>
      <g>
-      <path d="M 64.49 31.14 
-L 560.49 31.14 
-" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 64.49 31.14 560.49 31.14" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -394,953 +367,13 @@ L 560.49 31.14
     </g>
    </g>
    <g>
-    <path d="M 64.98 295.69 
-L 65.48 297.66 
-L 65.97 298.31 
-L 66.46 298.37 
-L 66.95 298.12 
-L 67.44 298.45 
-L 68.42 295.84 
-L 68.91 298.50 
-L 69.40 298.97 
-L 69.90 298.83 
-L 70.39 298.25 
-L 70.88 298.76 
-L 71.37 298.60 
-L 71.86 298.63 
-L 72.35 298.27 
-L 72.84 298.86 
-L 73.33 298.55 
-L 74.81 298.99 
-L 75.30 297.42 
-L 75.79 298.53 
-L 76.28 298.52 
-L 76.77 299.13 
-L 77.26 298.30 
-L 77.75 296.82 
-L 78.24 296.80 
-L 78.74 297.17 
-L 79.23 299.05 
-L 79.72 296.90 
-L 80.21 296.47 
-L 80.70 298.58 
-L 81.19 297.95 
-L 81.68 297.95 
-L 82.17 298.78 
-L 82.66 297.66 
-L 83.15 295.41 
-L 83.65 298.21 
-L 84.14 295.73 
-L 84.63 297.43 
-L 85.12 297.85 
-L 85.61 298.91 
-L 86.10 297.86 
-L 86.59 297.95 
-L 87.08 296.73 
-L 87.57 299.19 
-L 88.07 298.74 
-L 88.56 298.73 
-L 89.05 297.72 
-L 89.54 297.38 
-L 90.03 298.68 
-L 90.52 297.14 
-L 91.01 298.88 
-L 91.50 296.63 
-L 91.99 297.95 
-L 92.49 297.42 
-L 92.98 297.79 
-L 93.47 298.41 
-L 93.96 297.33 
-L 94.45 297.17 
-L 94.94 297.60 
-L 95.43 280.87 
-L 95.92 293.80 
-L 96.91 271.31 
-L 97.89 294.86 
-L 98.38 294.89 
-L 98.87 291.69 
-L 99.36 291.91 
-L 99.85 295.86 
-L 100.34 221.33 
-L 100.83 297.70 
-L 101.33 294.75 
-L 101.82 286.56 
-L 102.31 297.15 
-L 102.80 233.71 
-L 103.29 277.55 
-L 103.78 289.33 
-L 104.27 290.56 
-L 105.25 267.95 
-L 106.24 293.54 
-L 106.73 274.81 
-L 107.22 287.95 
-L 107.71 281.74 
-L 108.20 289.71 
-L 108.69 278.19 
-L 109.18 269.38 
-L 109.67 292.90 
-L 110.16 262.94 
-L 110.66 296.43 
-L 111.15 261.35 
-L 111.64 266.51 
-L 112.13 294.22 
-L 112.62 292.86 
-L 113.11 285.22 
-L 113.60 298.34 
-L 114.09 243.84 
-L 114.58 290.71 
-L 115.08 277.58 
-L 115.57 275.72 
-L 116.06 283.08 
-L 116.55 296.18 
-L 117.04 296.40 
-L 117.53 292.24 
-L 118.02 276.72 
-L 118.51 287.18 
-L 119.00 287.90 
-L 119.50 281.92 
-L 119.99 297.55 
-L 120.48 297.77 
-L 120.97 266.45 
-L 121.46 292.48 
-L 121.95 267.34 
-L 122.93 297.80 
-L 123.42 281.09 
-L 123.92 284.36 
-L 124.41 280.13 
-L 124.90 288.04 
-L 125.39 276.43 
-L 125.88 289.66 
-L 126.37 280.61 
-L 126.86 298.25 
-L 127.35 290.82 
-L 127.84 204.45 
-L 128.34 261.91 
-L 128.83 279.18 
-L 129.32 247.46 
-L 129.81 294.56 
-L 130.30 297.17 
-L 130.79 225.83 
-L 131.28 298.02 
-L 131.77 288.32 
-L 132.26 291.58 
-L 132.75 273.55 
-L 133.25 240.42 
-L 133.74 242.40 
-L 134.23 238.98 
-L 134.72 270.47 
-L 135.21 274.67 
-L 135.70 285.49 
-L 136.19 214.85 
-L 136.68 285.61 
-L 137.17 275.35 
-L 137.67 195.45 
-L 138.16 293.97 
-L 138.65 298.92 
-L 139.14 298.61 
-L 139.63 299.00 
-L 140.12 298.48 
-L 140.61 299.11 
-L 141.10 298.96 
-L 141.59 298.24 
-L 142.09 298.48 
-L 142.58 298.36 
-L 143.07 298.96 
-L 143.56 298.04 
-L 144.05 298.74 
-L 144.54 299.01 
-L 145.03 298.67 
-L 145.52 298.13 
-L 146.01 298.14 
-L 146.51 298.48 
-L 147.00 298.15 
-L 147.49 296.33 
-L 148.47 298.85 
-L 148.96 298.43 
-L 149.45 298.72 
-L 149.94 298.10 
-L 150.43 297.22 
-L 150.93 298.06 
-L 151.42 296.57 
-L 151.91 298.39 
-L 152.40 299.00 
-L 152.89 296.37 
-L 153.38 298.83 
-L 153.87 298.48 
-L 154.36 297.36 
-L 154.85 298.65 
-L 155.35 299.01 
-L 155.84 297.87 
-L 156.82 299.10 
-L 157.31 297.57 
-L 157.80 299.10 
-L 158.78 298.84 
-L 159.76 297.73 
-L 160.26 298.41 
-L 160.75 298.48 
-L 161.24 298.93 
-L 161.73 298.82 
-L 162.22 298.40 
-L 162.71 298.42 
-L 163.20 299.13 
-L 164.18 298.67 
-L 164.68 298.57 
-L 165.66 297.99 
-L 166.15 298.62 
-L 166.64 298.64 
-L 167.13 298.44 
-L 167.62 297.66 
-L 168.11 298.09 
-L 168.60 297.61 
-L 169.10 298.72 
-L 169.59 298.43 
-L 170.08 299.07 
-L 170.57 298.21 
-L 171.06 298.55 
-L 171.55 298.55 
-L 172.04 297.78 
-L 172.53 297.99 
-L 173.02 298.70 
-L 173.52 298.68 
-L 174.01 292.23 
-L 174.50 283.23 
-L 174.99 181.94 
-L 175.48 258.47 
-L 175.97 93.04 
-L 176.46 258.47 
-L 177.94 23.27 
-L 178.43 260.72 
-L 178.92 285.89 
-L 179.41 206.12 
-L 179.90 266.02 
-L 180.39 241.22 
-L 180.88 125.68 
-L 181.37 271.09 
-L 181.86 270.27 
-L 182.35 267.64 
-L 182.85 190.95 
-L 183.34 287.05 
-L 183.83 256.66 
-L 184.32 284.90 
-L 184.81 274.14 
-L 185.30 238.84 
-L 185.79 262.62 
-L 186.28 279.97 
-L 186.77 273.18 
-L 187.27 270.52 
-L 187.76 154.94 
-L 188.25 258.44 
-L 188.74 230.55 
-L 189.23 291.76 
-L 189.72 296.73 
-L 190.21 275.33 
-L 191.19 296.73 
-L 191.69 278.52 
-L 192.18 278.64 
-L 192.67 231.27 
-L 193.16 286.70 
-L 193.65 298.30 
-L 194.14 297.78 
-L 194.63 295.91 
-L 195.12 298.18 
-L 195.61 297.79 
-L 196.11 293.97 
-L 196.60 298.26 
-L 197.09 299.43 
-L 197.58 296.78 
-L 198.07 296.48 
-L 198.56 298.18 
-L 199.05 297.42 
-L 199.54 297.14 
-L 200.03 297.99 
-L 201.02 295.65 
-L 201.51 297.33 
-L 202.00 297.85 
-L 202.49 294.84 
-L 202.98 297.15 
-L 203.47 296.27 
-L 203.96 294.77 
-L 204.95 298.48 
-L 205.44 298.10 
-L 205.93 298.19 
-L 206.42 296.23 
-L 206.91 297.98 
-L 207.40 297.80 
-L 207.89 298.08 
-L 208.38 295.81 
-L 208.87 297.49 
-L 209.36 297.01 
-L 209.86 298.60 
-L 210.35 295.38 
-L 210.84 297.32 
-L 211.33 297.58 
-L 211.82 298.86 
-L 212.31 296.87 
-L 212.80 298.06 
-L 213.29 298.64 
-L 213.78 298.41 
-L 214.28 298.62 
-L 214.77 297.57 
-L 215.26 298.23 
-L 215.75 297.24 
-L 216.24 298.55 
-L 217.22 298.56 
-L 217.71 299.17 
-L 218.20 298.26 
-L 218.70 298.72 
-L 219.19 298.84 
-L 219.68 297.60 
-L 220.17 298.96 
-L 220.66 298.47 
-L 221.15 298.99 
-L 221.64 298.28 
-L 222.13 299.04 
-L 222.62 298.11 
-L 223.12 298.17 
-L 223.61 297.71 
-L 224.10 297.79 
-L 224.59 298.78 
-L 225.08 298.16 
-L 225.57 298.04 
-L 226.06 297.73 
-L 226.55 297.92 
-L 227.04 298.29 
-L 227.54 297.25 
-L 228.03 298.82 
-L 228.52 298.29 
-L 229.01 298.24 
-L 229.50 297.98 
-L 229.99 298.73 
-L 230.48 298.29 
-L 230.97 298.76 
-L 231.46 297.99 
-L 231.95 297.66 
-L 232.45 298.19 
-L 232.94 295.82 
-L 233.43 296.55 
-L 233.92 298.79 
-L 234.41 298.31 
-L 234.90 298.77 
-L 235.39 298.57 
-L 235.88 298.68 
-L 236.37 298.45 
-L 236.87 298.47 
-L 237.36 298.38 
-L 238.34 298.99 
-L 239.32 298.32 
-L 239.81 298.63 
-L 240.30 299.15 
-L 240.79 298.67 
-L 241.29 298.80 
-L 241.78 298.52 
-L 242.27 297.44 
-L 242.76 298.17 
-L 243.25 296.73 
-L 243.74 297.45 
-L 244.23 297.91 
-L 244.72 297.72 
-L 245.21 298.61 
-L 245.71 297.61 
-L 246.20 297.70 
-L 246.69 298.72 
-L 247.18 298.58 
-L 247.67 299.09 
-L 248.16 298.32 
-L 248.65 297.91 
-L 249.14 298.55 
-L 249.63 297.00 
-L 250.13 298.54 
-L 250.62 297.63 
-L 251.11 298.13 
-L 251.60 298.40 
-L 252.09 298.44 
-L 252.58 296.76 
-L 253.07 298.89 
-L 253.56 298.76 
-L 254.55 298.92 
-L 255.04 298.72 
-L 256.02 297.77 
-L 256.51 298.94 
-L 257.00 298.69 
-L 257.49 298.28 
-L 257.98 299.07 
-L 258.47 297.86 
-L 258.96 298.95 
-L 259.46 298.30 
-L 259.95 298.94 
-L 260.44 298.42 
-L 260.93 298.53 
-L 261.42 297.94 
-L 261.91 297.83 
-L 262.40 298.77 
-L 262.89 298.19 
-L 263.38 298.19 
-L 263.88 299.07 
-L 264.37 297.91 
-L 264.86 297.37 
-L 265.35 298.15 
-L 265.84 297.94 
-L 266.33 298.23 
-L 266.82 297.92 
-L 267.31 298.94 
-L 267.80 298.13 
-L 268.30 299.04 
-L 268.79 298.29 
-L 269.77 298.20 
-L 270.26 297.48 
-L 270.75 298.65 
-L 271.24 298.39 
-L 271.73 298.72 
-L 272.22 298.77 
-L 272.72 298.32 
-L 273.21 299.12 
-L 273.70 298.38 
-L 274.19 298.06 
-L 274.68 297.36 
-L 275.17 297.72 
-L 275.66 297.58 
-L 276.15 298.67 
-L 276.64 298.86 
-L 277.14 297.33 
-L 277.63 298.95 
-L 278.12 298.67 
-L 278.61 298.13 
-L 279.10 298.52 
-L 279.59 298.08 
-L 280.08 298.20 
-L 280.57 298.78 
-L 281.06 298.83 
-L 281.55 298.01 
-L 282.54 298.56 
-L 283.03 297.23 
-L 283.52 298.15 
-L 284.01 298.39 
-L 284.50 299.03 
-L 284.99 299.07 
-L 285.48 298.89 
-L 285.97 298.45 
-L 286.47 298.16 
-L 286.96 296.72 
-L 287.94 298.91 
-L 288.43 298.70 
-L 288.92 299.08 
-L 289.41 298.08 
-L 289.90 298.90 
-L 290.39 297.84 
-L 290.89 298.55 
-L 291.38 298.87 
-L 291.87 298.02 
-L 292.36 297.91 
-L 292.85 298.38 
-L 293.34 297.90 
-L 293.83 298.45 
-L 294.32 296.99 
-L 295.31 299.00 
-L 295.80 298.24 
-L 296.29 298.65 
-L 296.78 297.97 
-L 297.27 297.89 
-L 298.25 298.45 
-L 298.74 298.25 
-L 299.23 298.68 
-L 299.73 298.32 
-L 300.22 297.06 
-L 300.71 297.99 
-L 301.20 297.99 
-L 301.69 298.81 
-L 302.18 298.76 
-L 302.67 295.09 
-L 303.16 298.82 
-L 303.65 298.40 
-L 304.15 298.23 
-L 304.64 298.32 
-L 305.13 298.92 
-L 305.62 298.91 
-L 306.11 297.85 
-L 306.60 298.13 
-L 307.09 298.84 
-L 307.58 298.94 
-L 308.07 298.92 
-L 308.56 298.48 
-L 309.06 298.34 
-L 309.55 299.03 
-L 311.02 298.47 
-L 311.51 298.46 
-L 312.00 298.77 
-L 312.49 298.61 
-L 312.98 299.16 
-L 313.97 298.29 
-L 314.46 298.39 
-L 314.95 298.66 
-L 315.44 298.26 
-L 315.93 298.47 
-L 317.40 297.81 
-L 318.39 298.67 
-L 318.88 297.39 
-L 319.37 298.90 
-L 319.86 298.58 
-L 320.84 298.97 
-L 321.33 296.70 
-L 321.82 298.44 
-L 322.32 298.24 
-L 322.81 297.77 
-L 323.30 298.22 
-L 323.79 299.03 
-L 324.28 298.41 
-L 324.77 298.55 
-L 325.26 298.37 
-L 326.74 298.69 
-L 327.23 297.49 
-L 327.72 298.44 
-L 328.21 298.22 
-L 328.70 298.80 
-L 329.19 299.03 
-L 329.68 297.77 
-L 330.17 298.82 
-L 332.14 298.45 
-L 332.63 299.00 
-L 333.12 298.36 
-L 333.61 299.11 
-L 334.59 298.13 
-L 335.08 297.56 
-L 335.57 298.78 
-L 336.07 299.06 
-L 336.56 299.08 
-L 337.05 298.24 
-L 337.54 299.15 
-L 338.03 297.77 
-L 338.52 298.37 
-L 339.01 298.17 
-L 339.99 298.21 
-L 340.49 299.02 
-L 340.98 298.04 
-L 341.47 299.02 
-L 341.96 298.63 
-L 342.45 298.45 
-L 342.94 298.95 
-L 343.43 298.13 
-L 343.92 298.53 
-L 344.41 299.09 
-L 344.91 298.27 
-L 345.40 298.25 
-L 345.89 297.73 
-L 346.38 297.95 
-L 346.87 297.60 
-L 347.36 297.94 
-L 347.85 298.73 
-L 348.34 298.78 
-L 348.83 297.37 
-L 349.33 298.85 
-L 349.82 297.63 
-L 350.31 298.11 
-L 350.80 298.00 
-L 351.29 298.53 
-L 351.78 298.78 
-L 352.27 298.12 
-L 352.76 297.89 
-L 353.25 298.64 
-L 353.75 296.95 
-L 354.24 298.53 
-L 354.73 298.59 
-L 355.22 298.92 
-L 355.71 298.18 
-L 356.20 298.81 
-L 357.67 297.55 
-L 358.16 298.71 
-L 358.66 298.05 
-L 359.15 298.63 
-L 359.64 297.09 
-L 360.13 298.94 
-L 360.62 298.87 
-L 361.11 298.09 
-L 361.60 298.78 
-L 362.09 298.86 
-L 362.58 298.68 
-L 363.08 297.85 
-L 363.57 298.45 
-L 364.06 297.98 
-L 364.55 298.88 
-L 365.04 298.27 
-L 365.53 298.93 
-L 366.02 298.43 
-L 366.51 298.57 
-L 367.00 298.89 
-L 367.50 298.18 
-L 367.99 298.09 
-L 368.48 298.51 
-L 368.97 298.30 
-L 369.46 298.92 
-L 369.95 298.78 
-L 370.44 296.93 
-L 370.93 298.87 
-L 371.42 297.13 
-L 371.92 298.30 
-L 372.41 299.03 
-L 372.90 298.94 
-L 373.39 298.21 
-L 374.86 298.36 
-L 375.35 298.76 
-L 375.84 298.97 
-L 376.34 297.80 
-L 376.83 298.56 
-L 377.32 298.24 
-L 377.81 298.67 
-L 378.30 298.60 
-L 378.79 298.21 
-L 379.28 298.88 
-L 379.77 297.80 
-L 380.26 297.74 
-L 380.75 298.50 
-L 381.25 298.99 
-L 381.74 298.93 
-L 382.23 298.51 
-L 382.72 298.96 
-L 383.21 297.09 
-L 383.70 297.45 
-L 384.19 298.58 
-L 384.68 296.94 
-L 385.17 296.81 
-L 385.67 297.51 
-L 386.16 298.65 
-L 386.65 299.00 
-L 387.14 297.99 
-L 387.63 298.34 
-L 388.12 298.22 
-L 388.61 298.48 
-L 389.10 298.87 
-L 389.59 298.52 
-L 390.09 298.37 
-L 390.58 299.14 
-L 391.07 297.21 
-L 391.56 298.09 
-L 392.54 298.78 
-L 393.03 298.53 
-L 393.52 297.25 
-L 394.01 298.91 
-L 394.51 298.08 
-L 395.00 298.00 
-L 395.49 298.91 
-L 395.98 298.61 
-L 396.47 297.47 
-L 397.45 298.75 
-L 397.94 298.56 
-L 398.43 298.74 
-L 398.93 298.48 
-L 399.91 298.99 
-L 400.40 297.84 
-L 400.89 297.79 
-L 401.38 298.28 
-L 401.87 297.97 
-L 402.36 298.29 
-L 402.85 297.72 
-L 403.35 298.51 
-L 403.84 298.52 
-L 404.33 298.07 
-L 404.82 298.32 
-L 405.31 297.24 
-L 405.80 298.47 
-L 406.29 297.92 
-L 406.78 298.61 
-L 407.27 298.19 
-L 407.76 299.05 
-L 408.26 299.14 
-L 408.75 298.33 
-L 409.24 297.82 
-L 409.73 298.70 
-L 410.22 298.59 
-L 410.71 296.28 
-L 411.20 298.65 
-L 411.69 299.06 
-L 412.18 298.93 
-L 412.68 299.18 
-L 413.17 298.03 
-L 413.66 297.61 
-L 414.15 298.75 
-L 414.64 298.27 
-L 415.13 298.38 
-L 415.62 298.04 
-L 416.11 298.63 
-L 416.60 298.24 
-L 417.10 298.05 
-L 417.59 298.36 
-L 418.08 297.62 
-L 418.57 287.94 
-L 419.06 289.17 
-L 419.55 291.99 
-L 420.04 287.90 
-L 420.53 289.83 
-L 421.02 290.65 
-L 421.52 287.61 
-L 422.50 290.35 
-L 422.99 289.64 
-L 423.48 287.18 
-L 423.97 288.50 
-L 424.46 292.03 
-L 424.95 287.94 
-L 425.44 287.64 
-L 425.94 298.79 
-L 426.43 295.65 
-L 426.92 298.00 
-L 427.41 297.67 
-L 427.90 298.39 
-L 428.39 298.00 
-L 428.88 296.82 
-L 429.37 298.56 
-L 429.86 297.34 
-L 430.35 298.36 
-L 430.85 298.71 
-L 431.34 298.01 
-L 431.83 298.39 
-L 432.32 298.99 
-L 432.81 296.94 
-L 433.30 298.21 
-L 433.79 297.80 
-L 434.28 298.71 
-L 434.77 297.87 
-L 435.27 296.41 
-L 435.76 297.74 
-L 436.25 297.16 
-L 436.74 298.52 
-L 437.23 298.08 
-L 437.72 298.33 
-L 438.21 297.28 
-L 439.19 297.34 
-L 439.69 298.40 
-L 440.18 297.90 
-L 440.67 299.03 
-L 441.16 298.10 
-L 441.65 298.32 
-L 442.14 298.06 
-L 442.63 298.27 
-L 443.12 298.81 
-L 443.61 297.41 
-L 444.11 299.08 
-L 444.60 296.33 
-L 445.09 295.83 
-L 445.58 297.62 
-L 446.56 298.74 
-L 447.05 297.23 
-L 447.54 298.07 
-L 448.03 295.62 
-L 448.53 294.40 
-L 449.02 296.79 
-L 449.51 295.35 
-L 450.00 292.11 
-L 450.49 294.90 
-L 450.98 293.58 
-L 451.47 296.76 
-L 452.45 294.42 
-L 452.95 294.90 
-L 453.44 296.40 
-L 453.93 294.68 
-L 454.42 292.46 
-L 454.91 297.99 
-L 455.89 294.15 
-L 456.38 296.52 
-L 456.87 296.59 
-L 457.36 297.99 
-L 458.35 296.40 
-L 458.84 297.37 
-L 459.33 296.60 
-L 459.82 295.35 
-L 460.31 297.49 
-L 460.80 297.40 
-L 461.29 297.18 
-L 461.78 296.80 
-L 462.28 295.91 
-L 462.77 296.46 
-L 463.26 294.84 
-L 463.75 291.45 
-L 464.24 298.17 
-L 464.73 293.62 
-L 465.22 295.14 
-L 465.71 297.28 
-L 466.20 295.72 
-L 467.19 288.42 
-L 467.68 296.84 
-L 468.17 292.76 
-L 468.66 295.04 
-L 469.15 296.28 
-L 469.64 287.94 
-L 470.13 297.24 
-L 470.62 294.21 
-L 471.12 295.53 
-L 471.61 296.18 
-L 472.10 298.44 
-L 472.59 298.32 
-L 473.57 298.85 
-L 474.06 298.09 
-L 474.55 298.83 
-L 475.04 297.27 
-L 476.03 297.63 
-L 476.52 298.79 
-L 477.01 297.59 
-L 477.50 299.04 
-L 477.99 298.55 
-L 478.48 298.24 
-L 478.97 298.54 
-L 479.46 298.23 
-L 479.95 297.49 
-L 480.45 297.76 
-L 480.94 296.69 
-L 481.43 297.20 
-L 481.92 296.99 
-L 482.90 298.58 
-L 483.39 298.88 
-L 483.88 297.90 
-L 484.37 297.23 
-L 484.87 298.15 
-L 485.36 298.55 
-L 485.85 298.32 
-L 486.34 296.38 
-L 486.83 298.08 
-L 487.32 297.16 
-L 487.81 298.44 
-L 488.30 297.40 
-L 488.79 297.25 
-L 489.29 298.97 
-L 489.78 296.92 
-L 490.27 298.04 
-L 490.76 298.82 
-L 491.25 296.03 
-L 491.74 297.44 
-L 492.23 297.56 
-L 492.72 296.45 
-L 493.21 298.35 
-L 494.20 295.33 
-L 494.69 296.88 
-L 495.18 298.88 
-L 495.67 298.60 
-L 496.16 297.67 
-L 496.65 297.82 
-L 497.14 299.17 
-L 497.63 297.04 
-L 498.13 297.68 
-L 498.62 298.69 
-L 499.11 297.62 
-L 499.60 298.02 
-L 500.09 294.54 
-L 500.58 298.66 
-L 501.07 296.81 
-L 501.56 298.67 
-L 502.05 298.17 
-L 502.55 298.40 
-L 503.04 297.77 
-L 503.53 296.87 
-L 504.02 298.06 
-L 504.51 295.48 
-L 505.00 298.48 
-L 505.49 295.24 
-L 505.98 296.50 
-L 506.47 298.86 
-L 506.96 299.08 
-L 507.46 297.53 
-L 507.95 298.20 
-L 508.44 298.31 
-L 508.93 297.92 
-L 509.42 298.13 
-L 509.91 298.80 
-L 510.40 298.85 
-L 510.89 296.76 
-L 511.38 297.76 
-L 511.88 297.24 
-L 512.37 298.33 
-L 512.86 298.16 
-L 513.35 298.88 
-L 514.33 298.25 
-L 514.82 298.82 
-L 515.31 296.17 
-L 515.80 298.06 
-L 516.30 298.11 
-L 516.79 297.47 
-L 517.28 298.56 
-L 517.77 297.70 
-L 518.26 298.88 
-L 518.75 294.61 
-L 519.24 295.65 
-L 519.73 293.59 
-L 520.22 298.07 
-L 520.72 280.98 
-L 521.21 293.49 
-L 521.70 295.59 
-L 522.19 294.99 
-L 522.68 293.61 
-L 523.17 298.45 
-L 523.66 294.62 
-L 524.15 294.24 
-L 524.64 295.61 
-L 525.14 293.75 
-L 526.12 297.40 
-L 526.61 295.72 
-L 527.10 298.90 
-L 528.08 297.66 
-L 528.57 298.06 
-L 529.06 297.35 
-L 529.55 297.31 
-L 530.05 274.00 
-L 530.54 295.99 
-L 531.03 297.09 
-L 531.52 294.93 
-L 532.01 290.24 
-L 532.50 290.40 
-L 532.99 289.27 
-L 533.48 277.65 
-L 533.97 293.13 
-L 534.47 278.23 
-L 534.96 296.38 
-L 535.45 292.25 
-L 535.94 283.91 
-L 536.43 288.71 
-L 536.92 294.95 
-L 537.41 276.98 
-L 537.90 297.88 
-L 538.39 289.16 
-L 538.89 298.08 
-L 539.38 276.67 
-L 539.87 297.09 
-L 540.36 287.94 
-L 540.85 297.41 
-L 541.34 283.87 
-L 541.83 289.25 
-L 542.32 281.28 
-L 542.81 297.40 
-L 543.31 275.66 
-L 543.80 277.60 
-L 544.29 294.10 
-L 544.78 292.39 
-L 545.27 274.19 
-L 545.76 292.75 
-L 546.25 294.05 
-L 546.74 297.96 
-L 547.23 291.22 
-L 547.73 292.48 
-L 548.22 288.84 
-L 548.71 287.51 
-L 549.20 255.09 
-L 549.69 273.01 
-L 550.18 282.39 
-L 550.67 247.95 
-L 551.16 295.96 
-L 551.65 269.31 
-L 552.15 291.99 
-L 552.64 271.80 
-L 553.13 287.90 
-L 553.62 283.67 
-L 554.60 297.76 
-L 555.09 279.68 
-L 555.58 113.30 
-L 555.58 113.30 
-" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--chart-1); stroke-width: 2.25; stroke-linecap: round"/>
+    <path d="M 64.98 295.69 65.48 297.66 65.97 298.31 66.46 298.37 66.95 298.12 67.44 298.45 68.42 295.84 68.91 298.50 69.40 298.97 69.90 298.83 70.39 298.25 70.88 298.76 71.37 298.60 71.86 298.63 72.35 298.27 72.84 298.86 73.33 298.55 74.81 298.99 75.30 297.42 75.79 298.53 76.28 298.52 76.77 299.13 77.26 298.30 77.75 296.82 78.24 296.80 78.74 297.17 79.23 299.05 79.72 296.90 80.21 296.47 80.70 298.58 81.19 297.95 81.68 297.95 82.17 298.78 82.66 297.66 83.15 295.41 83.65 298.21 84.14 295.73 84.63 297.43 85.12 297.85 85.61 298.91 86.10 297.86 86.59 297.95 87.08 296.73 87.57 299.19 88.07 298.74 88.56 298.73 89.05 297.72 89.54 297.38 90.03 298.68 90.52 297.14 91.01 298.88 91.50 296.63 91.99 297.95 92.49 297.42 92.98 297.79 93.47 298.41 93.96 297.33 94.45 297.17 94.94 297.60 95.43 280.87 95.92 293.80 96.91 271.31 97.89 294.86 98.38 294.89 98.87 291.69 99.36 291.91 99.85 295.86 100.34 221.33 100.83 297.70 101.33 294.75 101.82 286.56 102.31 297.15 102.80 233.71 103.29 277.55 103.78 289.33 104.27 290.56 105.25 267.95 106.24 293.54 106.73 274.81 107.22 287.95 107.71 281.74 108.20 289.71 108.69 278.19 109.18 269.38 109.67 292.90 110.16 262.94 110.66 296.43 111.15 261.35 111.64 266.51 112.13 294.22 112.62 292.86 113.11 285.22 113.60 298.34 114.09 243.84 114.58 290.71 115.08 277.58 115.57 275.72 116.06 283.08 116.55 296.18 117.04 296.40 117.53 292.24 118.02 276.72 118.51 287.18 119.00 287.90 119.50 281.92 119.99 297.55 120.48 297.77 120.97 266.45 121.46 292.48 121.95 267.34 122.93 297.80 123.42 281.09 123.92 284.36 124.41 280.13 124.90 288.04 125.39 276.43 125.88 289.66 126.37 280.61 126.86 298.25 127.35 290.82 127.84 204.45 128.34 261.91 128.83 279.18 129.32 247.46 129.81 294.56 130.30 297.17 130.79 225.83 131.28 298.02 131.77 288.32 132.26 291.58 132.75 273.55 133.25 240.42 133.74 242.40 134.23 238.98 134.72 270.47 135.21 274.67 135.70 285.49 136.19 214.85 136.68 285.61 137.17 275.35 137.67 195.45 138.16 293.97 138.65 298.92 139.14 298.61 139.63 299.00 140.12 298.48 140.61 299.11 141.10 298.96 141.59 298.24 142.09 298.48 142.58 298.36 143.07 298.96 143.56 298.04 144.05 298.74 144.54 299.01 145.03 298.67 145.52 298.13 146.01 298.14 146.51 298.48 147.00 298.15 147.49 296.33 148.47 298.85 148.96 298.43 149.45 298.72 149.94 298.10 150.43 297.22 150.93 298.06 151.42 296.57 151.91 298.39 152.40 299.00 152.89 296.37 153.38 298.83 153.87 298.48 154.36 297.36 154.85 298.65 155.35 299.01 155.84 297.87 156.82 299.10 157.31 297.57 157.80 299.10 158.78 298.84 159.76 297.73 160.26 298.41 160.75 298.48 161.24 298.93 161.73 298.82 162.22 298.40 162.71 298.42 163.20 299.13 164.18 298.67 164.68 298.57 165.66 297.99 166.15 298.62 166.64 298.64 167.13 298.44 167.62 297.66 168.11 298.09 168.60 297.61 169.10 298.72 169.59 298.43 170.08 299.07 170.57 298.21 171.06 298.55 171.55 298.55 172.04 297.78 172.53 297.99 173.02 298.70 173.52 298.68 174.01 292.23 174.50 283.23 174.99 181.94 175.48 258.47 175.97 93.04 176.46 258.47 177.94 23.27 178.43 260.72 178.92 285.89 179.41 206.12 179.90 266.02 180.39 241.22 180.88 125.68 181.37 271.09 181.86 270.27 182.35 267.64 182.85 190.95 183.34 287.05 183.83 256.66 184.32 284.90 184.81 274.14 185.30 238.84 185.79 262.62 186.28 279.97 186.77 273.18 187.27 270.52 187.76 154.94 188.25 258.44 188.74 230.55 189.23 291.76 189.72 296.73 190.21 275.33 191.19 296.73 191.69 278.52 192.18 278.64 192.67 231.27 193.16 286.70 193.65 298.30 194.14 297.78 194.63 295.91 195.12 298.18 195.61 297.79 196.11 293.97 196.60 298.26 197.09 299.43 197.58 296.78 198.07 296.48 198.56 298.18 199.05 297.42 199.54 297.14 200.03 297.99 201.02 295.65 201.51 297.33 202.00 297.85 202.49 294.84 202.98 297.15 203.47 296.27 203.96 294.77 204.95 298.48 205.44 298.10 205.93 298.19 206.42 296.23 206.91 297.98 207.40 297.80 207.89 298.08 208.38 295.81 208.87 297.49 209.36 297.01 209.86 298.60 210.35 295.38 210.84 297.32 211.33 297.58 211.82 298.86 212.31 296.87 212.80 298.06 213.29 298.64 213.78 298.41 214.28 298.62 214.77 297.57 215.26 298.23 215.75 297.24 216.24 298.55 217.22 298.56 217.71 299.17 218.20 298.26 218.70 298.72 219.19 298.84 219.68 297.60 220.17 298.96 220.66 298.47 221.15 298.99 221.64 298.28 222.13 299.04 222.62 298.11 223.12 298.17 223.61 297.71 224.10 297.79 224.59 298.78 225.08 298.16 225.57 298.04 226.06 297.73 226.55 297.92 227.04 298.29 227.54 297.25 228.03 298.82 228.52 298.29 229.01 298.24 229.50 297.98 229.99 298.73 230.48 298.29 230.97 298.76 231.46 297.99 231.95 297.66 232.45 298.19 232.94 295.82 233.43 296.55 233.92 298.79 234.41 298.31 234.90 298.77 235.39 298.57 235.88 298.68 236.37 298.45 236.87 298.47 237.36 298.38 238.34 298.99 239.32 298.32 239.81 298.63 240.30 299.15 240.79 298.67 241.29 298.80 241.78 298.52 242.27 297.44 242.76 298.17 243.25 296.73 243.74 297.45 244.23 297.91 244.72 297.72 245.21 298.61 245.71 297.61 246.20 297.70 246.69 298.72 247.18 298.58 247.67 299.09 248.16 298.32 248.65 297.91 249.14 298.55 249.63 297.00 250.13 298.54 250.62 297.63 251.11 298.13 251.60 298.40 252.09 298.44 252.58 296.76 253.07 298.89 253.56 298.76 254.55 298.92 255.04 298.72 256.02 297.77 256.51 298.94 257.00 298.69 257.49 298.28 257.98 299.07 258.47 297.86 258.96 298.95 259.46 298.30 259.95 298.94 260.44 298.42 260.93 298.53 261.42 297.94 261.91 297.83 262.40 298.77 262.89 298.19 263.38 298.19 263.88 299.07 264.37 297.91 264.86 297.37 265.35 298.15 265.84 297.94 266.33 298.23 266.82 297.92 267.31 298.94 267.80 298.13 268.30 299.04 268.79 298.29 269.77 298.20 270.26 297.48 270.75 298.65 271.24 298.39 271.73 298.72 272.22 298.77 272.72 298.32 273.21 299.12 273.70 298.38 274.19 298.06 274.68 297.36 275.17 297.72 275.66 297.58 276.15 298.67 276.64 298.86 277.14 297.33 277.63 298.95 278.12 298.67 278.61 298.13 279.10 298.52 279.59 298.08 280.08 298.20 280.57 298.78 281.06 298.83 281.55 298.01 282.54 298.56 283.03 297.23 283.52 298.15 284.01 298.39 284.50 299.03 284.99 299.07 285.48 298.89 285.97 298.45 286.47 298.16 286.96 296.72 287.94 298.91 288.43 298.70 288.92 299.08 289.41 298.08 289.90 298.90 290.39 297.84 290.89 298.55 291.38 298.87 291.87 298.02 292.36 297.91 292.85 298.38 293.34 297.90 293.83 298.45 294.32 296.99 295.31 299.00 295.80 298.24 296.29 298.65 296.78 297.97 297.27 297.89 298.25 298.45 298.74 298.25 299.23 298.68 299.73 298.32 300.22 297.06 300.71 297.99 301.20 297.99 301.69 298.81 302.18 298.76 302.67 295.09 303.16 298.82 303.65 298.40 304.15 298.23 304.64 298.32 305.13 298.92 305.62 298.91 306.11 297.85 306.60 298.13 307.09 298.84 307.58 298.94 308.07 298.92 308.56 298.48 309.06 298.34 309.55 299.03 311.02 298.47 311.51 298.46 312.00 298.77 312.49 298.61 312.98 299.16 313.97 298.29 314.46 298.39 314.95 298.66 315.44 298.26 315.93 298.47 317.40 297.81 318.39 298.67 318.88 297.39 319.37 298.90 319.86 298.58 320.84 298.97 321.33 296.70 321.82 298.44 322.32 298.24 322.81 297.77 323.30 298.22 323.79 299.03 324.28 298.41 324.77 298.55 325.26 298.37 326.74 298.69 327.23 297.49 327.72 298.44 328.21 298.22 328.70 298.80 329.19 299.03 329.68 297.77 330.17 298.82 332.14 298.45 332.63 299.00 333.12 298.36 333.61 299.11 334.59 298.13 335.08 297.56 335.57 298.78 336.07 299.06 336.56 299.08 337.05 298.24 337.54 299.15 338.03 297.77 338.52 298.37 339.01 298.17 339.99 298.21 340.49 299.02 340.98 298.04 341.47 299.02 341.96 298.63 342.45 298.45 342.94 298.95 343.43 298.13 343.92 298.53 344.41 299.09 344.91 298.27 345.40 298.25 345.89 297.73 346.38 297.95 346.87 297.60 347.36 297.94 347.85 298.73 348.34 298.78 348.83 297.37 349.33 298.85 349.82 297.63 350.31 298.11 350.80 298.00 351.29 298.53 351.78 298.78 352.27 298.12 352.76 297.89 353.25 298.64 353.75 296.95 354.24 298.53 354.73 298.59 355.22 298.92 355.71 298.18 356.20 298.81 357.67 297.55 358.16 298.71 358.66 298.05 359.15 298.63 359.64 297.09 360.13 298.94 360.62 298.87 361.11 298.09 361.60 298.78 362.09 298.86 362.58 298.68 363.08 297.85 363.57 298.45 364.06 297.98 364.55 298.88 365.04 298.27 365.53 298.93 366.02 298.43 366.51 298.57 367.00 298.89 367.50 298.18 367.99 298.09 368.48 298.51 368.97 298.30 369.46 298.92 369.95 298.78 370.44 296.93 370.93 298.87 371.42 297.13 371.92 298.30 372.41 299.03 372.90 298.94 373.39 298.21 374.86 298.36 375.35 298.76 375.84 298.97 376.34 297.80 376.83 298.56 377.32 298.24 377.81 298.67 378.30 298.60 378.79 298.21 379.28 298.88 379.77 297.80 380.26 297.74 380.75 298.50 381.25 298.99 381.74 298.93 382.23 298.51 382.72 298.96 383.21 297.09 383.70 297.45 384.19 298.58 384.68 296.94 385.17 296.81 385.67 297.51 386.16 298.65 386.65 299.00 387.14 297.99 387.63 298.34 388.12 298.22 388.61 298.48 389.10 298.87 389.59 298.52 390.09 298.37 390.58 299.14 391.07 297.21 391.56 298.09 392.54 298.78 393.03 298.53 393.52 297.25 394.01 298.91 394.51 298.08 395.00 298.00 395.49 298.91 395.98 298.61 396.47 297.47 397.45 298.75 397.94 298.56 398.43 298.74 398.93 298.48 399.91 298.99 400.40 297.84 400.89 297.79 401.38 298.28 401.87 297.97 402.36 298.29 402.85 297.72 403.35 298.51 403.84 298.52 404.33 298.07 404.82 298.32 405.31 297.24 405.80 298.47 406.29 297.92 406.78 298.61 407.27 298.19 407.76 299.05 408.26 299.14 408.75 298.33 409.24 297.82 409.73 298.70 410.22 298.59 410.71 296.28 411.20 298.65 411.69 299.06 412.18 298.93 412.68 299.18 413.17 298.03 413.66 297.61 414.15 298.75 414.64 298.27 415.13 298.38 415.62 298.04 416.11 298.63 416.60 298.24 417.10 298.05 417.59 298.36 418.08 297.62 418.57 287.94 419.06 289.17 419.55 291.99 420.04 287.90 420.53 289.83 421.02 290.65 421.52 287.61 422.50 290.35 422.99 289.64 423.48 287.18 423.97 288.50 424.46 292.03 424.95 287.94 425.44 287.64 425.94 298.79 426.43 295.65 426.92 298.00 427.41 297.67 427.90 298.39 428.39 298.00 428.88 296.82 429.37 298.56 429.86 297.34 430.35 298.36 430.85 298.71 431.34 298.01 431.83 298.39 432.32 298.99 432.81 296.94 433.30 298.21 433.79 297.80 434.28 298.71 434.77 297.87 435.27 296.41 435.76 297.74 436.25 297.16 436.74 298.52 437.23 298.08 437.72 298.33 438.21 297.28 439.19 297.34 439.69 298.40 440.18 297.90 440.67 299.03 441.16 298.10 441.65 298.32 442.14 298.06 442.63 298.27 443.12 298.81 443.61 297.41 444.11 299.08 444.60 296.33 445.09 295.83 445.58 297.62 446.56 298.74 447.05 297.23 447.54 298.07 448.03 295.62 448.53 294.40 449.02 296.79 449.51 295.35 450.00 292.11 450.49 294.90 450.98 293.58 451.47 296.76 452.45 294.42 452.95 294.90 453.44 296.40 453.93 294.68 454.42 292.46 454.91 297.99 455.89 294.15 456.38 296.52 456.87 296.59 457.36 297.99 458.35 296.40 458.84 297.37 459.33 296.60 459.82 295.35 460.31 297.49 460.80 297.40 461.29 297.18 461.78 296.80 462.28 295.91 462.77 296.46 463.26 294.84 463.75 291.45 464.24 298.17 464.73 293.62 465.22 295.14 465.71 297.28 466.20 295.72 467.19 288.42 467.68 296.84 468.17 292.76 468.66 295.04 469.15 296.28 469.64 287.94 470.13 297.24 470.62 294.21 471.12 295.53 471.61 296.18 472.10 298.44 472.59 298.32 473.57 298.85 474.06 298.09 474.55 298.83 475.04 297.27 476.03 297.63 476.52 298.79 477.01 297.59 477.50 299.04 477.99 298.55 478.48 298.24 478.97 298.54 479.46 298.23 479.95 297.49 480.45 297.76 480.94 296.69 481.43 297.20 481.92 296.99 482.90 298.58 483.39 298.88 483.88 297.90 484.37 297.23 484.87 298.15 485.36 298.55 485.85 298.32 486.34 296.38 486.83 298.08 487.32 297.16 487.81 298.44 488.30 297.40 488.79 297.25 489.29 298.97 489.78 296.92 490.27 298.04 490.76 298.82 491.25 296.03 491.74 297.44 492.23 297.56 492.72 296.45 493.21 298.35 494.20 295.33 494.69 296.88 495.18 298.88 495.67 298.60 496.16 297.67 496.65 297.82 497.14 299.17 497.63 297.04 498.13 297.68 498.62 298.69 499.11 297.62 499.60 298.02 500.09 294.54 500.58 298.66 501.07 296.81 501.56 298.67 502.05 298.17 502.55 298.40 503.04 297.77 503.53 296.87 504.02 298.06 504.51 295.48 505.00 298.48 505.49 295.24 505.98 296.50 506.47 298.86 506.96 299.08 507.46 297.53 507.95 298.20 508.44 298.31 508.93 297.92 509.42 298.13 509.91 298.80 510.40 298.85 510.89 296.76 511.38 297.76 511.88 297.24 512.37 298.33 512.86 298.16 513.35 298.88 514.33 298.25 514.82 298.82 515.31 296.17 515.80 298.06 516.30 298.11 516.79 297.47 517.28 298.56 517.77 297.70 518.26 298.88 518.75 294.61 519.24 295.65 519.73 293.59 520.22 298.07 520.72 280.98 521.21 293.49 521.70 295.59 522.19 294.99 522.68 293.61 523.17 298.45 523.66 294.62 524.15 294.24 524.64 295.61 525.14 293.75 526.12 297.40 526.61 295.72 527.10 298.90 528.08 297.66 528.57 298.06 529.06 297.35 529.55 297.31 530.05 274.00 530.54 295.99 531.03 297.09 531.52 294.93 532.01 290.24 532.50 290.40 532.99 289.27 533.48 277.65 533.97 293.13 534.47 278.23 534.96 296.38 535.45 292.25 535.94 283.91 536.43 288.71 536.92 294.95 537.41 276.98 537.90 297.88 538.39 289.16 538.89 298.08 539.38 276.67 539.87 297.09 540.36 287.94 540.85 297.41 541.34 283.87 541.83 289.25 542.32 281.28 542.81 297.40 543.31 275.66 543.80 277.60 544.29 294.10 544.78 292.39 545.27 274.19 545.76 292.75 546.25 294.05 546.74 297.96 547.23 291.22 547.73 292.48 548.22 288.84 548.71 287.51 549.20 255.09 549.69 273.01 550.18 282.39 550.67 247.95 551.16 295.96 551.65 269.31 552.15 291.99 552.64 271.80 553.13 287.90 553.62 283.67 554.60 297.76 555.09 279.68 555.58 113.30 555.58 113.30" clip-path="url(#m51382e-p7adbbaf960)" style="fill: none; stroke: var(--chart-1); stroke-width: 2.25; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 64.49 301.24 
-L 64.49 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 64.49 301.24 64.49 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 64.49 301.24 
-L 560.49 301.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 64.49 301.24 560.49 301.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
   </g>
  </g>

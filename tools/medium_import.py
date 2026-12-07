@@ -9,6 +9,7 @@ Article metadata lives in writing/articles.json (written here, hand-editable:
 LaTeX screenshots listed in tools/formulas.json are then swapped for pre-rendered KaTeX (tools/apply_formulas.mjs, needs node).
 """
 import html, json, mimetypes, re, sys, urllib.request
+from urllib.parse import quote
 from pathlib import Path
 from bs4 import BeautifulSoup
 
@@ -278,16 +279,19 @@ def fmt_date(d):
 
 def article_page(r, content):
     url = f"https://robert-kuebler.de/writing/{r['slug']}/"
+    # TDS stories canonicalise to Medium's data-science publication (same slug-hash)
+    canon = f"https://medium.com/data-science/{r['canonical'].rstrip('/').rsplit('/', 1)[-1]}" if r["tds"] else r["medium"]
     extra = ('  <script src="/writing/copy.js" defer></script>\n'
-             f'  <link rel="canonical" href="{esc(r["canonical"])}" />\n'
+             f'  <link rel="canonical" href="{esc(canon)}" />\n'
              f'  <meta property="og:type" content="article" />\n'
              f'  <meta property="og:title" content="{esc(r["title"])}" />\n'
              f'  <meta property="og:description" content="{esc(r["description"])}" />\n'
-             f'  <meta property="og:url" content="{url}" />\n'
+             f'  <meta property="og:url" content="{esc(canon)}" />\n'
              '  <meta property="og:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />\n'
              '  <meta name="twitter:card" content="summary" />\n'
+             '  <meta name="twitter:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />\n'
              f'  <meta property="article:published_time" content="{r["date"]}" />\n')
-    tags = "".join(f'<span class="tag tag--on-brand">{esc(t)}</span>' for t in r["tags"][:3])
+    tags = "".join(f'<a class="tag tag--on-brand" href="/writing/?tag={quote(t)}">{esc(t)}</a>' for t in r["tags"][:3])
     sub = f'<p class="lead">{esc(r["subtitle"])}</p>' if r["subtitle"] else ""
     return (HEAD.format(title=esc(r["title"]) + " – Robert Kübler", desc=esc(r["description"]), extra=extra,
                         crumb_href="/writing/", crumb="Writing")
@@ -309,6 +313,20 @@ def article_page(r, content):
   </article>
 """ + FOOT)
 
+TOPICS = [  # (slug, label, pattern over title + tags + description)
+    ("probability", "Probability", r"probab|inequalit|random|dice|sixes|cards|derange|balls into bins|coin|yay or nay|expectation"),
+    ("bayesian", "Bayesian methods", r"bayes|pymc"),
+    ("causal", "Causal inference", r"causal|meta-learner|tarnet|dragonnet|uplift"),
+    ("recommenders", "Recommender systems", r"recommend"),
+    ("marketing", "Marketing mix modeling", r"marketing|mamimo"),
+    ("ml", "Machine learning", r"neural|regression|autoencoder|decision tree|nearest|naive bayes|forecast|reinforcement|shapley|boosting|outlier|embedding|label propagation|bagging|learning|unit test|explainable|interpretable|symbolic"),
+    ("algorithms", "Algorithms", r"algorithm|sort|heuristic|travel|hull|subset sum|shortest|recursion|interview|swarm|evolutionary|linear programming|closest points|2sum|permutation|search problems|streaming"),
+]
+
+def topics_of(r):
+    hay = " ".join([r["title"], r.get("description", ""), " ".join(r["tags"])]).lower()
+    return [s for s, _, p in TOPICS if re.search(p, hay)]
+
 def build_index():
     meta = sorted(json.loads(META.read_text()).values(), key=lambda r: r["date"], reverse=True)
     def pick(r):
@@ -319,9 +337,9 @@ def build_index():
     for r in meta: by_year.setdefault(r["date"][:4], []).append(r)
     rows = "".join(
         f'<h2 class="year">{y}</h2><ul class="article-list">' +
-        "".join(f'<li><a href="/writing/{r["slug"]}/"><span class="h3">{esc(r["title"])}</span><span class="small subtle">{fmt_date(r["date"])} · {r["minutes"]} min</span></a></li>' for r in rs) + "</ul>"
+        "".join(f'<li data-topics="{" ".join(topics_of(r))}" data-tags="|{esc("|".join(t.lower() for t in r["tags"]))}|"><a href="/writing/{r["slug"]}/"><span class="h3">{esc(r["title"])}</span><span class="small subtle row-meta">{fmt_date(r["date"])} · {r["minutes"]} min</span><span class="small muted row-dek">{esc(r["description"])}</span></a></li>' for r in rs) + "</ul>"
         for y, rs in by_year.items())
-    return (HEAD.format(title="Writing – Robert Kübler", desc="Articles on probability, Bayesian methods, causal inference, recommender systems and algorithms.", extra="", crumb_href="/", crumb="Home")
+    return (HEAD.format(title="Writing – Robert Kübler", desc="Articles on probability, Bayesian methods, causal inference, recommender systems and algorithms.", extra='  <script src="/writing/index.js" defer></script>\n', crumb_href="/", crumb="Home")
         + f"""  <section class="page-header" data-theme="dark">
     <div class="container">
       <p class="eyebrow">Writing</p>
@@ -329,7 +347,7 @@ def build_index():
       <p class="lead">{len(meta)} articles since 2019 on probability, Bayesian methods, causal inference, recommender systems and algorithms. Also on <a href="https://towardsdatascience.com/author/dr-robert-kuebler/">Towards Data Science</a> and <a href="https://dr-robert-kuebler.medium.com/">Medium</a>.</p>
     </div>
   </section>
-  <section class="section reveal">
+  <section class="section section--picks reveal">
     <div class="container">
       <p class="eyebrow">Recommended</p>
       <ul class="pick-list">{"".join(pick(r) for r in rec)}</ul>
@@ -338,6 +356,13 @@ def build_index():
   <section class="section reveal">
     <div class="container">
       <p class="eyebrow">All articles</p>
+      <div class="topic-filter" role="search" hidden>
+        <input type="search" class="filter-search" placeholder="Search articles" aria-label="Search articles" autocomplete="off" />
+        <select class="filter-select" aria-label="Filter by topic">
+          <option value="">All topics</option>{"".join(f'<option value="{s}">{l}</option>' for s, l, _ in TOPICS)}
+        </select>
+      </div>
+      <p class="small muted filter-status" role="status" aria-live="polite" hidden></p>
       {rows}
     </div>
   </section>
@@ -353,5 +378,8 @@ if __name__ == "__main__":
     if args != ["--index"]:  # LaTeX screenshots -> real KaTeX markup (tools/formulas.json)
         import subprocess
         subprocess.run(["node", str(ROOT / "tools" / "apply_formulas.mjs")], check=False)
+    if args != ["--index"]:
+        import subprocess
+        subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "postprocess_writing.py")], check=False)
     (W / "index.html").write_text(build_index(), encoding="utf8")
     print("index rebuilt")

@@ -6,13 +6,14 @@
   <title>3 easy and noninvasive Ways to instantly boost your Python Code Performance – Robert Kübler</title>
   <meta name="description" content="A small guide for people who want faster code, but don’t want to dig into low-level optimizations." />
   <script src="/writing/copy.js" defer></script>
-  <link rel="canonical" href="https://towardsdatascience.com/3-easy-and-noninvasive-ways-to-instantly-boost-your-python-code-performance-b21cd823f37e" />
+  <link rel="canonical" href="https://medium.com/data-science/3-easy-and-noninvasive-ways-to-instantly-boost-your-python-code-performance-b21cd823f37e" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="3 easy and noninvasive Ways to instantly boost your Python Code Performance" />
   <meta property="og:description" content="A small guide for people who want faster code, but don’t want to dig into low-level optimizations." />
-  <meta property="og:url" content="https://robert-kuebler.de/writing/3-easy-and-noninvasive-ways-to-instantly-boost-your-python-code-performance/" />
+  <meta property="og:url" content="https://medium.com/data-science/3-easy-and-noninvasive-ways-to-instantly-boost-your-python-code-performance-b21cd823f37e" />
   <meta property="og:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta property="article:published_time" content="2020-01-04" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -42,7 +43,7 @@
       <h1 class="h1">3 easy and noninvasive Ways to instantly boost your Python Code Performance</h1>
       <p class="lead">A small guide for people who want faster code, but don’t want to dig into low-level optimizations.</p>
       <p class="meta"><time datetime="2020-01-04">January 4, 2020</time> · 8 min read</p>
-      <div class="tags"><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Parallel Computing</span><span class="tag tag--on-brand">Performance</span></div>
+      <div class="tags"><a class="tag tag--on-brand" href="/writing/?tag=Python">Python</a><a class="tag tag--on-brand" href="/writing/?tag=Parallel%20Computing">Parallel Computing</a><a class="tag tag--on-brand" href="/writing/?tag=Performance">Performance</a></div>
     </div>
   </section>
   <article class="section">
@@ -89,31 +90,17 @@ probability = counter / n_numbers
 <figure class="diagram" data-src="img/1-pOhZUcsimbh7x67xZvSDwA.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 556.250312 374.883164" width="556" role="img" aria-label="Time to search an element in a list versus a set as the collection grows from 1,000 to 100,000 elements: the list time grows linearly (noisy), the set time stays flat near zero.">
  <g>
   <g>
-   <path d="M 0 374.88 
-L 556.25 374.88 
-L 556.25 0 
-L 0 0 
-L 0 374.88 
-z
-" style="fill: none"/>
+   <path d="M 0 374.88 556.25 374.88 556.25 0 0 0 0 374.88 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 51.61 327.24 
-L 547.61 327.24 
-L 547.61 34.64 
-L 51.61 34.64 
-L 51.61 327.24 
-z
-" style="fill: none"/>
+    <path d="M 51.61 327.24 547.61 327.24 547.61 34.64 51.61 34.64 51.61 327.24 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="mc60252-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="mc60252-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#mc60252-m6a9aebe293" x="51.61" y="327.24" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -170,9 +157,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 51.61 327.24 
-L 547.61 327.24 
-" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 51.61 327.24 547.61 327.24" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -181,9 +166,7 @@ L 547.61 327.24
     </g>
     <g>
      <g>
-      <path d="M 51.61 264.17 
-L 547.61 264.17 
-" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 51.61 264.17 547.61 264.17" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -192,9 +175,7 @@ L 547.61 264.17
     </g>
     <g>
      <g>
-      <path d="M 51.61 201.11 
-L 547.61 201.11 
-" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 51.61 201.11 547.61 201.11" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -203,9 +184,7 @@ L 547.61 201.11
     </g>
     <g>
      <g>
-      <path d="M 51.61 138.04 
-L 547.61 138.04 
-" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 51.61 138.04 547.61 138.04" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -214,9 +193,7 @@ L 547.61 138.04
     </g>
     <g>
      <g>
-      <path d="M 51.61 74.98 
-L 547.61 74.98 
-" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 51.61 74.98 547.61 74.98" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -228,236 +205,26 @@ L 547.61 74.98
     </g>
    </g>
    <g>
-    <path d="M 55.81 324.71 
-L 60.01 322.92 
-L 64.22 320.00 
-L 68.42 316.33 
-L 72.62 315.06 
-L 76.83 313.24 
-L 81.03 309.91 
-L 85.23 305.81 
-L 89.44 304.18 
-L 93.64 300.90 
-L 97.84 299.12 
-L 102.05 300.67 
-L 106.25 298.86 
-L 110.45 285.39 
-L 114.66 290.49 
-L 118.86 295.77 
-L 123.06 280.77 
-L 127.27 278.30 
-L 131.47 276.23 
-L 135.67 273.73 
-L 139.88 270.13 
-L 144.08 273.76 
-L 148.28 278.66 
-L 152.49 269.50 
-L 156.69 258.83 
-L 160.89 267.68 
-L 165.10 258.66 
-L 169.30 263.15 
-L 173.50 250.61 
-L 177.71 255.45 
-L 181.91 245.41 
-L 186.11 244.90 
-L 190.32 248.66 
-L 194.52 244.85 
-L 198.72 241.24 
-L 202.93 246.46 
-L 207.13 239.96 
-L 211.33 222.63 
-L 215.54 239.23 
-L 219.74 216.23 
-L 223.94 228.69 
-L 228.15 209.53 
-L 232.35 231.16 
-L 236.55 203.54 
-L 240.76 220.34 
-L 244.96 204.29 
-L 249.16 226.97 
-L 253.37 217.76 
-L 257.57 187.87 
-L 261.77 190.18 
-L 265.98 205.47 
-L 270.18 195.45 
-L 274.38 192.86 
-L 278.59 206.74 
-L 282.79 195.47 
-L 287.00 187.83 
-L 291.20 196.75 
-L 295.40 184.95 
-L 299.61 172.12 
-L 303.81 166.59 
-L 308.01 183.73 
-L 312.22 170.98 
-L 316.42 165.69 
-L 320.62 168.61 
-L 324.83 156.51 
-L 329.03 162.15 
-L 333.23 167.33 
-L 337.44 162.79 
-L 341.64 162.20 
-L 345.84 145.10 
-L 350.05 152.42 
-L 354.25 123.93 
-L 358.45 136.36 
-L 362.66 144.79 
-L 366.86 129.59 
-L 371.06 129.85 
-L 375.27 145.03 
-L 379.47 160.74 
-L 383.67 145.00 
-L 387.88 123.48 
-L 392.08 122.72 
-L 396.28 150.11 
-L 400.49 137.42 
-L 404.69 156.35 
-L 408.89 93.00 
-L 413.10 117.43 
-L 417.30 83.30 
-L 421.50 100.58 
-L 425.71 51.17 
-L 429.91 107.91 
-L 434.11 73.49 
-L 438.32 48.57 
-L 442.52 99.08 
-L 446.72 89.15 
-L 450.93 89.51 
-L 455.13 102.86 
-L 459.33 85.80 
-L 463.54 64.28 
-L 467.74 90.52 
-L 471.94 123.47 
-" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+    <path d="M 55.81 324.71 60.01 322.92 64.22 320.00 68.42 316.33 72.62 315.06 76.83 313.24 81.03 309.91 85.23 305.81 89.44 304.18 93.64 300.90 97.84 299.12 102.05 300.67 106.25 298.86 110.45 285.39 114.66 290.49 118.86 295.77 123.06 280.77 127.27 278.30 131.47 276.23 135.67 273.73 139.88 270.13 144.08 273.76 148.28 278.66 152.49 269.50 156.69 258.83 160.89 267.68 165.10 258.66 169.30 263.15 173.50 250.61 177.71 255.45 181.91 245.41 186.11 244.90 190.32 248.66 194.52 244.85 198.72 241.24 202.93 246.46 207.13 239.96 211.33 222.63 215.54 239.23 219.74 216.23 223.94 228.69 228.15 209.53 232.35 231.16 236.55 203.54 240.76 220.34 244.96 204.29 249.16 226.97 253.37 217.76 257.57 187.87 261.77 190.18 265.98 205.47 270.18 195.45 274.38 192.86 278.59 206.74 282.79 195.47 287.00 187.83 291.20 196.75 295.40 184.95 299.61 172.12 303.81 166.59 308.01 183.73 312.22 170.98 316.42 165.69 320.62 168.61 324.83 156.51 329.03 162.15 333.23 167.33 337.44 162.79 341.64 162.20 345.84 145.10 350.05 152.42 354.25 123.93 358.45 136.36 362.66 144.79 366.86 129.59 371.06 129.85 375.27 145.03 379.47 160.74 383.67 145.00 387.88 123.48 392.08 122.72 396.28 150.11 400.49 137.42 404.69 156.35 408.89 93.00 413.10 117.43 417.30 83.30 421.50 100.58 425.71 51.17 429.91 107.91 434.11 73.49 438.32 48.57 442.52 99.08 446.72 89.15 450.93 89.51 455.13 102.86 459.33 85.80 463.54 64.28 467.74 90.52 471.94 123.47" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 55.81 327.22 
-L 60.01 327.22 
-L 64.22 327.22 
-L 68.42 327.22 
-L 72.62 327.22 
-L 76.83 327.22 
-L 81.03 327.22 
-L 85.23 327.22 
-L 89.44 327.22 
-L 93.64 327.22 
-L 97.84 327.21 
-L 102.05 327.22 
-L 106.25 327.21 
-L 110.45 327.22 
-L 114.66 327.22 
-L 118.86 327.21 
-L 123.06 327.21 
-L 127.27 327.21 
-L 131.47 327.21 
-L 135.67 327.22 
-L 139.88 327.22 
-L 144.08 327.21 
-L 148.28 327.22 
-L 152.49 327.22 
-L 156.69 327.22 
-L 160.89 327.21 
-L 165.10 327.22 
-L 169.30 327.21 
-L 173.50 327.22 
-L 177.71 327.22 
-L 181.91 327.22 
-L 186.11 327.22 
-L 190.32 327.21 
-L 194.52 327.22 
-L 198.72 327.22 
-L 202.93 327.22 
-L 207.13 327.22 
-L 211.33 327.22 
-L 215.54 327.22 
-L 219.74 327.22 
-L 223.94 327.22 
-L 228.15 327.22 
-L 232.35 327.22 
-L 236.55 327.22 
-L 240.76 327.22 
-L 244.96 327.22 
-L 249.16 327.21 
-L 253.37 327.22 
-L 257.57 327.22 
-L 261.77 327.22 
-L 265.98 327.21 
-L 270.18 327.22 
-L 274.38 327.22 
-L 278.59 327.22 
-L 282.79 327.22 
-L 287.00 327.22 
-L 291.20 327.22 
-L 295.40 327.21 
-L 299.61 327.22 
-L 303.81 327.22 
-L 308.01 327.22 
-L 312.22 327.22 
-L 316.42 327.22 
-L 320.62 327.21 
-L 324.83 327.22 
-L 329.03 327.22 
-L 333.23 327.21 
-L 337.44 327.22 
-L 341.64 327.21 
-L 345.84 327.21 
-L 350.05 327.21 
-L 354.25 327.21 
-L 358.45 327.22 
-L 362.66 327.22 
-L 366.86 327.22 
-L 371.06 327.22 
-L 375.27 327.21 
-L 379.47 327.21 
-L 383.67 327.22 
-L 387.88 327.22 
-L 392.08 327.22 
-L 396.28 327.22 
-L 400.49 327.21 
-L 404.69 327.21 
-L 408.89 327.22 
-L 413.10 327.22 
-L 417.30 327.22 
-L 421.50 327.22 
-L 425.71 327.22 
-L 429.91 327.22 
-L 434.11 327.22 
-L 438.32 327.22 
-L 442.52 327.22 
-L 446.72 327.21 
-L 450.93 327.22 
-L 455.13 327.22 
-L 459.33 327.22 
-L 463.54 327.22 
-L 467.74 327.22 
-L 471.94 327.22 
-" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
+    <path d="M 55.81 327.22 60.01 327.22 64.22 327.22 68.42 327.22 72.62 327.22 76.83 327.22 81.03 327.22 85.23 327.22 89.44 327.22 93.64 327.22 97.84 327.21 102.05 327.22 106.25 327.21 110.45 327.22 114.66 327.22 118.86 327.21 123.06 327.21 127.27 327.21 131.47 327.21 135.67 327.22 139.88 327.22 144.08 327.21 148.28 327.22 152.49 327.22 156.69 327.22 160.89 327.21 165.10 327.22 169.30 327.21 173.50 327.22 177.71 327.22 181.91 327.22 186.11 327.22 190.32 327.21 194.52 327.22 198.72 327.22 202.93 327.22 207.13 327.22 211.33 327.22 215.54 327.22 219.74 327.22 223.94 327.22 228.15 327.22 232.35 327.22 236.55 327.22 240.76 327.22 244.96 327.22 249.16 327.21 253.37 327.22 257.57 327.22 261.77 327.22 265.98 327.21 270.18 327.22 274.38 327.22 278.59 327.22 282.79 327.22 287.00 327.22 291.20 327.22 295.40 327.21 299.61 327.22 303.81 327.22 308.01 327.22 312.22 327.22 316.42 327.22 320.62 327.21 324.83 327.22 329.03 327.22 333.23 327.21 337.44 327.22 341.64 327.21 345.84 327.21 350.05 327.21 354.25 327.21 358.45 327.22 362.66 327.22 366.86 327.22 371.06 327.22 375.27 327.21 379.47 327.21 383.67 327.22 387.88 327.22 392.08 327.22 396.28 327.22 400.49 327.21 404.69 327.21 408.89 327.22 413.10 327.22 417.30 327.22 421.50 327.22 425.71 327.22 429.91 327.22 434.11 327.22 438.32 327.22 442.52 327.22 446.72 327.21 450.93 327.22 455.13 327.22 459.33 327.22 463.54 327.22 467.74 327.22 471.94 327.22" clip-path="url(#mc60252-p92eee7f70e)" style="fill: none; stroke: var(--chart-1); stroke-width: 4.5; stroke-linecap: round"/>
    </g>
    <g>
-    <path d="M 51.61 327.24 
-L 51.61 34.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 51.61 327.24 51.61 34.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 51.61 327.24 
-L 547.61 327.24 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 51.61 327.24 547.61 327.24" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
     <g>
-     <path d="M 59.41 19.16 
-L 69.81 19.16 
-L 80.21 19.16 
-" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
+     <path d="M 59.41 19.16 69.81 19.16 80.21 19.16" style="fill: none; stroke: var(--chart-4); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="88.01" y="23.71" transform="rotate(-0 88.01 23.71)">list</text>
     </g>
     <g>
-     <path d="M 130.50 19.16 
-L 140.90 19.16 
-L 151.30 19.16 
-" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
+     <path d="M 130.50 19.16 140.90 19.16 151.30 19.16" style="fill: none; stroke: var(--chart-1); stroke-width: 3.5; stroke-linecap: round"/>
     </g>
     <g>
      <text style="font-size: 13px;  text-anchor: start; fill: var(--text)" x="159.10" y="23.71" transform="rotate(-0 159.10 23.71)">set</text>
@@ -486,7 +253,7 @@ some_numbers_to_test = np.random.randint(<span class="hljs-number">0</span>, <sp
 probability = counter / n_numbers
 <span class="hljs-built_in">print</span>(probability)</code></pre></div>
 <p>Now the code runs in on <strong>2 milliseconds </strong>on my machine, a vast improvement of <strong>3000 times</strong>!</p>
-<blockquote>Note about the probability: It is actually around <span class="tf" data-t="1/ln(50,000)≈9.24"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>50,000</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>9.24</mn></mrow><annotation encoding="application/x-tex">1/\ln(50{,}000)\approx 9.24</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mopen">(</span><span class="mord">50</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">9.24</span></span></span></span></span><!--/tf-->% according to the <a href="https://en.wikipedia.org/wiki/Prime_number_theorem" rel="noopener">Prime Number Theorem</a>!</blockquote>
+<blockquote class="note">Note about the probability: It is actually around <span class="tf" data-t="1/ln(50,000)≈9.24"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>50,000</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>9.24</mn></mrow><annotation encoding="application/x-tex">1/\ln(50{,}000)\approx 9.24</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mopen">(</span><span class="mord">50</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">9.24</span></span></span></span></span><!--/tf-->% according to the <a href="https://en.wikipedia.org/wiki/Prime_number_theorem" rel="noopener">Prime Number Theorem</a>!</blockquote>
 <p>As you can see, boosting the code was very easy. It just takes a small addition of the <code>set</code> keyword.</p>
 <h2>2. Cache</h2>
 <p>Sometimes, especially when using recursive functions, some function values are computed over and over again. Take the Fibonacci sequence as an easy example.</p>
@@ -498,9 +265,9 @@ probability = counter / n_numbers
 <p>Computing the 35th Fibonacci number takes around <strong>4 seconds</strong> on my machine, which is again quite slow. I don’t want to think about what happens when I calculate the 100th number. But why?</p>
 <h3>The Problem</h3>
 <p>If you execute it like this, it works, but it is also very inefficient since many function values get calculated over and over again. Take for example the execution tree of <code>fibonacci(4)</code> :</p>
-<figure class="diagram" data-src="img/1-fsbkiCygA6UFKKuaCmpNhQ.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 390" width="640" role="img" aria-label="Call tree of fibonacci(4), numbered in the order of execution: 1 to Fib(2), 2 and 3 to Fib(0) and Fib(1), 4 to Fib(3), 5 to Fib(1), 6 to the second Fib(2), 7 and 8 to its Fib(0) and Fib(1). The two Fib(2) subtrees are shaded because the same work is done twice."><defs><marker id="dg2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><g class="dg-n k-c1"><rect x="12" y="98" width="226" height="168"/></g><g class="dg-n k-c1"><rect x="418" y="198" width="216" height="168"/></g><path class="dg-e" d="M281 50 L165.95 109" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="218" y="68.82" text-anchor="middle" dominant-baseline="central">1</text><path class="dg-e" d="M113 150 L77.6 209" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="85.01" y="173.33" text-anchor="middle" dominant-baseline="central">2</text><path class="dg-e" d="M138 150 L176.35 209" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="167.24" y="172.96" text-anchor="middle" dominant-baseline="central">3</text><path class="dg-e" d="M346 50 L422.7 109" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="391.67" y="69.99" text-anchor="middle" dominant-baseline="central">4</text><path class="dg-e" d="M432 150 L378.9 209" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="396.53" y="171.47" text-anchor="middle" dominant-baseline="central">5</text><path class="dg-e" d="M465 150 L509.25 209" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="496.73" y="172.3" text-anchor="middle" dominant-baseline="central">6</text><path class="dg-e" d="M513 250 L477.6 309" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="485.01" y="273.33" text-anchor="middle" dominant-baseline="central">7</text><path class="dg-e" d="M538 250 L576.35 309" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="567.24" y="272.96" text-anchor="middle" dominant-baseline="central">8</text><g class="dg-n k-solid"><rect x="278" y="13" width="84" height="34"/><text class="dg-t dg-nl" x="320" y="30" text-anchor="middle" dominant-baseline="central">Fib(4)</text></g><g class="dg-n k-soft"><rect x="83" y="113" width="84" height="34"/><text class="dg-t dg-nl" x="125" y="130" text-anchor="middle" dominant-baseline="central">Fib(2)</text></g><g class="dg-n k-soft"><rect x="23" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="65" y="230" text-anchor="middle" dominant-baseline="central">Fib(0)</text></g><g class="dg-n k-soft"><rect x="148" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="190" y="230" text-anchor="middle" dominant-baseline="central">Fib(1)</text></g><g class="dg-n k-soft"><rect x="408" y="113" width="84" height="34"/><text class="dg-t dg-nl" x="450" y="130" text-anchor="middle" dominant-baseline="central">Fib(3)</text></g><g class="dg-n k-soft"><rect x="318" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="360" y="230" text-anchor="middle" dominant-baseline="central">Fib(1)</text></g><g class="dg-n k-soft"><rect x="483" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="525" y="230" text-anchor="middle" dominant-baseline="central">Fib(2)</text></g><g class="dg-n k-soft"><rect x="423" y="313" width="84" height="34"/><text class="dg-t dg-nl" x="465" y="330" text-anchor="middle" dominant-baseline="central">Fib(0)</text></g><g class="dg-n k-soft"><rect x="548" y="313" width="84" height="34"/><text class="dg-t dg-nl" x="590" y="330" text-anchor="middle" dominant-baseline="central">Fib(1)</text></g></svg><!--/dg--><figcaption>fibonacci(4) calls fibonacci(2) and fibonacci(3), and so on. I indicated the order of executions by small numbers next to the arrows.</figcaption></figure>
+<figure class="diagram" data-src="img/1-fsbkiCygA6UFKKuaCmpNhQ.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 390" width="640" role="img" aria-label="Call tree of fibonacci(4), numbered in the order of execution: 1 to Fib(2), 2 and 3 to Fib(0) and Fib(1), 4 to Fib(3), 5 to Fib(1), 6 to the second Fib(2), 7 and 8 to its Fib(0) and Fib(1). The two Fib(2) subtrees are shaded because the same work is done twice."><defs><marker id="dg2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker><marker id="dg2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker></defs><g class="dg-n k-c1"><rect x="12" y="98" width="226" height="168"/></g><g class="dg-n k-c1"><rect x="418" y="198" width="216" height="168"/></g><path class="dg-e" d="M281 50 165.95 109" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="218" y="68.82" text-anchor="middle" dominant-baseline="central">1</text><path class="dg-e" d="M113 150 77.6 209" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="85.01" y="173.33" text-anchor="middle" dominant-baseline="central">2</text><path class="dg-e" d="M138 150 176.35 209" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="167.24" y="172.96" text-anchor="middle" dominant-baseline="central">3</text><path class="dg-e" d="M346 50 422.7 109" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="391.67" y="69.99" text-anchor="middle" dominant-baseline="central">4</text><path class="dg-e" d="M432 150 378.9 209" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="396.53" y="171.47" text-anchor="middle" dominant-baseline="central">5</text><path class="dg-e" d="M465 150 509.25 209" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="496.73" y="172.3" text-anchor="middle" dominant-baseline="central">6</text><path class="dg-e" d="M513 250 477.6 309" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="485.01" y="273.33" text-anchor="middle" dominant-baseline="central">7</text><path class="dg-e" d="M538 250 576.35 309" marker-end="url(#dg2a)"/><text class="dg-t dg-el" x="567.24" y="272.96" text-anchor="middle" dominant-baseline="central">8</text><g class="dg-n k-solid"><rect x="278" y="13" width="84" height="34"/><text class="dg-t dg-nl" x="320" y="30" text-anchor="middle" dominant-baseline="central">Fib(4)</text></g><g class="dg-n k-soft"><rect x="83" y="113" width="84" height="34"/><text class="dg-t dg-nl" x="125" y="130" text-anchor="middle" dominant-baseline="central">Fib(2)</text></g><g class="dg-n k-soft"><rect x="23" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="65" y="230" text-anchor="middle" dominant-baseline="central">Fib(0)</text></g><g class="dg-n k-soft"><rect x="148" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="190" y="230" text-anchor="middle" dominant-baseline="central">Fib(1)</text></g><g class="dg-n k-soft"><rect x="408" y="113" width="84" height="34"/><text class="dg-t dg-nl" x="450" y="130" text-anchor="middle" dominant-baseline="central">Fib(3)</text></g><g class="dg-n k-soft"><rect x="318" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="360" y="230" text-anchor="middle" dominant-baseline="central">Fib(1)</text></g><g class="dg-n k-soft"><rect x="483" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="525" y="230" text-anchor="middle" dominant-baseline="central">Fib(2)</text></g><g class="dg-n k-soft"><rect x="423" y="313" width="84" height="34"/><text class="dg-t dg-nl" x="465" y="330" text-anchor="middle" dominant-baseline="central">Fib(0)</text></g><g class="dg-n k-soft"><rect x="548" y="313" width="84" height="34"/><text class="dg-t dg-nl" x="590" y="330" text-anchor="middle" dominant-baseline="central">Fib(1)</text></g></svg><!--/dg--><figcaption>fibonacci(4) calls fibonacci(2) and fibonacci(3), and so on. I indicated the order of executions by small numbers next to the arrows.</figcaption></figure>
 <p>You can see that fibonacci(2) gets computed in two different places: The calls number 7 and 8 are redundant since these are exactly the same calls already done as the 2nd and 3rd calls.</p>
-<p>The problem gets even worse the higher the Fibonacci numbers get. The tree gets deeper, hence more and more duplicates and wasted re-calculations will arise. If we calculate fibonacci<span class="tf" data-t="(&lt;em>n&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span><!--/tf-->, we will re-calculate fib(2) <span class="tf" data-t="&lt;em>n&lt;/em>-2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n - 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span><!--/tf--> times, for example. We will re-calculate fib(3) <span class="tf" data-t="&lt;em>n&lt;/em>-3"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n - 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span><!--/tf--> times, fib(4) <span class="tf" data-t="&lt;em>n&lt;/em>-4"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n - 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></span><!--/tf--> times, etc., it’s a disaster.</p>
+<p>The problem gets even worse the higher the Fibonacci numbers get. The tree gets deeper, hence more and more duplicates and wasted re-calculations will arise. If we calculate fibonacci<span class="tf" data-t="(&lt;em>n&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span><!--/tf-->, we will re-calculate <span class="tf" data-t="fib(2) &lt;em>n&lt;/em>-2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>fib</mtext><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\text{fib}(2) n - 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">fib</span></span><span class="mopen">(</span><span class="mord">2</span><span class="mclose">)</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span><!--/tf--> times, for example. We will re-calculate <span class="tf" data-t="fib(3) &lt;em>n&lt;/em>-3"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>fib</mtext><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mi>n</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\text{fib}(3) n - 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">fib</span></span><span class="mopen">(</span><span class="mord">3</span><span class="mclose">)</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span><!--/tf--> times, <span class="tf" data-t="fib(4) &lt;em>n&lt;/em>-4"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>fib</mtext><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\text{fib}(4) n - 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">fib</span></span><span class="mopen">(</span><span class="mord">4</span><span class="mclose">)</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></span><!--/tf--> times, etc., it’s a disaster.</p>
 <h3>The Solution</h3>
 <p>Import the <code>lru_cache</code>from <code>functools</code> ! This is a decorator that enables your function to store already computed values and reuse them when needed again. There is nothing else you have to do, just import it and decorate your function!</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> lru_cache
@@ -512,7 +279,7 @@ probability = counter / n_numbers
     <span class="hljs-keyword">else</span>:
         <span class="hljs-keyword">return</span> fibonacci(n-<span class="hljs-number">2</span>) + fibonacci(n-<span class="hljs-number">1</span>)</code></pre></div>
 <p>Using this improvement, the execution tree looks more like this:</p>
-<figure class="diagram" data-src="img/1-pZUO1s-dPmAIdMYHM_JvUA.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 360" width="640" role="img" aria-label="Call tree of fibonacci(4) with a cache: the second Fib(2) is not computed again; its value is read from the cache, shown as an arrow back to the first Fib(2) subtree."><defs><marker id="dg3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><g class="dg-n k-c1"><rect x="12" y="98" width="226" height="168"/></g><path class="dg-e" d="M525 252 L525 320 L125 320 L125 272" marker-end="url(#dg3a)"/><path class="dg-e" d="M281 50 L165.95 109" marker-end="url(#dg3a)"/><text class="dg-t dg-el" x="218" y="68.82" text-anchor="middle" dominant-baseline="central">1</text><path class="dg-e" d="M113 150 L77.6 209" marker-end="url(#dg3a)"/><text class="dg-t dg-el" x="85.01" y="173.33" text-anchor="middle" dominant-baseline="central">2</text><path class="dg-e" d="M138 150 L176.35 209" marker-end="url(#dg3a)"/><text class="dg-t dg-el" x="167.24" y="172.96" text-anchor="middle" dominant-baseline="central">3</text><path class="dg-e" d="M346 50 L422.7 109" marker-end="url(#dg3a)"/><text class="dg-t dg-el" x="391.67" y="69.99" text-anchor="middle" dominant-baseline="central">4</text><path class="dg-e" d="M432 150 L378.9 209" marker-end="url(#dg3a)"/><text class="dg-t dg-el" x="396.53" y="171.47" text-anchor="middle" dominant-baseline="central">5</text><path class="dg-e" d="M465 150 L509.25 209" marker-end="url(#dg3a)"/><text class="dg-t dg-el" x="496.73" y="172.3" text-anchor="middle" dominant-baseline="central">6</text><g class="dg-n k-solid"><rect x="278" y="13" width="84" height="34"/><text class="dg-t dg-nl" x="320" y="30" text-anchor="middle" dominant-baseline="central">Fib(4)</text></g><g class="dg-n k-soft"><rect x="83" y="113" width="84" height="34"/><text class="dg-t dg-nl" x="125" y="130" text-anchor="middle" dominant-baseline="central">Fib(2)</text></g><g class="dg-n k-soft"><rect x="23" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="65" y="230" text-anchor="middle" dominant-baseline="central">Fib(0)</text></g><g class="dg-n k-soft"><rect x="148" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="190" y="230" text-anchor="middle" dominant-baseline="central">Fib(1)</text></g><g class="dg-n k-soft"><rect x="408" y="113" width="84" height="34"/><text class="dg-t dg-nl" x="450" y="130" text-anchor="middle" dominant-baseline="central">Fib(3)</text></g><g class="dg-n k-soft"><rect x="318" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="360" y="230" text-anchor="middle" dominant-baseline="central">Fib(1)</text></g><g class="dg-n k-soft"><rect x="483" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="525" y="230" text-anchor="middle" dominant-baseline="central">Fib(2)</text></g></svg><!--/dg--><figcaption>The last call will just read what fibonacci(2) is from the cache instead of computing it again manually.</figcaption></figure>
+<figure class="diagram" data-src="img/1-pZUO1s-dPmAIdMYHM_JvUA.webp"><svg class="dg-svg dg-boost " viewBox="0 0 640 360" width="640" role="img" aria-label="Call tree of fibonacci(4) with a cache: the second Fib(2) is not computed again; its value is read from the cache, shown as an arrow back to the first Fib(2) subtree."><defs><marker id="dg3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker><marker id="dg3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker></defs><g class="dg-n k-c1"><rect x="12" y="98" width="226" height="168"/></g><path class="dg-e" d="M525 252 525 320 125 320 125 272" marker-end="url(#dg3a)"/><path class="dg-e" d="M281 50 165.95 109" marker-end="url(#dg3a)"/><text class="dg-t dg-el" x="218" y="68.82" text-anchor="middle" dominant-baseline="central">1</text><path class="dg-e" d="M113 150 77.6 209" marker-end="url(#dg3a)"/><text class="dg-t dg-el" x="85.01" y="173.33" text-anchor="middle" dominant-baseline="central">2</text><path class="dg-e" d="M138 150 176.35 209" marker-end="url(#dg3a)"/><text class="dg-t dg-el" x="167.24" y="172.96" text-anchor="middle" dominant-baseline="central">3</text><path class="dg-e" d="M346 50 422.7 109" marker-end="url(#dg3a)"/><text class="dg-t dg-el" x="391.67" y="69.99" text-anchor="middle" dominant-baseline="central">4</text><path class="dg-e" d="M432 150 378.9 209" marker-end="url(#dg3a)"/><text class="dg-t dg-el" x="396.53" y="171.47" text-anchor="middle" dominant-baseline="central">5</text><path class="dg-e" d="M465 150 509.25 209" marker-end="url(#dg3a)"/><text class="dg-t dg-el" x="496.73" y="172.3" text-anchor="middle" dominant-baseline="central">6</text><g class="dg-n k-solid"><rect x="278" y="13" width="84" height="34"/><text class="dg-t dg-nl" x="320" y="30" text-anchor="middle" dominant-baseline="central">Fib(4)</text></g><g class="dg-n k-soft"><rect x="83" y="113" width="84" height="34"/><text class="dg-t dg-nl" x="125" y="130" text-anchor="middle" dominant-baseline="central">Fib(2)</text></g><g class="dg-n k-soft"><rect x="23" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="65" y="230" text-anchor="middle" dominant-baseline="central">Fib(0)</text></g><g class="dg-n k-soft"><rect x="148" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="190" y="230" text-anchor="middle" dominant-baseline="central">Fib(1)</text></g><g class="dg-n k-soft"><rect x="408" y="113" width="84" height="34"/><text class="dg-t dg-nl" x="450" y="130" text-anchor="middle" dominant-baseline="central">Fib(3)</text></g><g class="dg-n k-soft"><rect x="318" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="360" y="230" text-anchor="middle" dominant-baseline="central">Fib(1)</text></g><g class="dg-n k-soft"><rect x="483" y="213" width="84" height="34"/><text class="dg-t dg-nl" x="525" y="230" text-anchor="middle" dominant-baseline="central">Fib(2)</text></g></svg><!--/dg--><figcaption>The last call will just read what fibonacci(2) is from the cache instead of computing it again manually.</figcaption></figure>
 <p>You can also see the improvement in the running time. Computing the 35th Fibonacci number now takes <strong>0.05 milliseconds</strong>, which is about <strong>80000 times faster</strong> than before!</p>
 <p>So, caching definitely helps, although you have to keep in mind that you have enough storage on your machine.</p>
 <h2>3. Multi-Process and Multi-Thread</h2>
@@ -525,7 +292,7 @@ probability = counter / n_numbers
 <p>Concurrency is when you are on your own again, but much smart and/or more experienced. You put the cake in the oven, throw the meat in the pan, then cut the vegetables and finish before the meat is done. Then you continue with the meat and in the end, you deal with the cake again since it needs the most time. Concurrency is all about not idling around when you have to wait for a process to finish.</p>
 <blockquote>Using Multi-threading (concurrency), always a single task is done at the same time, but if there is a waiting time, the task is switched. It works best when you often have to wait for other processes to finish, and I/O is the bottleneck.</blockquote>
 <p>I made a small graphic for you to illustrate the differences:</p>
-<figure class="diagram" data-src="img/1--7LzM6g35SiN85TZC3V7Sg.webp"><svg class="dg-svg dg-boost " viewBox="0 0 590 554" width="590" role="img" aria-label="Three ways to run eight tasks. Sequential: one row of four tasks, then the second row, strictly one after another. Parallel: two rows of four tasks run side by side. Concurrent: tasks are interleaved, branching and joining in a tangled order."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 L8.5 5 L1.5 8.5"/></marker></defs><g class="dg-n k-plain"><rect x="2" y="4" width="586" height="172" rx="10"/></g><g class="dg-n k-plain"><rect x="2" y="192" width="586" height="140" rx="10"/></g><g class="dg-n k-plain"><rect x="2" y="348" width="586" height="200" rx="10"/></g><path class="dg-e" d="M153 66 L196 66" marker-end="url(#dg1a)"/><path class="dg-e" d="M273 66 L316 66" marker-end="url(#dg1a)"/><path class="dg-e" d="M393 66 L436 66" marker-end="url(#dg1a)"/><path class="dg-e" d="M514 66 L573 66" marker-end="url(#dg1a)"/><path class="dg-e" d="M14 66 L76 66" marker-end="url(#dg1a)"/><path class="dg-e" d="M153 142 L196 142" marker-end="url(#dg1a)"/><path class="dg-e" d="M273 142 L316 142" marker-end="url(#dg1a)"/><path class="dg-e" d="M393 142 L436 142" marker-end="url(#dg1a)"/><path class="dg-e" d="M514 142 L573 142" marker-end="url(#dg1a)"/><path class="dg-e" d="M437 74.02 L154 133.77" marker-end="url(#dg1a)"/><path class="dg-e" d="M153 254 L196 254" marker-end="url(#dg1a)"/><path class="dg-e" d="M273 254 L316 254" marker-end="url(#dg1a)"/><path class="dg-e" d="M393 254 L436 254" marker-end="url(#dg1a)"/><path class="dg-e" d="M514 254 L573 254" marker-end="url(#dg1a)"/><path class="dg-e" d="M14 254 L76 254" marker-end="url(#dg1a)"/><path class="dg-e" d="M153 302 L196 302" marker-end="url(#dg1a)"/><path class="dg-e" d="M273 302 L316 302" marker-end="url(#dg1a)"/><path class="dg-e" d="M393 302 L436 302" marker-end="url(#dg1a)"/><path class="dg-e" d="M514 302 L573 302" marker-end="url(#dg1a)"/><path class="dg-e" d="M14 302 L76 302" marker-end="url(#dg1a)"/><path class="dg-e" d="M14 434 L76 434" marker-end="url(#dg1a)"/><path class="dg-e" d="M115 454 L115 493" marker-end="url(#dg1a)"/><path class="dg-e" d="M145 494 L203.5 455" marker-end="url(#dg1a)"/><path class="dg-e" d="M273 434 L316 434" marker-end="url(#dg1a)"/><path class="dg-e" d="M235 454 L235 493" marker-end="url(#dg1a)"/><path class="dg-e" d="M355 454 L355 493" marker-end="url(#dg1a)"/><path class="dg-e" d="M273 514 L316 514" marker-end="url(#dg1a)"/><path class="dg-e" d="M393 514 L436 514" marker-end="url(#dg1a)"/><path class="dg-e" d="M325 494 L266.5 455" marker-end="url(#dg1a)"/><path class="dg-e" d="M475 494 L475 455" marker-end="url(#dg1a)"/><path class="dg-e" d="M514 434 L573 434" marker-end="url(#dg1a)"/><g class="dg-n k-soft"><rect x="80" y="49" width="70" height="34"/><text class="dg-t dg-nl" x="115" y="66" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="200" y="49" width="70" height="34"/><text class="dg-t dg-nl" x="235" y="66" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="320" y="49" width="70" height="34"/><text class="dg-t dg-nl" x="355" y="66" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="440" y="49" width="70" height="34"/><text class="dg-t dg-nl" x="475" y="66" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="80" y="125" width="70" height="34"/><text class="dg-t dg-nl" x="115" y="142" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="200" y="125" width="70" height="34"/><text class="dg-t dg-nl" x="235" y="142" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="320" y="125" width="70" height="34"/><text class="dg-t dg-nl" x="355" y="142" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="440" y="125" width="70" height="34"/><text class="dg-t dg-nl" x="475" y="142" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="80" y="237" width="70" height="34"/><text class="dg-t dg-nl" x="115" y="254" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="200" y="237" width="70" height="34"/><text class="dg-t dg-nl" x="235" y="254" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="320" y="237" width="70" height="34"/><text class="dg-t dg-nl" x="355" y="254" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="440" y="237" width="70" height="34"/><text class="dg-t dg-nl" x="475" y="254" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="80" y="285" width="70" height="34"/><text class="dg-t dg-nl" x="115" y="302" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="200" y="285" width="70" height="34"/><text class="dg-t dg-nl" x="235" y="302" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="320" y="285" width="70" height="34"/><text class="dg-t dg-nl" x="355" y="302" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="440" y="285" width="70" height="34"/><text class="dg-t dg-nl" x="475" y="302" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="80" y="417" width="70" height="34"/><text class="dg-t dg-nl" x="115" y="434" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="80" y="497" width="70" height="34"/><text class="dg-t dg-nl" x="115" y="514" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="200" y="417" width="70" height="34"/><text class="dg-t dg-nl" x="235" y="434" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="200" y="497" width="70" height="34"/><text class="dg-t dg-nl" x="235" y="514" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="320" y="417" width="70" height="34"/><text class="dg-t dg-nl" x="355" y="434" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="320" y="497" width="70" height="34"/><text class="dg-t dg-nl" x="355" y="514" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="440" y="497" width="70" height="34"/><text class="dg-t dg-nl" x="475" y="514" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="440" y="417" width="70" height="34"/><text class="dg-t dg-nl" x="475" y="434" text-anchor="middle" dominant-baseline="central">Task</text></g><text class="dg-t dg-big" x="295" y="24" text-anchor="middle" dominant-baseline="central">Sequential</text><text class="dg-t dg-big" x="295" y="212" text-anchor="middle" dominant-baseline="central">Parallel</text><text class="dg-t dg-big" x="295" y="368" text-anchor="middle" dominant-baseline="central">Concurrent</text></svg><!--/dg--><figcaption>In a sequential approach, every task is done one after the other. In the parallel approach, it’s the same, but more processors are working on it. In the concurrent approach, tasks are started, paused, resumed all over the place to reduce waiting times. This can also be done by a single CPU.</figcaption></figure>
+<figure class="diagram" data-src="img/1--7LzM6g35SiN85TZC3V7Sg.webp"><svg class="dg-svg dg-boost " viewBox="0 0 590 554" width="590" role="img" aria-label="Three ways to run eight tasks. Sequential: one row of four tasks, then the second row, strictly one after another. Parallel: two rows of four tasks run side by side. Concurrent: tasks are interleaved, branching and joining in a tangled order."><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker><marker id="dg1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dg-ah dg-ah-hi" d="M1.5 1.5 8.5 5 1.5 8.5"/></marker></defs><g class="dg-n k-plain"><rect x="2" y="4" width="586" height="172" rx="10"/></g><g class="dg-n k-plain"><rect x="2" y="192" width="586" height="140" rx="10"/></g><g class="dg-n k-plain"><rect x="2" y="348" width="586" height="200" rx="10"/></g><path class="dg-e" d="M153 66 196 66" marker-end="url(#dg1a)"/><path class="dg-e" d="M273 66 316 66" marker-end="url(#dg1a)"/><path class="dg-e" d="M393 66 436 66" marker-end="url(#dg1a)"/><path class="dg-e" d="M514 66 573 66" marker-end="url(#dg1a)"/><path class="dg-e" d="M14 66 76 66" marker-end="url(#dg1a)"/><path class="dg-e" d="M153 142 196 142" marker-end="url(#dg1a)"/><path class="dg-e" d="M273 142 316 142" marker-end="url(#dg1a)"/><path class="dg-e" d="M393 142 436 142" marker-end="url(#dg1a)"/><path class="dg-e" d="M514 142 573 142" marker-end="url(#dg1a)"/><path class="dg-e" d="M437 74.02 154 133.77" marker-end="url(#dg1a)"/><path class="dg-e" d="M153 254 196 254" marker-end="url(#dg1a)"/><path class="dg-e" d="M273 254 316 254" marker-end="url(#dg1a)"/><path class="dg-e" d="M393 254 436 254" marker-end="url(#dg1a)"/><path class="dg-e" d="M514 254 573 254" marker-end="url(#dg1a)"/><path class="dg-e" d="M14 254 76 254" marker-end="url(#dg1a)"/><path class="dg-e" d="M153 302 196 302" marker-end="url(#dg1a)"/><path class="dg-e" d="M273 302 316 302" marker-end="url(#dg1a)"/><path class="dg-e" d="M393 302 436 302" marker-end="url(#dg1a)"/><path class="dg-e" d="M514 302 573 302" marker-end="url(#dg1a)"/><path class="dg-e" d="M14 302 76 302" marker-end="url(#dg1a)"/><path class="dg-e" d="M14 434 76 434" marker-end="url(#dg1a)"/><path class="dg-e" d="M115 454 115 493" marker-end="url(#dg1a)"/><path class="dg-e" d="M145 494 203.5 455" marker-end="url(#dg1a)"/><path class="dg-e" d="M273 434 316 434" marker-end="url(#dg1a)"/><path class="dg-e" d="M235 454 235 493" marker-end="url(#dg1a)"/><path class="dg-e" d="M355 454 355 493" marker-end="url(#dg1a)"/><path class="dg-e" d="M273 514 316 514" marker-end="url(#dg1a)"/><path class="dg-e" d="M393 514 436 514" marker-end="url(#dg1a)"/><path class="dg-e" d="M325 494 266.5 455" marker-end="url(#dg1a)"/><path class="dg-e" d="M475 494 475 455" marker-end="url(#dg1a)"/><path class="dg-e" d="M514 434 573 434" marker-end="url(#dg1a)"/><g class="dg-n k-soft"><rect x="80" y="49" width="70" height="34"/><text class="dg-t dg-nl" x="115" y="66" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="200" y="49" width="70" height="34"/><text class="dg-t dg-nl" x="235" y="66" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="320" y="49" width="70" height="34"/><text class="dg-t dg-nl" x="355" y="66" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="440" y="49" width="70" height="34"/><text class="dg-t dg-nl" x="475" y="66" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="80" y="125" width="70" height="34"/><text class="dg-t dg-nl" x="115" y="142" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="200" y="125" width="70" height="34"/><text class="dg-t dg-nl" x="235" y="142" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="320" y="125" width="70" height="34"/><text class="dg-t dg-nl" x="355" y="142" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="440" y="125" width="70" height="34"/><text class="dg-t dg-nl" x="475" y="142" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="80" y="237" width="70" height="34"/><text class="dg-t dg-nl" x="115" y="254" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="200" y="237" width="70" height="34"/><text class="dg-t dg-nl" x="235" y="254" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="320" y="237" width="70" height="34"/><text class="dg-t dg-nl" x="355" y="254" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="440" y="237" width="70" height="34"/><text class="dg-t dg-nl" x="475" y="254" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="80" y="285" width="70" height="34"/><text class="dg-t dg-nl" x="115" y="302" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="200" y="285" width="70" height="34"/><text class="dg-t dg-nl" x="235" y="302" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="320" y="285" width="70" height="34"/><text class="dg-t dg-nl" x="355" y="302" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="440" y="285" width="70" height="34"/><text class="dg-t dg-nl" x="475" y="302" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="80" y="417" width="70" height="34"/><text class="dg-t dg-nl" x="115" y="434" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="80" y="497" width="70" height="34"/><text class="dg-t dg-nl" x="115" y="514" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="200" y="417" width="70" height="34"/><text class="dg-t dg-nl" x="235" y="434" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="200" y="497" width="70" height="34"/><text class="dg-t dg-nl" x="235" y="514" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="320" y="417" width="70" height="34"/><text class="dg-t dg-nl" x="355" y="434" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="320" y="497" width="70" height="34"/><text class="dg-t dg-nl" x="355" y="514" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="440" y="497" width="70" height="34"/><text class="dg-t dg-nl" x="475" y="514" text-anchor="middle" dominant-baseline="central">Task</text></g><g class="dg-n k-soft"><rect x="440" y="417" width="70" height="34"/><text class="dg-t dg-nl" x="475" y="434" text-anchor="middle" dominant-baseline="central">Task</text></g><text class="dg-t dg-big" x="295" y="24" text-anchor="middle" dominant-baseline="central">Sequential</text><text class="dg-t dg-big" x="295" y="212" text-anchor="middle" dominant-baseline="central">Parallel</text><text class="dg-t dg-big" x="295" y="368" text-anchor="middle" dominant-baseline="central">Concurrent</text></svg><!--/dg--><figcaption>In a sequential approach, every task is done one after the other. In the parallel approach, it’s the same, but more processors are working on it. In the concurrent approach, tasks are started, paused, resumed all over the place to reduce waiting times. This can also be done by a single CPU.</figcaption></figure>
 <p>If you are not sure whether to use multi-processing or multi-threading, just try both. The code is nearly the same in Python, <a href="https://docs.python.org/3/library/concurrent.futures.html" rel="noopener">just check this out</a>. It’s as easy as changing the word <em>ThreadPoolExecutor</em> for <em>ProcessPoolExecutor</em> or vice versa.</p>
 <p>This can happen because the distinction between having a CPU-bound or an I/O-bound task is not always clear. Take image processing for example. Imagine that you have a lot of bigger pictures on your disk and you want to apply some transformation to them.</p>
 <p>It’s hard to tell beforehand if loading the pictures is the bottleneck of the whole process, or the transformation itself.</p>

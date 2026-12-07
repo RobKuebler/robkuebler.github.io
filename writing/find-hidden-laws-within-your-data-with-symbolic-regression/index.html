@@ -6,13 +6,14 @@
   <title>Find Hidden Laws Within Your Data with Symbolic Regression – Robert Kübler</title>
   <meta name="description" content="Automatically discover fundamental formulas like Kepler and Newton" />
   <script src="/writing/copy.js" defer></script>
-  <link rel="canonical" href="https://towardsdatascience.com/find-hidden-laws-within-your-data-with-symbolic-regression-ebe55c1a4922" />
+  <link rel="canonical" href="https://medium.com/data-science/find-hidden-laws-within-your-data-with-symbolic-regression-ebe55c1a4922" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Find Hidden Laws Within Your Data with Symbolic Regression" />
   <meta property="og:description" content="Automatically discover fundamental formulas like Kepler and Newton" />
-  <meta property="og:url" content="https://robert-kuebler.de/writing/find-hidden-laws-within-your-data-with-symbolic-regression/" />
+  <meta property="og:url" content="https://medium.com/data-science/find-hidden-laws-within-your-data-with-symbolic-regression-ebe55c1a4922" />
   <meta property="og:image" content="https://robert-kuebler.de/writing/find-hidden-laws-within-your-data-with-symbolic-regression/img/1-Uiugp1RviPIGC7RzTUgJdg.webp" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://robert-kuebler.de/writing/find-hidden-laws-within-your-data-with-symbolic-regression/img/1-Uiugp1RviPIGC7RzTUgJdg.webp" />
   <meta property="article:published_time" content="2024-02-09" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -42,7 +43,7 @@
       <h1 class="h1">Find Hidden Laws Within Your Data with Symbolic Regression</h1>
       <p class="lead">Automatically discover fundamental formulas like Kepler and Newton</p>
       <p class="meta"><time datetime="2024-02-09">February 9, 2024</time> · 7 min read</p>
-      <div class="tags"><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Evolutionary Algorithms</span></div>
+      <div class="tags"><a class="tag tag--on-brand" href="/writing/?tag=Machine%20Learning">Machine Learning</a><a class="tag tag--on-brand" href="/writing/?tag=Python">Python</a><a class="tag tag--on-brand" href="/writing/?tag=Evolutionary%20Algorithms">Evolutionary Algorithms</a></div>
     </div>
   </section>
   <article class="section">
@@ -52,7 +53,7 @@
 <p>However, if we use complex models like these, we might miss out on interesting patterns, maybe even <strong>fundamental physics or economic laws </strong>within our data. In order to do better, I will show you how to build models using <strong>symbolic regression</strong>.<strong> </strong>These models have the property that they consist of only a few terms and can be <span class="tf" data-t="(re-)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>r</mi><mi>e</mi><mo>−</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(r e-)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">e</span><span class="mord">−</span><span class="mclose">)</span></span></span></span></span><!--/tf-->implemented easily wherever you want. Let us see what I mean by that.</p>
 <h2>A Physics Experiment</h2>
 <p>Let us assume that we are an experimental physicist and want to find out how long it takes for an object to reach the ground when we drop it from some height <span class="tf" data-t="&lt;em>h&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span></span><!--/tf-->. For example, if you drop an object (<em>that is heavy enough not to be influenced by air resistance</em>) from a height of <span class="tf" data-t="&lt;em>h&lt;/em> = 1.5"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">h = 1.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.5</span></span></span></span></span><!--/tf--> <span class="tf" data-t="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span><!--/tf-->, it will take about <span class="tf" data-t="&lt;em>t&lt;/em> = 0.55"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.55</mn></mrow><annotation encoding="application/x-tex">t = 0.55</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.55</span></span></span></span></span><!--/tf--> <span class="tf" data-t="s"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span><!--/tf--> until it reaches the ground. Try it out!</p>
-<p>However, this is only true for Earth, or other celestial bodies with a <em>gravitational acceleration</em> of<span class="tf" data-t="&lt;em> g =&lt;/em> 9.8067"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>9.8067</mn></mrow><annotation encoding="application/x-tex">g = 9.8067</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">9.8067</span></span></span></span></span><!--/tf--> <span class="tf" data-t="m/s²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi mathvariant="normal">/</mi><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m/s^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf-->. The moon, for example, has a gravitational acceleration of 1.625 <span class="tf" data-t="m/s²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi mathvariant="normal">/</mi><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m/s^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf-->, and dropping the same object there from 1.5m would take a longer time of about 1.36s, which should align with what you know from movies.</p>
+<p>However, this is only true for Earth, or other celestial bodies with a <em>gravitational acceleration</em> of<span class="tf" data-t="&lt;em> g =&lt;/em> 9.8067"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>9.8067</mn></mrow><annotation encoding="application/x-tex">g = 9.8067</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">9.8067</span></span></span></span></span><!--/tf--> <span class="tf" data-t="m/s²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi mathvariant="normal">/</mi><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m/s^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf-->. The moon, for example, has a gravitational acceleration of <span class="tf" data-t="1.625 m/s²"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.625</mn><mi>m</mi><mi mathvariant="normal">/</mi><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1.625 m/s^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">1.625</span><span class="mord mathnormal">m</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tf-->, and dropping the same object there from 1.5m would take a longer time of about 1.36s, which should align with what you know from movies.</p>
 <p>Now, our task is to find a <strong>general formula <span class="tf" data-t="&lt;em>t&lt;/em>(&lt;em>h&lt;/em>, &lt;em>g&lt;/em>)"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo stretchy="false">(</mo><mi>h</mi><mo separator="true">,</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">t(h,  g)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">t</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mclose">)</span></span></span></span></span><!--/tf--></strong> that tells us how long the object needs to reach the ground. This is nothing more than building a model that takes the values height <span class="tf" data-t="&lt;em>h&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span></span><!--/tf--> and gravitational acceleration <span class="tf" data-t="&lt;em>g&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span><!--/tf--> and predicts time <span class="tf" data-t="&lt;em>t&lt;/em>"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span><!--/tf-->. <em>Dear physicists, please bear with me.</em> </p>
 <h3>Collect data and train a model</h3>
 <p>Let us assume that we were flying around with our spaceship, and dropped a few things from different heights and different planets, always measuring how long takes to reach the ground. Here are the first rows of the measurements:</p>
@@ -86,31 +87,17 @@ shap.plots.scatter(shap_values=shapley_values)</code></pre></div>
 <figure class="diagram" data-src="img/1-3Ozp57Xy8X2b9MJVGWCTyQ.webp"><svg class="dg-svg dg-mpl" viewBox="0 0 625.856562 286.677812" width="626" role="img" aria-label="Two SHAP dependence plots of a random forest for the fall time: the SHAP value of the height h rises steeply with h, while the SHAP value of the gravitational acceleration g drops sharply for small g and then flattens.">
  <g>
   <g>
-   <path d="M 0 286.67 
-L 625.85 286.67 
-L 625.85 0 
-L 0 0 
-L 0 286.67 
-z
-" style="fill: none"/>
+   <path d="M 0 286.67 625.85 286.67 625.85 0 0 0 0 286.67 z" style="fill: none"/>
   </g>
   <g>
    <g>
-    <path d="M 47.31 239.03 
-L 324.70 239.03 
-L 324.70 8.64 
-L 47.31 8.64 
-L 47.31 239.03 
-z
-" style="fill: none"/>
+    <path d="M 47.31 239.03 324.70 239.03 324.70 8.64 47.31 8.64 47.31 239.03 z" style="fill: none"/>
    </g>
    <g>
     <g>
      <g>
       <defs>
-       <path id="m34d6d7-m6a9aebe293" d="M 0 0 
-L 0 4 
-" style="stroke: var(--text-muted); stroke-width: 1.25"/>
+       <path id="m34d6d7-m6a9aebe293" d="M 0 0 0 4" style="stroke: var(--text-muted); stroke-width: 1.25"/>
       </defs>
       <g>
        <use xlink:href="#m34d6d7-m6a9aebe293" x="59.91" y="239.03" style="fill: var(--text-muted); stroke: var(--text-muted); stroke-width: 1.25"/>
@@ -167,9 +154,7 @@ L 0 4
    <g>
     <g>
      <g>
-      <path d="M 47.31 215.98 
-L 324.70 215.98 
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 47.31 215.98 324.70 215.98" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -178,9 +163,7 @@ L 324.70 215.98
     </g>
     <g>
      <g>
-      <path d="M 47.31 180.74 
-L 324.70 180.74 
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 47.31 180.74 324.70 180.74" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -189,9 +172,7 @@ L 324.70 180.74
     </g>
     <g>
      <g>
-      <path d="M 47.31 145.49 
-L 324.70 145.49 
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 47.31 145.49 324.70 145.49" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -200,9 +181,7 @@ L 324.70 145.49
     </g>
     <g>
      <g>
-      <path d="M 47.31 110.24 
-L 324.70 110.24 
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 47.31 110.24 324.70 110.24" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -211,9 +190,7 @@ L 324.70 110.24
     </g>
     <g>
      <g>
-      <path d="M 47.31 74.99 
-L 324.70 74.99 
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 47.31 74.99 324.70 74.99" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -222,9 +199,7 @@ L 324.70 74.99
     </g>
     <g>
      <g>
-      <path d="M 47.31 39.74 
-L 324.70 39.74 
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 47.31 39.74 324.70 39.74" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
      <g>
@@ -236,334 +211,130 @@ L 324.70 39.74
     </g>
    </g>
    <g>
-    <path d="M 47.31 239.03 
-L 47.31 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 47.31 239.03 47.31 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 47.31 239.03 
-L 324.70 239.03 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 47.31 239.03 324.70 239.03" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 60.18 239.03 
-L 65.98 239.03 
-L 65.98 210.83 
-L 60.18 210.83 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 60.18 239.03 65.98 239.03 65.98 210.83 60.18 210.83 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 66.48 239.03 
-L 72.28 239.03 
-L 72.28 215.32 
-L 66.48 215.32 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 66.48 239.03 72.28 239.03 72.28 215.32 66.48 215.32 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 72.78 239.03 
-L 78.58 239.03 
-L 78.58 219.36 
-L 72.78 219.36 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 72.78 239.03 78.58 239.03 78.58 219.36 72.78 219.36 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 79.09 239.03 
-L 84.89 239.03 
-L 84.89 226.02 
-L 79.09 226.02 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 79.09 239.03 84.89 239.03 84.89 226.02 79.09 226.02 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 85.39 239.03 
-L 91.19 239.03 
-L 91.19 227.90 
-L 85.39 227.90 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 85.39 239.03 91.19 239.03 91.19 227.90 85.39 227.90 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 91.70 239.03 
-L 97.50 239.03 
-L 97.50 229.49 
-L 91.70 229.49 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 91.70 239.03 97.50 239.03 97.50 229.49 91.70 229.49 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 98.00 239.03 
-L 103.80 239.03 
-L 103.80 231.95 
-L 98.00 231.95 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 98.00 239.03 103.80 239.03 103.80 231.95 98.00 231.95 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 104.31 239.03 
-L 110.11 239.03 
-L 110.11 233.83 
-L 104.31 233.83 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 104.31 239.03 110.11 239.03 110.11 233.83 104.31 233.83 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 110.61 239.03 
-L 116.41 239.03 
-L 116.41 235.71 
-L 110.61 235.71 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 110.61 239.03 116.41 239.03 116.41 235.71 110.61 235.71 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 116.91 239.03 
-L 122.71 239.03 
-L 122.71 233.25 
-L 116.91 233.25 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 116.91 239.03 122.71 239.03 122.71 233.25 116.91 233.25 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 123.22 239.03 
-L 129.02 239.03 
-L 129.02 235.85 
-L 123.22 235.85 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 123.22 239.03 129.02 239.03 129.02 235.85 123.22 235.85 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 129.52 239.03 
-L 135.32 239.03 
-L 135.32 236.57 
-L 129.52 236.57 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 129.52 239.03 135.32 239.03 135.32 236.57 129.52 236.57 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 135.83 239.03 
-L 141.63 239.03 
-L 141.63 237.01 
-L 135.83 237.01 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 135.83 239.03 141.63 239.03 141.63 237.01 135.83 237.01 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 142.13 239.03 
-L 147.93 239.03 
-L 147.93 237.01 
-L 142.13 237.01 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 142.13 239.03 147.93 239.03 147.93 237.01 142.13 237.01 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 148.44 239.03 
-L 154.24 239.03 
-L 154.24 237.15 
-L 148.44 237.15 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 148.44 239.03 154.24 239.03 154.24 237.15 148.44 237.15 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 154.74 239.03 
-L 160.54 239.03 
-L 160.54 237.73 
-L 154.74 237.73 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 154.74 239.03 160.54 239.03 160.54 237.73 154.74 237.73 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 161.04 239.03 
-L 166.84 239.03 
-L 166.84 238.02 
-L 161.04 238.02 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 161.04 239.03 166.84 239.03 166.84 238.02 161.04 238.02 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 167.35 239.03 
-L 173.15 239.03 
-L 173.15 237.73 
-L 167.35 237.73 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 167.35 239.03 173.15 239.03 173.15 237.73 167.35 237.73 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 173.65 239.03 
-L 179.45 239.03 
-L 179.45 238.31 
-L 173.65 238.31 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 173.65 239.03 179.45 239.03 179.45 238.31 173.65 238.31 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 179.96 239.03 
-L 185.76 239.03 
-L 185.76 238.74 
-L 179.96 238.74 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 179.96 239.03 185.76 239.03 185.76 238.74 179.96 238.74 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 186.26 239.03 
-L 192.06 239.03 
-L 192.06 238.74 
-L 186.26 238.74 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 186.26 239.03 192.06 239.03 192.06 238.74 186.26 238.74 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 192.57 239.03 
-L 198.37 239.03 
-L 198.37 238.60 
-L 192.57 238.60 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 192.57 239.03 198.37 239.03 198.37 238.60 192.57 238.60 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 198.87 239.03 
-L 204.67 239.03 
-L 204.67 238.74 
-L 198.87 238.74 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 198.87 239.03 204.67 239.03 204.67 238.74 198.87 238.74 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 205.17 239.03 
-L 210.97 239.03 
-L 210.97 239.03 
-L 205.17 239.03 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 205.17 239.03 210.97 239.03 210.97 239.03 205.17 239.03 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 211.48 239.03 
-L 217.28 239.03 
-L 217.28 238.89 
-L 211.48 238.89 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 211.48 239.03 217.28 239.03 217.28 238.89 211.48 238.89 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 217.78 239.03 
-L 223.58 239.03 
-L 223.58 239.03 
-L 217.78 239.03 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 217.78 239.03 223.58 239.03 223.58 239.03 217.78 239.03 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 224.09 239.03 
-L 229.89 239.03 
-L 229.89 239.03 
-L 224.09 239.03 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 224.09 239.03 229.89 239.03 229.89 239.03 224.09 239.03 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 230.39 239.03 
-L 236.19 239.03 
-L 236.19 239.03 
-L 230.39 239.03 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 230.39 239.03 236.19 239.03 236.19 239.03 230.39 239.03 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 236.70 239.03 
-L 242.50 239.03 
-L 242.50 238.89 
-L 236.70 238.89 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 236.70 239.03 242.50 239.03 242.50 238.89 236.70 238.89 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 243.00 239.03 
-L 248.80 239.03 
-L 248.80 239.03 
-L 243.00 239.03 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 243.00 239.03 248.80 239.03 248.80 239.03 243.00 239.03 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 249.30 239.03 
-L 255.10 239.03 
-L 255.10 239.03 
-L 249.30 239.03 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 249.30 239.03 255.10 239.03 255.10 239.03 249.30 239.03 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 255.61 239.03 
-L 261.41 239.03 
-L 261.41 238.89 
-L 255.61 238.89 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 255.61 239.03 261.41 239.03 261.41 238.89 255.61 238.89 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 261.91 239.03 
-L 267.71 239.03 
-L 267.71 239.03 
-L 261.91 239.03 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 261.91 239.03 267.71 239.03 267.71 239.03 261.91 239.03 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 268.22 239.03 
-L 274.02 239.03 
-L 274.02 238.89 
-L 268.22 238.89 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 268.22 239.03 274.02 239.03 274.02 238.89 268.22 238.89 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 274.52 239.03 
-L 280.32 239.03 
-L 280.32 239.03 
-L 274.52 239.03 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 274.52 239.03 280.32 239.03 280.32 239.03 274.52 239.03 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 280.83 239.03 
-L 286.63 239.03 
-L 286.63 239.03 
-L 280.83 239.03 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 280.83 239.03 286.63 239.03 286.63 239.03 280.83 239.03 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 287.13 239.03 
-L 292.93 239.03 
-L 292.93 239.03 
-L 287.13 239.03 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 287.13 239.03 292.93 239.03 292.93 239.03 287.13 239.03 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 293.43 239.03 
-L 299.23 239.03 
-L 299.23 239.03 
-L 293.43 239.03 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 293.43 239.03 299.23 239.03 299.23 239.03 293.43 239.03 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 299.74 239.03 
-L 305.54 239.03 
-L 305.54 239.03 
-L 299.74 239.03 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 299.74 239.03 305.54 239.03 305.54 239.03 299.74 239.03 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 306.04 239.03 
-L 311.84 239.03 
-L 311.84 238.89 
-L 306.04 238.89 
-z
-" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
+    <path d="M 306.04 239.03 311.84 239.03 311.84 238.89 306.04 238.89 z" clip-path="url(#m34d6d7-p5d23061d68)" style="fill: var(--border)"/>
    </g>
    <g>
     <defs>
@@ -583,13 +354,7 @@ z
   </g>
   <g>
    <g>
-    <path d="M 339.82 239.03 
-L 617.21 239.03 
-L 617.21 8.64 
-L 339.82 8.64 
-L 339.82 239.03 
-z
-" style="fill: none"/>
+    <path d="M 339.82 239.03 617.21 239.03 617.21 8.64 339.82 8.64 339.82 239.03 z" style="fill: none"/>
    </g>
    <g>
     <g>
@@ -639,382 +404,166 @@ z
    <g>
     <g>
      <g>
-      <path d="M 339.82 215.98 
-L 617.21 215.98 
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 339.82 215.98 617.21 215.98" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
     </g>
     <g>
      <g>
-      <path d="M 339.82 180.74 
-L 617.21 180.74 
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 339.82 180.74 617.21 180.74" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
     </g>
     <g>
      <g>
-      <path d="M 339.82 145.49 
-L 617.21 145.49 
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 339.82 145.49 617.21 145.49" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
     </g>
     <g>
      <g>
-      <path d="M 339.82 110.24 
-L 617.21 110.24 
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 339.82 110.24 617.21 110.24" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
     </g>
     <g>
      <g>
-      <path d="M 339.82 74.99 
-L 617.21 74.99 
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 339.82 74.99 617.21 74.99" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
     </g>
     <g>
      <g>
-      <path d="M 339.82 39.74 
-L 617.21 39.74 
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
+      <path d="M 339.82 39.74 617.21 39.74" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: none; stroke: var(--border); stroke-linecap: round"/>
      </g>
      <g/>
     </g>
    </g>
    <g>
-    <path d="M 339.82 239.03 
-L 339.82 8.64 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 339.82 239.03 339.82 8.64" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 339.82 239.03 
-L 617.21 239.03 
-" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 339.82 239.03 617.21 239.03" style="fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g>
-    <path d="M 352.68 225.51 
-L 358.48 225.51 
-L 358.48 197.31 
-L 352.68 197.31 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 352.68 225.51 358.48 225.51 358.48 197.31 352.68 197.31 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 358.99 225.51 
-L 364.79 225.51 
-L 364.79 204.89 
-L 358.99 204.89 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 358.99 225.51 364.79 225.51 364.79 204.89 358.99 204.89 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 365.29 225.51 
-L 371.09 225.51 
-L 371.09 207.18 
-L 365.29 207.18 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 365.29 225.51 371.09 225.51 371.09 207.18 365.29 207.18 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 371.60 225.51 
-L 377.40 225.51 
-L 377.40 211.41 
-L 371.60 211.41 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 371.60 225.51 377.40 225.51 377.40 211.41 371.60 211.41 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 377.90 225.51 
-L 383.70 225.51 
-L 383.70 212.12 
-L 377.90 212.12 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 377.90 225.51 383.70 225.51 383.70 212.12 377.90 212.12 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 384.21 225.51 
-L 390.01 225.51 
-L 390.01 214.58 
-L 384.21 214.58 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 384.21 225.51 390.01 225.51 390.01 214.58 384.21 214.58 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 390.51 225.51 
-L 396.31 225.51 
-L 396.31 216.88 
-L 390.51 216.88 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 390.51 225.51 396.31 225.51 396.31 216.88 390.51 216.88 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 396.81 225.51 
-L 402.61 225.51 
-L 402.61 215.82 
-L 396.81 215.82 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 396.81 225.51 402.61 225.51 402.61 215.82 396.81 215.82 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 403.12 225.51 
-L 408.92 225.51 
-L 408.92 219.34 
-L 403.12 219.34 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 403.12 225.51 408.92 225.51 408.92 219.34 403.12 219.34 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 409.42 225.51 
-L 415.22 225.51 
-L 415.22 217.76 
-L 409.42 217.76 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 409.42 225.51 415.22 225.51 415.22 217.76 409.42 217.76 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 415.73 225.51 
-L 421.53 225.51 
-L 421.53 220.05 
-L 415.73 220.05 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 415.73 225.51 421.53 225.51 421.53 220.05 415.73 220.05 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 422.03 225.51 
-L 427.83 225.51 
-L 427.83 221.28 
-L 422.03 221.28 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 422.03 225.51 427.83 225.51 427.83 221.28 422.03 221.28 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 428.34 225.51 
-L 434.14 225.51 
-L 434.14 221.81 
-L 428.34 221.81 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 428.34 225.51 434.14 225.51 434.14 221.81 428.34 221.81 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 434.64 225.51 
-L 440.44 225.51 
-L 440.44 222.34 
-L 434.64 222.34 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 434.64 225.51 440.44 225.51 440.44 222.34 434.64 222.34 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 440.94 225.51 
-L 446.74 225.51 
-L 446.74 222.34 
-L 440.94 222.34 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 440.94 225.51 446.74 225.51 446.74 222.34 440.94 222.34 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 447.25 225.51 
-L 453.05 225.51 
-L 453.05 223.57 
-L 447.25 223.57 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 447.25 225.51 453.05 225.51 453.05 223.57 447.25 223.57 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 453.55 225.51 
-L 459.35 225.51 
-L 459.35 223.93 
-L 453.55 223.93 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 453.55 225.51 459.35 225.51 459.35 223.93 453.55 223.93 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 459.86 225.51 
-L 465.66 225.51 
-L 465.66 222.52 
-L 459.86 222.52 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 459.86 225.51 465.66 225.51 465.66 222.52 459.86 222.52 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 466.16 225.51 
-L 471.96 225.51 
-L 471.96 224.81 
-L 466.16 224.81 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 466.16 225.51 471.96 225.51 471.96 224.81 466.16 224.81 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 472.47 225.51 
-L 478.27 225.51 
-L 478.27 222.69 
-L 472.47 222.69 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 472.47 225.51 478.27 225.51 478.27 222.69 472.47 222.69 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 478.77 225.51 
-L 484.57 225.51 
-L 484.57 223.40 
-L 478.77 223.40 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 478.77 225.51 484.57 225.51 484.57 223.40 478.77 223.40 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 485.07 225.51 
-L 490.87 225.51 
-L 490.87 224.81 
-L 485.07 224.81 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 485.07 225.51 490.87 225.51 490.87 224.81 485.07 224.81 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 491.38 225.51 
-L 497.18 225.51 
-L 497.18 225.16 
-L 491.38 225.16 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 491.38 225.51 497.18 225.51 497.18 225.16 491.38 225.16 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 497.68 225.51 
-L 503.48 225.51 
-L 503.48 224.81 
-L 497.68 224.81 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 497.68 225.51 503.48 225.51 503.48 224.81 497.68 224.81 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 503.99 225.51 
-L 509.79 225.51 
-L 509.79 224.28 
-L 503.99 224.28 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 503.99 225.51 509.79 225.51 509.79 224.28 503.99 224.28 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 510.29 225.51 
-L 516.09 225.51 
-L 516.09 224.45 
-L 510.29 224.45 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 510.29 225.51 516.09 225.51 516.09 224.45 510.29 224.45 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 516.60 225.51 
-L 522.40 225.51 
-L 522.40 225.51 
-L 516.60 225.51 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 516.60 225.51 522.40 225.51 522.40 225.51 516.60 225.51 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 522.90 225.51 
-L 528.70 225.51 
-L 528.70 224.98 
-L 522.90 224.98 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 522.90 225.51 528.70 225.51 528.70 224.98 522.90 224.98 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 529.20 225.51 
-L 535.00 225.51 
-L 535.00 225.16 
-L 529.20 225.16 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 529.20 225.51 535.00 225.51 535.00 225.16 529.20 225.16 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 535.51 225.51 
-L 541.31 225.51 
-L 541.31 225.51 
-L 535.51 225.51 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 535.51 225.51 541.31 225.51 541.31 225.51 535.51 225.51 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 541.81 225.51 
-L 547.61 225.51 
-L 547.61 225.34 
-L 541.81 225.34 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 541.81 225.51 547.61 225.51 547.61 225.34 541.81 225.34 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 548.12 225.51 
-L 553.92 225.51 
-L 553.92 225.34 
-L 548.12 225.34 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 548.12 225.51 553.92 225.51 553.92 225.34 548.12 225.34 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 554.42 225.51 
-L 560.22 225.51 
-L 560.22 225.51 
-L 554.42 225.51 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 554.42 225.51 560.22 225.51 560.22 225.51 554.42 225.51 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 560.73 225.51 
-L 566.53 225.51 
-L 566.53 225.16 
-L 560.73 225.16 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 560.73 225.51 566.53 225.51 566.53 225.16 560.73 225.16 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 567.03 225.51 
-L 572.83 225.51 
-L 572.83 225.51 
-L 567.03 225.51 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 567.03 225.51 572.83 225.51 572.83 225.51 567.03 225.51 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 573.33 225.51 
-L 579.13 225.51 
-L 579.13 225.51 
-L 573.33 225.51 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 573.33 225.51 579.13 225.51 579.13 225.51 573.33 225.51 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 579.64 225.51 
-L 585.44 225.51 
-L 585.44 225.51 
-L 579.64 225.51 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 579.64 225.51 585.44 225.51 585.44 225.51 579.64 225.51 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 585.94 225.51 
-L 591.74 225.51 
-L 591.74 225.51 
-L 585.94 225.51 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 585.94 225.51 591.74 225.51 591.74 225.51 585.94 225.51 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 592.25 225.51 
-L 598.05 225.51 
-L 598.05 224.98 
-L 592.25 224.98 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 592.25 225.51 598.05 225.51 598.05 224.98 592.25 224.98 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
-    <path d="M 598.55 225.51 
-L 604.35 225.51 
-L 604.35 225.16 
-L 598.55 225.16 
-z
-" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
+    <path d="M 598.55 225.51 604.35 225.51 604.35 225.16 598.55 225.16 z" clip-path="url(#m34d6d7-p11a5c1c114)" style="fill: var(--border)"/>
    </g>
    <g>
     <defs>

@@ -8,6 +8,7 @@ Usage in a plot script:
 """
 import re
 import matplotlib as mpl
+from compact import compact_markers
 import matplotlib.pyplot as plt
 
 # palette: hex (what matplotlib draws with) -> CSS token (what ends up in the SVG)
@@ -117,6 +118,7 @@ def finalize(svg: str, caption_alt: str = "", uid: str = "p") -> str:
         uses = re.findall(r'<use\b[^>]*?/>', mm.group(0))
         return '<g clip-path="' + mm.group(1) + '" style="' + mm.group(2) + '">' + "".join(re.sub(r' style="[^"]*"', "", u) for u in uses) + "</g>"
     svg = re.sub(r'<g clip-path="([^"]*)">\s*<use\b[^>]*? style="([^"]*)"[^>]*/>\s*</g>\s*(?:<g clip-path="\1">\s*<use\b[^>]*? style="\2"[^>]*/>\s*</g>\s*){2,}', hoist_clip, svg)
+    svg = compact_markers(svg)
     # shave coordinate precision (6 significant digits is far more than a 640px figure needs): ~40% smaller files
     svg = re.sub(r'\b(d|points|transform|x|y|cx|cy|width|height|r|x1|x2|y1|y2)="([^"]*)"', lambda m: m.group(1) + '="' + re.sub(r"(\d+\.\d{2})\d+", r"\1", m.group(2)) + '"', svg)
     return svg.strip()

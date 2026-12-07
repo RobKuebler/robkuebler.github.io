@@ -6,13 +6,14 @@
   <title>How to Test Your Unit Tests – Robert Kübler</title>
   <meta name="description" content="A brief introduction to mutation testing" />
   <script src="/writing/copy.js" defer></script>
-  <link rel="canonical" href="https://towardsdatascience.com/how-to-test-your-unit-tests-afe18d6e19d8" />
+  <link rel="canonical" href="https://medium.com/data-science/how-to-test-your-unit-tests-afe18d6e19d8" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="How to Test Your Unit Tests" />
   <meta property="og:description" content="A brief introduction to mutation testing" />
-  <meta property="og:url" content="https://robert-kuebler.de/writing/how-to-test-your-unit-tests/" />
+  <meta property="og:url" content="https://medium.com/data-science/how-to-test-your-unit-tests-afe18d6e19d8" />
   <meta property="og:image" content="https://robert-kuebler.de/writing/how-to-test-your-unit-tests/img/1-RkzIBoze61DaN55XVpweWw.webp" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://robert-kuebler.de/writing/how-to-test-your-unit-tests/img/1-RkzIBoze61DaN55XVpweWw.webp" />
   <meta property="article:published_time" content="2023-01-16" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -41,7 +42,7 @@
       <h1 class="h1">How to Test Your Unit Tests</h1>
       <p class="lead">A brief introduction to mutation testing</p>
       <p class="meta"><time datetime="2023-01-16">January 16, 2023</time> · 5 min read</p>
-      <div class="tags"><span class="tag tag--on-brand">Python</span><span class="tag tag--on-brand">Unit Testing</span><span class="tag tag--on-brand">Mutation Testing</span></div>
+      <div class="tags"><a class="tag tag--on-brand" href="/writing/?tag=Python">Python</a><a class="tag tag--on-brand" href="/writing/?tag=Unit%20Testing">Unit Testing</a><a class="tag tag--on-brand" href="/writing/?tag=Mutation%20Testing">Mutation Testing</a></div>
     </div>
   </section>
   <article class="section">
@@ -93,7 +94,7 @@
 <p>You can also create an HTML report via <code>mutmut html</code> and open it in a browser:</p>
 <figure><img src="img/1-tw-2owSrzAfp85ohPdQmZw.webp" alt="mutmut HTML report for src/function.py: 2 of 3 mutants killed; the survivor changes (x+y)/2 to (x-y)/2 in mean()." width="580" height="397" loading="lazy"></figure>
 <p>The design could be better, but it contains the main information about the survivors.</p>
-<blockquote><strong><em>Note:</em></strong><em> Sometimes two weak single tests can make one better test suite. For example, if you add the assertion </em><code><em>assert mean(-1, 1) == 0</em></code><em> — another weak test as the mutant </em><code><em>return (x+y) * 2</em></code><em> would survive — in total no mutant would survive mutmut’s procedure, improving the test suite.</em></blockquote>
+<blockquote class="note"><strong><em>Note:</em></strong><em> Sometimes two weak single tests can make one better test suite. For example, if you add the assertion </em><code><em>assert mean(-1, 1) == 0</em></code><em> — another weak test as the mutant </em><code><em>return (x+y) * 2</em></code><em> would survive — in total no mutant would survive mutmut’s procedure, improving the test suite.</em></blockquote>
 <h2>Conclusion</h2>
 <p>In this article, we have seen that passing tests and even 100% test coverage can be deceiving. A passing test is nice, but if it still passes even after changing the function that is being tested, this is a red flag that indicates that the test might be weak.</p>
 <p>Mutation testing offers a structured way of changing (mutating) the function. The Python library mutmut even allows us to change our source code automatically (a backup is created beforehand) and check which tests still pass () and which ones fail after the mutation ().</p>

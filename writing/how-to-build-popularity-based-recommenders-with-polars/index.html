@@ -6,13 +6,14 @@
   <title>How to Build Popularity-Based Recommenders With Polars – Robert Kübler</title>
   <meta name="description" content="Basic recommenders that are easy to understand and implement, as well as fast to train" />
   <script src="/writing/copy.js" defer></script>
-  <link rel="canonical" href="https://towardsdatascience.com/how-to-build-popularity-based-recommenders-with-polars-cc7920ad3f68" />
+  <link rel="canonical" href="https://medium.com/data-science/how-to-build-popularity-based-recommenders-with-polars-cc7920ad3f68" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="How to Build Popularity-Based Recommenders With Polars" />
   <meta property="og:description" content="Basic recommenders that are easy to understand and implement, as well as fast to train" />
-  <meta property="og:url" content="https://robert-kuebler.de/writing/how-to-build-popularity-based-recommenders-with-polars/" />
+  <meta property="og:url" content="https://medium.com/data-science/how-to-build-popularity-based-recommenders-with-polars-cc7920ad3f68" />
   <meta property="og:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://robert-kuebler.de/assets/images/avatar.jpg" />
   <meta property="article:published_time" content="2023-04-28" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -41,7 +42,7 @@
       <h1 class="h1">How to Build Popularity-Based Recommenders With Polars</h1>
       <p class="lead">Basic recommenders that are easy to understand and implement, as well as fast to train</p>
       <p class="meta"><time datetime="2023-04-28">April 28, 2023</time> · 5 min read</p>
-      <div class="tags"><span class="tag tag--on-brand">Recommendation System</span><span class="tag tag--on-brand">Machine Learning</span><span class="tag tag--on-brand">Recommender Systems</span></div>
+      <div class="tags"><a class="tag tag--on-brand" href="/writing/?tag=Recommendation%20System">Recommendation System</a><a class="tag tag--on-brand" href="/writing/?tag=Machine%20Learning">Machine Learning</a><a class="tag tag--on-brand" href="/writing/?tag=Recommender%20Systems">Recommender Systems</a></div>
     </div>
   </section>
   <article class="section">
@@ -83,7 +84,7 @@ N_PURCHASES_MEAN = <span class="hljs-number">100</span> <span class="hljs-commen
 <p>We now want to build recommender systems that scan this dataset in order to recommend <em>popular</em> items in some sense. We will shed light on two variants of how to interpret this:</p>
 <ul><li>most popular across all customers</li><li>most popular per customer</li></ul>
 <p>Our recommenders should recommend <strong>ten articles for each customer</strong>.</p>
-<blockquote><strong><em>Note:</em></strong><em> We will </em><strong><em>not </em></strong><em>assess the quality of the recommenders here. Drop me a message if you are interested in this topic, though, since it’s worth having a separate article about this.</em></blockquote>
+<blockquote class="note"><strong><em>Note:</em></strong><em> We will </em><strong><em>not </em></strong><em>assess the quality of the recommenders here. Drop me a message if you are interested in this topic, though, since it’s worth having a separate article about this.</em></blockquote>
 <h2>Most Popular Across All Customers</h2>
 <p>In this recommender, we don’t even care who bought the articles — all the information we need is in the <strong>article_id </strong>column alone.</p>
 <p>High-level, it works like this:</p>
@@ -97,7 +98,7 @@ data = pd.read_csv(<span class="hljs-string">&quot;transactions.csv&quot;</span>
 purchase_counts = data[<span class="hljs-string">&quot;article_id&quot;</span>].value_counts()
 most_popular_articles = purchase_counts.head(<span class="hljs-number">10</span>).index.tolist()</code></pre></div>
 <p>On my machine, this takes about <strong>31 seconds</strong>. This sounds like a little, but the dataset still has <strong>only a moderate size</strong>; things get really ugly with larger datasets. To be fair, 10 seconds are used for loading the CSV file. Using a better format, such as <a href="https://en.wikipedia.org/wiki/Apache_Parquet" rel="noopener">parquet</a>, would decrease the loading time.</p>
-<blockquote><strong><em>Note:</em></strong><em> I used pandas 2.0.1, which is the latest and most optimized version.</em></blockquote>
+<blockquote class="note"><strong><em>Note:</em></strong><em> I used pandas 2.0.1, which is the latest and most optimized version.</em></blockquote>
 <p>Still, to prepare yet a little bit more for the polars version, let us do the pandas version using <strong>method chaining</strong>, a technique I grew to love.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code>most_popular_articles = (
     pd.read_csv(<span class="hljs-string">&quot;transactions.csv&quot;</span>, usecols=[<span class="hljs-string">&quot;article_id&quot;</span>])
