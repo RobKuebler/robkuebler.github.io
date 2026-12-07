@@ -93,7 +93,7 @@ const trans = () => {
   const g1 = group(14, 22, 'g', false), g2 = group(244, 22, 'm', true), g3 = group(474, 22, 'h', false, true);
   const lab = (ox, oy, t, dx, dy, k) => ({ x: ox + GN[k][0] + dx, y: oy + GN[k][1] + dy, text: t });
   return {
-    type: 'graph', w: 640, h: 190, nodes: [...g1.nodes, ...g2.nodes, ...g3.nodes], edges: [...g1.edges, ...g2.edges, ...g3.edges],
+    type: 'graph', w: 652, h: 190, nodes: [...g1.nodes, ...g2.nodes, ...g3.nodes], edges: [...g1.edges, ...g2.edges, ...g3.edges],
     shapes: [{ type: 'line', x1: 200, y1: 80, x2: 232, y2: 80, arrow: true, bold: true }, { type: 'line', x1: 430, y1: 80, x2: 462, y2: 80, arrow: true, bold: true }],
     labels: [{ x: 14 + 90, y: 160, text: '*G*', cls: 'dg-note' }, { x: 474 + 90, y: 160, text: '*H*', cls: 'dg-note' },
       lab(244, 22, '1', 16, -14, 'A'), lab(244, 22, '1', 18, -14, 'B'), lab(244, 22, '1', 16, -13, 'C'), lab(244, 22, '1', 15, -14, 'F'), lab(244, 22, '0', 14, -14, 'E'), lab(244, 22, '0', 18, -6, 'D')].map((l) => ({ cls: 'dg-note', ...l })),

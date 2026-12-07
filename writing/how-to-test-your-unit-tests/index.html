@@ -52,7 +52,7 @@
 <p><a href="https://towardsdatascience.com/stop-hardcoding-your-unit-tests-e6643dfd254b" rel="noopener">Stop Hardcoding Your Unit Tests</a></p>
 <p>After publishing this article, I <a href="https://medium.com/@dotcom.software/mutation-testing-is-also-an-amazing-technique-to-verify-if-weve-missed-any-edge-cases-in-our-unit-e3c63cae1a06" rel="noopener">got a response</a> from <strong>.com software </strong>pointing me to <strong>mutation testing</strong>, which I want to explain to you today. Long story short:</p>
 <blockquote>Mutation testing allows you to spot weak tests.</blockquote>
-<p>Weak tests are tests that give you a wrong sense of security because they pass <strong>even if you know that they should not pass</strong>, the king of them being <code>assert True</code> . Replacing these tests makes your whole test suite more meaningful and trustworthy.</p>
+<p>Weak tests are tests that give you a wrong sense of security because they pass <strong>even if you know that they should not pass</strong>, the king of them being <code>assert True</code>. Replacing these tests makes your whole test suite more meaningful and trustworthy.</p>
 <p>Now, let’s see what this is all about!</p>
 <h2>Weak Tests</h2>
 <p>Consider this very simple function:</p>
@@ -69,22 +69,22 @@
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title">definitely_not_the_mean</span>(<span class="hljs-params">x, y</span>): 
     <span class="hljs-keyword">return</span> (x-y) / <span class="hljs-number">2</span> <span class="hljs-comment"># test_mean still passes</span></code></pre></div>
 <p>Even after this simple <strong>mutation of the function </strong>— changing a plus to a minus — <code>test_mean</code> still passes.</p>
-<blockquote><strong>This should not happen, i</strong>f the test is any good, it should fail whenever we change the definition of the function!</blockquote>
+<blockquote><strong>This should not happen, if</strong> the test is any good, it should fail whenever we change the definition of the function!</blockquote>
 <p>A test like this is as good as a metal detector that makes a noise even when presented with wood. That’s why we call <code>test_mean</code> a <strong>weak test</strong>.</p>
 <p>This weak test might be easy to spot here but if you write code that is slightly more involved, you might create weak examples by accident and not even notice it, giving you a false sense of security.</p>
 <h2>Mutation Testing</h2>
 <p>We can use <strong>mutation testing</strong> to spot weak tests. The idea of mutation testing is quite old already: it was originally proposed by Richard Lipton as a student in 1971. It is also very simple, it is so simple in fact that I gave it away already in the last chapter.</p>
 <blockquote>Mutate (apply small changes to) the source code of the function that you want to test and see if the tests still pass. If they do, they are weak. If they fail (and didn’t fail for the original function), they survived and might be strong.</blockquote>
 <p>You have seen one mutation already, a change from + to -. Besides that, you can change:</p>
-<ul><li>- to +</li><li>/ to * or vice versa,</li><li>≥ to &gt; or even &lt;,</li><li>≤ to &lt; or even &gt;</li><li>= to != or vice versa</li><li>add or subtract 1 from integers</li><li>add some random characters to strings</li><li>…</li></ul>
+<ul><li>- to +</li><li>/ to * or vice versa,</li><li>≥ to &gt; or even &lt;,</li><li>≤ to &lt; or even &gt;</li><li>= to != or vice versa</li><li>add or subtract 1 from integers</li><li>add some random characters to strings</li><li>…</li></ul>
 <p>you get the idea. Just simple tweaks that <strong>still produce valid source code</strong>, changing the original function that you want to test into something slightly different.</p>
-<p>Of course, you can do this manually and change your source code a couple of times, always followed by a <code>pytest</code> . But since this is no fun, <a href="https://github.com/boxed/mutmut" rel="noopener">people created a package to do just that automatically</a> and log the results.</p>
+<p>Of course, you can do this manually and change your source code a couple of times, always followed by a <code>pytest</code>. But since this is no fun, <a href="https://github.com/boxed/mutmut" rel="noopener">people created a package to do just that automatically</a> and log the results.</p>
 <h2>Mutmut for Convenient Mutation Testing</h2>
 <p><a href="https://github.com/boxed" rel="noopener">Anders Hovmöller aka boxed</a> and a lot of other contributors created a package called <a href="https://github.com/boxed/mutmut" rel="noopener">mutmut</a> to do the work for you.</p>
-<p>First, install it via <code>pip install mutmut</code> . Then you have to extract the function(s) that you want to test into a file, let’s call it <em>function.py</em>. Let’s also still assume that the test is in <em>test_mean.py</em>. Then you can call</p>
+<p>First, install it via <code>pip install mutmut</code>. Then you have to extract the function(s) that you want to test into a file, let’s call it <em>function.py</em>. Let’s also still assume that the test is in <em>test_mean.py</em>. Then you can call</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>mutmut run --paths-to-mutate function.py</code></pre></div>
 <p>and it will create some mutations of your <em>function.py </em>containing the <em>mean</em> function that we want to test.</p>
-<blockquote><em>If you open </em>function.py<em> in an editor that constantly reloads the file while mutmut is running, you can even see how the file gets changed live! But don’t worry: mutmut will create a copy of the original file first before it makes modifications.</em></blockquote>
+<blockquote><em>If you open </em>function.py in an editor that constantly reloads the file while mutmut is running, you can even see how the file gets changed live! But don’t worry: mutmut will create a copy of the original file first before it makes modifications.</blockquote>
 <p>The output will look like this:</p>
 <figure><img src="img/1-RkzIBoze61DaN55XVpweWw.webp" alt="Terminal output of mutmut: 3 mutants checked, 2 killed and 1 survived, circled in red." width="1705" height="1066" loading="lazy"></figure>
 <p>You can see several things here, especially <strong>at the bottom</strong>:</p>

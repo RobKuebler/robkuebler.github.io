@@ -148,7 +148,7 @@ a.tag--on-brand:hover, a.tag--on-brand:focus-visible { background: var(--surface
 .scroll-x[data-more~="start"] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent); }
 .scroll-x[data-more~="start"][data-more~="end"] { -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
 .code pre.scroll-x:focus-visible { outline-offset: -2px; }
-.code .hljs-comment { white-space: pre-wrap; }
+.code .hljs-comment { white-space: pre; }
 
 /* Callout variants: the pull-box stays for the key claim; notes are quieter, link lists are plain */
 .prose blockquote.note { background: var(--surface-sunken); font-family: var(--font-text); font-size: 0.9375rem; line-height: 1.6; color: var(--text); border: 1px solid var(--border); }
@@ -176,3 +176,8 @@ a.tag--on-brand:hover, a.tag--on-brand:focus-visible { background: var(--surface
   .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
   .prose figure, .code, .tbl-wrap { break-inside: avoid; }
 }
+
+.nb { white-space: nowrap; }  /* inline formula + trailing punctuation never split across lines */
+@media (max-width: 760px) { .nbl { white-space: normal; } }  /* long inline formulas must be allowed to wrap on narrow screens */
+/* External-link icon as an inline box (not inline-block): a line break can no longer fall between the icon and the punctuation that follows the link */
+.prose :is(p, li) > a[href^="http"]:not(.btn)::after { content: "\2060"; display: inline; width: auto; height: auto; margin-left: 0; padding-left: 0.9em; vertical-align: baseline; -webkit-mask-size: 0.75em 0.75em; mask-size: 0.75em 0.75em; -webkit-mask-position: 0.15em 60%; mask-position: 0.15em 60%; }
