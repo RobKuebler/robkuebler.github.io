@@ -11,6 +11,8 @@
   <meta property="og:title" content="Introduction to Streaming Algorithms" />
   <meta property="og:description" content="A variety of Algorithms with Explanations and Implementations in Python" />
   <meta property="og:url" content="https://robert-kuebler.de/writing/introduction-to-streaming-algorithms/" />
+  <meta property="og:image" content="https://robert-kuebler.de/writing/introduction-to-streaming-algorithms/img/1-iGwuIsjKFZN3vGu8Fmc23A.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="article:published_time" content="2020-01-29" />
   <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
@@ -57,7 +59,7 @@
 <p>Now I hear some of you say:</p>
 <blockquote>Why would I care about network stuff? I‘<span class="tf" data-t="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span><!--/tf--> a Machine Learning guy, duh! — you</blockquote>
 <p>Well, there is another famous example from the Machine Learning world: <strong>Gradient Descent</strong>!</p>
-<p>If we deal with a small enough data set, it can fit into the (GPU) RAM completely, and we can use Batch Gradient Descent, i.e. put the complete data in the memory at once and process it. However, most of the time our working memory is too small, making it necessary to use the <em>Stochastic Gradient Descent</em> or the <em>Mini-Batch Gradient Descent</em>, which are examples of so-called <em>Streaming Algorithms</em>. Another example is the Hoeffding Tree Algorithm, which I described <a href="https://towardsdatascience.com/introducing-hoeffdings-inequality-for-creating-storage-less-decision-trees-b5135e65e51e" rel="noopener">here</a>.</p>
+<p>If we deal with a small enough data set, it can fit into the (GPU) RAM completely, and we can use Batch Gradient Descent, i.e. put the complete data in the memory at once and process it. However, most of the time our working memory is too small, making it necessary to use the <em>Stochastic Gradient Descent</em> or the <em>Mini-Batch Gradient Descent</em>, which are examples of so-called <em>Streaming Algorithms</em>. Another example is the Hoeffding Tree Algorithm, which I described <a href="https://towardsdatascience.com/introducing-hoeffdings-inequality-for-creating-storage-less-decision-trees-b5135e65e51e" rel="noopener">in an earlier article</a>.</p>
 <p>In this article, I want to show you a few examples of Streaming Algorithms, including Python implementations that you can use! Apart from making you aware of the problem, which I have already done. ;)</p>
 <h2><strong>Intuition</strong></h2>
 <p>With Streaming Algorithms, I refer to algorithms that are able to process an extremely large, maybe even <em>unbounded</em>, data set and compute some desired output using only a constant amount of RAM.</p>
