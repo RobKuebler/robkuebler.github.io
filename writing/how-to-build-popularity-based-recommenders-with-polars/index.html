@@ -108,7 +108,7 @@ most_popular_articles = purchase_counts.head(<span class="hljs-number">10</span>
     .index
     .tolist()
 )</code></pre></div>
-<p>This is lovely since you can read from top to bottom what is happening without the need for a lot of intermediate variables that people usually struggle to name (<em>df_raw → df_filtered → df_filtered_copy → <span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf--> → df_final anyone?</em>). The run time is the same, however.</p>
+<p>This is lovely since you can read from top to bottom what is happening without the need for a lot of intermediate variables that people usually struggle to name (<em>df_raw → df_filtered → df_filtered_copy → … → df_final anyone?</em>). The run time is the same, however.</p>
 <h3>Faster Polars Version</h3>
 <p>Let us implement the same logic <strong>in polars </strong>using method chaining as well.</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">import</span> polars <span class="hljs-keyword">as</span> pl
