@@ -89,7 +89,7 @@
 <h3>What this means for you</h3>
 <p>You should <strong>only train a model with the features</strong></p>
 <ul><li>Overtime and</li><li>Sense of duty.</li></ul>
-<p>You should <strong>not include Happiness</strong>, you should <strong>not omit Sense of duty</strong>,<strong> </strong>if you want to make causal statements about how<strong> Overtime </strong>influences <strong>Income.</strong></p>
+<p>You should <strong>not include Happiness</strong>, you should <strong>not omit Sense of duty</strong>, if you want to make causal statements about how<strong> Overtime </strong>influences <strong>Income.</strong></p>
 <blockquote>Again, more features is not always better in causality.</blockquote>
 <p>For the remainder of this article, let us make the following simple assumption: <strong>All features in our dataset form a sufficient adjustment set.</strong></p>
 <h2>Meta-Learners</h2>
@@ -97,7 +97,7 @@
 <p>Meta-learners are the easiest method to compute causal effects for data scientists, quote me on that. Basically, you can take any machine learning model that you know and love, and plug it into another algorithm — the meta-learner — that uses this model to output the causal effects.</p>
 <p>The meta algorithms that I am about to show you are simple to implement yourself, but you can also use libraries such as <a href="https://econml.azurewebsites.net/" rel="noopener">EconML</a> or <a href="https://causalml.readthedocs.io/en/latest/about.html" rel="noopener">CausalML</a> to achieve the same thing with fewer lines of code. But nothing is better than knowing what is going on under the hood, right?</p>
 <h3>Binary treatment</h3>
-<p>So far, I did not specify what kind of variable the treatment (Overtime, Coupon, <span class="tf" data-t="…"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>…</mo></mrow><annotation encoding="application/x-tex">\ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.123em;"></span><span class="minner">…</span></span></span></span></span><!--/tf-->) is. In the following, I will assume that the <strong>treatment is binary</strong> since most meta-learners only work with those.</p>
+<p>So far, I did not specify what kind of variable the treatment (Overtime, Coupon, …) is. In the following, I will assume that the <strong>treatment is binary</strong> since most meta-learners only work with those.</p>
 <p>Note that this is often no problem since you can always discretize continuous features like overtime as “works less/more than 3 hours overtime a week”. A treatment such as “customer got coupon” comes as binary already.</p>
 <p>In this case, we can see what the <strong>uplift </strong>of our intervention/treatment is: what happens if we do a certain action vs. what happens if we don’t.</p>
 <h3>S-learner</h3>
