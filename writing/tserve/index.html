@@ -173,13 +173,10 @@ why it does not care whether you pass pandas, polars or pyarrow. It also checks
 the request right there: a missing time or target column, or an <code>fh</code> that is not
 positive, fails on your side before anything is sent. Whether the model is
 loaded, the server checks.</p>
-<div style="margin:1.6em 0;padding:1.15rem 1.35rem;border:1px solid #e2e8f0;border-left:3px solid #0A7D5E;border-radius:.6rem;background:linear-gradient(160deg,#f4fffb,#ffffff)">
-<p style="margin:0 0 .7rem;font-size:.78em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0A7D5E">Why the long timeout</p>
-<p style="margin:0">The example sets <code>timeout=300</code> because it ran on a laptop CPU. There,
+<blockquote class="note"><strong>Why the long timeout.</strong> The example sets <code>timeout=300</code> because it ran on a laptop CPU. There,
 Chronos-2 answered in well under a second, but TimesFM 2.5 took between 40 and
 100 seconds per request, which is more than the client's default of 60 seconds.
-For anything serious, use a GPU image, see below.</p>
-</div>
+For anything serious, use a GPU image, see below.</blockquote>
 <h2 id="117-checkpoints-one-request-format">117 checkpoints, one request format</h2>
 <p>The catalog has 117 checkpoints that you can load by name. Each family comes as
 a pip extra and as a Docker tag with the same name:</p>
@@ -272,15 +269,12 @@ these 80% depends, of course, on how well calibrated the model is on your data.<
 one you built yourself: a configured estimator, a checkpoint the catalog does not
 name, or a pipeline you put together from sktime parts. TServe serves any sktime
 forecaster, and there are three ways to hand it one.</p>
-<div style="margin:1.6em 0;padding:1.15rem 1.35rem;border:1px solid #e2e8f0;border-left:3px solid #0A7D5E;border-radius:.6rem;background:linear-gradient(160deg,#f4fffb,#ffffff)">
-<p style="margin:0 0 .7rem;font-size:.78em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0A7D5E">TServe fits on every request</p>
-<p style="margin:0">TServe calls <code>fit</code> on the
+<blockquote class="note"><strong>TServe fits on every request.</strong> TServe calls <code>fit</code> on the
 <code>past</code> table you send and then <code>predict</code>, so what you hand over is the model's
 <em>configuration</em>. If you fitted it before saving, that fitted state is replaced.
 For the foundation models in the catalog, which all run zero-shot, this is what
 you want: <code>past</code> is their context. A classical model learns from exactly the
-rows in the request.</p>
-</div>
+rows in the request.</blockquote>
 <p>The first one is a <strong>craft spec</strong>. sktime can build an estimator from a plain string
 that looks like Python code, for example <code>'NaiveForecaster(strategy="drift")'</code>,
 with the function
@@ -324,14 +318,11 @@ bolt = ChronosForecaster(model_path=<span class="hljs-string">"amazon/chronos-bo
 Server(model=[<span class="hljs-string">"chronos_bolt"</span>, (<span class="hljs-string">"bolt-mini-local"</span>, bolt)], host=<span class="hljs-string">"127.0.0.1"</span>, port=<span class="hljs-number">8000</span>).run()</code></pre></div>
 <p>This is also how you embed TServe in your own Python application. Catalog
 models, craft specs, saved zips and live objects mix freely in one list.</p>
-<div style="margin:1.6em 0;padding:1.15rem 1.35rem;border:1px solid #e2e8f0;border-left:3px solid #0A7D5E;border-radius:.6rem;background:linear-gradient(160deg,#f4fffb,#ffffff)">
-<p style="margin:0 0 .7rem;font-size:.78em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0A7D5E">Your model's dependencies</p>
-<p style="margin:0">TServe only installs the packages its extras declare. If your own
+<blockquote class="note"><strong>Your model's dependencies.</strong> TServe only installs the packages its extras declare. If your own
 model needs more, install it first. <code>ThetaForecaster</code>, for example, needs
 <code>statsmodels</code>, which none of the TServe extras declare. So either build your own
 image on top of the TServe one, or install TServe into an environment that
-already has everything your model needs.</p>
-</div>
+already has everything your model needs.</blockquote>
 <h2 id="the-dashboard">The dashboard</h2>
 <p>Once the server runs, open <code>http://127.0.0.1:8000/</code> in a browser. The dashboard
 shows whether the server is healthy, how many requests each model answered, and
