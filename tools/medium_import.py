@@ -281,7 +281,7 @@ def fmt_date(d):
 def article_page(r, content):
     url = f"https://robert-kuebler.de/writing/{r['slug']}/"
     # TDS stories canonicalise to Medium's data-science publication (same slug-hash)
-    canon = f"https://medium.com/data-science/{r['canonical'].rstrip('/').rsplit('/', 1)[-1]}" if r["tds"] else r["medium"]
+    canon = r["canonical"] if r.get("source") else f"https://medium.com/data-science/{r['canonical'].rstrip('/').rsplit('/', 1)[-1]}" if r["tds"] else r["medium"]
     extra = ('  <script src="/writing/copy.js" defer></script>\n'
              f'  <link rel="canonical" href="{esc(canon)}" />\n'
              f'  <meta property="og:type" content="article" />\n'
@@ -298,7 +298,7 @@ def article_page(r, content):
                         crumb_href="/writing/", crumb="Writing")
         + f"""  <section class="page-header" data-theme="dark">
     <div class="container">
-      <p class="eyebrow origin">Originally published on <a href="{esc(r["canonical"])}">{"Towards Data Science" if r["tds"] else "Medium"}</a></p>
+      <p class="eyebrow origin">Originally published on <a href="{esc(r["canonical"])}">{r.get("source") or ("Towards Data Science" if r["tds"] else "Medium")}</a></p>
       <h1 class="h1">{esc(r["title"])}</h1>
       {sub}
       <p class="meta"><time datetime="{r["date"]}">{fmt_date(r["date"])}</time> · {r["minutes"]} min read</p>
@@ -375,4 +375,6 @@ if __name__ == "__main__":
         import subprocess
         subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "postprocess_writing.py")], check=False)
     (W / "index.html").write_text(build_index(), encoding="utf8")
+    import subprocess
+    subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "recount_minutes.py")], check=False)  # reading times as the reading bar counts them
     print("index rebuilt")
