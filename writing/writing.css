@@ -190,17 +190,47 @@ a.tag--on-brand:hover, a.tag--on-brand:focus-visible { background: var(--surface
 .prose blockquote.related { background: none; padding: 0; border-radius: 0; font-family: var(--font-text); font-size: 0.9375rem; line-height: 1.6; color: var(--text); }
 .prose blockquote.related a { text-underline-offset: 3px; }
 
-/* Contents list on long articles (built by copy.js) */
-.toc { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); font-size: 0.9375rem; line-height: 1.5; }
-.toc summary { cursor: pointer; padding: var(--space-3) var(--space-5); min-height: var(--control-md); display: flex; align-items: center; font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; }
-.toc summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-lg); }
-.toc ol { list-style: none; padding: 0 var(--space-5) var(--space-4); counter-reset: toc; }
-.toc li { counter-increment: toc; display: flex; gap: var(--space-3); }
-.toc li + li { margin-top: 0; }
-.toc li::before { content: counter(toc) "."; flex: none; min-width: 1.5em; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
-.toc a { display: block; padding-block: var(--space-1); color: var(--text); text-decoration: none; }
-.toc a:hover, .toc a:focus-visible { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-@media print { .toc { display: none; } }
+/* Reading bar (built in copy.js, replaces the old contents list). State on <html data-rb>: "hidden" over the opening and after the end (the nav is as usual),
+   "line" while reading down (the nav slides away, the 4px line of sections stays at the top edge), "full" after scrolling up (the nav is back, the line
+   hangs under it and the nav's middle shows the current section with its menu and the time left). */
+.site-nav { transition: transform .25s var(--ease-out); }
+html[data-rb="line"] .site-nav { transform: translateY(-100%); }
+.rb-track { position: fixed; inset: 0 0 auto; z-index: 101; display: flex; gap: 3px; height: .75rem; cursor: pointer; transform: translateY(var(--rb-nav, 0px)); transition: transform .25s var(--ease-out), opacity .2s, visibility .2s; }
+html[data-rb="line"] .rb-track { transform: none; }
+html[data-rb="hidden"] .rb-track { opacity: 0; visibility: hidden; pointer-events: none; }
+.rb-seg { position: relative; flex: 1 1 0; display: block; }
+.rb-seg::before, .rb-fill { content: ""; position: absolute; inset: 0 0 auto; height: 4px; transition: height .15s var(--ease-out); }
+.rb-seg::before { background: var(--border-strong); }
+.rb-fill { background: var(--primary-text); transform: scaleX(0); transform-origin: left; }
+.rb-seg:hover::before, .rb-seg:hover .rb-fill { height: 8px; }
+/* The control in the nav's middle: invisible until "full" */
+.rb-nav { display: flex; align-items: center; gap: var(--space-4); min-width: 0; transition: opacity .2s, visibility .2s; }
+html:not([data-rb="full"]) .rb-nav { opacity: 0; }
+.rb-anchor { position: relative; display: flex; min-width: 0; }
+.rb-current { display: flex; align-items: center; gap: var(--space-2); min-width: 0; min-height: var(--control-md); box-sizing: border-box; padding-inline: var(--space-3); border: 0; border-radius: var(--radius-md); background: none; color: var(--text); font: 600 0.9375rem/1.3 var(--font-text); cursor: pointer; }
+.rb-current:hover, .rb-current[aria-expanded="true"] { background: var(--surface-sunken); }
+.rb-current:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.rb-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rb-current svg { flex: none; transition: transform .2s var(--ease-out); }
+.rb-current[aria-expanded="true"] svg { transform: rotate(180deg); }
+.rb-left { flex: none; color: var(--text-subtle); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.rb-menu { position: absolute; top: calc(100% + var(--space-3)); left: 50%; transform: translateX(-50%); width: min(28rem, calc(100vw - 2rem)); max-height: calc(100dvh - 8rem); overflow-y: auto; margin: 0; padding: var(--space-2); list-style: none; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.rb-menu a { box-sizing: border-box; display: flex; align-items: center; gap: var(--space-3); min-height: var(--control-md); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); color: var(--text); text-decoration: none; font-size: 0.9375rem; line-height: 1.35; }
+.rb-menu a:hover { background: var(--surface-sunken); text-decoration: none; }
+.rb-menu a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.rb-menu a[aria-current] { background: var(--primary-soft); color: var(--primary-text); font-weight: 600; }
+.rb-num { flex: none; min-width: 1.25em; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+.rb-menu a[aria-current] .rb-num, .rb-menu a[aria-current] .rb-time { color: inherit; }
+.rb-title { flex: 1; min-width: 0; }
+.rb-time { flex: none; font-size: 0.8125rem; color: var(--text-subtle); }
+/* Narrow screens: the section takes the crumb's place, the time left goes, the menu spans the screen */
+@media (max-width: 640px) {
+  html[data-rb="full"] .site-nav .nav-crumb, .rb-left { display: none; }
+  .rb-anchor { position: static; }
+  .rb-menu { position: fixed; top: calc(var(--rb-nav, 4.5rem) + var(--space-3)); left: var(--space-4); right: var(--space-4); width: auto; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .site-nav, .rb-track, .rb-nav, .rb-current svg, .rb-seg::before { transition: none; } }
+@media print { .rb-track, .rb-nav { display: none; } }
 
 /* Print: black on white, no chrome, show where links go */
 @media print {
