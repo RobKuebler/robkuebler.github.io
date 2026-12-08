@@ -123,22 +123,124 @@ document.querySelectorAll('.code pre, figure.formula, .tbl-wrap, figure.diagram'
   sync();
 });
 
-// Contents list: long articles get a collapsed list of their sections under the opening.
-const sections = [...document.querySelectorAll('.prose > h2')];
-if (sections.length >= 5) {
-  const toc = document.createElement('details');
-  toc.className = 'toc';
-  toc.innerHTML = '<summary>In this article</summary><ol></ol>';
-  sections.forEach((h) => {
+// Reading bar (replaces the old contents list): articles with 4+ sections get a line of sections, each as wide as its reading time and filled as you read.
+// Over the opening and after the end nothing changes. Reading down, the site nav slides away and only the line stays at the top edge;
+// scrolling up brings the nav back with the line under it and, in its middle, the current section (a button that opens the full list) and the time left.
+// The state lives on <html data-rb="hidden|line|full">, see .rb-* in writing.css.
+const readingSections = [...document.querySelectorAll('.prose > h2')];
+const readingProse = document.querySelector('.prose'), readingNav = document.querySelector('.site-nav .container');
+if (readingProse && readingNav && readingSections.length >= 4) readingBar(readingProse, readingSections, readingNav);
+
+function readingBar(prose, heads, navRow) {
+  const WPM = 230, SCROLL_SLACK = 6, root = document.documentElement, nav = navRow.parentElement;
+  const words = (el) => {
+    const t = el.cloneNode(true);
+    t.querySelectorAll('.katex-mathml, .copy-btn').forEach((n) => n.remove());
+    return (t.textContent.match(/\S+/g) || []).length;
+  };
+  // One part per h2, plus the intro before the first heading. Each part counts the words up to the next heading.
+  const parts = [{ title: 'Introduction', href: '#main', start: null, words: 0 }, ...heads.map((h) => ({ title: h.textContent.trim(), href: '#' + h.id, start: h, words: 0 }))];
+  let k = 0;
+  for (const el of prose.children) {
+    if (el === heads[k]) k++;
+    else if (!el.matches('.copy-bar')) parts[k].words += words(el);
+  }
+  if (parts[0].words < 15) parts.shift();
+  const total = parts.reduce((s, p) => s + p.words, 0) || 1;
+
+  const track = document.createElement('div');
+  track.className = 'rb-track';
+  track.setAttribute('aria-hidden', 'true');
+  const ctl = document.createElement('div');
+  ctl.className = 'rb-nav';
+  ctl.innerHTML = '<div class="rb-anchor"><button type="button" class="rb-current" aria-expanded="false" aria-controls="rb-menu"><span class="rb-label"></span>'
+    + ICON('<path d="m6 9 6 6 6-6"/>') + '</button>'
+    + '<ol class="rb-menu" id="rb-menu" aria-label="Sections" hidden></ol></div><span class="rb-left"></span>';
+  const menu = ctl.querySelector('.rb-menu'), btn = ctl.querySelector('.rb-current'), label = ctl.querySelector('.rb-label'), left = ctl.querySelector('.rb-left');
+  let n = 0;
+  const rows = parts.map((p) => {
+    const seg = document.createElement('a');
+    seg.className = 'rb-seg';
+    seg.href = p.href;
+    seg.title = p.title;
+    seg.tabIndex = -1;
+    seg.style.flexGrow = Math.max(p.words, total * 0.03);  // very short sections stay wide enough to hit
+    seg.innerHTML = '<span class="rb-fill"></span>';
+    track.append(seg);
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.href = '#' + h.id;
-    a.textContent = h.textContent;
+    a.href = p.href;
+    a.innerHTML = '<span class="rb-num"></span><span class="rb-title"></span><span class="rb-time"></span>';
+    a.querySelector('.rb-num').textContent = p.start ? ++n : '';
+    a.querySelector('.rb-title').textContent = p.title;
+    a.querySelector('.rb-time').textContent = Math.max(1, Math.round(p.words / WPM)) + ' min';
     li.append(a);
-    toc.querySelector('ol').append(li);
+    menu.append(li);
+    return { fill: seg.firstChild, item: a };
   });
-  const first = document.querySelector('.prose > h2');
-  first.before(toc);
+
+  // Only a scroll up the reader made counts (wheel, touch, keys, scrollbar): layout shifts and the page end also move scrollY.
+  let open = false, current = -1, lastY = scrollY, queued = false, lastInput = 0, hovering = false, lastPointer = 'mouse';
+  const touched = () => { lastInput = performance.now(); };
+  ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, touched, { passive: true }));
+  const setState = (s) => { if (root.dataset.rb !== s) root.dataset.rb = s; };
+  const toggle = (on) => {
+    open = on;
+    menu.hidden = !on;
+    btn.setAttribute('aria-expanded', on);
+    if (on) setState('full');
+  };
+  const measure = () => root.style.setProperty('--rb-nav', nav.offsetHeight + 'px');
+
+  function update() {
+    queued = false;
+    const line = innerHeight * 0.3;  // what you are reading sits about a third down the screen
+    const box = prose.getBoundingClientRect();
+    const tops = parts.map((p) => (p.start ? p.start.getBoundingClientRect().top : box.top));
+    let cur = 0, wordsLeft = 0;
+    parts.forEach((p, i) => {
+      const top = tops[i], end = i + 1 < parts.length ? tops[i + 1] : box.bottom;
+      const f = Math.min(1, Math.max(0, (line - top) / Math.max(1, end - top)));
+      rows[i].fill.style.transform = 'scaleX(' + f + ')';
+      if (top <= line) cur = i;
+      wordsLeft += p.words * (1 - f);
+    });
+    if (cur !== current) {
+      if (current >= 0) rows[current].item.removeAttribute('aria-current');
+      rows[cur].item.setAttribute('aria-current', 'location');
+      label.textContent = parts[cur].title;
+      current = cur;
+    }
+    left.textContent = Math.max(1, Math.ceil(wordsLeft / WPM)) + ' min left';
+
+    const dy = scrollY - lastY;
+    if (Math.abs(dy) > SCROLL_SLACK) lastY = scrollY;
+    if (box.top > line || box.bottom < line) { if (open) toggle(false); setState('hidden'); }
+    else if (open || hovering || nav.querySelector(':focus-visible') || (dy < -SCROLL_SLACK && performance.now() - lastInput < 600)) setState('full');
+    else if (dy > SCROLL_SLACK || root.dataset.rb === 'hidden') setState('line');
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+
+  btn.addEventListener('click', () => toggle(!open));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggle(false); });
+  document.addEventListener('click', (e) => { if (open && !ctl.contains(e.target)) toggle(false); });
+  ctl.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { toggle(false); btn.focus(); } });
+  nav.addEventListener('focusin', () => { if (root.dataset.rb === 'line') setState('full'); });
+  // The line works while reading down too: with a mouse a click on a segment jumps there (the line stays put under the pointer, it thickens and names
+  // the section on hover); on touch the 4px line is too thin to aim at, so the first tap brings back the nav and its menu, the next one jumps.
+  // While the mouse is on the nav it stays.
+  nav.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+  nav.addEventListener('pointerleave', () => { hovering = false; });
+  track.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; });
+  track.addEventListener('click', (e) => { if (lastPointer !== 'mouse' && root.dataset.rb === 'line') { e.preventDefault(); setState('full'); } });
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', () => { measure(); queue(); });
+  const wordmark = navRow.querySelector('.wordmark');
+  if (wordmark) wordmark.after(ctl); else navRow.prepend(ctl);
+  document.body.append(track);
+  setState('hidden');
+  measure();
+  update();
 }
 
 // Diagrams: "Copy image" button. Renders the figure's SVG (current frame, resolved colours, embedded Figtree) onto a framed PNG and puts it on the clipboard; falls back to a download.
