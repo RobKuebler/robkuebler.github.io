@@ -16,6 +16,8 @@
   --dg-note: var(--primary-text);
   text-align: center;
 }
+.diagram > svg.dg-m { display: none; }  /* phone variants: swapped in by the container query below */
+@container (max-width: 520px) { .diagram > svg.dg-d { display: none; } .diagram > svg.dg-m { display: block; } }
 .diagram > svg { display: block; margin-inline: auto; max-width: 100%; height: auto; overflow: visible; font-family: var(--font-text); }
 
 .dg-t { fill: var(--dg-ink); font-size: calc(0.9375rem * var(--dg-boost, 1)); font-weight: 500; font-variant-numeric: tabular-nums; }
