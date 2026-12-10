@@ -11,11 +11,10 @@
 .hero-status { margin-top: var(--space-6); display: flex; align-items: baseline; gap: var(--space-2); font-size: 0.9375rem; line-height: 1.5; font-weight: 600; color: var(--text-muted); }
 .status-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--success-text); transform: translateY(-1px); }
 .hero-actions { margin-top: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
-.hero-divider { width: 1px; height: 28px; background: var(--border-strong); margin-inline: var(--space-3); }
-.hero-profiles { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); }
+.hero-profiles { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-top: var(--space-2); }
 .profile-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-md); color: var(--text-muted); font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
 .profile-link:hover { color: var(--text); text-decoration: none; }
-@media (max-width: 720px) { .hero-divider { display: none; } .hero-profiles { flex-basis: 100%; display: grid; grid-template-columns: repeat(2, max-content); gap: 0 var(--space-8); } }
+@media (max-width: 720px) { .hero-profiles { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 var(--space-8); } }
 .hero .portrait { margin-inline: auto; }
 /* Hero numbers: a plain ruled row, no tiles */
 .stats { margin: var(--space-16) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--space-8); }

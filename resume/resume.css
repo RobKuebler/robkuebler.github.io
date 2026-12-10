@@ -1,0 +1,10 @@
+/* ─── Resume page (resume/) ─── Builds on shared.css. Semantic tokens only. */
+.cv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: var(--space-8); align-items: start; }
+.cv-card { gap: var(--space-2); padding: var(--space-8); }
+.cv-card .eyebrow { margin-bottom: 0; }
+.cv-actions { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.cv-pages { margin-top: var(--space-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.cv-pages a { display: block; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow .25s var(--ease-out); }
+.cv-pages a:hover { box-shadow: var(--shadow-md); }
+.cv-pages img { display: block; width: 100%; height: auto; }
+@media (max-width: 720px) { .cv-card { padding: var(--space-5); } .cv-actions .btn { flex: 1 1 100%; justify-content: center; } }
