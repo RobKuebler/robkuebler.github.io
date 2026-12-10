@@ -1,9 +1,0 @@
-# Round 2: plots, tables, formulas (2026-12-05)
-
-Goal: turn more static images in writing/*/index.html into HTML/SVG/KaTeX. Only a hand-picked subset was applied; the rest is built and waiting.
-
-- **Applied:** formulas 7, 8, 9, 13; table 7; figures #1421 #1412 #1491 (reuses the EBM chart, #538) #1280 #1281 #1283 #1276 #372 #1487 #1492 #1267 #1409 #1057 #1054. Allow-list: `APPROVED_N` in specs/index.mjs. Their original images were deleted; get them from git history (the commit before "Convert more figures…").
-- **Built but not applied:** about 185 more plots/diagrams (specs/n1..n13.mjs), tables and formulas (new/tables-*.json, new/formulas-*.json). Their original images are still in the articles, so the side-by-side page works: `node tools/diagrams/server.mjs 8001`, open http://localhost:8001/review (original left, rewrite right, "Fix this" button; notes land in feedback.jsonl). Rows already applied are hidden.
-- **To convert more:** add the ids to `APPROVED_N`; for tables/formulas copy the entry from new/*.json into tools/tables.json / formulas.json; then `node tools/apply_diagrams.mjs`, `node tools/apply_tables.mjs` and re-run `node tools/diagrams/boost-check.mjs`. Do not run apply_formulas.mjs blindly: its inline-math step once swallowed paragraphs.
-- **Left as images on purpose** (186 listed with reasons on the review page): real program output (forecasts, MCMC posteriors, training curves), game frames, terminal/UI screenshots, paper figures with measured data, photos. Plots in the "approximated" set are redrawn from the picture or simulated, not the exact data.
-- inventory.json lists every image that was in the articles at that time (idx, id, hint); manifest.json maps ids to files; the new `plot` primitive (plot, plotgrid, plotframes, pie) lives in tools/lib/diagrams-render.mjs.
