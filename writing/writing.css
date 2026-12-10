@@ -204,8 +204,9 @@ html[data-rb="hidden"] .rb-track { opacity: 0; visibility: hidden; pointer-event
 .rb-fill { background: var(--primary-text); transform: scaleX(0); transform-origin: left; }
 .rb-seg:hover::before, .rb-seg:hover .rb-fill { height: 8px; }
 /* The control in the nav's middle: invisible until "full" */
+.site-nav .wordmark { flex: none; white-space: nowrap; }  /* the name stays on one line whatever the section label is */
 .rb-nav { display: flex; align-items: center; gap: var(--space-4); min-width: 0; transition: opacity .2s, visibility .2s; }
-html:not([data-rb="full"]) .rb-nav { opacity: 0; }
+html:not([data-rb="full"]) .rb-nav { opacity: 0; pointer-events: none; }
 .rb-anchor { position: relative; display: flex; min-width: 0; }
 .rb-current { display: flex; align-items: center; gap: var(--space-2); min-width: 0; min-height: var(--control-md); box-sizing: border-box; padding-inline: var(--space-3); border: 0; border-radius: var(--radius-md); background: none; color: var(--text); font: 600 0.9375rem/1.3 var(--font-text); cursor: pointer; }
 .rb-current:hover, .rb-current[aria-expanded="true"] { background: var(--surface-sunken); }
