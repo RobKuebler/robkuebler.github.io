@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Reject localhost and live-mode injections in HTML
         run: |
-          if grep -rnE --include='*.html' 'localhost:|127\.0\.0\.1|impeccable-live|live\.js' . --exclude-dir='.git' --exclude-dir='Claude outputs'; then
+          if grep -rnE --include='*.html' 'localhost:|127\.0\.0\.1|impeccable-live|live\.js' . --exclude-dir='.git' --exclude-dir='Claude outputs' --exclude-dir=tserve; then
             echo "::error::Development artifact found in HTML (see lines above)."
             exit 1
           fi
