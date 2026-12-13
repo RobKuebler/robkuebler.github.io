@@ -1,13 +1,14 @@
 #!/usr/bin/env node
-// Builds writing/<slug>/index.html from source.md + cells.json (written by run_cells.py). Run ./build.sh, not this file alone:
-// the figures are filled in afterwards by tools/plots/build.py --apply.
+// Builds writing/<slug>/index.html from source.md + cells.json (written by run_cells.py) and the figure SVGs that
+// tools/plots/build.py renders into tools/plots/out/<slug>/. Run ./build.sh, not this file alone.
 // Metadata (title, subtitle, date, canonical, tags) comes from writing/articles.json.
 //
 // source.md: paragraphs, "## "/"### "/"#### " headings, "> " quote, "1. " lists, $inline$ and $$display$$ math (one line),
 // **bold**, *italic*, `code`, [links](url), and one-line directives:
 //   @code <cell>          the cell's code          @out <cell>    its printed output
 //   @table <cell> | cap   its printed DataFrames as tables (other printed lines as output blocks)
-//   @fig <name> | cap     placeholder for tools/plots/figs/<slug>.py (registered as "img/<name>.webp")
+//   @fig <name> | cap     a figure from tools/plots/figs/<slug>.py (registered there as "img/<name>.webp")
+//   @pair <name> <cell> | cap   that figure and the cell's printed DataFrame side by side (stacked on phones)
 // A paragraph starting with **Note:** or **Important:** becomes a note callout.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -22,6 +23,13 @@ const katex = createRequire(import.meta.url)(join(ROOT, "assets/vendor/katex-0.1
 const meta = JSON.parse(readFileSync(join(ROOT, "writing/articles.json"), "utf8"))[SLUG];
 const cells = JSON.parse(readFileSync(join(HERE, "cells.json"), "utf8"));
 const src = readFileSync(join(HERE, "source.md"), "utf8");
+const PLOTS = join(ROOT, "tools/plots");
+const figs = JSON.parse(readFileSync(join(PLOTS, "out", SLUG, "manifest.json"), "utf8"));
+const svg = (name) => {
+  const f = figs.find((m) => m.src === "img/" + name + ".webp");
+  if (!f) throw new Error("no figure " + name);
+  return readFileSync(join(ROOT, f.svg), "utf8");
+};
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tex = (t, display = false) => katex.renderToString(t, { displayMode: display, throwOnError: true, strict: "ignore" });
@@ -56,7 +64,13 @@ for (const block of src.split(/\n\s*\n/)) {
   else if ((m = head.match(/^@out (\S+)$/))) out.push(codeBlock(esc(cell(m[1]).output), "Output"));
   else if ((m = head.match(/^@table (\S+)$/))) {
     for (const p of cell(m[1]).pieces) out.push(p.table ? table(p.table, cap) : codeBlock(esc(p.text), "Output"));
-  } else if ((m = head.match(/^@fig (\S+)$/))) out.push('<figure><img src="img/' + m[1] + '.webp" alt=""><figcaption>' + inline(cap) + "</figcaption></figure>");
+  } else if ((m = head.match(/^@fig (\S+)$/))) {
+    out.push('<figure class="diagram" data-src="img/' + m[1] + '.webp">' + svg(m[1]) + "<!--/dg--><figcaption>" + inline(cap) + "</figcaption></figure>");
+  } else if ((m = head.match(/^@pair (\S+) (\S+)$/))) {
+    const spec = cell(m[2]).pieces.find((p) => p.table).table;
+    out.push('<figure class="table table--wide pair"><div class="pair-grid"><div class="diagram">' + svg(m[1]) + "</div>" +
+      renderInner(spec) + "</div><figcaption>" + inline(cap) + "</figcaption></figure>");
+  }
   else if ((m = b.match(/^\$\$(.+)\$\$$/s))) out.push('<figure class="formula">' + tex(m[1].trim(), true) + "</figure>");
   else if ((m = b.match(/^(#{2,4}) (.+)$/))) {
     const n = m[1].length, id = n < 4 ? ' id="' + slugify(m[2]) + '"' : "";
@@ -94,6 +108,7 @@ const page = `<!DOCTYPE html>
   <link rel="stylesheet" href="/writing/writing.css" />
   <link rel="stylesheet" href="/writing/diagrams.css" />
   <link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css" />
+  <style>.pair-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center}.pair-grid>*{min-width:0}@media (max-width:899px){.pair-grid{grid-template-columns:minmax(0,1fr)}}</style>
   <script src="/shared.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />

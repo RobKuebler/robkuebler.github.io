@@ -1,6 +1,6 @@
 Imagine you are the data scientist of a small bike-sharing company. The city has five stations, grouped into two districts: **Cathedral** and **Market Square** are in the Old Town, **Harbor**, **Park**, and **University** are in Riverside. Every evening, you have to forecast the number of rentals for the next days, for each station, each district, and the whole city. That makes eight time series.
 
-@fig history | The city total and the two districts over the last six weeks, followed by the raw 7-day forecasts (dashed).
+@fig history | All eight time series over the last six weeks, each followed by the raw 7-day forecast of its own model (dashed).
 
 You are a responsible data scientist, so you train one model per time series, eight models in total. For tomorrow, they say the following:
 
@@ -20,7 +20,11 @@ In this article, I will show you a reconciliation method that uses all eight for
 
 Let us call the vector with our eight raw forecasts $y_\text{raw}$, with the city total first, then the two districts, then the five stations, just as in the code above.
 
-The structure of the hierarchy goes into the **summation matrix** $S$. It has one row per time series and one column per station. Row $i$ tells you which stations you have to add up to get series $i$.
+The structure of the hierarchy goes into the **summation matrix** $S$. It has one row per time series and one column per station, and it encodes the hierarchy like this:
+
+@pair hierarchy _S_table | The hierarchy and its summation matrix $S$.
+
+Read it row by row: the row Old Town has a 1 under Cathedral and Market Square, so the Old Town is the sum of these two stations. The row of a station has a single 1 under itself. In NumPy, this is just:
 
 @code S
 
@@ -44,11 +48,15 @@ And that is the point: in both cases, **you pick $M$ by hand**. But why should a
 
 Here is a more direct idea. We want coherent forecasts $S w$ that are as close to our raw forecasts as possible. So let us just search for the $w$ that minimizes the distance between them:
 
-$$\min_{w} \lVert y_\text{raw} - S w \rVert_2^2 = \min_{w} \sum_{i=1}^{8} \left(y_{\text{raw},i} - (S w)_i\right)^2.$$
+$$\min_{w} \lVert y_\text{raw} - S w \rVert_2^2.$$
 
 In words: nudge the raw forecasts as little as possible (measured by the sum of squared changes) until they add up.
 
-Does this ring a bell? This is exactly the problem of **linear regression**. The summation matrix $S$ plays the role of the feature matrix, the raw forecasts $y_\text{raw}$ are the targets, and the station forecasts $w$ are the coefficients. We have 8 "observations" and 5 "features". So we can just use the old formula for the ordinary least squares (OLS) solution, which I derived in my [theoretical deep dive into linear regression](https://towardsdatascience.com/theoretical-deep-dive-into-linear-regression-e53c579aef5b/):
+Does this ring a bell? Maybe it does if I rename the variables a bit:
+
+$$\min_{w} \lVert y - X w \rVert_2^2.$$
+
+That's what you solve every time you fit a linear model via ordinary least squares! The summation matrix $S$ plays the role of the feature matrix $X$, the raw forecasts $y_\text{raw}$ are the targets $y$, and the station forecasts $w$ are the coefficients. We have 8 "observations" and 5 "features". So we can just use the old formula for the ordinary least squares (OLS) solution, which I derived in my [theoretical deep dive into linear regression](https://towardsdatascience.com/theoretical-deep-dive-into-linear-regression-e53c579aef5b/):
 
 $$w^* = (S^\top S)^{-1} S^\top y_\text{raw}.$$
 
@@ -60,21 +68,7 @@ There is also a nice geometric picture of this. All coherent forecasts $S w$ for
 
 @fig projection | OLS reconciliation is the orthogonal projection of the raw forecast onto the plane of coherent forecasts. Bottom-up also produces coherent forecasts, but not the closest ones.
 
-#### A tiny example
-
-Before we throw the formula at the bike data, let us look at the smallest hierarchy possible: a total that is the sum of two series $A$ and $B$. Let us say that the raw forecasts are 100 for the total, 45 for $A$, and 50 for $B$. They do not add up, since $45 + 50 = 95$, so we are off by $d = 100 - 95 = 5$.
-
-This translates to the following Python code:
-
-@code mini
-
-@out mini
-
-OLS takes the discrepancy $d = 5$ and splits it evenly among the three forecasts: $A$ and $B$ go up by $d / 3 \approx 1.67$ each, and the total goes down by $d / 3$. Beautiful. Nobody has to carry the full blame, everyone moves a little. And you can check that this is true for any numbers, not only for this example.
-
-#### Back to the bikes
-
-For our bike hierarchy, it is the same two lines of code:
+For our bikes, this is just two lines of code:
 
 @code ols
 
@@ -92,7 +86,11 @@ Now, every forecast moves a bit, but no forecast moves a lot. The Old Town forec
 
 Plain OLS treats all eight forecasts the same. But in practice, you often care about some of them more than about others. Maybe your finance team has already put the city total into their plan, and you do not want to move it anymore. Or maybe the operations team plans the trucks per station, so the station forecasts should stay as they are, while the district totals are only nice to have.
 
-The fix is simple: give every forecast a weight $\lambda_i > 0$ that says how much it hurts to move it.
+To see how, let us write the OLS objective as a sum with one term per time series:
+
+$$\lVert y_\text{raw} - S w \rVert_2^2 = \sum_{i=1}^{8} \left(y_{\text{raw},i} - (S w)_i\right)^2.$$
+
+Here, $y_{\text{raw},i}$ is the raw forecast of series $i$, and $(S w)_i$ is the $i$-th entry of $S w$, the reconciled forecast of series $i$. So each term is the squared change of one forecast, and all eight changes count the same. The fix is simple: give every forecast a weight $\lambda_i > 0$ that says how much it hurts to move it.
 
 $$\min_{w} \sum_{i=1}^{8} \lambda_i \left(y_{\text{raw},i} - (S w)_i\right)^2.$$
 
@@ -110,7 +108,7 @@ Here is how you could do it in Python. Let us try two extreme settings: a **soft
 
 @fig steering | The weights decide who moves. Plain OLS spreads the changes, soft top-down protects the city total, soft bottom-up protects the stations.
 
-Look at the first row: with soft top-down, the city total moves by only 0.04 rentals, and the others pick up the difference. With soft bottom-up, the stations move by at most 0.10 rentals, and the result is almost exactly bottom-up. And if you let the weight go to infinity, soft bottom-up becomes exactly bottom-up.
+Look at the first row: with soft top-down, the city total moves by only 0.04 rentals, and the others pick up the difference. With soft bottom-up, the stations move by at most 0.10 rentals, and the totals end up almost where bottom-up put them: the Old Town moves by 10.50 rentals here and by 10.7 with bottom-up. And if you let the weight go to infinity, soft bottom-up becomes exactly bottom-up.
 
 **Important:** Soft top-down is **not** the classic top-down approach from the previous article. Classic top-down distributes the city total by historical proportions. Soft top-down only makes sure that the city total stays (almost) where it is, and spreads the remaining changes over the other forecasts the same way OLS would do it.
 
@@ -120,7 +118,7 @@ You can set the weights by hand, based on what your stakeholders care about, as 
 
 $$\lambda_i = \frac{1}{\sigma_i^2},$$
 
-where $\sigma_i^2$ is the variance of the forecast errors of series $i$. Then, a forecast with a small error gets a large weight. You can estimate $\sigma_i^2$ on a backtest, as we will do later. sktime's `wls_var` method uses the same idea, but estimates $\sigma_i^2$ from the in-sample residuals of the fitted models. Another variant, `wls_str`, sets $\lambda_i$ to one over the number of stations that series $i$ sums up, so the city total gets the smallest weight. If you go one step further and also use the correlations between the forecast errors, you end up with the famous **MinT** method by Wickramasuriya et al. [1], which replaces $W$ with the inverse of the full error covariance matrix.
+where $\sigma_i^2$ is the variance of the forecast errors of series $i$. Then, a forecast with a small error gets a large weight. You can estimate $\sigma_i^2$ on a backtest, as we will do later. A simpler heuristic, often called structural scaling, sets $\lambda_i$ to one over the number of stations that series $i$ sums up, so the city total gets the smallest weight. If you go one step further and also use the correlations between the forecast errors, you end up with the famous **MinT** method by Wickramasuriya et al. [1], which replaces $W$ with the inverse of the full error covariance matrix.
 
 ## Reconciliation in sktime
 
@@ -130,47 +128,25 @@ So far, we did everything by hand with NumPy. In practice, you can let [sktime](
 
 @table data | The first rows of the station data.
 
-sktime expects hierarchical data in a pandas DataFrame with a MultiIndex, one level per hierarchy level plus the time index. The `Aggregator` adds the district and city totals for us, marked with `__total`:
-
-@code aggregate
-
-@out aggregate
-
-Now we can produce the raw forecasts. Any sktime forecaster works, and sktime automatically fits one copy per time series. I use exponential smoothing with a weekly seasonality here. These are the raw forecasts from the beginning of the article, by the way.
-
-@code raw
-
-@table raw | Raw forecasts for the first three days. The first column is the one we have been working with.
-
-To reconcile, wrap the forecaster into a `ReconcilerForecaster` and choose a method:
+In sktime, reconciliation is a transformation that you chain with a forecaster via `*`. The `Aggregator` adds the district and city totals (marked with `__total`), then the forecaster fits one model per time series, eight in total, and the `OptimalReconciler` reconciles their forecasts:
 
 @code sk_ols
 
-@table sk_ols | OLS-reconciled forecasts from sktime.
+@table sk_ols | OLS-reconciled forecasts from sktime for the first three days.
 
-The first column looks familiar: these are the same numbers as in our NumPy table from before, up to rounding (we typed in the raw forecasts with one decimal). Let us check this properly for all seven days:
+The first column looks familiar: these are the same numbers as in our NumPy table, up to rounding. The raw forecasts at the beginning of the article came from exactly this forecaster, I only typed them in with one decimal.
 
-@code sk_check
-
-@out sk_check
-
-Looking good! Besides `"ols"`, the `method` parameter accepts `"bu"`, `"td_fcst"`, `"wls_str"`, `"wls_var"`, `"mint_cov"`, and `"mint_shrink"` (the default), among others.
-
-What about our own weights? `ReconcilerForecaster` does not take them, but its building block `OptimalReconciler` does. It expects an error covariance matrix $\Sigma$ instead of weights, and it computes the same thing as our formula with $W = \Sigma^{-1}$. For a diagonal matrix, this just means that the weights become variances: $\Sigma = \operatorname{diag}(1 / \lambda_1, \ldots, 1 / \lambda_8)$. Combined with a forecaster via `*`, we get a forecaster that predicts and reconciles in one go:
+For our own weights, `OptimalReconciler` expects an error covariance matrix $\Sigma$ instead of weights, and it uses $W = \Sigma^{-1}$ in our formula. For a diagonal matrix, this just means that the weights become variances: $\Sigma = \operatorname{diag}(1 / \lambda_1, \ldots, 1 / \lambda_8)$.
 
 @code sk_weights
 
 @table sk_weights | Soft top-down in sktime: the city total stays at the raw forecast of 619.1.
 
-And again, we get the same numbers as with our own function:
-
-@code sk_weights_check
-
-@out sk_weights_check
+Again, these are the numbers from our own `reconcile` function. If you want to try other strategies, sktime has a few more reconcilers that work the same way, for example `BottomUpReconciler`, `TopdownReconciler`, and `NonNegativeOptimalReconciler`.
 
 ## When Does OLS Beat Bottom-Up?
 
-Making forecasts coherent is nice, but does it make them better? As so often, the answer is: it depends. Let us find out with a simulation. In each run, we draw true station rentals, add them up to get the true values of all eight series, and create raw forecasts by adding noise. The size of the noise per series tells us how good the model for this series is. This way, we control exactly which forecasts are good and which are bad. We repeat this 10,000 times and measure the root mean squared error (RMSE) of each series.
+Let us be clear about one thing first: we reconcile to get numbers that add up, so that the operations team and the finance team plan with the same forecasts. Better accuracy is not the goal. But sometimes, reconciled forecasts are even more accurate than the raw ones, which is a nice bonus. When does this happen? As so often, the answer is: it depends. Let us find out with a simulation. In each run, we draw true station rentals, add them up to get the true values of all eight series, and create raw forecasts by adding noise. The size of the noise per series tells us how good the model for this series is. This way, we control exactly which forecasts are good and which are bad. We repeat this 10,000 times and measure the root mean squared error (RMSE) of each series.
 
 @code sim
 
@@ -202,28 +178,18 @@ But we know how to fix this. Let us estimate the error variances on a backtest o
 
 The weights show that the station forecasts are about 60 times more trustworthy than the city total. With these weights, weighted least squares beats bottom-up on all eight series. It keeps the good station forecasts (almost) as they are, but still squeezes a bit of information out of the bad totals.
 
-#### Steering with weights
-
-Let us go back to the first scenario, where all models are equally good, but now with the soft top-down weights from before. Your finance team wants a city total that does not move after reconciliation.
-
-@code sim_steer
-
-@table sim_steer | RMSE per series for plain OLS and soft top-down (lower is better).
-
-With plain OLS, the city total moves by 5.13 rentals on average. With soft top-down, it moves by only 0.09 rentals. Of course, this has a price: the RMSE of the city total goes back to about 10, the level of the raw forecast, since we told the optimizer not to touch it. But all the other series still improve compared to the raw forecasts, so you get coherent forecasts that keep your finance team happy.
-
 ## Conclusion
 
 In this article, we have seen that forecast reconciliation can be written as a least squares problem. Instead of picking forecasts by hand and throwing away the rest, as bottom-up and top-down do, we search for the coherent forecasts that are closest to all raw forecasts. The solution is the good old OLS formula with the summation matrix $S$ as the feature matrix, so you can compute it in a single line of NumPy.
 
-With weights, you can decide which forecasts may move and which should stay where they are. Large weights on the city total give you a soft top-down, large weights on the stations a soft bottom-up, and weights based on the error variances let the data decide. In our simulations, plain OLS won when all models were equally good, bottom-up won when the aggregate models were bad, and weighted least squares with estimated weights beat bottom-up even then.
+With weights, you can decide which forecasts may move and which should stay where they are. Large weights on the city total give you a soft top-down, large weights on the stations a soft bottom-up, and weights based on the error variances let the data decide. Coherence is the goal, but accuracy can come as a bonus. In our simulations, plain OLS beat bottom-up when all models were equally good, bottom-up won when the aggregate models were bad, and weighted least squares with estimated weights beat bottom-up even then.
 
-In sktime, `ReconcilerForecaster` gives you OLS and its weighted variants out of the box, and `OptimalReconciler` lets you plug in your own weights.
+In sktime, you get all of this by putting an `OptimalReconciler` in front of your forecaster, with or without your own weights.
 
 ## Homework
 
-1. In the tiny example with a total and the two series $A$ and $B$, OLS split the discrepancy $d$ into three equal parts. Give the three forecasts the weights $\lambda_\text{total}$, $\lambda_A$, and $\lambda_B$, and find out how $d$ is split now. Hint: it has to do with $1 / \lambda$.
-2. Reconciled forecasts can become negative, which makes no sense for rentals. Try `method="ols:nonneg"` in sktime on a hierarchy with stations that rent out only a few bikes per day.
+1. Take the smallest hierarchy possible: a total that is the sum of two series $A$ and $B$, with raw forecasts 100 for the total, 45 for $A$, and 50 for $B$. They are off by $d = 100 - 45 - 50 = 5$. Compute the OLS-reconciled forecasts. How is $d$ split among the three forecasts? Then give them the weights $\lambda_\text{total}$, $\lambda_A$, and $\lambda_B$ and find out how $d$ is split now.
+2. Reconciled forecasts can become negative, which makes no sense for rentals. Try sktime's `NonNegativeOptimalReconciler` on a hierarchy with stations that rent out only a few bikes per day.
 
 ## References
 

@@ -15,21 +15,50 @@ with contextlib.redirect_stdout(io.StringIO()):
 LABELS = ["City total", "Old Town", "Riverside", "Cathedral", "Market Square", "Harbor", "Park", "University"]
 
 
+PANELS = [(("__total", "__total"), "City total"), (("old_town", "__total"), "Old Town"),
+          (("riverside", "__total"), "Riverside"), (("old_town", "cathedral"), "Cathedral"),
+          (("old_town", "market_square"), "Market Square"), (("riverside", "harbor"), "Harbor"),
+          (("riverside", "park"), "Park"), (("riverside", "university"), "University")]
+
+
 @figure("img/history.webp",
-        alt="Daily bike rentals of the whole city and of the two districts, Riverside and Old Town, for the last six weeks, each followed by a dashed 7-day forecast from its own exponential smoothing model.")
+        alt="Eight small charts, one per time series: the city total, the districts Old Town and Riverside, and the five stations Cathedral, Market Square, Harbor, Park and University. Each shows the daily rentals of the last six weeks and a dashed 7-day forecast from its own exponential smoothing model.")
 def history():
+    import matplotlib.pyplot as plt
+    import matplotlib.dates as mdates
     y, raw = A["y"], A["y_pred_raw"]
-    fig, ax = fig_ax(640, 360)
-    for key, label, colour in [(("__total", "__total"), "City total", C.primary),
-                               (("riverside", "__total"), "Riverside", C.c4),
-                               (("old_town", "__total"), "Old Town", C.c1)]:
+    fig, axes = plt.subplots(4, 2, figsize=(640 / 72, 640 / 72), sharex=True)
+    for ax, (key, title) in zip(axes.ravel(), PANELS):
         hist = y.loc[key]["rentals"].iloc[-42:]
         fc = raw.loc[key]["rentals"]
-        ch.lines(ax, [(label, (hist.index, hist.values), colour)], weight="thin")
-        ch.lines(ax, [(None, (np.r_[hist.index[-1:], fc.index], np.r_[hist.values[-1:], fc.values]), colour)], dashed=True)
-    ax.set_ylabel("rentals per day")
-    ax.set_ylim(0, None)
-    ax.xaxis.set_major_formatter(__import__("matplotlib.dates", fromlist=["x"]).DateFormatter("%b %d"))
+        colour = C.primary if key[1] == "__total" else C.c4
+        ch.lines(ax, [(None, (hist.index, hist.values), C.muted)], weight="thin")
+        ch.lines(ax, [(None, (np.r_[hist.index[-1:], fc.index], np.r_[hist.values[-1:], fc.values]), colour)], dashed=True, weight="thin")
+        ax.set_title(title, fontsize=14)
+        ax.set_ylim(0, None)
+        ax.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=0, interval=2))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+    fig.tight_layout(h_pad=1.2)
+    return fig
+
+
+@figure("img/hierarchy.webp",
+        alt="The hierarchy as a tree: the city total at the top, below it the districts Old Town and Riverside, below Old Town the stations Cathedral and Market Square, below Riverside the stations Harbor, Park and University.")
+def hierarchy():
+    fig, ax = fig_ax(440, 260)
+    pos = {"City total": (2.4, 2), "Old Town": (0.62, 1), "Riverside": (3.85, 1),
+           "Cathedral": (0, 0), "Market\nSquare": (1.25, 0), "Harbor": (2.65, 0), "Park": (3.85, 0), "University": (5.05, 0)}
+    edges = [("City total", "Old Town"), ("City total", "Riverside"), ("Old Town", "Cathedral"), ("Old Town", "Market\nSquare"),
+             ("Riverside", "Harbor"), ("Riverside", "Park"), ("Riverside", "University")]
+    for a, b in edges:
+        (x0, y0), (x1, y1) = pos[a], pos[b]
+        ax.plot([x0, x1], [y0 - 0.17, y1 + 0.17], color=C.axis, lw=1.5, zorder=1)  # raw: tree edge
+    for name, (x, y_) in pos.items():
+        bottom = y_ == 0
+        ax.annotate(name, (x, y_), ha="center", va="center", fontsize=13.5, color=C.ink,
+                    bbox=dict(boxstyle="round,pad=0.35", fc=C.soft if bottom else C.bg, ec=C.soft2, lw=1.25), zorder=2)
+    ax.set_xlim(-0.65, 5.75); ax.set_ylim(-0.45, 2.35)
+    ax.axis("off")
     return fig
 
 

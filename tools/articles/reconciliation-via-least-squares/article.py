@@ -25,78 +25,89 @@ frames = []
 for (region, station), (level, weekday_profile) in stations.items():
     mean = level * np.array(weekday_profile)[dates.dayofweek] * (1 + weather)
     rentals = rng.poisson(mean * rng.gamma(20, 1 / 20, len(dates)))
-    frames.append(pd.DataFrame({
-        "region": region,
-        "station": station,
-        "date": dates,
-        "rentals": rentals.astype(float),
-    }))
+    frames.append(
+        pd.DataFrame(
+            {
+                "region": region,
+                "station": station,
+                "date": dates,
+                "rentals": rentals.astype(float),
+            }
+        )
+    )
 
 df = pd.concat(frames).set_index(["region", "station", "date"])
 print(df.head())
 
-# %% aggregate
-from sktime.transformations.hierarchical.aggregate import Aggregator
-
-y = Aggregator().fit_transform(df)  # adds the district and city totals
-print(y.index.droplevel("date").unique().tolist())
-
-# %% raw
+# %% _raw
+# hidden: the raw (unreconciled) forecasts used in the intro and the figures
 import warnings
 from sktime.forecasting.exp_smoothing import ExponentialSmoothing
+from sktime.transformations.hierarchical.aggregate import Aggregator
 
 warnings.filterwarnings("ignore")
-
-forecaster = ExponentialSmoothing(seasonal="add", sp=7)  # weekly season
-y_pred_raw = forecaster.clone().fit(y).predict(fh=range(1, 8))  # 7 days
-print(y_pred_raw.unstack("date").iloc[:, :3].round(1))
+y = Aggregator().fit_transform(df)
+y_pred_raw = ExponentialSmoothing(seasonal="add", sp=7).fit(y).predict(fh=range(1, 8))
+print(y_pred_raw.unstack("date").iloc[:, :1].round(1))
 
 # %% intro
 import numpy as np
 import pandas as pd
 
 # raw forecasts for tomorrow, one independent model per series
-y_raw = np.array([
-    619.1,  # city total
-    189.0,  # Old Town
-    438.4,  # Riverside
-    65.1,   # Cathedral
-    113.2,  # Market Square
-    132.6,  # Harbor
-    70.4,   # Park
-    238.0,  # University
-])
+y_raw = np.array(
+    [
+        619.1,  # city total
+        189.0,  # Old Town
+        438.4,  # Riverside
+        65.1,  # Cathedral
+        113.2,  # Market Square
+        132.6,  # Harbor
+        70.4,  # Park
+        238.0,  # University
+    ]
+)
 
 print("Old Town:  ", y_raw[1], "vs.", round(y_raw[3] + y_raw[4], 1))
 print("Riverside: ", y_raw[2], "vs.", round(y_raw[5] + y_raw[6] + y_raw[7], 1))
 print("City total:", y_raw[0], "vs.", round(y_raw[1] + y_raw[2], 1))
 
-# %% mini
-S_mini = np.array([
-    [1, 1],  # total = A + B
-    [1, 0],  # A
-    [0, 1],  # B
-])
-y_raw_mini = np.array([100.0, 45.0, 50.0])  # total, A, B
-
-w = np.linalg.inv(S_mini.T @ S_mini) @ S_mini.T @ y_raw_mini  # best w
-print("w =", w.round(2))
-print("reconciled:", (S_mini @ w).round(2))
-print("changes:   ", (S_mini @ w - y_raw_mini).round(2))
-
 # %% S
-S = np.array([
-    [1, 1, 1, 1, 1],  # city total
-    [1, 1, 0, 0, 0],  # Old Town = Cathedral + Market Square
-    [0, 0, 1, 1, 1],  # Riverside = Harbor + Park + University
-    [1, 0, 0, 0, 0],  # Cathedral
-    [0, 1, 0, 0, 0],  # Market Square
-    [0, 0, 1, 0, 0],  # Harbor
-    [0, 0, 0, 1, 0],  # Park
-    [0, 0, 0, 0, 1],  # University
-])
-names = ["total", "old_town", "riverside",
-         "cathedral", "market_square", "harbor", "park", "university"]
+S = np.array(
+    [
+        [1, 1, 1, 1, 1],  # city total
+        [1, 1, 0, 0, 0],  # Old Town = Cathedral + Market Square
+        [0, 0, 1, 1, 1],  # Riverside = Harbor + Park + University
+        [1, 0, 0, 0, 0],  # Cathedral
+        [0, 1, 0, 0, 0],  # Market Square
+        [0, 0, 1, 0, 0],  # Harbor
+        [0, 0, 0, 1, 0],  # Park
+        [0, 0, 0, 0, 1],  # University
+    ]
+)
+names = [
+    "total",
+    "old_town",
+    "riverside",
+    "cathedral",
+    "market_square",
+    "harbor",
+    "park",
+    "university",
+]
+
+# %% _S_table
+labels = [
+    "City total",
+    "Old Town",
+    "Riverside",
+    "Cathedral",
+    "Market Square",
+    "Harbor",
+    "Park",
+    "University",
+]
+print(pd.DataFrame(S, index=labels, columns=labels[3:]))
 
 # %% bu
 M_bu = np.hstack([np.zeros((5, 3)), np.eye(5)])  # pick the 5 stations
@@ -107,13 +118,16 @@ print(pd.DataFrame({"raw": y_raw, "bottom-up": y_bu}, index=names).round(1))
 M_ols = np.linalg.inv(S.T @ S) @ S.T
 y_ols = S @ M_ols @ y_raw
 
-print(pd.DataFrame(
-    {"raw": y_raw, "ols": y_ols, "change": y_ols - y_raw}, index=names
-).round(1))
+print(
+    pd.DataFrame(
+        {"raw": y_raw, "ols": y_ols, "change": y_ols - y_raw}, index=names
+    ).round(1)
+)
 
 # %% lstsq
 w, *_ = np.linalg.lstsq(S, y_raw, rcond=None)  # min ||y_raw - S w||^2
 print(np.allclose(S @ w, y_ols))
+
 
 # %% weighted
 def reconcile(y_raw: np.ndarray, S: np.ndarray, weights: np.ndarray):
@@ -121,57 +135,70 @@ def reconcile(y_raw: np.ndarray, S: np.ndarray, weights: np.ndarray):
     M = np.linalg.inv(S.T @ W @ S) @ S.T @ W
     return S @ M @ y_raw
 
+
 soft_top_down = np.array([100, 1, 1, 1, 1, 1, 1, 1])  # protect the total
 soft_bottom_up = np.array([1, 1, 1, 100, 100, 100, 100, 100])  # stations
 
 y_soft_td = reconcile(y_raw, S, soft_top_down)
 y_soft_bu = reconcile(y_raw, S, soft_bottom_up)
 
-print(pd.DataFrame({
-    "raw": y_raw,
-    "ols": y_ols - y_raw,
-    "soft top-down": y_soft_td - y_raw,
-    "soft bottom-up": y_soft_bu - y_raw,
-    "bottom-up": y_bu - y_raw,
-}, index=names).round(2))
+print(
+    pd.DataFrame(
+        {
+            "raw": y_raw,
+            "ols": y_ols - y_raw,
+            "soft top-down": y_soft_td - y_raw,
+            "soft bottom-up": y_soft_bu - y_raw,
+        },
+        index=names,
+    ).round(2)
+)
 
 # %% sk_ols
-from sktime.forecasting.reconcile import ReconcilerForecaster
-
-reconciler = ReconcilerForecaster(forecaster.clone(), method="ols")
-y_pred_ols = reconciler.fit(y).predict(fh=range(1, 8))
-print(y_pred_ols.unstack("date").iloc[:, :3].round(1))
-
-# %% sk_check
-# sktime sorts the series alphabetically, bring them into the order of S
-order = [
-    ("__total", "__total"), ("old_town", "__total"), ("riverside", "__total"),
-    ("old_town", "cathedral"), ("old_town", "market_square"),
-    ("riverside", "harbor"), ("riverside", "park"), ("riverside", "university"),
-]
-raw_matrix = y_pred_raw.unstack("date").loc[order].to_numpy()  # 8 x 7 days
-sktime_ols = y_pred_ols.unstack("date").loc[order].to_numpy()
-
-numpy_ols = S @ M_ols @ raw_matrix  # reconcile all 7 days at once
-print(np.allclose(numpy_ols, sktime_ols))
-
-# %% sk_weights
+import warnings
+from sktime.forecasting.exp_smoothing import ExponentialSmoothing
+from sktime.transformations.hierarchical.aggregate import Aggregator
 from sktime.transformations.hierarchical.reconcile import OptimalReconciler
 
-series = pd.MultiIndex.from_tuples(order)
+warnings.filterwarnings("ignore")
+
+y = Aggregator().fit_transform(df)  # add the district and city totals
+forecaster = ExponentialSmoothing(seasonal="add", sp=7)  # weekly season
+
+pipeline = OptimalReconciler() * forecaster  # OLS reconciliation
+y_pred_ols = pipeline.fit(y).predict(fh=range(1, 8))  # next 7 days
+print(y_pred_ols.unstack("date").iloc[:, :3].round(1))
+
+# %% sk_weights
+series = pd.MultiIndex.from_tuples(
+    [  # same order as in S
+        ("__total", "__total"),
+        ("old_town", "__total"),
+        ("riverside", "__total"),
+        ("old_town", "cathedral"),
+        ("old_town", "market_square"),
+        ("riverside", "harbor"),
+        ("riverside", "park"),
+        ("riverside", "university"),
+    ]
+)
 weights = pd.Series(soft_top_down, index=series)
 sigma = pd.DataFrame(np.diag(1 / weights), index=series, columns=series)
 
-pipeline = OptimalReconciler(error_covariance_matrix=sigma) * forecaster.clone()
+pipeline = OptimalReconciler(error_covariance_matrix=sigma) * forecaster
 y_pred_soft_td = pipeline.fit(y).predict(fh=range(1, 8))
 print(y_pred_soft_td.unstack("date").iloc[:, :3].round(1))
 
-# %% sk_weights_check
-numpy_soft_td = np.column_stack(
-    [reconcile(day, S, soft_top_down) for day in raw_matrix.T]
+# %% _check
+# hidden: sktime and the NumPy formulas agree on the unrounded raw forecasts
+raw_matrix = y_pred_raw.unstack("date").loc[series].to_numpy()  # 8 x 7 days
+assert np.allclose(
+    S @ M_ols @ raw_matrix, y_pred_ols.unstack("date").loc[series].to_numpy()
 )
-sktime_soft_td = y_pred_soft_td.unstack("date").loc[order].to_numpy()
-print(np.allclose(numpy_soft_td, sktime_soft_td))
+numpy_soft_td = np.column_stack([reconcile(d, S, soft_top_down) for d in raw_matrix.T])
+assert np.allclose(numpy_soft_td, y_pred_soft_td.unstack("date").loc[series].to_numpy())
+print("sktime == numpy")
+
 
 # %% sim
 def simulate(error_std: np.ndarray, n_runs: int = 10_000, seed: int = 42):
@@ -182,8 +209,10 @@ def simulate(error_std: np.ndarray, n_runs: int = 10_000, seed: int = 42):
     y_raw = y_true + rng.normal(0, error_std, size=(n_runs, 8))
     return y_true, y_raw
 
+
 def rmse(y_true: np.ndarray, y_hat: np.ndarray) -> np.ndarray:
     return np.sqrt(((y_true - y_hat) ** 2).mean(axis=0))
+
 
 def compare(y_true: np.ndarray, y_raw: np.ndarray, **methods: np.ndarray):
     """RMSE per series: raw, bottom-up, and one column per set of weights."""
@@ -195,6 +224,7 @@ def compare(y_true: np.ndarray, y_raw: np.ndarray, **methods: np.ndarray):
         y_rec = np.array([reconcile(row, S, weights) for row in y_raw])
         result[name] = rmse(y_true, y_rec)
     return pd.DataFrame(result, index=names).round(2)
+
 
 # %% sim1
 error_std = np.full(8, 10.0)  # all models are equally good
@@ -220,16 +250,3 @@ print("weights:", (estimated_weights / estimated_weights[0]).round(1))
 
 result = compare(y_true, y_raw_sim, ols=np.ones(8), wls=estimated_weights)
 print(result)
-
-# %% sim_steer
-error_std = np.full(8, 10.0)
-y_true, y_raw_sim = simulate(error_std)
-result = compare(y_true, y_raw_sim, ols=np.ones(8), soft_top_down=soft_top_down)
-print(result)
-
-y_steered = np.array([reconcile(row, S, soft_top_down) for row in y_raw_sim])
-y_plain = np.array([reconcile(row, S, np.ones(8)) for row in y_raw_sim])
-change_plain = np.abs(y_plain[:, 0] - y_raw_sim[:, 0]).mean()
-change_steered = np.abs(y_steered[:, 0] - y_raw_sim[:, 0]).mean()
-print("mean change of the city total, ols:          ", change_plain.round(2))
-print("mean change of the city total, soft top-down:", change_steered.round(2))
