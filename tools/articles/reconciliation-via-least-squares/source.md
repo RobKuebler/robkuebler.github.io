@@ -12,7 +12,7 @@ The numbers do not add up. The models for the Old Town and the two Old Town stat
 
 > How do you change these eight numbers as little as possible, so that they add up again?
 
-This is the problem of **forecast reconciliation**. In [my last article about hierarchical time series](https://towardsdatascience.com/how-to-forecast-hierarchical-time-series-75f223f79793/), I explained why you need it and showed two simple fixes: bottom-up and top-down. Both of them work, but they have something wasteful about them. Bottom-up throws away the forecasts of the totals, top-down throws away the forecasts of the stations. Why should we trust only one level, if we have spent the effort of training eight models?
+This is the problem of **forecast reconciliation**. In [my previous article about hierarchical time series](https://towardsdatascience.com/how-to-forecast-hierarchical-time-series-75f223f79793/), I explained why you need it and showed two simple fixes: bottom-up and top-down. So, just use bottom-up again and call it a day. Right? Not so fast. Both fixes work, but they have something wasteful about them. Bottom-up throws away the forecasts of the totals, top-down throws away the forecasts of the stations. Why should we trust only one level, if we have spent the effort of training eight models?
 
 In this article, I will show you a reconciliation method that uses all eight forecasts. And the best part: it is just **linear regression**, something you know already.
 
@@ -26,7 +26,7 @@ The structure of the hierarchy goes into the **summation matrix** $S$. It has on
 
 If you multiply $S$ with a vector $w$ of five station forecasts, you get eight forecasts that add up, no matter which $w$ you choose. We call such forecasts **coherent**. For example, $S$ turns $w = (1, 2, 3, 4, 5)$ into $(15, 3, 12, 1, 2, 3, 4, 5)$, and indeed $1 + 2 = 3$, $3 + 4 + 5 = 12$, and $3 + 12 = 15$.
 
-So, reconciliation boils down to choosing a good $w$. In my last article, we wrote this as
+So, reconciliation boils down to choosing a good $w$. In the previous article, we wrote this as
 
 $$y_\text{rec} = S \cdot M \cdot y_\text{raw},$$
 
@@ -100,7 +100,7 @@ A forecast with a large weight is expensive to change, so the optimizer leaves i
 
 $$w^* = (S^\top W S)^{-1} S^\top W y_\text{raw}.$$
 
-You can find this result in the [linear regression article](https://towardsdatascience.com/theoretical-deep-dive-into-linear-regression-e53c579aef5b/) as well. If all weights are 1, then $W$ is the identity matrix, and we are back at plain OLS.
+You can find this result in the [linear regression article](https://towardsdatascience.com/theoretical-deep-dive-into-linear-regression-e53c579aef5b/) as well (just set the regularization there to zero). If all weights are 1, then $W$ is the identity matrix, and we are back at plain OLS.
 
 Here is how you could do it in Python. Let us try two extreme settings: a **soft top-down**, where the city total gets a weight of 100 and everything else a weight of 1, and a **soft bottom-up**, where the five stations get a weight of 100.
 
@@ -112,7 +112,7 @@ Here is how you could do it in Python. Let us try two extreme settings: a **soft
 
 Look at the first row: with soft top-down, the city total moves by only 0.04 rentals, and the others pick up the difference. With soft bottom-up, the stations move by at most 0.10 rentals, and the result is almost exactly bottom-up. And if you let the weight go to infinity, soft bottom-up becomes exactly bottom-up.
 
-**Important:** Soft top-down is **not** the classic top-down approach from my last article. Classic top-down distributes the city total by historical proportions. Soft top-down only makes sure that the city total stays (almost) where it is, and spreads the remaining changes over the other forecasts the same way OLS would do it.
+**Important:** Soft top-down is **not** the classic top-down approach from the previous article. Classic top-down distributes the city total by historical proportions. Soft top-down only makes sure that the city total stays (almost) where it is, and spreads the remaining changes over the other forecasts the same way OLS would do it.
 
 #### Where do the weights come from?
 
@@ -120,7 +120,7 @@ You can set the weights by hand, based on what your stakeholders care about, as 
 
 $$\lambda_i = \frac{1}{\sigma_i^2},$$
 
-where $\sigma_i^2$ is the variance of the forecast errors of series $i$, which you can estimate on a backtest. Then, a forecast with a small error gets a large weight. This is exactly what sktime calls `wls_var`. Another variant, `wls_str`, sets $\lambda_i$ to one over the number of stations that series $i$ sums up, so the city total gets the smallest weight. If you go one step further and also use the correlations between the forecast errors, you end up with the famous **MinT** method by Wickramasuriya et al. [1], which replaces $W$ with the inverse of the full error covariance matrix.
+where $\sigma_i^2$ is the variance of the forecast errors of series $i$. Then, a forecast with a small error gets a large weight. You can estimate $\sigma_i^2$ on a backtest, as we will do later. sktime's `wls_var` method uses the same idea, but estimates $\sigma_i^2$ from the in-sample residuals of the fitted models. Another variant, `wls_str`, sets $\lambda_i$ to one over the number of stations that series $i$ sums up, so the city total gets the smallest weight. If you go one step further and also use the correlations between the forecast errors, you end up with the famous **MinT** method by Wickramasuriya et al. [1], which replaces $W$ with the inverse of the full error covariance matrix.
 
 ## Reconciliation in sktime
 
@@ -148,7 +148,7 @@ To reconcile, wrap the forecaster into a `ReconcilerForecaster` and choose a met
 
 @table sk_ols | OLS-reconciled forecasts from sktime.
 
-The first column looks familiar: these are the same numbers as in our NumPy table from before. Let us check this properly for all seven days:
+The first column looks familiar: these are the same numbers as in our NumPy table from before, up to rounding (we typed in the raw forecasts with one decimal). Let us check this properly for all seven days:
 
 @code sk_check
 

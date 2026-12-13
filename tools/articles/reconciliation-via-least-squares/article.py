@@ -53,6 +53,7 @@ print(y_pred_raw.unstack("date").iloc[:, :3].round(1))
 
 # %% intro
 import numpy as np
+import pandas as pd
 
 # raw forecasts for tomorrow, one independent model per series
 y_raw = np.array([
@@ -71,17 +72,17 @@ print("Riverside: ", y_raw[2], "vs.", round(y_raw[5] + y_raw[6] + y_raw[7], 1))
 print("City total:", y_raw[0], "vs.", round(y_raw[1] + y_raw[2], 1))
 
 # %% mini
-S = np.array([
+S_mini = np.array([
     [1, 1],  # total = A + B
     [1, 0],  # A
     [0, 1],  # B
 ])
 y_raw_mini = np.array([100.0, 45.0, 50.0])  # total, A, B
 
-w = np.linalg.inv(S.T @ S) @ S.T @ y_raw_mini  # the best bottom vector
+w = np.linalg.inv(S_mini.T @ S_mini) @ S_mini.T @ y_raw_mini  # best w
 print("w =", w.round(2))
-print("reconciled:", (S @ w).round(2))
-print("changes:   ", (S @ w - y_raw_mini).round(2))
+print("reconciled:", (S_mini @ w).round(2))
+print("changes:   ", (S_mini @ w - y_raw_mini).round(2))
 
 # %% S
 S = np.array([
