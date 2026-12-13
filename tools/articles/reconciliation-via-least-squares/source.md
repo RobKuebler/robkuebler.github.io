@@ -20,9 +20,13 @@ In this article, I will show you a reconciliation method that uses all eight for
 
 Let us call the vector with our eight raw forecasts $y_\text{raw}$, with the city total first, then the two districts, then the five stations, just as in the code above.
 
-The structure of the hierarchy goes into the **summation matrix** $S$. It has one row per time series and one column per station, and it encodes the hierarchy like this:
+Our hierarchy looks like this:
 
-@pair hierarchy _S_table | The hierarchy and its summation matrix $S$.
+@fig hierarchy | The city total splits into two districts, and each district into its stations.
+
+You can encode this structure in a table, the **summation matrix** $S$. It has one row per time series and one column per station:
+
+@table _S_table | The summation matrix $S$ of our hierarchy.
 
 Read it row by row: the row Old Town has a 1 under Cathedral and Market Square, so the Old Town is the sum of these two stations. The row of a station has a single 1 under itself. In NumPy, this is just:
 

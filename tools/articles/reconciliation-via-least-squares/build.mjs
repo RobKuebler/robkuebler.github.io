@@ -8,7 +8,6 @@
 //   @code <cell>          the cell's code          @out <cell>    its printed output
 //   @table <cell> | cap   its printed DataFrames as tables (other printed lines as output blocks)
 //   @fig <name> | cap     a figure from tools/plots/figs/<slug>.py (registered there as "img/<name>.webp")
-//   @pair <name> <cell> | cap   that figure and the cell's printed DataFrame side by side (stacked on phones)
 // A paragraph starting with **Note:** or **Important:** becomes a note callout.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -66,10 +65,6 @@ for (const block of src.split(/\n\s*\n/)) {
     for (const p of cell(m[1]).pieces) out.push(p.table ? table(p.table, cap) : codeBlock(esc(p.text), "Output"));
   } else if ((m = head.match(/^@fig (\S+)$/))) {
     out.push('<figure class="diagram" data-src="img/' + m[1] + '.webp">' + svg(m[1]) + "<!--/dg--><figcaption>" + inline(cap) + "</figcaption></figure>");
-  } else if ((m = head.match(/^@pair (\S+) (\S+)$/))) {
-    const spec = cell(m[2]).pieces.find((p) => p.table).table;
-    out.push('<figure class="table table--wide pair"><div class="pair-grid"><div class="diagram">' + svg(m[1]) + "</div>" +
-      renderInner(spec) + "</div><figcaption>" + inline(cap) + "</figcaption></figure>");
   }
   else if ((m = b.match(/^\$\$(.+)\$\$$/s))) out.push('<figure class="formula">' + tex(m[1].trim(), true) + "</figure>");
   else if ((m = b.match(/^(#{2,4}) (.+)$/))) {
@@ -108,7 +103,6 @@ const page = `<!DOCTYPE html>
   <link rel="stylesheet" href="/writing/writing.css" />
   <link rel="stylesheet" href="/writing/diagrams.css" />
   <link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css" />
-  <style>.pair-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center}.pair-grid>*{min-width:0}@media (max-width:899px){.pair-grid{grid-template-columns:minmax(0,1fr)}}</style>
   <script src="/shared.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
