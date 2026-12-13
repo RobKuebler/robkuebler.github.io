@@ -45,20 +45,35 @@ def history():
 @figure("img/hierarchy.webp",
         alt="The hierarchy as a tree: the city total at the top, below it the districts Old Town and Riverside, below Old Town the stations Cathedral and Market Square, below Riverside the stations Harbor, Park and University.")
 def hierarchy():
-    fig, ax = fig_ax(440, 260)
-    pos = {"City total": (2.4, 2), "Old Town": (0.62, 1), "Riverside": (3.85, 1),
-           "Cathedral": (0, 0), "Market\nSquare": (1.25, 0), "Harbor": (2.65, 0), "Park": (3.85, 0), "University": (5.05, 0)}
-    edges = [("City total", "Old Town"), ("City total", "Riverside"), ("Old Town", "Cathedral"), ("Old Town", "Market\nSquare"),
-             ("Riverside", "Harbor"), ("Riverside", "Park"), ("Riverside", "University")]
-    for a, b in edges:
-        (x0, y0), (x1, y1) = pos[a], pos[b]
-        ax.plot([x0, x1], [y0 - 0.17, y1 + 0.17], color=C.axis, lw=1.5, zorder=1)  # raw: tree edge
-    for name, (x, y_) in pos.items():
-        bottom = y_ == 0
-        ax.annotate(name, (x, y_), ha="center", va="center", fontsize=13.5, color=C.ink,
-                    bbox=dict(boxstyle="round,pad=0.35", fc=C.soft if bottom else C.bg, ec=C.soft2, lw=1.25), zorder=2)
-    ax.set_xlim(-0.65, 5.75); ax.set_ylim(-0.45, 2.35)
+    fig, ax = fig_ax(600, 260)
+    ax.set_xlim(0, 600); ax.set_ylim(-0.45, 2.35)
     ax.axis("off")
+    leaves = ["Cathedral", "Market Square", "Harbor", "Park", "University"]
+    children = {"Old Town": ["Cathedral", "Market Square"], "Riverside": ["Harbor", "Park", "University"],
+                "City total": ["Old Town", "Riverside"]}
+    level = {"City total": 2, "Old Town": 1, "Riverside": 1, **{n: 0 for n in leaves}}
+    box = {n: ax.annotate(n, (0, level[n]), ha="center", va="center", fontsize=13.5, color=C.ink, zorder=2,
+                          bbox=dict(boxstyle="round,pad=0.35", fc=C.soft if level[n] == 0 else C.bg, ec=C.soft2, lw=1.25))
+           for n in level}
+    # leaves on one line, equal gaps between their boxes, the row centred; parents centred over their children
+    fig.canvas.draw()
+    to_data = lambda px: px * 600 / ax.get_window_extent().width
+    widths = {n: to_data(box[n].get_bbox_patch().get_window_extent().width) for n in leaves}
+    gap = 28
+    x = 300 - (sum(widths.values()) + gap * (len(leaves) - 1)) / 2
+    pos = {}
+    for n in leaves:
+        pos[n] = (x + widths[n] / 2, 0)
+        x += widths[n] + gap
+    for p in ["Old Town", "Riverside", "City total"]:
+        xs = [pos[c][0] for c in children[p]]
+        pos[p] = ((min(xs) + max(xs)) / 2, level[p])
+    for n, b in box.items():
+        b.xy = b.xyann = pos[n]
+    for p, cs in children.items():
+        for c in cs:
+            (x0, y0), (x1, y1) = pos[p], pos[c]
+            ax.plot([x0, x1], [y0 - 0.17, y1 + 0.17], color=C.axis, lw=1.5, zorder=1)  # raw: tree edge
     return fig
 
 

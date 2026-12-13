@@ -155,12 +155,9 @@ print(
 )
 
 # %% sk_ols
-import warnings
 from sktime.forecasting.exp_smoothing import ExponentialSmoothing
 from sktime.transformations.hierarchical.aggregate import Aggregator
 from sktime.transformations.hierarchical.reconcile import OptimalReconciler
-
-warnings.filterwarnings("ignore")
 
 y = Aggregator().fit_transform(df)  # add the district and city totals
 forecaster = ExponentialSmoothing(seasonal="add", sp=7)  # weekly season
