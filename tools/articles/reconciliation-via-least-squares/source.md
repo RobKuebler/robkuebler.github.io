@@ -132,7 +132,7 @@ So far, we did everything by hand with NumPy. In practice, you can let [sktime](
 
 @table data | The first rows of the station data.
 
-In sktime, reconciliation is a transformation that you chain with a forecaster via `*`. The `Aggregator` adds the district and city totals (marked with `__total`), then the forecaster fits one model per time series, eight in total, and the `OptimalReconciler` reconciles their forecasts:
+In sktime, reconciliation is a transformation that you chain with a forecaster via `*`. The forecaster fits one model per time series, and the `OptimalReconciler` reconciles their forecasts. The reconciler builds the totals internally, so it would also work on the station data alone, but then it would only return the five stations. That's why we add the district and city totals (marked with `__total`) with the `Aggregator` first: this way, they show up in the output as well.
 
 @code sk_ols
 
