@@ -12,9 +12,9 @@ The numbers do not add up. The models for the Old Town and the two Old Town stat
 
 > How do you change these eight numbers as little as possible, so that they add up again?
 
-This is the problem of **forecast reconciliation**. In [my previous article about hierarchical time series](https://towardsdatascience.com/how-to-forecast-hierarchical-time-series-75f223f79793/), I explained why you need it and showed two simple fixes: bottom-up and top-down. So, just use bottom-up again and call it a day. Right? Not so fast. Both fixes work, but they have something wasteful about them. Bottom-up throws away the forecasts of the totals, top-down throws away the forecasts of the stations. Why should we trust only one level, if we have spent the effort of training eight models?
+This is the problem of **forecast reconciliation**. In [my previous article about hierarchical time series](https://towardsdatascience.com/how-to-forecast-hierarchical-time-series-75f223f79793/), I explained why you need it and showed two simple fixes: bottom-up and top-down. Both fixes work, but they have something wasteful about them. Bottom-up throws away the forecasts of the totals, top-down throws away the forecasts of the stations. Why should we trust only one level, if we have spent the effort of training eight models?
 
-In this article, I will show you a reconciliation method that uses all eight forecasts. And the best part: it is just **linear regression**, something you know already.
+In this article, I will show you a reconciliation method that uses all eight forecasts. And it turns out to be plain **linear regression**, which you already know.
 
 ## A Quick Recap of Reconciliation
 
@@ -46,7 +46,7 @@ where $M$ is a $5 \times 8$ matrix that turns the eight raw forecasts into the f
 
 The Old Town forecast moves by 10.7 rentals, while the stations do not move at all. Top-down works the same way, just with another hand-picked $M$ that distributes the city total by historical proportions.
 
-And that is the point: in both cases, **you pick $M$ by hand**. But why should any of these hand-picked matrices be a good choice?
+In both cases, **you pick $M$ by hand**. But why should any of these hand-picked matrices be a good choice?
 
 ## Just Search for the Best w
 
@@ -80,7 +80,7 @@ For our bikes, this is just two lines of code:
 
 Now, every forecast moves a bit, but no forecast moves a lot. The Old Town forecast was the biggest troublemaker, and it also gets the biggest correction.
 
-**Note:** Computing the inverse explicitly is fine for small hierarchies like ours. For larger ones, it is numerically more stable to let NumPy solve the least squares problem directly:
+> Note: Computing the inverse explicitly is fine for small hierarchies like ours. For larger ones, it is numerically more stable to let NumPy solve the least squares problem directly:
 
 @code lstsq
 
@@ -114,9 +114,9 @@ Here is how you could do it in Python. Let us try two extreme settings: a **soft
 
 Look at the first row: with soft top-down, the city total moves by only 0.04 rentals, and the others pick up the difference. With soft bottom-up, the stations move by at most 0.10 rentals, and the totals end up almost where bottom-up put them: the Old Town moves by 10.50 rentals here and by 10.7 with bottom-up. And if you let the weight go to infinity, soft bottom-up becomes exactly bottom-up.
 
-**Important:** Soft top-down is **not** the classic top-down approach from the previous article. Classic top-down distributes the city total by historical proportions. Soft top-down only makes sure that the city total stays (almost) where it is, and spreads the remaining changes over the other forecasts the same way OLS would do it.
+> Note: Soft top-down is **not** the classic top-down approach from the previous article. Classic top-down distributes the city total by historical proportions. Soft top-down only makes sure that the city total stays (almost) where it is, and spreads the remaining changes over the other forecasts the same way OLS would do it.
 
-#### Where do the weights come from?
+### Where Do the Weights Come From?
 
 You can set the weights by hand, based on what your stakeholders care about, as we did above. But there is also a statistical answer. If you know how good each raw forecast is, you should trust the good ones more. A natural choice is
 
@@ -150,11 +150,11 @@ Again, these are the numbers from our own `reconcile` function. If you want to t
 
 ## When Does OLS Beat Bottom-Up?
 
-Let us be clear about one thing first: we reconcile to get numbers that add up, so that the operations team and the finance team plan with the same forecasts. Better accuracy is not the goal. But sometimes, reconciled forecasts are even more accurate than the raw ones, which is a nice bonus. When does this happen? As so often, the answer is: it depends. Let us find out with a simulation. In each run, we draw true station rentals, add them up to get the true values of all eight series, and create raw forecasts by adding noise. The size of the noise per series tells us how good the model for this series is. This way, we control exactly which forecasts are good and which are bad. We repeat this 10,000 times and measure the root mean squared error (RMSE) of each series.
+We reconcile to get numbers that add up, so that the operations team and the finance team plan with the same forecasts. Better accuracy is not the goal. But sometimes, reconciled forecasts are even more accurate than the raw ones, which is a nice bonus. When does this happen? As so often, the answer is: it depends. Let us find out with a simulation. In each run, we draw true station rentals, add them up to get the true values of all eight series, and create raw forecasts by adding noise. The size of the noise per series tells us how good the model for this series is. This way, we control exactly which forecasts are good and which are bad. We repeat this 10,000 times and measure the root mean squared error (RMSE) of each series.
 
 @code sim
 
-#### All models are equally good
+### All Models Are Equally Good
 
 First, let us assume that all eight models make errors of the same size, with a standard deviation of 10 rentals.
 
@@ -164,7 +164,7 @@ First, let us assume that all eight models make errors of the same size, with a 
 
 OLS wins everywhere, even on the stations, where bottom-up just keeps the raw forecasts. Why? Each station appears in several sums, in its district and in the city total. The forecasts of these totals carry extra information about the station, and OLS uses it. It is like averaging several noisy measurements of the same thing: the average is less noisy than each measurement. Bottom-up, on the other hand, adds up the errors of the stations. The city total is the sum of five noisy forecasts, so its RMSE more than doubles.
 
-#### The aggregate models are bad
+### The Aggregate Models Are Bad
 
 Now the other way around. Let us assume that the station models are very good (error of 5 rentals), but the models for the districts and the city total are bad (errors of 30 and 40). Maybe the aggregate series have some structure that the simple model cannot capture.
 
