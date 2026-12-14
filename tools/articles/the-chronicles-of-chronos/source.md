@@ -269,7 +269,7 @@ The covariates are forecasts themselves, so we also know their values for the ne
 
 @fig elec | The last three days and the next 24 hours of the electricity price. Lines are medians, bands reach from the 10% to the 90% quantile.
 
-The covariates cut the error by more than half. Cool! But how does the model see a table with three columns?
+The covariates cut the error by more than half. But how does the model see a table with three columns?
 
 **Every series becomes one row of the batch.** The target is a row, each covariate is a row. Rows that belong together get the same **group id**. For the future, every row gets $H$ more values: the known values for known covariates, and missing values (NaN) for the rows that the model should forecast. Categorical covariates are turned into numbers before this, by target encoding if there is one target and by ordinal encoding otherwise. Let us build these tensors by hand:
 
@@ -309,7 +309,7 @@ Each of the 12 encoder blocks has three layers:
 
 Technically, group attention is just a transpose: the hidden states of shape (rows, time, $d$) are flipped to (time, rows, $d$), so that standard attention runs over the rows, with a mask that blocks rows from other groups. Group attention uses no position encoding at all, because rows have no natural order. Swap the two covariates, and the forecast stays the same.
 
-This is a neat design. Information flows from the known wind forecast of tomorrow (row 3, future patch) to the price of tomorrow (row 1, future patch) through group attention, and from today's price to tomorrow's price through time attention. After 12 rounds of this, the future patches of the target know everything they need.
+The design is neat: information flows from the known wind forecast of tomorrow (row 3, future patch) to the price of tomorrow (row 1, future patch) through group attention, and from today's price to tomorrow's price through time attention. After 12 rounds of this, the future patches of the target know everything they need.
 
 ### The Output
 
@@ -458,7 +458,7 @@ Let us put everything together:
 
 In this article, we have seen how the Chronos models work, from the inside. The original **Chronos** turns values into tokens with mean scaling and 4,093 bins, and trains an unchanged T5 language model with cross-entropy to predict the next token. **Chronos-Bolt** replaces tokens with patches of 16 values and sampling with a single decoder pass that outputs 9 quantiles for 64 steps, trained with the quantile loss. **Chronos-2** drops the decoder, appends future patches that carry known covariates, and adds group attention, which lets the rows of a group, targets and covariates, exchange information. And **Chronos-3** grows this design into 103 non-crossing quantiles, forecasts of sums, maxima and minima, and text steering, where statements enter the model as text tokens and as position rows.
 
-Two threads run through all four models. First, the core is always a standard transformer, and the cleverness lies in how the data goes in and out. Second, the real data is never enough, so every model relies on synthetic data: TSMixup and KernelSynth for Chronos, multivariatizers for Chronos-2, and text-annotated synthetic events for Chronos-3.
+Two threads run through all four models. First, the core is always a standard transformer. What changes from model to model is how the data goes in and comes out. Second, the real data is never enough, so every model relies on synthetic data: TSMixup and KernelSynth for Chronos, multivariatizers for Chronos-2, and text-annotated synthetic events for Chronos-3.
 
 Keep in mind that a pretrained model is not automatically better than a simple model that you fit yourself, especially for short histories. But if you have many series, covariates, or knowledge that only exists as text, the Chronos models are worth a try, and now you know what they do with your data.
 
