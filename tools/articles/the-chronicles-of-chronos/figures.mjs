@@ -267,39 +267,32 @@ function bolt(Wd) {
   return { type: 'points', w: Wd, h: dy + 196, label: BOLT_LABEL, shapes };
 }
 
-// ---- Chronos-3: a statement becomes text tokens and a position row ----
-const C3_LABEL = 'Chronos-3 with text: the level_shift statement sends its sentence through Qwen3-Embedding-0.6B and a projector into 41 text slots of the series row, and its episode becomes a 0/1 position row in the same group, with its own marker text and a tag token. Group attention connects the two rows. Each row is: task token, 41 text slots, tag, frame token, 378 context patches, [REG], 36 future patches, 459 tokens in total.';
+// ---- Chronos-3: a statement becomes text tokens (what) and a position row (when) ----
+const C3_LABEL = 'Chronos-3 with text: the level_shift statement is split into what and when. Its sentence goes through a frozen text embedding model into text tokens in front of the series row. Its episode becomes a position row in the same group, 0 before the drop, 1 from 4 days before the forecast start until 15 hours into the forecast window, then 0 again. Group attention connects the series and the position row.';
 function c3(Wd) {
-  const narrow = Wd < 400, lab = narrow ? 0 : 92, g = narrow ? 3 : 4, rh = narrow ? 30 : 36;
-  const segs = narrow
-    ? [['T', 16, 'plain'], ['text × 41', 60, 'soft'], ['tag', 24, 'soft'], ['F', 18, 'plain'], ['378 ctx', 78, 'plain'], ['R', 18, 'hi'], ['36 fut', 52, 'plain']]
-    : [['task', 36, 'plain'], ['41 text slots', 104, 'soft'], ['tag', 32, 'soft'], ['frame', 44, 'plain'], ['378 context patches', 132, 'plain'], ['R', 26, 'hi'], ['36 future', 90, 'plain']];
+  const narrow = Wd < 400, lab = narrow ? 0 : 104, g = narrow ? 4 : 6, rh = narrow ? 32 : 38;
+  const segs = narrow ? [['text', 54], ['context patches', 120], ['R', 22], ['future', 70]] : [['text tokens', 104], ['context patches', 180], ['R', 28], ['future', 104]];
   const xs = []; let x = lab; for (const s of segs) { xs.push(x); x += s[1] + g; }
   const end = x - g, shapes = [];
-  const r1 = narrow ? 22 : 8, sy = r1 + rh + 36, sh = narrow ? 44 : 36, r2 = sy + sh + (narrow ? 50 : 36);
-  // the statement sits between the two rows: its sentence goes up into the series, its episode down into the position row
-  shapes.push(box(lab, sy, end - lab, sh, narrow ? ['level\\_shift · episode (−1152, 179)', '"a temporary negative level shift, …"'] : 'level\\_shift · episode (−1152, 179) · "a temporary negative level shift, …"', 'plain', 'dg-note'));
-  const tx = xs[1] + segs[1][1] / 2, px = xs[4] + segs[4][1] / 2;
-  shapes.push(arrow(tx, sy - 2, tx, r1 + rh + 3), txt(tx + 8, (r1 + rh + sy) / 2, narrow ? 'Qwen3 embedding' : 'Qwen3-Embedding + projector', 'dg-note', 'start'));
-  shapes.push(arrow(px, sy + sh + 2, px, r2 - 3), txt(px + 8, (sy + sh + r2) / 2, narrow ? 'episode: 0/1' : 'episode as 0/1 values', 'dg-note', 'start'));
-  if (narrow) shapes.push(txt(0, r1 - 10, 'series', 'dg-note', 'start'), txt(0, r2 - 10, 'position row', 'dg-note', 'start'));
-  else shapes.push(txt(lab - 10, r1 + rh / 2, 'series', 'dg-t', 'end'), txt(lab - 10, r2 + rh / 2, 'position row', 'dg-t', 'end'));
-  [r1, r2].forEach((y, i) => segs.forEach(([l, w, kind], j) => {
-    if (j === 2 && i === 0) shapes.push({ type: 'rect', x: xs[j], y, w, h: rh, r: 6, dash: true });
-    else if (j === 1 && i === 1) shapes.push(box(xs[j], y, w, rh, narrow ? 'marker' : '"<marker\\_0> …"', 'soft', 'dg-note'));
-    else if (j === 4 && i === 1) shapes.push(box(xs[j], y, w, rh, narrow ? '0 … 0 1 1' : '0 0 … 0 1 1 1 1', 'plain', 'dg-note'));
-    else if (j === 6 && i === 1) shapes.push(box(xs[j], y, w, rh, '1 1 … 0 0', 'solid', 'dg-note'));
-    else shapes.push(box(xs[j], y, w, rh, l, kind, 'dg-note'));
-  }));
-  // group attention: a bracket on the right that joins the two rows
-  const bx = end + 6, gy1 = r1 + rh / 2, gy2 = r2 + rh / 2;
-  shapes.push({ type: 'path', d: 'M' + (end + 2) + ' ' + gy1 + ' H' + (bx + 8) + ' V' + gy2 + ' H' + (end + 3), arrow: true });
-  shapes.push({ type: 'text', x: bx + 20, y: (gy1 + gy2) / 2, text: 'group attention', cls: 'dg-note', anchor: 'middle', rot: 90 });
-  const by = r2 + rh + 22;
-  shapes.push({ type: 'path', d: 'M' + (xs[0] + 2) + ' ' + (by - 12) + ' V' + (by - 6) + ' H' + (xs[3] + segs[3][1] - 2) + ' V' + (by - 12) });
-  shapes.push(txt((xs[0] + xs[3] + segs[3][1]) / 2, by + 8, '44 text tokens', 'dg-note'));
-  shapes.push(txt(end, by + 8, narrow ? '459 per row' : '44 + 378 + 1 + 36 = 459 per row', 'dg-note', 'end'));
-  return { type: 'points', w: Wd, h: by + 20, label: C3_LABEL, shapes };
+  const r1 = narrow ? 22 : 8, sy = r1 + rh + 34, sh = 34, r2 = sy + sh + 34;
+  if (narrow) shapes.push(txt(0, r1 - 11, 'series', 'dg-note', 'start'), txt(0, r2 - 11, 'position row', 'dg-note', 'start'));
+  else shapes.push(txt(lab - 12, r1 + rh / 2, 'series', 'dg-t', 'end'), txt(lab - 12, r2 + rh / 2, 'position row', 'dg-t', 'end'));
+  // series row
+  shapes.push(box(xs[0], r1, segs[0][1], rh, segs[0][0], 'soft', 'dg-note'), box(xs[1], r1, segs[1][1], rh, segs[1][0], 'plain', 'dg-note'),
+    box(xs[2], r1, segs[2][1], rh, 'R', 'plain', 'dg-note'), { type: 'rect', x: xs[3], y: r1, w: segs[3][1], h: rh, r: 6, dash: true, label: '?', cls: 'dg-t' });
+  // position row
+  shapes.push(box(xs[0], r2, segs[0][1], rh, narrow ? 'marker' : 'marker text', 'plain', 'dg-note'), box(xs[1], r2, segs[1][1], rh, '0 0 … 0 1 1 1', 'soft', 'dg-note'),
+    box(xs[2], r2, segs[2][1], rh, 'R', 'plain', 'dg-note'), box(xs[3], r2, segs[3][1], rh, '1 1 … 0 0', 'soft', 'dg-note'));
+  // the statement in the middle: its sentence goes up (what), its episode goes down (when)
+  shapes.push(box(lab, sy, end - lab, sh, narrow ? 'level\\_shift statement' : '"a temporary negative level shift, …", steps −1152 to 179', 'plain', 'dg-note'));
+  const tx = xs[0] + segs[0][1] / 2, px = xs[1] + segs[1][1] * 0.75;
+  shapes.push(arrow(tx, sy - 2, tx, r1 + rh + 3), txt(tx + 8, (r1 + rh + sy) / 2, 'what', 'dg-note', 'start'));
+  shapes.push(arrow(px, sy + sh + 2, px, r2 - 3), txt(px + 8, (sy + sh + r2) / 2, 'when', 'dg-note', 'start'));
+  // group attention between the rows, on the right
+  const gx = end + (narrow ? 8 : 12);
+  shapes.push({ type: 'path', d: 'M' + (end + 3) + ' ' + (r1 + rh / 2) + ' H' + gx + ' V' + (r2 + rh / 2) + ' H' + (end + 3), arrow: true, both: true });
+  if (!narrow) shapes.push(txt(gx + 8, (r1 + r2 + rh) / 2, ['group', 'attention'], 'dg-note', 'start'));
+  return { type: 'points', w: Wd, h: r2 + rh + (narrow ? 26 : 6), label: C3_LABEL, shapes: narrow ? [...shapes, txt(Wd / 2, r2 + rh + 16, 'group attention connects the rows', 'dg-note')] : shapes };
 }
 
 // ---- Chronos-2: the three kinds of columns, split into df and future_df ----

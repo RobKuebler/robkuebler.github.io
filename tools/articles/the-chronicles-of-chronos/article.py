@@ -424,31 +424,8 @@ texts = ForecastTexts(
     },
 )
 
-# %% c3_text_shapes
-seen3 = {}
-model3.encoder.register_forward_pre_hook(
-    lambda m, args, kw: seen3.update(sequence=args[0].shape, text_tokens=kw["offset"]),
-    with_kwargs=True,
-)
-text_encoder = chronos3.text_encoder
-
-
-def spy(items):  # look at what the text encoder gets and returns
-    seen3["texts"] = items[0].texts
-    seen3["position row"] = items[0].position_rows.shape
-    inputs = text_encoder(items)
-    seen3["text embeds"] = inputs.embeds.shape
-    seen3["row tags"] = inputs.row_tags.tolist()
-    return inputs
-
-
-chronos3.text_encoder = spy
-with_text = chronos3.predict_df(context_df, text=texts, prediction_length=horizon)
-for k, v in seen3.items():
-    print(f"{k}: {v}")
-
 # %% c3_text_compare
-chronos3.text_encoder = text_encoder
+with_text = chronos3.predict_df(context_df, text=texts, prediction_length=horizon)
 without_text = chronos3.predict_df(context_df, prediction_length=horizon)
 
 for name, pred in [("with text", with_text), ("without text", without_text)]:
