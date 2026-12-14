@@ -106,6 +106,16 @@
    }
   ]
  },
+ "c1_mask": {
+  "code": "from chronos.utils import left_pad_and_stack_1D\n\nprint(attention_mask.all())  # nothing is missing in AirPassengers\n\na = y[:6].clone()\na[2] = float(\"nan\")  # a missing month\nb = y[12:16]  # a shorter series\nbatch = left_pad_and_stack_1D([a, b])  # pads b on the left with NaN\ngap_ids, gap_mask, _ = tokenizer.context_input_transform(batch)\nprint(gap_ids)\nprint(gap_mask)",
+  "html": "<span class=\"hljs-keyword\">from</span> chronos.utils <span class=\"hljs-keyword\">import</span> left_pad_and_stack_1D\n\n<span class=\"hljs-built_in\">print</span>(attention_mask.<span class=\"hljs-built_in\">all</span>())  <span class=\"hljs-comment\"># nothing is missing in AirPassengers</span>\n\na = y[:<span class=\"hljs-number\">6</span>].clone()\na[<span class=\"hljs-number\">2</span>] = <span class=\"hljs-built_in\">float</span>(<span class=\"hljs-string\">&quot;nan&quot;</span>)  <span class=\"hljs-comment\"># a missing month</span>\nb = y[<span class=\"hljs-number\">12</span>:<span class=\"hljs-number\">16</span>]  <span class=\"hljs-comment\"># a shorter series</span>\nbatch = left_pad_and_stack_1D([a, b])  <span class=\"hljs-comment\"># pads b on the left with NaN</span>\ngap_ids, gap_mask, _ = tokenizer.context_input_transform(batch)\n<span class=\"hljs-built_in\">print</span>(gap_ids)\n<span class=\"hljs-built_in\">print</span>(gap_mask)",
+  "output": "tensor(True)\ntensor([[2173, 2180,    0, 2192, 2183, 2199,    1],\n        [   0,    0, 2170, 2182, 2198, 2191,    1]])\ntensor([[ True,  True, False,  True,  True,  True,  True],\n        [False, False,  True,  True,  True,  True,  True]])",
+  "pieces": [
+   {
+    "text": "tensor(True)\ntensor([[2173, 2180,    0, 2192, 2183, 2199,    1],\n        [   0,    0, 2170, 2182, 2198, 2191,    1]])\ntensor([[ True,  True, False,  True,  True,  True,  True],\n        [False, False,  True,  True,  True,  True,  True]])"
+   }
+  ]
+ },
  "c1_bins": {
   "code": "centers = torch.linspace(-15, 15, 4093)\nedges = (centers[1:] + centers[:-1]) / 2\nmy_ids = torch.bucketize(y / scale, edges) + 3  # first bin gets id 3\n\nprint(torch.equal(my_ids, token_ids[0, :-1]))\nprint(torch.bucketize(torch.tensor(0.0), edges) + 3)  # the token of a scaled 0\nprint(centers[1] - centers[0])  # bin width in scaled units",
   "html": "centers = torch.linspace(-<span class=\"hljs-number\">15</span>, <span class=\"hljs-number\">15</span>, <span class=\"hljs-number\">4093</span>)\nedges = (centers[<span class=\"hljs-number\">1</span>:] + centers[:-<span class=\"hljs-number\">1</span>]) / <span class=\"hljs-number\">2</span>\nmy_ids = torch.bucketize(y / scale, edges) + <span class=\"hljs-number\">3</span>  <span class=\"hljs-comment\"># first bin gets id 3</span>\n\n<span class=\"hljs-built_in\">print</span>(torch.equal(my_ids, token_ids[<span class=\"hljs-number\">0</span>, :-<span class=\"hljs-number\">1</span>]))\n<span class=\"hljs-built_in\">print</span>(torch.bucketize(torch.tensor(<span class=\"hljs-number\">0.0</span>), edges) + <span class=\"hljs-number\">3</span>)  <span class=\"hljs-comment\"># the token of a scaled 0</span>\n<span class=\"hljs-built_in\">print</span>(centers[<span class=\"hljs-number\">1</span>] - centers[<span class=\"hljs-number\">0</span>])  <span class=\"hljs-comment\"># bin width in scaled units</span>",
@@ -117,12 +127,12 @@
   ]
  },
  "c1_roundtrip": {
-  "code": "decoded = centers[my_ids - 3] * scale\nprint((centers[1] - centers[0]) * scale)  # bin width in passengers\nprint((decoded - y).abs().max())",
-  "html": "decoded = centers[my_ids - <span class=\"hljs-number\">3</span>] * scale\n<span class=\"hljs-built_in\">print</span>((centers[<span class=\"hljs-number\">1</span>] - centers[<span class=\"hljs-number\">0</span>]) * scale)  <span class=\"hljs-comment\"># bin width in passengers</span>\n<span class=\"hljs-built_in\">print</span>((decoded - y).<span class=\"hljs-built_in\">abs</span>().<span class=\"hljs-built_in\">max</span>())",
-  "output": "tensor([2.0551])\ntensor(1.0236)",
+  "code": "decoded = centers[my_ids - 3] * scale\nprint((centers[1] - centers[0]) / 2 * scale)  # worst case: half a bin, in passengers\nprint((decoded - y).abs().max())  # what we actually get",
+  "html": "decoded = centers[my_ids - <span class=\"hljs-number\">3</span>] * scale\n<span class=\"hljs-built_in\">print</span>((centers[<span class=\"hljs-number\">1</span>] - centers[<span class=\"hljs-number\">0</span>]) / <span class=\"hljs-number\">2</span> * scale)  <span class=\"hljs-comment\"># worst case: half a bin, in passengers</span>\n<span class=\"hljs-built_in\">print</span>((decoded - y).<span class=\"hljs-built_in\">abs</span>().<span class=\"hljs-built_in\">max</span>())  <span class=\"hljs-comment\"># what we actually get</span>",
+  "output": "tensor([1.0276])\ntensor(1.0236)",
   "pieces": [
    {
-    "text": "tensor([2.0551])\ntensor(1.0236)"
+    "text": "tensor([1.0276])\ntensor(1.0236)"
    }
   ]
  },
@@ -145,6 +155,22 @@
     "text": "torch.Size([1, 1, 4096])\ntoken 2262: 437.7 passengers, p = 0.098\ntoken 2264: 441.8 passengers, p = 0.096\ntoken 2263: 439.8 passengers, p = 0.094\ntoken 2261: 435.7 passengers, p = 0.093\ntoken 2265: 443.9 passengers, p = 0.083"
    }
   ]
+ },
+ "c1_interval": {
+  "code": "order = probs.argsort(descending=True)  # most probable tokens first\nmass = probs[order].cumsum(dim=0)\nkeep = order[: int((mass < 0.8).sum()) + 1]  # until they cover 80%\nprint(len(keep), float(probs[keep].sum()))\n\nvalues = centers[keep - 3] * scale\nprint(f\"{float(values.min()):.1f} to {float(values.max()):.1f} passengers\")\nprint(keep.sort().values)",
+  "html": "order = probs.argsort(descending=<span class=\"hljs-literal\">True</span>)  <span class=\"hljs-comment\"># most probable tokens first</span>\nmass = probs[order].cumsum(dim=<span class=\"hljs-number\">0</span>)\nkeep = order[: <span class=\"hljs-built_in\">int</span>((mass &lt; <span class=\"hljs-number\">0.8</span>).<span class=\"hljs-built_in\">sum</span>()) + <span class=\"hljs-number\">1</span>]  <span class=\"hljs-comment\"># until they cover 80%</span>\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-built_in\">len</span>(keep), <span class=\"hljs-built_in\">float</span>(probs[keep].<span class=\"hljs-built_in\">sum</span>()))\n\nvalues = centers[keep - <span class=\"hljs-number\">3</span>] * scale\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;{float(values.min()):.1f} to {float(values.max()):.1f} passengers&quot;</span>)\n<span class=\"hljs-built_in\">print</span>(keep.sort().values)",
+  "output": "11 0.81275874376297\n429.5 to 450.0 passengers\ntensor([2258, 2259, 2260, 2261, 2262, 2263, 2264, 2265, 2266, 2267, 2268])",
+  "pieces": [
+   {
+    "text": "11 0.81275874376297\n429.5 to 450.0 passengers\ntensor([2258, 2259, 2260, 2261, 2262, 2263, 2264, 2265, 2266, 2267, 2268])"
+   }
+  ]
+ },
+ "_c1_dist": {
+  "code": "lo_tok, hi_tok = 2235, 2295  # window around the forecast, for the figure\nc1_dist = {\n    \"tokens\": list(range(lo_tok, hi_tok)),\n    \"values\": (centers[lo_tok - 3 : hi_tok - 3] * scale).tolist(),\n    \"probs\": probs[lo_tok:hi_tok].tolist(),\n    \"keep\": keep.tolist(),\n    \"outside\": float(1 - probs[lo_tok:hi_tok].sum()),\n}",
+  "html": "lo_tok, hi_tok = <span class=\"hljs-number\">2235</span>, <span class=\"hljs-number\">2295</span>  <span class=\"hljs-comment\"># window around the forecast, for the figure</span>\nc1_dist = {\n    <span class=\"hljs-string\">&quot;tokens&quot;</span>: <span class=\"hljs-built_in\">list</span>(<span class=\"hljs-built_in\">range</span>(lo_tok, hi_tok)),\n    <span class=\"hljs-string\">&quot;values&quot;</span>: (centers[lo_tok - <span class=\"hljs-number\">3</span> : hi_tok - <span class=\"hljs-number\">3</span>] * scale).tolist(),\n    <span class=\"hljs-string\">&quot;probs&quot;</span>: probs[lo_tok:hi_tok].tolist(),\n    <span class=\"hljs-string\">&quot;keep&quot;</span>: keep.tolist(),\n    <span class=\"hljs-string\">&quot;outside&quot;</span>: <span class=\"hljs-built_in\">float</span>(<span class=\"hljs-number\">1</span> - probs[lo_tok:hi_tok].<span class=\"hljs-built_in\">sum</span>()),\n}",
+  "output": "",
+  "pieces": []
  },
  "c1_loss": {
   "code": "context, future = y[:80], y[80:144]  # 64 = prediction_length during training\nids, mask, s = tokenizer.context_input_transform(context[None])\nlabels, labels_mask = tokenizer.label_input_transform(future[None], s)\nlabels[labels_mask == 0] = -100  # ignored by the loss\n\nout = t5(input_ids=ids, attention_mask=mask, labels=labels)\nprint(labels.shape, out.logits.shape)\nprint(out.loss)",
@@ -246,6 +272,12 @@
    }
   ]
  },
+ "_bolt_fan": {
+  "code": "bolt_q64 = bolt.predict(y, prediction_length=64)[0]  # (9, 64): all outputs of one pass",
+  "html": "bolt_q64 = bolt.predict(y, prediction_length=<span class=\"hljs-number\">64</span>)[<span class=\"hljs-number\">0</span>]  <span class=\"hljs-comment\"># (9, 64): all outputs of one pass</span>",
+  "output": "",
+  "pieces": []
+ },
  "bolt_loss": {
   "code": "context, future = y[None, :80], y[None, 80:144]\nout = model(context=context, target=future)\nprint(out.loss)",
   "html": "context, future = y[<span class=\"hljs-literal\">None</span>, :<span class=\"hljs-number\">80</span>], y[<span class=\"hljs-literal\">None</span>, <span class=\"hljs-number\">80</span>:<span class=\"hljs-number\">144</span>]\nout = model(context=context, target=future)\n<span class=\"hljs-built_in\">print</span>(out.loss)",
@@ -257,8 +289,8 @@
   ]
  },
  "bolt_loss_manual": {
-  "code": "loc_scale = model.instance_norm(context)[1]  # mean and std of the context\nz = model.instance_norm(future, loc_scale)[0][:, None]  # (1, 1, 64)\npred = model.instance_norm(out.quantile_preds.view(1, -1), loc_scale)[0].view(1, 9, 64)\ntau = model.quantiles.view(1, 9, 1)\n\npinball = 2 * ((z - pred) * ((z <= pred).float() - tau)).abs()  # (1, 9, 64)\nprint(pinball.mean(dim=1).sum(dim=-1).mean())  # mean over quantiles, sum over steps",
-  "html": "loc_scale = model.instance_norm(context)[<span class=\"hljs-number\">1</span>]  <span class=\"hljs-comment\"># mean and std of the context</span>\nz = model.instance_norm(future, loc_scale)[<span class=\"hljs-number\">0</span>][:, <span class=\"hljs-literal\">None</span>]  <span class=\"hljs-comment\"># (1, 1, 64)</span>\npred = model.instance_norm(out.quantile_preds.view(<span class=\"hljs-number\">1</span>, -<span class=\"hljs-number\">1</span>), loc_scale)[<span class=\"hljs-number\">0</span>].view(<span class=\"hljs-number\">1</span>, <span class=\"hljs-number\">9</span>, <span class=\"hljs-number\">64</span>)\ntau = model.quantiles.view(<span class=\"hljs-number\">1</span>, <span class=\"hljs-number\">9</span>, <span class=\"hljs-number\">1</span>)\n\npinball = <span class=\"hljs-number\">2</span> * ((z - pred) * ((z &lt;= pred).<span class=\"hljs-built_in\">float</span>() - tau)).<span class=\"hljs-built_in\">abs</span>()  <span class=\"hljs-comment\"># (1, 9, 64)</span>\n<span class=\"hljs-built_in\">print</span>(pinball.mean(dim=<span class=\"hljs-number\">1</span>).<span class=\"hljs-built_in\">sum</span>(dim=-<span class=\"hljs-number\">1</span>).mean())  <span class=\"hljs-comment\"># mean over quantiles, sum over steps</span>",
+  "code": "loc_scale = model.instance_norm(context)[1]  # mean and std of the context\ny_true = model.instance_norm(future, loc_scale)[0][:, None]  # (1, 1, 64)\npred = model.instance_norm(out.quantile_preds.view(1, -1), loc_scale)[0].view(1, 9, 64)\ntau = model.quantiles.view(1, 9, 1)\n\npinball = 2 * ((y_true - pred) * ((y_true <= pred).float() - tau)).abs()  # (1, 9, 64)\nprint(pinball.mean(dim=1).sum(dim=-1).mean())  # mean over quantiles, sum over steps",
+  "html": "loc_scale = model.instance_norm(context)[<span class=\"hljs-number\">1</span>]  <span class=\"hljs-comment\"># mean and std of the context</span>\ny_true = model.instance_norm(future, loc_scale)[<span class=\"hljs-number\">0</span>][:, <span class=\"hljs-literal\">None</span>]  <span class=\"hljs-comment\"># (1, 1, 64)</span>\npred = model.instance_norm(out.quantile_preds.view(<span class=\"hljs-number\">1</span>, -<span class=\"hljs-number\">1</span>), loc_scale)[<span class=\"hljs-number\">0</span>].view(<span class=\"hljs-number\">1</span>, <span class=\"hljs-number\">9</span>, <span class=\"hljs-number\">64</span>)\ntau = model.quantiles.view(<span class=\"hljs-number\">1</span>, <span class=\"hljs-number\">9</span>, <span class=\"hljs-number\">1</span>)\n\npinball = <span class=\"hljs-number\">2</span> * ((y_true - pred) * ((y_true &lt;= pred).<span class=\"hljs-built_in\">float</span>() - tau)).<span class=\"hljs-built_in\">abs</span>()  <span class=\"hljs-comment\"># (1, 9, 64)</span>\n<span class=\"hljs-built_in\">print</span>(pinball.mean(dim=<span class=\"hljs-number\">1</span>).<span class=\"hljs-built_in\">sum</span>(dim=-<span class=\"hljs-number\">1</span>).mean())  <span class=\"hljs-comment\"># mean over quantiles, sum over steps</span>",
   "output": "tensor(40.1083, grad_fn=<MeanBackward0>)",
   "pieces": [
    {
@@ -266,49 +298,292 @@
    }
   ]
  },
- "c2_data": {
-  "code": "from chronos import Chronos2Pipeline\n\nchronos2 = Chronos2Pipeline.from_pretrained(\n    \"amazon/chronos-2\", device_map=\"cpu\", dtype=torch.float32\n)\nbase = \"https://autogluon.s3.amazonaws.com/datasets/timeseries/electricity_price\"\ntrain = pd.read_parquet(f\"{base}/train.parquet\")\ntest = pd.read_parquet(f\"{base}/test.parquet\")",
-  "html": "<span class=\"hljs-keyword\">from</span> chronos <span class=\"hljs-keyword\">import</span> Chronos2Pipeline\n\nchronos2 = Chronos2Pipeline.from_pretrained(\n    <span class=\"hljs-string\">&quot;amazon/chronos-2&quot;</span>, device_map=<span class=\"hljs-string\">&quot;cpu&quot;</span>, dtype=torch.float32\n)\nbase = <span class=\"hljs-string\">&quot;https://autogluon.s3.amazonaws.com/datasets/timeseries/electricity_price&quot;</span>\ntrain = pd.read_parquet(<span class=\"hljs-string\">f&quot;{base}/train.parquet&quot;</span>)\ntest = pd.read_parquet(<span class=\"hljs-string\">f&quot;{base}/test.parquet&quot;</span>)",
-  "output": "",
-  "pieces": []
- },
- "c2_predict": {
-  "code": "kwargs = dict(prediction_length=24, id_column=\"id\", timestamp_column=\"timestamp\")\nwith_cov = chronos2.predict_df(train, future_df=test.drop(columns=\"target\"), **kwargs)\nwithout_cov = chronos2.predict_df(train[[\"id\", \"timestamp\", \"target\"]], **kwargs)\n\nfor name, pred in [(\"with covariates\", with_cov), (\"without\", without_cov)]:\n    mae = (pred[\"predictions\"].values - test[\"target\"].values).__abs__().mean()\n    print(f\"{name}: MAE = {mae:.2f}\")",
-  "html": "kwargs = <span class=\"hljs-built_in\">dict</span>(prediction_length=<span class=\"hljs-number\">24</span>, id_column=<span class=\"hljs-string\">&quot;id&quot;</span>, timestamp_column=<span class=\"hljs-string\">&quot;timestamp&quot;</span>)\nwith_cov = chronos2.predict_df(train, future_df=test.drop(columns=<span class=\"hljs-string\">&quot;target&quot;</span>), **kwargs)\nwithout_cov = chronos2.predict_df(train[[<span class=\"hljs-string\">&quot;id&quot;</span>, <span class=\"hljs-string\">&quot;timestamp&quot;</span>, <span class=\"hljs-string\">&quot;target&quot;</span>]], **kwargs)\n\n<span class=\"hljs-keyword\">for</span> name, pred <span class=\"hljs-keyword\">in</span> [(<span class=\"hljs-string\">&quot;with covariates&quot;</span>, with_cov), (<span class=\"hljs-string\">&quot;without&quot;</span>, without_cov)]:\n    mae = (pred[<span class=\"hljs-string\">&quot;predictions&quot;</span>].values - test[<span class=\"hljs-string\">&quot;target&quot;</span>].values).__abs__().mean()\n    <span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;{name}: MAE = {mae:.2f}&quot;</span>)",
-  "output": "with covariates: MAE = 2.46\nwithout: MAE = 6.31",
+ "bolt_long": {
+  "code": "q1 = bolt.predict(y, prediction_length=64)[0]  # (9, 64): the 9 quantile paths of pass 1\ncontexts = torch.cat([y.repeat(9, 1), q1], dim=-1)  # (9, 208): one context per path\nq2 = bolt.predict(contexts, prediction_length=64)  # (9, 9, 64): 9 quantiles per context\npaths = q2.reshape(81, 64)  # 81 paths for steps 65 to 128\nlevels = torch.tensor(bolt.quantiles)\ncombined = torch.quantile(paths, levels, dim=0)  # (9, 64): 9 quantiles per step\n\nfull = bolt.predict(y, prediction_length=128)[0]  # what Bolt does internally\nprint(torch.allclose(full[:, 64:], combined))\nprint(combined[:, 0].round())  # the 9 quantiles of the 81 values for step 65\nprint(q2[4, :, 0].round())  # only the median path appended",
+  "html": "q1 = bolt.predict(y, prediction_length=<span class=\"hljs-number\">64</span>)[<span class=\"hljs-number\">0</span>]  <span class=\"hljs-comment\"># (9, 64): the 9 quantile paths of pass 1</span>\ncontexts = torch.cat([y.repeat(<span class=\"hljs-number\">9</span>, <span class=\"hljs-number\">1</span>), q1], dim=-<span class=\"hljs-number\">1</span>)  <span class=\"hljs-comment\"># (9, 208): one context per path</span>\nq2 = bolt.predict(contexts, prediction_length=<span class=\"hljs-number\">64</span>)  <span class=\"hljs-comment\"># (9, 9, 64): 9 quantiles per context</span>\npaths = q2.reshape(<span class=\"hljs-number\">81</span>, <span class=\"hljs-number\">64</span>)  <span class=\"hljs-comment\"># 81 paths for steps 65 to 128</span>\nlevels = torch.tensor(bolt.quantiles)\ncombined = torch.quantile(paths, levels, dim=<span class=\"hljs-number\">0</span>)  <span class=\"hljs-comment\"># (9, 64): 9 quantiles per step</span>\n\nfull = bolt.predict(y, prediction_length=<span class=\"hljs-number\">128</span>)[<span class=\"hljs-number\">0</span>]  <span class=\"hljs-comment\"># what Bolt does internally</span>\n<span class=\"hljs-built_in\">print</span>(torch.allclose(full[:, <span class=\"hljs-number\">64</span>:], combined))\n<span class=\"hljs-built_in\">print</span>(combined[:, <span class=\"hljs-number\">0</span>].<span class=\"hljs-built_in\">round</span>())  <span class=\"hljs-comment\"># the 9 quantiles of the 81 values for step 65</span>\n<span class=\"hljs-built_in\">print</span>(q2[<span class=\"hljs-number\">4</span>, :, <span class=\"hljs-number\">0</span>].<span class=\"hljs-built_in\">round</span>())  <span class=\"hljs-comment\"># only the median path appended</span>",
+  "output": "True\ntensor([534., 590., 627., 659., 688., 717., 749., 788., 846.])\ntensor([670., 676., 681., 684., 688., 692., 696., 702., 713.])",
   "pieces": [
    {
-    "text": "with covariates: MAE = 2.46\nwithout: MAE = 6.31"
+    "text": "True\ntensor([534., 590., 627., 659., 688., 717., 749., 788., 846.])\ntensor([670., 676., 681., 684., 688., 692., 696., 702., 713.])"
+   }
+  ]
+ },
+ "c2_data": {
+  "code": "from chronos import Chronos2Pipeline\n\nchronos2 = Chronos2Pipeline.from_pretrained(\n    \"amazon/chronos-2\", device_map=\"cpu\", dtype=torch.float32\n)\nbase = \"https://autogluon.s3.amazonaws.com/datasets/timeseries/retail_sales\"\ntrain = pd.read_parquet(f\"{base}/train.parquet\")\ntest = pd.read_parquet(f\"{base}/test.parquet\")\nwith pd.option_context(\"display.precision\", 2):\n    print(train.head())",
+  "html": "<span class=\"hljs-keyword\">from</span> chronos <span class=\"hljs-keyword\">import</span> Chronos2Pipeline\n\nchronos2 = Chronos2Pipeline.from_pretrained(\n    <span class=\"hljs-string\">&quot;amazon/chronos-2&quot;</span>, device_map=<span class=\"hljs-string\">&quot;cpu&quot;</span>, dtype=torch.float32\n)\nbase = <span class=\"hljs-string\">&quot;https://autogluon.s3.amazonaws.com/datasets/timeseries/retail_sales&quot;</span>\ntrain = pd.read_parquet(<span class=\"hljs-string\">f&quot;{base}/train.parquet&quot;</span>)\ntest = pd.read_parquet(<span class=\"hljs-string\">f&quot;{base}/test.parquet&quot;</span>)\n<span class=\"hljs-keyword\">with</span> pd.option_context(<span class=\"hljs-string\">&quot;display.precision&quot;</span>, <span class=\"hljs-number\">2</span>):\n    <span class=\"hljs-built_in\">print</span>(train.head())",
+  "output": "  id  timestamp    Sales  Open  Promo  SchoolHoliday  StateHoliday  Customers\n0  1 2013-01-13  32952.0  0.86   0.71            5.0           0.0     3918.0\n1  1 2013-01-20  25978.0  0.86   0.00            0.0           0.0     3417.0\n2  1 2013-01-27  33071.0  0.86   0.71            0.0           0.0     3862.0\n3  1 2013-02-03  28693.0  0.86   0.00            0.0           0.0     3561.0\n4  1 2013-02-10  35771.0  0.86   0.71            0.0           0.0     4094.0",
+  "pieces": [
+   {
+    "table": {
+     "kind": "pandas",
+     "index": 1,
+     "head": [
+      "",
+      "id",
+      "timestamp",
+      "Sales",
+      "Open",
+      "Promo",
+      "SchoolHoliday",
+      "StateHoliday",
+      "Customers"
+     ],
+     "rows": [
+      [
+       "0",
+       "1",
+       "2013-01-13",
+       "32952.0",
+       "0.86",
+       "0.71",
+       "5.0",
+       "0.0",
+       "3918.0"
+      ],
+      [
+       "1",
+       "1",
+       "2013-01-20",
+       "25978.0",
+       "0.86",
+       "0.00",
+       "0.0",
+       "0.0",
+       "3417.0"
+      ],
+      [
+       "2",
+       "1",
+       "2013-01-27",
+       "33071.0",
+       "0.86",
+       "0.71",
+       "0.0",
+       "0.0",
+       "3862.0"
+      ],
+      [
+       "3",
+       "1",
+       "2013-02-03",
+       "28693.0",
+       "0.86",
+       "0.00",
+       "0.0",
+       "0.0",
+       "3561.0"
+      ],
+      [
+       "4",
+       "1",
+       "2013-02-10",
+       "35771.0",
+       "0.86",
+       "0.71",
+       "0.0",
+       "0.0",
+       "4094.0"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "c2_predict": {
+  "code": "kwargs = {\n    \"prediction_length\": 13,\n    \"id_column\": \"id\",\n    \"timestamp_column\": \"timestamp\",\n    \"target\": \"Sales\",\n}\nfuture_df = test.drop(columns=\"Sales\")\nall_cov = chronos2.predict_df(train, future_df=future_df, **kwargs)\nno_cov = chronos2.predict_df(train[[\"id\", \"timestamp\", \"Sales\"]], **kwargs)\n\nfor name, pred in [(\"all covariates\", all_cov), (\"no covariates\", no_cov)]:\n    mae = abs(pred[\"predictions\"].values - test[\"Sales\"].values).mean()\n    print(f\"{name}: MAE = {mae:.0f}\")",
+  "html": "kwargs = {\n    <span class=\"hljs-string\">&quot;prediction_length&quot;</span>: <span class=\"hljs-number\">13</span>,\n    <span class=\"hljs-string\">&quot;id_column&quot;</span>: <span class=\"hljs-string\">&quot;id&quot;</span>,\n    <span class=\"hljs-string\">&quot;timestamp_column&quot;</span>: <span class=\"hljs-string\">&quot;timestamp&quot;</span>,\n    <span class=\"hljs-string\">&quot;target&quot;</span>: <span class=\"hljs-string\">&quot;Sales&quot;</span>,\n}\nfuture_df = test.drop(columns=<span class=\"hljs-string\">&quot;Sales&quot;</span>)\nall_cov = chronos2.predict_df(train, future_df=future_df, **kwargs)\nno_cov = chronos2.predict_df(train[[<span class=\"hljs-string\">&quot;id&quot;</span>, <span class=\"hljs-string\">&quot;timestamp&quot;</span>, <span class=\"hljs-string\">&quot;Sales&quot;</span>]], **kwargs)\n\n<span class=\"hljs-keyword\">for</span> name, pred <span class=\"hljs-keyword\">in</span> [(<span class=\"hljs-string\">&quot;all covariates&quot;</span>, all_cov), (<span class=\"hljs-string\">&quot;no covariates&quot;</span>, no_cov)]:\n    mae = <span class=\"hljs-built_in\">abs</span>(pred[<span class=\"hljs-string\">&quot;predictions&quot;</span>].values - test[<span class=\"hljs-string\">&quot;Sales&quot;</span>].values).mean()\n    <span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;{name}: MAE = {mae:.0f}&quot;</span>)",
+  "output": "all covariates: MAE = 2666\nno covariates: MAE = 6271",
+  "pieces": [
+   {
+    "text": "all covariates: MAE = 2666\nno covariates: MAE = 6271"
    }
   ]
  },
  "c2_tensors": {
-  "code": "covs = [\"Ampirion Load Forecast\", \"PV+Wind Forecast\"]\nrecent = train.tail(2048)  # the last 2048 hours are enough here\ncontext = torch.tensor(recent[[\"target\", *covs]].values.T)  # (3, 2048)\n\nfuture_covariates = torch.full((3, 24), torch.nan)  # NaN: unknown, please forecast\nfuture_covariates[1:] = torch.tensor(test[covs].values.T)\ngroup_ids = torch.tensor([0, 0, 0])  # one group: the three rows see each other\n\nprint(context.shape, future_covariates.shape)",
-  "html": "covs = [<span class=\"hljs-string\">&quot;Ampirion Load Forecast&quot;</span>, <span class=\"hljs-string\">&quot;PV+Wind Forecast&quot;</span>]\nrecent = train.tail(<span class=\"hljs-number\">2048</span>)  <span class=\"hljs-comment\"># the last 2048 hours are enough here</span>\ncontext = torch.tensor(recent[[<span class=\"hljs-string\">&quot;target&quot;</span>, *covs]].values.T)  <span class=\"hljs-comment\"># (3, 2048)</span>\n\nfuture_covariates = torch.full((<span class=\"hljs-number\">3</span>, <span class=\"hljs-number\">24</span>), torch.nan)  <span class=\"hljs-comment\"># NaN: unknown, please forecast</span>\nfuture_covariates[<span class=\"hljs-number\">1</span>:] = torch.tensor(test[covs].values.T)\ngroup_ids = torch.tensor([<span class=\"hljs-number\">0</span>, <span class=\"hljs-number\">0</span>, <span class=\"hljs-number\">0</span>])  <span class=\"hljs-comment\"># one group: the three rows see each other</span>\n\n<span class=\"hljs-built_in\">print</span>(context.shape, future_covariates.shape)",
-  "output": "torch.Size([3, 2048]) torch.Size([3, 24])",
+  "code": "known = [\"Open\", \"Promo\", \"SchoolHoliday\", \"StateHoliday\"]\nstore = train[train[\"id\"] == \"1\"]  # 120 weeks of store 1\nfuture = test[test[\"id\"] == \"1\"]  # its next 13 weeks\n\ncontext = torch.tensor(store[[\"Sales\", *known, \"Customers\"]].values.T)  # (6, 120)\nfuture_covariates = torch.full((6, 13), torch.nan)  # NaN: unknown\nfuture_covariates[1:5] = torch.tensor(future[known].values.T)  # the known future\ngroup_ids = torch.zeros(6, dtype=torch.long)  # one group: the six rows see each other\n\nprint(context.shape, future_covariates.shape)\nprint(future_covariates[:, :3])  # the first 3 weeks",
+  "html": "known = [<span class=\"hljs-string\">&quot;Open&quot;</span>, <span class=\"hljs-string\">&quot;Promo&quot;</span>, <span class=\"hljs-string\">&quot;SchoolHoliday&quot;</span>, <span class=\"hljs-string\">&quot;StateHoliday&quot;</span>]\nstore = train[train[<span class=\"hljs-string\">&quot;id&quot;</span>] == <span class=\"hljs-string\">&quot;1&quot;</span>]  <span class=\"hljs-comment\"># 120 weeks of store 1</span>\nfuture = test[test[<span class=\"hljs-string\">&quot;id&quot;</span>] == <span class=\"hljs-string\">&quot;1&quot;</span>]  <span class=\"hljs-comment\"># its next 13 weeks</span>\n\ncontext = torch.tensor(store[[<span class=\"hljs-string\">&quot;Sales&quot;</span>, *known, <span class=\"hljs-string\">&quot;Customers&quot;</span>]].values.T)  <span class=\"hljs-comment\"># (6, 120)</span>\nfuture_covariates = torch.full((<span class=\"hljs-number\">6</span>, <span class=\"hljs-number\">13</span>), torch.nan)  <span class=\"hljs-comment\"># NaN: unknown</span>\nfuture_covariates[<span class=\"hljs-number\">1</span>:<span class=\"hljs-number\">5</span>] = torch.tensor(future[known].values.T)  <span class=\"hljs-comment\"># the known future</span>\ngroup_ids = torch.zeros(<span class=\"hljs-number\">6</span>, dtype=torch.long)  <span class=\"hljs-comment\"># one group: the six rows see each other</span>\n\n<span class=\"hljs-built_in\">print</span>(context.shape, future_covariates.shape)\n<span class=\"hljs-built_in\">print</span>(future_covariates[:, :<span class=\"hljs-number\">3</span>])  <span class=\"hljs-comment\"># the first 3 weeks</span>",
+  "output": "torch.Size([6, 120]) torch.Size([6, 13])\ntensor([[   nan,    nan,    nan],\n        [0.7143, 0.8571, 0.7143],\n        [0.7143, 0.7143, 0.0000],\n        [0.0000, 0.0000, 0.0000],\n        [1.0000, 0.0000, 1.0000],\n        [   nan,    nan,    nan]])",
   "pieces": [
    {
-    "text": "torch.Size([3, 2048]) torch.Size([3, 24])"
+    "text": "torch.Size([6, 120]) torch.Size([6, 13])\ntensor([[   nan,    nan,    nan],\n        [0.7143, 0.8571, 0.7143],\n        [0.7143, 0.7143, 0.0000],\n        [0.0000, 0.0000, 0.0000],\n        [1.0000, 0.0000, 1.0000],\n        [   nan,    nan,    nan]])"
+   }
+  ]
+ },
+ "_groups": {
+  "code": "store_series = [\"Sales\", *known, \"Customers\"]\nweeks = store[\"timestamp\"].dt.strftime(\"%Y-%m-%d\").tolist()\nlines = []\nfor group_id, store_id in enumerate([\"1\", \"2\"]):\n    values = train[train[\"id\"] == store_id][store_series].values.T.round(2)\n    for name, v in zip(store_series, values):  # one row = one entire time series\n        lines.append(\n            [store_id, name, *[f\"{x:g}\" for x in v[:3]], \"…\", f\"{v[-1]:g}\", group_id]\n        )\nbatch = pd.DataFrame(\n    lines, columns=[\"store\", \"series\", *weeks[:3], \"…\", weeks[-1], \"group id\"]\n).rename_axis(\"row\")\nprint(batch)",
+  "html": "store_series = [<span class=\"hljs-string\">&quot;Sales&quot;</span>, *known, <span class=\"hljs-string\">&quot;Customers&quot;</span>]\nweeks = store[<span class=\"hljs-string\">&quot;timestamp&quot;</span>].dt.strftime(<span class=\"hljs-string\">&quot;%Y-%m-%d&quot;</span>).tolist()\nlines = []\n<span class=\"hljs-keyword\">for</span> group_id, store_id <span class=\"hljs-keyword\">in</span> <span class=\"hljs-built_in\">enumerate</span>([<span class=\"hljs-string\">&quot;1&quot;</span>, <span class=\"hljs-string\">&quot;2&quot;</span>]):\n    values = train[train[<span class=\"hljs-string\">&quot;id&quot;</span>] == store_id][store_series].values.T.<span class=\"hljs-built_in\">round</span>(<span class=\"hljs-number\">2</span>)\n    <span class=\"hljs-keyword\">for</span> name, v <span class=\"hljs-keyword\">in</span> <span class=\"hljs-built_in\">zip</span>(store_series, values):  <span class=\"hljs-comment\"># one row = one entire time series</span>\n        lines.append(\n            [store_id, name, *[<span class=\"hljs-string\">f&quot;{x:g}&quot;</span> <span class=\"hljs-keyword\">for</span> x <span class=\"hljs-keyword\">in</span> v[:<span class=\"hljs-number\">3</span>]], <span class=\"hljs-string\">&quot;…&quot;</span>, <span class=\"hljs-string\">f&quot;{v[-1]:g}&quot;</span>, group_id]\n        )\nbatch = pd.DataFrame(\n    lines, columns=[<span class=\"hljs-string\">&quot;store&quot;</span>, <span class=\"hljs-string\">&quot;series&quot;</span>, *weeks[:<span class=\"hljs-number\">3</span>], <span class=\"hljs-string\">&quot;…&quot;</span>, weeks[-<span class=\"hljs-number\">1</span>], <span class=\"hljs-string\">&quot;group id&quot;</span>]\n).rename_axis(<span class=\"hljs-string\">&quot;row&quot;</span>)\n<span class=\"hljs-built_in\">print</span>(batch)",
+  "output": "    store         series 2013-01-13  ...  … 2015-04-26  group id\nrow                                  ...                        \n0       1          Sales      32952  ...  …      20670         0\n1       1           Open       0.86  ...  …       0.86         0\n2       1          Promo       0.71  ...  …          0         0\n3       1  SchoolHoliday          5  ...  …          0         0\n4       1   StateHoliday          0  ...  …          0         0\n5       1      Customers       3918  ...  …       2707         0\n6       2          Sales      32914  ...  …      22689         1\n7       2           Open       0.86  ...  …       0.86         1\n8       2          Promo       0.71  ...  …          0         1\n9       2  SchoolHoliday          0  ...  …          0         1\n10      2   StateHoliday          0  ...  …          0         1\n11      2      Customers       3746  ...  …       3038         1\n\n[12 rows x 8 columns]",
+  "pieces": [
+   {
+    "table": {
+     "kind": "pandas",
+     "index": 1,
+     "head": [
+      "row",
+      "store",
+      "series",
+      "2013-01-13",
+      "2013-01-20",
+      "2013-01-27",
+      "…",
+      "2015-04-26",
+      "group id"
+     ],
+     "rows": [
+      [
+       "0",
+       "1",
+       "Sales",
+       "32952",
+       "25978",
+       "33071",
+       "…",
+       "20670",
+       "0"
+      ],
+      [
+       "1",
+       "1",
+       "Open",
+       "0.86",
+       "0.86",
+       "0.86",
+       "…",
+       "0.86",
+       "0"
+      ],
+      [
+       "2",
+       "1",
+       "Promo",
+       "0.71",
+       "0",
+       "0.71",
+       "…",
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "1",
+       "SchoolHoliday",
+       "5",
+       "0",
+       "0",
+       "…",
+       "0",
+       "0"
+      ],
+      [
+       "4",
+       "1",
+       "StateHoliday",
+       "0",
+       "0",
+       "0",
+       "…",
+       "0",
+       "0"
+      ],
+      [
+       "5",
+       "1",
+       "Customers",
+       "3918",
+       "3417",
+       "3862",
+       "…",
+       "2707",
+       "0"
+      ],
+      [
+       "6",
+       "2",
+       "Sales",
+       "32914",
+       "21081",
+       "29973",
+       "…",
+       "22689",
+       "1"
+      ],
+      [
+       "7",
+       "2",
+       "Open",
+       "0.86",
+       "0.86",
+       "0.86",
+       "…",
+       "0.86",
+       "1"
+      ],
+      [
+       "8",
+       "2",
+       "Promo",
+       "0.71",
+       "0",
+       "0.71",
+       "…",
+       "0",
+       "1"
+      ],
+      [
+       "9",
+       "2",
+       "SchoolHoliday",
+       "0",
+       "0",
+       "0",
+       "…",
+       "0",
+       "1"
+      ],
+      [
+       "10",
+       "2",
+       "StateHoliday",
+       "0",
+       "0",
+       "0",
+       "…",
+       "0",
+       "1"
+      ],
+      [
+       "11",
+       "2",
+       "Customers",
+       "3746",
+       "2774",
+       "3415",
+       "…",
+       "3038",
+       "1"
+      ]
+     ]
+    }
    }
   ]
  },
  "c2_shapes": {
-  "code": "model2 = chronos2.model\nseen = []\n\n\ndef show_shapes(module, args, kwargs, output):\n    x = args[0] if args else kwargs[\"inputs_embeds\"]\n    out = output if torch.is_tensor(output) else output[0]\n    seen.append(f\"{type(module).__name__}: {tuple(x.shape)} -> {tuple(out.shape)}\")\n\n\nfor module in [model2.input_patch_embedding, model2.encoder]:\n    module.register_forward_hook(show_shapes, with_kwargs=True)\nout = model2(\n    context=context,\n    future_covariates=future_covariates,\n    group_ids=group_ids,\n    num_output_patches=2,  # 2 x 16 >= 24 steps\n)\nprint(*seen, sep=\"\\n\")\nprint(out.quantile_preds.shape)",
-  "html": "model2 = chronos2.model\nseen = []\n\n\n<span class=\"hljs-keyword\">def</span> <span class=\"hljs-title\">show_shapes</span>(module, args, kwargs, output):\n    x = args[<span class=\"hljs-number\">0</span>] <span class=\"hljs-keyword\">if</span> args <span class=\"hljs-keyword\">else</span> kwargs[<span class=\"hljs-string\">&quot;inputs_embeds&quot;</span>]\n    out = output <span class=\"hljs-keyword\">if</span> torch.is_tensor(output) <span class=\"hljs-keyword\">else</span> output[<span class=\"hljs-number\">0</span>]\n    seen.append(<span class=\"hljs-string\">f&quot;{type(module).__name__}: {tuple(x.shape)} -&gt; {tuple(out.shape)}&quot;</span>)\n\n\n<span class=\"hljs-keyword\">for</span> module <span class=\"hljs-keyword\">in</span> [model2.input_patch_embedding, model2.encoder]:\n    module.register_forward_hook(show_shapes, with_kwargs=<span class=\"hljs-literal\">True</span>)\nout = model2(\n    context=context,\n    future_covariates=future_covariates,\n    group_ids=group_ids,\n    num_output_patches=<span class=\"hljs-number\">2</span>,  <span class=\"hljs-comment\"># 2 x 16 &gt;= 24 steps</span>\n)\n<span class=\"hljs-built_in\">print</span>(*seen, sep=<span class=\"hljs-string\">&quot;\\n&quot;</span>)\n<span class=\"hljs-built_in\">print</span>(out.quantile_preds.shape)",
-  "output": "ResidualBlock: (3, 128, 48) -> (3, 128, 768)\nResidualBlock: (3, 2, 48) -> (3, 2, 768)\nChronos2Encoder: (3, 131, 768) -> (3, 131, 768)\ntorch.Size([3, 21, 32])",
+  "code": "model2 = chronos2.model\nseen = []\n\n\ndef show_shapes(name):\n    def hook(module, args, kwargs, output):\n        x = args[0] if args else kwargs[\"inputs_embeds\"]\n        out = output if torch.is_tensor(output) else output[0]\n        seen.append(f\"{name}: {tuple(x.shape)} -> {tuple(out.shape)}\")\n\n    return hook\n\n\nfor name in [\"input_patch_embedding\", \"encoder\", \"output_patch_embedding\"]:\n    getattr(model2, name).register_forward_hook(show_shapes(name), with_kwargs=True)\nout = model2(\n    context=context,\n    future_covariates=future_covariates,\n    group_ids=group_ids,\n    num_output_patches=1,  # 1 x 16 >= 13 steps\n)\nprint(*seen, sep=\"\\n\")\nprint(out.quantile_preds.shape)",
+  "html": "model2 = chronos2.model\nseen = []\n\n\n<span class=\"hljs-keyword\">def</span> <span class=\"hljs-title\">show_shapes</span>(name):\n    <span class=\"hljs-keyword\">def</span> <span class=\"hljs-title\">hook</span>(module, args, kwargs, output):\n        x = args[<span class=\"hljs-number\">0</span>] <span class=\"hljs-keyword\">if</span> args <span class=\"hljs-keyword\">else</span> kwargs[<span class=\"hljs-string\">&quot;inputs_embeds&quot;</span>]\n        out = output <span class=\"hljs-keyword\">if</span> torch.is_tensor(output) <span class=\"hljs-keyword\">else</span> output[<span class=\"hljs-number\">0</span>]\n        seen.append(<span class=\"hljs-string\">f&quot;{name}: {tuple(x.shape)} -&gt; {tuple(out.shape)}&quot;</span>)\n\n    <span class=\"hljs-keyword\">return</span> hook\n\n\n<span class=\"hljs-keyword\">for</span> name <span class=\"hljs-keyword\">in</span> [<span class=\"hljs-string\">&quot;input_patch_embedding&quot;</span>, <span class=\"hljs-string\">&quot;encoder&quot;</span>, <span class=\"hljs-string\">&quot;output_patch_embedding&quot;</span>]:\n    <span class=\"hljs-built_in\">getattr</span>(model2, name).register_forward_hook(show_shapes(name), with_kwargs=<span class=\"hljs-literal\">True</span>)\nout = model2(\n    context=context,\n    future_covariates=future_covariates,\n    group_ids=group_ids,\n    num_output_patches=<span class=\"hljs-number\">1</span>,  <span class=\"hljs-comment\"># 1 x 16 &gt;= 13 steps</span>\n)\n<span class=\"hljs-built_in\">print</span>(*seen, sep=<span class=\"hljs-string\">&quot;\\n&quot;</span>)\n<span class=\"hljs-built_in\">print</span>(out.quantile_preds.shape)",
+  "output": "input_patch_embedding: (6, 8, 48) -> (6, 8, 768)\ninput_patch_embedding: (6, 1, 48) -> (6, 1, 768)\nencoder: (6, 10, 768) -> (6, 10, 768)\noutput_patch_embedding: (6, 1, 768) -> (6, 1, 336)\ntorch.Size([6, 21, 16])",
   "pieces": [
    {
-    "text": "ResidualBlock: (3, 128, 48) -> (3, 128, 768) ResidualBlock: (3, 2, 48) -> (3, 2, 768) Chronos2Encoder: (3, 131, 768) -> (3, 131, 768)\ntorch.Size([3, 21, 32])"
+    "text": "input_patch_embedding: (6, 8, 48) -> (6, 8, 768) input_patch_embedding: (6, 1, 48) -> (6, 1, 768) encoder: (6, 10, 768) -> (6, 10, 768) output_patch_embedding: (6, 1, 768) -> (6, 1, 336)\ntorch.Size([6, 21, 16])"
    }
   ]
  },
  "c2_loss": {
-  "code": "target = torch.full((3, 24), torch.nan)\ntarget[0] = torch.tensor(test[\"target\"].values)\nout = model2(\n    context=context,\n    future_covariates=future_covariates,\n    group_ids=group_ids,\n    num_output_patches=2,\n    future_target=target,\n)\nprint(out.loss)",
-  "html": "target = torch.full((<span class=\"hljs-number\">3</span>, <span class=\"hljs-number\">24</span>), torch.nan)\ntarget[<span class=\"hljs-number\">0</span>] = torch.tensor(test[<span class=\"hljs-string\">&quot;target&quot;</span>].values)\nout = model2(\n    context=context,\n    future_covariates=future_covariates,\n    group_ids=group_ids,\n    num_output_patches=<span class=\"hljs-number\">2</span>,\n    future_target=target,\n)\n<span class=\"hljs-built_in\">print</span>(out.loss)",
-  "output": "tensor(0.3944, grad_fn=<MeanBackward0>)",
+  "code": "target = torch.full((6, 13), torch.nan)  # NaN: does not count in the loss\ntarget[0] = torch.tensor(future[\"Sales\"].values)  # only the Sales row counts\nout = model2(\n    context=context,\n    future_covariates=future_covariates,\n    group_ids=group_ids,\n    num_output_patches=1,\n    future_target=target,\n)\nprint(out.loss)",
+  "html": "target = torch.full((<span class=\"hljs-number\">6</span>, <span class=\"hljs-number\">13</span>), torch.nan)  <span class=\"hljs-comment\"># NaN: does not count in the loss</span>\ntarget[<span class=\"hljs-number\">0</span>] = torch.tensor(future[<span class=\"hljs-string\">&quot;Sales&quot;</span>].values)  <span class=\"hljs-comment\"># only the Sales row counts</span>\nout = model2(\n    context=context,\n    future_covariates=future_covariates,\n    group_ids=group_ids,\n    num_output_patches=<span class=\"hljs-number\">1</span>,\n    future_target=target,\n)\n<span class=\"hljs-built_in\">print</span>(out.loss)",
+  "output": "tensor(0.4964, grad_fn=<MeanBackward0>)",
   "pieces": [
    {
-    "text": "tensor(0.3944, grad_fn=<MeanBackward0>)"
+    "text": "tensor(0.4964, grad_fn=<MeanBackward0>)"
    }
   ]
  },
@@ -535,8 +810,8 @@
   ]
  },
  "_figdata": {
-  "code": "import json\nimport pathlib\n\nfig = {\n    \"air\": y.tolist(),\n    \"c1_samples\": samples[0].tolist(),\n    \"bolt_q\": quantiles[0].tolist(),\n    \"synth\": [s.tolist() for _, s in synth_examples],\n    \"synth_kernels\": [str(k) for k, _ in synth_examples],\n    \"kernel_series\": series.tolist(),\n    \"mixed\": mixed.tolist(),\n    \"elec_hist\": train[\"target\"].tail(24 * 7).tolist(),\n    \"elec_test\": test[\"target\"].tolist(),\n    \"elec_with\": with_cov[[\"0.1\", \"predictions\", \"0.9\"]].values.T.tolist(),\n    \"elec_without\": without_cov[[\"0.1\", \"predictions\", \"0.9\"]].values.T.tolist(),\n    \"fail_hist\": context_df[\"target\"].tail(288 * 4).tolist(),\n    \"fail_test\": test_df[\"target\"].tolist(),\n    \"fail_with\": with_text[[\"0.1\", \"predictions\", \"0.9\"]].values.T.tolist(),\n    \"fail_without\": without_text[[\"0.1\", \"predictions\", \"0.9\"]].values.T.tolist(),\n}\npathlib.Path(\"figdata.json\").write_text(json.dumps(fig))",
-  "html": "<span class=\"hljs-keyword\">import</span> json\n<span class=\"hljs-keyword\">import</span> pathlib\n\nfig = {\n    <span class=\"hljs-string\">&quot;air&quot;</span>: y.tolist(),\n    <span class=\"hljs-string\">&quot;c1_samples&quot;</span>: samples[<span class=\"hljs-number\">0</span>].tolist(),\n    <span class=\"hljs-string\">&quot;bolt_q&quot;</span>: quantiles[<span class=\"hljs-number\">0</span>].tolist(),\n    <span class=\"hljs-string\">&quot;synth&quot;</span>: [s.tolist() <span class=\"hljs-keyword\">for</span> _, s <span class=\"hljs-keyword\">in</span> synth_examples],\n    <span class=\"hljs-string\">&quot;synth_kernels&quot;</span>: [<span class=\"hljs-built_in\">str</span>(k) <span class=\"hljs-keyword\">for</span> k, _ <span class=\"hljs-keyword\">in</span> synth_examples],\n    <span class=\"hljs-string\">&quot;kernel_series&quot;</span>: series.tolist(),\n    <span class=\"hljs-string\">&quot;mixed&quot;</span>: mixed.tolist(),\n    <span class=\"hljs-string\">&quot;elec_hist&quot;</span>: train[<span class=\"hljs-string\">&quot;target&quot;</span>].tail(<span class=\"hljs-number\">24</span> * <span class=\"hljs-number\">7</span>).tolist(),\n    <span class=\"hljs-string\">&quot;elec_test&quot;</span>: test[<span class=\"hljs-string\">&quot;target&quot;</span>].tolist(),\n    <span class=\"hljs-string\">&quot;elec_with&quot;</span>: with_cov[[<span class=\"hljs-string\">&quot;0.1&quot;</span>, <span class=\"hljs-string\">&quot;predictions&quot;</span>, <span class=\"hljs-string\">&quot;0.9&quot;</span>]].values.T.tolist(),\n    <span class=\"hljs-string\">&quot;elec_without&quot;</span>: without_cov[[<span class=\"hljs-string\">&quot;0.1&quot;</span>, <span class=\"hljs-string\">&quot;predictions&quot;</span>, <span class=\"hljs-string\">&quot;0.9&quot;</span>]].values.T.tolist(),\n    <span class=\"hljs-string\">&quot;fail_hist&quot;</span>: context_df[<span class=\"hljs-string\">&quot;target&quot;</span>].tail(<span class=\"hljs-number\">288</span> * <span class=\"hljs-number\">4</span>).tolist(),\n    <span class=\"hljs-string\">&quot;fail_test&quot;</span>: test_df[<span class=\"hljs-string\">&quot;target&quot;</span>].tolist(),\n    <span class=\"hljs-string\">&quot;fail_with&quot;</span>: with_text[[<span class=\"hljs-string\">&quot;0.1&quot;</span>, <span class=\"hljs-string\">&quot;predictions&quot;</span>, <span class=\"hljs-string\">&quot;0.9&quot;</span>]].values.T.tolist(),\n    <span class=\"hljs-string\">&quot;fail_without&quot;</span>: without_text[[<span class=\"hljs-string\">&quot;0.1&quot;</span>, <span class=\"hljs-string\">&quot;predictions&quot;</span>, <span class=\"hljs-string\">&quot;0.9&quot;</span>]].values.T.tolist(),\n}\npathlib.Path(<span class=\"hljs-string\">&quot;figdata.json&quot;</span>).write_text(json.dumps(fig))",
+  "code": "import json\nimport pathlib\n\nfor pred in [all_cov, no_cov]:  # the MAEs above compare row by row\n    assert (pred[[\"id\", \"timestamp\"]].values == test[[\"id\", \"timestamp\"]].values).all()\n\npatched, _, _ = model2._prepare_patched_context(context)  # (6, 8, 48) for store 1\nfirst_patch = patched[0, 0]  # first patch of the sales: time encoding, values, mask\nband = [\"0.1\", \"predictions\", \"0.9\"]\n\nfig = {\n    \"c2_patch\": first_patch.tolist(),\n    \"air\": y.tolist(),\n    \"c1_dist\": c1_dist,\n    \"bolt_q64\": bolt_q64.tolist(),\n    \"c1_samples\": samples[0].tolist(),\n    \"bolt_q\": quantiles[0].tolist(),\n    \"synth\": [s.tolist() for _, s in synth_examples],\n    \"synth_kernels\": [str(k) for k, _ in synth_examples],\n    \"kernel_series\": series.tolist(),\n    \"mixed\": mixed.tolist(),\n    \"sales_hist\": store[\"Sales\"].tolist(),\n    \"sales_test\": future[\"Sales\"].tolist(),\n    \"sales_with\": all_cov[all_cov[\"id\"] == \"1\"][band].values.T.tolist(),\n    \"sales_without\": no_cov[no_cov[\"id\"] == \"1\"][band].values.T.tolist(),\n    \"fail_hist\": context_df[\"target\"].tail(288 * 4).tolist(),\n    \"fail_test\": test_df[\"target\"].tolist(),\n    \"fail_with\": with_text[[\"0.1\", \"predictions\", \"0.9\"]].values.T.tolist(),\n    \"fail_without\": without_text[[\"0.1\", \"predictions\", \"0.9\"]].values.T.tolist(),\n}\npathlib.Path(\"figdata.json\").write_text(json.dumps(fig))",
+  "html": "<span class=\"hljs-keyword\">import</span> json\n<span class=\"hljs-keyword\">import</span> pathlib\n\n<span class=\"hljs-keyword\">for</span> pred <span class=\"hljs-keyword\">in</span> [all_cov, no_cov]:  <span class=\"hljs-comment\"># the MAEs above compare row by row</span>\n    <span class=\"hljs-keyword\">assert</span> (pred[[<span class=\"hljs-string\">&quot;id&quot;</span>, <span class=\"hljs-string\">&quot;timestamp&quot;</span>]].values == test[[<span class=\"hljs-string\">&quot;id&quot;</span>, <span class=\"hljs-string\">&quot;timestamp&quot;</span>]].values).<span class=\"hljs-built_in\">all</span>()\n\npatched, _, _ = model2._prepare_patched_context(context)  <span class=\"hljs-comment\"># (6, 8, 48) for store 1</span>\nfirst_patch = patched[<span class=\"hljs-number\">0</span>, <span class=\"hljs-number\">0</span>]  <span class=\"hljs-comment\"># first patch of the sales: time encoding, values, mask</span>\nband = [<span class=\"hljs-string\">&quot;0.1&quot;</span>, <span class=\"hljs-string\">&quot;predictions&quot;</span>, <span class=\"hljs-string\">&quot;0.9&quot;</span>]\n\nfig = {\n    <span class=\"hljs-string\">&quot;c2_patch&quot;</span>: first_patch.tolist(),\n    <span class=\"hljs-string\">&quot;air&quot;</span>: y.tolist(),\n    <span class=\"hljs-string\">&quot;c1_dist&quot;</span>: c1_dist,\n    <span class=\"hljs-string\">&quot;bolt_q64&quot;</span>: bolt_q64.tolist(),\n    <span class=\"hljs-string\">&quot;c1_samples&quot;</span>: samples[<span class=\"hljs-number\">0</span>].tolist(),\n    <span class=\"hljs-string\">&quot;bolt_q&quot;</span>: quantiles[<span class=\"hljs-number\">0</span>].tolist(),\n    <span class=\"hljs-string\">&quot;synth&quot;</span>: [s.tolist() <span class=\"hljs-keyword\">for</span> _, s <span class=\"hljs-keyword\">in</span> synth_examples],\n    <span class=\"hljs-string\">&quot;synth_kernels&quot;</span>: [<span class=\"hljs-built_in\">str</span>(k) <span class=\"hljs-keyword\">for</span> k, _ <span class=\"hljs-keyword\">in</span> synth_examples],\n    <span class=\"hljs-string\">&quot;kernel_series&quot;</span>: series.tolist(),\n    <span class=\"hljs-string\">&quot;mixed&quot;</span>: mixed.tolist(),\n    <span class=\"hljs-string\">&quot;sales_hist&quot;</span>: store[<span class=\"hljs-string\">&quot;Sales&quot;</span>].tolist(),\n    <span class=\"hljs-string\">&quot;sales_test&quot;</span>: future[<span class=\"hljs-string\">&quot;Sales&quot;</span>].tolist(),\n    <span class=\"hljs-string\">&quot;sales_with&quot;</span>: all_cov[all_cov[<span class=\"hljs-string\">&quot;id&quot;</span>] == <span class=\"hljs-string\">&quot;1&quot;</span>][band].values.T.tolist(),\n    <span class=\"hljs-string\">&quot;sales_without&quot;</span>: no_cov[no_cov[<span class=\"hljs-string\">&quot;id&quot;</span>] == <span class=\"hljs-string\">&quot;1&quot;</span>][band].values.T.tolist(),\n    <span class=\"hljs-string\">&quot;fail_hist&quot;</span>: context_df[<span class=\"hljs-string\">&quot;target&quot;</span>].tail(<span class=\"hljs-number\">288</span> * <span class=\"hljs-number\">4</span>).tolist(),\n    <span class=\"hljs-string\">&quot;fail_test&quot;</span>: test_df[<span class=\"hljs-string\">&quot;target&quot;</span>].tolist(),\n    <span class=\"hljs-string\">&quot;fail_with&quot;</span>: with_text[[<span class=\"hljs-string\">&quot;0.1&quot;</span>, <span class=\"hljs-string\">&quot;predictions&quot;</span>, <span class=\"hljs-string\">&quot;0.9&quot;</span>]].values.T.tolist(),\n    <span class=\"hljs-string\">&quot;fail_without&quot;</span>: without_text[[<span class=\"hljs-string\">&quot;0.1&quot;</span>, <span class=\"hljs-string\">&quot;predictions&quot;</span>, <span class=\"hljs-string\">&quot;0.9&quot;</span>]].values.T.tolist(),\n}\npathlib.Path(<span class=\"hljs-string\">&quot;figdata.json&quot;</span>).write_text(json.dumps(fig))",
   "output": "",
   "pieces": []
  }

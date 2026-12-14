@@ -41,6 +41,19 @@ print(token_ids.shape)
 print(token_ids[0, :6])
 print(token_ids[0, -3:])  # ..., EOS
 
+# %% c1_mask
+from chronos.utils import left_pad_and_stack_1D
+
+print(attention_mask.all())  # nothing is missing in AirPassengers
+
+a = y[:6].clone()
+a[2] = float("nan")  # a missing month
+b = y[12:16]  # a shorter series
+batch = left_pad_and_stack_1D([a, b])  # pads b on the left with NaN
+gap_ids, gap_mask, _ = tokenizer.context_input_transform(batch)
+print(gap_ids)
+print(gap_mask)
+
 # %% c1_bins
 centers = torch.linspace(-15, 15, 4093)
 edges = (centers[1:] + centers[:-1]) / 2
@@ -52,8 +65,8 @@ print(centers[1] - centers[0])  # bin width in scaled units
 
 # %% c1_roundtrip
 decoded = centers[my_ids - 3] * scale
-print((centers[1] - centers[0]) * scale)  # bin width in passengers
-print((decoded - y).abs().max())
+print((centers[1] - centers[0]) / 2 * scale)  # worst case: half a bin, in passengers
+print((decoded - y).abs().max())  # what we actually get
 
 # %% c1_encode
 embeddings, _ = chronos.embed(y)
@@ -72,6 +85,26 @@ top = probs.topk(5)
 for p, token in zip(top.values, top.indices):
     value = float(centers[token - 3] * scale)
     print(f"token {int(token)}: {value:.1f} passengers, p = {float(p):.3f}")
+
+# %% c1_interval
+order = probs.argsort(descending=True)  # most probable tokens first
+mass = probs[order].cumsum(dim=0)
+keep = order[: int((mass < 0.8).sum()) + 1]  # until they cover 80%
+print(len(keep), float(probs[keep].sum()))
+
+values = centers[keep - 3] * scale
+print(f"{float(values.min()):.1f} to {float(values.max()):.1f} passengers")
+print(keep.sort().values)
+
+# %% _c1_dist
+lo_tok, hi_tok = 2235, 2295  # window around the forecast, for the figure
+c1_dist = {
+    "tokens": list(range(lo_tok, hi_tok)),
+    "values": (centers[lo_tok - 3 : hi_tok - 3] * scale).tolist(),
+    "probs": probs[lo_tok:hi_tok].tolist(),
+    "keep": keep.tolist(),
+    "outside": float(1 - probs[lo_tok:hi_tok].sum()),
+}
 
 # %% c1_loss
 context, future = y[:80], y[80:144]  # 64 = prediction_length during training
@@ -191,6 +224,9 @@ quantiles = bolt.predict(y, prediction_length=24)
 print(quantiles.shape)
 print(quantiles[0, :, 0].round())  # 9 quantiles for January 1961
 
+# %% _bolt_fan
+bolt_q64 = bolt.predict(y, prediction_length=64)[0]  # (9, 64): all outputs of one pass
+
 # %% bolt_loss
 context, future = y[None, :80], y[None, 80:144]
 out = model(context=context, target=future)
@@ -198,12 +234,25 @@ print(out.loss)
 
 # %% bolt_loss_manual
 loc_scale = model.instance_norm(context)[1]  # mean and std of the context
-z = model.instance_norm(future, loc_scale)[0][:, None]  # (1, 1, 64)
+y_true = model.instance_norm(future, loc_scale)[0][:, None]  # (1, 1, 64)
 pred = model.instance_norm(out.quantile_preds.view(1, -1), loc_scale)[0].view(1, 9, 64)
 tau = model.quantiles.view(1, 9, 1)
 
-pinball = 2 * ((z - pred) * ((z <= pred).float() - tau)).abs()  # (1, 9, 64)
+pinball = 2 * ((y_true - pred) * ((y_true <= pred).float() - tau)).abs()  # (1, 9, 64)
 print(pinball.mean(dim=1).sum(dim=-1).mean())  # mean over quantiles, sum over steps
+
+# %% bolt_long
+q1 = bolt.predict(y, prediction_length=64)[0]  # (9, 64): the 9 quantile paths of pass 1
+contexts = torch.cat([y.repeat(9, 1), q1], dim=-1)  # (9, 208): one context per path
+q2 = bolt.predict(contexts, prediction_length=64)  # (9, 9, 64): 9 quantiles per context
+paths = q2.reshape(81, 64)  # 81 paths for steps 65 to 128
+levels = torch.tensor(bolt.quantiles)
+combined = torch.quantile(paths, levels, dim=0)  # (9, 64): 9 quantiles per step
+
+full = bolt.predict(y, prediction_length=128)[0]  # what Bolt does internally
+print(torch.allclose(full[:, 64:], combined))
+print(combined[:, 0].round())  # the 9 quantiles of the 81 values for step 65
+print(q2[4, :, 0].round())  # only the median path appended
 
 # %% c2_data
 from chronos import Chronos2Pipeline
@@ -211,60 +260,88 @@ from chronos import Chronos2Pipeline
 chronos2 = Chronos2Pipeline.from_pretrained(
     "amazon/chronos-2", device_map="cpu", dtype=torch.float32
 )
-base = "https://autogluon.s3.amazonaws.com/datasets/timeseries/electricity_price"
+base = "https://autogluon.s3.amazonaws.com/datasets/timeseries/retail_sales"
 train = pd.read_parquet(f"{base}/train.parquet")
 test = pd.read_parquet(f"{base}/test.parquet")
+with pd.option_context("display.precision", 2):
+    print(train.head())
 
 # %% c2_predict
-kwargs = dict(prediction_length=24, id_column="id", timestamp_column="timestamp")
-with_cov = chronos2.predict_df(train, future_df=test.drop(columns="target"), **kwargs)
-without_cov = chronos2.predict_df(train[["id", "timestamp", "target"]], **kwargs)
+kwargs = {
+    "prediction_length": 13,
+    "id_column": "id",
+    "timestamp_column": "timestamp",
+    "target": "Sales",
+}
+future_df = test.drop(columns="Sales")
+all_cov = chronos2.predict_df(train, future_df=future_df, **kwargs)
+no_cov = chronos2.predict_df(train[["id", "timestamp", "Sales"]], **kwargs)
 
-for name, pred in [("with covariates", with_cov), ("without", without_cov)]:
-    mae = (pred["predictions"].values - test["target"].values).__abs__().mean()
-    print(f"{name}: MAE = {mae:.2f}")
+for name, pred in [("all covariates", all_cov), ("no covariates", no_cov)]:
+    mae = abs(pred["predictions"].values - test["Sales"].values).mean()
+    print(f"{name}: MAE = {mae:.0f}")
 
 # %% c2_tensors
-covs = ["Ampirion Load Forecast", "PV+Wind Forecast"]
-recent = train.tail(2048)  # the last 2048 hours are enough here
-context = torch.tensor(recent[["target", *covs]].values.T)  # (3, 2048)
+known = ["Open", "Promo", "SchoolHoliday", "StateHoliday"]
+store = train[train["id"] == "1"]  # 120 weeks of store 1
+future = test[test["id"] == "1"]  # its next 13 weeks
 
-future_covariates = torch.full((3, 24), torch.nan)  # NaN: unknown, please forecast
-future_covariates[1:] = torch.tensor(test[covs].values.T)
-group_ids = torch.tensor([0, 0, 0])  # one group: the three rows see each other
+context = torch.tensor(store[["Sales", *known, "Customers"]].values.T)  # (6, 120)
+future_covariates = torch.full((6, 13), torch.nan)  # NaN: unknown
+future_covariates[1:5] = torch.tensor(future[known].values.T)  # the known future
+group_ids = torch.zeros(6, dtype=torch.long)  # one group: the six rows see each other
 
 print(context.shape, future_covariates.shape)
+print(future_covariates[:, :3])  # the first 3 weeks
+
+# %% _groups
+store_series = ["Sales", *known, "Customers"]
+weeks = store["timestamp"].dt.strftime("%Y-%m-%d").tolist()
+lines = []
+for group_id, store_id in enumerate(["1", "2"]):
+    values = train[train["id"] == store_id][store_series].values.T.round(2)
+    for name, v in zip(store_series, values):  # one row = one entire time series
+        lines.append(
+            [store_id, name, *[f"{x:g}" for x in v[:3]], "…", f"{v[-1]:g}", group_id]
+        )
+batch = pd.DataFrame(
+    lines, columns=["store", "series", *weeks[:3], "…", weeks[-1], "group id"]
+).rename_axis("row")
+print(batch)
 
 # %% c2_shapes
 model2 = chronos2.model
 seen = []
 
 
-def show_shapes(module, args, kwargs, output):
-    x = args[0] if args else kwargs["inputs_embeds"]
-    out = output if torch.is_tensor(output) else output[0]
-    seen.append(f"{type(module).__name__}: {tuple(x.shape)} -> {tuple(out.shape)}")
+def show_shapes(name):
+    def hook(module, args, kwargs, output):
+        x = args[0] if args else kwargs["inputs_embeds"]
+        out = output if torch.is_tensor(output) else output[0]
+        seen.append(f"{name}: {tuple(x.shape)} -> {tuple(out.shape)}")
+
+    return hook
 
 
-for module in [model2.input_patch_embedding, model2.encoder]:
-    module.register_forward_hook(show_shapes, with_kwargs=True)
+for name in ["input_patch_embedding", "encoder", "output_patch_embedding"]:
+    getattr(model2, name).register_forward_hook(show_shapes(name), with_kwargs=True)
 out = model2(
     context=context,
     future_covariates=future_covariates,
     group_ids=group_ids,
-    num_output_patches=2,  # 2 x 16 >= 24 steps
+    num_output_patches=1,  # 1 x 16 >= 13 steps
 )
 print(*seen, sep="\n")
 print(out.quantile_preds.shape)
 
 # %% c2_loss
-target = torch.full((3, 24), torch.nan)
-target[0] = torch.tensor(test["target"].values)
+target = torch.full((6, 13), torch.nan)  # NaN: does not count in the loss
+target[0] = torch.tensor(future["Sales"].values)  # only the Sales row counts
 out = model2(
     context=context,
     future_covariates=future_covariates,
     group_ids=group_ids,
-    num_output_patches=2,
+    num_output_patches=1,
     future_target=target,
 )
 print(out.loss)
@@ -451,18 +528,28 @@ print(features)
 import json
 import pathlib
 
+for pred in [all_cov, no_cov]:  # the MAEs above compare row by row
+    assert (pred[["id", "timestamp"]].values == test[["id", "timestamp"]].values).all()
+
+patched, _, _ = model2._prepare_patched_context(context)  # (6, 8, 48) for store 1
+first_patch = patched[0, 0]  # first patch of the sales: time encoding, values, mask
+band = ["0.1", "predictions", "0.9"]
+
 fig = {
+    "c2_patch": first_patch.tolist(),
     "air": y.tolist(),
+    "c1_dist": c1_dist,
+    "bolt_q64": bolt_q64.tolist(),
     "c1_samples": samples[0].tolist(),
     "bolt_q": quantiles[0].tolist(),
     "synth": [s.tolist() for _, s in synth_examples],
     "synth_kernels": [str(k) for k, _ in synth_examples],
     "kernel_series": series.tolist(),
     "mixed": mixed.tolist(),
-    "elec_hist": train["target"].tail(24 * 7).tolist(),
-    "elec_test": test["target"].tolist(),
-    "elec_with": with_cov[["0.1", "predictions", "0.9"]].values.T.tolist(),
-    "elec_without": without_cov[["0.1", "predictions", "0.9"]].values.T.tolist(),
+    "sales_hist": store["Sales"].tolist(),
+    "sales_test": future["Sales"].tolist(),
+    "sales_with": all_cov[all_cov["id"] == "1"][band].values.T.tolist(),
+    "sales_without": no_cov[no_cov["id"] == "1"][band].values.T.tolist(),
     "fail_hist": context_df["target"].tail(288 * 4).tolist(),
     "fail_test": test_df["target"].tolist(),
     "fail_with": with_text[["0.1", "predictions", "0.9"]].values.T.tolist(),
