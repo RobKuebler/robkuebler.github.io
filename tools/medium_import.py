@@ -280,8 +280,8 @@ def fmt_date(d):
 
 def article_page(r, content):
     url = f"https://robert-kuebler.de/writing/{r['slug']}/"
-    # TDS stories canonicalise to Medium's data-science publication (same slug-hash)
-    canon = r["canonical"] if r.get("source") else f"https://medium.com/data-science/{r['canonical'].rstrip('/').rsplit('/', 1)[-1]}" if r["tds"] else r["medium"]
+    # TDS stories canonicalise to towardsdatascience.com
+    canon = r["canonical"] if r.get("source") else r["canonical"].rstrip("/") + "/" if r["tds"] else r["medium"]
     extra = ('  <script src="/writing/copy.js" defer></script>\n'
              f'  <link rel="canonical" href="{esc(canon)}" />\n'
              f'  <meta property="og:type" content="article" />\n'
