@@ -169,7 +169,9 @@ treatment_effects = model_1.predict(data_without_treatment) - model_0.predict(da
 <h2>Conclusion</h2>
 <p>In this article, we have learned that estimating causal effects is not as trivial as one might think. The methodology of the S-learner is very natural and easy to implement, but it only yields valid causal insights if the training features form a sufficient adjustment set. The same is true for the T-learner, another option for coming to causal conclusions.</p>
 <p>Both methods have their strength and weaknesses. When doing S-learning, the model could choose to ignore the treatment feature, for example. In this case, the predicted treatment effects would all be zero, even if the truth is different. The T-learner has the problem that one of the two datasets could be really small. If there are only 10 observations with a treatment value of 1, you probably cannot trust this model too much.</p>
-<p>There are other methods, such as the <a href="https://arxiv.org/abs/1706.03461" rel="noopener">X-learner by Künzet et al.</a> to address these problems, and we might cover them in a future post.</p>
+<p>There are other methods, such as the X-learner by Künzel et al. [1] to address these problems, and we might cover them in a future post.</p>
+<h2>References</h2>
+<p>[1] S. R. Künzel et al., <a href="https://arxiv.org/abs/1706.03461" rel="noopener">Metalearners for Estimating Heterogeneous Treatment Effects Using Machine Learning</a> (2019), Proceedings of the National Academy of Sciences</p>
       </div>
       <nav class="article-end" aria-label="More writing">
         <a class="btn btn--outline" href="/writing/">All writing</a>

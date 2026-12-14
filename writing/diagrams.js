@@ -46,7 +46,7 @@ document.querySelectorAll('svg.dg-slides').forEach((svg) => {
     '<span class="dg-count" aria-live="polite"></span>';
   fig.insertBefore(bar, svg.nextSibling);
   const play = bar.querySelector('[data-a=play]'), count = bar.querySelector('.dg-count');
-  const ms = Math.max(60, Math.min(400, 6000 / n));
+  const ms = parseFloat(svg.dataset.ms) || Math.max(60, Math.min(400, 6000 / n)); // data-ms: a slower pace for a few readable steps
   let i = 0, timer = null;
   svg.classList.add('dg-js');
   const show = (k) => { frames[i].classList.remove('dg-on'); i = (k + n) % n; frames[i].classList.add('dg-on'); count.textContent = frames[i].dataset.label || 'Step ' + (i + 1) + ' of ' + n; };
