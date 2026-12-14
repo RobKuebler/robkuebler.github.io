@@ -560,8 +560,11 @@ pd.DataFrame({
 <p>In this article, we have seen a way to train agents without much boilerplate code. At the moment, I would consider Stable-Baselines3 the scikit-learn of reinforcement learning: you define the model, configure it a bit, and <code>.learn</code> the game. It cannot get much simpler than this.</p>
 <p>Still, I advocate for <strong>understanding what is going on behind the curtains. </strong>Otherwise, you might be lost when things don’t work out of the box. The same goes for classical machine learning, or any other algorithm. First, at least understand the fundamentals, and then treat yourself to a nice library!</p>
 <p>As a last point, if you check out the <a href="https://stable-baselines3.readthedocs.io/" rel="noopener">library’s documentation</a>⁠, you will see that it supports more learning algorithms, such as</p>
-<ul><li><a href="https://arxiv.org/abs/1602.01783" rel="noopener">Asynchronous Advantage Actor Critic</a> (A2C)</li><li><a href="https://arxiv.org/abs/1707.06347" rel="noopener">Proximal Policy Optimization</a> (PPO), or</li><li><a href="https://spinningup.openai.com/en/latest/algorithms/ddpg.html" rel="noopener">Deep Deterministic Policy Gradient</a> (DDPG).</li></ul>
+<ul><li>Asynchronous Advantage Actor Critic (A2C) [1]</li><li>Proximal Policy Optimization (PPO) [2], or</li><li><a href="https://spinningup.openai.com/en/latest/algorithms/ddpg.html" rel="noopener">Deep Deterministic Policy Gradient</a> (DDPG).</li></ul>
 <p>If you want to have a nice alternative to deep Q-learning, from what I have seen PPO seems to be popular. Play around with all of them to see if you can find something more performant for your learning problem! But make sure to look up how these methods work as well — maybe in one of my future articles!</p>
+<h2>References</h2>
+<p>[1] V. Mnih et al., <a href="https://arxiv.org/abs/1602.01783" rel="noopener">Asynchronous Methods for Deep Reinforcement Learning</a> (2016), International Conference on Machine Learning</p>
+<p>[2] J. Schulman et al., <a href="https://arxiv.org/abs/1707.06347" rel="noopener">Proximal Policy Optimization Algorithms</a> (2017), arXiv:1707.06347</p>
       </div>
       <nav class="article-end" aria-label="More writing">
         <a class="btn btn--outline" href="/writing/">All writing</a>

@@ -247,3 +247,14 @@ html:not([data-rb="full"]) .rb-nav { opacity: 0; pointer-events: none; }
 @media (max-width: 760px) { .nbl { white-space: normal; } }  /* long inline formulas must be allowed to wrap on narrow screens */
 /* External-link icon as an inline box (not inline-block): a line break can no longer fall between the icon and the punctuation that follows the link */
 .prose :is(p, li) > a[href^="http"]:not(.btn)::after { content: "\2060"; display: inline; width: auto; height: auto; margin-left: 0; padding-left: 0.9em; vertical-align: baseline; -webkit-mask-size: 0.75em 0.75em; mask-size: 0.75em 0.75em; -webkit-mask-position: 0.15em 60%; mask-position: 0.15em 60%; }
+
+/* Citations [n]: link to the reference, a click opens .cite-pop with the full entry (copy.js) */
+.prose a.cite { color: var(--link); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; border-radius: var(--radius-xs); }
+.prose a.cite:hover, .prose a.cite[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 0.2em; }
+.cite-pop { position: fixed; inset: auto; margin: 0; width: max-content; max-width: min(28rem, calc(100vw - 16px)); padding: var(--space-4) var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); font: 400 0.9375rem/1.5 var(--font-text); }
+.cite-pop-num { display: block; margin-bottom: var(--space-1); font-size: 0.8125rem; font-weight: 600; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+.cite-pop-ref a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+.cite-pop-jump { display: inline-block; margin-top: var(--space-3); font-size: 0.8125rem; font-weight: 600; color: var(--text-subtle); }
+.cite-pop-jump:hover { color: var(--text); }
+.prose p[id^="ref-"] { scroll-margin-top: var(--space-24); }
+.prose p[id^="ref-"]:target { background: var(--accent-soft); border-radius: var(--radius-xs); box-shadow: 0 0 0 0.35em var(--accent-soft); }

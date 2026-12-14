@@ -50,7 +50,7 @@
   <article class="section">
     <div class="container">
       <div class="prose">
-<p>In this article, we will take a look at a <a href="https://arxiv.org/abs/2202.08587" rel="noopener">recent paper</a> published by Atılım Güneş Baydin, Barak A. Pearlmutter, Don Syme, Frank Wood, and Philip Torr, published on February 17, 2022 —<strong> Gradients without Backpropagation</strong>. <a href="https://arxiv.org/abs/2202.08587" rel="noopener">You can find it here</a>⁠.</p>
+<p>In this article, we will take a look at a recent paper published by Atılım Güneş Baydin, Barak A. Pearlmutter, Don Syme, Frank Wood, and Philip Torr, published on February 17, 2022 —<strong> Gradients without Backpropagation</strong> [1].</p>
 <p>This paper is still under review, so it might change a bit later on. Still, the core idea, which is very neat, should remain intact. Let’s read the abstract from the paper:</p>
 <blockquote>Using backpropagation to compute gradients of objective functions for optimization has remained a mainstay of machine learning. Backpropagation, or reverse-mode differentiation, is a special case within the general family of automatic differentiation algorithms that also includes the forward mode. We present a method to compute gradients based solely on the directional derivative that one can compute exactly and efficiently via the forward mode. We call this formulation the <strong>forward gradient</strong>, an unbiased estimate of the gradient that can be evaluated in a single forward run of the function, <strong>entirely eliminating the need for backpropagation in gradient descent</strong>. We demonstrate forward gradient descent in a range of problems, showing <strong>substantial savings in computation</strong> and enabling <strong>training up to twice as fast</strong> in some cases.</blockquote>
 <p>Sounds good so far, right? Now, I will give you some intuition on how and why this approach actually works. I will also explain some of the important mathematical concepts on the way, for the folks who feel a bit insecure with it. Let’s dig right in.</p>
@@ -347,8 +347,10 @@ Q 148.95 219.05 112.64 237.67
 <figure><img src="img/1-6ZlUv_IRcMKD2PYpZ9RV3A.webp" alt="Straight from the paper." width="1521" height="341" loading="lazy"><figcaption>Straight from the paper.</figcaption></figure>
 <p>This definitely looks promising. Especially for the more complicated neural networks, forward gradients yield similar performance using less time than their backpropagation counterparts. Just be careful because there is always the possibility that the authors do not show us a case where their algorithm does not work well.</p>
 <h2>Conclusion</h2>
-<p>In this article, I reviewed the recent paper <a href="https://arxiv.org/abs/2202.08587" rel="noopener"><strong>Gradients without Backpropagation</strong></a> with you. The authors show how to do gradient descent only using a single forward pass instead of backpropagating through the network. This saves time and does not increase memory consumption.</p>
+<p>In this article, I reviewed the recent paper <strong>Gradients without Backpropagation</strong> with you. The authors show how to do gradient descent only using a single forward pass instead of backpropagating through the network. This saves time and does not increase memory consumption.</p>
 <p>The authors implemented their approach in PyTorch, however, I am still waiting for them to publish it. All in all, I think it is a nicely written paper with a beautiful and neat idea that is easy to understand and even implement.</p>
+<h2>References</h2>
+<p>[1] A. G. Baydin et al., <a href="https://arxiv.org/abs/2202.08587" rel="noopener">Gradients without Backpropagation</a> (2022), arXiv:2202.08587</p>
       </div>
       <nav class="article-end" aria-label="More writing">
         <a class="btn btn--outline" href="/writing/">All writing</a>

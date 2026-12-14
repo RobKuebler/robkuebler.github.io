@@ -427,3 +427,99 @@ document.addEventListener('copy', (e) => {
   box.remove();
   e.preventDefault();
 });
+
+// Citations: in articles with a "References" heading, every [n] in the text that has a matching "[n] …" entry becomes a link to it.
+// A plain click opens a popover with the full reference (its links open in a new tab); ctrl/middle-click or no JS still jump to the list.
+(function citations() {
+  const prose = document.querySelector('.prose');
+  const head = prose && [...prose.querySelectorAll('h2')].find((h) => /^\s*references\s*$/i.test(h.textContent));
+  if (!head) return;
+  const refs = new Map();
+  for (let el = head.nextElementSibling; el && el.tagName === 'P'; el = el.nextElementSibling) {
+    const m = el.textContent.match(/^\s*\[(\d+)\]/);
+    if (!m) break;
+    el.id ||= 'ref-' + m[1];
+    refs.set(m[1], el);
+  }
+  if (!refs.size) return;
+  head.id ||= 'references';
+  const SKIP = 'pre, code, .katex, table, svg, a, h1, h2, h3, h4, h5, h6, script, style';
+  const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => head.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_PRECEDING && /\[\d+\]/.test(n.data) && !n.parentElement.closest(SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    for (const m of node.data.matchAll(/\[(\d+)\]/g)) {
+      const ref = refs.get(m[1]);
+      if (!ref) continue;
+      frag.append(node.data.slice(last, m.index));
+      const a = document.createElement('a');
+      a.className = 'cite';
+      a.href = '#' + ref.id;
+      a.textContent = m[0];
+      a.setAttribute('aria-expanded', 'false');
+      a.setAttribute('aria-controls', 'cite-pop');
+      frag.append(a);
+      last = m.index + m[0].length;
+    }
+    if (!last) continue;
+    frag.append(node.data.slice(last));
+    node.replaceWith(frag);
+  }
+  refs.forEach((p) => p.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; }));
+
+  const pop = document.createElement('div');
+  pop.id = 'cite-pop';
+  pop.className = 'cite-pop';
+  pop.setAttribute('popover', '');
+  pop.setAttribute('role', 'dialog');
+  document.body.append(pop);
+  let current = null;
+  const place = () => {
+    if (!current) return;
+    const r = current.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, gap = 8;
+    const w = pop.offsetWidth, h = pop.offsetHeight;
+    const left = Math.min(Math.max(gap, r.left + r.width / 2 - w / 2), vw - w - gap);
+    const below = r.bottom + gap + h <= vh || r.top - gap - h < 0;
+    pop.style.left = left + 'px';
+    pop.style.top = (below ? r.bottom + gap : r.top - gap - h) + 'px';
+  };
+  pop.addEventListener('toggle', (e) => {
+    if (e.newState === 'open') return;
+    current?.setAttribute('aria-expanded', 'false');
+    current = null;
+  });
+  addEventListener('scroll', place, { passive: true });
+  addEventListener('resize', place);
+  prose.addEventListener('click', (e) => {
+    const a = e.target.closest('a.cite');
+    if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const same = a === current;
+    if (pop.matches(':popover-open')) pop.hidePopover();
+    if (same) return;
+    const ref = document.getElementById(a.hash.slice(1));
+    const body = ref.cloneNode(true);
+    body.removeAttribute('id');
+    body.className = 'cite-pop-ref';
+    const first = [...body.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.data.trim());
+    if (first) first.data = first.data.replace(/^\s*\[\d+\]\s*/, '');
+    const num = document.createElement('span');
+    num.className = 'cite-pop-num';
+    num.textContent = a.textContent;
+    const jump = document.createElement('a');
+    jump.className = 'cite-pop-jump';
+    jump.href = '#' + head.id;
+    jump.textContent = 'All references';
+    jump.addEventListener('click', () => pop.hidePopover());
+    pop.replaceChildren(num, body, jump);
+    pop.setAttribute('aria-label', 'Reference ' + a.textContent);
+    current = a;
+    a.setAttribute('aria-expanded', 'true');
+    pop.showPopover();
+    place();
+  });
+})();
