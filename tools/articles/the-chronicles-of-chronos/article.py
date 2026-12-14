@@ -255,59 +255,88 @@ print(combined[:, 0].round())  # the 9 quantiles of the 81 values for step 65
 print(q2[4, :, 0].round())  # only the median path appended
 
 # %% c2_data
+import io
+import urllib.request
+import zipfile
+
 from chronos import Chronos2Pipeline
 
 chronos2 = Chronos2Pipeline.from_pretrained(
     "amazon/chronos-2", device_map="cpu", dtype=torch.float32
 )
-base = "https://autogluon.s3.amazonaws.com/datasets/timeseries/retail_sales"
-train = pd.read_parquet(f"{base}/train.parquet")
-test = pd.read_parquet(f"{base}/test.parquet")
+url = "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip"
+with zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(url).read())) as z:
+    day = pd.read_csv(z.open("day.csv"), parse_dates=["dteday"])
+day = day.rename(
+    columns={"dteday": "timestamp", "cnt": "rentals", "weathersit": "weather"}
+)
+
+# two windows of 120 + 14 days, one ending on December 31, 2012, one a year earlier
+columns = [
+    "id",
+    "timestamp",
+    "rentals",
+    "holiday",
+    "workingday",
+    "weather",
+    "temp",
+    "casual",
+]
+windows = [
+    day[day["timestamp"].dt.year == y].tail(134).assign(id=str(y)) for y in [2012, 2011]
+]
+data = pd.concat(windows, ignore_index=True)[columns]
+train = data.groupby("id", sort=False).head(120)  # August 20 to December 17
+test = data.groupby("id", sort=False).tail(14)  # December 18 to 31
 with pd.option_context("display.precision", 2):
     print(train.head())
 
+
 # %% c2_predict
 kwargs = {
-    "prediction_length": 13,
+    "prediction_length": 14,
     "id_column": "id",
     "timestamp_column": "timestamp",
-    "target": "Sales",
+    "target": "rentals",
 }
-future_df = test.drop(columns="Sales")
+future_df = test.drop(columns=["rentals", "casual"])  # only the known future
 all_cov = chronos2.predict_df(train, future_df=future_df, **kwargs)
-no_cov = chronos2.predict_df(train[["id", "timestamp", "Sales"]], **kwargs)
+no_cov = chronos2.predict_df(train[["id", "timestamp", "rentals"]], **kwargs)
 
 for name, pred in [("all covariates", all_cov), ("no covariates", no_cov)]:
-    mae = abs(pred["predictions"].values - test["Sales"].values).mean()
+    mae = abs(pred["predictions"].values - test["rentals"].values).mean()
     print(f"{name}: MAE = {mae:.0f}")
 
-# %% c2_tensors
-known = ["Open", "Promo", "SchoolHoliday", "StateHoliday"]
-store = train[train["id"] == "1"]  # 120 weeks of store 1
-future = test[test["id"] == "1"]  # its next 13 weeks
 
-context = torch.tensor(store[["Sales", *known, "Customers"]].values.T)  # (6, 120)
-future_covariates = torch.full((6, 13), torch.nan)  # NaN: unknown
+# %% c2_tensors
+known = ["holiday", "workingday", "weather", "temp"]
+bikes = train[train["id"] == "2012"]  # 120 days up to December 17, 2012
+future = test[test["id"] == "2012"]  # the next 14 days
+
+context = torch.tensor(bikes[["rentals", *known, "casual"]].values.T)  # (6, 120)
+future_covariates = torch.full((6, 14), torch.nan)  # NaN: unknown
 future_covariates[1:5] = torch.tensor(future[known].values.T)  # the known future
 group_ids = torch.zeros(6, dtype=torch.long)  # one group: the six rows see each other
 
 print(context.shape, future_covariates.shape)
-print(future_covariates[:, :3])  # the first 3 weeks
+print(future_covariates[:, :3])  # the first 3 days
+
 
 # %% _groups
-store_series = ["Sales", *known, "Customers"]
-weeks = store["timestamp"].dt.strftime("%Y-%m-%d").tolist()
+bike_series = ["rentals", *known, "casual"]
 lines = []
-for group_id, store_id in enumerate(["1", "2"]):
-    values = train[train["id"] == store_id][store_series].values.T.round(2)
-    for name, v in zip(store_series, values):  # one row = one entire time series
+for group_id, window_id in enumerate(["2012", "2011"]):
+    values = train[train["id"] == window_id][bike_series].values.T.round(2)
+    for name, v in zip(bike_series, values):  # one row = one entire time series
         lines.append(
-            [store_id, name, *[f"{x:g}" for x in v[:3]], "…", f"{v[-1]:g}", group_id]
+            [window_id, name, *[f"{x:g}" for x in v[:3]], "…", f"{v[-1]:g}", group_id]
         )
 batch = pd.DataFrame(
-    lines, columns=["store", "series", *weeks[:3], "…", weeks[-1], "group id"]
+    lines,
+    columns=["window", "series", "day 1", "day 2", "day 3", "…", "day 120", "group id"],
 ).rename_axis("row")
 print(batch)
+
 
 # %% c2_shapes
 model2 = chronos2.model
@@ -329,14 +358,14 @@ out = model2(
     context=context,
     future_covariates=future_covariates,
     group_ids=group_ids,
-    num_output_patches=1,  # 1 x 16 >= 13 steps
+    num_output_patches=1,  # 1 x 16 >= 14 steps
 )
 print(*seen, sep="\n")
 print(out.quantile_preds.shape)
 
 # %% c2_loss
-target = torch.full((6, 13), torch.nan)  # NaN: does not count in the loss
-target[0] = torch.tensor(future["Sales"].values)  # only the Sales row counts
+target = torch.full((6, 14), torch.nan)  # NaN: does not count in the loss
+target[0] = torch.tensor(future["rentals"].values)  # only the rentals row counts
 out = model2(
     context=context,
     future_covariates=future_covariates,
@@ -375,13 +404,24 @@ q = model3._monotone_quantiles(raw)
 print((q.diff(dim=1) >= 0).all())
 
 # %% c3_aggregate
-sales = torch.tensor(store["Sales"].values, dtype=torch.float32)  # store 1, 120 weeks
+# the bike data from the Chronos-2 section: the 14 days before Christmas 2012
+two_weeks = day[day["timestamp"] <= "2012-12-17"].tail(134)
+past, ahead = two_weeks.head(120), two_weeks.tail(14)  # Aug 6 to Dec 3, Dec 4 to 17
+as_tensor = lambda s: torch.tensor(s.values, dtype=torch.float32)
+bike_input = {  # Chronos-3 takes the same inputs as Chronos-2
+    "target": as_tensor(past["rentals"]),
+    "past_covariates": {c: as_tensor(past[c]) for c in [*known, "casual"]},
+    "future_covariates": {c: as_tensor(ahead[c]) for c in known},
+}
 # with aggregation, the pipeline skips its inference tricks, so we skip them here too
 per_step = chronos3.predict(
-    [sales], prediction_length=13, symmetric_averaging=False, context_upsampling=False
-)[0]  # (1, 103, 13)
-# the quantiles of the sum of the 13 weeks, shape (1, 103, 1)
-total = chronos3.predict([sales], prediction_length=13, aggregation="sum")[0]
+    [bike_input],
+    prediction_length=14,
+    symmetric_averaging=False,
+    context_upsampling=False,
+)[0]  # (1, 103, 14)
+# the quantiles of the sum of the 14 days, shape (1, 103, 1)
+total = chronos3.predict([bike_input], prediction_length=14, aggregation="sum")[0]
 i10, i50, i90 = levels.index(0.1), levels.index(0.5), levels.index(0.9)
 
 print(per_step.shape, total.shape)
@@ -393,7 +433,8 @@ print(
     per_step[0, i90].sum().round(),
 )
 print("10% and 90% of the sum: ", total[0, i10, 0].round(), total[0, i90, 0].round())
-print("actual sum:             ", future["Sales"].sum())
+print("actual sum:             ", ahead["rentals"].sum())
+
 
 # %% c3_text_data
 url = "https://autogluon.s3.amazonaws.com/chronos-3/examples/failover"
@@ -510,10 +551,10 @@ attn_in = []  # the 48 numbers of every token: time encoding, values, mask
 hook = model2.input_patch_embedding.register_forward_hook(
     lambda module, args, output: attn_in.append(args[0])
 )
-two = [train[train["id"] == s] for s in ["1", "2"]]
-two_future = [test[test["id"] == s] for s in ["1", "2"]]
-ctx2 = torch.cat([torch.tensor(s[store_series].values.T) for s in two]).float()
-fut2 = torch.full((12, 13), torch.nan)
+two = [train[train["id"] == s] for s in ["2012", "2011"]]
+two_future = [test[test["id"] == s] for s in ["2012", "2011"]]
+ctx2 = torch.cat([torch.tensor(s[bike_series].values.T) for s in two]).float()
+fut2 = torch.full((12, 14), torch.nan)
 fut2[1:5] = torch.tensor(two_future[0][known].values.T)
 fut2[7:11] = torch.tensor(two_future[1][known].values.T)
 with torch.no_grad():
@@ -528,11 +569,12 @@ hook.remove()
 time_w = attn_out.enc_time_self_attn_weights[0].mean(1)  # layer 1, mean over heads
 group_w = attn_out.enc_group_self_attn_weights[0].mean(1)
 attention = {
-    "tokens_ctx": attn_in[-2][:6].tolist(),  # (6, 8, 48), store 1
+    "tokens_ctx": attn_in[-2][:6].tolist(),  # (6, 8, 48), window 2012
     "tokens_fut": attn_in[-1][:6].tolist(),  # (6, 1, 48)
-    "time": time_w[0, 9].tolist(),  # query: sales of store 1, future patch (token 9)
+    "time": time_w[0, 9].tolist(),  # query: rentals of 2012, future patch (token 9)
     "group": group_w[9, 0].tolist(),  # same query, over the 12 rows
 }
+
 
 # %% _figdata
 import json
@@ -541,8 +583,10 @@ import pathlib
 for pred in [all_cov, no_cov]:  # the MAEs above compare row by row
     assert (pred[["id", "timestamp"]].values == test[["id", "timestamp"]].values).all()
 
-patched, _, _ = model2._prepare_patched_context(context)  # (6, 8, 48) for store 1
-first_patch = patched[0, 0]  # first patch of the sales: time encoding, values, mask
+patched, _, _ = model2._prepare_patched_context(
+    context
+)  # (6, 8, 48) for the 2012 window
+first_patch = patched[0, 0]  # first patch of the rentals: time encoding, values, mask
 band = ["0.1", "predictions", "0.9"]
 
 fig = {
@@ -557,10 +601,10 @@ fig = {
     "synth_kernels": [str(k) for k, _ in synth_examples],
     "kernel_series": series.tolist(),
     "mixed": mixed.tolist(),
-    "sales_hist": store["Sales"].tolist(),
-    "sales_test": future["Sales"].tolist(),
-    "sales_with": all_cov[all_cov["id"] == "1"][band].values.T.tolist(),
-    "sales_without": no_cov[no_cov["id"] == "1"][band].values.T.tolist(),
+    "bikes_hist": bikes["rentals"].tolist(),
+    "bikes_test": future["rentals"].tolist(),
+    "bikes_with": all_cov[all_cov["id"] == "2012"][band].values.T.tolist(),
+    "bikes_without": no_cov[no_cov["id"] == "2012"][band].values.T.tolist(),
     "fail_hist": context_df["target"].tail(288 * 4).tolist(),
     "fail_test": test_df["target"].tolist(),
     "fail_with": with_text[["0.1", "predictions", "0.9"]].values.T.tolist(),

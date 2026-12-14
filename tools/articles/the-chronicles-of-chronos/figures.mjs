@@ -296,13 +296,13 @@ function c3(Wd) {
 }
 
 // ---- Chronos-2: the three kinds of columns, split into df and future_df ----
-const COLS_LABEL = 'The retail table for the last three weeks of train (April 12, 19 and 26, 2015) and the first two weeks of test (May 3 and 10). Columns: Sales (target), Open, Promo, SchoolHoliday and StateHoliday (known future covariates), Customers (past-only covariate). In the past rows, every column is known. In the future rows, only the four known future covariates have values: Sales is what we forecast, and Customers is unknown. The past rows go into df, the future rows into future_df, which has only the time and the four known future covariates.';
+const COLS_LABEL = 'The bike table for the last three days of train (December 15, 16 and 17, 2012) and the first two days of test (December 18 and 19). Columns: rentals (target), holiday, workingday, weather and temp (known future covariates), casual (past-only covariate). In the past rows, every column is known. In the future rows, only the four known future covariates have values: rentals is what we forecast, and casual is unknown. The past rows go into df, the future rows into future_df, which has only the time and the four known future covariates.';
 function colsDg(Wd) {
   const narrow = Wd < 400, lab = narrow ? 74 : 84, tw = narrow ? 44 : 54, g = narrow ? 3 : 5, rh = narrow ? 24 : 28, rg = 5, top = narrow ? 104 : 58;
   const n = 6, cw = (Wd - lab - tw - n * g) / n;
-  const names = narrow ? ['Sales', 'Open', 'Promo', 'School', 'State', 'Cust.'] : ['Sales', 'Open', 'Promo', 'School hol.', 'State hol.', 'Customers'];
+  const names = narrow ? ['rentals', 'holiday', 'workday', 'weather', 'temp', 'casual'] : ['rentals', 'holiday', 'workingday', 'weather', 'temp', 'casual'];
   const kinds = ['target', 'known', 'known', 'known', 'known', 'past'];
-  const past = ['Apr 12', 'Apr 19', 'Apr 26'], fut = ['May 3', 'May 10'];
+  const past = ['Dec 15', 'Dec 16', 'Dec 17'], fut = ['Dec 18', 'Dec 19'];
   const cx = (j) => lab + tw + g + j * (cw + g), shapes = [];
   const ry = (i) => top + i * (rh + rg) + (i >= past.length ? 14 : 0);
   // column names, then the kind of each column: one label per group of columns
@@ -313,7 +313,7 @@ function colsDg(Wd) {
   shapes.push(txt(kx(1, 4), ky, 'known future', 'dg-note'), { type: 'path', d: 'M' + (cx(1) + 2) + ' ' + (ky + 14) + ' V' + (ky + 9) + ' H' + (cx(4) + cw - 2) + ' V' + (ky + 14) });
   if (narrow) shapes.push(txt(Wd, ky - 14, 'past-', 'dg-note', 'end'), txt(Wd, ky, 'only', 'dg-note', 'end'));
   else shapes.push(txt(kx(5, 5), ky, 'past-only', 'dg-note'));
-  shapes.push(narrow ? { ...txt(lab + tw / 2, top - 8, 'week', 'dg-note', 'start'), rot: -90 } : txt(lab + tw / 2, top - 12, 'week', 'dg-t'));
+  shapes.push(narrow ? { ...txt(lab + tw / 2, top - 8, 'day', 'dg-note', 'start'), rot: -90 } : txt(lab + tw / 2, top - 12, 'day', 'dg-t'));
   [...past, ...fut].forEach((t, i) => {
     const y = ry(i), future = i >= past.length;
     shapes.push(txt(lab + tw / 2, y + rh / 2, t, 'dg-note'));
@@ -332,7 +332,7 @@ function colsDg(Wd) {
   b(ry(0), ry(past.length - 1) + rh, 'df');
   b(ry(past.length), ry(past.length + fut.length - 1) + rh, 'future\\_df');
   const by = ry(past.length + fut.length - 1) + rh + 22;
-  shapes.push(txt(narrow ? 0 : lab + tw / 2, by, narrow ? 'future\\_df: week + known columns' : 'future\\_df only has the week and the known future covariates', 'dg-note', 'start'));
+  shapes.push(txt(narrow ? 0 : lab + tw / 2, by, narrow ? 'future\\_df: day + known columns' : 'future\\_df only has the day and the known future covariates', 'dg-note', 'start'));
   return { type: 'points', w: Wd, h: by + 10, label: COLS_LABEL, shapes };
 }
 
@@ -354,7 +354,7 @@ function patchCell(shapes, x, y, w, h, labels) {
 }
 
 // ---- Chronos-2: one context patch = 16 time encodings + 16 values + 16 mask entries (values from figdata.json) ----
-const PATCH_LABEL = 'The first context patch of the sales of store 1, as Chronos-2 builds it. Steps 1 to 8 are left padding: value 0, mask 0. Steps 9 to 16 are the first 8 weeks, standardized and arcsinh-transformed, with mask 1. Each step also gets its time encoding j / 8192, from -128 to -113. The 16 time encodings, 16 values and 16 mask entries form 48 numbers, which a residual block maps to a vector of 768 numbers. Below the table, the same patch is drawn as one cell, the way the token grids further down show it: three small series for the values, the mask and the time encoding.';
+const PATCH_LABEL = 'The first context patch of the rentals of the 2012 window, as Chronos-2 builds it. Steps 1 to 8 are left padding: value 0, mask 0. Steps 9 to 16 are the first 8 days, standardized and arcsinh-transformed, with mask 1. Each step also gets its time encoding j / 8192, from -128 to -113. The 16 time encodings, 16 values and 16 mask entries form 48 numbers, which a residual block maps to a vector of 768 numbers. Below the table, the same patch is drawn as one cell, the way the token grids further down show it: three small series for the values, the mask and the time encoding.';
 function patchDg(Wd) {
   const narrow = Wd < 400, p = FIG.c2_patch, shapes = [];
   const show = [0, 1, null, 7, 8, 9, null, 15];  // step indices, null = dots
@@ -381,7 +381,7 @@ function patchDg(Wd) {
     shapes.push(txt(bx + 12, (y1 + y2) / 2, label, 'dg-note', 'start'));
   };
   brace(top, top + 4 * (rh + g) - g, 'padding');
-  brace(top + 4 * (rh + g), tableBottom, narrow ? 'weeks 1–8' : 'weeks 1 to 8');
+  brace(top + 4 * (rh + g), tableBottom, narrow ? 'days 1–8' : 'days 1 to 8');
   // the flow: 48 numbers -> residual block -> 768
   const steps = [['3 × 16 = 48 numbers', 'plain'], ['residual block', 'solid'], ['768 numbers', 'soft']];
   if (narrow) {
@@ -412,7 +412,7 @@ function patchDg(Wd) {
 }
 
 // ---- Chronos-2: the forward pass with the shapes from the hooks ----
-const ARCH_LABEL = 'Chronos-2 forward pass for store 1. Top: 8 context patches of shape (6, 8, 48) and 1 future patch of shape (6, 1, 48) go through the same input residual block and become (6, 8, 768) and (6, 1, 768); the [REG] token is a learned vector (6, 1, 768) placed between them. Together: (6, 10, 768). The encoder with 12 blocks of time attention, group attention and feed-forward keeps the shape (6, 10, 768). The last ceil(H / 16) = 1 token of each row, one per future patch, (6, 1, 768), goes through the output residual block to (6, 1, 336), which is reshaped to (6, 21, 16): 21 quantiles for 16 steps per row.';
+const ARCH_LABEL = 'Chronos-2 forward pass for the 2012 window. Top: 8 context patches of shape (6, 8, 48) and 1 future patch of shape (6, 1, 48) go through the same input residual block and become (6, 8, 768) and (6, 1, 768); the [REG] token is a learned vector (6, 1, 768) placed between them. Together: (6, 10, 768). The encoder with 12 blocks of time attention, group attention and feed-forward keeps the shape (6, 10, 768). The last ceil(H / 16) = 1 token of each row, one per future patch, (6, 1, 768), goes through the output residual block to (6, 1, 336), which is reshaped to (6, 21, 16): 21 quantiles for 16 steps per row.';
 function archDg(Wd) {
   const narrow = Wd < 400, shapes = [], cls = narrow ? 'dg-note' : 'dg-t';
   const colW = narrow ? 104 : 180, g = narrow ? 14 : 50, totalW = 3 * colW + 2 * g, x0 = (Wd - totalW) / 2;
@@ -453,17 +453,17 @@ function archDg(Wd) {
   return { type: 'points', w: Wd, h: y + sh + 10, label: ARCH_LABEL, shapes };
 }
 
-// ---- Chronos-2 attention: the token grid of store 1 (real inputs) with the real layer-1 attention weights ----
+// ---- Chronos-2 attention: the token grid of the 2012 window (real inputs) with the real layer-1 attention weights ----
 // Tokens from figdata.json: each 48-vector is [16 time encodings | 16 values | 16 mask entries]. [REG] has no 48-vector.
 const ATT = FIG.c2_attention;
-const ATT_ROWS = [['Sales', 'Sales'], ['Open', 'Open'], ['Promo', 'Promo'], ['SchoolHoliday', 'School'], ['StateHoliday', 'State'], ['Customers', 'Cust.']];
+const ATT_ROWS = [['rentals', 'rentals'], ['holiday', 'holiday'], ['workingday', 'workday'], ['weather', 'weather'], ['temp', 'temp'], ['casual', 'casual']];
 const token = (i, j) => (j < 8 ? ATT.tokens_ctx[i][j] : j === 9 ? ATT.tokens_fut[i][0] : null);
 const fmtW = (w) => (w < 0.005 ? '0' : w.toFixed(2).replace(/^0/, ''));
 function attGrid(Wd, { header = true, names = 'top', top: top0 } = {}) {
   const narrow = Wd < 400, lab = narrow ? 70 : 132, cw = narrow ? 24 : 40, gap = narrow ? 2 : 6, extra = narrow ? 4 : 8;
   const rh = narrow ? 32 : 44, rg = narrow ? 4 : 6, top = top0 ?? (narrow ? 50 : 54);
   const cx = (j) => lab + j * (cw + gap) + (j >= 8 ? extra : 0) + (j >= 9 ? extra : 0); // left edge of token j (8 = [REG], 9 = f_1)
-  const ry = (i) => top + i * (rh + rg) + (i >= 6 ? (narrow ? 8 : 10) : 0); // row 6 = store 2
+  const ry = (i) => top + i * (rh + rg) + (i >= 6 ? (narrow ? 8 : 10) : 0); // row 6 = the 2011 window
   const mid = (j) => cx(j) + cw / 2, cyy = (i) => ry(i) + rh / 2;
   const L = { panels: [], boxes: [], paths: [], notes: [] };
   const nm = (j) => (j < 8 ? 'c_' + (j + 1) : j === 8 ? 'R' : 'f_1');
@@ -490,15 +490,15 @@ function attGrid(Wd, { header = true, names = 'top', top: top0 } = {}) {
       L.paths.push({ pts: lane(...lt, time, time[0], time[15]), thin: true });
     }
   });
-  // store 2: six rows, folded into one band
-  L.notes.push({ x: lab - 8, y: cyy(6), text: narrow ? 'store 2' : 'store 2 (6 rows)', cls: narrow ? 'dg-note' : 'dg-t', anchor: 'end' });
+  // the 2011 window: six rows, folded into one band
+  L.notes.push({ x: lab - 8, y: cyy(6), text: narrow ? '2011' : '2011 (6 rows)', cls: narrow ? 'dg-note' : 'dg-t', anchor: 'end' });
   for (let j = 0; j < 10; j++) L.panels.push({ x: mid(j), y: cyy(6), w: cw, h: rh, kind: 'muted', rx: 6 });
   if (!narrow) { L.notes.push({ x: cx(9) + cw + 18, y: header ? 39 : top - 14, text: 'group', cls: 'dg-note' }); [0, 0, 0, 0, 0, 0, 1].forEach((g, i) => L.notes.push({ x: cx(9) + cw + 18, y: cyy(i), text: String(g), cls: 'dg-note' })); }
   return { L, cx, ry, mid, cyy, cw, rh, narrow, bottom: ry(6) + rh };
 }
 
 const withGrid = (L, f) => Object.fromEntries(['panels', 'paths', 'boxes', 'notes'].map((k) => [k, [...(L[k] || []), ...(f[k] || [])]]));
-const ATT_LABEL = 'Chronos-2 attention for store 1 and store 2 in one batch. Rows: Sales, Open, Promo, SchoolHoliday, StateHoliday, Customers of store 1 (group 0) and the six rows of store 2 (group 1). Columns: 8 context patches, the [REG] token and 1 future patch. Each cell shows the three series of its token, 16 steps each: the values, the mask and the linearly increasing time encoding. Step 1: time attention of the Sales future patch, weights along its row: ' + ATT.time.map(fmtW).join(', ') + '. Step 3: group attention of the same token, weights down its column: ' + ATT.group.slice(0, 6).map(fmtW).join(', ') + ', and exactly 0 for all rows of store 2, which the group mask blocks.';
+const ATT_LABEL = 'Chronos-2 attention for the 2012 and the 2011 window in one batch. Rows: rentals, holiday, workingday, weather, temp, casual of the 2012 window (group 0) and the six rows of the 2011 window (group 1). Columns: 8 context patches, the [REG] token and 1 future patch. Each cell shows the three series of its token, 16 steps each: the values, the mask and the linearly increasing time encoding. Step 1: time attention of the rentals future patch, weights along its row: ' + ATT.time.map(fmtW).join(', ') + '. Step 3: group attention of the same token, weights down its column: ' + ATT.group.slice(0, 6).map(fmtW).join(', ') + ', and exactly 0 for all rows of the 2011 window, which the group mask blocks.';
 function attDg(Wd) {
   const G = attGrid(Wd), { L, cx, ry, mid, cyy, cw, rh, narrow } = G;
   const capY = G.bottom + (narrow ? 46 : 34), H = capY + (narrow ? 40 : 36);
@@ -510,16 +510,16 @@ function attDg(Wd) {
   const cap = (a, b, n) => (narrow && n ? n : [a, b]);
   const f0 = { boxes: [], notes: [], caption: cap('Each cell is one token with three series of 16 steps:', 'the values, the mask and the time encoding.', ['Each cell is one token with three', 'series of 16 steps: values, mask', 'and time encoding.']) };
   const f1 = { boxes: [...ATT.time.flatMap((w, j) => heat(j, 0, w, tmax)), query], notes: ATT.time.map((w, j) => wtxt(j, 0, w, tmax)),
-    caption: cap('Time attention: the Sales future patch', 'weighs the 10 tokens of its own row.', ['Time attention: the Sales future', 'patch weighs the 10 tokens', 'of its own row.']) };
+    caption: cap('Time attention: the rentals future patch', 'weighs the 10 tokens of its own row.', ['Time attention: the rentals future', 'patch weighs the 10 tokens', 'of its own row.']) };
   const f2 = { boxes: [...ATT.group.slice(0, 6).flatMap((w, i) => heat(9, i, w, gmax)), query],
     notes: [...ATT.group.slice(0, 6).map((w, i) => wtxt(9, i, w, gmax)), { x: mid(9), y: cyy(6), text: '0', cls: 'dg-note' },
-      { x: cx(9) + cw, y: G.bottom + 12, text: narrow ? '0: masked' : 'store 2 gets 0: masked, other group', cls: 'dg-note', anchor: 'end' }],
+      { x: cx(9) + cw, y: G.bottom + 12, text: narrow ? '0: masked' : 'the 2011 window gets 0: masked, other group', cls: 'dg-note', anchor: 'end' }],
     caption: cap('Group attention: the same token weighs its column,', 'only within its own group.', ['Group attention: the same token', 'weighs its column, only within', 'its own group.']) };
   return { type: 'stage', w: Wd, h: H, step: 4, label: ATT_LABEL, frames: [f0, f1, f2].map((f) => withGrid(f === f1 ? { ...L, notes: L.notes.filter((n) => !(n.text === 'R' && n.y === cyy(0))) } : L, { ...f, notes: [...f.notes, { x: Wd / 2, y: capY + 8, text: f.caption, cls: 'dg-caption' }] })) };
 }
 
-// ---- Chronos-2 information flow: how the known promotions, past sales and past customers reach the future sales ----
-const FLOW_LABEL = 'How information spreads through the token grid of store 1, starting from one token, the customers of patch c3. Step 1: the start token. Step 2: time attention spreads it along the Customers row, its empty future patch included. Step 3: group attention spreads it from the Customers future patch down the future column, into the Sales future patch, but not into store 2. Step 4: time attention in the next block spreads it along the Sales row. Darker cells got the information earlier.';
+// ---- Chronos-2 information flow: how the known calendar and weather and the past casual users reach the future rentals ----
+const FLOW_LABEL = 'How information spreads through the token grid of the 2012 window, starting from one token, the casual riders of patch c3. Step 1: the start token. Step 2: time attention spreads it along the casual row, its empty future patch included. Step 3: group attention spreads it from the casual future patch down the future column, into the rentals future patch, but not into the 2011 window. Step 4: time attention in the next block spreads it along the rentals row. Darker cells got the information earlier.';
 function flowDg(Wd) {
   const G = attGrid(Wd), { L, cx, ry, mid, cyy, cw, rh, narrow } = G;
   const capY = G.bottom + (narrow ? 34 : 30), H = capY + (narrow ? 40 : 36);
@@ -529,10 +529,10 @@ function flowDg(Wd) {
   const steps = [[src], all.map((j) => [5, j]), [0, 1, 2, 3, 4].map((i) => [i, 9]), all.map((j) => [0, j])];
   const fo = [1, 0.6, 0.38, 0.22];
   const caps = [
-    cap('Start: one token, the customers of patch c_3.', '', ['Start: one token,', 'the customers of patch c_3.']),
-    cap('1. Time attention spreads its information along the Customers row,', 'into the empty future patch too.', ['1. Time attention spreads its', 'information along the Customers', 'row, into the empty future patch.']),
-    cap('2. Group attention spreads the information down the future column,', 'into the Sales future patch, but not into store 2.', ['2. Group attention spreads it', 'down the future column, into the', 'Sales future patch, not store 2.']),
-    cap('3. Time attention in the next block spreads', 'the information along the Sales row.', ['3. Time attention in the next', 'block spreads the information', 'along the Sales row.']),
+    cap('Start: one token, the casual riders of patch c_3.', '', ['Start: one token,', 'the casual riders of patch c_3.']),
+    cap('1. Time attention spreads its information along the casual row,', 'into the empty future patch too.', ['1. Time attention spreads its', 'information along the casual', 'row, into the empty future patch.']),
+    cap('2. Group attention spreads the information down the future column,', 'into the rentals future patch, but not into the 2011 window.', ['2. Group attention spreads it', 'down the future column, into the', 'rentals future patch, not 2011.']),
+    cap('3. Time attention in the next block spreads', 'the information along the rentals row.', ['3. Time attention in the next', 'block spreads the information', 'along the rentals row.']),
   ];
   const frames = steps.map((_, s) => {
     const seen = new Set(), panels = [];

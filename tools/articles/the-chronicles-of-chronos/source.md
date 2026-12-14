@@ -1,10 +1,10 @@
-Imagine you have to forecast the sales of a thousand products by tomorrow. Instead of fitting one model per product, you download a single model, hand it the history of each series, and get a forecast back, without any training. Models like this are called **time series foundation models**, and one of the most popular families of them is **Chronos** from Amazon.
+Imagine you have to forecast the sales of a thousand products by tomorrow. Instead of fitting one model per product, you download a single model, hand it the history of each series, and get a forecast back, without any training. Models like this are called **time series foundation models**, and a popular family of them is **Chronos** from Amazon.
 
-Chronos started in March 2024 as a plain language model that reads numbers as if they were words. Less than three years and four models later, its newest member Chronos-3 forecasts many series jointly, uses covariates such as prices or weather forecasts, and can even be steered with a sentence like "the traffic comes back on Thursday at noon".
+Chronos started in March 2024 as a plain language model that reads numbers as if they were words. Less than three years later, its fourth and newest member, Chronos-3, forecasts many series jointly, uses covariates such as prices or weather forecasts, and can even be steered with a sentence like "the traffic comes back on Thursday at noon".
 
 @table _family | The Chronos family. Parameters as listed in the official repository.
 
-Using any of them takes three lines of code. But what happens inside? In this article, I will show you how each Chronos model works, in quite some detail:
+Using any of them takes only a few lines of code. But what happens inside? In this article, I will show you how each Chronos model works, in quite some detail:
 
 1. What data goes in, and in which format?
 1. How is it processed, and what shapes do the tensors have along the way?
@@ -18,7 +18,7 @@ We will treat the transformer at the core of each model (T5 and friends) as a bl
 
 ## The Running Example
 
-For the first models, we use an old friend of every forecaster: the monthly number of airline passengers from 1949 to 1960 (in thousands). It is short, it has a trend and a yearly pattern, and the values are all positive.
+For the first models, we use an old friend of every forecaster: the monthly number of international airline passengers from 1949 to 1960 (in thousands), Series G from the classic textbook by Box and Jenkins [1]. It is short, it has a trend and a yearly pattern, and the values are all positive.
 
 @code data
 
@@ -30,7 +30,7 @@ So, our context consists of $C = 144$ values $x_1, \ldots, x_C$, and we want to 
 
 ## Chronos: A Language Model for Numbers
 
-The original Chronos [1] is built on a simple observation: a language model reads a sequence of tokens and predicts the next token. A forecaster reads a sequence of numbers and predicts the next number. So if we can turn numbers into tokens, we can just train a language model on time series and are done.
+The original Chronos [2] is built on a simple observation: a language model reads a sequence of tokens and predicts the next token. A forecaster reads a sequence of numbers and predicts the next number. So if we can turn numbers into tokens, we can just train a language model on time series and are done.
 
 > Turn numbers into tokens, then train a language model on them.
 
@@ -66,7 +66,7 @@ Now comes the language part. Chronos chops the interval $[-15, 15]$ into small b
 
 @out c1_tokens
 
-The scale $s$ is 280.3 thousand passengers. Our 144 values became 145 tokens, because Chronos appends an end-of-sequence token (EOS, id 1) as a T5 encoder expects it. The other special token is PAD (id 0), which also stands for missing values.
+The scale $s$ is 280.3 thousand passengers. Our 144 values became 145 tokens, because Chronos appends an end-of-sequence token (EOS, id 1). The paper says that this is not strictly necessary, but it makes the model easy to use with language-model tooling. The other special token is PAD (id 0), which also stands for missing values.
 
 The tokenizer also returns an **attention mask**, one entry per token. True means "this is a real token, look at it", False means "there is nothing here, ignore it". For AirPassengers, all 145 entries are True, so the mask changes nothing. It matters in two situations: missing values, and batches of series with different lengths. Here is a small batch with both:
 
@@ -155,7 +155,7 @@ Nice! A loss of 3.6 means that the model gives the true token a probability of a
 
 ### The Training Data
 
-Now, let us talk about the data. Text language models are trained on the internet, but there is no internet of time series. The authors collected 28 public datasets with about 890,000 series and 84 billion observations from energy, transport, retail, weather and more [1]. That is a lot, but far from internet scale. So they made up more, in two ways.
+Now, let us talk about the data. Text language models are trained on the internet, but there is no internet of time series. The authors collected 28 public datasets with about 890,000 series and 84 billion observations from energy, transport, retail, weather and more [2]. That is a lot, but far from internet scale. So they made up more, in two ways.
 
 **KernelSynth** creates series from scratch with Gaussian processes. It picks up to five kernels from a bank of periodic, linear, smooth, constant and noise kernels, glues them together with random $+$ or $\times$, and draws one random function from the resulting Gaussian process. Adding a periodic kernel to a linear one gives a trend plus seasonality, multiplying them gives a seasonality that grows with the trend. My condensed version of the [official script](https://github.com/amazon-science/chronos-forecasting/blob/main/scripts/kernel-synth.py) (which has a larger kernel bank):
 
@@ -171,7 +171,7 @@ Now, let us talk about the data. Text language models are trained on the interne
 
 This one mixed two series with weights 0.39 and 0.61, over a length of 980 steps. Mixing creates new patterns, like a seasonal series on top of a trend, that no single dataset contained.
 
-@fig synth | Three series from KernelSynth and one from TSMixup, which mixed series from the same pool. None of them was ever measured anywhere.
+@fig synth | Three series from KernelSynth and one from TSMixup, which mixed series from the same pool. None of them are real data.
 
 The final mix was 10 million TSMixup series and 1 million KernelSynth series, sampled 9:1. The ablations in the paper show that about 10% synthetic data worked best, while more tended to make the models worse. The models were trained for 200,000 steps with batches of 256 windows, using AdamW with a learning rate of 0.001 that decays linearly to zero, starting from random weights, not from a pretrained text T5.
 
@@ -183,7 +183,7 @@ To forecast, Chronos does what every language model does: it **samples**. It dra
 
 @out c1_predict
 
-The output has the shape (batch, samples, $H$) = (1, 20, 24). The median over the 20 paths is the point forecast, and other quantiles, like the 10% and 90% quantiles, give the prediction interval.
+The output has the shape (batch, samples, $H$) = (1, 20, 24). We take the median over the 20 paths as the point forecast, as the paper does (the library's `predict_df` reports their mean instead), and other quantiles, like the 10% and 90% quantiles, give the prediction interval.
 
 @fig c1_forecast | 20 sample paths of Chronos for the 24 months after 1960, their median and the band between their 10% and 90% quantiles.
 
@@ -204,12 +204,12 @@ Each of the following models fixes some of these points. Let us start with speed
 
 ## Chronos-Bolt: Patches and Quantiles
 
-Chronos-Bolt arrived in November 2024 with only a blog post [2] and no paper, so the code [3] is our main source here. It keeps the T5 encoder-decoder but changes the input and the output completely:
+Chronos-Bolt arrived in late November 2024 with only a blog post [3], a week later, and no paper, so the code [4] is our main source here. It keeps the T5 encoder-decoder but changes the input and the output completely:
 
 1. **Input:** instead of one token per value, the encoder reads one vector per **patch** of 16 consecutive values. No more quantization.
 1. **Output:** instead of sampling token by token, the decoder runs **once** and outputs **9 quantiles for all 64 future steps** in one go.
 
-According to the authors, this makes it up to 250 times faster and 20 times more memory-efficient than Chronos of the same size, and more accurate on top.
+According to the authors, this makes it up to 250 times faster and 20 times more memory-efficient than Chronos of the same size, and more accurate on top. Let us load the small Bolt model:
 
 @code bolt_load
 
@@ -243,9 +243,13 @@ So, the patch tensor has the shape (batch, patches, 16), the features (batch, pa
 
 ### Encoder, Decoder and the Quantile Head
 
-The encoder gets one more input: a learned **[REG] token** appended after the last patch. It carries no data, and nobody reads its output. It is there for the attention: the weights of an attention head sum to 1, so a head that finds nothing useful in the patches needs a harmless place to put its weight. The Chronos-2 paper calls this an *attention sink* [4]. From Chronos-2 on, [REG] gets a second job: it separates the context patches from the future patches, which come right after it. Then comes the trick that makes Bolt fast. The decoder does not generate anything step by step. It gets a single start token and runs exactly once, cross-attending to the encoder output. Its one output vector goes through another residual block that maps 512 numbers to $9 \times 64 = 576$ numbers: 9 quantiles for each of the 64 steps.
+The encoder gets one more input: a learned **[REG] token** appended after the last patch. It carries no data, but the other tokens and the decoder can attend to it. Bolt does not document why it is there, but the Chronos-2 paper gives a reason [5]: the weights of an attention head sum to 1, so a head that finds nothing useful in the patches needs a harmless place to put its weight, an *attention sink*.
+
+Then comes the trick that makes Bolt fast. The decoder does not generate anything step by step. It gets a single start token and runs exactly once, cross-attending to the encoder output. Its one output vector goes through another residual block that maps 512 numbers to $9 \times 64 = 576$ numbers: 9 quantiles for each of the 64 steps.
 
 @dg bolt | Chronos-Bolt: 16 values plus their mask become one patch embedding, the T5 encoder reads all patches plus [REG], the decoder runs once, and a residual block outputs 9 quantiles for 64 steps.
+
+Here are the shapes of the encoder output, the decoder output and the head:
 
 @code bolt_encode
 
@@ -267,7 +271,7 @@ Each cell is a statement about one future month. The cell in row 0.9 and column 
 
 @fig bolt_fan | All outputs of one Bolt pass: 9 quantile lines for 64 months. Each column holds the 9 quantiles of one month, each line one quantile level.
 
-### Training With the Quantile Loss
+### Training with the Quantile Loss
 
 How do you train a model to output quantiles? With the **quantile loss**, also known as the pinball loss. For a true value $y$, a predicted quantile $q$, and a quantile level $\tau \in (0, 1)$:
 
@@ -286,6 +290,8 @@ Bolt computes this loss in the standardized space, for each of the 9 levels $\ta
 @code bolt_loss
 
 @out bolt_loss
+
+And here is the same number by hand:
 
 @code bolt_loss_manual
 
@@ -320,65 +326,68 @@ Same numbers. For step 65 (May 1966), the 9 quantiles of the 81 paths range from
 
 Let us go back to the list of Chronos limits. Bolt fixes three of them:
 
-1. **Slow:** fixed. The decoder runs once and outputs all 64 steps, instead of once per step and sample path.
-1. **Short memory:** fixed. It reads up to 2,048 values instead of 512. For hourly data, that is almost three months.
-1. **Quantization:** fixed. It reads and outputs real numbers, so there are no bins that limit range and precision.
+1. It is fast. The decoder runs once and outputs all 64 steps, instead of once per step and sample path.
+1. It remembers more. It reads up to 2,048 values instead of 512. For hourly data, that is almost three months.
+1. It is not quantized. It reads and outputs real numbers, so there are no bins that limit range and precision.
 
 But the first point is still there: Bolt reads **one series at a time**. It cannot forecast related series jointly, and it cannot use covariates. If you know that next week's price drops or that Monday is a holiday, Bolt has no way to hear about it. This is what Chronos-2 fixes.
 
 ## Chronos-2: Groups of Series
 
-Chronos-2 [4] (October 2025) is where the family gets out of the univariate corner. It can forecast several targets jointly (**multivariate forecasting**), use **past-only covariates** (known only up to today) and **known future covariates** (like a planned price, a holiday, or a weather forecast), numeric and categorical, all zero-shot. And it can let unrelated series of a batch learn from each other, called **cross-learning**.
+Chronos-2 [5] (October 2025) is where the family gets out of the univariate corner. It can forecast several targets jointly (**multivariate forecasting**), use **past-only covariates** (known only up to today) and **known future covariates** (like a planned price, a holiday, or a weather forecast), numeric and categorical, all zero-shot. And it can let unrelated series of a batch learn from each other, called **cross-learning**.
 
 To make this possible, Chronos-2 throws away the decoder and adds one new kind of layer to the encoder: **group attention**.
 
 ### The Input Format
 
-Let us take a real example from the Chronos-2 quickstart: the weekly sales of 1,115 stores of the German drugstore chain Rossmann, originally from a Kaggle competition [5].
+Let us take real data: the daily bike rentals of Capital Bikeshare in Washington, D.C., from the [UCI Bike Sharing dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) by Fanaee-T and Gama [6], licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It covers 2011 and 2012, with the calendar and the weather of every day. We cut two windows out of it, one ending on December 31, 2012, and one a year earlier. Let us load the data and the model:
 
 @code c2_data
 
 @table c2_data
 
-`train` holds 120 weeks per store, from January 2013 to April 2015, and `test` the next 13 weeks. Besides the store id and the week, there are six columns:
+`train` holds 120 days per window, from August 20 to December 17, and `test` the next 14 days, from December 18 to 31. Besides the window id and the day, there are six columns:
 
-1. `Sales`: the sales of the store in that week.
-1. `Open` and `Promo`: the share of days in the week on which the store was open and ran a promotion.
-1. `SchoolHoliday` and `StateHoliday`: the number of days in the week with a school or state holiday.
-1. `Customers`: the number of customers in that week.
+1. `rentals`: the number of bikes rented on that day.
+1. `holiday` and `workingday`: 1 if the day is a public holiday, or a working day (neither a weekend nor a holiday), and 0 otherwise.
+1. `weather` and `temp`: the weather, from 1 (clear) to 4 (heavy rain or snow), and the temperature in °C, divided by 41.
+1. `casual`: the number of rentals by casual users, the ones without a subscription.
 
-We want to forecast `Sales`, the **target**. The other five columns are covariates, but they differ in what we know about the next 13 weeks. The opening days and promotions are planned in advance, and the holidays are in the calendar. But nobody knows how many customers will come. In general, the columns of a forecasting problem come in three kinds:
+We want to forecast `rentals`, the **target**. The other five columns are covariates, but they differ in what we know about the next 14 days. The holidays and working days are in the calendar, and for the weather, there are forecasts. Here, we simply use the weather that actually came, which is like having a perfect weather forecast. But nobody knows how many casual users will come. In general, the columns of a forecasting problem come in three kinds:
 
-1. The **target**: known in the past, unknown in the future. Here, `Sales`.
-1. **Known future covariates**: known in the past and in the future. Here, `Open`, `Promo`, `SchoolHoliday` and `StateHoliday`.
-1. **Past-only covariates**: known in the past, but not in the future. Here, `Customers`.
+1. The **target**: known in the past, unknown in the future. Here, `rentals`.
+1. **Known future covariates**: known in the past and in the future. Here, `holiday`, `workingday`, `weather` and `temp`.
+1. **Past-only covariates**: known in the past, but not in the future. Here, `casual`.
 
-@dg cols | The three kinds of columns, for the last three weeks of `train` and the first two weeks of `test`. In the past, everything is known. In the future, only the known future covariates have values.
+@dg cols | The three kinds of columns, for the last three days of `train` and the first two days of `test`. In the past, everything is known. In the future, only the known future covariates have values.
 
-The pandas interface of Chronos-2 takes this table in two parts. The first one, `df`, holds the history in long format: one row per store and week, with the id, the timestamp, the target and all covariates. For us, this is `train`. The second one, `future_df`, holds the forecast window: the id, the next $H$ timestamps and the values of the known future covariates, but neither the target nor the past-only covariates. For us, this is `test` without its `Sales` column, which we keep to evaluate the forecast. `test` has no `Customers` column anyway.
+The pandas interface of Chronos-2 takes this table in two parts. The first one, `df`, holds the history in long format: one row per window and day, with the id, the timestamp, the target and all covariates. For us, this is `train`. The second one, `future_df`, holds the forecast window: the id, the next $H$ timestamps and the values of the known future covariates, but neither the target nor the past-only covariates. For us, this is `test` without its `rentals` and `casual` columns. We keep `rentals` to evaluate the forecast.
 
 From these two data frames, Chronos-2 works out the role of each column. Every column of `df` that is neither the id, the timestamp nor the target is a covariate. If it also appears in `future_df`, it is a known future covariate, otherwise a past-only covariate.
 
-Let us forecast the next 13 weeks of all 1,115 stores twice: once with all covariates and once without any. We use the median as the point forecast and measure the mean absolute error (MAE) over all stores and weeks:
+Let us forecast the next 14 days of both windows twice: once with all covariates and once without any. We use the median as the point forecast and measure the mean absolute error (MAE) over both windows and all days:
 
 @code c2_predict
 
 @out c2_predict
 
-@fig sales | Store 1: the last 26 weeks and the next 13 weeks of its sales. Lines are medians, bands reach from the 10% to the 90% quantile.
+@fig rentals | December 2012: the last four weeks of the context and the 14 days of `test`. Lines are medians, bands reach from the 10% to the 90% quantile.
 
-The covariates cut the error by more than half, from 6,271 to 2,666. Without them, Chronos-2 does not know when a store is closed or runs a promotion, so it misses the weekly up and down that comes with the promotions in store 1.
-But what does the model itself get as input? Three tensors. Let us build them for store 1.
+The covariates reduce the error by about 13%, from 1,914 to 1,674. That is less than you might hope, and the plot shows why. Around Christmas, the rentals collapse, down to 441 on December 26, a day with rain or snow. The forecast with covariates dips on Christmas Day and on December 26, because `holiday` and `weather` say so. But it has no idea that the whole week between Christmas and New Year is quiet, because no column says so. Covariates only help with what is in them. Keep this in mind, we will come back to it in Chronos-3.
 
-The first one is the **context**. It stacks the six series of store 1, the target and the five covariates, on top of each other: one series per row, with time running from left to right. With 120 weeks, this is an array of shape (6, 120). **From now on, a row always means one entire time series**, for example the sales of store 1, or the customers of store 1. Careful, this is not the row of a data frame: in `df`, a row is a single week of a single store.
+But what does the model itself get as input? Three tensors. Let us build them for the 2012 window.
 
-The second one holds the **future covariates**, an array of shape (6, 13) for the next 13 weeks, with the same six rows as the context. The rows of the four known future covariates hold their known values. The `Sales` row is all NaN because we want to forecast it, and the `Customers` row is all NaN because we do not know it.
+The first one is the **context**. It stacks the six series of the 2012 window, the target and the five covariates, on top of each other: one series per row, with time running from left to right. With 120 days, this is an array of shape (6, 120). **From now on, a row always means one entire time series**, for example the rentals of 2012, or the casual users of 2012. Careful, this is not the row of a data frame: in `df`, a row is a single day of a single window.
+
+The second one holds the **future covariates**, an array of shape (6, 14) for the next 14 days, with the same six rows as the context. The rows of the four known future covariates hold their known values. The `rentals` row is all NaN because we want to forecast it, and the `casual` row is all NaN because we do not know it.
 
 The third one is the **group ids**, one number per row. Rows with the same group id belong together and can share information. Here, all six rows get the group id 0.
 
-If we forecast two stores in one batch, we stack their rows, and the group ids keep the stores apart. Store 1 gets the group id 0, store 2 the group id 1. Here is the context of such a batch. Each row is one entire time series, with its 120 weeks running from left to right: row 6 is the sales of store 2, row 11 the customers of store 2. The last column holds the group id of each row.
+If we forecast two problems in one batch, we stack their rows, and the group ids keep them apart. Our two windows are such a pair: the same weeks of the year, one year apart. The 2012 window gets the group id 0, the 2011 window the group id 1. Here is the context of such a batch. Each row is one entire time series, with its 120 days running from left to right: row 6 is the rentals of 2011, row 11 the casual users of 2011. The last column holds the group id of each row.
 
-@table _groups | The context of a batch with two stores, shape (12, 120), plus the group id of each row. The rows of store 1 share information with each other, but not with the rows of store 2.
+@table _groups | The context of a batch with two windows, shape (12, 120), plus the group id of each row. The rows of the 2012 window share information with each other, but not with the rows of the 2011 window.
+
+In code, for the 2012 window alone:
 
 @code c2_tensors
 
@@ -386,7 +395,7 @@ If we forecast two stores in one batch, we stack their rows, and the group ids k
 
 That is the whole interface of the model: a context of shape (rows, $C$), future covariates of shape (rows, $H$), and one group id per row. Univariate forecasting is a group with one row. Multivariate forecasting is a group with several target rows.
 
-Note that the model cannot tell the target from a past-only covariate: both the `Sales` and the `Customers` row are all NaN in the future. So the model simply forecasts every row, the customers of the next weeks included. The difference is made outside of the model. The pipeline knows the target because we passed `target="Sales"`, and keeps only the forecasts of the target rows. In training, it is the same: only the forecasts of the target rows enter the loss, as we will see below.
+Note that the model cannot tell the target from a past-only covariate: both the `rentals` and the `casual` row are all NaN in the future. So the model simply forecasts every row, the casual users of the next days included. The difference is made outside of the model. The pipeline knows the target because we passed `target="rentals"`, and keeps only the forecasts of the target rows. In training, it is the same: only the forecasts of the target rows enter the loss, as we will see below.
 
 ### Scaling, Patches and Future Patches
 
@@ -402,11 +411,11 @@ Then each row is cut into patches of 16 values, just like in Bolt. And just like
 1. the 16 entries of the **mask**,
 1. the 16 numbers of the **time encoding**.
 
-The time encoding counts the steps backwards from the forecast start. The last value of the context gets $j = -1$, the one before it $j = -2$, and so on. The padding counts too, so our 120 weeks plus 8 padding steps get $j = -128, \ldots, -1$. Each $j$ is then divided by 8192, the longest context that Chronos-2 can read, so the time encoding of the context always lies between $-1$ and $0$. In the code, this is simply `torch.arange(-128, 0) / 8192`. The model does not know calendar time, but it knows how far each value is from now.
+The time encoding counts the steps backwards from the forecast start. The last value of the context gets $j = -1$, the one before it $j = -2$, and so on. The padding counts too, so our 120 days plus 8 padding steps get $j = -128, \ldots, -1$. Each $j$ is then divided by 8192, the longest context that Chronos-2 can read, so the time encoding of the context always lies between $-1$ and $0$. In the code, this is simply `torch.arange(-128, 0) / 8192`. The model does not know calendar time, but it knows how far each value is from now.
 
-@dg patch | The first context patch of the sales of store 1. The 120 weeks are padded on the left to 128, so steps 1 to 8 are padding: value 0 and mask 0. Steps 9 to 16 are the first 8 weeks, already standardized and arcsinh-transformed. A residual block turns the 48 numbers into a vector of size 768. At the bottom, the same patch is drawn as one cell, the way the token grids below show every patch.
+@dg patch | The first context patch of the rentals of 2012. The 120 days are padded on the left to 128, so steps 1 to 8 are padding: value 0 and mask 0. Steps 9 to 16 are the first 8 days, already standardized and arcsinh-transformed. A residual block turns the 48 numbers into a vector of size 768. At the bottom, the same patch is drawn as one cell, the way the token grids below show every patch.
 
-The new part are **future patches**. After the context patches and the [REG] token, Chronos-2 appends $\lceil H / 16 \rceil$ more patches for the forecast window. Their values are the known future covariates (or 0), their mask says what is known, and their time encodings are $0, 1, 2, \ldots$ divided by 8192. The residual block embeds them exactly like the context patches. Let us watch the shapes with hooks:
+The new part are **future patches**. After the context patches and the [REG] token, Chronos-2 appends $\lceil H / 16 \rceil$ more patches for the forecast window. So [REG] gets a second job here: it separates the context patches from the future patches. Their values are the known future covariates (or 0), normalized like the context, their mask says what is known, and their time encodings are $0, 1, 2, \ldots$ divided by 8192. The residual block embeds them exactly like the context patches. Let us watch the shapes with hooks:
 
 @code c2_shapes
 
@@ -414,32 +423,32 @@ The new part are **future patches**. After the context patches and the [REG] tok
 
 Let us go through these lines from top to bottom:
 
-1. `input_patch_embedding` is a residual block, and it runs twice with the same weights: first on the 8 context patches of each row, then on the 1 future patch. Each patch of 48 numbers becomes a vector of size $d_\text{model} = 768$. Why 8 context patches? 120 is not a multiple of 16, so Chronos-2 pads the 120 weeks on the left with 8 NaNs to 128 = 8 × 16 values, and the mask marks the padding as missing.
+1. `input_patch_embedding` is a residual block, and it runs twice with the same weights: first on the 8 context patches of each row, then on the 1 future patch. Each patch of 48 numbers becomes a vector of size $d_\text{model} = 768$. Why 8 context patches? 120 is not a multiple of 16, so Chronos-2 pads the 120 days on the left with 8 NaNs to 128 = 8 × 16 values, and the mask marks the padding as missing.
 1. Between the context patches and the future patch sits the [REG] token. It is not a patch, but a learned vector of size 768, so it does not go through the residual block. This gives 8 + 1 + 1 = 10 tokens per row, and the `encoder` turns the (6, 10, 768) tokens into new (6, 10, 768) tokens.
 1. `output_patch_embedding` is a second residual block with its own weights. It only gets the last token of each row, the future patch, and turns its 768 numbers into 336 = 21 × 16 numbers. The 1 in (6, 1, 768) is the number of future patches, $\lceil H / 16 \rceil$ in general, and the output block gets one token per future patch. With $H = 24$, for example, there would be 2 future patches, 11 tokens per row, and an output of shape (6, 21, 32).
-1. These 336 numbers are reshaped into a table of 21 quantile levels × 16 steps, and the standardization and the $\text{arcsinh}$ are undone. So the output (6, 21, 16) means: for each of the 6 rows, 21 quantiles for each of the 16 steps of the future patch, in the original units. We only asked for 13 steps and only care about the `Sales` row, so the pipeline later keeps the first 13 steps of row 0.
+1. These 336 numbers are reshaped into a table of 21 quantile levels × 16 steps, and the standardization and the $\text{arcsinh}$ are undone. So the output (6, 21, 16) means: for each of the 6 rows, 21 quantiles for each of the 16 steps of the future patch, in the original units. We only asked for 14 steps and only care about the `rentals` row, so the pipeline later keeps the first 14 steps of row 0.
 
 Both residual blocks have the same simple form: a linear layer, an activation and another linear layer, plus a linear skip connection from the input to the output.
 
-@dg arch | The Chronos-2 forward pass for store 1, with the shapes from our hooks. The same input residual block embeds the context patches and the future patch, the [REG] token is a learned vector. The output residual block only sees the last token of each row.
+@dg arch | The Chronos-2 forward pass for the 2012 window, with the shapes from our hooks. The same input residual block embeds the context patches and the future patch, the [REG] token is a learned vector. The output residual block only sees the last token of each row.
 
 ### Time Attention and Group Attention
 
 Each of the 12 encoder blocks (of the 120M model) has three layers:
 
-1. **Time attention**: ordinary self-attention along each row, with rotary position embeddings (RoPE). A patch of the sales can look at all other patches of the sales. Since it is an encoder, the future patches look at the past and vice versa.
-1. **Group attention**: self-attention along the **batch axis**. At each position $t$, the token of row $i$ looks at the tokens of all rows $j$ at the same position $t$, but only if row $j$ is in the same group: $g_i = g_j$. Here, a sales patch can look at the `Open`, `Promo`, holiday and `Customers` patches of the same weeks.
+1. **Time attention**: ordinary self-attention along each row, with rotary position embeddings (RoPE). A patch of the rentals can look at all other patches of the rentals. Since it is an encoder, the future patches look at the past and vice versa.
+1. **Group attention**: self-attention along the **batch axis**. At each position $t$, the token of row $i$ looks at the tokens of all rows $j$ at the same position $t$, but only if row $j$ is in the same group: $g_i = g_j$. Here, a rentals patch can look at the `holiday`, `workingday`, `weather`, `temp` and `casual` patches of the same days.
 1. A **feed-forward** layer.
 
-Let us look at real attention weights. I put store 1 and store 2 into one batch, 12 rows with the group ids 0 and 1, ran the model with `output_attentions=True`, and picked one token: the future patch of the sales of store 1. Click through the steps to see its time attention and its group attention in the first encoder block.
+Let us look at real attention weights. I put both windows into one batch, 12 rows with the group ids 0 and 1, ran the model with `output_attentions=True`, and picked one token: the future patch of the rentals of 2012. Click through the steps to see its time attention and its group attention in the first encoder block.
 
-@dg c2att | The tokens of store 1 and the attention weights of its Sales future patch in the first encoder block, averaged over the 12 heads. Store 2 is folded into one row. In time attention, the future patch puts the most weight on [REG] (0.29) and on the last context patches. In group attention, it looks mostly at itself (0.31) and at the future patch of the customers (0.34), which starts with exactly the same input: no values, mask 0. Store 2 gets exactly 0.
+@dg c2att | The tokens of the 2012 window and the attention weights of its rentals future patch in the first encoder block, averaged over the 12 heads. The 2011 window is folded into one row. In time attention, the future patch puts the most weight on [REG] (0.29) and on the last context patches. In group attention, it looks mostly at itself (0.36) and at the future patch of `casual` (0.27), which starts with exactly the same input: no values, mask 0. The 2011 window gets exactly 0.
 
-Technically, group attention is just a transpose: the hidden states of shape (rows, time, $d$) are flipped to (time, rows, $d$), so that standard attention runs over the rows, with a mask that blocks rows from other groups. Group attention uses no position encoding at all, because rows have no natural order. Swap the `Open` and the `Promo` row, and the forecast stays the same.
+Technically, group attention is just a transpose: the hidden states of shape (rows, time, $d$) are flipped to (time, rows, $d$), so that standard attention runs over the rows, with a mask that blocks rows from other groups. Group attention uses no position encoding at all, because rows have no natural order. Swap the `holiday` and the `workingday` row, and the forecast stays the same.
 
-I think this is the neatest part of Chronos-2: information flows from the known promotions of the next weeks (the `Promo` future patch) to the sales of the next weeks (the `Sales` future patch) through group attention, and from past sales to future sales through time attention. The past-only `Customers` take a detour. Their future patch starts empty, but time attention runs first in each block and fills it with what the past customers tell it. Then group attention passes this on to the future sales. After 12 rounds of this, the future patches of the target have collected information from every token of their group.
+I think this is the neatest part of Chronos-2: information flows from the known calendar and weather of the next days (the future patches of `holiday`, `weather` and so on) to the rentals of the next days (the `rentals` future patch) through group attention, and from past rentals to future rentals through time attention. The past-only `casual` takes a detour. Its future patch starts empty, but time attention runs first in each block and fills it with what the past casual users tell it. Then group attention passes this on to the future rentals. After 12 rounds of this, the future patches of the target have collected information from every token of their group.
 
-@dg c2flow | How information spreads through the tokens, starting from one token: the customers of patch $c_3$. Darker cells got it earlier. Each encoder block runs time attention first, then group attention. Store 2 never gets anything.
+@dg c2flow | How information spreads through the tokens, starting from one token: the casual users of patch $c_3$. Darker cells got it earlier. Each encoder block runs time attention first, then group attention. We follow only the path to the future rentals; the information also spreads to the other cells of the 2012 window. The 2011 window never gets anything.
 
 ### The Output
 
@@ -448,7 +457,7 @@ Only the last $\lceil H / 16 \rceil$ positions of each row are used. A residual 
 The horizon is flexible: by default, Chronos-2 attaches up to 64 future patches, which makes 1,024 steps in one forward pass. For longer horizons, the pipeline uses the same trick as Bolt, with a few twists:
 
 1. It makes 9 copies of every row and appends the 10%, 20%, ..., 90% quantile path of the first forecast to them, one path per copy. This happens for all rows, the covariates included, because the model forecasts every row. Where a known future covariate has its true values, they replace the forecast.
-1. The group ids are shifted so that each quantile level forms its own group: the 10% copy of the sales only sees the 10% copies of the covariates, not the 20% ones.
+1. The group ids are shifted so that each quantile level forms its own group: the 10% copy of the target only sees the 10% copies of the covariates, not the 20% ones.
 1. Each of the 9 contexts outputs 21 quantiles, so there are $9 \times 21 = 189$ values per step. Bolt treated its 81 values as equally likely. Chronos-2 gives each value a weight instead: the probability mass of its context's level times the probability mass of its own level, where the mass of a level is about the width of the interval around it ($(q_{i+1} - q_{i-1}) / 2$, with $q_0 = 0$ and $q_{n+1} = 1$). From these weighted values, it computes the 21 output quantiles of each step.
 
 After each round, the context is cut to its last 8,192 values, the longest context that Chronos-2 can read. This repeats until the horizon is covered.
@@ -457,13 +466,15 @@ After each round, the context is cut to its last 8,192 values, the longest conte
 
 Remember that the model always works on entire rows. In training, just like in inference, every row of the batch gets its future patches, and the model forecasts all of them: the targets, the known future covariates and the past-only covariates. But only the forecasts of the targets enter the loss. The other forecasts are computed and then simply ignored.
 
-The loss is the quantile loss from before, in the normalized space, summed over the 21 levels, averaged over the forecast steps (masked steps count as zero), and averaged over all rows of the batch. One important detail: the loss only counts steps where the true future value is given and was not known to the model. Known future covariates are masked out, because their future is part of the input. The future patch of the `Promo` row already holds the promotions of the next weeks, so the model could just copy them to the output and learn nothing. In the training code of the repository, which is also what fine-tuning uses, the true future of every covariate row is set to NaN, so past-only covariates like `Customers` are masked out as well. We only learn to forecast the targets.
+The loss is the quantile loss from before, in the normalized space, summed over the 21 levels, averaged over the forecast steps (masked steps count as zero), and averaged over all rows of the batch.
+
+One important detail: the loss only counts steps where the true future value is given and was not known to the model. Known future covariates are masked out, because their future is part of the input. The future patch of the `holiday` row already holds the holidays of the next days, so the model could just copy them to the output and learn nothing. In the training code of the repository, which is also what fine-tuning uses, the true future of every covariate row is set to NaN, so past-only covariates like `casual` are masked out as well. We only learn to forecast the targets. Here is the loss for our 2012 window:
 
 @code c2_loss
 
 @out c2_loss
 
-So, what about the training data? The real data is a selection of the Chronos and GIFT-Eval pretraining corpora, all **univariate**. Real data with useful covariates is rare, so multivariate and covariate tasks were trained **entirely on synthetic data** [4]. The authors generate univariate series with AR models, ETS models, KernelSynth and TSI, which combines random trend, seasonality and irregularity components, and then apply **multivariatizers** that introduce dependencies between them: either at the same time step (one series is a transformation of others) or over time (one series leads the other, or they are cointegrated). A random subset of the resulting series is then declared to be known covariates.
+So, what about the training data? The real data is a selection of the Chronos and GIFT-Eval [7] pretraining corpora, all **univariate**. Real data with useful covariates is rare, so multivariate and covariate tasks were trained **entirely on synthetic data** [5]. The authors generate univariate series with AR models, ETS models, KernelSynth and TSI, which combines random trend, seasonality and irregularity components. For univariate training, they add TCM, which samples series from random temporal causal graphs. For the multivariate tasks, they apply **multivariatizers** that introduce dependencies between them: either at the same time step (one series is a transformation of others) or over time (one series leads the other, or they are cointegrated). A random subset of the resulting series is then declared to be known covariates.
 
 Training ran in two stages, first with a context of 2,048 values and few output patches, then with a context of 8,192 values and more output patches. The number of output patches is sampled per batch. Optimizer settings, steps and batch sizes are not published.
 
@@ -471,19 +482,17 @@ Training ran in two stages, first with a context of 2,048 values and few output 
 
 The group ids give us one more option. What if we put **all** series of a batch into one group, even unrelated ones? Then a new product with three weeks of history can look at the sales of 100 similar products in the same batch. That is cross-learning, a bit like few-shot prompting for language models. In Chronos-2, it is opt-in with `cross_learning=True` and off by default, since it makes the forecast of one series depend on what else is in its batch.
 
-## Chronos-3: Steering With Text
+## Chronos-3: Steering with Text
 
-And so we arrive at Chronos-3 (December 2026), the newest model. There is no paper yet, only a blog post [6], a website and the code, so I describe what the released code does.
+And so we arrive at Chronos-3 (December 2026), the newest model. There is no paper yet, only a blog post [8], a website and the code, so I describe what the released code does.
 
-@img chronos-3-easter-monday.gif 1200x675 | The electricity load of Austria in the days before Easter Monday 2019. Without text, Chronos-3 forecasts an ordinary Monday. With a note that Monday is Easter Monday and how much lower the load was on the last two Easter Mondays, it forecasts a much lower load. At the end, the animation shows what actually happened. Animation from the [Chronos-3 blog post](https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language) [6].
-
-The feature everyone talks about is steering the forecast with text, but quite a lot more changed under the hood. Let us first see what stays.
+The headline feature is steering the forecast with text, but quite a lot more changed under the hood. Let us first see what stays.
 
 ### What Stays the Same
 
-Chronos-3 takes the same inputs as Chronos-2 (rows of series with group ids and future covariates), uses the same patches of 16 values with time encoding, values and mask, the same standardization plus $\text{arcsinh}$, the same [REG] token, the same layout of the encoder blocks with time attention, group attention and a feed-forward layer, and the same masked quantile loss. If you understood Chronos-2, you understand 80% of Chronos-3.
+Chronos-3 takes the same inputs as Chronos-2 (rows of series with group ids and future covariates), uses the same patches of 16 values with time encoding, values and mask, the same standardization plus $\text{arcsinh}$, the same [REG] token, the same layout of the encoder blocks with time attention, group attention and a feed-forward layer, and the same masked quantile loss. If you understood Chronos-2, you understand most of Chronos-3. One small difference: the time encoding is still divided by 8192, but with a context of 32,768 values, it now reaches down to $-4$.
 
-What changed: it comes in five sizes, reads up to 32,768 values, and outputs 103 quantiles.
+What changed: it comes in five sizes, reads up to 32,768 values, and outputs 103 quantiles. Here are the five sizes, read from their configs:
 
 @code c3_sizes
 
@@ -497,7 +506,9 @@ Let's load the mini model with 46M parameters, which runs fine on a CPU:
 
 @out c3_load
 
-**103 quantiles that never cross.** Chronos-2 and Bolt output each quantile independently, so nothing prevents the 60% quantile from lying below the 50% quantile. Chronos-3 rules this out by construction. Let us build its formula step by step.
+#### 103 Quantiles That Never Cross
+
+Chronos-2 and Bolt output each quantile independently, so nothing in the network prevents the 60% quantile from lying below the 50% quantile. Their pipelines simply sort the quantiles afterwards. Chronos-3 makes the network itself monotone, by construction. Let us build its formula step by step.
 
 The idea is to output the median $q_{0.5}$ directly and to reach every other quantile by walking away from it in positive steps. Above the median, for neighboring levels $\tau_k < \tau_{k+1}$, this means
 
@@ -513,7 +524,7 @@ So Chronos-3 gives the network a template: the gaps of the standard normal distr
 
 $$q_{\tau_{k+1}} = q_{\tau_k} + \text{softplus}(o_{k+1}) \cdot \frac{\Phi^{-1}(\tau_{k+1}) - \Phi^{-1}(\tau_k)}{\ln 2}.$$
 
-The $\ln 2$ is there because $\text{softplus}(0) = \ln 2$. So a head that outputs all zeros yields exactly the quantiles of a normal distribution around the median, with standard deviation 1. That is a sensible starting point, because the model works in the normalized space, where the series were standardized. From there, positive outputs make the forecast distribution wider at a level, negative outputs narrower, and the tails can become heavier or lighter than normal. Whatever the head outputs, the quantiles are sorted:
+The $\ln 2$ is there because $\text{softplus}(0) = \ln 2$. So a head that outputs all zeros yields exactly the quantiles of a normal distribution around the median, with standard deviation 1. That is a sensible starting point, because the model works in the normalized space, where the series were standardized and $\text{arcsinh}$-transformed. From there, positive outputs make the forecast distribution wider at a level, negative outputs narrower, and the tails can become heavier or lighter than normal. Whatever the head outputs, the quantiles are sorted:
 
 @code c3_monotone
 
@@ -521,21 +532,29 @@ The $\ln 2$ is there because $\text{softplus}(0) = \ln 2$. So a head that output
 
 The 103 levels reach from 0.001 to 0.999, so you can also ask for very extreme quantiles, for example for capacity planning.
 
-**A more careful attention.** The layers were modernized: SiLU instead of ReLU as the activation, normalized queries and keys (QK-norm), and attention logits that are scaled with a learned multiple of the logarithm of the number of keys a query sees, so that attention does not get flatter in long sequences or large groups. And group attention got a position encoding after all, a learned one: from the context of each series, the model computes a set of angles per attention head, and it rotates the queries and keys of group attention by it, like RoPE does over time. The attention between two series then depends on the difference of their angles. So in Chronos-3, group attention can tell series apart by what their history looks like, not only by their current patch.
+#### Attention Changes
+
+The layers were modernized: SiLU instead of ReLU as the activation, normalized queries and keys (QK-norm), and attention logits that are scaled with a learned multiple of the logarithm of the number of keys a query sees, so that attention does not get flatter in long sequences or large groups.
+
+And group attention got a position encoding after all, a learned one: from the context of each series, the model computes a set of angles per attention head, and it rotates the queries and keys of group attention by it, like RoPE does over time. The attention between two series then depends on the difference of their angles. So in Chronos-3, group attention can tell series apart by what their history looks like, not only by their current patch.
 
 **Note:** These architecture details come from reading the released code. As long as there is no paper, take my interpretation of their purpose with a grain of salt.
 
-**Forecasting sums, maxima and minima.** Imagine a product that sells about one unit per week, on a random day. The median of each day is 0, so the sum of the daily medians is 0, but the median weekly sum is 1. Quantiles do not add up. Chronos-3 has an **aggregation head** that directly forecasts the quantiles of the sum, the maximum or the minimum over any set of forecast steps. It starts from the aggregates of the per-step quantiles and adds a correction that it computes with two attention layers over the forecast tokens. It is trained with the same quantile loss against the true mean (the sum is just the mean times the number of steps), maximum and minimum, and this loss is added to the per-step loss. Let us go back to store 1 from the Chronos-2 section and forecast its total sales in the 13 weeks of the test period, this time only from its sales history:
+#### Forecasting Sums, Maxima and Minima
+
+Imagine a product that sells about one unit per week, on a random day. The median of each day is 0, so the sum of the daily medians is 0, but the median weekly sum is 1. Quantiles do not add up. Chronos-3 has an **aggregation head** that directly forecasts the quantiles of the sum, the maximum or the minimum over any set of forecast steps. It starts from the aggregates of the per-step quantiles and adds a correction that it computes with two attention layers over the forecast tokens. It is trained with the same quantile loss against the true mean (the sum is just the mean times the number of steps), maximum and minimum, and this loss is added to the per-step loss.
+
+Let us go back to the bike data from the Chronos-2 section and forecast the total rentals of the two weeks before Christmas 2012, December 4 to 17, from the 120 days before them and with the same covariates. I leave out the Christmas weeks on purpose: as we saw, nothing in the covariates explains them, and that is a different problem. Here is the code:
 
 @code c3_aggregate
 
 @out c3_aggregate
 
-Let us read this output line by line. The question is: how much will store 1 sell in these 13 weeks in total?
+Let us read this output line by line. The question is: how many bikes will be rented in these 14 days in total?
 
-The medians first. Adding up the 13 weekly medians gives 331,656, and the aggregation head says the median of the total is 334,461. The two are close here, and both are close to the true total of 333,096.
+The medians first. Adding up the 14 daily medians gives 72,759, and the aggregation head says the median of the total is 71,508. The two are close here, and both are close to the true total of 72,079.
 
-Now the 80% intervals, which is where it gets interesting. The naive way is to add up the 13 lower ends (the 10% quantiles of each week) and the 13 upper ends (the 90% quantiles). This gives 270,165 to 402,103. But the lower end is only reached if **every single week** lands at its 10% quantile or below. That is much less likely than 10%, because a weak week can be made up for by a strong one. The same goes for the upper end. So the true 80% interval of the total must be narrower, and the aggregation head gives exactly that: 308,996 to 364,340, less than half as wide. Only if all weeks always moved up and down together would the naive sum be right.
+Now the 80% intervals, which is where it gets interesting. The naive way is to add up the 14 lower ends (the 10% quantiles of each day) and the 14 upper ends (the 90% quantiles). This gives 50,676 to 86,673. But to get down to this lower end, many days would have to be weak at the same time. That is much less likely than 10%, because a weak day is usually made up for by a strong one. The same goes for the upper end. So the 80% interval of the total is usually narrower, and the aggregation head gives exactly that: 56,673 to 81,624, about 30% narrower. Only if all days always moved up and down together would the naive sum be right.
 
 ### Tricks During Inference
 
@@ -547,11 +566,11 @@ Next to the model, the Chronos-3 pipeline applies a few heuristics by default. T
 1. **Clipping and rounding**: non-negative series get non-negative forecasts, and integer series get integer forecasts.
 1. **Cross-learning**: on by default now, unlike in Chronos-2.
 
-### Forecasting With Text
+### Forecasting with Text
 
-Now, let us get to the fun part: text. Often, you know something about the future that is not in any covariate: a store opening on Saturday, a holiday, a planned migration of servers. One-off events have no history to learn from. Chronos-3 lets you write them down.
+Now, let us get to the fun part: text. Often, you know something about the future that is not in any covariate: the quiet week between Christmas and New Year in the bike data, a store opening on Saturday, a planned migration of servers. One-off events have no history to learn from. Chronos-3 lets you write them down.
 
-The example from the official notebook: the CPU demand of a cloud deployment, every 5 minutes. On January 27, 2019, its traffic failed over to another region and dropped to almost zero. A note says that the traffic will come back on January 31 at 12:00, over about three hours.
+The example from the official notebook: the CPU demand of a cloud deployment, every 5 minutes. The series comes from the [Microsoft Azure Public Dataset V2](https://github.com/Azure/AzurePublicDataset/blob/master/AzurePublicDatasetV2.md) [9], licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the Chronos team added a simulated failover to it: on January 27, 2019, the traffic moves to another region and drops to almost zero. A note says that the traffic will come back on January 31 at 12:00, over about three hours. Let us load it:
 
 @code c3_text_data
 
@@ -561,16 +580,16 @@ The context holds a single series, `failover`, with the CPU demand (`target`) ev
 
 The text goes through two steps.
 
-**Step 1: translate.** An LLM (in the examples, Claude on Amazon Bedrock) reads the free text together with the timestamps and some statistics of the series, and translates it into **statements**. A statement has a type out of 11 (`spike`, `jump`, `level_shift`, `mean_trend`, `seasonality`, `volatility_burst`, `censor`, and so on), a sentence in a fixed style that the model was trained on, and the steps where it happens, counted from the forecast start. It can also carry values the series will reach, a period, or a floor and a ceiling. Because this step needs AWS credentials, let us write the statement by hand. I copied it from the translation in the official notebook:
+First, an LLM (in the examples, Claude on Amazon Bedrock) reads the free text together with the timestamps and some statistics of the series, and translates it into **statements**. A statement has a type out of 11 (`spike`, `jump`, `level_shift`, `mean_trend`, `seasonality`, `volatility_burst`, `censor`, and so on), a sentence in a fixed style that the model was trained on, and the steps where it happens, counted from the forecast start. It can also carry values the series will reach, a period, or a floor and a ceiling. Because this step needs AWS credentials, let us write the statement by hand. I copied it verbatim from the official notebook, so the sentence was generated by the LLM there, not written by me:
 
 @code c3_statement
 
 The traffic drops 1,152 steps (4 days) before the forecast starts and comes back 144 steps (12 hours) into the forecast window, over 36 steps (3 hours).
 
-**Step 2: forecast.** The statement enters the model in two ways:
+Then the statement enters the model in two ways:
 
-1. **Text tokens say what happens.** A frozen text embedding model (Qwen3-Embedding-0.6B) turns the sentence into a few vectors. They are put in front of the patches of the series as extra tokens, so time attention can read them.
-1. **A position row says when it happens.** The statement also becomes a new row in the group: a known covariate that is 1 where the statement applies and 0 elsewhere, over the context and the forecast window. Group attention connects it with the series, just like the `Promo` row and the sales in Chronos-2. To tell the model which row is which, both rows get a short text with placeholders: the series reads "This is variate <variate_0>." in front of the sentence, and the position row reads "This is <marker_0> of <variate_0>.", the marker text in the figure. With several series and statements, the numbers in the placeholders keep them apart.
+1. The text tokens say what happens. A frozen text embedding model (Qwen3-Embedding-0.6B [10]) turns the sentence into a handful of vectors (at most 41). They are put in front of the patches of the series as extra tokens, so time attention can read them.
+1. A position row says when it happens. The statement also becomes a new row in the group: a known covariate over the context and the forecast window. For most statement types, like our level shift, it is 1 where the statement applies and 0 elsewhere. A seasonality gets a wave instead, and a jump only marks its first step. Group attention connects it with the series, just like the `holiday` row and the rentals in Chronos-2. To tell the model which row is which, both rows get a short text with placeholders: the series reads "This is variate <variate_0>." in front of the sentence, and the position row reads "This is <marker_0> of <variate_0>.", the marker text in the figure. With several series and statements, the numbers in the placeholders keep them apart.
 
 @dg c3 | The statement becomes text tokens in front of the series (what) and a position row in the same group (when). Group attention connects the two rows.
 
@@ -582,20 +601,20 @@ Now let us compare with and without text:
 
 @out c3_text_compare
 
-@fig failover | The failover example: without text, Chronos-3 continues the near-zero load. With the statement, it ramps up at noon and returns to the daily pattern.
+@fig failover 3000 | The failover example in four steps. First, Chronos-3 forecasts without text and continues the near-zero load. Then the note comes in, and the forecast ramps up at noon and returns to the daily pattern. The last step shows what actually happened.
 
 Without text, the model has no reason to expect the traffic back, and continues the flat line. With the statement, it brings the load back at noon. The error drops from 55.6 to 5.2. Wow!
 
 When you pass text, the pipeline changes a few of its defaults:
 
 1. The horizon can be at most 1,024 steps.
-1. Cross-learning is switched off. Remember that it puts all series of a batch into one group so that they can look at each other. With text, every series only sees its own rows, so a statement about one store cannot leak into the forecast of another store.
+1. Cross-learning is switched off. Remember that it puts all series of a batch into one group so that they can look at each other. With text, every series only sees its own rows, so a statement about one series cannot leak into the forecast of another.
 1. Symmetric averaging, context upsampling and trend differencing from the list above are switched off. All three feed the model a modified series: negated, stretched or differenced. The statement describes the original series, so for the modified ones it would be wrong. "A drop at noon" is a rise at noon in the negated series.
 1. Clipping and rounding still apply, since they only touch the final forecast.
 
 ### Training Chronos-3
 
-The per-step loss is the same masked quantile loss as in Chronos-2, now summed over 103 levels, plus the aggregation loss. The real training data comes from 77 public sources [7], from cloud traces and energy markets to official statistics and weather, with a cutoff on January 15, 2025, and the series of the fev-bench and TIME benchmarks removed.
+The per-step loss is the same masked quantile loss as in Chronos-2, now summed over 103 levels, plus the aggregation loss. The real training data comes from 77 public sources [11], from cloud traces and energy markets to official statistics and weather, with a cutoff on January 15, 2025, and the series of the fev-bench [12] and TIME [13] benchmarks removed.
 
 But where do you get millions of time series with *accurate text descriptions*? You do not, so the Chronos team made them up again. Their generators inject events like spikes, level shifts and trends into series and describe each event with a text template. Since the text is generated from the same record as the event, it is true by construction. Training steps, batch sizes and the share of synthetic data are not published yet, and fine-tuning is not supported so far.
 
@@ -617,16 +636,28 @@ The synthetic data also shows the limits. The models learn general patterns from
 
 ## References
 
-[1] A. F. Ansari et al., [Chronos: Learning the Language of Time Series](https://arxiv.org/abs/2403.07815) (2024), Transactions on Machine Learning Research
+[1] G. E. P. Box, G. M. Jenkins and G. C. Reinsel, Time Series Analysis: Forecasting and Control (1994), Prentice Hall
 
-[2] AWS Machine Learning Blog, [Fast and accurate zero-shot forecasting with Chronos-Bolt and AutoGluon](https://aws.amazon.com/blogs/machine-learning/fast-and-accurate-zero-shot-forecasting-with-chronos-bolt-and-autogluon/) (2024)
+[2] A. F. Ansari et al., [Chronos: Learning the Language of Time Series](https://arxiv.org/abs/2403.07815) (2024), Transactions on Machine Learning Research
 
-[3] Amazon Science, [chronos-forecasting](https://github.com/amazon-science/chronos-forecasting), GitHub, and the [Chronos website](https://chronos-ts.ai/)
+[3] A. F. Ansari et al., [Fast and accurate zero-shot forecasting with Chronos-Bolt and AutoGluon](https://aws.amazon.com/blogs/machine-learning/fast-and-accurate-zero-shot-forecasting-with-chronos-bolt-and-autogluon/) (2024), AWS Machine Learning Blog
 
-[4] A. F. Ansari et al., [Chronos-2: From Univariate to Universal Forecasting](https://arxiv.org/abs/2510.15821) (2025), arXiv:2510.15821
+[4] Amazon Science, [chronos-forecasting](https://github.com/amazon-science/chronos-forecasting) (2024), GitHub, and the [Chronos website](https://chronos-ts.ai/)
 
-[5] Rossmann, [Rossmann Store Sales](https://www.kaggle.com/c/rossmann-store-sales) (2015), Kaggle competition
+[5] A. F. Ansari et al., [Chronos-2: From Univariate to Universal Forecasting](https://arxiv.org/abs/2510.15821) (2025), arXiv:2510.15821
 
-[6] The Chronos team, [Introducing Chronos-3: Steering forecasts with natural language](https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language) (2026), Amazon Science
+[6] H. Fanaee-T and J. Gama, [Event labeling combining ensemble detectors and background knowledge](https://doi.org/10.1007/s13748-013-0040-3) (2013), Progress in Artificial Intelligence
 
-[7] Amazon, [Chronos-3 training data](https://huggingface.co/amazon/chronos-3-mini/blob/main/TRAINING_DATA.md), Hugging Face model card
+[7] T. Aksu et al., [GIFT-Eval: A Benchmark For General Time Series Forecasting Model Evaluation](https://arxiv.org/abs/2410.10393) (2024), arXiv:2410.10393
+
+[8] The Chronos team, [Introducing Chronos-3: Steering forecasts with natural language](https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language) (2026), Amazon Science
+
+[9] E. Cortez et al., [Resource Central: Understanding and Predicting Workloads for Improved Resource Management in Large Cloud Platforms](https://dl.acm.org/doi/10.1145/3132747.3132772) (2017), SOSP
+
+[10] Y. Zhang et al., [Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models](https://arxiv.org/abs/2506.05176) (2025), arXiv:2506.05176
+
+[11] Amazon, [Chronos-3 training data](https://huggingface.co/amazon/chronos-3-mini/blob/main/TRAINING_DATA.md) (2026), Hugging Face
+
+[12] O. Shchur et al., [fev-bench: A Realistic Benchmark for Time Series Forecasting](https://arxiv.org/abs/2509.26468) (2026), NeurIPS
+
+[13] Z. Qiao et al., [It's TIME: Towards the Next Generation of Time Series Forecasting Benchmarks](https://arxiv.org/abs/2602.12147) (2026), ICML

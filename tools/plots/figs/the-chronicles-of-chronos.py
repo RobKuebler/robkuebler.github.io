@@ -63,29 +63,59 @@ def synth():
     return fig
 
 
-@figure("img/sales.webp", alt="Weekly sales of store 1 over the last 26 weeks and the next 13 weeks. The true sales go up and down from week to week with the promotions. The Chronos-2 forecast with covariates follows this zigzag, the forecast without covariates flattens out after a few weeks.")
-def sales():
-    h = np.array(D["sales_hist"]); truth = np.array(D["sales_test"])
-    t = pd.date_range("2013-01-13", periods=len(h) + len(truth), freq="W-SUN")
+@figure("img/rentals.webp", alt="Daily bike rentals over the last four weeks of the context and the 14 days from December 18 to 31, 2012. The true rentals drop sharply around Christmas and on the rainy and snowy December 26. The Chronos-2 forecast with covariates drops on Christmas Day and the bad-weather days, the forecast without covariates continues the level of early December.")
+def rentals():
+    h = np.array(D["bikes_hist"]); truth = np.array(D["bikes_test"])
+    t = pd.date_range("2012-08-20", periods=len(h) + len(truth), freq="D")
     th, tf = t[: len(h)], t[len(h):]
     fig, ax = fig_ax(640, 330)
-    forecast_panel(ax, th[-26:], h[-26:], tf, truth, [("with covariates", D["sales_with"], C.primary), ("without covariates", D["sales_without"], C.c1)])
+    forecast_panel(ax, th[-28:], h[-28:], tf, truth, [("with covariates", D["bikes_with"], C.primary), ("without covariates", D["bikes_without"], C.c1)])
     import matplotlib.dates as mdates
-    ax.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
-    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
-    ax.set_ylabel("weekly sales")
+    ax.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MO))  # Mondays: Nov 26 to Dec 31
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %-d"))
+    ax.set_ylabel("daily rentals")
     return fig
 
 
-@figure("img/failover.webp", alt="CPU demand every 5 minutes over the last four days, near zero since the failover, and the next 48 hours. Without text, the Chronos-3 forecast stays near zero. With the level shift statement, it ramps up at noon on the first forecast day and follows the daily pattern, close to the truth.")
+FAILOVER_NOTE = "Note: the traffic comes back on January 31 at 12:00,\nover about three hours."
+
+
+@figure("img/failover.webp", labels=["Forecast without text", "Add a note", "Forecast with text", "What actually happened"],
+        alt="CPU demand every 5 minutes over the last four days, near zero since the failover, and the next 48 hours, in four steps. Step 1: without text, the Chronos-3 forecast stays near zero. Step 2: the note says that the traffic comes back on January 31 at 12:00, over about three hours. Step 3: with the note, the forecast ramps up at noon on the first forecast day and follows the daily pattern. Step 4: the truth, close to the forecast with text.")
 def failover():
     h = np.array(D["fail_hist"]); truth = np.array(D["fail_test"])
+    without, with_text = np.array(D["fail_without"]), np.array(D["fail_with"])
     th = np.arange(-len(h), 0) / 12; tf = np.arange(0, len(truth)) / 12
-    fig, ax = fig_ax(640, 330)
-    forecast_panel(ax, th, h, tf, truth, [("with text", D["fail_with"], C.primary), ("without text", D["fail_without"], C.c1)])
-    ax.set_xlabel("hours from the forecast start")
-    ax.set_ylabel("CPU demand")
-    return fig
+    ymax = 1.12 * max(truth.max(), with_text[2].max(), h.max())
+    k_with = int(np.argmax(with_text[1][: 24 * 12])); k_truth = int(np.argmax(truth[: 24 * 12]))
+    frames = []
+    for step in range(4):
+        fig, ax = fig_ax(640, 330)
+        ax.plot(th, h, color=C.muted, lw=1.1)
+        ch.ref(ax, x=0, color=C.axis)
+        ax.text(-2, 0.95 * ymax, "history", ha="right", va="top", fontsize=13, color=C.muted)
+        ax.text(2, 0.95 * ymax, "forecast", ha="left", va="top", fontsize=13, color=C.muted)
+        ghost = 0.4 if step >= 2 else 1.0  # the forecast without text fades once the text forecast is there
+        ch.band(ax, tf, without[0], without[2], color=C.c1, alpha=0.16 * ghost)
+        ax.plot(tf, without[1], color=C.c1, lw=2, alpha=ghost)
+        ax.text(tf[-1], without[1][-1] + 0.05 * ymax, "without text", ha="right", va="bottom", fontsize=13, color=C.c1, alpha=ghost)
+        # every frame draws every label (invisible where not shown), so all frames get the same size
+        note = ax.text(0.03, 0.62, FAILOVER_NOTE, transform=ax.transAxes, fontsize=13, color=C.ink, va="top", linespacing=1.4,
+                       bbox=dict(boxstyle="round,pad=0.6", fc=C.soft, ec=C.soft2, lw=1))
+        if step < 1:
+            note.set_alpha(0); note.get_bbox_patch().set_alpha(0)
+        if step >= 2:
+            ch.band(ax, tf, with_text[0], with_text[2], color=C.primary, alpha=0.14)
+            ax.plot(tf, with_text[1], color=C.primary, lw=2)
+            ax.text(tf[k_with] + 4, with_text[1][k_with] + 0.06 * ymax, "with text", fontsize=13, color=C.primary, va="bottom")
+        if step >= 3:
+            ax.plot(tf, truth, color=C.c4, lw=1.4)
+            ax.text(tf[k_truth] - 1.5, truth[k_truth] + 0.02 * ymax, "truth", ha="right", va="center", fontsize=13, color=C.c4)
+        ax.set_xlim(th[0], tf[-1]); ax.set_ylim(-0.03 * ymax, ymax)
+        ax.set_xlabel("hours from the forecast start")
+        ax.set_ylabel("CPU demand")
+        frames.append(fig)
+    return frames
 
 
 @figure("img/scaling.webp", origin="approx", alt="Three monthly series in different units on one axis: kilowatt-hours around 2,400, passengers around 180 and euros around 18, so the two smaller ones look flat. After dividing each series by its own mean absolute value, all three move around 1 and their seasonal patterns are equally visible.")

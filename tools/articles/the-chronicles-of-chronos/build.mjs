@@ -8,6 +8,7 @@
 //   @code <cell>          the cell's code          @out <cell>    its printed output
 //   @table <cell> | cap   its printed DataFrames as tables (other printed lines as output blocks)
 //   @fig <name> | cap     a figure from tools/plots/figs/<slug>.py (registered there as "img/<name>.webp")
+//   @fig <name> <ms> | cap   the same for a stepped figure, played at <ms> per step instead of the slide default
 //   @dg <name> | cap      a diagram from figures.mjs (diagram kit, wide + phone version)
 //   @img <file> WxH | cap a file from writing/<slug>/img/ (e.g. a GIF from a paper or blog post)
 // A paragraph starting with **Note:** or **Important:** becomes a note callout.
@@ -72,8 +73,9 @@ for (const block of src.split(/\n\s*\n/)) {
   } else if ((m = head.match(/^@img (\S+) (\d+)x(\d+)$/))) {
     const alt = cap.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`$]/g, "");
     out.push('<figure><img src="img/' + m[1] + '" alt="' + esc(alt) + '" width="' + m[2] + '" height="' + m[3] + '" loading="lazy"><figcaption>' + inline(cap) + "</figcaption></figure>");
-  } else if ((m = head.match(/^@fig (\S+)$/))) {
-    out.push('<figure class="diagram" data-src="img/' + m[1] + '.webp">' + svg(m[1]) + "<!--/dg--><figcaption>" + inline(cap) + "</figcaption></figure>");
+  } else if ((m = head.match(/^@fig (\S+)(?: (\d+))?$/))) {
+    const s = m[2] ? svg(m[1]).replace("<svg ", '<svg data-ms="' + m[2] + '" ') : svg(m[1]);
+    out.push('<figure class="diagram" data-src="img/' + m[1] + '.webp">' + s + "<!--/dg--><figcaption>" + inline(cap) + "</figcaption></figure>");
   }
   else if ((m = b.match(/^\$\$(.+)\$\$$/s))) out.push('<figure class="formula">' + tex(m[1].trim(), true) + "</figure>");
   else if ((m = b.match(/^(#{2,4}) (.+)$/))) {
