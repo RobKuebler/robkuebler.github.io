@@ -298,7 +298,10 @@ q = model3._monotone_quantiles(raw)
 print((q.diff(dim=1) >= 0).all())
 
 # %% c3_aggregate
-per_step = chronos3.predict([y], prediction_length=12)[0]  # (1, 103, 12)
+# with aggregation, the pipeline skips its inference tricks, so we skip them here too
+per_step = chronos3.predict(
+    [y], prediction_length=12, symmetric_averaging=False, context_upsampling=False
+)[0]  # (1, 103, 12)
 total = chronos3.predict([y], prediction_length=12, aggregation="sum")[0]  # (1, 103, 1)
 i10, i50, i90 = levels.index(0.1), levels.index(0.5), levels.index(0.9)
 

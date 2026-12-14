@@ -53,7 +53,7 @@ def synth():
     return fig
 
 
-@figure("img/elec.webp", alt="Hourly electricity price in Germany over the last week and the next 24 hours. The Chronos-2 forecast with the load and wind and solar forecasts as covariates follows the true price closely, the forecast without covariates misses the deep dip.")
+@figure("img/elec.webp", alt="Hourly electricity price in Germany over the last three days and the next 24 hours. The Chronos-2 forecast with the load and wind and solar forecasts as covariates follows the true price closely, the forecast without covariates misses the deep dip.")
 def elec():
     h = np.array(D["elec_hist"]); truth = np.array(D["elec_test"])
     th = np.arange(-len(h), 0); tf = np.arange(0, len(truth))

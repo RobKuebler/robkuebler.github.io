@@ -70,7 +70,7 @@ The tokenizer is no magic. Let us rebuild it in a few lines:
 
 @out c1_bins
 
-That's it already. There are 4,093 bin centers $c_1, \ldots, c_{4093}$, evenly spaced from $-15$ to $15$. The bin edges lie halfway between neighboring centers, and $\tilde{x}_i$ gets the token $3 + k$ if $c_k$ is the closest center. A scaled value of 0 becomes token 2049, and since our values are positive and around $\tilde{x}_i \approx 1$, our tokens all sit a bit above that, between 2100 and 2300.
+That's it already. There are 4,093 bin centers $c_1, \ldots, c_{4093}$, evenly spaced from $-15$ to $15$. The bin edges lie halfway between neighboring centers, and $\tilde{x}_i$ gets the token $2 + k$ if $c_k$ is the closest center. A scaled value of 0 becomes token 2049, and since our values are positive and around $\tilde{x}_i \approx 1$, our tokens all sit a bit above that, between about 2100 and 2350.
 
 **Note:** The paper speaks of 4,094 bins. In the code, ordinary values use 4,093 centers and the first possible token is 3, so token 2 is never produced. This does not matter in practice, but it is the kind of thing you only find in the code.
 
@@ -80,7 +80,7 @@ How much do we lose by rounding to bin centers? One bin is 0.0073 wide in scaled
 
 @out c1_roundtrip
 
-One thousand passengers at most, out of several hundred thousand. Fine for this series. But you can already see two weaknesses of quantization:
+About one thousand passengers at most, out of several hundred thousand. Fine for this series. But you can already see two weaknesses of quantization:
 
 1. **Range.** Everything above $15 s$ lands in the last bin. A series that is usually small and suddenly explodes cannot be represented.
 1. **Precision.** A series with a large level and tiny movements, like 1000.0, 1000.3, 999.8, ..., has $s \approx 1000$, and all its values fall into one or two bins. The movements are invisible to the model.
@@ -105,7 +105,7 @@ So, the output of one decoder step has the shape (batch, steps, vocabulary) = (1
 
 ### Training
 
-Training is ordinary language model training. A training example is a window of a series: $C$ values of context, followed by $H = 64$ values that the model should forecast. Both are scaled with the same $s$ from the context and turned into tokens $z_1, \ldots, z_{C+1}$ (context plus EOS) and $z_{C+1}, \ldots, z_{C+H+1}$ (future plus EOS). The loss is the **cross-entropy** of the future tokens:
+Training is ordinary language model training. A training example is a window of a series: $C$ values of context, followed by $H = 64$ values that the model should forecast. Both are scaled with the same $s$ from the context and turned into tokens: $z_1, \ldots, z_C$ for the context and $z_{C+1}, \ldots, z_{C+H}$ for the future, each followed by an EOS token. We call the future EOS $z_{C+H+1}$. The loss is the **cross-entropy** of the future tokens:
 
 $$\mathcal{L} = -\frac{1}{H+1} \sum_{h=1}^{H+1} \log p_\theta\left(z_{C+h} \mid z_{1:C},\, z_{C+1:C+h-1}\right).$$
 
@@ -129,13 +129,13 @@ Nice! A loss of 3.6 means that the model gives the true token a probability of a
 
 The more interesting part is the data. Text language models are trained on the internet, but there is no internet of time series. The authors collected 28 public datasets with about 890,000 series and 84 billion observations from energy, transport, retail, weather and more [1]. That is a lot, but far from internet scale. So they made up more, in two ways.
 
-**KernelSynth** creates series from scratch with Gaussian processes. It picks up to five kernels from a bank of periodic, linear, smooth and noise kernels, glues them together with random $+$ or $\times$, and draws one random function from the resulting Gaussian process. Adding a periodic kernel to a linear one gives a trend plus seasonality, multiplying them gives a seasonality that grows with the trend. My condensed version of the [official script](https://github.com/amazon-science/chronos-forecasting/blob/main/scripts/kernel-synth.py) (which has a slightly larger kernel bank):
+**KernelSynth** creates series from scratch with Gaussian processes. It picks up to five kernels from a bank of periodic, linear, smooth, constant and noise kernels, glues them together with random $+$ or $\times$, and draws one random function from the resulting Gaussian process. Adding a periodic kernel to a linear one gives a trend plus seasonality, multiplying them gives a seasonality that grows with the trend. My condensed version of the [official script](https://github.com/amazon-science/chronos-forecasting/blob/main/scripts/kernel-synth.py) (which has a larger kernel bank):
 
 @code kernelsynth
 
 @out kernelsynth
 
-**TSMixup** takes up to three random series from different datasets, scales each one by its mean absolute value, and adds them up with random weights. The weights come from a Dirichlet distribution, so they are positive and sum to 1. Here is my condensed version of Algorithm 1 from the paper, with a pool of our passenger series and a few KernelSynth series:
+**TSMixup** takes up to three random series from randomly chosen datasets, scales each one by its mean absolute value, and adds them up with random weights. The weights come from a Dirichlet distribution, so they are positive and sum to 1. Here is my condensed version of Algorithm 1 from the paper, with a small pool of KernelSynth series:
 
 @code tsmixup
 
@@ -149,7 +149,7 @@ The final mix was 10 million TSMixup series and 1 million KernelSynth series, sa
 
 ### Inference
 
-To forecast, Chronos does what every language model does: it **samples**. It draws a token from the distribution above, appends it, runs the decoder again, draws the next token, and so on, $H$ times. Then it maps each token $3 + k$ back to the value $c_k \cdot s$. One such run gives one possible future, a *sample path*. Chronos draws 20 of them by default:
+To forecast, Chronos does what every language model does: it **samples**. It draws a token from the distribution above (by default only among the 50 most likely tokens, so-called top-k sampling), appends it, runs the decoder again, draws the next token, and so on, $H$ times. Then it maps each token $2 + k$ back to the value $c_k \cdot s$. One such run gives one possible future, a *sample path*. Chronos draws 20 of them by default:
 
 @code c1_predict
 
@@ -166,7 +166,7 @@ What about forecasts longer than the 64 steps the model was trained for? Chronos
 Chronos works surprisingly well for a model that has no idea what time is. But its design has some clear limits:
 
 1. **One series at a time.** It is univariate, it cannot forecast several related series jointly, and it cannot use covariates like prices or holidays.
-1. **Slow.** Every future step needs one decoder pass, for each of the 20 sample paths.
+1. **Slow.** Every future step needs one decoder pass, run on all 20 sample paths at once.
 1. **Short memory.** It reads at most 512 values. For hourly data, that is three weeks.
 1. **Quantization.** Range and precision are limited, as we have seen.
 
@@ -201,7 +201,7 @@ Here, $u \in \mathbb{R}^{32}$ is the concatenated patch and mask, $W_1$ and $W_2
 
 @out bolt_shapes
 
-So, the patch tensor has the shape (batch, patches, 16), the features (batch, patches, 32), and the embeddings (batch, patches, 512). Compared to Chronos, the sequence the transformer has to read shrank from 145 tokens to 9 vectors. Attention costs grow quadratically with the sequence length, so this alone explains much of the speed-up, and it is also why Bolt can read a context of 2,048 values instead of 512.
+So, the patch tensor has the shape (batch, patches, 16), the features (batch, patches, 32), and the embeddings (batch, patches, 512). Compared to Chronos, the sequence the transformer has to read shrank from 145 tokens to 9 vectors. Attention costs grow quadratically with the sequence length, so this, together with the single decoder pass we see next, explains the speed-up, and it is also why Bolt can read a context of 2,048 values instead of 512.
 
 ### Encoder, Decoder and the Quantile Head
 
@@ -271,7 +271,7 @@ The covariates are forecasts themselves, so we also know their values for the ne
 
 The covariates cut the error by more than half. But how does the model see a table with three columns?
 
-**Every series becomes one row of the batch.** The target is a row, each covariate is a row. Rows that belong together get the same **group id**. For the future, every row gets $H$ more values: the known values for known covariates, and missing values (NaN) for the rows that the model should forecast. Categorical covariates are turned into numbers before this, by target encoding if there is one target and by ordinal encoding otherwise. Let us build these tensors by hand:
+**Every series becomes one row of the batch.** The target is a row, each covariate is a row. Rows that belong together get the same **group id**. For the future, every row gets $H$ more values: the known values for known covariates, and missing values (NaN) for all other rows: the targets that the model should forecast and the past-only covariates. Categorical covariates are turned into numbers before this, by target encoding if there is one target and by ordinal encoding otherwise. Let us build these tensors by hand:
 
 @code c2_tensors
 
@@ -299,7 +299,7 @@ Our 2,048 hours become 128 context patches. Add one [REG] token and 2 future pat
 
 ### Time Attention and Group Attention
 
-Each of the 12 encoder blocks has three layers:
+Each of the 12 encoder blocks (of the 120M model) has three layers:
 
 1. **Time attention**: ordinary self-attention along each row, with rotary position embeddings (RoPE). A patch of the price can look at all other patches of the price. Since it is an encoder, the future patches look at the past and vice versa.
 1. **Group attention**: self-attention along the **batch axis**. At each position $t$, the token of row $i$ looks at the tokens of all rows $j$ at the same position $t$, but only if row $j$ is in the same group: $g_i = g_j$. Here, the price patch can look at the load and the wind patch of the same hours.
@@ -313,9 +313,9 @@ The design is neat: information flows from the known wind forecast of tomorrow (
 
 ### The Output
 
-Only the last $\lceil H / 16 \rceil$ positions of each row are used. A residual block maps each of their vectors to $21 \times 16$ numbers, 21 quantiles for each of the 16 steps of the patch. The 21 levels are 0.01, 0.05, 0.1, 0.15, ..., 0.9, 0.95, 0.99. After undoing $\text{arcsinh}$ and the standardization, the model outputs (rows, 21, 32), so a forecast for every row, also for the covariates. The pipeline just throws away the forecasts of the covariates and cuts the steps to $H$.
+Only the last $\lceil H / 16 \rceil$ positions of each row are used. A residual block maps each of their vectors to $21 \times 16$ numbers, 21 quantiles for each of the 16 steps of the patch. The 21 levels are 0.01, 0.05, 0.1, 0.15, ..., 0.9, 0.95, 0.99. The small 28M model uses a coarser grid of 13 levels. After undoing $\text{arcsinh}$ and the standardization, the model outputs (rows, 21, 32), so a forecast for every row, also for the covariates. The pipeline just throws away the forecasts of the covariates and cuts the steps to $H$.
 
-The horizon is flexible: Chronos-2 can attach up to 64 future patches, which makes 1,024 steps in one forward pass. The context can be up to 8,192 values long.
+The horizon is flexible: by default, Chronos-2 attaches up to 64 future patches, which makes 1,024 steps in one forward pass. Longer horizons are rolled out autoregressively, by appending forecast quantiles to the context. The context can be up to 8,192 values long.
 
 ### Training Chronos-2
 
@@ -325,9 +325,9 @@ The loss is the quantile loss from before, in the normalized space, summed over 
 
 @out c2_loss
 
-The training data is where it gets interesting again. The real data is a selection of the Chronos and GIFT-Eval pretraining corpora, all **univariate**. Real data with useful covariates is rare, so multivariate and covariate tasks were trained **entirely on synthetic data** [3]. The authors generate univariate series with AR models, ETS models, KernelSynth and other generators, and then apply **multivariatizers** that introduce dependencies between them: either at the same time step (one series is a transformation of others) or over time (one series leads the other). A random subset of the resulting series is then declared to be known covariates.
+The training data is where it gets interesting again. The real data is a selection of the Chronos and GIFT-Eval pretraining corpora, all **univariate**. Real data with useful covariates is rare, so multivariate and covariate tasks were trained **entirely on synthetic data** [3]. The authors generate univariate series with AR models, ETS models, KernelSynth and TSI, which combines random trend, seasonality and irregularity components, and then apply **multivariatizers** that introduce dependencies between them: either at the same time step (one series is a transformation of others) or over time (one series leads the other, or they are cointegrated). A random subset of the resulting series is then declared to be known covariates.
 
-Training ran in two stages, first with a context of 2,048 values and few output patches, then with a context of 8,192 values and up to 64 output patches. The number of output patches is sampled per batch. Optimizer settings, steps and batch sizes are not published.
+Training ran in two stages, first with a context of 2,048 values and few output patches, then with a context of 8,192 values and more output patches. The number of output patches is sampled per batch. Optimizer settings, steps and batch sizes are not published.
 
 ### Cross-Learning
 
@@ -341,13 +341,13 @@ The big news is that you can steer the forecast with text. But under the hood, a
 
 ### What Stays the Same
 
-Chronos-3 takes the same inputs as Chronos-2 (rows of series with group ids and future covariates), uses the same patches of 16 values with time encoding, values and mask, the same standardization plus $\text{arcsinh}$, the same [REG] token, the same encoder blocks with time attention, group attention and a feed-forward layer, and the same masked quantile loss. If you understood Chronos-2, you understand 80% of Chronos-3.
+Chronos-3 takes the same inputs as Chronos-2 (rows of series with group ids and future covariates), uses the same patches of 16 values with time encoding, values and mask, the same standardization plus $\text{arcsinh}$, the same [REG] token, the same layout of the encoder blocks with time attention, group attention and a feed-forward layer, and the same masked quantile loss. If you understood Chronos-2, you understand 80% of Chronos-3.
 
 What changed: it comes in five sizes, reads up to 32,768 values, and outputs 103 quantiles.
 
 @code c3_sizes
 
-@table c3_sizes | The five sizes of Chronos-3, read from their configs. They range from 25M (tiny) to 1.5B (large) parameters.
+@table c3_sizes | The five sizes of Chronos-3, read from their configs. According to the repository, they range from 25M (tiny) to 1.5B (large) parameters.
 
 ### What Changes Inside the Model
 
@@ -369,25 +369,25 @@ and symmetrically below the median. Here, $o_{k+1}$ is the raw output of the hea
 
 The 103 levels reach from 0.001 to 0.999, so you can also ask for very extreme quantiles, for example for capacity planning.
 
-**A more careful attention.** The layers were modernized: RMSNorm instead of T5's layer norm, normalized queries and keys (QK-norm), and attention logits that are scaled with the logarithm of the number of keys a query sees, so that attention does not get flatter in long sequences or large groups. And group attention got a position encoding after all, a learned one: from the context of each series, the model computes an angle per attention head, and it rotates the queries and keys of group attention by it, like RoPE does over time. The attention between two series then depends on the difference of their angles. So in Chronos-3, group attention can tell series apart by what their history looks like, not only by their current patch.
+**A more careful attention.** The layers were modernized: SiLU instead of ReLU as the activation, normalized queries and keys (QK-norm), and attention logits that are scaled with a learned multiple of the logarithm of the number of keys a query sees, so that attention does not get flatter in long sequences or large groups. And group attention got a position encoding after all, a learned one: from the context of each series, the model computes a set of angles per attention head, and it rotates the queries and keys of group attention by it, like RoPE does over time. The attention between two series then depends on the difference of their angles. So in Chronos-3, group attention can tell series apart by what their history looks like, not only by their current patch.
 
 **Note:** These architecture details come from reading the released code. As long as there is no paper, take my interpretation of their purpose with a grain of salt.
 
-**Forecasting sums, maxima and minima.** Imagine a product that sells about one unit per week, on a random day. The median of each day is 0, so the sum of the daily medians is 0, but the median weekly sum is 1. Quantiles do not add up. Chronos-3 has an **aggregation head** that directly forecasts the quantiles of the sum, the maximum or the minimum over any set of forecast steps. It starts from the aggregates of the per-step quantiles and adds a correction that it computes with two attention layers over the forecast tokens. It is trained with the same quantile loss against the true sum, maximum and minimum, which is added to the per-step loss. Let us forecast the total number of passengers in 1961:
+**Forecasting sums, maxima and minima.** Imagine a product that sells about one unit per week, on a random day. The median of each day is 0, so the sum of the daily medians is 0, but the median weekly sum is 1. Quantiles do not add up. Chronos-3 has an **aggregation head** that directly forecasts the quantiles of the sum, the maximum or the minimum over any set of forecast steps. It starts from the aggregates of the per-step quantiles and adds a correction that it computes with two attention layers over the forecast tokens. It is trained with the same quantile loss against the true mean (the sum is just the mean times the number of steps), maximum and minimum, and this loss is added to the per-step loss. Let us forecast the total number of passengers in 1961:
 
 @code c3_aggregate
 
 @out c3_aggregate
 
-Look at the intervals. Adding up the 10% and 90% quantiles of the 12 months gives an interval from 5593 to 6762, but the 10% and 90% quantiles of the sum are 5699 and 6691. The interval is narrower, as it should be: not all twelve months will be unlucky at the same time.
+Look at the intervals. Adding up the 10% and 90% quantiles of the 12 months gives an interval from 5580 to 6811, but the 10% and 90% quantiles of the sum are 5699 and 6691. The interval is narrower, as it should be: not all twelve months will be unlucky at the same time.
 
 ### Tricks During Inference
 
 Next to the model, the Chronos-3 pipeline applies a few heuristics by default. They are not part of the network, but they affect what you get:
 
 1. **Symmetric averaging**: forecast the series and its negative, and average the two (with mirrored quantiles). This tends to improve accuracy, at up to twice the compute. It is skipped for series with a minimum of exactly 0.
-1. **Context upsampling**: series with at most 1,024 values of history are stretched by repeating every value four times, forecast, and averaged back. Short histories turned out to be forecast better this way.
-1. **Trend differencing**: for daily or coarser data, series whose context is close to a line or a running total are also forecast from their differences, and the two forecasts are averaged.
+1. **Context upsampling**: if the longest series of a group (with cross-learning, the whole batch) has at most 1,024 values of history and the horizon is at most 256 steps, the series are stretched by repeating every value four times, forecast, and averaged back. Short histories turned out to be forecast better this way.
+1. **Trend differencing**: in `predict_df` and for daily or coarser data, series whose context is close to a line or a running total are also forecast from their differences, and the two forecasts are averaged.
 1. **Clipping and rounding**: non-negative series get non-negative forecasts, and integer series get integer forecasts.
 1. **Cross-learning**: on by default now, unlike in Chronos-2.
 
@@ -412,7 +412,7 @@ The traffic drops 1,152 steps (4 days) before the forecast starts and comes back
 **Step 2: forecast.** How does a statement get into the model? Along four routes:
 
 1. **Text tokens.** Each series gets a short text: "This is variate <variate_0>." plus the sentences of its statements. A frozen embedding model, Qwen3-Embedding-0.6B, turns it into up to 41 vectors of size 1,024 (pooled over parts of the sentence). A residual block projects them to $d_\text{model}$, and they are placed in front of the series' patches as extra tokens.
-1. **Position rows.** Each statement also becomes a new row in the group, a known covariate that is 1 where the statement happens and 0 elsewhere, over the whole context and forecast window. This row is not normalized, reads "This is <marker_0> of <variate_0>.", and gets a learned tag token for its statement type. The text says *what* happens, the position row says *when*.
+1. **Position rows.** Each statement also becomes a new row in the group, a known covariate that is 1 where the statement happens and 0 elsewhere (a seasonality gets a wave instead), over the whole context and forecast window. This row is not normalized, reads "This is <marker_0> of <variate_0>.", and gets a learned tag token for its statement type. The text says *what* happens, the position row says *when*.
 1. **A frame token** per series, computed from its mean, its scale, and the spread of its recent history. Statements describe sizes relative to the series ("0.37 of the context range"), and the frame token tells the model what the units are.
 1. **Scale hints, floors and ceilings.** If the text says that the series will reach a value far outside its usual range, the normalization is widened so that the forecast can get there. Stated floors and ceilings clip the final forecast.
 
@@ -426,7 +426,7 @@ Let us check all of this with a few hooks:
 
 @out c3_text_shapes
 
-There they are: our series reads the sentence, and the position row reads its marker sentence. The position row has $6048 + 576 = 6624$ values, and its tag is 2, the index of `level_shift` among the statement types. Both rows get 41 text slots of size 1,024. In total, each row has 44 text tokens: one task token, 41 text slots, one tag token, and one frame token. Add $6048 / 16 = 378$ context patches, one [REG] token and $576 / 16 = 36$ future patches, and you get the sequence length of 459. Each of these tokens is a vector of size 512 for the mini model.
+There they are: our series reads the sentence, and the position row reads its marker sentence. The position row has $6048 + 576 = 6624$ values, and its tag is 2, the index of `level_shift` among the statement types. Both rows are padded to 41 text slots of size 1,024. The series fills all of them. The short marker sentence fills only two: one for the sentence itself and one for the closing token of the embedding model. Empty slots are masked. In total, each row has 44 text tokens: one task token, 41 text slots, one tag token, and one frame token. Add $6048 / 16 = 378$ context patches, one [REG] token and $576 / 16 = 36$ future patches, and you get the sequence length of 459. Each of these tokens is a vector of size 512 for the mini model.
 
 Now let us compare with and without text:
 
@@ -438,11 +438,11 @@ Now let us compare with and without text:
 
 Without text, the model has no reason to expect the traffic back, and continues the flat line. With the statement, it brings the load back at noon. The error drops from 55.6 to 5.2. Wow!
 
-A few rules apply when you use text: the horizon is at most 1,024 steps, items do not learn from each other (no cross-learning), and the inference tricks above are switched off, because the text describes the series as it is, not negated, differenced or upsampled.
+A few rules apply when you use text: the horizon is at most 1,024 steps, items do not learn from each other (no cross-learning), and symmetric averaging, upsampling and differencing are switched off, because the text describes the series as it is, not negated, differenced or upsampled. Clipping and rounding still apply.
 
 ### Training Chronos-3
 
-The per-step loss is the same masked quantile loss as in Chronos-2, now summed over 103 levels, plus the aggregation loss. The real training data comes from 77 public sources [4], from cloud traces and energy markets to official statistics and weather, with a cutoff on January 15, 2025, and the series of the fev-bench and TIME benchmarks removed.
+The per-step loss is the same masked quantile loss as in Chronos-2, now summed over 103 levels, plus the aggregation loss. The real training data comes from 77 public sources [6], from cloud traces and energy markets to official statistics and weather, with a cutoff on January 15, 2025, and the series of the fev-bench and TIME benchmarks removed.
 
 But where do you get millions of time series with *accurate text descriptions*? You do not, so the Chronos team made them up again. Their generators inject events like spikes, level shifts and trends into series and describe each event with a text template. Since the text is generated from the same record as the event, it is true by construction. Training steps, batch sizes and the share of synthetic data are not published yet, and fine-tuning is not supported so far.
 
@@ -452,13 +452,13 @@ How well does it work? According to the blog, Chronos-3 Large ranks first on the
 
 Let us put everything together:
 
-@table _features | What each Chronos model reads, outputs and supports.
+@table _features | What each Chronos model reads, outputs and supports. For Chronos-2, the output is that of the 120M model.
 
 ## Conclusion
 
 In this article, we have seen how the Chronos models work, from the inside. The original **Chronos** turns values into tokens with mean scaling and 4,093 bins, and trains an unchanged T5 language model with cross-entropy to predict the next token. **Chronos-Bolt** replaces tokens with patches of 16 values and sampling with a single decoder pass that outputs 9 quantiles for 64 steps, trained with the quantile loss. **Chronos-2** drops the decoder, appends future patches that carry known covariates, and adds group attention, which lets the rows of a group, targets and covariates, exchange information. And **Chronos-3** grows this design into 103 non-crossing quantiles, forecasts of sums, maxima and minima, and text steering, where statements enter the model as text tokens and as position rows.
 
-Two threads run through all four models. First, the core is always a standard transformer. What changes from model to model is how the data goes in and comes out. Second, the real data is never enough, so every model relies on synthetic data: TSMixup and KernelSynth for Chronos, multivariatizers for Chronos-2, and text-annotated synthetic events for Chronos-3.
+Two threads run through all four models. First, the core is always a standard transformer. What changes from model to model is how the data goes in and comes out. Second, the real data is never enough, so the models rely on synthetic data: TSMixup and KernelSynth for Chronos, multivariatizers for Chronos-2, and text-annotated synthetic events for Chronos-3.
 
 Keep in mind that a pretrained model is not automatically better than a simple model that you fit yourself, especially for short histories. But if you have many series, covariates, or knowledge that only exists as text, the Chronos models are worth a try, and now you know what they do with your data.
 
@@ -475,3 +475,5 @@ As homework, take the failover example and change the statement: let the traffic
 [4] The Chronos team, [Introducing Chronos-3: Steering forecasts with natural language](https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language) (2026), Amazon Science
 
 [5] Amazon Science, [chronos-forecasting](https://github.com/amazon-science/chronos-forecasting), GitHub, and the [Chronos website](https://chronos-ts.ai/)
+
+[6] Amazon, [Chronos-3 training data](https://huggingface.co/amazon/chronos-3-mini/blob/main/TRAINING_DATA.md), Hugging Face model card
