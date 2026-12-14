@@ -110,7 +110,7 @@
 <p>Alright, after addressing the theory, it’s time to create something truly useful in practice. As a bonus, I will develop two transformers that will help you get started immediately: one for scikit-learn for your standard ML tasks, and another for <a href="https://www.sktime.net/en/latest/index.html" rel="noopener">sktime</a> if you’re more interested in time series.</p>
 <h3>scikit-learn</h3>
 <p>I prepared a small implementation that is in the spirit of scikit-learn’s <code><a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.VotingRegressor.html" rel="noopener">VotingRegressor</a></code>. You can check out my other article about how to write scikit-learn estimators in my other article:</p>
-<p><a href="https://medium.com/data-science/build-your-own-custom-scikit-learn-regression-5d0d718f289" rel="noopener">Build your own custom scikit-learn Regression</a></p>
+<p><a href="https://towardsdatascience.com/build-your-own-custom-scikit-learn-regression-5d0d718f289" rel="noopener">Build your own custom scikit-learn Regression</a></p>
 <p>However, while the <code>VotingRegressor</code> can only provide weighted arithmetic means, my version offers the full repertoire of aggregation functions:</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Python</span><button class="code-copy" type="button">Copy</button></div><pre><code><span class="hljs-keyword">from</span> sklearn.base <span class="hljs-keyword">import</span> RegressorMixin, BaseEstimator <span class="hljs-comment"># sklearn compatibility</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
