@@ -109,7 +109,10 @@ from sklearn.gaussian_process.kernels import (
 
 LENGTH = 1024
 KERNEL_BANK = [
-    *[ExpSineSquared(periodicity=p / LENGTH) for p in [24, 48, 96, 168, 7, 30, 365, 12, 52]],
+    *[
+        ExpSineSquared(periodicity=p / LENGTH)
+        for p in [24, 48, 96, 168, 7, 30, 365, 12, 52]
+    ],
     *[DotProduct(sigma_0=s) for s in [0.0, 1.0, 10.0]],
     *[RBF(length_scale=l) for l in [0.1, 1.0, 10.0]],
     *[RationalQuadratic(alpha=a) for a in [0.1, 1.0, 10.0]],
@@ -138,6 +141,7 @@ rng_more = np.random.default_rng(11)
 synth_examples = [kernel_synth(rng_more) for _ in range(3)]
 for k, _ in synth_examples:
     print(k)
+
 
 # %% tsmixup
 def ts_mixup(pool, rng, k_max=3, alpha=1.5, min_len=128, max_len=2048):
@@ -272,7 +276,11 @@ rows = []
 for size in ["tiny", "mini", "small", "base", "large"]:
     c = AutoConfig.from_pretrained(f"amazon/chronos-3-{size}")
     rows.append([size, c.d_model, c.num_layers, c.num_heads, c.d_ff])
-print(pd.DataFrame(rows, columns=["size", "d_model", "layers", "heads", "d_ff"]).set_index("size"))
+print(
+    pd.DataFrame(
+        rows, columns=["size", "d_model", "layers", "heads", "d_ff"]
+    ).set_index("size")
+)
 
 # %% c3_load
 from chronos import Chronos3Pipeline
@@ -297,7 +305,11 @@ i10, i50, i90 = levels.index(0.1), levels.index(0.5), levels.index(0.9)
 print(per_step.shape, total.shape)
 print("sum of the medians:     ", per_step[0, i50].sum().round())
 print("median of the sum:      ", total[0, i50, 0].round())
-print("sum of the 10% and 90%: ", per_step[0, i10].sum().round(), per_step[0, i90].sum().round())
+print(
+    "sum of the 10% and 90%: ",
+    per_step[0, i10].sum().round(),
+    per_step[0, i90].sum().round(),
+)
 print("10% and 90% of the sum: ", total[0, i10, 0].round(), total[0, i90, 0].round())
 
 # %% c3_text_data
@@ -363,10 +375,58 @@ for name, pred in [("with text", with_text), ("without text", without_text)]:
 yes, no = "yes", "no"
 features = pd.DataFrame(
     {
-        "Chronos": ["one value", "mean", "512", "64", "20 samples", "cross-entropy", no, no, no, no, no],
-        "Chronos-Bolt": ["patch of 16", "standardize", "2,048", "64", "9 quantiles", "quantile loss", no, no, no, no, no],
-        "Chronos-2": ["patch of 16", "+ arcsinh", "8,192", "1,024", "21 quantiles", "quantile loss", yes, yes, yes, no, no],
-        "Chronos-3": ["patch of 16", "+ arcsinh", "32,768", "1,024", "103 quantiles", "quantile loss", yes, yes, yes, yes, yes],
+        "Chronos": [
+            "one value",
+            "mean",
+            "512",
+            "1",
+            "20 samples",
+            "cross-entropy",
+            no,
+            no,
+            no,
+            no,
+            no,
+        ],
+        "Chronos-Bolt": [
+            "patch of 16",
+            "standardize",
+            "2,048",
+            "64",
+            "9 quantiles",
+            "quantile loss",
+            no,
+            no,
+            no,
+            no,
+            no,
+        ],
+        "Chronos-2": [
+            "patch of 16",
+            "+ arcsinh",
+            "8,192",
+            "1,024",
+            "21 quantiles",
+            "quantile loss",
+            yes,
+            yes,
+            yes,
+            no,
+            no,
+        ],
+        "Chronos-3": [
+            "patch of 16",
+            "+ arcsinh",
+            "32,768",
+            "1,024",
+            "103 quantiles",
+            "quantile loss",
+            yes,
+            yes,
+            yes,
+            yes,
+            yes,
+        ],
     },
     index=[
         "one token is",

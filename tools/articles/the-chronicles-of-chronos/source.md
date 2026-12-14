@@ -1,6 +1,6 @@
 Download a model, hand it the history of your time series, get a forecast. No training, no feature engineering, no hyperparameter tuning. That is the promise of **time series foundation models**, and one of the most popular families of them is **Chronos** from Amazon.
 
-Chronos started in March 2024 as a plain language model that reads numbers as if they were words. Two and a half years and four models later, its newest member Chronos-3 forecasts many series jointly, uses covariates such as prices or weather forecasts, and can even be steered with a sentence like "the traffic comes back on Thursday at noon".
+Chronos started in March 2024 as a plain language model that reads numbers as if they were words. Less than three years and four models later, its newest member Chronos-3 forecasts many series jointly, uses covariates such as prices or weather forecasts, and can even be steered with a sentence like "the traffic comes back on Thursday at noon".
 
 @table _family | The Chronos family. Parameters as listed in the official repository.
 
@@ -319,7 +319,7 @@ The horizon is flexible: Chronos-2 can attach up to 64 future patches, which mak
 
 ### Training Chronos-2
 
-The loss is the quantile loss from before, in the normalized space, summed over the 21 levels and averaged over the forecast steps, the rows, and the batch. One important detail: steps where a row has a known value (a known covariate) or a missing target are masked out. We only learn to forecast what we do not know.
+The loss is the quantile loss from before, in the normalized space, summed over the 21 levels, averaged over the forecast steps (masked steps count as zero), and averaged over all rows of the batch. One important detail: steps where a row has a known value (a known covariate) or a missing target are masked out. We only learn to forecast what we do not know.
 
 @code c2_loss
 
