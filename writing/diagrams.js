@@ -1,5 +1,7 @@
 // Step controls for animated figures (.dg-anim). Without JS the CSS loop in diagrams.css plays on its own.
 document.querySelectorAll('svg.dg-anim:not(.dg-auto)').forEach((svg) => {
+  const sibs = [...svg.parentElement.querySelectorAll(':scope > svg.dg-anim:not(.dg-auto)')]; // wide + phone version share one bar
+  if (sibs[0] !== svg) return;
   const frames = svg.querySelectorAll('.dg-frame'), n = frames.length, fig = svg.parentElement, ms = parseFloat(getComputedStyle(svg).getPropertyValue('--step')) * 1000 || 2400;
   const icon = (d) => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   const bar = document.createElement('div');
@@ -11,7 +13,7 @@ document.querySelectorAll('svg.dg-anim:not(.dg-auto)').forEach((svg) => {
   fig.append(bar);
   const play = bar.querySelector('[data-a=play]'), count = bar.querySelector('.dg-count');
   let i = 0, timer = null;
-  const show = (k) => { i = (k + n) % n; svg.classList.add('dg-manual'); svg.dataset.step = i; count.textContent = 'Step ' + (i + 1) + ' of ' + n; };
+  const show = (k) => { i = (k + n) % n; sibs.forEach((s) => { s.classList.add('dg-manual'); s.dataset.step = i; }); count.textContent = 'Step ' + (i + 1) + ' of ' + n; };
   const stop = () => { clearInterval(timer); timer = null; play.setAttribute('aria-label', 'Play'); play.innerHTML = icon('<path d="M6 4l14 8-14 8z"/>'); };
   const go = () => { play.setAttribute('aria-label', 'Pause'); play.innerHTML = icon('<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'); timer = setInterval(() => show(i + 1), ms); };
   bar.onclick = (e) => { const a = e.target.closest('button')?.dataset.a; if (!a) return; if (a === 'play') { timer ? stop() : go(); return; } stop(); show(i + (a === 'next' ? 1 : -1)); };

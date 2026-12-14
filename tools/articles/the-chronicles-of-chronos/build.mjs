@@ -9,6 +9,7 @@
 //   @table <cell> | cap   its printed DataFrames as tables (other printed lines as output blocks)
 //   @fig <name> | cap     a figure from tools/plots/figs/<slug>.py (registered there as "img/<name>.webp")
 //   @dg <name> | cap      a diagram from figures.mjs (diagram kit, wide + phone version)
+//   @img <file> WxH | cap a file from writing/<slug>/img/ (e.g. a GIF from a paper or blog post)
 // A paragraph starting with **Note:** or **Important:** becomes a note callout.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -68,6 +69,9 @@ for (const block of src.split(/\n\s*\n/)) {
   } else if ((m = head.match(/^@dg (\S+)$/))) {
     if (!dgs[m[1]]) throw new Error("no diagram " + m[1]);
     out.push('<figure class="diagram">' + dgs[m[1]] + "<figcaption>" + inline(cap) + "</figcaption></figure>");
+  } else if ((m = head.match(/^@img (\S+) (\d+)x(\d+)$/))) {
+    const alt = cap.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`$]/g, "");
+    out.push('<figure><img src="img/' + m[1] + '" alt="' + esc(alt) + '" width="' + m[2] + '" height="' + m[3] + '" loading="lazy"><figcaption>' + inline(cap) + "</figcaption></figure>");
   } else if ((m = head.match(/^@fig (\S+)$/))) {
     out.push('<figure class="diagram" data-src="img/' + m[1] + '.webp">' + svg(m[1]) + "<!--/dg--><figcaption>" + inline(cap) + "</figcaption></figure>");
   }
@@ -92,6 +96,7 @@ const page = `<!DOCTYPE html>
   <title>${t} – Robert Kübler</title>
   <meta name="description" content="${desc}" />
   <script src="/writing/copy.js" defer></script>
+  <script src="/writing/diagrams.js" defer></script>
   <link rel="canonical" href="${url}" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="${t}" />

@@ -267,38 +267,6 @@ function bolt(Wd) {
   return { type: 'points', w: Wd, h: dy + 196, label: BOLT_LABEL, shapes };
 }
 
-// ---- Chronos-2: rows are series, columns are patches ----
-const C2_LABEL = 'Chronos-2 input grid for store 1: six rows (Sales as target, Open, Promo, SchoolHoliday and StateHoliday as known future covariates, Customers as past-only covariate), each with 8 context patches, a [REG] token and 1 future patch. The future patch of Sales is to be forecast, the one of Customers is empty, those of the known covariates hold their known values. Time attention runs along each row, group attention along each column, across the rows of one group.';
-function c2(Wd) {
-  const narrow = Wd < 400, lab = narrow ? 56 : 180, cw = narrow ? 32 : 58, gap = narrow ? 5 : 10, rh = narrow ? 26 : 30, rg = narrow ? 7 : 8, top = 46;
-  const cols = [['c_1', 'ctx'], ['c_2', 'ctx'], ['…', 'dots'], ['c_8', 'ctx'], ['REG', 'reg'], ['f_1', 'fut']];
-  const rows = narrow
-    ? [['Sales', 1], ['Open', 0], ['Promo', 0], ['School', 0], ['State', 0], ['Cust.', 2]]
-    : [['Sales (target)', 1], ['Open (known)', 0], ['Promo (known)', 0], ['SchoolHoliday (known)', 0], ['StateHoliday (known)', 0], ['Customers (past-only)', 2]];
-  const cx = (j) => lab + j * (cw + gap), ry = (i) => top + i * (rh + rg), shapes = [];
-  shapes.push(txt((cx(0) + cx(3) + cw) / 2, 14, 'context patches', 'dg-caption'), { type: 'path', d: 'M' + (cx(0) + 2) + ' 34 V28 H' + (cx(3) + cw - 2) + ' V34' });
-  shapes.push(txt(cx(5) + cw / 2, 14, 'future', 'dg-caption'), { type: 'path', d: 'M' + (cx(5) + 2) + ' 34 V28 H' + (cx(5) + cw - 2) + ' V34' });
-  rows.forEach(([name, kindOfRow], i) => {
-    shapes.push(txt(lab - 10, ry(i) + rh / 2, name, narrow ? 'dg-note' : 'dg-t', 'end'));
-    cols.forEach(([l, kind], j) => {
-      const x = cx(j), y = ry(i);
-      if (kind === 'dots') shapes.push(txt(x + cw / 2, y + rh / 2, '…', 'dg-t'));
-      else if (kind === 'reg') shapes.push(box(x, y, cw, rh, 'R', 'hi', 'dg-note'));
-      else if (kind === 'fut' && kindOfRow === 1) shapes.push({ type: 'rect', x, y, w: cw, h: rh, r: 6, dash: true, label: '?', cls: 'dg-t' });
-      else if (kind === 'fut' && kindOfRow === 2) shapes.push({ type: 'rect', x, y, w: cw, h: rh, r: 6, dash: true });
-      else shapes.push(box(x, y, cw, rh, l, kind === 'fut' ? 'solid' : 'soft', 'dg-note'));
-    });
-  });
-  // time attention: row 0 outline; group attention: column f_1 outline
-  const pad = 5, rx0 = cx(0) - pad, rx1 = cx(5) + cw + pad;
-  shapes.push({ type: 'rect', x: rx0, y: ry(0) - pad, w: rx1 - rx0, h: rh + 2 * pad, r: 10, dash: true, kind: undefined });
-  shapes.push({ type: 'rect', x: cx(5) - pad, y: ry(0) - pad + 2, w: cw + 2 * pad, h: ry(5) + rh - ry(0) + 2 * pad - 4, r: 10, dash: true });
-  const by = ry(5) + rh + 26;
-  shapes.push(txt(rx0, by, 'time attention: along a row', 'dg-note', 'start'));
-  shapes.push(txt(rx1, by + (narrow ? 20 : 0), 'group attention: along a column', 'dg-note', 'end'));
-  return { type: 'points', w: Wd, h: by + (narrow ? 34 : 14), label: C2_LABEL, shapes };
-}
-
 // ---- Chronos-3: a statement becomes text tokens and a position row ----
 const C3_LABEL = 'Chronos-3 with text: the level_shift statement sends its sentence through Qwen3-Embedding-0.6B and a projector into 41 text slots of the series row, and its episode becomes a 0/1 position row in the same group, with its own marker text and a tag token. Group attention connects the two rows. Each row is: task token, 41 text slots, tag, frame token, 378 context patches, [REG], 36 future patches, 459 tokens in total.';
 function c3(Wd) {
@@ -375,8 +343,25 @@ function colsDg(Wd) {
   return { type: 'points', w: Wd, h: by + 10, label: COLS_LABEL, shapes };
 }
 
+// lanes inside a token cell of height h: [top offset, height] for values, mask, time encoding
+const laneLayout = (h, pad = h > 60 ? 10 : 4) => { const ih = h - 2 * pad, vH = ih * 0.42, mH = ih * 0.18, tH = ih * 0.2, g = (ih - vH - mH - tH) / 2; return [[pad, vH], [pad + vH + g, mH], [pad + vH + g + mH + g, tH]]; };
+
+// The same patch as one cell of the token grids further down (attGrid): values, mask and time encoding as three small series
+function patchCell(shapes, x, y, w, h, labels) {
+  const t = ATT.tokens_ctx[0][0], all = ATT.tokens_ctx[0].flatMap((q) => q.slice(16, 32)).concat(ATT.tokens_fut[0][0].slice(16, 32));
+  const lanes = laneLayout(h), px = (k) => x + 8 + (k / 15) * (w - 16);
+  shapes.push({ type: 'rect', x, y, w, h, r: 10, kind: 'soft' });
+  const series = [[t.slice(16, 32), Math.min(...all), Math.max(...all), 'solid'], [t.slice(32, 48), 0, 1, null], [t.slice(0, 16), t[0], t[15], null]];
+  series.forEach(([arr, lo, hi, kind], n) => {
+    const [y0, hh] = lanes[n], py = (v) => y + y0 + hh - ((v - lo) / (hi - lo || 1)) * hh;
+    const pts = n === 1 ? arr.flatMap((v, k) => (k ? [[px(k) - (w - 16) / 30, py(arr[k - 1])], [px(k) - (w - 16) / 30, py(v)], [px(k), py(v)]] : [[px(k), py(v)]])) : arr.map((v, k) => [px(k), py(v)]);
+    shapes.push({ type: 'path', d: 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'), kind: kind || undefined, thin: !kind });
+    if (labels) shapes.push({ type: 'path', d: 'M' + (x + w + 4) + ' ' + (y + y0 + hh / 2) + ' H' + (x + w + 14), thin: true }, txt(x + w + 18, y + y0 + hh / 2, labels[n], 'dg-note', 'start'));
+  });
+}
+
 // ---- Chronos-2: one context patch = 16 time encodings + 16 values + 16 mask entries (values from figdata.json) ----
-const PATCH_LABEL = 'The first context patch of the sales of store 1, as Chronos-2 builds it. Steps 1 to 8 are left padding: value 0, mask 0. Steps 9 to 16 are the first 8 weeks, standardized and arcsinh-transformed, with mask 1. Each step also gets its time encoding j / 8192, from -128 to -113. The 16 time encodings, 16 values and 16 mask entries form 48 numbers, which a residual block maps to a vector of 768 numbers.';
+const PATCH_LABEL = 'The first context patch of the sales of store 1, as Chronos-2 builds it. Steps 1 to 8 are left padding: value 0, mask 0. Steps 9 to 16 are the first 8 weeks, standardized and arcsinh-transformed, with mask 1. Each step also gets its time encoding j / 8192, from -128 to -113. The 16 time encodings, 16 values and 16 mask entries form 48 numbers, which a residual block maps to a vector of 768 numbers. Below the table, the same patch is drawn as one cell, the way the token grids further down show it: three small series for the values, the mask and the time encoding.';
 function patchDg(Wd) {
   const narrow = Wd < 400, p = FIG.c2_patch, shapes = [];
   const show = [0, 1, null, 7, 8, 9, null, 15];  // step indices, null = dots
@@ -414,7 +399,10 @@ function patchDg(Wd) {
       if (i < steps.length - 1) shapes.push(arrow(fx + bw / 2, y + bh + 2, fx + bw / 2, y + bh + 22));
       y += bh + 24;
     });
-    return { type: 'points', w: Wd, h: y - 14, label: PATCH_LABEL, shapes };
+    y += 4;
+    shapes.push(txt(Wd / 2, y, 'drawn as one cell in the grids below:', 'dg-caption'));
+    patchCell(shapes, Wd / 2 - 90, y + 18, 96, 72, ['values', 'mask', 'time encoding']);
+    return { type: 'points', w: Wd, h: y + 18 + 72 + 6, label: PATCH_LABEL, shapes };
   }
   const bw = 170, bh = 36, fx = Wd - bw, mid = (top + tableBottom) / 2, ys = [mid - 80 - bh / 2, mid - bh / 2, mid + 80 - bh / 2];
   shapes.push(arrow(tableEnd + 104, ys[0] + bh / 2, fx - 3, ys[0] + bh / 2));
@@ -422,7 +410,12 @@ function patchDg(Wd) {
     shapes.push(box(fx, ys[i], bw, bh, l, k, k === 'solid' ? 'dg-nl' : 'dg-t'));
     if (i < steps.length - 1) shapes.push(arrow(fx + bw / 2, ys[i] + bh + 2, fx + bw / 2, ys[i + 1] - 3));
   });
-  return { type: 'points', w: Wd, h: tableBottom + 6, label: PATCH_LABEL, shapes };
+  // the same patch, drawn the way the token grids further down draw it
+  const cy0 = tableBottom + 30;
+  shapes.push(txt(cx[1], cy0 + 36, 'drawn as one cell', 'dg-caption', 'start'), txt(cx[1], cy0 + 56, 'in the grids below:', 'dg-caption', 'start'));
+  shapes.push(arrow(cx[1] + 150, cy0 + 46, 268, cy0 + 46));
+  patchCell(shapes, 272, cy0, 104, 92, ['values', 'mask', 'time encoding']);
+  return { type: 'points', w: Wd, h: cy0 + 92 + 6, label: PATCH_LABEL, shapes };
 }
 
 // ---- Chronos-2: the forward pass with the shapes from the hooks ----
@@ -467,6 +460,102 @@ function archDg(Wd) {
   return { type: 'points', w: Wd, h: y + sh + 10, label: ARCH_LABEL, shapes };
 }
 
+// ---- Chronos-2 attention: the token grid of store 1 (real inputs) with the real layer-1 attention weights ----
+// Tokens from figdata.json: each 48-vector is [16 time encodings | 16 values | 16 mask entries]. [REG] has no 48-vector.
+const ATT = FIG.c2_attention;
+const ATT_ROWS = [['Sales', 'Sales'], ['Open', 'Open'], ['Promo', 'Promo'], ['SchoolHoliday', 'School'], ['StateHoliday', 'State'], ['Customers', 'Cust.']];
+const token = (i, j) => (j < 8 ? ATT.tokens_ctx[i][j] : j === 9 ? ATT.tokens_fut[i][0] : null);
+const fmtW = (w) => (w < 0.005 ? '0' : w.toFixed(2).replace(/^0/, ''));
+function attGrid(Wd, { header = true, names = 'top', top: top0 } = {}) {
+  const narrow = Wd < 400, lab = narrow ? 70 : 132, cw = narrow ? 24 : 40, gap = narrow ? 2 : 6, extra = narrow ? 4 : 8;
+  const rh = narrow ? 32 : 44, rg = narrow ? 4 : 6, top = top0 ?? (narrow ? 50 : 54);
+  const cx = (j) => lab + j * (cw + gap) + (j >= 8 ? extra : 0) + (j >= 9 ? extra : 0); // left edge of token j (8 = [REG], 9 = f_1)
+  const ry = (i) => top + i * (rh + rg) + (i >= 6 ? (narrow ? 8 : 10) : 0); // row 6 = store 2
+  const mid = (j) => cx(j) + cw / 2, cyy = (i) => ry(i) + rh / 2;
+  const L = { panels: [], boxes: [], paths: [], notes: [] };
+  const nm = (j) => (j < 8 ? 'c_' + (j + 1) : j === 8 ? 'R' : 'f_1');
+  if (header) {
+    L.notes.push({ x: (cx(0) + cx(7) + cw) / 2, y: 10, text: 'context patches', cls: 'dg-caption' }, { x: narrow ? cx(9) + cw : mid(9), y: 10, text: 'future', cls: 'dg-caption', anchor: narrow ? 'end' : 'middle' });
+    L.paths.push({ d: 'M' + (cx(0) + 2) + ' 26 V20 H' + (cx(7) + cw - 2) + ' V26', thin: true }, { d: 'M' + (cx(9) + 2) + ' 26 V20 H' + (cx(9) + cw - 2) + ' V26', thin: true });
+    for (let j = 0; j < 10; j++) L.notes.push({ x: mid(j), y: 39, text: nm(j), cls: 'dg-caption' });
+  } else if (names === 'bottom') {
+    for (let j = 0; j < 10; j++) L.notes.push({ x: mid(j), y: ry(6) + rh + 14, text: nm(j), cls: 'dg-caption' });
+  }
+  ATT_ROWS.forEach(([long, short], i) => {
+    L.notes.push({ x: lab - 8, y: cyy(i), text: narrow ? short : long, cls: narrow ? 'dg-note' : 'dg-t', anchor: 'end' });
+    for (let j = 0; j < 10; j++) {
+      const x = cx(j), y = ry(i), t = token(i, j);
+      if (!t) { L.panels.push({ x: mid(j), y: cyy(i), w: cw, h: rh, kind: 'plain', rx: 6 }); L.notes.push({ x: mid(j), y: cyy(i), text: 'R', cls: 'dg-note' }); continue; } // [REG]: a learned vector, no series
+      // three series of 16 steps per token, each in its own lane: values (own scale per row), mask (0/1), time encoding
+      const time = t.slice(0, 16), vals = t.slice(16, 32), mask = t.slice(32, 48), any = mask.some((m) => m > 0);
+      L.panels.push({ x: mid(j), y: cyy(i), w: cw, h: rh, kind: any ? 'soft' : 'plain', rx: 6, dash: !any });
+      const all = [...ATT.tokens_ctx[i].flatMap((p) => p.slice(16, 32)), ...ATT.tokens_fut[i][0].slice(16, 32)];
+      const vlo = Math.min(...all), vhi = Math.max(...all), px = (k) => x + 4 + (k / 15) * (cw - 8);
+      const lane = (y0, hgt, arr, lo, hi) => arr.map((v, k) => [px(k), y + y0 + hgt - ((v - lo) / (hi - lo || 1)) * hgt]), [lv, lm, lt] = laneLayout(rh);
+      L.paths.push({ pts: lane(...lv, vals, vlo, vhi), thin: true, hi: true });
+      L.paths.push({ pts: lane(...lm, mask, 0, 1).flatMap((p, k, arr) => (k ? [[p[0] - (cw - 8) / 30, arr[k - 1][1]], [p[0] - (cw - 8) / 30, p[1]], p] : [p])), thin: true });
+      L.paths.push({ pts: lane(...lt, time, time[0], time[15]), thin: true });
+    }
+  });
+  // store 2: six rows, folded into one band
+  L.notes.push({ x: lab - 8, y: cyy(6), text: narrow ? 'store 2' : 'store 2 (6 rows)', cls: narrow ? 'dg-note' : 'dg-t', anchor: 'end' });
+  for (let j = 0; j < 10; j++) L.panels.push({ x: mid(j), y: cyy(6), w: cw, h: rh, kind: 'muted', rx: 6 });
+  if (!narrow) { L.notes.push({ x: cx(9) + cw + 18, y: header ? 39 : top - 14, text: 'group', cls: 'dg-note' }); [0, 0, 0, 0, 0, 0, 1].forEach((g, i) => L.notes.push({ x: cx(9) + cw + 18, y: cyy(i), text: String(g), cls: 'dg-note' })); }
+  return { L, cx, ry, mid, cyy, cw, rh, narrow, bottom: ry(6) + rh };
+}
+
+const withGrid = (L, f) => Object.fromEntries(['panels', 'paths', 'boxes', 'notes'].map((k) => [k, [...(L[k] || []), ...(f[k] || [])]]));
+const ATT_LABEL = 'Chronos-2 attention for store 1 and store 2 in one batch. Rows: Sales, Open, Promo, SchoolHoliday, StateHoliday, Customers of store 1 (group 0) and the six rows of store 2 (group 1). Columns: 8 context patches, the [REG] token and 1 future patch. Each cell shows the three series of its token, 16 steps each: the values, the mask and the linearly increasing time encoding. Step 1: time attention of the Sales future patch, weights along its row: ' + ATT.time.map(fmtW).join(', ') + '. Step 3: group attention of the same token, weights down its column: ' + ATT.group.slice(0, 6).map(fmtW).join(', ') + ', and exactly 0 for all rows of store 2, which the group mask blocks.';
+function attDg(Wd) {
+  const G = attGrid(Wd), { L, cx, ry, mid, cyy, cw, rh, narrow } = G;
+  const capY = G.bottom + (narrow ? 46 : 34), H = capY + (narrow ? 40 : 36);
+  const tmax = Math.max(...ATT.time), gmax = Math.max(...ATT.group);
+  const heat = (j, i, w, max) => [{ x: mid(j), y: cyy(i), w: cw, h: rh, kind: 'plain', rx: 6 }, { x: mid(j), y: cyy(i), w: cw, h: rh, kind: 'hi', rx: 6, fo: (0.12 + 0.88 * w / max).toFixed(2) }];
+  const wtxt = (j, i, w, max) => ({ x: mid(j), y: cyy(i), text: fmtW(w), cls: 'dg-note' + (w / max > 0.5 ? ' k-hi-t' : '') , anchor: 'middle' });
+  const query = { x: mid(9), y: cyy(0), w: cw + 6, h: rh + 6, kind: 'plain', rx: 8, fo: 0 };
+  const qnote = (txt) => ({ x: cx(9) + cw + (narrow ? -cw / 2 : 10), y: ry(0) - (narrow ? 9 : 0) + (narrow ? 0 : rh / 2), text: txt, cls: 'dg-note', anchor: narrow ? 'middle' : 'start' });
+  const cap = (a, b, n) => (narrow && n ? n : [a, b]);
+  const f0 = { boxes: [], notes: [], caption: cap('Each cell is one token with three series of 16 steps:', 'the values, the mask and the time encoding.', ['Each cell is one token with three', 'series of 16 steps: values, mask', 'and time encoding.']) };
+  const f1 = { boxes: [...ATT.time.flatMap((w, j) => heat(j, 0, w, tmax)), query], notes: ATT.time.map((w, j) => wtxt(j, 0, w, tmax)),
+    caption: cap('Time attention: the Sales future patch', 'weighs the 10 tokens of its own row.', ['Time attention: the Sales future', 'patch weighs the 10 tokens', 'of its own row.']) };
+  const f2 = { boxes: [...ATT.group.slice(0, 6).flatMap((w, i) => heat(9, i, w, gmax)), query],
+    notes: [...ATT.group.slice(0, 6).map((w, i) => wtxt(9, i, w, gmax)), { x: mid(9), y: cyy(6), text: '0', cls: 'dg-note' },
+      { x: cx(9) + cw, y: G.bottom + 12, text: narrow ? '0: masked' : 'store 2 gets 0: masked, other group', cls: 'dg-note', anchor: 'end' }],
+    caption: cap('Group attention: the same token weighs its column,', 'only within its own group.', ['Group attention: the same token', 'weighs its column, only within', 'its own group.']) };
+  return { type: 'stage', w: Wd, h: H, step: 4, label: ATT_LABEL, frames: [f0, f1, f2].map((f) => withGrid(f === f1 ? { ...L, notes: L.notes.filter((n) => !(n.text === 'R' && n.y === cyy(0))) } : L, { ...f, notes: [...f.notes, { x: Wd / 2, y: capY + 8, text: f.caption, cls: 'dg-caption' }] })) };
+}
+
+// ---- Chronos-2 information flow: how the known promotions, past sales and past customers reach the future sales ----
+const FLOW_LABEL = 'How information spreads through the token grid of store 1, starting from one token, the customers of patch c3. Step 1: the start token. Step 2: time attention spreads it along the Customers row, its empty future patch included. Step 3: group attention spreads it from the Customers future patch down the future column, into the Sales future patch, but not into store 2. Step 4: time attention in the next block spreads it along the Sales row. Darker cells got the information earlier.';
+function flowDg(Wd) {
+  const G = attGrid(Wd), { L, cx, ry, mid, cyy, cw, rh, narrow } = G;
+  const capY = G.bottom + (narrow ? 34 : 30), H = capY + (narrow ? 40 : 36);
+  const cap = (a, b, n) => ({ x: Wd / 2, y: capY + 8, text: narrow && n ? n : [a, b], cls: 'dg-caption' });
+  // cumulative: each step colours new cells, a bit lighter than the step before
+  const src = [5, 2], all = [...Array(10).keys()];
+  const steps = [[src], all.map((j) => [5, j]), [0, 1, 2, 3, 4].map((i) => [i, 9]), all.map((j) => [0, j])];
+  const fo = [1, 0.6, 0.38, 0.22];
+  const caps = [
+    cap('Start: one token, the customers of patch c_3.', '', ['Start: one token,', 'the customers of patch c_3.']),
+    cap('1. Time attention spreads its information along the Customers row,', 'into the empty future patch too.', ['1. Time attention spreads its', 'information along the Customers', 'row, into the empty future patch.']),
+    cap('2. Group attention spreads the information down the future column,', 'into the Sales future patch, but not into store 2.', ['2. Group attention spreads it', 'down the future column, into the', 'Sales future patch, not store 2.']),
+    cap('3. Time attention in the next block spreads', 'the information along the Sales row.', ['3. Time attention in the next', 'block spreads the information', 'along the Sales row.']),
+  ];
+  const frames = steps.map((_, s) => {
+    const seen = new Set(), panels = [];
+    for (let t = 0; t <= s; t++) for (const [i, j] of steps[t]) {
+      const key = i + ',' + j; if (seen.has(key)) continue; seen.add(key);
+      panels.push({ x: mid(j), y: cyy(i), w: cw, h: rh, kind: 'plain', rx: 6 }, { x: mid(j), y: cyy(i), w: cw, h: rh, kind: 'hi', rx: 6, fo: fo[t] });
+    }
+    // dashed frame: where attention acts in this step (row for time attention, column for group attention)
+    const p = narrow ? 3 : 4, rowBox = (i) => ({ x: (cx(0) + cx(9) + cw) / 2, y: cyy(i), w: cx(9) + cw - cx(0) + 2 * p, h: rh + 2 * p, kind: 'hi', fo: 0, dash: true, sw: 2.5, rx: 9 });
+    const act = [{ x: mid(2), y: cyy(5), w: cw + 2 * p, h: rh + 2 * p, kind: 'hi', fo: 0, dash: true, sw: 2.5, rx: 9 }, rowBox(5),
+      { x: mid(9), y: (ry(0) + ry(5) + rh) / 2, w: cw + 2 * p, h: ry(5) + rh - ry(0) + 2 * p, kind: 'hi', fo: 0, dash: true, sw: 2.5, rx: 9 }, rowBox(0)][s];
+    return withGrid({ ...L, panels: [...L.panels, ...panels], paths: L.paths }, { boxes: [act], notes: [caps[s]] });
+  });
+  return { type: 'stage', w: Wd, h: H, step: 3, label: FLOW_LABEL, frames };
+}
+
 console.log(JSON.stringify({
   arch: both(archDg(640), archDg(340)),
   patch: both(patchDg(640), patchDg(340)),
@@ -479,6 +568,7 @@ console.log(JSON.stringify({
   bolt: both(bolt(640), bolt(340)),
   boltgrid: both(gridDg(640, { values: FIG.bolt_q64, label: GRID_LABEL }), gridDg(340, { values: FIG.bolt_q64, label: GRID_LABEL })),
   boltlong: both(blhDg(640), blhDg(340)),
-  c2: both(c2(640), c2(340)),
+  c2att: both(attDg(640), attDg(340)),
+  c2flow: both(flowDg(640), flowDg(340)),
   c3: both(c3(640), c3(340)),
 }));

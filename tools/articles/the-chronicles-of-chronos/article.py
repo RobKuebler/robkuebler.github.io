@@ -375,11 +375,13 @@ q = model3._monotone_quantiles(raw)
 print((q.diff(dim=1) >= 0).all())
 
 # %% c3_aggregate
+sales = torch.tensor(store["Sales"].values, dtype=torch.float32)  # store 1, 120 weeks
 # with aggregation, the pipeline skips its inference tricks, so we skip them here too
 per_step = chronos3.predict(
-    [y], prediction_length=12, symmetric_averaging=False, context_upsampling=False
-)[0]  # (1, 103, 12)
-total = chronos3.predict([y], prediction_length=12, aggregation="sum")[0]  # (1, 103, 1)
+    [sales], prediction_length=13, symmetric_averaging=False, context_upsampling=False
+)[0]  # (1, 103, 13)
+# the quantiles of the sum of the 13 weeks, shape (1, 103, 1)
+total = chronos3.predict([sales], prediction_length=13, aggregation="sum")[0]
 i10, i50, i90 = levels.index(0.1), levels.index(0.5), levels.index(0.9)
 
 print(per_step.shape, total.shape)
@@ -391,12 +393,14 @@ print(
     per_step[0, i90].sum().round(),
 )
 print("10% and 90% of the sum: ", total[0, i10, 0].round(), total[0, i90, 0].round())
+print("actual sum:             ", future["Sales"].sum())
 
 # %% c3_text_data
 url = "https://autogluon.s3.amazonaws.com/chronos-3/examples/failover"
 context_df = pd.read_parquet(f"{url}/context.parquet")
 test_df = pd.read_parquet(f"{url}/test.parquet")
 horizon = len(test_df)  # 576 steps of 5 minutes = 48 hours
+print(context_df.tail(3))
 print(context_df.shape, horizon)
 
 # %% c3_statement
@@ -524,6 +528,35 @@ features = pd.DataFrame(
 )
 print(features)
 
+# %% _attention
+attn_in = []  # the 48 numbers of every token: time encoding, values, mask
+hook = model2.input_patch_embedding.register_forward_hook(
+    lambda module, args, output: attn_in.append(args[0])
+)
+two = [train[train["id"] == s] for s in ["1", "2"]]
+two_future = [test[test["id"] == s] for s in ["1", "2"]]
+ctx2 = torch.cat([torch.tensor(s[store_series].values.T) for s in two]).float()
+fut2 = torch.full((12, 13), torch.nan)
+fut2[1:5] = torch.tensor(two_future[0][known].values.T)
+fut2[7:11] = torch.tensor(two_future[1][known].values.T)
+with torch.no_grad():
+    attn_out = model2(
+        context=ctx2,
+        future_covariates=fut2,
+        group_ids=torch.tensor([0] * 6 + [1] * 6),
+        num_output_patches=1,
+        output_attentions=True,
+    )
+hook.remove()
+time_w = attn_out.enc_time_self_attn_weights[0].mean(1)  # layer 1, mean over heads
+group_w = attn_out.enc_group_self_attn_weights[0].mean(1)
+attention = {
+    "tokens_ctx": attn_in[-2][:6].tolist(),  # (6, 8, 48), store 1
+    "tokens_fut": attn_in[-1][:6].tolist(),  # (6, 1, 48)
+    "time": time_w[0, 9].tolist(),  # query: sales of store 1, future patch (token 9)
+    "group": group_w[9, 0].tolist(),  # same query, over the 12 rows
+}
+
 # %% _figdata
 import json
 import pathlib
@@ -537,6 +570,7 @@ band = ["0.1", "predictions", "0.9"]
 
 fig = {
     "c2_patch": first_patch.tolist(),
+    "c2_attention": attention,
     "air": y.tolist(),
     "c1_dist": c1_dist,
     "bolt_q64": bolt_q64.tolist(),

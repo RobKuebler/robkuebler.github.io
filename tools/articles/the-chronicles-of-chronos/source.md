@@ -404,7 +404,7 @@ Then each row is cut into patches of 16 values, just like in Bolt. And just like
 
 The time encoding counts the steps backwards from the forecast start. The last value of the context gets $j = -1$, the one before it $j = -2$, and so on. The padding counts too, so our 120 weeks plus 8 padding steps get $j = -128, \ldots, -1$. Each $j$ is then divided by 8192, the longest context that Chronos-2 can read, so the time encoding of the context always lies between $-1$ and $0$. In the code, this is simply `torch.arange(-128, 0) / 8192`. The model does not know calendar time, but it knows how far each value is from now.
 
-@dg patch | The first context patch of the sales of store 1. The 120 weeks are padded on the left to 128, so steps 1 to 8 are padding: value 0 and mask 0. Steps 9 to 16 are the first 8 weeks, already standardized and arcsinh-transformed. A residual block turns the 48 numbers into a vector of size 768.
+@dg patch | The first context patch of the sales of store 1. The 120 weeks are padded on the left to 128, so steps 1 to 8 are padding: value 0 and mask 0. Steps 9 to 16 are the first 8 weeks, already standardized and arcsinh-transformed. A residual block turns the 48 numbers into a vector of size 768. At the bottom, the same patch is drawn as one cell, the way the token grids below show every patch.
 
 The new part are **future patches**. After the context patches and the [REG] token, Chronos-2 appends $\lceil H / 16 \rceil$ more patches for the forecast window. Their values are the known future covariates (or 0), their mask says what is known, and their time encodings are $0, 1, 2, \ldots$ divided by 8192. The residual block embeds them exactly like the context patches. Let us watch the shapes with hooks:
 
@@ -431,21 +431,33 @@ Each of the 12 encoder blocks (of the 120M model) has three layers:
 1. **Group attention**: self-attention along the **batch axis**. At each position $t$, the token of row $i$ looks at the tokens of all rows $j$ at the same position $t$, but only if row $j$ is in the same group: $g_i = g_j$. Here, a sales patch can look at the `Open`, `Promo`, holiday and `Customers` patches of the same weeks.
 1. A **feed-forward** layer.
 
-@dg c2 | Each row is a series, each column a patch. Time attention mixes along a row, group attention mixes along a column, within a group. The future patches of the target and of the past-only covariate are empty, those of the known covariates carry their known values.
+Let us look at real attention weights. I put store 1 and store 2 into one batch, 12 rows with the group ids 0 and 1, ran the model with `output_attentions=True`, and picked one token: the future patch of the sales of store 1. Click through the steps to see its time attention and its group attention in the first encoder block.
+
+@dg c2att | The tokens of store 1 and the attention weights of its Sales future patch in the first encoder block, averaged over the 12 heads. Store 2 is folded into one row. In time attention, the future patch puts the most weight on [REG] (0.29) and on the last context patches. In group attention, it looks mostly at itself (0.31) and at the future patch of the customers (0.34), which starts with exactly the same input: no values, mask 0. Store 2 gets exactly 0.
 
 Technically, group attention is just a transpose: the hidden states of shape (rows, time, $d$) are flipped to (time, rows, $d$), so that standard attention runs over the rows, with a mask that blocks rows from other groups. Group attention uses no position encoding at all, because rows have no natural order. Swap the `Open` and the `Promo` row, and the forecast stays the same.
 
-The design is neat: information flows from the known promotions of the next weeks (row 3, future patch) to the sales of the next weeks (row 1, future patch) through group attention, and from past sales to future sales through time attention. The past-only `Customers` enter through the context patches only, since their future patch is empty. After 12 rounds of this, the future patches of the target know everything they need.
+The design is neat: information flows from the known promotions of the next weeks (the `Promo` future patch) to the sales of the next weeks (the `Sales` future patch) through group attention, and from past sales to future sales through time attention. The past-only `Customers` take a detour. Their future patch starts empty, but time attention runs first in each block and fills it with what the past customers tell it. Then group attention passes this on to the future sales. After 12 rounds of this, the future patches of the target know everything they need.
+
+@dg c2flow | How information spreads through the tokens, starting from one token: the customers of patch $c_3$. Darker cells got it earlier. Each encoder block runs time attention first, then group attention. Store 2 never gets anything.
 
 ### The Output
 
 Only the last $\lceil H / 16 \rceil$ positions of each row are used. A residual block maps each of their vectors to $21 \times 16$ numbers, 21 quantiles for each of the 16 steps of the patch. The 21 levels are 0.01, 0.05, 0.1, 0.15, ..., 0.9, 0.95, 0.99. The small 28M model uses a coarser grid of 13 levels. After undoing $\text{arcsinh}$ and the standardization, the model outputs (rows, 21, 16), so a forecast for every row, also for the covariates. The pipeline just throws away the forecasts of the covariates and cuts the steps to $H$.
 
-The horizon is flexible: by default, Chronos-2 attaches up to 64 future patches, which makes 1,024 steps in one forward pass. Longer horizons are rolled out autoregressively, by appending forecast quantiles to the context. The context can be up to 8,192 values long.
+The horizon is flexible: by default, Chronos-2 attaches up to 64 future patches, which makes 1,024 steps in one forward pass. For longer horizons, the pipeline uses the same trick as Bolt, with a few twists:
+
+1. It makes 9 copies of every row and appends the 10%, 20%, ..., 90% quantile path of the first forecast to them, one path per copy. This happens for all rows, the covariates included, because the model forecasts every row. Where a known future covariate has its true values, they replace the forecast.
+1. The group ids are shifted so that each quantile level forms its own group: the 10% copy of the sales only sees the 10% copies of the covariates, not the 20% ones.
+1. Each of the 9 contexts outputs 21 quantiles, so there are $9 \times 21 = 189$ values per step. Bolt treated its 81 values as equally likely. Chronos-2 gives each value a weight instead: the probability mass of its context's level times the probability mass of its own level, where the mass of a level is about the width of the interval around it ($(q_{i+1} - q_{i-1}) / 2$, with $q_0 = 0$ and $q_{n+1} = 1$). From these weighted values, it computes the 21 output quantiles of each step.
+
+After each round, the context is cut to its last 8,192 values, the longest context that Chronos-2 can read. This repeats until the horizon is covered.
 
 ### Training Chronos-2
 
-The loss is the quantile loss from before, in the normalized space, summed over the 21 levels, averaged over the forecast steps (masked steps count as zero), and averaged over all rows of the batch. One important detail: the loss only counts steps where the true future value is given and was not known to the model. Known future covariates are masked out, because their future is part of the input. In the training code of the repository, which is also what fine-tuning uses, the true future of every covariate row is set to NaN, so past-only covariates like `Customers` are masked out as well. We only learn to forecast the targets.
+Remember that the model always works on entire rows. In training, just like in inference, every row of the batch gets its future patches, and the model forecasts all of them: the targets, the known future covariates and the past-only covariates. But only the forecasts of the targets enter the loss. The other forecasts are computed and then simply ignored.
+
+The loss is the quantile loss from before, in the normalized space, summed over the 21 levels, averaged over the forecast steps (masked steps count as zero), and averaged over all rows of the batch. One important detail: the loss only counts steps where the true future value is given and was not known to the model. Known future covariates are masked out, because their future is part of the input. The future patch of the `Promo` row already holds the promotions of the next weeks, so the model could just copy them to the output and learn nothing. In the training code of the repository, which is also what fine-tuning uses, the true future of every covariate row is set to NaN, so past-only covariates like `Customers` are masked out as well. We only learn to forecast the targets.
 
 @code c2_loss
 
@@ -462,6 +474,8 @@ The group ids give us one more option. What if we put **all** series of a batch 
 ## Chronos-3: Steering With Text
 
 And so we arrive at Chronos-3 (December 2026), the newest model. There is no paper yet, only a blog post [6], a website and the code, so I describe what the released code does.
+
+@img chronos-3-easter-monday.gif 1200x675 | The electricity load of Austria in the days before Easter Monday 2019. Without text, Chronos-3 forecasts an ordinary Monday. With a note that Monday is Easter Monday and how much lower the load was on the last two Easter Mondays, it forecasts a much lower load. At the end, the animation shows what actually happened. Animation from the [Chronos-3 blog post](https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language) [6].
 
 The big news is that you can steer the forecast with text. But under the hood, a lot more changed. Let us first see what stays.
 
@@ -483,11 +497,23 @@ Let us load the mini model with 46M parameters, which runs fine on a CPU:
 
 @out c3_load
 
-**103 quantiles that never cross.** Chronos-2 and Bolt output each quantile independently, so nothing prevents the 60% quantile from lying below the 50% quantile. Chronos-3 outputs the median $q_{0.5}$ directly and builds all other quantiles from it with positive steps. For neighboring levels $\tau_k < \tau_{k+1}$ above the median,
+**103 quantiles that never cross.** Chronos-2 and Bolt output each quantile independently, so nothing prevents the 60% quantile from lying below the 50% quantile. Chronos-3 rules this out by construction. Let us build its formula step by step.
 
-$$q_{\tau_{k+1}} = q_{\tau_k} + \text{softplus}(o_{k+1}) \cdot \frac{\Phi^{-1}(\tau_{k+1}) - \Phi^{-1}(\tau_k)}{\ln 2},$$
+The idea is to output the median $q_{0.5}$ directly and to reach every other quantile by walking away from it in positive steps. Above the median, for neighboring levels $\tau_k < \tau_{k+1}$, this means
 
-and symmetrically below the median. Here, $o_{k+1}$ is the raw output of the head for level $\tau_{k+1}$, $\text{softplus}(o) = \ln(1 + e^o)$ is always positive, and $\Phi^{-1}$ is the quantile function of the standard normal distribution. Since $\text{softplus}(0) = \ln 2$, a head that outputs all zeros yields exactly the gaps between the quantiles of a normal distribution, a sensible starting point. Whatever the head outputs, the quantiles are sorted:
+$$q_{\tau_{k+1}} = q_{\tau_k} + \text{gap}_{k+1}, \quad \text{gap}_{k+1} > 0,$$
+
+and below the median, we subtract positive gaps instead. As long as every gap is positive, the quantiles are sorted, no matter what the network does.
+
+But a neural network outputs arbitrary real numbers $o_{k+1}$, also negative ones. To turn them into positive gaps, Chronos-3 uses $\text{softplus}(o) = \ln(1 + e^o)$. It is always positive, smooth, and behaves like $o$ itself for large $o$. The alternatives are worse: $e^o$ explodes quickly, and $\max(0, o)$ can be exactly 0, so two quantiles would collapse into one, and the gradient would vanish.
+
+Now we could set $\text{gap}_{k+1} = \text{softplus}(o_{k+1})$, but there is one more problem. The gaps between neighboring quantiles have very different sizes. The 103 levels are 0.001, 0.005, 0.01, 0.02, ..., 0.98, 0.99, 0.995, 0.999, so mostly steps of 1%. But even for a normal distribution, the gap between the 98% and the 99% quantile is about 11 times larger than the one between the 50% and the 51% quantile, and the last gap, from 99.5% to 99.9%, is about 20 times larger. If the network had to produce all these gaps from scratch, it would have to learn very different output scales for different levels.
+
+So Chronos-3 gives the network a template: the gaps of the standard normal distribution, $\Phi^{-1}(\tau_{k+1}) - \Phi^{-1}(\tau_k)$, where $\Phi^{-1}$ is the quantile function of the standard normal distribution. The network only outputs a factor that stretches or shrinks this template gap:
+
+$$q_{\tau_{k+1}} = q_{\tau_k} + \text{softplus}(o_{k+1}) \cdot \frac{\Phi^{-1}(\tau_{k+1}) - \Phi^{-1}(\tau_k)}{\ln 2}.$$
+
+The $\ln 2$ is there because $\text{softplus}(0) = \ln 2$. So a head that outputs all zeros yields exactly the quantiles of a normal distribution around the median, with standard deviation 1. That is a sensible starting point, because the model works in the normalized space, where the series were standardized. From there, positive outputs make the forecast distribution wider at a level, negative outputs narrower, and the tails can become heavier or lighter than normal. Whatever the head outputs, the quantiles are sorted:
 
 @code c3_monotone
 
@@ -499,13 +525,17 @@ The 103 levels reach from 0.001 to 0.999, so you can also ask for very extreme q
 
 **Note:** These architecture details come from reading the released code. As long as there is no paper, take my interpretation of their purpose with a grain of salt.
 
-**Forecasting sums, maxima and minima.** Imagine a product that sells about one unit per week, on a random day. The median of each day is 0, so the sum of the daily medians is 0, but the median weekly sum is 1. Quantiles do not add up. Chronos-3 has an **aggregation head** that directly forecasts the quantiles of the sum, the maximum or the minimum over any set of forecast steps. It starts from the aggregates of the per-step quantiles and adds a correction that it computes with two attention layers over the forecast tokens. It is trained with the same quantile loss against the true mean (the sum is just the mean times the number of steps), maximum and minimum, and this loss is added to the per-step loss. Let us forecast the total number of passengers in 1961:
+**Forecasting sums, maxima and minima.** Imagine a product that sells about one unit per week, on a random day. The median of each day is 0, so the sum of the daily medians is 0, but the median weekly sum is 1. Quantiles do not add up. Chronos-3 has an **aggregation head** that directly forecasts the quantiles of the sum, the maximum or the minimum over any set of forecast steps. It starts from the aggregates of the per-step quantiles and adds a correction that it computes with two attention layers over the forecast tokens. It is trained with the same quantile loss against the true mean (the sum is just the mean times the number of steps), maximum and minimum, and this loss is added to the per-step loss. Let us go back to store 1 from the Chronos-2 section and forecast its total sales in the 13 weeks of the test period, this time only from its sales history:
 
 @code c3_aggregate
 
 @out c3_aggregate
 
-Look at the intervals. Adding up the 10% and 90% quantiles of the 12 months gives an interval from 5580 to 6811, but the 10% and 90% quantiles of the sum are 5699 and 6691. The interval is narrower, as it should be: not all twelve months will be unlucky at the same time.
+Let us read this output line by line. The question is: how much will store 1 sell in these 13 weeks in total?
+
+The medians first. Adding up the 13 weekly medians gives 331,656, and the aggregation head says the median of the total is 334,461. The two are close here, and both are close to the true total of 333,096.
+
+Now the 80% intervals, which is where it gets interesting. The naive way is to add up the 13 lower ends (the 10% quantiles of each week) and the 13 upper ends (the 90% quantiles). This gives 270,165 to 402,103. But the lower end is only reached if **every single week** lands at its 10% quantile or below. That is much less likely than 10%, because a weak week can be made up for by a strong one. The same goes for the upper end. So the true 80% interval of the total must be narrower, and the aggregation head gives exactly that: 308,996 to 364,340, less than half as wide. Only if all weeks always moved up and down together would the naive sum be right.
 
 ### Tricks During Inference
 
@@ -525,7 +555,9 @@ The example from the official notebook: the CPU demand of a cloud deployment, ev
 
 @code c3_text_data
 
-@out c3_text_data
+@table c3_text_data
+
+The context holds a single series, `failover`, with the CPU demand (`target`) every 5 minutes from January 10 to January 30, 2019. That is 21 days with 288 steps each, so 6,048 rows, and 3 columns: the id, the timestamp and the target. The last values are around 1.4, because the traffic is gone since the failover. We forecast the next 576 steps, which are 48 hours: January 31 and February 1.
 
 The text goes through two steps.
 
