@@ -470,7 +470,7 @@ with_text = chronos3.predict_df(context_df, text=texts, prediction_length=horizo
 without_text = chronos3.predict_df(context_df, prediction_length=horizon)
 
 for name, pred in [("with text", with_text), ("without text", without_text)]:
-    mae = (pred["predictions"].values - test_df["target"].values).__abs__().mean()
+    mae = abs(pred["predictions"].values - test_df["target"].values).mean()
     print(f"{name}: MAE = {mae:.1f}")
 
 # %% _features
