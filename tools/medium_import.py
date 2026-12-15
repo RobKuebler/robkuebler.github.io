@@ -337,7 +337,7 @@ def build_index():
     <div class="container">
       <p class="eyebrow">Writing</p>
       <h1 class="display">Hard ideas, <span class="scribble">explained</span>.</h1>
-      <p class="lead">{len(meta)} articles since 2019 on probability, Bayesian methods, causal inference, recommender systems and algorithms. Also on <a href="https://towardsdatascience.com/author/dr-robert-kuebler/">Towards Data Science</a> and <a href="https://dr-robert-kuebler.medium.com/">Medium</a>.</p>
+      <p class="lead">{len(meta)} articles since 2019 on probability, Bayesian methods, causal inference, recommender systems and algorithms. Also on <a href="https://towardsdatascience.com/author/dr-robert-kuebler/">Towards Data Science</a>, <a href="https://dr-robert-kuebler.medium.com/">Medium</a> and the <a href="https://www.sktime.net/blog/">sktime blog</a>.</p>
     </div>
   </section>
   <section class="section section--picks reveal">
