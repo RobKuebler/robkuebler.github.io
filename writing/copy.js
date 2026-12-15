@@ -123,13 +123,13 @@ document.querySelectorAll('.code pre, figure.formula, .tbl-wrap, figure.diagram'
   sync();
 });
 
-// Reading bar (replaces the old contents list): articles with 4+ sections get a line of sections, each as wide as its reading time and filled as you read.
+// Reading bar (replaces the old contents list): articles with 3+ headings (h2 and h3 both count; h3 are indented in the list) get a line of sections, each as wide as its reading time and filled as you read.
 // Over the opening and after the end nothing changes. Reading down, the site nav slides away and only the line stays at the top edge;
 // scrolling up brings the nav back with the line under it and, in its middle, the current section (a button that opens the full list) and the time left.
 // The state lives on <html data-rb="hidden|line|full">, see .rb-* in writing.css.
-const readingSections = [...document.querySelectorAll('.prose > h2')];
+const readingSections = [...document.querySelectorAll('.prose > h2, .prose > h3')];
 const readingProse = document.querySelector('.prose'), readingNav = document.querySelector('.site-nav .container');
-if (readingProse && readingNav && readingSections.length >= 4) readingBar(readingProse, readingSections, readingNav);
+if (readingProse && readingNav && readingSections.length >= 3) readingBar(readingProse, readingSections, readingNav);
 
 function readingBar(prose, heads, navRow) {
   const WPM = 230, SCROLL_SLACK = 6, root = document.documentElement, nav = navRow.parentElement;
@@ -138,8 +138,8 @@ function readingBar(prose, heads, navRow) {
     t.querySelectorAll('.katex-mathml, .copy-btn, svg, style, script').forEach((n) => n.remove());
     return (t.textContent.match(/\S+/g) || []).length;
   };
-  // One part per h2, plus the intro before the first heading. Each part counts the words up to the next heading.
-  const parts = [{ title: 'Introduction', href: '#main', start: null, words: 0 }, ...heads.map((h) => ({ title: h.textContent.trim(), href: '#' + h.id, start: h, words: 0 }))];
+  // One part per h2/h3, plus the intro before the first heading. Each part counts the words up to the next heading.
+  const parts = [{ title: 'Introduction', href: '#main', start: null, words: 0 }, ...heads.map((h) => ({ title: h.textContent.trim(), href: '#' + h.id, start: h, sub: h.tagName === 'H3', words: 0 }))];
   let k = 0;
   for (const el of prose.children) {
     if (el === heads[k]) k++;
@@ -157,8 +157,14 @@ function readingBar(prose, heads, navRow) {
     + ICON('<path d="m6 9 6 6 6-6"/>') + '</button>'
     + '<ol class="rb-menu" id="rb-menu" aria-label="Sections" hidden></ol></div><span class="rb-left"></span>';
   const menu = ctl.querySelector('.rb-menu'), btn = ctl.querySelector('.rb-current'), label = ctl.querySelector('.rb-label'), left = ctl.querySelector('.rb-left');
-  let n = 0;
-  const rows = parts.map((p) => {
+  // A section's time covers its subsections too; subsections list none.
+  const minutesOf = (i) => {
+    let w = parts[i].words;
+    for (let j = i + 1; parts[j] && parts[j].sub; j++) w += parts[j].words;
+    return Math.max(1, Math.round(w / WPM)) + ' min';
+  };
+  let n = 0, sub = 0;
+  const rows = parts.map((p, i) => {
     const seg = document.createElement('a');
     seg.className = 'rb-seg';
     seg.href = p.href;
@@ -171,13 +177,42 @@ function readingBar(prose, heads, navRow) {
     const a = document.createElement('a');
     a.href = p.href;
     a.innerHTML = '<span class="rb-num"></span><span class="rb-title"></span><span class="rb-time"></span>';
-    a.querySelector('.rb-num').textContent = p.start ? ++n : '';
+    if (p.sub) { li.className = 'rb-sub'; a.querySelector('.rb-num').textContent = n ? n + '.' + ++sub : ''; }
+    else { sub = 0; a.querySelector('.rb-num').textContent = p.start ? ++n : ''; }
     a.querySelector('.rb-title').textContent = p.title;
-    a.querySelector('.rb-time').textContent = Math.max(1, Math.round(p.words / WPM)) + ' min';
+    if (!p.sub) a.querySelector('.rb-time').textContent = minutesOf(i);
     li.append(a);
     menu.append(li);
     return { fill: seg.firstChild, item: a };
   });
+
+  // Wide screens: instead of the line, a minimap of ticks at the right edge (one per heading, h3 shorter) whose hover/focus card lists the outline.
+  // Styled and shown only from 1200px up (see .mm in writing.css); narrower screens keep the line above.
+  const mm = document.createElement('nav');
+  mm.className = 'mm';
+  mm.setAttribute('aria-label', 'Sections');
+  const ticks = document.createElement('div');
+  ticks.className = 'mm-ticks';
+  ticks.setAttribute('aria-hidden', 'true');
+  const card = document.createElement('ol');
+  card.className = 'mm-card';
+  const mmRows = parts.map((p) => {
+    const tick = document.createElement('span');
+    tick.className = 'mm-tick' + (p.sub ? ' sub' : '');
+    ticks.append(tick);
+    const li = document.createElement('li');
+    if (p.sub) li.className = 'sub';
+    const a = document.createElement('a');
+    a.href = p.href;
+    const t = document.createElement('span');
+    t.textContent = p.title;
+    a.append(t);
+    li.append(a);
+    card.append(li);
+    return { tick, item: a };
+  });
+  mm.append(ticks, card);
+  document.body.append(mm);
 
   // Only a scroll up the reader made counts (wheel, touch, keys, scrollbar): layout shifts and the page end also move scrollY.
   let open = false, current = -1, lastY = scrollY, queued = false, lastInput = 0, hovering = false, lastPointer = 'mouse';
@@ -210,6 +245,11 @@ function readingBar(prose, heads, navRow) {
       rows[cur].item.setAttribute('aria-current', 'location');
       label.textContent = parts[cur].title;
       current = cur;
+      mmRows.forEach((m, i) => {
+        m.tick.classList.toggle('read', i < cur);
+        m.tick.toggleAttribute('aria-current', i === cur);
+        if (i === cur) m.item.setAttribute('aria-current', 'location'); else m.item.removeAttribute('aria-current');
+      });
     }
     left.textContent = Math.max(1, Math.ceil(wordsLeft / WPM)) + ' min left';
 

@@ -79,7 +79,7 @@
 <ul><li>- to +</li><li>/ to * or vice versa,</li><li>≥ to &gt; or even &lt;,</li><li>≤ to &lt; or even &gt;</li><li>= to != or vice versa</li><li>add or subtract 1 from integers</li><li>add some random characters to strings</li><li>…</li></ul>
 <p>you get the idea. Just simple tweaks that <strong>still produce valid source code</strong>, changing the original function that you want to test into something slightly different.</p>
 <p>Of course, you can do this manually and change your source code a couple of times, always followed by a <code>pytest</code>. But since this is no fun, <a href="https://github.com/boxed/mutmut" rel="noopener">people created a package to do just that automatically</a> and log the results.</p>
-<h2>Mutmut for Convenient Mutation Testing</h2>
+<h3>Mutmut for Convenient Mutation Testing</h3>
 <p><a href="https://github.com/boxed" rel="noopener">Anders Hovmöller aka boxed</a> and a lot of other contributors created a package called <a href="https://github.com/boxed/mutmut" rel="noopener">mutmut</a> to do the work for you.</p>
 <p>First, install it via <code>pip install mutmut</code>. Then you have to extract the function(s) that you want to test into a file, let’s call it <em>function.py</em>. Let’s also still assume that the test is in <em>test_mean.py</em>. Then you can call</p>
 <div class="code"><div class="code-bar"><span class="code-dots" aria-hidden="true"></span><span class="code-lang">Shell</span><button class="code-copy" type="button">Copy</button></div><pre><code>mutmut run --paths-to-mutate function.py</code></pre></div>
