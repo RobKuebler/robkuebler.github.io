@@ -222,9 +222,8 @@ html:not([data-rb="full"]) .rb-nav { opacity: 0; pointer-events: none; }
 .rb-menu a[aria-current] { background: var(--primary-soft); color: var(--primary-text); font-weight: 600; }
 .rb-sub a { padding-left: var(--space-6); font-size: 0.9375rem; }
 .rb-num { flex: none; min-width: 1.25em; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
-.rb-menu a[aria-current] .rb-num, .rb-menu a[aria-current] .rb-time { color: inherit; }
+.rb-menu a[aria-current] .rb-num { color: inherit; }
 .rb-title { flex: 1; min-width: 0; }
-.rb-time { flex: none; font-size: 0.8125rem; color: var(--text-subtle); }
 /* Narrow screens: the section takes the crumb's place, the time left goes, the menu spans the screen */
 @media (max-width: 640px) {
   html[data-rb="full"] .site-nav .nav-crumb, .rb-left { display: none; }

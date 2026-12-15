@@ -157,14 +157,8 @@ function readingBar(prose, heads, navRow) {
     + ICON('<path d="m6 9 6 6 6-6"/>') + '</button>'
     + '<ol class="rb-menu" id="rb-menu" aria-label="Sections" hidden></ol></div><span class="rb-left"></span>';
   const menu = ctl.querySelector('.rb-menu'), btn = ctl.querySelector('.rb-current'), label = ctl.querySelector('.rb-label'), left = ctl.querySelector('.rb-left');
-  // A section's time covers its subsections too; subsections list none.
-  const minutesOf = (i) => {
-    let w = parts[i].words;
-    for (let j = i + 1; parts[j] && parts[j].sub; j++) w += parts[j].words;
-    return Math.max(1, Math.round(w / WPM)) + ' min';
-  };
   let n = 0, sub = 0;
-  const rows = parts.map((p, i) => {
+  const rows = parts.map((p) => {
     const seg = document.createElement('a');
     seg.className = 'rb-seg';
     seg.href = p.href;
@@ -176,11 +170,10 @@ function readingBar(prose, heads, navRow) {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = p.href;
-    a.innerHTML = '<span class="rb-num"></span><span class="rb-title"></span><span class="rb-time"></span>';
+    a.innerHTML = '<span class="rb-num"></span><span class="rb-title"></span>';
     if (p.sub) { li.className = 'rb-sub'; a.querySelector('.rb-num').textContent = n ? n + '.' + ++sub : ''; }
     else { sub = 0; a.querySelector('.rb-num').textContent = p.start ? ++n : ''; }
     a.querySelector('.rb-title').textContent = p.title;
-    if (!p.sub) a.querySelector('.rb-time').textContent = minutesOf(i);
     li.append(a);
     menu.append(li);
     return { fill: seg.firstChild, item: a };
