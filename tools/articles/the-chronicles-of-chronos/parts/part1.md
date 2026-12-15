@@ -14,7 +14,7 @@ Using any of them takes only a few lines of code. But what happens inside? In th
 
 We will treat the transformer at the core of each model (T5 and friends) as a black box. Everything that makes the Chronos models distinct, however, we will look at closely, and we will do it with the real models and their real code from the [chronos-forecasting repository](https://github.com/amazon-science/chronos-forecasting). Every shape and number in this article comes from code that I ran on my laptop's CPU.
 
-This is part 1. It covers the original Chronos, the one that reads numbers as if they were words. [Part 2](/writing/the-chronicles-of-chronos-part-2/) is about Chronos-Bolt, [part 3](/writing/the-chronicles-of-chronos-part-3/) about Chronos-2, and [part 4](/writing/the-chronicles-of-chronos-part-4/) about Chronos-3. Each part has a short recap and its own runnable code, so you can also jump straight to the model that interests you.
+This is part 1, on the original Chronos. [Part 2](/writing/the-chronicles-of-chronos-part-2/) is about Chronos-Bolt, [part 3](/writing/the-chronicles-of-chronos-part-3/) about Chronos-2, and [part 4](/writing/the-chronicles-of-chronos-part-4/) about Chronos-3. Each part has a short recap and its own runnable code, so you can also jump straight to the model that interests you.
 
 **Note:** You do not need to know much about transformers to follow along. If you know that a transformer turns a sequence of vectors into another sequence of vectors of the same length, you are good to go.
 
@@ -30,7 +30,7 @@ For the first models, we use an old friend of every forecaster: the monthly numb
 
 So, our context consists of $C = 144$ values $x_1, \ldots, x_C$, and we want to forecast the next $H$ values $x_{C+1}, \ldots, x_{C+H}$. Keep $C$ and $H$ in mind, they will appear everywhere.
 
-## Chronos: A Language Model for Numbers
+## How Chronos Works
 
 The original Chronos [2] is built on a simple observation: a language model reads a sequence of tokens and predicts the next token. A forecaster reads a sequence of numbers and predicts the next number. So if we can turn numbers into tokens, we can just train a language model on time series and are done.
 
