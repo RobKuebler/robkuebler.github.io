@@ -1,0 +1,147 @@
+{
+ "c3_sizes": {
+  "code": "import chronos  # registers the Chronos-3 config with transformers\nimport pandas as pd\nfrom transformers import AutoConfig\n\nrows = []\nfor size in [\"tiny\", \"mini\", \"small\", \"base\", \"large\"]:\n    c = AutoConfig.from_pretrained(f\"amazon/chronos-3-{size}\")\n    rows.append([size, c.d_model, c.num_layers, c.num_heads, c.d_ff])\nprint(\n    pd.DataFrame(\n        rows, columns=[\"size\", \"d_model\", \"layers\", \"heads\", \"d_ff\"]\n    ).set_index(\"size\")\n)",
+  "html": "<span class=\"hljs-keyword\">import</span> chronos  <span class=\"hljs-comment\"># registers the Chronos-3 config with transformers</span>\n<span class=\"hljs-keyword\">import</span> pandas <span class=\"hljs-keyword\">as</span> pd\n<span class=\"hljs-keyword\">from</span> transformers <span class=\"hljs-keyword\">import</span> AutoConfig\n\nrows = []\n<span class=\"hljs-keyword\">for</span> size <span class=\"hljs-keyword\">in</span> [<span class=\"hljs-string\">&quot;tiny&quot;</span>, <span class=\"hljs-string\">&quot;mini&quot;</span>, <span class=\"hljs-string\">&quot;small&quot;</span>, <span class=\"hljs-string\">&quot;base&quot;</span>, <span class=\"hljs-string\">&quot;large&quot;</span>]:\n    c = AutoConfig.from_pretrained(<span class=\"hljs-string\">f&quot;amazon/chronos-3-{size}&quot;</span>)\n    rows.append([size, c.d_model, c.num_layers, c.num_heads, c.d_ff])\n<span class=\"hljs-built_in\">print</span>(\n    pd.DataFrame(\n        rows, columns=[<span class=\"hljs-string\">&quot;size&quot;</span>, <span class=\"hljs-string\">&quot;d_model&quot;</span>, <span class=\"hljs-string\">&quot;layers&quot;</span>, <span class=\"hljs-string\">&quot;heads&quot;</span>, <span class=\"hljs-string\">&quot;d_ff&quot;</span>]\n    ).set_index(<span class=\"hljs-string\">&quot;size&quot;</span>)\n)",
+  "output": "       d_model  layers  heads  d_ff\nsize                               \ntiny       384       4      8  1536\nmini       512       6      8  2048\nsmall      768      12     12  3072\nbase      1024      24     16  4096\nlarge     1536      36     24  6144",
+  "pieces": [
+   {
+    "table": {
+     "kind": "pandas",
+     "index": 1,
+     "head": [
+      "size",
+      "d_model",
+      "layers",
+      "heads",
+      "d_ff"
+     ],
+     "rows": [
+      [
+       "tiny",
+       "384",
+       "4",
+       "8",
+       "1536"
+      ],
+      [
+       "mini",
+       "512",
+       "6",
+       "8",
+       "2048"
+      ],
+      [
+       "small",
+       "768",
+       "12",
+       "12",
+       "3072"
+      ],
+      [
+       "base",
+       "1024",
+       "24",
+       "16",
+       "4096"
+      ],
+      [
+       "large",
+       "1536",
+       "36",
+       "24",
+       "6144"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "c3_load": {
+  "code": "import torch\nfrom chronos import Chronos3Pipeline\n\nchronos3 = Chronos3Pipeline.from_pretrained(\n    \"amazon/chronos-3-mini\", device_map=\"cpu\", dtype=torch.float32\n)\nlevels = chronos3.quantiles\nprint(len(levels), levels[:4], levels[-4:])",
+  "html": "<span class=\"hljs-keyword\">import</span> torch\n<span class=\"hljs-keyword\">from</span> chronos <span class=\"hljs-keyword\">import</span> Chronos3Pipeline\n\nchronos3 = Chronos3Pipeline.from_pretrained(\n    <span class=\"hljs-string\">&quot;amazon/chronos-3-mini&quot;</span>, device_map=<span class=\"hljs-string\">&quot;cpu&quot;</span>, dtype=torch.float32\n)\nlevels = chronos3.quantiles\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-built_in\">len</span>(levels), levels[:<span class=\"hljs-number\">4</span>], levels[-<span class=\"hljs-number\">4</span>:])",
+  "output": "103 [0.001, 0.005, 0.01, 0.02] [0.98, 0.99, 0.995, 0.999]",
+  "pieces": [
+   {
+    "text": "103 [0.001, 0.005, 0.01, 0.02] [0.98, 0.99, 0.995, 0.999]"
+   }
+  ]
+ },
+ "c3_monotone": {
+  "code": "model3 = chronos3.model\nraw = torch.randn(1, 103, 16)  # any head output at all\nq = model3._monotone_quantiles(raw)\nprint((q.diff(dim=1) >= 0).all())",
+  "html": "model3 = chronos3.model\nraw = torch.randn(<span class=\"hljs-number\">1</span>, <span class=\"hljs-number\">103</span>, <span class=\"hljs-number\">16</span>)  <span class=\"hljs-comment\"># any head output at all</span>\nq = model3._monotone_quantiles(raw)\n<span class=\"hljs-built_in\">print</span>((q.diff(dim=<span class=\"hljs-number\">1</span>) &gt;= <span class=\"hljs-number\">0</span>).<span class=\"hljs-built_in\">all</span>())",
+  "output": "tensor(True)",
+  "pieces": [
+   {
+    "text": "tensor(True)"
+   }
+  ]
+ },
+ "c3_aggregate": {
+  "code": "import io\nimport urllib.request\nimport zipfile\n\nurl = \"https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip\"\nwith zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(url).read())) as z:\n    day = pd.read_csv(z.open(\"day.csv\"), parse_dates=[\"dteday\"])\nday = day.rename(\n    columns={\"dteday\": \"timestamp\", \"cnt\": \"rentals\", \"weathersit\": \"weather\"}\n)\nknown = [\"holiday\", \"workingday\", \"weather\", \"temp\"]\n\n# the 14 days before Christmas 2012\ntwo_weeks = day[day[\"timestamp\"] <= \"2012-12-17\"].tail(134)\npast, ahead = two_weeks.head(120), two_weeks.tail(14)  # Aug 6 to Dec 3, Dec 4 to 17\nas_tensor = lambda s: torch.tensor(s.values, dtype=torch.float32)\nbike_input = {  # Chronos-3 takes the same inputs as Chronos-2\n    \"target\": as_tensor(past[\"rentals\"]),\n    \"past_covariates\": {c: as_tensor(past[c]) for c in [*known, \"casual\"]},\n    \"future_covariates\": {c: as_tensor(ahead[c]) for c in known},\n}\n# with aggregation, the pipeline skips its inference tricks, so we skip them here too\nper_step = chronos3.predict(\n    [bike_input],\n    prediction_length=14,\n    symmetric_averaging=False,\n    context_upsampling=False,\n)[0]  # (1, 103, 14)\n# the quantiles of the sum of the 14 days, shape (1, 103, 1)\ntotal = chronos3.predict([bike_input], prediction_length=14, aggregation=\"sum\")[0]\ni10, i50, i90 = levels.index(0.1), levels.index(0.5), levels.index(0.9)\n\nprint(per_step.shape, total.shape)\nprint(\"sum of the medians:     \", per_step[0, i50].sum().round())\nprint(\"median of the sum:      \", total[0, i50, 0].round())\nprint(\n    \"sum of the 10% and 90%: \",\n    per_step[0, i10].sum().round(),\n    per_step[0, i90].sum().round(),\n)\nprint(\"10% and 90% of the sum: \", total[0, i10, 0].round(), total[0, i90, 0].round())\nprint(\"actual sum:             \", ahead[\"rentals\"].sum())",
+  "html": "<span class=\"hljs-keyword\">import</span> io\n<span class=\"hljs-keyword\">import</span> urllib.request\n<span class=\"hljs-keyword\">import</span> zipfile\n\nurl = <span class=\"hljs-string\">&quot;https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip&quot;</span>\n<span class=\"hljs-keyword\">with</span> zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(url).read())) <span class=\"hljs-keyword\">as</span> z:\n    day = pd.read_csv(z.<span class=\"hljs-built_in\">open</span>(<span class=\"hljs-string\">&quot;day.csv&quot;</span>), parse_dates=[<span class=\"hljs-string\">&quot;dteday&quot;</span>])\nday = day.rename(\n    columns={<span class=\"hljs-string\">&quot;dteday&quot;</span>: <span class=\"hljs-string\">&quot;timestamp&quot;</span>, <span class=\"hljs-string\">&quot;cnt&quot;</span>: <span class=\"hljs-string\">&quot;rentals&quot;</span>, <span class=\"hljs-string\">&quot;weathersit&quot;</span>: <span class=\"hljs-string\">&quot;weather&quot;</span>}\n)\nknown = [<span class=\"hljs-string\">&quot;holiday&quot;</span>, <span class=\"hljs-string\">&quot;workingday&quot;</span>, <span class=\"hljs-string\">&quot;weather&quot;</span>, <span class=\"hljs-string\">&quot;temp&quot;</span>]\n\n<span class=\"hljs-comment\"># the 14 days before Christmas 2012</span>\ntwo_weeks = day[day[<span class=\"hljs-string\">&quot;timestamp&quot;</span>] &lt;= <span class=\"hljs-string\">&quot;2012-12-17&quot;</span>].tail(<span class=\"hljs-number\">134</span>)\npast, ahead = two_weeks.head(<span class=\"hljs-number\">120</span>), two_weeks.tail(<span class=\"hljs-number\">14</span>)  <span class=\"hljs-comment\"># Aug 6 to Dec 3, Dec 4 to 17</span>\nas_tensor = <span class=\"hljs-keyword\">lambda</span> s: torch.tensor(s.values, dtype=torch.float32)\nbike_input = {  <span class=\"hljs-comment\"># Chronos-3 takes the same inputs as Chronos-2</span>\n    <span class=\"hljs-string\">&quot;target&quot;</span>: as_tensor(past[<span class=\"hljs-string\">&quot;rentals&quot;</span>]),\n    <span class=\"hljs-string\">&quot;past_covariates&quot;</span>: {c: as_tensor(past[c]) <span class=\"hljs-keyword\">for</span> c <span class=\"hljs-keyword\">in</span> [*known, <span class=\"hljs-string\">&quot;casual&quot;</span>]},\n    <span class=\"hljs-string\">&quot;future_covariates&quot;</span>: {c: as_tensor(ahead[c]) <span class=\"hljs-keyword\">for</span> c <span class=\"hljs-keyword\">in</span> known},\n}\n<span class=\"hljs-comment\"># with aggregation, the pipeline skips its inference tricks, so we skip them here too</span>\nper_step = chronos3.predict(\n    [bike_input],\n    prediction_length=<span class=\"hljs-number\">14</span>,\n    symmetric_averaging=<span class=\"hljs-literal\">False</span>,\n    context_upsampling=<span class=\"hljs-literal\">False</span>,\n)[<span class=\"hljs-number\">0</span>]  <span class=\"hljs-comment\"># (1, 103, 14)</span>\n<span class=\"hljs-comment\"># the quantiles of the sum of the 14 days, shape (1, 103, 1)</span>\ntotal = chronos3.predict([bike_input], prediction_length=<span class=\"hljs-number\">14</span>, aggregation=<span class=\"hljs-string\">&quot;sum&quot;</span>)[<span class=\"hljs-number\">0</span>]\ni10, i50, i90 = levels.index(<span class=\"hljs-number\">0.1</span>), levels.index(<span class=\"hljs-number\">0.5</span>), levels.index(<span class=\"hljs-number\">0.9</span>)\n\n<span class=\"hljs-built_in\">print</span>(per_step.shape, total.shape)\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">&quot;sum of the medians:     &quot;</span>, per_step[<span class=\"hljs-number\">0</span>, i50].<span class=\"hljs-built_in\">sum</span>().<span class=\"hljs-built_in\">round</span>())\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">&quot;median of the sum:      &quot;</span>, total[<span class=\"hljs-number\">0</span>, i50, <span class=\"hljs-number\">0</span>].<span class=\"hljs-built_in\">round</span>())\n<span class=\"hljs-built_in\">print</span>(\n    <span class=\"hljs-string\">&quot;sum of the 10% and 90%: &quot;</span>,\n    per_step[<span class=\"hljs-number\">0</span>, i10].<span class=\"hljs-built_in\">sum</span>().<span class=\"hljs-built_in\">round</span>(),\n    per_step[<span class=\"hljs-number\">0</span>, i90].<span class=\"hljs-built_in\">sum</span>().<span class=\"hljs-built_in\">round</span>(),\n)\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">&quot;10% and 90% of the sum: &quot;</span>, total[<span class=\"hljs-number\">0</span>, i10, <span class=\"hljs-number\">0</span>].<span class=\"hljs-built_in\">round</span>(), total[<span class=\"hljs-number\">0</span>, i90, <span class=\"hljs-number\">0</span>].<span class=\"hljs-built_in\">round</span>())\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">&quot;actual sum:             &quot;</span>, ahead[<span class=\"hljs-string\">&quot;rentals&quot;</span>].<span class=\"hljs-built_in\">sum</span>())",
+  "output": "torch.Size([1, 103, 14]) torch.Size([1, 103, 1])\nsum of the medians:      tensor(72759.)\nmedian of the sum:       tensor(71508.)\nsum of the 10% and 90%:  tensor(50676.) tensor(86673.)\n10% and 90% of the sum:  tensor(56673.) tensor(81624.)\nactual sum:              72079",
+  "pieces": [
+   {
+    "text": "torch.Size([1, 103, 14]) torch.Size([1, 103, 1])\nsum of the medians:      tensor(72759.)\nmedian of the sum:       tensor(71508.)\nsum of the 10% and 90%:  tensor(50676.) tensor(86673.)\n10% and 90% of the sum:  tensor(56673.) tensor(81624.)\nactual sum:              72079"
+   }
+  ]
+ },
+ "c3_text_data": {
+  "code": "url = \"https://autogluon.s3.amazonaws.com/chronos-3/examples/failover\"\ncontext_df = pd.read_parquet(f\"{url}/context.parquet\")\ntest_df = pd.read_parquet(f\"{url}/test.parquet\")\nhorizon = len(test_df)  # 576 steps of 5 minutes = 48 hours\nprint(context_df.tail(3))\nprint(context_df.shape, horizon)",
+  "html": "url = <span class=\"hljs-string\">&quot;https://autogluon.s3.amazonaws.com/chronos-3/examples/failover&quot;</span>\ncontext_df = pd.read_parquet(<span class=\"hljs-string\">f&quot;{url}/context.parquet&quot;</span>)\ntest_df = pd.read_parquet(<span class=\"hljs-string\">f&quot;{url}/test.parquet&quot;</span>)\nhorizon = <span class=\"hljs-built_in\">len</span>(test_df)  <span class=\"hljs-comment\"># 576 steps of 5 minutes = 48 hours</span>\n<span class=\"hljs-built_in\">print</span>(context_df.tail(<span class=\"hljs-number\">3</span>))\n<span class=\"hljs-built_in\">print</span>(context_df.shape, horizon)",
+  "output": "       item_id           timestamp    target\n6045  failover 2019-01-30 23:45:00  1.384730\n6046  failover 2019-01-30 23:50:00  1.392611\n6047  failover 2019-01-30 23:55:00  1.393994\n(6048, 3) 576",
+  "pieces": [
+   {
+    "table": {
+     "kind": "pandas",
+     "index": 1,
+     "head": [
+      "",
+      "item_id",
+      "timestamp",
+      "target"
+     ],
+     "rows": [
+      [
+       "6045",
+       "failover",
+       "2019-01-30 23:45:00",
+       "1.384730"
+      ],
+      [
+       "6046",
+       "failover",
+       "2019-01-30 23:50:00",
+       "1.392611"
+      ],
+      [
+       "6047",
+       "failover",
+       "2019-01-30 23:55:00",
+       "1.393994"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "(6048, 3) 576"
+   }
+  ]
+ },
+ "c3_statement": {
+  "code": "from chronos.chronos3.text import ForecastTexts, ItemTranslation, Statement\n\nstatement = Statement(\n    \"a temporary negative level shift, occurring at 1152 steps before the forecast \"\n    \"window, returning to the previous baseline 144 steps into the forecast window, \"\n    \"coming back steadily over 36 steps, with a height about 0.37 of the context range.\",\n    type=\"level_shift\",\n    episodes=((-1152, 179),),  # from step -1152 until the traffic is back\n)\ntexts = ForecastTexts(\n    freq=\"5min\",\n    prediction_length=horizon,\n    text_version=1,\n    items={\n        \"failover\": ItemTranslation(\n            cutoff=context_df[\"timestamp\"].max(), statements=(statement,)\n        )\n    },\n)",
+  "html": "<span class=\"hljs-keyword\">from</span> chronos.chronos3.text <span class=\"hljs-keyword\">import</span> ForecastTexts, ItemTranslation, Statement\n\nstatement = Statement(\n    <span class=\"hljs-string\">&quot;a temporary negative level shift, occurring at 1152 steps before the forecast &quot;</span>\n    <span class=\"hljs-string\">&quot;window, returning to the previous baseline 144 steps into the forecast window, &quot;</span>\n    <span class=\"hljs-string\">&quot;coming back steadily over 36 steps, with a height about 0.37 of the context range.&quot;</span>,\n    <span class=\"hljs-built_in\">type</span>=<span class=\"hljs-string\">&quot;level_shift&quot;</span>,\n    episodes=((-<span class=\"hljs-number\">1152</span>, <span class=\"hljs-number\">179</span>),),  <span class=\"hljs-comment\"># from step -1152 until the traffic is back</span>\n)\ntexts = ForecastTexts(\n    freq=<span class=\"hljs-string\">&quot;5min&quot;</span>,\n    prediction_length=horizon,\n    text_version=<span class=\"hljs-number\">1</span>,\n    items={\n        <span class=\"hljs-string\">&quot;failover&quot;</span>: ItemTranslation(\n            cutoff=context_df[<span class=\"hljs-string\">&quot;timestamp&quot;</span>].<span class=\"hljs-built_in\">max</span>(), statements=(statement,)\n        )\n    },\n)",
+  "output": "",
+  "pieces": []
+ },
+ "c3_text_compare": {
+  "code": "with_text = chronos3.predict_df(context_df, text=texts, prediction_length=horizon)\nwithout_text = chronos3.predict_df(context_df, prediction_length=horizon)\n\nfor name, pred in [(\"with text\", with_text), (\"without text\", without_text)]:\n    mae = abs(pred[\"predictions\"].values - test_df[\"target\"].values).mean()\n    print(f\"{name}: MAE = {mae:.1f}\")",
+  "html": "with_text = chronos3.predict_df(context_df, text=texts, prediction_length=horizon)\nwithout_text = chronos3.predict_df(context_df, prediction_length=horizon)\n\n<span class=\"hljs-keyword\">for</span> name, pred <span class=\"hljs-keyword\">in</span> [(<span class=\"hljs-string\">&quot;with text&quot;</span>, with_text), (<span class=\"hljs-string\">&quot;without text&quot;</span>, without_text)]:\n    mae = <span class=\"hljs-built_in\">abs</span>(pred[<span class=\"hljs-string\">&quot;predictions&quot;</span>].values - test_df[<span class=\"hljs-string\">&quot;target&quot;</span>].values).mean()\n    <span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;{name}: MAE = {mae:.1f}&quot;</span>)",
+  "output": "with text: MAE = 5.2\nwithout text: MAE = 55.6",
+  "pieces": [
+   {
+    "text": "with text: MAE = 5.2\nwithout text: MAE = 55.6"
+   }
+  ]
+ }
+}

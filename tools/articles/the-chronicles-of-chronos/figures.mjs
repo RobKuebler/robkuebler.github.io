@@ -253,7 +253,8 @@ function bolt(Wd) {
     shapes.push(box(x, 30, cw, cw, reg ? 'R' : 'p' + '_' + (i + 1), reg ? 'hi' : 'plain', 'dg-note'));
     shapes.push(arrow(x + cw / 2, 30 + cw + 2, x + cw / 2, 96 - 3, { thin: true }));
   }
-  shapes.push(txt(encW / 2, 30 + cw + (96 - 30 - cw) / 2, 'residual block: 32 → 512', 'dg-note dg-halo'));
+  if (narrow) shapes.push(txt(encW / 2, 30 + cw + (96 - 30 - cw) / 2, 'residual block: 32 → 512', 'dg-note dg-halo'));
+  else shapes.push(txt(encW + 40, 30 + cw + (96 - 30 - cw) / 2, '← residual block: 32 → 512', 'dg-note', 'start'));
   shapes.push(box(0, 96, encW, 40, 'T5 encoder · 10 tokens × 512', 'solid', 'dg-nl'));
   const dx = narrow ? 70 : encW + 40, dy = narrow ? 170 : 96, dW = narrow ? 200 : 200;
   if (narrow) shapes.push(arrow(dx + dW / 2, 136 + 2, dx + dW / 2, dy - 3));
@@ -442,7 +443,7 @@ function archDg(Wd) {
   y += bh + 10; shapeTxt(mid(0), y + sh, '(6, 10, 768)');
   // last token only
   shapes.push(arrow(mid(2), y + 2, mid(2), y + 30));
-  shapes.push(txt(mid(2) - 8, y + 18, narrow ? 'last ⌈H/16⌉ = 1' : 'last ⌈H / 16⌉ = 1 token of each row', 'dg-note', 'end'));
+  shapes.push(txt(mid(2) - 22, y + 12, narrow ? 'last ⌈H/16⌉ = 1' : 'last ⌈H / 16⌉ = 1 token of each row', 'dg-note', 'end'));
   y += 32;
   shapes.push(box(cx(2), y, colW, bh, narrow ? ['output', 'res. block'] : 'output residual block', 'solid', cls));
   shapes.push(txt(cx(2) - 10, y + bh / 2, '(6, 1, 768) →', 'dg-caption', 'end'));

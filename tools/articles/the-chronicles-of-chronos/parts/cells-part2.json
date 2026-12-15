@@ -1,0 +1,72 @@
+{
+ "bolt_load": {
+  "code": "import pandas as pd\nimport torch\nfrom chronos import BaseChronosPipeline\n\nurl = \"https://autogluon.s3.us-west-2.amazonaws.com/datasets/timeseries/misc/AirPassengers.csv\"\ndf = pd.read_csv(url)\ny = torch.tensor(df[\"#Passengers\"].values, dtype=torch.float32)\n\nbolt = BaseChronosPipeline.from_pretrained(\n    \"amazon/chronos-bolt-small\", device_map=\"cpu\", dtype=torch.float32\n)\nprint(bolt.model.chronos_config)",
+  "html": "<span class=\"hljs-keyword\">import</span> pandas <span class=\"hljs-keyword\">as</span> pd\n<span class=\"hljs-keyword\">import</span> torch\n<span class=\"hljs-keyword\">from</span> chronos <span class=\"hljs-keyword\">import</span> BaseChronosPipeline\n\nurl = <span class=\"hljs-string\">&quot;https://autogluon.s3.us-west-2.amazonaws.com/datasets/timeseries/misc/AirPassengers.csv&quot;</span>\ndf = pd.read_csv(url)\ny = torch.tensor(df[<span class=\"hljs-string\">&quot;#Passengers&quot;</span>].values, dtype=torch.float32)\n\nbolt = BaseChronosPipeline.from_pretrained(\n    <span class=\"hljs-string\">&quot;amazon/chronos-bolt-small&quot;</span>, device_map=<span class=\"hljs-string\">&quot;cpu&quot;</span>, dtype=torch.float32\n)\n<span class=\"hljs-built_in\">print</span>(bolt.model.chronos_config)",
+  "output": "ChronosBoltConfig(context_length=2048, prediction_length=64, input_patch_size=16, input_patch_stride=16, quantiles=[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], use_reg_token=True)",
+  "pieces": [
+   {
+    "text": "ChronosBoltConfig(context_length=2048, prediction_length=64, input_patch_size=16, input_patch_stride=16, quantiles=[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], use_reg_token=True)"
+   }
+  ]
+ },
+ "bolt_shapes": {
+  "code": "model = bolt.model\nx = y[None]  # (batch, time)\n\nscaled, (loc, scale) = model.instance_norm(x)  # (x - mean) / std\npatches = model.patch(scaled)\npatch_mask = model.patch(torch.ones_like(x))\nfeatures = torch.cat([patches, patch_mask], dim=-1)\nembeds = model.input_patch_embedding(features)\nprint(loc, scale)\nprint(patches.shape, features.shape, embeds.shape)",
+  "html": "model = bolt.model\nx = y[<span class=\"hljs-literal\">None</span>]  <span class=\"hljs-comment\"># (batch, time)</span>\n\nscaled, (loc, scale) = model.instance_norm(x)  <span class=\"hljs-comment\"># (x - mean) / std</span>\npatches = model.patch(scaled)\npatch_mask = model.patch(torch.ones_like(x))\nfeatures = torch.cat([patches, patch_mask], dim=-<span class=\"hljs-number\">1</span>)\nembeds = model.input_patch_embedding(features)\n<span class=\"hljs-built_in\">print</span>(loc, scale)\n<span class=\"hljs-built_in\">print</span>(patches.shape, features.shape, embeds.shape)",
+  "output": "tensor([[280.2986]]) tensor([[119.5490]])\ntorch.Size([1, 9, 16]) torch.Size([1, 9, 32]) torch.Size([1, 9, 512])",
+  "pieces": [
+   {
+    "text": "tensor([[280.2986]]) tensor([[119.5490]])\ntorch.Size([1, 9, 16]) torch.Size([1, 9, 32]) torch.Size([1, 9, 512])"
+   }
+  ]
+ },
+ "bolt_encode": {
+  "code": "hidden, _, input_embeds, att_mask = model.encode(x)  # adds the [REG] token\ndecoded = model.decode(input_embeds, att_mask, hidden)\nhead = model.output_patch_embedding(decoded)\nprint(hidden.shape, decoded.shape, head.shape)",
+  "html": "hidden, _, input_embeds, att_mask = model.encode(x)  <span class=\"hljs-comment\"># adds the [REG] token</span>\ndecoded = model.decode(input_embeds, att_mask, hidden)\nhead = model.output_patch_embedding(decoded)\n<span class=\"hljs-built_in\">print</span>(hidden.shape, decoded.shape, head.shape)",
+  "output": "torch.Size([1, 10, 512]) torch.Size([1, 1, 512]) torch.Size([1, 1, 576])",
+  "pieces": [
+   {
+    "text": "torch.Size([1, 10, 512]) torch.Size([1, 1, 512]) torch.Size([1, 1, 576])"
+   }
+  ]
+ },
+ "bolt_predict": {
+  "code": "quantiles = bolt.predict(y, prediction_length=24)\nprint(quantiles.shape)\nprint(quantiles[0, :, 0].round())  # 9 quantiles for January 1961",
+  "html": "quantiles = bolt.predict(y, prediction_length=<span class=\"hljs-number\">24</span>)\n<span class=\"hljs-built_in\">print</span>(quantiles.shape)\n<span class=\"hljs-built_in\">print</span>(quantiles[<span class=\"hljs-number\">0</span>, :, <span class=\"hljs-number\">0</span>].<span class=\"hljs-built_in\">round</span>())  <span class=\"hljs-comment\"># 9 quantiles for January 1961</span>",
+  "output": "torch.Size([1, 9, 24])\ntensor([422., 431., 438., 443., 449., 454., 459., 464., 471.])",
+  "pieces": [
+   {
+    "text": "torch.Size([1, 9, 24])\ntensor([422., 431., 438., 443., 449., 454., 459., 464., 471.])"
+   }
+  ]
+ },
+ "bolt_loss": {
+  "code": "context, future = y[None, :80], y[None, 80:144]\nout = model(context=context, target=future)\nprint(out.loss)",
+  "html": "context, future = y[<span class=\"hljs-literal\">None</span>, :<span class=\"hljs-number\">80</span>], y[<span class=\"hljs-literal\">None</span>, <span class=\"hljs-number\">80</span>:<span class=\"hljs-number\">144</span>]\nout = model(context=context, target=future)\n<span class=\"hljs-built_in\">print</span>(out.loss)",
+  "output": "tensor(40.1083, grad_fn=<MeanBackward0>)",
+  "pieces": [
+   {
+    "text": "tensor(40.1083, grad_fn=<MeanBackward0>)"
+   }
+  ]
+ },
+ "bolt_loss_manual": {
+  "code": "loc_scale = model.instance_norm(context)[1]  # mean and std of the context\ny_true = model.instance_norm(future, loc_scale)[0][:, None]  # (1, 1, 64)\npred = model.instance_norm(out.quantile_preds.view(1, -1), loc_scale)[0].view(1, 9, 64)\ntau = model.quantiles.view(1, 9, 1)\n\npinball = 2 * ((y_true - pred) * ((y_true <= pred).float() - tau)).abs()  # (1, 9, 64)\nprint(pinball.mean(dim=1).sum(dim=-1).mean())  # mean over quantiles, sum over steps",
+  "html": "loc_scale = model.instance_norm(context)[<span class=\"hljs-number\">1</span>]  <span class=\"hljs-comment\"># mean and std of the context</span>\ny_true = model.instance_norm(future, loc_scale)[<span class=\"hljs-number\">0</span>][:, <span class=\"hljs-literal\">None</span>]  <span class=\"hljs-comment\"># (1, 1, 64)</span>\npred = model.instance_norm(out.quantile_preds.view(<span class=\"hljs-number\">1</span>, -<span class=\"hljs-number\">1</span>), loc_scale)[<span class=\"hljs-number\">0</span>].view(<span class=\"hljs-number\">1</span>, <span class=\"hljs-number\">9</span>, <span class=\"hljs-number\">64</span>)\ntau = model.quantiles.view(<span class=\"hljs-number\">1</span>, <span class=\"hljs-number\">9</span>, <span class=\"hljs-number\">1</span>)\n\npinball = <span class=\"hljs-number\">2</span> * ((y_true - pred) * ((y_true &lt;= pred).<span class=\"hljs-built_in\">float</span>() - tau)).<span class=\"hljs-built_in\">abs</span>()  <span class=\"hljs-comment\"># (1, 9, 64)</span>\n<span class=\"hljs-built_in\">print</span>(pinball.mean(dim=<span class=\"hljs-number\">1</span>).<span class=\"hljs-built_in\">sum</span>(dim=-<span class=\"hljs-number\">1</span>).mean())  <span class=\"hljs-comment\"># mean over quantiles, sum over steps</span>",
+  "output": "tensor(40.1083, grad_fn=<MeanBackward0>)",
+  "pieces": [
+   {
+    "text": "tensor(40.1083, grad_fn=<MeanBackward0>)"
+   }
+  ]
+ },
+ "bolt_long": {
+  "code": "q1 = bolt.predict(y, prediction_length=64)[0]  # (9, 64): the 9 quantile paths of pass 1\ncontexts = torch.cat([y.repeat(9, 1), q1], dim=-1)  # (9, 208): one context per path\nq2 = bolt.predict(contexts, prediction_length=64)  # (9, 9, 64): 9 quantiles per context\npaths = q2.reshape(81, 64)  # 81 paths for steps 65 to 128\nlevels = torch.tensor(bolt.quantiles)\ncombined = torch.quantile(paths, levels, dim=0)  # (9, 64): 9 quantiles per step\n\nfull = bolt.predict(y, prediction_length=128)[0]  # what Bolt does internally\nprint(torch.allclose(full[:, 64:], combined))\nprint(combined[:, 0].round())  # the 9 quantiles of the 81 values for step 65\nprint(q2[4, :, 0].round())  # only the median path appended",
+  "html": "q1 = bolt.predict(y, prediction_length=<span class=\"hljs-number\">64</span>)[<span class=\"hljs-number\">0</span>]  <span class=\"hljs-comment\"># (9, 64): the 9 quantile paths of pass 1</span>\ncontexts = torch.cat([y.repeat(<span class=\"hljs-number\">9</span>, <span class=\"hljs-number\">1</span>), q1], dim=-<span class=\"hljs-number\">1</span>)  <span class=\"hljs-comment\"># (9, 208): one context per path</span>\nq2 = bolt.predict(contexts, prediction_length=<span class=\"hljs-number\">64</span>)  <span class=\"hljs-comment\"># (9, 9, 64): 9 quantiles per context</span>\npaths = q2.reshape(<span class=\"hljs-number\">81</span>, <span class=\"hljs-number\">64</span>)  <span class=\"hljs-comment\"># 81 paths for steps 65 to 128</span>\nlevels = torch.tensor(bolt.quantiles)\ncombined = torch.quantile(paths, levels, dim=<span class=\"hljs-number\">0</span>)  <span class=\"hljs-comment\"># (9, 64): 9 quantiles per step</span>\n\nfull = bolt.predict(y, prediction_length=<span class=\"hljs-number\">128</span>)[<span class=\"hljs-number\">0</span>]  <span class=\"hljs-comment\"># what Bolt does internally</span>\n<span class=\"hljs-built_in\">print</span>(torch.allclose(full[:, <span class=\"hljs-number\">64</span>:], combined))\n<span class=\"hljs-built_in\">print</span>(combined[:, <span class=\"hljs-number\">0</span>].<span class=\"hljs-built_in\">round</span>())  <span class=\"hljs-comment\"># the 9 quantiles of the 81 values for step 65</span>\n<span class=\"hljs-built_in\">print</span>(q2[<span class=\"hljs-number\">4</span>, :, <span class=\"hljs-number\">0</span>].<span class=\"hljs-built_in\">round</span>())  <span class=\"hljs-comment\"># only the median path appended</span>",
+  "output": "True\ntensor([534., 590., 627., 659., 688., 717., 749., 788., 846.])\ntensor([670., 676., 681., 684., 688., 692., 696., 702., 713.])",
+  "pieces": [
+   {
+    "text": "True\ntensor([534., 590., 627., 659., 688., 717., 749., 788., 846.])\ntensor([670., 676., 681., 684., 688., 692., 696., 702., 713.])"
+   }
+  ]
+ }
+}

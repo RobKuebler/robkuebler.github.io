@@ -1,0 +1,174 @@
+{
+ "data": {
+  "code": "import pandas as pd\nimport torch\n\nurl = \"https://autogluon.s3.us-west-2.amazonaws.com/datasets/timeseries/misc/AirPassengers.csv\"\ndf = pd.read_csv(url)\ny = torch.tensor(df[\"#Passengers\"].values, dtype=torch.float32)\n\nprint(df.tail(3))\nprint(y.shape)",
+  "html": "<span class=\"hljs-keyword\">import</span> pandas <span class=\"hljs-keyword\">as</span> pd\n<span class=\"hljs-keyword\">import</span> torch\n\nurl = <span class=\"hljs-string\">&quot;https://autogluon.s3.us-west-2.amazonaws.com/datasets/timeseries/misc/AirPassengers.csv&quot;</span>\ndf = pd.read_csv(url)\ny = torch.tensor(df[<span class=\"hljs-string\">&quot;#Passengers&quot;</span>].values, dtype=torch.float32)\n\n<span class=\"hljs-built_in\">print</span>(df.tail(<span class=\"hljs-number\">3</span>))\n<span class=\"hljs-built_in\">print</span>(y.shape)",
+  "output": "    item_id    Month  #Passengers\n141      T1  1960-10          461\n142      T1  1960-11          390\n143      T1  1960-12          432\ntorch.Size([144])",
+  "pieces": [
+   {
+    "table": {
+     "kind": "pandas",
+     "index": 1,
+     "head": [
+      "",
+      "item_id",
+      "Month",
+      "#Passengers"
+     ],
+     "rows": [
+      [
+       "141",
+       "T1",
+       "1960-10",
+       "461"
+      ],
+      [
+       "142",
+       "T1",
+       "1960-11",
+       "390"
+      ],
+      [
+       "143",
+       "T1",
+       "1960-12",
+       "432"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "torch.Size([144])"
+   }
+  ]
+ },
+ "c1_load": {
+  "code": "from chronos import BaseChronosPipeline\n\nchronos = BaseChronosPipeline.from_pretrained(\n    \"amazon/chronos-t5-small\", device_map=\"cpu\", dtype=torch.float32\n)\nconfig = chronos.model.config\nprint(config.n_tokens, config.context_length, config.prediction_length)",
+  "html": "<span class=\"hljs-keyword\">from</span> chronos <span class=\"hljs-keyword\">import</span> BaseChronosPipeline\n\nchronos = BaseChronosPipeline.from_pretrained(\n    <span class=\"hljs-string\">&quot;amazon/chronos-t5-small&quot;</span>, device_map=<span class=\"hljs-string\">&quot;cpu&quot;</span>, dtype=torch.float32\n)\nconfig = chronos.model.config\n<span class=\"hljs-built_in\">print</span>(config.n_tokens, config.context_length, config.prediction_length)",
+  "output": "4096 512 64",
+  "pieces": [
+   {
+    "text": "4096 512 64"
+   }
+  ]
+ },
+ "c1_tokens": {
+  "code": "tokenizer = chronos.tokenizer\ntoken_ids, attention_mask, scale = tokenizer.context_input_transform(y[None])\n\nprint(scale)  # the mean absolute value of the context\nprint(token_ids.shape)\nprint(token_ids[0, :6])\nprint(token_ids[0, -3:])  # ..., EOS",
+  "html": "tokenizer = chronos.tokenizer\ntoken_ids, attention_mask, scale = tokenizer.context_input_transform(y[<span class=\"hljs-literal\">None</span>])\n\n<span class=\"hljs-built_in\">print</span>(scale)  <span class=\"hljs-comment\"># the mean absolute value of the context</span>\n<span class=\"hljs-built_in\">print</span>(token_ids.shape)\n<span class=\"hljs-built_in\">print</span>(token_ids[<span class=\"hljs-number\">0</span>, :<span class=\"hljs-number\">6</span>])\n<span class=\"hljs-built_in\">print</span>(token_ids[<span class=\"hljs-number\">0</span>, -<span class=\"hljs-number\">3</span>:])  <span class=\"hljs-comment\"># ..., EOS</span>",
+  "output": "tensor([280.2986])\ntorch.Size([1, 145])\ntensor([2104, 2106, 2113, 2112, 2108, 2115])\ntensor([2239, 2259,    1])",
+  "pieces": [
+   {
+    "text": "tensor([280.2986])\ntorch.Size([1, 145])\ntensor([2104, 2106, 2113, 2112, 2108, 2115])\ntensor([2239, 2259,    1])"
+   }
+  ]
+ },
+ "c1_mask": {
+  "code": "from chronos.utils import left_pad_and_stack_1D\n\nprint(attention_mask.all())  # nothing is missing in AirPassengers\n\na = y[:6].clone()\na[2] = float(\"nan\")  # a missing month\nb = y[12:16]  # a shorter series\nbatch = left_pad_and_stack_1D([a, b])  # pads b on the left with NaN\ngap_ids, gap_mask, _ = tokenizer.context_input_transform(batch)\nprint(gap_ids)\nprint(gap_mask)",
+  "html": "<span class=\"hljs-keyword\">from</span> chronos.utils <span class=\"hljs-keyword\">import</span> left_pad_and_stack_1D\n\n<span class=\"hljs-built_in\">print</span>(attention_mask.<span class=\"hljs-built_in\">all</span>())  <span class=\"hljs-comment\"># nothing is missing in AirPassengers</span>\n\na = y[:<span class=\"hljs-number\">6</span>].clone()\na[<span class=\"hljs-number\">2</span>] = <span class=\"hljs-built_in\">float</span>(<span class=\"hljs-string\">&quot;nan&quot;</span>)  <span class=\"hljs-comment\"># a missing month</span>\nb = y[<span class=\"hljs-number\">12</span>:<span class=\"hljs-number\">16</span>]  <span class=\"hljs-comment\"># a shorter series</span>\nbatch = left_pad_and_stack_1D([a, b])  <span class=\"hljs-comment\"># pads b on the left with NaN</span>\ngap_ids, gap_mask, _ = tokenizer.context_input_transform(batch)\n<span class=\"hljs-built_in\">print</span>(gap_ids)\n<span class=\"hljs-built_in\">print</span>(gap_mask)",
+  "output": "tensor(True)\ntensor([[2173, 2180,    0, 2192, 2183, 2199,    1],\n        [   0,    0, 2170, 2182, 2198, 2191,    1]])\ntensor([[ True,  True, False,  True,  True,  True,  True],\n        [False, False,  True,  True,  True,  True,  True]])",
+  "pieces": [
+   {
+    "text": "tensor(True)\ntensor([[2173, 2180,    0, 2192, 2183, 2199,    1],\n        [   0,    0, 2170, 2182, 2198, 2191,    1]])\ntensor([[ True,  True, False,  True,  True,  True,  True],\n        [False, False,  True,  True,  True,  True,  True]])"
+   }
+  ]
+ },
+ "c1_bins": {
+  "code": "centers = torch.linspace(-15, 15, 4093)\nedges = (centers[1:] + centers[:-1]) / 2\nmy_ids = torch.bucketize(y / scale, edges) + 3  # first bin gets id 3\n\nprint(torch.equal(my_ids, token_ids[0, :-1]))\nprint(torch.bucketize(torch.tensor(0.0), edges) + 3)  # the token of a scaled 0\nprint(centers[1] - centers[0])  # bin width in scaled units",
+  "html": "centers = torch.linspace(-<span class=\"hljs-number\">15</span>, <span class=\"hljs-number\">15</span>, <span class=\"hljs-number\">4093</span>)\nedges = (centers[<span class=\"hljs-number\">1</span>:] + centers[:-<span class=\"hljs-number\">1</span>]) / <span class=\"hljs-number\">2</span>\nmy_ids = torch.bucketize(y / scale, edges) + <span class=\"hljs-number\">3</span>  <span class=\"hljs-comment\"># first bin gets id 3</span>\n\n<span class=\"hljs-built_in\">print</span>(torch.equal(my_ids, token_ids[<span class=\"hljs-number\">0</span>, :-<span class=\"hljs-number\">1</span>]))\n<span class=\"hljs-built_in\">print</span>(torch.bucketize(torch.tensor(<span class=\"hljs-number\">0.0</span>), edges) + <span class=\"hljs-number\">3</span>)  <span class=\"hljs-comment\"># the token of a scaled 0</span>\n<span class=\"hljs-built_in\">print</span>(centers[<span class=\"hljs-number\">1</span>] - centers[<span class=\"hljs-number\">0</span>])  <span class=\"hljs-comment\"># bin width in scaled units</span>",
+  "output": "True\ntensor(2049)\ntensor(0.0073)",
+  "pieces": [
+   {
+    "text": "True\ntensor(2049)\ntensor(0.0073)"
+   }
+  ]
+ },
+ "c1_roundtrip": {
+  "code": "decoded = centers[my_ids - 3] * scale\nprint((centers[1] - centers[0]) / 2 * scale)  # worst case: half a bin, in passengers\nprint((decoded - y).abs().max())  # what we actually get",
+  "html": "decoded = centers[my_ids - <span class=\"hljs-number\">3</span>] * scale\n<span class=\"hljs-built_in\">print</span>((centers[<span class=\"hljs-number\">1</span>] - centers[<span class=\"hljs-number\">0</span>]) / <span class=\"hljs-number\">2</span> * scale)  <span class=\"hljs-comment\"># worst case: half a bin, in passengers</span>\n<span class=\"hljs-built_in\">print</span>((decoded - y).<span class=\"hljs-built_in\">abs</span>().<span class=\"hljs-built_in\">max</span>())  <span class=\"hljs-comment\"># what we actually get</span>",
+  "output": "tensor([1.0276])\ntensor(1.0236)",
+  "pieces": [
+   {
+    "text": "tensor([1.0276])\ntensor(1.0236)"
+   }
+  ]
+ },
+ "c1_encode": {
+  "code": "embeddings, _ = chronos.embed(y)\nprint(embeddings.shape)",
+  "html": "embeddings, _ = chronos.embed(y)\n<span class=\"hljs-built_in\">print</span>(embeddings.shape)",
+  "output": "torch.Size([1, 145, 512])",
+  "pieces": [
+   {
+    "text": "torch.Size([1, 145, 512])"
+   }
+  ]
+ },
+ "c1_next": {
+  "code": "t5 = chronos.model.model\nstart = torch.tensor([[0]])  # T5 starts decoding with the PAD token\nlogits = t5(\n    input_ids=token_ids, attention_mask=attention_mask, decoder_input_ids=start\n).logits\nprobs = logits[0, -1].softmax(dim=-1)\nprint(logits.shape)\n\ntop = probs.topk(5)\nfor p, token in zip(top.values, top.indices):\n    value = float(centers[token - 3] * scale)\n    print(f\"token {int(token)}: {value:.1f} passengers, p = {float(p):.3f}\")",
+  "html": "t5 = chronos.model.model\nstart = torch.tensor([[<span class=\"hljs-number\">0</span>]])  <span class=\"hljs-comment\"># T5 starts decoding with the PAD token</span>\nlogits = t5(\n    input_ids=token_ids, attention_mask=attention_mask, decoder_input_ids=start\n).logits\nprobs = logits[<span class=\"hljs-number\">0</span>, -<span class=\"hljs-number\">1</span>].softmax(dim=-<span class=\"hljs-number\">1</span>)\n<span class=\"hljs-built_in\">print</span>(logits.shape)\n\ntop = probs.topk(<span class=\"hljs-number\">5</span>)\n<span class=\"hljs-keyword\">for</span> p, token <span class=\"hljs-keyword\">in</span> <span class=\"hljs-built_in\">zip</span>(top.values, top.indices):\n    value = <span class=\"hljs-built_in\">float</span>(centers[token - <span class=\"hljs-number\">3</span>] * scale)\n    <span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;token {int(token)}: {value:.1f} passengers, p = {float(p):.3f}&quot;</span>)",
+  "output": "torch.Size([1, 1, 4096])\ntoken 2262: 437.7 passengers, p = 0.098\ntoken 2264: 441.8 passengers, p = 0.096\ntoken 2263: 439.8 passengers, p = 0.094\ntoken 2261: 435.7 passengers, p = 0.093\ntoken 2265: 443.9 passengers, p = 0.083",
+  "pieces": [
+   {
+    "text": "torch.Size([1, 1, 4096])\ntoken 2262: 437.7 passengers, p = 0.098\ntoken 2264: 441.8 passengers, p = 0.096\ntoken 2263: 439.8 passengers, p = 0.094\ntoken 2261: 435.7 passengers, p = 0.093\ntoken 2265: 443.9 passengers, p = 0.083"
+   }
+  ]
+ },
+ "c1_interval": {
+  "code": "order = probs.argsort(descending=True)  # most probable tokens first\nmass = probs[order].cumsum(dim=0)\nkeep = order[: int((mass < 0.8).sum()) + 1]  # until they cover 80%\nprint(len(keep), float(probs[keep].sum()))\n\nvalues = centers[keep - 3] * scale\nprint(f\"{float(values.min()):.1f} to {float(values.max()):.1f} passengers\")\nprint(keep.sort().values)",
+  "html": "order = probs.argsort(descending=<span class=\"hljs-literal\">True</span>)  <span class=\"hljs-comment\"># most probable tokens first</span>\nmass = probs[order].cumsum(dim=<span class=\"hljs-number\">0</span>)\nkeep = order[: <span class=\"hljs-built_in\">int</span>((mass &lt; <span class=\"hljs-number\">0.8</span>).<span class=\"hljs-built_in\">sum</span>()) + <span class=\"hljs-number\">1</span>]  <span class=\"hljs-comment\"># until they cover 80%</span>\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-built_in\">len</span>(keep), <span class=\"hljs-built_in\">float</span>(probs[keep].<span class=\"hljs-built_in\">sum</span>()))\n\nvalues = centers[keep - <span class=\"hljs-number\">3</span>] * scale\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;{float(values.min()):.1f} to {float(values.max()):.1f} passengers&quot;</span>)\n<span class=\"hljs-built_in\">print</span>(keep.sort().values)",
+  "output": "11 0.81275874376297\n429.5 to 450.0 passengers\ntensor([2258, 2259, 2260, 2261, 2262, 2263, 2264, 2265, 2266, 2267, 2268])",
+  "pieces": [
+   {
+    "text": "11 0.81275874376297\n429.5 to 450.0 passengers\ntensor([2258, 2259, 2260, 2261, 2262, 2263, 2264, 2265, 2266, 2267, 2268])"
+   }
+  ]
+ },
+ "c1_loss": {
+  "code": "context, future = y[:80], y[80:144]  # 64 = prediction_length during training\nids, mask, s = tokenizer.context_input_transform(context[None])\nlabels, labels_mask = tokenizer.label_input_transform(future[None], s)\nlabels[labels_mask == 0] = -100  # ignored by the loss\n\nout = t5(input_ids=ids, attention_mask=mask, labels=labels)\nprint(labels.shape, out.logits.shape)\nprint(out.loss)",
+  "html": "context, future = y[:<span class=\"hljs-number\">80</span>], y[<span class=\"hljs-number\">80</span>:<span class=\"hljs-number\">144</span>]  <span class=\"hljs-comment\"># 64 = prediction_length during training</span>\nids, mask, s = tokenizer.context_input_transform(context[<span class=\"hljs-literal\">None</span>])\nlabels, labels_mask = tokenizer.label_input_transform(future[<span class=\"hljs-literal\">None</span>], s)\nlabels[labels_mask == <span class=\"hljs-number\">0</span>] = -<span class=\"hljs-number\">100</span>  <span class=\"hljs-comment\"># ignored by the loss</span>\n\nout = t5(input_ids=ids, attention_mask=mask, labels=labels)\n<span class=\"hljs-built_in\">print</span>(labels.shape, out.logits.shape)\n<span class=\"hljs-built_in\">print</span>(out.loss)",
+  "output": "torch.Size([1, 65]) torch.Size([1, 65, 4096])\ntensor(3.6055, grad_fn=<NllLossBackward0>)",
+  "pieces": [
+   {
+    "text": "torch.Size([1, 65]) torch.Size([1, 65, 4096])\ntensor(3.6055, grad_fn=<NllLossBackward0>)"
+   }
+  ]
+ },
+ "c1_loss_manual": {
+  "code": "log_probs = out.logits[0].log_softmax(dim=-1)\nprint(-log_probs[torch.arange(65), labels[0]].mean())",
+  "html": "log_probs = out.logits[<span class=\"hljs-number\">0</span>].log_softmax(dim=-<span class=\"hljs-number\">1</span>)\n<span class=\"hljs-built_in\">print</span>(-log_probs[torch.arange(<span class=\"hljs-number\">65</span>), labels[<span class=\"hljs-number\">0</span>]].mean())",
+  "output": "tensor(3.6055, grad_fn=<NegBackward0>)",
+  "pieces": [
+   {
+    "text": "tensor(3.6055, grad_fn=<NegBackward0>)"
+   }
+  ]
+ },
+ "kernelsynth": {
+  "code": "import functools\nimport numpy as np\nfrom sklearn.gaussian_process.kernels import (\n    RBF,\n    ConstantKernel,\n    DotProduct,\n    ExpSineSquared,\n    RationalQuadratic,\n    WhiteKernel,\n)\n\nLENGTH = 1024\nKERNEL_BANK = [\n    *[\n        ExpSineSquared(periodicity=p / LENGTH)\n        for p in [24, 48, 96, 168, 7, 30, 365, 12, 52]\n    ],\n    *[DotProduct(sigma_0=s) for s in [0.0, 1.0, 10.0]],\n    *[RBF(length_scale=l) for l in [0.1, 1.0, 10.0]],\n    *[RationalQuadratic(alpha=a) for a in [0.1, 1.0, 10.0]],\n    *[WhiteKernel(noise_level=n) for n in [0.1, 1.0]],\n    ConstantKernel(),\n]\n\n\ndef kernel_synth(rng, max_kernels=5):\n    n = rng.integers(1, max_kernels + 1)\n    picked = rng.choice(KERNEL_BANK, n, replace=True)\n    combine = lambda a, b: a + b if rng.random() < 0.5 else a * b\n    kernel = functools.reduce(combine, picked)\n    x = np.linspace(0, 1, LENGTH)[:, None]\n    series = rng.multivariate_normal(np.zeros(LENGTH), kernel(x), method=\"eigh\")\n    return kernel, series\n\n\nrng = np.random.default_rng(3)\nkernel, series = kernel_synth(rng)\nprint(kernel)\nprint(series.shape)",
+  "html": "<span class=\"hljs-keyword\">import</span> functools\n<span class=\"hljs-keyword\">import</span> numpy <span class=\"hljs-keyword\">as</span> np\n<span class=\"hljs-keyword\">from</span> sklearn.gaussian_process.kernels <span class=\"hljs-keyword\">import</span> (\n    RBF,\n    ConstantKernel,\n    DotProduct,\n    ExpSineSquared,\n    RationalQuadratic,\n    WhiteKernel,\n)\n\nLENGTH = <span class=\"hljs-number\">1024</span>\nKERNEL_BANK = [\n    *[\n        ExpSineSquared(periodicity=p / LENGTH)\n        <span class=\"hljs-keyword\">for</span> p <span class=\"hljs-keyword\">in</span> [<span class=\"hljs-number\">24</span>, <span class=\"hljs-number\">48</span>, <span class=\"hljs-number\">96</span>, <span class=\"hljs-number\">168</span>, <span class=\"hljs-number\">7</span>, <span class=\"hljs-number\">30</span>, <span class=\"hljs-number\">365</span>, <span class=\"hljs-number\">12</span>, <span class=\"hljs-number\">52</span>]\n    ],\n    *[DotProduct(sigma_0=s) <span class=\"hljs-keyword\">for</span> s <span class=\"hljs-keyword\">in</span> [<span class=\"hljs-number\">0.0</span>, <span class=\"hljs-number\">1.0</span>, <span class=\"hljs-number\">10.0</span>]],\n    *[RBF(length_scale=l) <span class=\"hljs-keyword\">for</span> l <span class=\"hljs-keyword\">in</span> [<span class=\"hljs-number\">0.1</span>, <span class=\"hljs-number\">1.0</span>, <span class=\"hljs-number\">10.0</span>]],\n    *[RationalQuadratic(alpha=a) <span class=\"hljs-keyword\">for</span> a <span class=\"hljs-keyword\">in</span> [<span class=\"hljs-number\">0.1</span>, <span class=\"hljs-number\">1.0</span>, <span class=\"hljs-number\">10.0</span>]],\n    *[WhiteKernel(noise_level=n) <span class=\"hljs-keyword\">for</span> n <span class=\"hljs-keyword\">in</span> [<span class=\"hljs-number\">0.1</span>, <span class=\"hljs-number\">1.0</span>]],\n    ConstantKernel(),\n]\n\n\n<span class=\"hljs-keyword\">def</span> <span class=\"hljs-title\">kernel_synth</span>(rng, max_kernels=<span class=\"hljs-number\">5</span>):\n    n = rng.integers(<span class=\"hljs-number\">1</span>, max_kernels + <span class=\"hljs-number\">1</span>)\n    picked = rng.choice(KERNEL_BANK, n, replace=<span class=\"hljs-literal\">True</span>)\n    combine = <span class=\"hljs-keyword\">lambda</span> a, b: a + b <span class=\"hljs-keyword\">if</span> rng.random() &lt; <span class=\"hljs-number\">0.5</span> <span class=\"hljs-keyword\">else</span> a * b\n    kernel = functools.reduce(combine, picked)\n    x = np.linspace(<span class=\"hljs-number\">0</span>, <span class=\"hljs-number\">1</span>, LENGTH)[:, <span class=\"hljs-literal\">None</span>]\n    series = rng.multivariate_normal(np.zeros(LENGTH), kernel(x), method=<span class=\"hljs-string\">&quot;eigh&quot;</span>)\n    <span class=\"hljs-keyword\">return</span> kernel, series\n\n\nrng = np.random.default_rng(<span class=\"hljs-number\">3</span>)\nkernel, series = kernel_synth(rng)\n<span class=\"hljs-built_in\">print</span>(kernel)\n<span class=\"hljs-built_in\">print</span>(series.shape)",
+  "output": "ExpSineSquared(length_scale=1, periodicity=0.0469) * ExpSineSquared(length_scale=1, periodicity=0.164) + ExpSineSquared(length_scale=1, periodicity=0.00684) + ExpSineSquared(length_scale=1, periodicity=0.164) + RationalQuadratic(alpha=1, length_scale=1)\n(1024,)",
+  "pieces": [
+   {
+    "text": "ExpSineSquared(length_scale=1, periodicity=0.0469) * ExpSineSquared(length_scale=1, periodicity=0.164) + ExpSineSquared(length_scale=1, periodicity=0.00684) + ExpSineSquared(length_scale=1, periodicity=0.164) + RationalQuadratic(alpha=1, length_scale=1)\n(1024,)"
+   }
+  ]
+ },
+ "tsmixup": {
+  "code": "def ts_mixup(pool, rng, k_max=3, alpha=1.5, min_len=128, max_len=2048):\n    k = rng.integers(1, k_max + 1)\n    picked = [pool[i] for i in rng.integers(len(pool), size=k)]\n    # the paper draws the length first, here it must also fit the shortest series\n    length = rng.integers(min_len, min(max_len, *map(len, picked)) + 1)\n    weights = rng.dirichlet([alpha] * k)\n    mixed = np.zeros(length)\n    for w, x in zip(weights, picked):\n        start = rng.integers(0, len(x) - length + 1)\n        x = x[start : start + length]\n        mixed += w * x / np.abs(x).mean()  # mean scaling, so all series count the same\n    return weights, mixed\n\n\nrng_more = np.random.default_rng(11)\nsynth_examples = [kernel_synth(rng_more) for _ in range(3)]\npool = [series, *[s for _, s in synth_examples]]\nweights, mixed = ts_mixup(pool, np.random.default_rng(1))\nprint(weights.round(2), mixed.shape)",
+  "html": "<span class=\"hljs-keyword\">def</span> <span class=\"hljs-title\">ts_mixup</span>(pool, rng, k_max=<span class=\"hljs-number\">3</span>, alpha=<span class=\"hljs-number\">1.5</span>, min_len=<span class=\"hljs-number\">128</span>, max_len=<span class=\"hljs-number\">2048</span>):\n    k = rng.integers(<span class=\"hljs-number\">1</span>, k_max + <span class=\"hljs-number\">1</span>)\n    picked = [pool[i] <span class=\"hljs-keyword\">for</span> i <span class=\"hljs-keyword\">in</span> rng.integers(<span class=\"hljs-built_in\">len</span>(pool), size=k)]\n    <span class=\"hljs-comment\"># the paper draws the length first, here it must also fit the shortest series</span>\n    length = rng.integers(min_len, <span class=\"hljs-built_in\">min</span>(max_len, *<span class=\"hljs-built_in\">map</span>(<span class=\"hljs-built_in\">len</span>, picked)) + <span class=\"hljs-number\">1</span>)\n    weights = rng.dirichlet([alpha] * k)\n    mixed = np.zeros(length)\n    <span class=\"hljs-keyword\">for</span> w, x <span class=\"hljs-keyword\">in</span> <span class=\"hljs-built_in\">zip</span>(weights, picked):\n        start = rng.integers(<span class=\"hljs-number\">0</span>, <span class=\"hljs-built_in\">len</span>(x) - length + <span class=\"hljs-number\">1</span>)\n        x = x[start : start + length]\n        mixed += w * x / np.<span class=\"hljs-built_in\">abs</span>(x).mean()  <span class=\"hljs-comment\"># mean scaling, so all series count the same</span>\n    <span class=\"hljs-keyword\">return</span> weights, mixed\n\n\nrng_more = np.random.default_rng(<span class=\"hljs-number\">11</span>)\nsynth_examples = [kernel_synth(rng_more) <span class=\"hljs-keyword\">for</span> _ <span class=\"hljs-keyword\">in</span> <span class=\"hljs-built_in\">range</span>(<span class=\"hljs-number\">3</span>)]\npool = [series, *[s <span class=\"hljs-keyword\">for</span> _, s <span class=\"hljs-keyword\">in</span> synth_examples]]\nweights, mixed = ts_mixup(pool, np.random.default_rng(<span class=\"hljs-number\">1</span>))\n<span class=\"hljs-built_in\">print</span>(weights.<span class=\"hljs-built_in\">round</span>(<span class=\"hljs-number\">2</span>), mixed.shape)",
+  "output": "[0.39 0.61] (980,)",
+  "pieces": [
+   {
+    "text": "[0.39 0.61] (980,)"
+   }
+  ]
+ },
+ "c1_predict": {
+  "code": "torch.manual_seed(0)\nsamples = chronos.predict(y, prediction_length=24)\nprint(samples.shape)\n\nlow, median, high = samples[0].quantile(torch.tensor([0.1, 0.5, 0.9]), dim=0)\nprint(median[:6].round())",
+  "html": "torch.manual_seed(<span class=\"hljs-number\">0</span>)\nsamples = chronos.predict(y, prediction_length=<span class=\"hljs-number\">24</span>)\n<span class=\"hljs-built_in\">print</span>(samples.shape)\n\nlow, median, high = samples[<span class=\"hljs-number\">0</span>].quantile(torch.tensor([<span class=\"hljs-number\">0.1</span>, <span class=\"hljs-number\">0.5</span>, <span class=\"hljs-number\">0.9</span>]), dim=<span class=\"hljs-number\">0</span>)\n<span class=\"hljs-built_in\">print</span>(median[:<span class=\"hljs-number\">6</span>].<span class=\"hljs-built_in\">round</span>())",
+  "output": "torch.Size([1, 20, 24])\ntensor([441., 417., 458., 477., 496., 571.])",
+  "pieces": [
+   {
+    "text": "torch.Size([1, 20, 24])\ntensor([441., 417., 458., 477., 496., 571.])"
+   }
+  ]
+ }
+}

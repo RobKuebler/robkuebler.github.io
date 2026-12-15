@@ -438,7 +438,7 @@ Each of the 12 encoder blocks (of the 120M model) has three layers:
 1. **Group attention**: self-attention along the **batch axis**. At each position $t$, the token of row $i$ looks at the tokens of all rows $j$ at the same position $t$, but only if row $j$ is in the same group: $g_i = g_j$. Here, a rentals patch can look at the `holiday`, `workingday`, `weather`, `temp` and `casual` patches of the same days.
 1. A **feed-forward** layer.
 
-Let us look at real attention weights. I put both windows into one batch, 12 rows with the group ids 0 and 1, ran the model with `output_attentions=True`, and picked one token: the future patch of the rentals of 2012. Click through the steps to see its time attention and its group attention in the first encoder block.
+Let us look at real attention weights. I put both windows into one batch, 12 rows with the group ids 0 and 1, ran the model with `output_attentions=True`, and picked one token: the future patch of the rentals of 2012. Follow the steps to see its time attention and its group attention in the first encoder block.
 
 @dg c2att | The attention weights of the rentals future patch of 2012 in the first encoder block, averaged over the 12 heads. The 2011 window is folded into one row.
 

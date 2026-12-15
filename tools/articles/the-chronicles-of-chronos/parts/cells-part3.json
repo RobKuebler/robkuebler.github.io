@@ -1,0 +1,123 @@
+{
+ "c2_data": {
+  "code": "import io\nimport urllib.request\nimport zipfile\n\nimport pandas as pd\nimport torch\nfrom chronos import Chronos2Pipeline\n\nchronos2 = Chronos2Pipeline.from_pretrained(\n    \"amazon/chronos-2\", device_map=\"cpu\", dtype=torch.float32\n)\nurl = \"https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip\"\nwith zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(url).read())) as z:\n    day = pd.read_csv(z.open(\"day.csv\"), parse_dates=[\"dteday\"])\nday = day.rename(\n    columns={\"dteday\": \"timestamp\", \"cnt\": \"rentals\", \"weathersit\": \"weather\"}\n)\n\n# two windows of 120 + 14 days, one ending on December 31, 2012, one a year earlier\ncolumns = [\n    \"id\",\n    \"timestamp\",\n    \"rentals\",\n    \"holiday\",\n    \"workingday\",\n    \"weather\",\n    \"temp\",\n    \"casual\",\n]\nwindows = [\n    day[day[\"timestamp\"].dt.year == y].tail(134).assign(id=str(y)) for y in [2012, 2011]\n]\ndata = pd.concat(windows, ignore_index=True)[columns]\ntrain = data.groupby(\"id\", sort=False).head(120)  # August 20 to December 17\ntest = data.groupby(\"id\", sort=False).tail(14)  # December 18 to 31\nwith pd.option_context(\"display.precision\", 2):\n    print(train.head())",
+  "html": "<span class=\"hljs-keyword\">import</span> io\n<span class=\"hljs-keyword\">import</span> urllib.request\n<span class=\"hljs-keyword\">import</span> zipfile\n\n<span class=\"hljs-keyword\">import</span> pandas <span class=\"hljs-keyword\">as</span> pd\n<span class=\"hljs-keyword\">import</span> torch\n<span class=\"hljs-keyword\">from</span> chronos <span class=\"hljs-keyword\">import</span> Chronos2Pipeline\n\nchronos2 = Chronos2Pipeline.from_pretrained(\n    <span class=\"hljs-string\">&quot;amazon/chronos-2&quot;</span>, device_map=<span class=\"hljs-string\">&quot;cpu&quot;</span>, dtype=torch.float32\n)\nurl = <span class=\"hljs-string\">&quot;https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip&quot;</span>\n<span class=\"hljs-keyword\">with</span> zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(url).read())) <span class=\"hljs-keyword\">as</span> z:\n    day = pd.read_csv(z.<span class=\"hljs-built_in\">open</span>(<span class=\"hljs-string\">&quot;day.csv&quot;</span>), parse_dates=[<span class=\"hljs-string\">&quot;dteday&quot;</span>])\nday = day.rename(\n    columns={<span class=\"hljs-string\">&quot;dteday&quot;</span>: <span class=\"hljs-string\">&quot;timestamp&quot;</span>, <span class=\"hljs-string\">&quot;cnt&quot;</span>: <span class=\"hljs-string\">&quot;rentals&quot;</span>, <span class=\"hljs-string\">&quot;weathersit&quot;</span>: <span class=\"hljs-string\">&quot;weather&quot;</span>}\n)\n\n<span class=\"hljs-comment\"># two windows of 120 + 14 days, one ending on December 31, 2012, one a year earlier</span>\ncolumns = [\n    <span class=\"hljs-string\">&quot;id&quot;</span>,\n    <span class=\"hljs-string\">&quot;timestamp&quot;</span>,\n    <span class=\"hljs-string\">&quot;rentals&quot;</span>,\n    <span class=\"hljs-string\">&quot;holiday&quot;</span>,\n    <span class=\"hljs-string\">&quot;workingday&quot;</span>,\n    <span class=\"hljs-string\">&quot;weather&quot;</span>,\n    <span class=\"hljs-string\">&quot;temp&quot;</span>,\n    <span class=\"hljs-string\">&quot;casual&quot;</span>,\n]\nwindows = [\n    day[day[<span class=\"hljs-string\">&quot;timestamp&quot;</span>].dt.year == y].tail(<span class=\"hljs-number\">134</span>).assign(<span class=\"hljs-built_in\">id</span>=<span class=\"hljs-built_in\">str</span>(y)) <span class=\"hljs-keyword\">for</span> y <span class=\"hljs-keyword\">in</span> [<span class=\"hljs-number\">2012</span>, <span class=\"hljs-number\">2011</span>]\n]\ndata = pd.concat(windows, ignore_index=<span class=\"hljs-literal\">True</span>)[columns]\ntrain = data.groupby(<span class=\"hljs-string\">&quot;id&quot;</span>, sort=<span class=\"hljs-literal\">False</span>).head(<span class=\"hljs-number\">120</span>)  <span class=\"hljs-comment\"># August 20 to December 17</span>\ntest = data.groupby(<span class=\"hljs-string\">&quot;id&quot;</span>, sort=<span class=\"hljs-literal\">False</span>).tail(<span class=\"hljs-number\">14</span>)  <span class=\"hljs-comment\"># December 18 to 31</span>\n<span class=\"hljs-keyword\">with</span> pd.option_context(<span class=\"hljs-string\">&quot;display.precision&quot;</span>, <span class=\"hljs-number\">2</span>):\n    <span class=\"hljs-built_in\">print</span>(train.head())",
+  "output": "     id  timestamp  rentals  holiday  workingday  weather  temp  casual\n0  2012 2012-08-20     6530        0           1        2  0.64    1026\n1  2012 2012-08-21     7006        0           1        1  0.65    1081\n2  2012 2012-08-22     7375        0           1        1  0.67    1094\n3  2012 2012-08-23     7765        0           1        1  0.70    1363\n4  2012 2012-08-24     7582        0           1        2  0.70    1325",
+  "pieces": [
+   {
+    "table": {
+     "kind": "pandas",
+     "index": 1,
+     "head": [
+      "",
+      "id",
+      "timestamp",
+      "rentals",
+      "holiday",
+      "workingday",
+      "weather",
+      "temp",
+      "casual"
+     ],
+     "rows": [
+      [
+       "0",
+       "2012",
+       "2012-08-20",
+       "6530",
+       "0",
+       "1",
+       "2",
+       "0.64",
+       "1026"
+      ],
+      [
+       "1",
+       "2012",
+       "2012-08-21",
+       "7006",
+       "0",
+       "1",
+       "1",
+       "0.65",
+       "1081"
+      ],
+      [
+       "2",
+       "2012",
+       "2012-08-22",
+       "7375",
+       "0",
+       "1",
+       "1",
+       "0.67",
+       "1094"
+      ],
+      [
+       "3",
+       "2012",
+       "2012-08-23",
+       "7765",
+       "0",
+       "1",
+       "1",
+       "0.70",
+       "1363"
+      ],
+      [
+       "4",
+       "2012",
+       "2012-08-24",
+       "7582",
+       "0",
+       "1",
+       "2",
+       "0.70",
+       "1325"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "c2_predict": {
+  "code": "kwargs = {\n    \"prediction_length\": 14,\n    \"id_column\": \"id\",\n    \"timestamp_column\": \"timestamp\",\n    \"target\": \"rentals\",\n}\nfuture_df = test.drop(columns=[\"rentals\", \"casual\"])  # only the known future\nall_cov = chronos2.predict_df(train, future_df=future_df, **kwargs)\nno_cov = chronos2.predict_df(train[[\"id\", \"timestamp\", \"rentals\"]], **kwargs)\n\nfor name, pred in [(\"all covariates\", all_cov), (\"no covariates\", no_cov)]:\n    mae = abs(pred[\"predictions\"].values - test[\"rentals\"].values).mean()\n    print(f\"{name}: MAE = {mae:.0f}\")",
+  "html": "kwargs = {\n    <span class=\"hljs-string\">&quot;prediction_length&quot;</span>: <span class=\"hljs-number\">14</span>,\n    <span class=\"hljs-string\">&quot;id_column&quot;</span>: <span class=\"hljs-string\">&quot;id&quot;</span>,\n    <span class=\"hljs-string\">&quot;timestamp_column&quot;</span>: <span class=\"hljs-string\">&quot;timestamp&quot;</span>,\n    <span class=\"hljs-string\">&quot;target&quot;</span>: <span class=\"hljs-string\">&quot;rentals&quot;</span>,\n}\nfuture_df = test.drop(columns=[<span class=\"hljs-string\">&quot;rentals&quot;</span>, <span class=\"hljs-string\">&quot;casual&quot;</span>])  <span class=\"hljs-comment\"># only the known future</span>\nall_cov = chronos2.predict_df(train, future_df=future_df, **kwargs)\nno_cov = chronos2.predict_df(train[[<span class=\"hljs-string\">&quot;id&quot;</span>, <span class=\"hljs-string\">&quot;timestamp&quot;</span>, <span class=\"hljs-string\">&quot;rentals&quot;</span>]], **kwargs)\n\n<span class=\"hljs-keyword\">for</span> name, pred <span class=\"hljs-keyword\">in</span> [(<span class=\"hljs-string\">&quot;all covariates&quot;</span>, all_cov), (<span class=\"hljs-string\">&quot;no covariates&quot;</span>, no_cov)]:\n    mae = <span class=\"hljs-built_in\">abs</span>(pred[<span class=\"hljs-string\">&quot;predictions&quot;</span>].values - test[<span class=\"hljs-string\">&quot;rentals&quot;</span>].values).mean()\n    <span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;{name}: MAE = {mae:.0f}&quot;</span>)",
+  "output": "all covariates: MAE = 1674\nno covariates: MAE = 1914",
+  "pieces": [
+   {
+    "text": "all covariates: MAE = 1674\nno covariates: MAE = 1914"
+   }
+  ]
+ },
+ "c2_tensors": {
+  "code": "known = [\"holiday\", \"workingday\", \"weather\", \"temp\"]\nbikes = train[train[\"id\"] == \"2012\"]  # 120 days up to December 17, 2012\nfuture = test[test[\"id\"] == \"2012\"]  # the next 14 days\n\ncontext = torch.tensor(bikes[[\"rentals\", *known, \"casual\"]].values.T)  # (6, 120)\nfuture_covariates = torch.full((6, 14), torch.nan)  # NaN: unknown\nfuture_covariates[1:5] = torch.tensor(future[known].values.T)  # the known future\ngroup_ids = torch.zeros(6, dtype=torch.long)  # one group: the six rows see each other\n\nprint(context.shape, future_covariates.shape)\nprint(future_covariates[:, :3])  # the first 3 days",
+  "html": "known = [<span class=\"hljs-string\">&quot;holiday&quot;</span>, <span class=\"hljs-string\">&quot;workingday&quot;</span>, <span class=\"hljs-string\">&quot;weather&quot;</span>, <span class=\"hljs-string\">&quot;temp&quot;</span>]\nbikes = train[train[<span class=\"hljs-string\">&quot;id&quot;</span>] == <span class=\"hljs-string\">&quot;2012&quot;</span>]  <span class=\"hljs-comment\"># 120 days up to December 17, 2012</span>\nfuture = test[test[<span class=\"hljs-string\">&quot;id&quot;</span>] == <span class=\"hljs-string\">&quot;2012&quot;</span>]  <span class=\"hljs-comment\"># the next 14 days</span>\n\ncontext = torch.tensor(bikes[[<span class=\"hljs-string\">&quot;rentals&quot;</span>, *known, <span class=\"hljs-string\">&quot;casual&quot;</span>]].values.T)  <span class=\"hljs-comment\"># (6, 120)</span>\nfuture_covariates = torch.full((<span class=\"hljs-number\">6</span>, <span class=\"hljs-number\">14</span>), torch.nan)  <span class=\"hljs-comment\"># NaN: unknown</span>\nfuture_covariates[<span class=\"hljs-number\">1</span>:<span class=\"hljs-number\">5</span>] = torch.tensor(future[known].values.T)  <span class=\"hljs-comment\"># the known future</span>\ngroup_ids = torch.zeros(<span class=\"hljs-number\">6</span>, dtype=torch.long)  <span class=\"hljs-comment\"># one group: the six rows see each other</span>\n\n<span class=\"hljs-built_in\">print</span>(context.shape, future_covariates.shape)\n<span class=\"hljs-built_in\">print</span>(future_covariates[:, :<span class=\"hljs-number\">3</span>])  <span class=\"hljs-comment\"># the first 3 days</span>",
+  "output": "torch.Size([6, 120]) torch.Size([6, 14])\ntensor([[   nan,    nan,    nan],\n        [0.0000, 0.0000, 0.0000],\n        [1.0000, 1.0000, 1.0000],\n        [1.0000, 1.0000, 2.0000],\n        [0.4108, 0.3325, 0.3300],\n        [   nan,    nan,    nan]])",
+  "pieces": [
+   {
+    "text": "torch.Size([6, 120]) torch.Size([6, 14])\ntensor([[   nan,    nan,    nan],\n        [0.0000, 0.0000, 0.0000],\n        [1.0000, 1.0000, 1.0000],\n        [1.0000, 1.0000, 2.0000],\n        [0.4108, 0.3325, 0.3300],\n        [   nan,    nan,    nan]])"
+   }
+  ]
+ },
+ "c2_shapes": {
+  "code": "model2 = chronos2.model\nseen = []\n\n\ndef show_shapes(name):\n    def hook(module, args, kwargs, output):\n        x = args[0] if args else kwargs[\"inputs_embeds\"]\n        out = output if torch.is_tensor(output) else output[0]\n        seen.append(f\"{name}: {tuple(x.shape)} -> {tuple(out.shape)}\")\n\n    return hook\n\n\nfor name in [\"input_patch_embedding\", \"encoder\", \"output_patch_embedding\"]:\n    getattr(model2, name).register_forward_hook(show_shapes(name), with_kwargs=True)\nout = model2(\n    context=context,\n    future_covariates=future_covariates,\n    group_ids=group_ids,\n    num_output_patches=1,  # 1 x 16 >= 14 steps\n)\nprint(*seen, sep=\"\\n\")\nprint(out.quantile_preds.shape)",
+  "html": "model2 = chronos2.model\nseen = []\n\n\n<span class=\"hljs-keyword\">def</span> <span class=\"hljs-title\">show_shapes</span>(name):\n    <span class=\"hljs-keyword\">def</span> <span class=\"hljs-title\">hook</span>(module, args, kwargs, output):\n        x = args[<span class=\"hljs-number\">0</span>] <span class=\"hljs-keyword\">if</span> args <span class=\"hljs-keyword\">else</span> kwargs[<span class=\"hljs-string\">&quot;inputs_embeds&quot;</span>]\n        out = output <span class=\"hljs-keyword\">if</span> torch.is_tensor(output) <span class=\"hljs-keyword\">else</span> output[<span class=\"hljs-number\">0</span>]\n        seen.append(<span class=\"hljs-string\">f&quot;{name}: {tuple(x.shape)} -&gt; {tuple(out.shape)}&quot;</span>)\n\n    <span class=\"hljs-keyword\">return</span> hook\n\n\n<span class=\"hljs-keyword\">for</span> name <span class=\"hljs-keyword\">in</span> [<span class=\"hljs-string\">&quot;input_patch_embedding&quot;</span>, <span class=\"hljs-string\">&quot;encoder&quot;</span>, <span class=\"hljs-string\">&quot;output_patch_embedding&quot;</span>]:\n    <span class=\"hljs-built_in\">getattr</span>(model2, name).register_forward_hook(show_shapes(name), with_kwargs=<span class=\"hljs-literal\">True</span>)\nout = model2(\n    context=context,\n    future_covariates=future_covariates,\n    group_ids=group_ids,\n    num_output_patches=<span class=\"hljs-number\">1</span>,  <span class=\"hljs-comment\"># 1 x 16 &gt;= 14 steps</span>\n)\n<span class=\"hljs-built_in\">print</span>(*seen, sep=<span class=\"hljs-string\">&quot;\\n&quot;</span>)\n<span class=\"hljs-built_in\">print</span>(out.quantile_preds.shape)",
+  "output": "input_patch_embedding: (6, 8, 48) -> (6, 8, 768)\ninput_patch_embedding: (6, 1, 48) -> (6, 1, 768)\nencoder: (6, 10, 768) -> (6, 10, 768)\noutput_patch_embedding: (6, 1, 768) -> (6, 1, 336)\ntorch.Size([6, 21, 16])",
+  "pieces": [
+   {
+    "text": "input_patch_embedding: (6, 8, 48) -> (6, 8, 768) input_patch_embedding: (6, 1, 48) -> (6, 1, 768) encoder: (6, 10, 768) -> (6, 10, 768) output_patch_embedding: (6, 1, 768) -> (6, 1, 336)\ntorch.Size([6, 21, 16])"
+   }
+  ]
+ },
+ "c2_loss": {
+  "code": "target = torch.full((6, 14), torch.nan)  # NaN: does not count in the loss\ntarget[0] = torch.tensor(future[\"rentals\"].values)  # only the rentals row counts\nout = model2(\n    context=context,\n    future_covariates=future_covariates,\n    group_ids=group_ids,\n    num_output_patches=1,\n    future_target=target,\n)\nprint(out.loss)",
+  "html": "target = torch.full((<span class=\"hljs-number\">6</span>, <span class=\"hljs-number\">14</span>), torch.nan)  <span class=\"hljs-comment\"># NaN: does not count in the loss</span>\ntarget[<span class=\"hljs-number\">0</span>] = torch.tensor(future[<span class=\"hljs-string\">&quot;rentals&quot;</span>].values)  <span class=\"hljs-comment\"># only the rentals row counts</span>\nout = model2(\n    context=context,\n    future_covariates=future_covariates,\n    group_ids=group_ids,\n    num_output_patches=<span class=\"hljs-number\">1</span>,\n    future_target=target,\n)\n<span class=\"hljs-built_in\">print</span>(out.loss)",
+  "output": "tensor(1.3655, grad_fn=<MeanBackward0>)",
+  "pieces": [
+   {
+    "text": "tensor(1.3655, grad_fn=<MeanBackward0>)"
+   }
+  ]
+ }
+}

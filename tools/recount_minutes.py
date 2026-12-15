@@ -32,6 +32,14 @@ for slug, r in meta.items():
     r["minutes"] = m
     page.write_text(re.sub(r"(</time> · )\d+( min read)", rf"\g<1>{m}\2", html, count=1))
     index = re.sub(rf'(href="/writing/{re.escape(slug)}/">.*?· )\d+( min</span>)', rf"\g<1>{m}\2", index, count=1, flags=re.S)
+# the temporary part pages of the Chronos series are not in articles.json
+parts = Path(__file__).resolve().parent / "articles" / "the-chronicles-of-chronos" / "parts" / "parts.json"
+if parts.exists():
+    for r in json.loads(parts.read_text()):
+        page = W / r["slug"] / "index.html"
+        if page.exists():
+            html = page.read_text()
+            page.write_text(re.sub(r"(</time> · )\d+( min read)", rf"\g<1>{minutes(html)}\2", html, count=1))
 (W / "articles.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
 (W / "index.html").write_text(index)
 print(f"{len(meta)} articles, {changed} changed")

@@ -2,6 +2,8 @@
 // Builds writing/<slug>/index.html from source.md + cells.json (written by run_cells.py) and the figure SVGs that
 // tools/plots/build.py renders into tools/plots/out/<slug>/. Run ./build.sh, not this file alone.
 // Metadata (title, subtitle, date, canonical, tags) comes from writing/articles.json.
+// PART=1..4 node build.mjs builds one of the four temporary part pages instead (parts/parts.json, parts/partN.md,
+// parts/cells-partN.json on top of cells.json, see parts/README.md). They are not listed in articles.json.
 //
 // source.md: paragraphs, "## "/"### "/"#### " headings, "> " quote, "1. " lists, $inline$ and $$display$$ math (one line),
 // **bold**, *italic*, `code`, [links](url), and one-line directives:
@@ -22,9 +24,13 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..", "..");
 const SLUG = "the-chronicles-of-chronos";
 const katex = createRequire(import.meta.url)(join(ROOT, "assets/vendor/katex-0.19.1/katex.min.js"));
-const meta = JSON.parse(readFileSync(join(ROOT, "writing/articles.json"), "utf8"))[SLUG];
+const PART = process.env.PART ? Number(process.env.PART) : 0;
+const PARTS = JSON.parse(readFileSync(join(HERE, "parts", "parts.json"), "utf8"));
+const part = PART ? PARTS[PART - 1] : null;
+const meta = part || JSON.parse(readFileSync(join(ROOT, "writing/articles.json"), "utf8"))[SLUG];
 const cells = JSON.parse(readFileSync(join(HERE, "cells.json"), "utf8"));
-const src = readFileSync(join(HERE, "source.md"), "utf8");
+if (part) Object.assign(cells, JSON.parse(readFileSync(join(HERE, "parts", "cells-part" + PART + ".json"), "utf8")));
+const src = readFileSync(part ? join(HERE, "parts", "part" + PART + ".md") : join(HERE, "source.md"), "utf8");
 const PLOTS = join(ROOT, "tools/plots");
 const dgs = JSON.parse(readFileSync(join(HERE, "figures.json"), "utf8"));
 const figs = JSON.parse(readFileSync(join(PLOTS, "out", SLUG, "manifest.json"), "utf8"));
@@ -89,6 +95,13 @@ for (const block of src.split(/\n\s*\n/)) {
 
 const fmtDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 const t = esc(meta.title), sub = esc(meta.subtitle), url = meta.canonical, desc = esc(meta.description);
+const eyebrow = part
+  ? '<p class="eyebrow origin">The Chronicles of Chronos · Part ' + PART + " of " + PARTS.length + "</p>"
+  : '<p class="eyebrow origin">Originally published on <a href="' + url + '">Towards Data Science</a></p>';
+const nb = (p, label) => '<a class="article-end-link" href="/writing/' + p.slug + '/"><span class="small subtle">' + label + '</span><span class="h3">' + esc(p.title) + "</span></a>";
+const endPair = part
+  ? '<div class="article-end-pair">' + (PART > 1 ? nb(PARTS[PART - 2], "Previous part") : "") + (PART < PARTS.length ? nb(PARTS[PART], "Next part") : "") + "</div>"
+  : '<div class="article-end-pair"><a class="article-end-link" href="/writing/tserve/"><span class="small subtle">Older</span><span class="h3">TServe: self-host every forecasting model</span></a></div>';
 const tags = meta.tags.map((g) => '<a class="tag tag--on-brand" href="/writing/?tag=' + encodeURIComponent(g) + '">' + esc(g) + "</a>").join("");
 const page = `<!DOCTYPE html>
 <html lang="en">
@@ -96,7 +109,7 @@ const page = `<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${t} – Robert Kübler</title>
-  <meta name="description" content="${desc}" />
+  <meta name="description" content="${desc}" />${part ? '\n  <meta name="robots" content="noindex" />' : ""}
   <script src="/writing/copy.js" defer></script>
   <script src="/writing/diagrams.js" defer></script>
   <link rel="canonical" href="${url}" />
@@ -132,7 +145,7 @@ const page = `<!DOCTYPE html>
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
-      <p class="eyebrow origin">Originally published on <a href="${url}">Towards Data Science</a></p>
+      ${eyebrow}
       <h1 class="h1">${t}</h1>
       <p class="lead">${sub}</p>
       <p class="meta"><time datetime="${meta.date}">${fmtDate(meta.date)}</time> · ${meta.minutes} min read</p>
@@ -146,7 +159,7 @@ ${out.join("\n")}
       </div>
       <nav class="article-end" aria-label="More writing">
         <a class="btn btn--outline" href="/writing/">All writing</a>
-        <div class="article-end-pair"><a class="article-end-link" href="/writing/tserve/"><span class="small subtle">Older</span><span class="h3">TServe: self-host every forecasting model</span></a></div>
+        ${endPair}
       </nav>
     </div>
   </article>
@@ -170,6 +183,7 @@ ${out.join("\n")}
 </body>
 </html>
 `;
-mkdirSync(join(ROOT, "writing", SLUG), { recursive: true });
-writeFileSync(join(ROOT, "writing", SLUG, "index.html"), page);
-console.log("wrote writing/" + SLUG + "/index.html");
+const OUT = part ? part.slug : SLUG;
+mkdirSync(join(ROOT, "writing", OUT), { recursive: true });
+writeFileSync(join(ROOT, "writing", OUT, "index.html"), page);
+console.log("wrote writing/" + OUT + "/index.html");
