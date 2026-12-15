@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Set every article's reading time the way the reading bar on the page counts it (writing/copy.js):
-all text inside .prose except the h2 headings (KaTeX's hidden MathML and copy buttons removed), at 230 words per minute, rounded up (the bar's "min left" at the top of the page).
+all text inside .prose except the h2 headings (KaTeX's hidden MathML, copy buttons, SVG figure text and inline style/script removed; code blocks count), at 230 words per minute, rounded up (the bar's "min left" at the top of the page).
 Updates "minutes" in writing/articles.json, "N min read" in each article page and "N min" on writing/index.html.
 Usage: python3 -I tools/recount_minutes.py
 """
@@ -16,7 +16,7 @@ def minutes(html):
     words = 0
     for el in prose.find_all(recursive=False):
         if el.name == "h2" or "copy-bar" in el.get("class", []): continue
-        for n in el.select(".katex-mathml, .copy-btn"): n.decompose()
+        for n in el.select(".katex-mathml, .copy-btn, svg, style, script"): n.decompose()
         words += len(el.get_text().split())
     return max(1, math.ceil(words / WPM))
 

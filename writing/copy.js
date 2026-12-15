@@ -135,7 +135,7 @@ function readingBar(prose, heads, navRow) {
   const WPM = 230, SCROLL_SLACK = 6, root = document.documentElement, nav = navRow.parentElement;
   const words = (el) => {
     const t = el.cloneNode(true);
-    t.querySelectorAll('.katex-mathml, .copy-btn').forEach((n) => n.remove());
+    t.querySelectorAll('.katex-mathml, .copy-btn, svg, style, script').forEach((n) => n.remove());
     return (t.textContent.match(/\S+/g) || []).length;
   };
   // One part per h2, plus the intro before the first heading. Each part counts the words up to the next heading.
