@@ -126,7 +126,7 @@ const page = `<!DOCTYPE html>
 <main id="main">
   <section class="page-header" data-theme="dark">
     <div class="container">
-      <p class="eyebrow origin">Originally published on <a href="${url}">Science Spectrum</a></p>
+      <p class="eyebrow origin">Originally published on <a href="${url}">Medium</a></p>
       <h1 class="h1">${t}</h1>
       <p class="lead">${sub}</p>
       <p class="meta"><time datetime="${meta.date}">${fmtDate(meta.date)}</time> · ${meta.minutes} min read</p>
