@@ -1,0 +1,84 @@
+{
+ "params": {
+  "code": "import numpy as np\nfrom scipy import optimize\n\nmean, sd, skew = 1.48, 0.89, 2.61  # measured start-up reaction times in seconds\n\n# the skewness of a lognormal only depends on sigma, via w = exp(sigma^2)\nw = optimize.brentq(lambda w: (w + 2) * np.sqrt(w - 1) - skew, 1.001, 10)\nsigma = np.sqrt(np.log(w))\nmean_ln = sd / np.sqrt(w - 1)  # mean of the lognormal part\nmu = np.log(mean_ln) - sigma**2 / 2\nc = mean - mean_ln  # the shift\n\nprint(f\"c = {c:.2f} s, mu = {mu:.3f}, sigma = {sigma:.2f}\")",
+  "html": "<span class=\"hljs-keyword\">import</span> numpy <span class=\"hljs-keyword\">as</span> np\n<span class=\"hljs-keyword\">from</span> scipy <span class=\"hljs-keyword\">import</span> optimize\n\nmean, sd, skew = <span class=\"hljs-number\">1.48</span>, <span class=\"hljs-number\">0.89</span>, <span class=\"hljs-number\">2.61</span>  <span class=\"hljs-comment\"># measured start-up reaction times in seconds</span>\n\n<span class=\"hljs-comment\"># the skewness of a lognormal only depends on sigma, via w = exp(sigma^2)</span>\nw = optimize.brentq(<span class=\"hljs-keyword\">lambda</span> w: (w + <span class=\"hljs-number\">2</span>) * np.sqrt(w - <span class=\"hljs-number\">1</span>) - skew, <span class=\"hljs-number\">1.001</span>, <span class=\"hljs-number\">10</span>)\nsigma = np.sqrt(np.log(w))\nmean_ln = sd / np.sqrt(w - <span class=\"hljs-number\">1</span>)  <span class=\"hljs-comment\"># mean of the lognormal part</span>\nmu = np.log(mean_ln) - sigma**<span class=\"hljs-number\">2</span> / <span class=\"hljs-number\">2</span>\nc = mean - mean_ln  <span class=\"hljs-comment\"># the shift</span>\n\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;c = {c:.2f} s, mu = {mu:.3f}, sigma = {sigma:.2f}&quot;</span>)",
+  "output": "c = 0.27 s, mu = -0.028, sigma = 0.66",
+  "pieces": [
+   {
+    "text": "c = 0.27 s, mu = -0.028, sigma = 0.66"
+   }
+  ]
+ },
+ "reaction_times": {
+  "code": "rng = np.random.default_rng(0)\n\n\ndef reaction_times(size):\n    return c + rng.lognormal(mu, sigma, size)\n\n\nR = reaction_times(1_000_000)\nprint(f\"mean {R.mean():.2f} s, sd {R.std():.2f} s, median {np.median(R):.2f} s\")\nprint(f\"5% of drivers need less than {np.quantile(R, 0.05):.2f} s\")\nprint(f\"5% of drivers need more than {np.quantile(R, 0.95):.2f} s\")",
+  "html": "rng = np.random.default_rng(<span class=\"hljs-number\">0</span>)\n\n\n<span class=\"hljs-keyword\">def</span> <span class=\"hljs-title\">reaction_times</span>(size):\n    <span class=\"hljs-keyword\">return</span> c + rng.lognormal(mu, sigma, size)\n\n\nR = reaction_times(<span class=\"hljs-number\">1_000_000</span>)\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;mean {R.mean():.2f} s, sd {R.std():.2f} s, median {np.median(R):.2f} s&quot;</span>)\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;5% of drivers need less than {np.quantile(R, 0.05):.2f} s&quot;</span>)\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;5% of drivers need more than {np.quantile(R, 0.95):.2f} s&quot;</span>)",
+  "output": "mean 1.48 s, sd 0.89 s, median 1.25 s\n5% of drivers need less than 0.60 s\n5% of drivers need more than 3.15 s",
+  "pieces": [
+   {
+    "text": "mean 1.48 s, sd 0.89 s, median 1.25 s\n5% of drivers need less than 0.60 s\n5% of drivers need more than 3.15 s"
+   }
+  ]
+ },
+ "start_times": {
+  "code": "def start_times(R, watches_light):\n    \"\"\"Start times of all cars. R and watches_light have shape (queues, cars).\"\"\"\n    T = np.zeros_like(R)\n    t = np.zeros(len(R))  # start time of the car in front, 0 for the first car\n    for i in range(R.shape[1]):\n        t = np.where(\n            watches_light[:, i],\n            np.maximum(t, R[:, i]),  # watches the light, but cannot overtake\n            t + R[:, i],  # waits for the car in front\n        )\n        T[:, i] = t\n    return T",
+  "html": "<span class=\"hljs-keyword\">def</span> <span class=\"hljs-title\">start_times</span>(R, watches_light):\n    <span class=\"hljs-string\">&quot;&quot;&quot;Start times of all cars. R and watches_light have shape (queues, cars).&quot;&quot;&quot;</span>\n    T = np.zeros_like(R)\n    t = np.zeros(<span class=\"hljs-built_in\">len</span>(R))  <span class=\"hljs-comment\"># start time of the car in front, 0 for the first car</span>\n    <span class=\"hljs-keyword\">for</span> i <span class=\"hljs-keyword\">in</span> <span class=\"hljs-built_in\">range</span>(R.shape[<span class=\"hljs-number\">1</span>]):\n        t = np.where(\n            watches_light[:, i],\n            np.maximum(t, R[:, i]),  <span class=\"hljs-comment\"># watches the light, but cannot overtake</span>\n            t + R[:, i],  <span class=\"hljs-comment\"># waits for the car in front</span>\n        )\n        T[:, i] = t\n    <span class=\"hljs-keyword\">return</span> T",
+  "output": "",
+  "pieces": []
+ },
+ "simulate": {
+  "code": "n_queues, n_cars = 100_000, 30\nR = reaction_times((n_queues, n_cars))\n\nT_follow = start_times(R, np.zeros_like(R, dtype=bool))  # nobody watches the light\nT_watch = start_times(R, np.ones_like(R, dtype=bool))  # everybody does\n\nprint(f\"Car 10, everybody follows: {T_follow[:, 9].mean():.1f} s\")\nprint(f\"Car 10, everybody watches: {T_watch[:, 9].mean():.1f} s\")",
+  "html": "n_queues, n_cars = <span class=\"hljs-number\">100_000</span>, <span class=\"hljs-number\">30</span>\nR = reaction_times((n_queues, n_cars))\n\nT_follow = start_times(R, np.zeros_like(R, dtype=<span class=\"hljs-built_in\">bool</span>))  <span class=\"hljs-comment\"># nobody watches the light</span>\nT_watch = start_times(R, np.ones_like(R, dtype=<span class=\"hljs-built_in\">bool</span>))  <span class=\"hljs-comment\"># everybody does</span>\n\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;Car 10, everybody follows: {T_follow[:, 9].mean():.1f} s&quot;</span>)\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;Car 10, everybody watches: {T_watch[:, 9].mean():.1f} s&quot;</span>)",
+  "output": "Car 10, everybody follows: 14.8 s\nCar 10, everybody watches: 3.2 s",
+  "pieces": [
+   {
+    "text": "Car 10, everybody follows: 14.8 s\nCar 10, everybody watches: 3.2 s"
+   }
+  ]
+ },
+ "sum_exact": {
+  "code": "n = 10  # mean and sd are the 1.48 s and 0.89 s measured in İzmir\nprint(f\"mean {n * mean:.1f} s, sd {np.sqrt(n) * sd:.1f} s\")\nprint(f\"simulated: {T_follow[:, 9].mean():.1f} s, {T_follow[:, 9].std():.1f} s\")",
+  "html": "n = <span class=\"hljs-number\">10</span>  <span class=\"hljs-comment\"># mean and sd are the 1.48 s and 0.89 s measured in İzmir</span>\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;mean {n * mean:.1f} s, sd {np.sqrt(n) * sd:.1f} s&quot;</span>)\n<span class=\"hljs-built_in\">print</span>(<span class=\"hljs-string\">f&quot;simulated: {T_follow[:, 9].mean():.1f} s, {T_follow[:, 9].std():.1f} s&quot;</span>)",
+  "output": "mean 14.8 s, sd 2.8 s\nsimulated: 14.8 s, 2.8 s",
+  "pieces": [
+   {
+    "text": "mean 14.8 s, sd 2.8 s\nsimulated: 14.8 s, 2.8 s"
+   }
+  ]
+ },
+ "spread": {
+  "code": "for n in [10, 30]:\n    sd_follow, sd_watch = T_follow[:, n - 1].std(), T_watch[:, n - 1].std()\n    print(\n        f\"car {n}: sd {sd_follow:.1f} s if everybody follows, {sd_watch:.1f} s if everybody watches\"\n    )",
+  "html": "<span class=\"hljs-keyword\">for</span> n <span class=\"hljs-keyword\">in</span> [<span class=\"hljs-number\">10</span>, <span class=\"hljs-number\">30</span>]:\n    sd_follow, sd_watch = T_follow[:, n - <span class=\"hljs-number\">1</span>].std(), T_watch[:, n - <span class=\"hljs-number\">1</span>].std()\n    <span class=\"hljs-built_in\">print</span>(\n        <span class=\"hljs-string\">f&quot;car {n}: sd {sd_follow:.1f} s if everybody follows, {sd_watch:.1f} s if everybody watches&quot;</span>\n    )",
+  "output": "car 10: sd 2.8 s if everybody follows, 1.3 s if everybody watches\ncar 30: sd 4.9 s if everybody follows, 1.5 s if everybody watches",
+  "pieces": [
+   {
+    "text": "car 10: sd 2.8 s if everybody follows, 1.3 s if everybody watches\ncar 30: sd 4.9 s if everybody follows, 1.5 s if everybody watches"
+   }
+  ]
+ },
+ "max_exact": {
+  "code": "from scipy import integrate, stats\n\n\ndef expected_max(n, sigma=sigma):\n    cdf = lambda t: stats.lognorm.cdf(t - c, sigma, scale=np.exp(mu))\n    # E[X] = c + integral of P(X > t) from c to infinity\n    return c + integrate.quad(lambda t: 1 - cdf(t) ** n, c, np.inf, limit=200)[0]\n\n\nfor n in [1, 10, 30]:\n    print(\n        f\"n = {n:2d}: exact {expected_max(n):.2f} s, simulated {T_watch[:, n - 1].mean():.2f} s\"\n    )",
+  "html": "<span class=\"hljs-keyword\">from</span> scipy <span class=\"hljs-keyword\">import</span> integrate, stats\n\n\n<span class=\"hljs-keyword\">def</span> <span class=\"hljs-title\">expected_max</span>(n, sigma=sigma):\n    cdf = <span class=\"hljs-keyword\">lambda</span> t: stats.lognorm.cdf(t - c, sigma, scale=np.exp(mu))\n    <span class=\"hljs-comment\"># E[X] = c + integral of P(X &gt; t) from c to infinity</span>\n    <span class=\"hljs-keyword\">return</span> c + integrate.quad(<span class=\"hljs-keyword\">lambda</span> t: <span class=\"hljs-number\">1</span> - cdf(t) ** n, c, np.inf, limit=<span class=\"hljs-number\">200</span>)[<span class=\"hljs-number\">0</span>]\n\n\n<span class=\"hljs-keyword\">for</span> n <span class=\"hljs-keyword\">in</span> [<span class=\"hljs-number\">1</span>, <span class=\"hljs-number\">10</span>, <span class=\"hljs-number\">30</span>]:\n    <span class=\"hljs-built_in\">print</span>(\n        <span class=\"hljs-string\">f&quot;n = {n:2d}: exact {expected_max(n):.2f} s, simulated {T_watch[:, n - 1].mean():.2f} s&quot;</span>\n    )",
+  "output": "n =  1: exact 1.48 s, simulated 1.48 s\nn = 10: exact 3.17 s, simulated 3.17 s\nn = 30: exact 4.22 s, simulated 4.22 s",
+  "pieces": [
+   {
+    "text": "n =  1: exact 1.48 s, simulated 1.48 s\nn = 10: exact 3.17 s, simulated 3.17 s\nn = 30: exact 4.22 s, simulated 4.22 s"
+   }
+  ]
+ },
+ "asymptotic": {
+  "code": "def expected_max_gumbel(n, sigma=sigma):\n    a = np.sqrt(2 * np.log(n))\n    b = a - (np.log(np.log(n)) + np.log(4 * np.pi)) / (2 * a)\n    return c + np.exp(mu + sigma * (b + np.euler_gamma / a))\n\n\nfor n in [2, 10, 30, 1000]:\n    exact, gumbel = expected_max(n), expected_max_gumbel(n)\n    print(\n        f\"n = {n:4d}: exact {exact:5.2f} s, Gumbel {gumbel:5.2f} s, off by {gumbel / exact - 1:+.0%}\"\n    )",
+  "html": "<span class=\"hljs-keyword\">def</span> <span class=\"hljs-title\">expected_max_gumbel</span>(n, sigma=sigma):\n    a = np.sqrt(<span class=\"hljs-number\">2</span> * np.log(n))\n    b = a - (np.log(np.log(n)) + np.log(<span class=\"hljs-number\">4</span> * np.pi)) / (<span class=\"hljs-number\">2</span> * a)\n    <span class=\"hljs-keyword\">return</span> c + np.exp(mu + sigma * (b + np.euler_gamma / a))\n\n\n<span class=\"hljs-keyword\">for</span> n <span class=\"hljs-keyword\">in</span> [<span class=\"hljs-number\">2</span>, <span class=\"hljs-number\">10</span>, <span class=\"hljs-number\">30</span>, <span class=\"hljs-number\">1000</span>]:\n    exact, gumbel = expected_max(n), expected_max_gumbel(n)\n    <span class=\"hljs-built_in\">print</span>(\n        <span class=\"hljs-string\">f&quot;n = {n:4d}: exact {exact:5.2f} s, Gumbel {gumbel:5.2f} s, off by {gumbel / exact - 1:+.0%}&quot;</span>\n    )",
+  "output": "n =    2: exact  1.91 s, Gumbel  1.86 s, off by -3%\nn =   10: exact  3.17 s, Gumbel  3.12 s, off by -2%\nn =   30: exact  4.22 s, Gumbel  4.17 s, off by -1%\nn = 1000: exact  8.73 s, Gumbel  8.66 s, off by -1%",
+  "pieces": [
+   {
+    "text": "n =    2: exact  1.91 s, Gumbel  1.86 s, off by -3%\nn =   10: exact  3.17 s, Gumbel  3.12 s, off by -2%\nn =   30: exact  4.22 s, Gumbel  4.17 s, off by -1%\nn = 1000: exact  8.73 s, Gumbel  8.66 s, off by -1%"
+   }
+  ]
+ },
+ "mixture": {
+  "code": "n_queues, n_cars = 400_000, 30\nps = np.round(np.arange(0, 1.0001, 0.1), 1)\nET = {}  # ET[p][i]: average start time of car i + 1\nfor p in ps:\n    R = reaction_times((n_queues, n_cars))\n    watches_light = rng.random((n_queues, n_cars)) < p\n    ET[p] = start_times(R, watches_light).mean(axis=0)",
+  "html": "n_queues, n_cars = <span class=\"hljs-number\">400_000</span>, <span class=\"hljs-number\">30</span>\nps = np.<span class=\"hljs-built_in\">round</span>(np.arange(<span class=\"hljs-number\">0</span>, <span class=\"hljs-number\">1.0001</span>, <span class=\"hljs-number\">0.1</span>), <span class=\"hljs-number\">1</span>)\nET = {}  <span class=\"hljs-comment\"># ET[p][i]: average start time of car i + 1</span>\n<span class=\"hljs-keyword\">for</span> p <span class=\"hljs-keyword\">in</span> ps:\n    R = reaction_times((n_queues, n_cars))\n    watches_light = rng.random((n_queues, n_cars)) &lt; p\n    ET[p] = start_times(R, watches_light).mean(axis=<span class=\"hljs-number\">0</span>)",
+  "output": "",
+  "pieces": []
+ }
+}

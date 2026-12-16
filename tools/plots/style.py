@@ -33,6 +33,8 @@ TOKENS = {
     "#e5f0eb": "var(--primary-soft)",
     "#b6cec4": "var(--evergreen-300)",
     "#f5f3ec": "var(--bg)",
+    "#c9302d": "var(--error-600)",
+    "#6baa6d": "var(--success-500)",
     "#ffffff": "var(--surface)",
 }
 
@@ -42,6 +44,7 @@ class C:
     primary = "#0e4233"; c4 = "#6d9dc9"; c2 = "#6a3766"; c1 = "#d9644a"; c3 = "#6d8476"
     hi = "#ed952e"; hi_stroke = "#b26913"
     ink = "#1c2a24"; muted = "#475047"; subtle = "#5e665c"
+    stop = "#c9302d"; go = "#6baa6d"   # traffic light lamps only: functional red/green (error-600, success-500), never a series
     grid = "#ddddd6"; axis = "#c8c8c0"; soft = "#e5f0eb"; soft2 = "#b6cec4"; bg = "#f5f3ec"
     series = [primary, c4, c2, c1, c3]   # categorical order
 
