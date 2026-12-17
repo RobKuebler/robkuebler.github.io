@@ -278,6 +278,10 @@ def fmt_date(d):
     import datetime
     return datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
 
+def fmt_day(d):
+    import datetime
+    return datetime.date.fromisoformat(d).strftime("%b %-d")
+
 def article_page(r, content):
     url = f"https://robert-kuebler.de/writing/{r['slug']}/"
     # TDS stories canonicalise to towardsdatascience.com
@@ -330,7 +334,7 @@ def build_index():
     for r in meta: by_year.setdefault(r["date"][:4], []).append(r)
     rows = "".join(
         f'<h2 class="year">{y}</h2><ul class="article-list">' +
-        "".join(f'<li data-tags="|{esc("|".join(t.lower() for t in r["tags"]))}|"><a href="/writing/{r["slug"]}/"><span class="h3">{esc(r["title"])}</span><span class="small subtle row-meta">{fmt_date(r["date"])} · {r["minutes"]} min</span><span class="small muted row-dek">{esc(r["description"])}</span></a></li>' for r in rs) + "</ul>"
+        "".join(f'<li data-tags="|{esc("|".join(t.lower() for t in r["tags"]))}|"><a href="/writing/{r["slug"]}/"><span class="h3">{esc(r["title"])}</span><span class="small subtle row-meta">{fmt_day(r["date"])}</span><span class="small muted row-dek">{esc(r["description"])}</span></a></li>' for r in rs) + "</ul>"
         for y, rs in by_year.items())
     return (HEAD.format(title="Writing – Robert Kübler", desc="Articles on probability, Bayesian methods, causal inference, recommender systems and algorithms.", extra='  <script src="/writing/index.js" defer></script>\n', crumb_href="/", crumb="Home")
         + f"""  <section class="page-header" data-theme="dark">
