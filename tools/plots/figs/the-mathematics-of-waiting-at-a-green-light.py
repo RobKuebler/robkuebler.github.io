@@ -128,7 +128,7 @@ def heatmap():
         for i, v in enumerate(row):
             ax.text(i + 1, p, f"{v:.1f}", ha="center", va="center", fontsize=11, color=C.bg if _dark(mesh.cmap(mesh.norm(v))) else C.ink)
     ax.set_xlabel("Position in the queue"); ax.set_ylabel("Share p of light watchers")
-    ax.set_xticks(range(1, n + 1)); ax.set_yticks(ps)
+    ax.set_xticks(range(1, n + 1)); ax.set_yticks(ps); ax.set_yticklabels([f"{round(p * 100)}%" for p in ps])
     ax.tick_params(length=0)
     for sp in ax.spines.values(): sp.set_visible(False)
     return fig
