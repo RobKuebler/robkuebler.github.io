@@ -81,28 +81,3 @@ document.documentElement.classList.add('js');
   const contact = document.getElementById('contact');
   if (contact) new IntersectionObserver(([e]) => nav.classList.toggle('over-contact', e.isIntersecting)).observe(contact);
 })();
-
-// Copy-address buttons: shown only where the Clipboard API exists.
-(() => {
-  if (!navigator.clipboard) return;
-  document.querySelectorAll('.copy-email').forEach((btn) => {
-    const status = btn.parentElement.querySelector('.copy-status');
-    const label = btn.textContent;
-    btn.hidden = false;
-    btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copy);
-        btn.textContent = 'Copied';
-        btn.dataset.copied = '';
-        if (status) status.textContent = 'Email address copied';
-        setTimeout(() => { btn.textContent = label; delete btn.dataset.copied; if (status) status.textContent = ''; }, 2000);
-      } catch {
-        // Keep the message until the next click, and select the address so a manual copy is one keystroke
-        btn.textContent = 'Copy failed: address selected';
-        if (status) status.textContent = 'Copy failed. The address is selected; press Control C or Command C to copy it.';
-        const addr = btn.parentElement.querySelector('a[href^="mailto:"]');
-        if (addr) { const range = document.createRange(); range.selectNodeContents(addr); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range); }
-      }
-    });
-  });
-})();
