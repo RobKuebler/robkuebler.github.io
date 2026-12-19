@@ -333,6 +333,7 @@ p, li, dd, blockquote, figcaption { text-wrap: pretty; }
 .btn--accent:hover { background: var(--accent-hover); color: var(--on-accent); }
 .btn--primary { background: var(--primary); color: var(--on-primary); }
 .btn--primary:hover { background: var(--primary-hover); color: var(--on-primary); }
+[data-theme="dark"] .btn--primary { border-color: var(--primary-text); } /* Evergreen fill is ~1.9:1 on Forest ink: the light-green edge carries the 3:1 boundary */
 .btn--ghost { border-color: var(--primary-text); color: var(--primary-text); }
 .btn--ghost:hover { background: var(--primary-soft); color: var(--primary-text); }
 .btn--outline { border-color: var(--border-strong); color: var(--text); font-size: 0.9375rem; }
