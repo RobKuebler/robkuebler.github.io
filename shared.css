@@ -333,6 +333,8 @@ p, li, dd, blockquote, figcaption { text-wrap: pretty; }
 .btn--accent:hover { background: var(--accent-hover); color: var(--on-accent); }
 .btn--primary { background: var(--primary); color: var(--on-primary); }
 .btn--primary:hover { background: var(--primary-hover); color: var(--on-primary); }
+[data-theme="dark"] .btn--primary { background: var(--on-primary); color: var(--on-accent); } /* white fill, Forest-ink text like the accent CTA: the Evergreen fill is only ~1.9:1 on Forest ink */
+[data-theme="dark"] .btn--primary:hover { background: var(--surface-inverse); color: var(--on-accent); } /* white warms to Linen (--primary-soft is Evergreen-900 in a dark band, which left the ink text unreadable) */
 .btn--ghost { border-color: var(--primary-text); color: var(--primary-text); }
 .btn--ghost:hover { background: var(--primary-soft); color: var(--primary-text); }
 .btn--outline { border-color: var(--border-strong); color: var(--text); font-size: 0.9375rem; }

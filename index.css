@@ -13,6 +13,7 @@
 .hero-actions { margin-top: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .hero-profiles { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-top: var(--space-2); }
 .profile-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-md); color: var(--text-muted); font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+.profile-label { display: inline-flex; align-items: center; min-height: var(--control-md); color: var(--text-subtle); }
 .profile-link:hover { color: var(--text); text-decoration: none; }
 @media (max-width: 720px) { .hero-profiles { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 var(--space-8); } }
 .hero .portrait { margin-inline: auto; }
@@ -24,14 +25,21 @@
 .stat-item dt { max-width: 24ch; }
 .hero .stat .unit { color: var(--text-muted); } /* one bright moment: Marigold stays on the CTA and the portrait disc */
 @media (max-width: 720px) {
-  .hero .portrait { --size: 150px !important; order: -1; margin-inline: 0; }
+  /* Phones: one centred column. Portrait on top, then the name, copy and actions on a shared axis. */
+  .hero .portrait { --size: 132px !important; order: -1; margin-inline: auto; }
   /* Keep the CTA above the fold on phones */
   .hero { padding-top: var(--space-8); }
-  .hero-grid { row-gap: var(--space-6); }
-  .hero-role { margin-top: var(--space-2); }
-  .hero-lead { margin-top: var(--space-4); }
-  .hero-status { margin-top: var(--space-4); }
-  .hero-actions { margin-top: var(--space-5); }
+  .hero-grid { row-gap: var(--space-5); }
+  .hero-copy { text-align: center; }
+  .hero-copy .display-xl { text-wrap: balance; }
+  .hero-role { margin-top: var(--space-2); text-wrap: balance; }
+  .hero-lead { margin-top: var(--space-4); margin-inline: auto; text-wrap: balance; }
+  .hero-sub { margin-inline: auto; text-wrap: balance; }
+  .hero-status { margin-top: var(--space-4); display: block; text-wrap: balance; }
+  .hero-status .status-dot { display: inline-block; margin-right: var(--space-2); }
+  .hero-actions { margin-top: var(--space-5); flex-direction: column; align-items: stretch; }
+  .hero-profiles { justify-content: center; }
+  .profile-label { grid-column: 1 / -1; justify-self: center; }
 }
 
 /* Hero entrance: the page's one authored moment. The copy settles line by line (the CTA is
@@ -157,10 +165,6 @@
 .contact .measure { margin-inline: auto; }
 .contact .lead { margin-top: var(--space-6); text-wrap: balance; }
 .contact .muted { margin-top: var(--space-3); }
-.contact-email { margin-top: var(--space-8); font-size: 1.0625rem; font-weight: 600; row-gap: var(--space-2); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: var(--space-3); }
-.copy-email { min-height: var(--control-md); padding-inline: var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: transparent; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
-.copy-email:hover { border-color: var(--text-muted); }
-.copy-email[data-copied] { color: var(--success-text); }
 .contact-note { margin-top: var(--space-4); }
 .toolkit { margin-top: var(--space-3); }
 .contact-actions { margin-top: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
