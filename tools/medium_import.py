@@ -282,6 +282,18 @@ def fmt_day(d):
     import datetime
     return datetime.date.fromisoformat(d).strftime("%b %-d")
 
+# Medium publications with their own domain, named on the article's origin line
+PUBLICATIONS = {"allaboutalgorithms.com": "All About Algorithms", "sciencespectrumu.com": "Science Spectrum",
+                "www.cantorsparadise.com": "Cantor's Paradise", "levelup.gitconnected.com": "Level Up Coding"}
+
+def origin(r):
+    name = PUBLICATIONS.get(r["canonical"].split("/")[2])
+    if name:
+        prep, label = "in", f"{name} on Medium"
+    else:
+        prep, label = "on", r.get("source") or ("Towards Data Science" if r["tds"] else "Medium")
+    return f'Originally published {prep} <a href="{esc(r["canonical"])}">{label}</a>'
+
 def article_page(r, content):
     url = f"https://robert-kuebler.de/writing/{r['slug']}/"
     # TDS stories canonicalise to towardsdatascience.com
@@ -302,7 +314,7 @@ def article_page(r, content):
                         crumb_href="/writing/", crumb="Writing")
         + f"""  <section class="page-header" data-theme="dark">
     <div class="container">
-      <p class="eyebrow origin">Originally published on <a href="{esc(r["canonical"])}">{r.get("source") or ("Towards Data Science" if r["tds"] else "Medium")}</a></p>
+      <p class="eyebrow origin">{origin(r)}</p>
       <h1 class="h1">{esc(r["title"])}</h1>
       {sub}
       <p class="meta"><time datetime="{r["date"]}">{fmt_date(r["date"])}</time> · {r["minutes"]} min read</p>
