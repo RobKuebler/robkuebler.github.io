@@ -154,10 +154,12 @@
 .project-copy .tags { margin-top: var(--space-5); }
 .project-btn, .project-btn:hover { border-color: var(--on-brand); color: var(--on-brand); text-decoration: none; }
 .project-card:hover .project-btn, .project-card:has(.stretched:focus-visible) .project-btn { background: var(--surface-brand-hover); }
-.project-oss { margin-top: var(--space-6); position: relative; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-8); transition: box-shadow .25s var(--ease-out); }
+.project-oss { margin-top: var(--space-6); position: relative; flex-direction: row; flex-wrap: wrap; align-items: flex-end; padding: var(--space-12); justify-content: space-between; gap: var(--space-4) var(--space-8); transition: box-shadow .25s var(--ease-out); }
+@media (max-width: 720px) { .project-oss { padding: var(--space-6); } }
 .project-oss:hover, .project-oss:has(.stretched:focus-visible) { box-shadow: var(--shadow-md); }
 .project-oss-copy { flex: 999 1 480px; min-width: 0; }
 .project-oss-copy .small { margin-top: var(--space-2); }
+.project-oss-copy .tags { margin-top: var(--space-5); }
 .project-oss-btn { flex: none; }
 
 /* Contact (dark band) */
