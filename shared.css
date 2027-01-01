@@ -487,7 +487,7 @@ a.card:hover { box-shadow: var(--shadow-md); color: var(--text); }
 /* ─── Portrait with disc motif ────────────────────────────── */
 .portrait { position: relative; flex: none; width: var(--size, 320px); height: var(--size, 320px); }
 .portrait::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--neutral-200); }
-.portrait img { position: absolute; inset: 6.25%; width: 87.5%; height: 87.5%; border-radius: 50%; object-fit: cover; }
+.portrait img { position: absolute; inset: 3.5%; width: 93%; height: 93%; border-radius: 50%; object-fit: cover; }
 .portrait .hop { position: absolute; right: 3%; top: 3%; width: 13%; height: 13%; border-radius: 50%; background: var(--accent); transition: transform .4s cubic-bezier(.16, 1, .3, 1); }
 .portrait:hover .hop { transform: translate(6px, -10px); }
 @media (prefers-reduced-motion: reduce) { .portrait:hover .hop { transform: none; } }
